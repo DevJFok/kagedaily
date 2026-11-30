@@ -8,13 +8,15 @@
 <meta name="description" content="Kage Daily is a home for small daily word games. Play today's Entendre, keep your streak, and share your score.">
 <style>
   :root {
-    --bg: #0d0d0d;
-    --panel: #1a1a1a;
-    --accent: #b3121b;
-    --accent-text: #e8a0a4;
-    --cream: #f2e6d0;
-    --muted: #a89f8c;
-    --line: #2e2e2e;
+    --bg: #2b0a16;
+    --panel: #3a1222;
+    --accent: #ff3654;
+    --accent-text: #ff9f1c;
+    --done: #3ddc97;
+    --cream: #f8ecd8;
+    --plum: #2b0a16;
+    --muted: #d0aab5;
+    --line: #5a2236;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--cream); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -29,7 +31,7 @@
   .kicker { font-size: 12px; color: var(--cream); opacity: 0.85; margin: 0 0 4px; }
   .name { font-size: 30px; font-weight: 500; margin: 0 0 4px; }
   .desc { font-size: 15px; margin: 0 0 16px; }
-  .play { display: inline-block; min-height: 44px; line-height: 44px; padding: 0 22px; border-radius: 8px; background: var(--cream); color: var(--accent); font-size: 15px; font-weight: 500; text-decoration: none; }
+  .play { display: inline-block; min-height: 44px; line-height: 44px; padding: 0 22px; border-radius: 8px; background: var(--cream); color: var(--plum); font-size: 15px; font-weight: 500; text-decoration: none; }
   .play:hover, .play:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
   .timer { font-size: 14px; color: var(--cream); margin: 12px 0 0; }
   .timer strong { font-weight: 500; font-variant-numeric: tabular-nums; }
@@ -40,11 +42,12 @@
   .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
   .day { text-align: center; font-size: 12px; color: var(--muted); }
   .dot { width: 100%; max-width: 36px; aspect-ratio: 1 / 1; margin: 0 auto 6px; border-radius: 50%; border: 0.5px solid var(--line); background: var(--bg); }
-  .dot.done { background: var(--accent); border-color: var(--accent); }
+  .dot.done { background: var(--done); border-color: var(--done); }
   .dot.today { border: 2px solid var(--accent-text); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .section-title { font-size: 15px; font-weight: 500; margin: 24px 0 10px; }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .tile { aspect-ratio: 1 / 1; border-radius: 12px; background: var(--panel); border: 0.5px dashed var(--line); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; color: var(--muted); padding: 8px; }
+  .tile { aspect-ratio: 1 / 1; border-radius: 12px; background: var(--panel); border: 1px dashed var(--line); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; color: var(--muted); padding: 8px; }
   .foot { margin-top: 32px; font-size: 13px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
   .foot a:hover, .foot a:focus-visible { color: var(--cream); }
 
