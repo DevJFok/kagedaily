@@ -192,7 +192,15 @@
     var read = root.scoreStats ? root.scoreStats(date, a, b, total) : Promise.resolve(null);
     return read
       .then(function (s) { try { drawCurve(s, total); } catch (e) { drawCurve(null, total); } })
-      .then(function () { if (root.postScore) root.postScore(date, a, b, total, 'daily'); });
+      .then(function () { if (root.postScore) root.postScore(date, a, b, total, 'daily'); markPlayed(date); });
+  }
+
+  // Remembers each finished daily date so the homepage can show the streak.
+  function markPlayed(date) {
+    try {
+      var list = JSON.parse(localStorage.getItem('entendre_played') || '[]');
+      if (list.indexOf(date) < 0) { list.push(date); localStorage.setItem('entendre_played', JSON.stringify(list.slice(-60))); }
+    } catch (e) { /* private mode */ }
   }
 
   // Draws a smooth bell curve of logged daily scores, with the player's score marked.
