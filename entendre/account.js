@@ -58,9 +58,12 @@
     var u = current();
     if (!u || !init()) return Promise.resolve(false);
     var stamp = root.firebase.database.ServerValue.TIMESTAMP;
-    return db.ref('scores/' + u.uid + '/' + date)
-      .set({ score: score, a: a, b: b, at: stamp })
-      .then(function () { return true; }, function () { return false; });
+    var ref = db.ref('scores/' + u.uid + '/' + date);
+    // The first finished daily on the account counts. Later plays on other devices do not replace it.
+    return ref.once('value').then(function (snap) {
+      if (snap.exists()) return false;
+      return ref.set({ score: score, a: a, b: b, at: stamp }).then(function () { return true; });
+    }).catch(function () { return false; });
   }
 
   // Resolves with { 'YYYY-MM-DD': score } for the signed-in user, or null if nobody is signed in or the read fails.
