@@ -44,4 +44,12 @@ assert.deepStrictEqual(parseArchive(archiveRows), [
   { date: '2026-11-25', a: 'tree', b: 'fruit' },
 ], 'M/D/YYYY and ISO dates both read; blanks and bad dates skipped');
 assert.equal(isoDate('1/5/2026'), '2026-01-05');
+
+// Starts-with-letter and word-length tags are hidden from the game; ordinary categories on the same row still count.
+buildLists([
+  ['word', 'category', 'type', 'status'],
+  ['jam', 'food,3 letters,starts with j,starts with letter,word length', 'dictionary', 'approved'],
+], [['word'], ['zzz']]);
+assert.ok(remote.curated.food.has('jam'), 'ordinary category kept');
+assert.ok(!remote.curated['3 letters'] && !remote.curated['starts with j'] && !remote.curated['word length'], 'hidden tags not curated');
 console.log('all remote tests passed');

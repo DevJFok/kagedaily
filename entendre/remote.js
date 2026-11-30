@@ -58,12 +58,18 @@
 
   function labelFor(term) { return term.charAt(0).toUpperCase() + term.slice(1); }
 
+  // Starts-with-letter and word-length tags stay in the sheet but are not playable yet. Hiding them here keeps them
+  // out of daily, endless and random pairs until the new mode is ready.
+  function isHiddenTag(c) {
+    return c === 'starts with letter' || c === 'word length' || /^starts with [a-z]$/.test(c) || /^(\d+ letters|11 or more letters)$/.test(c);
+  }
+
   function buildLists(wordRows, blockRows) {
     var header = wordRows[0].map(function (h) { return h.trim().toLowerCase(); });
     var ci = header.indexOf('category'), wi = header.indexOf('word'), si = header.indexOf('status');
     var pi = header.indexOf('plural form'), sgi = header.indexOf('singular form');
     wordRows.slice(1).forEach(function (r) {
-      var cats = String(r[ci] || '').split(',').map(norm).filter(Boolean);
+      var cats = String(r[ci] || '').split(',').map(norm).filter(function (c) { return c && !isHiddenTag(c); });
       var word = norm(r[wi]), status = norm(r[si]);
       if (!cats.length || !word || status !== 'approved') return;
       // One row per word; its category cell can list several categories, separated by commas.
