@@ -115,11 +115,26 @@ function scoreRound(body) {
       (room && !/^\d{5}$/.test(room)) || (mode === 'room' && (!room || room === '00001'))) {
     return json({ ok: false, error: 'bad score entry' });
   }
+  // uid is the signed-in Google account (blank for guests); request_id identifies one finished round.
+  // A signed-in account gets one daily score per date, and a repeated request_id is never written twice.
+  var uid = String(body.uid == null ? '' : body.uid).trim().slice(0, 128);
+  var reqId = String(body.request_id == null ? '' : body.request_id).trim().slice(0, 64);
   var sheet = ss.getSheetByName('Historical_Scores');
-  var row = sheet.getLastRow() + 1;
+  var last = sheet.getLastRow();
+  if (last > 1) {
+    var existing = sheet.getRange(2, 1, last - 1, 8).getValues();
+    for (var i = 0; i < existing.length; i++) {
+      var r = existing[i];
+      if (reqId && String(r[7]) === reqId) return json({ ok: true, added: 0, duplicate: true });
+      if (uid && mode === 'daily' && norm(r[4]) === 'daily' && String(r[6]) === uid && isoDate(r[0], tz) === date) {
+        return json({ ok: true, added: 0, duplicate: true });
+      }
+    }
+  }
+  var row = last + 1;
   sheet.getRange(row, 1).setNumberFormat('@');
   sheet.getRange(row, 6).setNumberFormat('@'); // keeps 00001 from turning into 1
-  sheet.getRange(row, 1, 1, 6).setValues([[sheetDate(date), a, b, score, mode, room]]);
+  sheet.getRange(row, 1, 1, 8).setValues([[sheetDate(date), a, b, score, mode, room, uid, reqId]]);
   return json({ ok: true, added: 1 });
 }
 
@@ -160,7 +175,7 @@ function doGet(e) {
 
 // Runs every minute from a time-based trigger (see installReviewTrigger), so it has the owner's permissions.
 // Approved rows move to word_list, rejected rows move to ban_list, and both leave review_list.
-// Only columns A to D are rewritten, so the plural/singular formulas in E and F are never shifted.
+// Columns A to I move together as values, so any formula in E to I would be replaced by its value. Keep E to I as typed values.
 function processReviewList() {
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(5000)) return;
@@ -171,9 +186,16 @@ function processReviewList() {
     if (last < 2) return;
     // A:I is the review entry, the category suggestion (D), the reviewer's category_to_add (E), plural/singular (F:G), and the AI suggestions (H:I). All move together.
     var data = sheet.getRange(2, 1, last - 1, 9).getValues();
+    var validCats = knownCategories(ss);
     var keep = [];
     data.forEach(function (r) {
       var word = norm(r[0]), status = norm(r[2]), toAdd = norm(r[4]);
+      var unknown = toAdd ? toAdd.split(',').map(norm).filter(function (c) { return c && !validCats[c]; }) : [];
+      if (word && status === 'approve' && unknown.length) {
+        // Typo or unknown category: leave the row in review_list so the reviewer can fix it.
+        keep.push(r);
+        return;
+      }
       if (word && status === 'reject') {
         addToBanList(ss, word);
       } else if (word && status === 'approve' && toAdd) {
@@ -216,6 +238,17 @@ function expandCategories(ss, list) {
     (ancestors[c] || []).forEach(function (a) { out[a] = true; });
   });
   return Object.keys(out).sort();
+}
+
+// Every category name that appears anywhere in categories_list, used to reject typos before approval.
+function knownCategories(ss) {
+  var sheet = ss.getSheetByName(CATS_SHEET), out = {};
+  var last = sheet.getLastRow();
+  if (last < 2) return out;
+  sheet.getRange(2, 1, last - 1, 3).getValues().forEach(function (r) {
+    r.forEach(function (v) { var c = norm(v); if (c) out[c] = true; });
+  });
+  return out;
 }
 
 // Reads the tree (level1 > level2 > level3) and maps each category to all of its ancestors.
@@ -265,10 +298,11 @@ function addToWordList(ss, forms, cats, type) {
 
 // ---------- Helpers ----------
 
-// The plural/singular formulas run down to row 5000, so getLastRow() is not usable.
-// Find the last row that has a value in the given column (1 = word column A on review_list, 2 = word column B on word_list).
+// Formulas can extend below the last word, so getLastRow() is not reliable here.
+// Scan the sheet's real row count (no fixed cap) for the last row with a value in the given column
+// (1 = word column A on review_list, 2 = word column B on word_list).
 function lastFilledRow(sheet, col) {
-  var vals = sheet.getRange(1, col, 5000, 1).getValues();
+  var vals = sheet.getRange(1, col, sheet.getMaxRows(), 1).getValues();
   for (var i = vals.length - 1; i >= 1; i--) if (norm(vals[i][0])) return i + 1;
   return 1;
 }

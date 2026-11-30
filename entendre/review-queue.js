@@ -95,15 +95,28 @@
 
   // Records a finished round in Historical_Scores: date, the two categories, the score, the mode, and room_number
   // (00001 for daily, the 5-digit code for a private room, blank otherwise).
+  // uid is the signed-in Google account (blank for guests). request_id is made once per call; if this post is ever retried,
+  // the same id must be reused so the sheet skips the duplicate.
   root.postScore = function (date, a, b, score, mode, room) {
     if (!CONFIG.endpoint || !root.fetch) return;
+    var uid = '';
+    try {
+      var user = root.EntendreAccount && root.EntendreAccount.current ? root.EntendreAccount.current() : null;
+      uid = user ? user.uid : '';
+    } catch (e) { uid = ''; }
     root.fetch(CONFIG.endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'score', date: date, category_a: a, category_b: b, score: score, mode: mode, room_number: room || '' }),
+      body: JSON.stringify({ action: 'score', date: date, category_a: a, category_b: b, score: score, mode: mode, room_number: room || '', uid: uid, request_id: newRequestId() }),
       keepalive: true
     }).catch(function () {});
   };
+
+  function newRequestId() {
+    var bytes = new Uint8Array(12);
+    (root.crypto || window.crypto).getRandomValues(bytes);
+    return Array.prototype.map.call(bytes, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+  }
 
   // Reads today's daily-game stats for the results curve. Resolves with {n, mean, sd, beat}, or null if the read fails.
   root.scoreStats = function (date, a, b, score) {
