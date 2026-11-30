@@ -1,0 +1,80 @@
+/* Entendre account: optional Google sign-in through Firebase Auth.
+ * Signed-in players' daily scores are saved under scores/<uid>/<date> in Realtime Database.
+ * Anonymous sessions (used for private rooms) are never saved. Used by the homepage and the game page. */
+(function (root) {
+  'use strict';
+  var app = null, auth = null, db = null;
+  var readyResolve = null, readyPromise = new Promise(function (r) { readyResolve = r; });
+  var listeners = [];
+
+  function cfg() { return root.ENTENDRE_FIREBASE || {}; }
+  function configured() {
+    var c = cfg();
+    return !!(c.apiKey && c.databaseURL && root.firebase && root.firebase.auth && root.firebase.database);
+  }
+
+  // Starts Firebase once. Returns false if the config is blank or the SDK did not load.
+  function init() {
+    if (app) return true;
+    if (!configured()) return false;
+    app = root.firebase.apps.length ? root.firebase.app() : root.firebase.initializeApp(cfg());
+    auth = app.auth();
+    db = app.database();
+    auth.onAuthStateChanged(function (u) {
+      if (readyResolve) { readyResolve(u); readyResolve = null; }
+      var signed = current();
+      listeners.forEach(function (cb) { try { cb(signed); } catch (e) { /* ignore listener errors */ } });
+    });
+    return true;
+  }
+
+  // Resolves with the first auth state (a Google user, an anonymous user, or null).
+  function ready() { init(); return readyPromise; }
+
+  // The signed-in Google user, or null. Anonymous sessions do not count.
+  function current() {
+    var u = app && auth.currentUser;
+    return u && !u.isAnonymous ? u : null;
+  }
+
+  function onChange(cb) { listeners.push(cb); }
+
+  function signIn() {
+    if (!init()) return Promise.reject(new Error('Sign-in is not set up yet.'));
+    var provider = new root.firebase.auth.GoogleAuthProvider();
+    return auth.signInWithPopup(provider).catch(function (e) {
+      if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment')) {
+        return auth.signInWithRedirect(provider);
+      }
+      throw e;
+    });
+  }
+
+  function signOut() { return init() ? auth.signOut() : Promise.resolve(); }
+
+  // Saves one daily score for the signed-in user. Resolves true when saved, false otherwise.
+  function saveDailyScore(date, a, b, score) {
+    var u = current();
+    if (!u || !init()) return Promise.resolve(false);
+    var stamp = root.firebase.database.ServerValue.TIMESTAMP;
+    return db.ref('scores/' + u.uid + '/' + date)
+      .set({ score: score, a: a, b: b, at: stamp })
+      .then(function () { return true; }, function () { return false; });
+  }
+
+  // Resolves with { 'YYYY-MM-DD': score } for the signed-in user, or null if nobody is signed in or the read fails.
+  function loadScores() {
+    var u = current();
+    if (!u || !init()) return Promise.resolve(null);
+    return db.ref('scores/' + u.uid).once('value').then(function (snap) {
+      var v = snap.val() || {}, out = {};
+      Object.keys(v).forEach(function (d) { if (v[d] && typeof v[d].score === 'number') out[d] = v[d].score; });
+      return out;
+    }, function () { return null; });
+  }
+
+  root.EntendreAccount = {
+    init: init, ready: ready, current: current, onChange: onChange,
+    signIn: signIn, signOut: signOut, saveDailyScore: saveDailyScore, loadScores: loadScores
+  };
+})(window);

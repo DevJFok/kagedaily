@@ -18,6 +18,15 @@
           }
         }
       }
+    },
+    "scores": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$date": {
+          ".write": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider === 'google.com'",
+          ".validate": "newData.hasChildren(['score']) && newData.child('score').isNumber() && newData.child('score').val() >= 0"
+        }
+      }
     }
   }
 }
