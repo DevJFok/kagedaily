@@ -56,6 +56,12 @@
   .foot { margin-top: 32px; font-size: 13px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
   .foot a:hover, .foot a:focus-visible { color: var(--cream); }
 
+  @media (max-width: 520px) {
+    .top { flex-wrap: nowrap; }
+    .top-right { flex-wrap: nowrap; gap: 8px; min-width: 0; }
+    .auth-status { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .auth { min-height: 30px; padding: 0 10px; font-size: 12px; white-space: nowrap; flex-shrink: 0; }
+  }
   @media (min-width: 640px) {
     .wrap { padding: 24px 24px 40px; }
     .banner { padding: 32px 36px; }
