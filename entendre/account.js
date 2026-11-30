@@ -53,17 +53,22 @@
 
   function signOut() { return init() ? auth.signOut() : Promise.resolve(); }
 
-  // Saves one daily score for the signed-in user. Resolves true when saved, false otherwise.
+  // Saves one daily score for the signed-in user. Resolves with { ok, message } so the results card can say what happened.
   function saveDailyScore(date, a, b, score) {
+    if (!init()) return Promise.resolve({ ok: false, message: 'Account saving isn’t set up on this device.' });
     var u = current();
-    if (!u || !init()) return Promise.resolve(false);
+    if (!u) return Promise.resolve({ ok: false, message: 'Sign in on the homepage to save this score to your account.' });
     var stamp = root.firebase.database.ServerValue.TIMESTAMP;
     var ref = db.ref('scores/' + u.uid + '/' + date);
     // The first finished daily on the account counts. Later plays on other devices do not replace it.
     return ref.once('value').then(function (snap) {
-      if (snap.exists()) return false;
-      return ref.set({ score: score, a: a, b: b, at: stamp }).then(function () { return true; });
-    }).catch(function () { return false; });
+      if (snap.exists()) return { ok: false, message: 'Your account already has a score for today.' };
+      return ref.set({ score: score, a: a, b: b, at: stamp }).then(function () {
+        return { ok: true, message: 'Saved to your account.' };
+      });
+    }).catch(function (e) {
+      return { ok: false, message: 'Couldn’t save to your account' + (e && e.code ? ' (' + e.code + ')' : '') + '.' };
+    });
   }
 
   // Resolves with { 'YYYY-MM-DD': score } for the signed-in user, or null if nobody is signed in or the read fails.

@@ -190,11 +190,19 @@
     if (!isDaily) { box.hidden = true; $('beatLine').textContent = ''; if (root.postScore) root.postScore(roundDate, puzzle.categoryA.term, puzzle.categoryB.term, total, roundMode, roomCode); return; }
     box.hidden = false;
     $('beatLine').textContent = 'checking today’s scores…';
+    var saveNote = $('saveNote');
+    if (root.EntendreAccount) {
+      saveNote.textContent = 'Saving to your account…';
+      root.EntendreAccount.saveDailyScore(roundDate, puzzle.categoryA.term, puzzle.categoryB.term, total)
+        .then(function (r) { saveNote.textContent = r.message; });
+    } else {
+      saveNote.textContent = 'Account saving isn’t loaded on this page.';
+    }
     var date = roundDate, a = puzzle.categoryA.term, b = puzzle.categoryB.term;
     var read = root.scoreStats ? root.scoreStats(date, a, b, total) : Promise.resolve(null);
     return read
       .then(function (s) { try { drawCurve(s, total); } catch (e) { drawCurve(null, total); } })
-      .then(function () { if (root.postScore) root.postScore(date, a, b, total, 'daily'); markPlayed(date, total); if (root.EntendreAccount) root.EntendreAccount.saveDailyScore(date, a, b, total); });
+      .then(function () { if (root.postScore) root.postScore(date, a, b, total, 'daily'); markPlayed(date, total); });
   }
 
   // Remembers each finished daily date so the homepage can show the streak.
