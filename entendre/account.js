@@ -56,8 +56,16 @@
   // Saves one daily score for the signed-in user. Resolves with { ok, message } so the results card can say what happened.
   function saveDailyScore(date, a, b, score) {
     if (!init()) return Promise.resolve({ ok: false, message: 'Account saving isn’t set up on this device.' });
-    var u = current();
-    if (!u) return Promise.resolve({ ok: false, message: 'Sign in on the homepage to save this score to your account.' });
+    // Wait for Firebase to finish restoring the saved sign-in before deciding.
+    return ready().then(function () { return saveOnce(date, a, b, score); });
+  }
+
+  function saveOnce(date, a, b, score) {
+    var raw = auth.currentUser;
+    if (root.console && console.info) console.info('[Entendre account]', { signedIn: !!raw, anonymous: !!(raw && raw.isAnonymous), uid: raw ? raw.uid : null, providers: raw ? (raw.providerData || []).map(function (p) { return p.providerId; }) : [] });
+    if (!raw) return Promise.resolve({ ok: false, message: 'This page doesn’t see your Google sign-in. Reload the page, then play again.' });
+    if (raw.isAnonymous) return Promise.resolve({ ok: false, message: 'This page is using a guest session, not your Google account.' });
+    var u = raw;
     var stamp = root.firebase.database.ServerValue.TIMESTAMP;
     var ref = db.ref('scores/' + u.uid + '/' + date);
     // The first finished daily on the account counts. Later plays on other devices do not replace it.
