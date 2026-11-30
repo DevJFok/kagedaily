@@ -190,14 +190,18 @@
     if (!isDaily) { box.hidden = true; $('beatLine').textContent = ''; if (root.postScore) root.postScore(roundDate, puzzle.categoryA.term, puzzle.categoryB.term, total, roundMode, roomCode); return; }
     box.hidden = false;
     $('beatLine').textContent = 'checking today’s scores…';
+    // Saves to the account first, and never stops the results card if the page has no save note.
     var saveNote = $('saveNote');
-    if (root.EntendreAccount) {
-      saveNote.textContent = 'Saving to your account…';
-      root.EntendreAccount.saveDailyScore(roundDate, puzzle.categoryA.term, puzzle.categoryB.term, total)
-        .then(function (r) { saveNote.textContent = r.message; });
-    } else {
-      saveNote.textContent = 'Account saving isn’t loaded on this page.';
-    }
+    var setNote = function (text) { if (saveNote) saveNote.textContent = text; };
+    try {
+      if (root.EntendreAccount) {
+        setNote('Saving to your account…');
+        root.EntendreAccount.saveDailyScore(roundDate, puzzle.categoryA.term, puzzle.categoryB.term, total)
+          .then(function (r) { setNote(r.message); }, function () { setNote('Couldn’t save to your account.'); });
+      } else {
+        setNote('Account saving isn’t loaded on this page.');
+      }
+    } catch (err) { setNote('Couldn’t save to your account.'); }
     var date = roundDate, a = puzzle.categoryA.term, b = puzzle.categoryB.term;
     var read = root.scoreStats ? root.scoreStats(date, a, b, total) : Promise.resolve(null);
     return read
