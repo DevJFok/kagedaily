@@ -192,14 +192,20 @@
     var read = root.scoreStats ? root.scoreStats(date, a, b, total) : Promise.resolve(null);
     return read
       .then(function (s) { try { drawCurve(s, total); } catch (e) { drawCurve(null, total); } })
-      .then(function () { if (root.postScore) root.postScore(date, a, b, total, 'daily'); markPlayed(date); });
+      .then(function () { if (root.postScore) root.postScore(date, a, b, total, 'daily'); markPlayed(date, total); if (root.EntendreAccount) root.EntendreAccount.saveDailyScore(date, a, b, total); });
   }
 
   // Remembers each finished daily date so the homepage can show the streak.
-  function markPlayed(date) {
+  // Also keeps this browser's score for that date, so the homepage can show it under the day.
+  function markPlayed(date, score) {
     try {
       var list = JSON.parse(localStorage.getItem('entendre_played') || '[]');
       if (list.indexOf(date) < 0) { list.push(date); localStorage.setItem('entendre_played', JSON.stringify(list.slice(-60))); }
+      var scores = JSON.parse(localStorage.getItem('entendre_scores') || '{}');
+      scores[date] = score;
+      var keys = Object.keys(scores).sort().slice(-60), kept = {};
+      keys.forEach(function (k) { kept[k] = scores[k]; });
+      localStorage.setItem('entendre_scores', JSON.stringify(kept));
     } catch (e) { /* private mode */ }
   }
 

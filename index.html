@@ -22,11 +22,15 @@
   html, body { margin: 0; background: var(--bg); color: var(--cream); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   a { color: inherit; }
   .wrap { max-width: 960px; margin: 0 auto; padding: 16px 16px 32px; }
-  .top { display: flex; justify-content: space-between; align-items: center; padding: 8px 0 16px; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0 16px; flex-wrap: wrap; }
   .logo { font-size: 18px; font-weight: 500; letter-spacing: 0.5px; margin: 0; }
-  .nav { font-size: 14px; color: var(--muted); display: flex; gap: 16px; }
-  .nav a { text-decoration: none; }
-  .nav a:hover, .nav a:focus-visible { color: var(--cream); }
+  .top-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+  .top-right a { text-decoration: none; }
+  .top-right a:hover, .top-right a:focus-visible { color: var(--cream); }
+  .auth { min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--muted); background: transparent; color: var(--cream); font: inherit; font-size: 14px; cursor: pointer; }
+  .auth:hover, .auth:focus-visible { border-color: var(--cream); outline: none; }
+  .auth-status { font-size: 13px; color: var(--muted); }
+  .auth-error { font-size: 13px; color: var(--accent-text); }
   .banner { border-radius: 12px; padding: 20px 18px; background: var(--accent); color: var(--cream); }
   .kicker { font-size: 12px; color: var(--cream); opacity: 0.85; margin: 0 0 4px; }
   .name { font-size: 30px; font-weight: 500; margin: 0 0 4px; }
@@ -44,6 +48,7 @@
   .dot { width: 100%; max-width: 36px; aspect-ratio: 1 / 1; margin: 0 auto 6px; border-radius: 50%; border: 0.5px solid var(--line); background: var(--bg); }
   .dot.done { background: var(--done); border-color: var(--done); }
   .dot.today { border: 2px solid var(--accent-text); }
+  .score { min-height: 18px; margin-top: 4px; font-size: 13px; font-weight: 500; color: var(--cream); font-variant-numeric: tabular-nums; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .section-title { font-size: 15px; font-weight: 500; margin: 24px 0 10px; }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -60,6 +65,7 @@
     .grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .streak { padding: 18px 20px; }
     .dot { max-width: 44px; }
+    .score { font-size: 14px; }
   }
   @media (min-width: 900px) {
     .grid { grid-template-columns: repeat(6, 1fr); }
@@ -70,11 +76,14 @@
 <div class="wrap">
   <header class="top">
     <p class="logo">Kage Daily</p>
-    <nav class="nav" aria-label="Site">
+    <div class="top-right">
+      <span class="auth-status" id="auth-status"></span>
+      <button type="button" class="auth" id="auth-btn" hidden>Sign in with Google</button>
       <a href="about.html">About</a>
       <a href="privacy.html">Privacy</a>
-    </nav>
+    </div>
   </header>
+  <p class="auth-error" id="auth-error" role="status" hidden></p>
 
   <main>
     <section class="banner" aria-labelledby="today-title">
@@ -110,10 +119,21 @@
     <a href="mailto:hello@kagedaily.com">Contact</a>
   </footer>
 </div>
+<script src="entendre/firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="entendre/account.js"></script>
 <script>
   (function () {
     var TZ = 'America/New_York';
     var PLAYED_KEY = 'entendre_played';
+    var SCORES_KEY = 'entendre_scores';
+    var remote = null; // scores from the signed-in account; null until loaded or when signed out
+    var acct = window.EntendreAccount;
+    var authBtn = document.getElementById('auth-btn');
+    var authStatus = document.getElementById('auth-status');
+    var authError = document.getElementById('auth-error');
 
     function nyDateString(d) {
       return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
@@ -129,27 +149,49 @@
       return new Date(dateStr + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'narrow', timeZone: 'UTC' });
     }
 
+    function readJson(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); } catch (e) { return fallback; }
+    }
+
+    function signedIn() { return !!(acct && acct.current()); }
+
+    // Signed-in players see their account scores. Guests see the scores kept in this browser.
+    function scoresForView() {
+      if (signedIn()) return remote || {};
+      return readJson(SCORES_KEY, {});
+    }
+
     function playedDates() {
-      try { return JSON.parse(localStorage.getItem(PLAYED_KEY) || '[]'); } catch (e) { return []; }
+      var list = readJson(PLAYED_KEY, []);
+      if (signedIn() && remote) Object.keys(remote).forEach(function (d) { if (list.indexOf(d) < 0) list.push(d); });
+      return list;
     }
 
     function renderWeek() {
       var today = nyDateString(new Date());
       var played = playedDates();
+      var scores = scoresForView();
       var days = document.getElementById('days');
       days.innerHTML = '';
       for (var i = 6; i >= 0; i--) {
         var ds = shiftDate(today, -i);
+        var isPlayed = played.indexOf(ds) >= 0;
+        var has = typeof scores[ds] === 'number';
         var cell = document.createElement('div');
         cell.className = 'day';
         var dot = document.createElement('div');
-        dot.className = 'dot' + (played.indexOf(ds) >= 0 ? ' done' : '') + (i === 0 ? ' today' : '');
+        dot.className = 'dot' + (isPlayed ? ' done' : '') + (i === 0 ? ' today' : '');
         dot.setAttribute('aria-hidden', 'true');
         cell.appendChild(dot);
         cell.appendChild(document.createTextNode(weekdayLetter(ds)));
+        var score = document.createElement('div');
+        score.className = 'score';
+        score.textContent = has ? String(scores[ds]) : '';
+        score.setAttribute('aria-hidden', 'true');
+        cell.appendChild(score);
         var label = document.createElement('span');
         label.className = 'sr-only';
-        label.textContent = (played.indexOf(ds) >= 0 ? ' played' : ' not played');
+        label.textContent = isPlayed ? (has ? ' played, score ' + scores[ds] : ' played') : ' not played';
         cell.appendChild(label);
         days.appendChild(cell);
       }
@@ -160,6 +202,34 @@
       for (var j = start; played.indexOf(shiftDate(today, -j)) >= 0; j++) streak++;
       document.getElementById('streak-count').textContent = streak > 0 ? streak + '-day streak' : 'Play today to start a streak';
     }
+
+    function renderAuth() {
+      var user = acct && acct.current();
+      if (!user) {
+        authStatus.textContent = 'Playing as a guest';
+        authBtn.textContent = 'Sign in with Google';
+      } else {
+        var first = (user.displayName || '').split(' ')[0] || 'player';
+        authStatus.textContent = 'Signed in as ' + first;
+        authBtn.textContent = 'Sign out';
+      }
+    }
+
+    // Runs on every sign-in change. Reloads the account's scores when someone is signed in.
+    function refresh() {
+      remote = null;
+      renderAuth();
+      renderWeek();
+      if (signedIn()) acct.loadScores().then(function (s) { remote = s; renderWeek(); });
+    }
+
+    function showError(msg) { authError.textContent = msg; authError.hidden = !msg; }
+
+    authBtn.addEventListener('click', function () {
+      showError('');
+      var pending = signedIn() ? acct.signOut() : acct.signIn();
+      pending.catch(function () { showError('Couldn’t sign in. Try again.'); });
+    });
 
     function secondsUntilMidnightNY() {
       var parts = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
@@ -177,6 +247,12 @@
       document.getElementById('countdown').textContent = pad(h) + ':' + pad(m) + ':' + pad(sec);
     }
 
+    // Sign-in needs Firebase. If it can't start, the page still works as a guest.
+    if (acct && acct.init()) {
+      authBtn.hidden = false;
+      acct.onChange(refresh);
+    }
+    renderAuth();
     renderWeek();
     tick();
     setInterval(tick, 1000);

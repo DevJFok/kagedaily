@@ -30,10 +30,12 @@
     if (connecting) return connecting;
     connecting = new Promise(function (resolve, reject) {
       if (!enabled()) { reject(new Error('Private rooms are not set up yet.')); return; }
-      if (!root.firebase.apps.length) root.firebase.initializeApp(cfg());
+      root.EntendreAccount.init();
       db = root.firebase.database();
       db.ref('.info/serverTimeOffset').on('value', function (s) { offset = s.val() || 0; });
-      root.firebase.auth().signInAnonymously().then(function (c) { uid = c.user.uid; resolve(); }, reject);
+      root.EntendreAccount.ready().then(function (user) {
+        return user || root.firebase.auth().signInAnonymously().then(function (c) { return c.user; });
+      }).then(function (user) { uid = user.uid; resolve(); }, reject);
     });
     return connecting;
   }
