@@ -23,7 +23,7 @@
       "$uid": {
         ".read": "auth != null && auth.uid === $uid",
         "$date": {
-          ".write": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider === 'google.com'",
+          ".write": "auth != null && auth.uid === $uid && auth.token.firebase.sign_in_provider === 'google.com' && !data.exists()",
           ".validate": "newData.hasChildren(['score']) && newData.child('score').isNumber() && newData.child('score').val() >= 0"
         }
       }

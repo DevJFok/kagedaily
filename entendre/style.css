@@ -116,3 +116,10 @@ html,body{margin:0;height:100%;overflow-x:hidden;background:var(--purple) url("d
 
 /* Ad slots: hidden until AdSense is configured (see ads.js). */
 .ad { margin-top: 12px; text-align: center; }
+
+/* Back to Kage Daily. Hidden on the game screen while a round is in progress. */
+.home-row{display:flex;justify-content:flex-end;min-height:28px}
+.home-link{display:inline-block;font-size:14px;color:var(--ink);text-decoration:none;padding:4px 10px;border:1px solid var(--ink);border-radius:8px;opacity:.9}
+.home-link:hover,.home-link:focus-visible{opacity:1;outline:none;text-decoration:underline}
+.card > .home-link{position:absolute;top:10px;right:44px}
+.in-round .home-row{visibility:hidden}

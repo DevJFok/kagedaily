@@ -163,6 +163,7 @@
   $('enter').addEventListener('click', onSubmit);
 
   function endGame() {
+    document.body.classList.remove('in-round');
     over = true;
     input.disabled = true; $('enter').disabled = true;
     if (root.ReviewQueue) root.ReviewQueue.flush();
@@ -268,6 +269,7 @@
   // opts.roomCode marks a private room round, which is reported to the room and not to the daily curve.
   function startRound(p, mode, date, opts) {
     opts = opts || {};
+    document.body.classList.add('in-round');
     clearInterval(iv);
     puzzle = p;
     roundDate = date || localDateString(new Date());
