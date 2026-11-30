@@ -2,19 +2,182 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-adsense-account" content="ca-pub-2041369033795929">
-<title>Kage Daily: word games</title>
-<meta name="description" content="Kage Daily is a home for small daily word games.">
+<title>Kage Daily: daily word games</title>
+<meta name="description" content="Kage Daily is a home for small daily word games. Play today's Entendre, keep your streak, and share your score.">
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --panel: #1a1a1a;
+    --accent: #b3121b;
+    --accent-text: #e8a0a4;
+    --cream: #f2e6d0;
+    --muted: #a89f8c;
+    --line: #2e2e2e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--cream); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 16px 16px 32px; }
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 8px 0 16px; }
+  .logo { font-size: 18px; font-weight: 500; letter-spacing: 0.5px; margin: 0; }
+  .nav { font-size: 14px; color: var(--muted); display: flex; gap: 16px; }
+  .nav a { text-decoration: none; }
+  .nav a:hover, .nav a:focus-visible { color: var(--cream); }
+  .banner { border-radius: 12px; padding: 20px 18px; background: var(--accent); color: var(--cream); }
+  .kicker { font-size: 12px; color: var(--cream); opacity: 0.85; margin: 0 0 4px; }
+  .name { font-size: 30px; font-weight: 500; margin: 0 0 4px; }
+  .desc { font-size: 15px; margin: 0 0 16px; }
+  .play { display: inline-block; min-height: 44px; line-height: 44px; padding: 0 22px; border-radius: 8px; background: var(--cream); color: var(--accent); font-size: 15px; font-weight: 500; text-decoration: none; }
+  .play:hover, .play:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+  .timer { font-size: 14px; color: var(--cream); margin: 12px 0 0; }
+  .timer strong { font-weight: 500; font-variant-numeric: tabular-nums; }
+  .streak { margin: 16px 0 0; padding: 14px; border-radius: 12px; background: var(--panel); border: 0.5px solid var(--line); }
+  .streak-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+  .streak-head h2 { font-size: 15px; font-weight: 500; margin: 0; }
+  .streak-count { font-size: 14px; color: var(--accent-text); }
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .day { text-align: center; font-size: 12px; color: var(--muted); }
+  .dot { width: 100%; max-width: 36px; aspect-ratio: 1 / 1; margin: 0 auto 6px; border-radius: 50%; border: 0.5px solid var(--line); background: var(--bg); }
+  .dot.done { background: var(--accent); border-color: var(--accent); }
+  .dot.today { border: 2px solid var(--accent-text); }
+  .section-title { font-size: 15px; font-weight: 500; margin: 24px 0 10px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tile { aspect-ratio: 1 / 1; border-radius: 12px; background: var(--panel); border: 0.5px dashed var(--line); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; color: var(--muted); padding: 8px; }
+  .foot { margin-top: 32px; font-size: 13px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
+  .foot a:hover, .foot a:focus-visible { color: var(--cream); }
+
+  @media (min-width: 640px) {
+    .wrap { padding: 24px 24px 40px; }
+    .banner { padding: 32px 36px; }
+    .name { font-size: 44px; }
+    .desc { font-size: 17px; }
+    .play { min-height: 48px; line-height: 48px; padding: 0 28px; font-size: 16px; }
+    .grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .streak { padding: 18px 20px; }
+    .dot { max-width: 44px; }
+  }
+  @media (min-width: 900px) {
+    .grid { grid-template-columns: repeat(6, 1fr); }
+  }
+</style>
 </head>
 <body>
-<main>
-  <h1>Kage Daily</h1>
-  <p>Small daily word games. Play one a day, then share your score with friends.</p>
-  <ul>
-    <li><a href="entendre/">Entendre</a>: list words that fit two categories. Words that fit both score the most.</li>
-  </ul>
-  <p><a href="about.html">About</a> · <a href="privacy.html">Privacy</a></p>
-</main>
+<div class="wrap">
+  <header class="top">
+    <p class="logo">Kage Daily</p>
+    <nav class="nav" aria-label="Site">
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="banner" aria-labelledby="today-title">
+      <p class="kicker">Today's puzzle</p>
+      <h1 class="name" id="today-title">Entendre</h1>
+      <p class="desc">Two categories. Two minutes. Words that fit both score the most.</p>
+      <a class="play" href="entendre/">Play today</a>
+      <p class="timer" id="timer" aria-live="off">Next puzzle in <strong id="countdown">--:--:--</strong></p>
+    </section>
+
+    <section class="streak" aria-labelledby="streak-title">
+      <div class="streak-head">
+        <h2 id="streak-title">Your week</h2>
+        <span class="streak-count" id="streak-count"></span>
+      </div>
+      <div class="days" id="days"></div>
+    </section>
+
+    <h2 class="section-title">More games</h2>
+    <div class="grid" aria-label="Upcoming games">
+      <div class="tile" aria-disabled="true">Coming soon</div>
+      <div class="tile" aria-disabled="true">Coming soon</div>
+      <div class="tile" aria-disabled="true">Coming soon</div>
+      <div class="tile" aria-disabled="true">Coming soon</div>
+      <div class="tile" aria-disabled="true">Coming soon</div>
+      <div class="tile" aria-disabled="true">Coming soon</div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <a href="about.html">About</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="mailto:hello@kagedaily.com">Contact</a>
+  </footer>
+</div>
+<script>
+  (function () {
+    var TZ = 'America/New_York';
+    var PLAYED_KEY = 'entendre_played';
+
+    function nyDateString(d) {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+    }
+
+    function shiftDate(dateStr, days) {
+      var d = new Date(dateStr + 'T12:00:00Z');
+      d.setUTCDate(d.getUTCDate() + days);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function weekdayLetter(dateStr) {
+      return new Date(dateStr + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'narrow', timeZone: 'UTC' });
+    }
+
+    function playedDates() {
+      try { return JSON.parse(localStorage.getItem(PLAYED_KEY) || '[]'); } catch (e) { return []; }
+    }
+
+    function renderWeek() {
+      var today = nyDateString(new Date());
+      var played = playedDates();
+      var days = document.getElementById('days');
+      days.innerHTML = '';
+      for (var i = 6; i >= 0; i--) {
+        var ds = shiftDate(today, -i);
+        var cell = document.createElement('div');
+        cell.className = 'day';
+        var dot = document.createElement('div');
+        dot.className = 'dot' + (played.indexOf(ds) >= 0 ? ' done' : '') + (i === 0 ? ' today' : '');
+        dot.setAttribute('aria-hidden', 'true');
+        cell.appendChild(dot);
+        cell.appendChild(document.createTextNode(weekdayLetter(ds)));
+        var label = document.createElement('span');
+        label.className = 'sr-only';
+        label.textContent = (played.indexOf(ds) >= 0 ? ' played' : ' not played');
+        cell.appendChild(label);
+        days.appendChild(cell);
+      }
+
+      // Streak counts back from today, or from yesterday if today's puzzle isn't played yet.
+      var start = played.indexOf(today) >= 0 ? 0 : 1;
+      var streak = 0;
+      for (var j = start; played.indexOf(shiftDate(today, -j)) >= 0; j++) streak++;
+      document.getElementById('streak-count').textContent = streak > 0 ? streak + '-day streak' : 'Play today to start a streak';
+    }
+
+    function secondsUntilMidnightNY() {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
+        .formatToParts(new Date());
+      var n = {};
+      parts.forEach(function (p) { n[p.type] = parseInt(p.value, 10); });
+      return 86400 - (n.hour * 3600 + n.minute * 60 + n.second);
+    }
+
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+    function tick() {
+      var s = secondsUntilMidnightNY();
+      var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+      document.getElementById('countdown').textContent = pad(h) + ':' + pad(m) + ':' + pad(sec);
+    }
+
+    renderWeek();
+    tick();
+    setInterval(tick, 1000);
+  })();
+</script>
 </body>
 </html>
