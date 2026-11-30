@@ -87,6 +87,7 @@
     t.textContent = type === 'AB' ? 'Entendre' : (type === 'A' ? 'A' : 'B');
     li.appendChild(w); li.appendChild(t);
     list.appendChild(li);
+    list.scrollTop = list.scrollHeight; // keep the newest word in view
     list.scrollTop = list.scrollHeight;
   }
 
