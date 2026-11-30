@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entendre</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game">
+  <header class="top">
+    <div class="score" id="aScore" aria-label="Base points">+ 0</div>
+    <div class="timer" id="timer" aria-live="off">2:00</div>
+    <div class="score mult" id="mult" aria-label="Multiplier">x 1</div>
+  </header>
+  <section class="cats">
+    <div class="cat catA" id="catA">&hellip;</div>
+    <div class="cat catB" id="catB">&hellip;</div>
+  </section>
+  <div class="entendre" id="entendre">Entendre x1</div>
+  <h1 class="heading">List Words</h1>
+  <ul class="words" id="words" aria-live="polite"></ul>
+  <div class="msg" id="msg" role="status"></div>
+  <!-- A div, not a form: iOS shows its up/down/check accessory bar above the keyboard for inputs inside a form. -->
+  <div class="entry" id="form">
+    <input id="input" type="text" placeholder="Type here" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Type a word">
+    <button type="button" id="enter">Enter</button>
+  </div>
+  <button type="button" id="reopen" class="reopen" hidden>Results</button>
+</main>
+<div class="overlay" id="end" hidden>
+  <div class="card">
+    <button type="button" class="close" id="closeEnd" aria-label="Close">&times;</button>
+    <h2>Time's up!</h2>
+    <div class="end-top">
+      <div class="end-left">
+        <div class="final" id="finalTotal">0</div>
+        <div class="label">final score</div>
+      </div>
+      <div class="curve-box" id="curveBox" hidden>
+        <svg id="curve" viewBox="0 0 140 90" role="img" aria-label="Today's score distribution with your score marked"></svg>
+      </div>
+    </div>
+    <div class="beat" id="beatLine"></div>
+    <ul class="break" id="breakdown"></ul>
+    <button type="button" id="share" class="btn yellow">Share results</button>
+    <button type="button" id="endless" class="btn red">Play endless</button>
+    <button type="button" id="privateRoomEnd" class="btn">Private room</button>
+    <button type="button" id="archive" class="btn green">Play archive</button>
+    <div class="ad" id="adEnd" data-slot="results" hidden></div>
+  </div>
+</div>
+<div class="overlay" id="start">
+  <div class="card">
+    <h2>Entendre</h2>
+    <div class="label">pick a game</div>
+    <button type="button" id="playToday" class="btn yellow">Play today</button>
+    <button type="button" id="playArchive" class="btn green">Play archive</button>
+    <button type="button" id="privateRoom" class="btn">Private room</button>
+    <button type="button" id="howToBtn" class="btn">How to play</button>
+    <div class="ad" id="adStart" data-slot="start" hidden></div>
+  </div>
+</div>
+<div class="overlay" id="roomChoice" hidden>
+  <div class="card">
+    <button type="button" class="close" id="roomChoiceClose" aria-label="Close">&times;</button>
+    <h2>Private room</h2>
+    <div class="label">play with up to 4 friends</div>
+    <div class="beat" id="roomNote"></div>
+    <button type="button" id="roomCreate" class="btn yellow">Create room</button>
+    <button type="button" id="roomJoin" class="btn green">Join room</button>
+  </div>
+</div>
+<div class="overlay" id="roomForm" hidden>
+  <div class="card">
+    <button type="button" class="close" id="roomFormClose" aria-label="Back">&times;</button>
+    <h2 id="roomFormTitle">Create room</h2>
+    <input type="text" id="roomName" class="room-input" maxlength="16" placeholder="your nickname" autocomplete="off" aria-label="Your nickname">
+    <input type="text" id="roomCodeInput" class="room-input" inputmode="numeric" maxlength="5" placeholder="5-digit room number" autocomplete="off" aria-label="Room number" hidden>
+    <button type="button" id="roomFormGo" class="btn yellow">Create</button>
+    <div class="msg" id="roomFormErr" role="status"></div>
+  </div>
+</div>
+<div class="overlay" id="lobby" hidden>
+  <div class="card">
+    <h2>Room</h2>
+    <div class="label">room number</div>
+    <div class="room-code" id="lobbyCode">-----</div>
+    <div class="beat" id="lobbyStatus"></div>
+    <ul class="room-players" id="lobbyPlayers"></ul>
+    <button type="button" id="lobbyStart" class="btn yellow" hidden>Start game</button>
+    <button type="button" id="lobbyLeave" class="btn red">Leave room</button>
+  </div>
+</div>
+<div class="overlay" id="roomResults" hidden>
+  <div class="card">
+    <button type="button" class="close" id="roomResultsClose" aria-label="Close">&times;</button>
+    <h2>Room results</h2>
+    <div id="roomMain">
+      <div class="label" id="roomWait"></div>
+      <div class="curve-box" id="roomCurveBox" hidden>
+        <svg id="roomCurve" viewBox="0 0 140 90" role="img" aria-label="Today's daily scores with your room score marked"></svg>
+        <div class="beat" id="roomBeat"></div>
+      </div>
+      <ol class="room-rank" id="roomRank"></ol>
+      <div id="roomMine" hidden>
+        <div class="label">your score breakdown</div>
+        <ul class="break" id="roomBreakdown"></ul>
+      </div>
+      <button type="button" id="roomResultsLeave" class="btn red">Leave room</button>
+    </div>
+    <div id="roomList" hidden>
+      <h3 class="room-list-name" id="roomListName"></h3>
+      <ul class="break" id="roomListBreak"></ul>
+      <ul class="room-words" id="roomListWords"></ul>
+      <button type="button" id="roomListBack" class="btn yellow">Back to results</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="howTo" hidden>
+  <div class="card">
+    <button type="button" class="close" id="howToClose" aria-label="Close">&times;</button>
+    <h2>How to play</h2>
+    <p>List words from category A for a score bonus and category B for a multiplier. Entendres (words that fit both) double your total score.</p>
+    <button type="button" id="howToOk" class="btn yellow">Got it</button>
+  </div>
+</div>
+<div class="overlay" id="giveUp" hidden>
+  <div class="card">
+    <h2>Give up?</h2>
+    <div class="label">your game ends now</div>
+    <button type="button" id="giveUpYes" class="btn red">Yes</button>
+    <button type="button" id="giveUpNo" class="btn green">No</button>
+  </div>
+</div>
+<section id="archivePage" hidden>
+  <header class="archive-head">
+    <h2>Archive</h2>
+    <button type="button" class="archive-close" id="closeArchive" aria-label="Back to results">&times;</button>
+  </header>
+  <ul class="archive-list" id="archiveList"></ul>
+</section>
+<script src="scoring.js"></script>
+<script src="words.js"></script>
+<script src="puzzles.js"></script>
+<script src="remote.js"></script>
+  <script src="review-queue.js"></script>
+  <script src="ads.js"></script>
+  <script src="app.js"></script>
+<script src="share.js"></script>
+<script src="rooms-logic.js"></script>
+<script src="firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="rooms.js"></script>
+</body>
+</html>

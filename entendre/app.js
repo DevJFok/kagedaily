@@ -176,6 +176,7 @@
       li.appendChild(a); li.appendChild(v); ul.appendChild(li);
     });
     $('end').hidden = false; $('reopen').hidden = true; $('giveUp').hidden = true;
+    if (root.EntendreAds) root.EntendreAds.fillSlot($('adEnd'), document);
     showCurve(ScoringRef.total(state));
     if (roomCode && root.EntendreRooms) root.EntendreRooms.finished(ScoringRef.total(state), { b: b, words: wordLog.slice() });
   }
