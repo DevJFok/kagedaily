@@ -33,6 +33,7 @@
 
   // The signed-in Google user, or null. Anonymous sessions do not count.
   function current() {
+    init();
     var u = app && auth.currentUser;
     return u && !u.isAnonymous ? u : null;
   }
