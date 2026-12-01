@@ -72,14 +72,43 @@ function tagLetterLength(ss, dryRun) {
   return summary;
 }
 
+// Fills word_count (column D) and status (column E) for the starts-with and word-length rows, using the counts from this run.
+// Parent rows get the total tagged words. Child rows get their own count.
+function writeCategoryCounts(ss, summary, dryRun) {
+  var sheet = ss.getSheetByName(CATS_SHEET);
+  var last = sheet.getLastRow();
+  var rowOf = {}, parent = '';
+  sheet.getRange(2, 1, last - 1, 3).getValues().forEach(function (r, i) {
+    if (norm(r[0])) parent = norm(r[0]);
+    var key = parent + '|' + norm(r[1]) + '|' + norm(r[2]);
+    if (!(key in rowOf)) rowOf[key] = i + 2;
+  });
+  var current = '', written = 0;
+  letterLengthCategories().forEach(function (r) {
+    if (norm(r[0])) current = norm(r[0]);
+    var child = norm(r[1]);
+    var row = rowOf[current + '|' + child + '|' + norm(r[2])];
+    if (!row) return;
+    var count;
+    if (!child) count = summary.words;
+    else if (current === LETTER_PARENT) count = summary.letters[child.slice(-1)] || 0;
+    else count = summary.lengths[child] || 0;
+    if (!dryRun) sheet.getRange(row, 4, 1, 2).setValues([[count, 'done']]);
+    written++;
+  });
+  return written;
+}
+
 // Anything other than an explicit false is a dry run, so calling this with no argument writes nothing.
 function runLetterLengthBuild(dryRun) {
   var isDry = dryRun !== false;
   var ss = SpreadsheetApp.openById(WORDS_SHEET_ID);
+  var tags = tagLetterLength(ss, isDry);
   var result = {
     dryRun: isDry,
     categoryRowsToAdd: addCategoryRows(ss, isDry),
-    tags: tagLetterLength(ss, isDry)
+    tags: tags,
+    countRowsWritten: writeCategoryCounts(ss, tags, isDry)
   };
   Logger.log(JSON.stringify(result, null, 2));
   return result;
