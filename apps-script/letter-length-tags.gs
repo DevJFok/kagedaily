@@ -11,28 +11,34 @@ var LETTER_PARENT = 'starts with letter', LENGTH_PARENT = 'word length';
 
 function lengthLabel(n) { return n >= 11 ? '11 or more letters' : n + ' letters'; }
 
-// Every row carries its full path (level 1, level 2, level 3), so the tree reader never inherits a parent from the row above.
+// Same layout as the rest of categories_list: the parent is written once in level1, and each child has a blank level1 cell.
+// The tree reader carries the parent down from the row above, so children must sit directly under their parent.
 function letterLengthCategories() {
   var rows = [[LETTER_PARENT, '', '']];
-  'abcdefghijklmnopqrstuvwxyz'.split('').forEach(function (c) { rows.push([LETTER_PARENT, 'starts with ' + c, '']); });
+  'abcdefghijklmnopqrstuvwxyz'.split('').forEach(function (c) { rows.push(['', 'starts with ' + c, '']); });
   rows.push([LENGTH_PARENT, '', '']);
-  for (var n = 2; n <= 10; n++) rows.push([LENGTH_PARENT, lengthLabel(n), '']);
-  rows.push([LENGTH_PARENT, lengthLabel(11), '']);
+  for (var n = 2; n <= 10; n++) rows.push(['', lengthLabel(n), '']);
+  rows.push(['', lengthLabel(11), '']);
   return rows;
 }
 
 // Appends any category row that is not already in categories_list. Returns how many were (or would be) added.
+// Existing rows are matched by their resolved path (parent, child), because child rows have a blank level1 cell.
 function addCategoryRows(ss, dryRun) {
   var sheet = ss.getSheetByName(CATS_SHEET);
   var last = sheet.getLastRow();
   var existing = {};
+  var parent = '';
   if (last > 1) {
     sheet.getRange(2, 1, last - 1, 3).getValues().forEach(function (r) {
-      existing[[norm(r[0]), norm(r[1]), norm(r[2])].join('|')] = true;
+      if (norm(r[0])) parent = norm(r[0]);
+      existing[parent + '|' + norm(r[1]) + '|' + norm(r[2])] = true;
     });
   }
+  var current = '';
   var toAdd = letterLengthCategories().filter(function (r) {
-    return !existing[r.map(norm).join('|')];
+    if (norm(r[0])) current = norm(r[0]);
+    return !existing[current + '|' + norm(r[1]) + '|' + norm(r[2])];
   });
   if (!dryRun && toAdd.length) sheet.getRange(last + 1, 1, toAdd.length, 3).setValues(toAdd);
   return toAdd.length;
