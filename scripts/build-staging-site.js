@@ -1,0 +1,72 @@
+// Builds the staging site into staging-site/. Run from the repo root: node scripts/build-staging-site.js
+// Staging rules: no AdSense, no search indexing, no writes to any production endpoint, reads from staging sheets.
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.resolve(__dirname, '..');
+const OUT = path.join(ROOT, 'staging-site');
+const STAGING_SHEET = '1iazJdPIEY1HSpf_B42T3hM9N1m7B0n2Dw6lwIp4ssPM';
+const STAGING_ARCHIVE = '1VMeVhQK16GwzaQ_x_raqZWczSsoxmfoB-3gqds3Gtzo';
+const PROD_SHEET = '12vHqO51gMYOVlvb9UtITqnml6jExnSM6Vk84YYOdKJY';
+const PROD_ARCHIVE = '1t81EHCzezSIF8Q1jeZd-gbf0b27fS6DhG-0VT88TpLw';
+const BANNER = '<div style="background:#b00020;color:#fff;text-align:center;font:600 13px system-ui;padding:6px">STAGING: not the live site. Test data only.</div>';
+
+function copyDir(src, dest) {
+  fs.mkdirSync(dest, { recursive: true });
+  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    if (entry.name.endsWith('.test.js')) continue;
+    const from = path.join(src, entry.name);
+    const to = path.join(dest, entry.name);
+    if (entry.isDirectory()) copyDir(from, to);
+    else fs.copyFileSync(from, to);
+  }
+}
+
+function edit(file, fn) {
+  const p = path.join(OUT, file);
+  const before = fs.readFileSync(p, 'utf8');
+  const after = fn(before);
+  fs.writeFileSync(p, after);
+  return before !== after;
+}
+
+function htmlStaging(s) {
+  s = s.replace(/<head>/i, '<head>\n  <meta name="robots" content="noindex,nofollow">');
+  s = s.replace(/<body([^>]*)>/i, (m) => m + '\n' + BANNER);
+  s = s.replace(/<script[^>]*src="[^"]*googlesyndication[^"]*"[^>]*><\/script>/gi, '');
+  s = s.replace(/<script src="ads\.js"><\/script>\s*/g, '');
+  return s;
+}
+
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(OUT, { recursive: true });
+for (const f of ['index.html', 'about.html', 'privacy.html', 'CNAME']) {
+  if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
+}
+copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
+copyDir(path.join(ROOT, 'entendre'), path.join(OUT, 'entendre'));
+fs.rmSync(path.join(OUT, 'CNAME'), { force: true }); // staging is not a custom domain build
+
+for (const f of ['index.html', 'about.html', 'privacy.html', 'entendre/index.html']) edit(f, htmlStaging);
+fs.rmSync(path.join(OUT, 'entendre', 'ads.js'), { force: true });
+
+const reviewChanged = edit('entendre/review-queue.js', (s) =>
+  s.replace(/endpoint: 'https:\/\/script\.google\.com[^']*'/, "endpoint: ''"));
+const remoteChanged = edit('entendre/remote.js', (s) =>
+  s.split(PROD_SHEET).join(STAGING_SHEET).split(PROD_ARCHIVE).join(STAGING_ARCHIVE));
+
+// Guard: fail the build if any production identifier survived.
+const leftovers = [];
+(function scan(dir) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) scan(p);
+    else if (/\.(html|js)$/.test(e.name)) {
+      const s = fs.readFileSync(p, 'utf8');
+      if (s.includes(PROD_SHEET) || s.includes(PROD_ARCHIVE) || s.includes('script.google.com/macros/s/AKfycbyi7')) leftovers.push(p);
+    }
+  }
+})(OUT);
+if (leftovers.length) throw new Error('Production identifier left in: ' + leftovers.join(', '));
+
+console.log(JSON.stringify({ built: OUT, reviewEndpointBlanked: reviewChanged, sheetsRepointed: remoteChanged }));
