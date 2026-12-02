@@ -1,23 +1,12 @@
-// Firestore adapter for the score service. Uses the Admin SDK, so it bypasses client rules.
-// Untested until the service account is stored in Secret Manager and the project is deployed.
-let admin = null;
+// Firestore adapter for the score service. Uses the Admin SDK with the function's own identity.
+const admin = require('firebase-admin');
 
-function db() {
-  if (!admin) {
-    admin = require('firebase-admin');
-    if (!admin.apps.length) {
-      const raw = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
-      if (!raw) throw new Error('FIREBASE_SERVICE_ACCOUNT_JSON is not set');
-      admin.initializeApp({ credential: admin.credential.cert(JSON.parse(raw)) });
-    }
-  }
-  return admin.firestore();
-}
+if (!admin.apps.length) admin.initializeApp();
 
 function createFirestoreStore() {
+  const firestore = admin.firestore();
   return {
     async commitIfNew({ ledgerPath, dailyPath, scorePath, scoreDoc, ledgerDoc }) {
-      const firestore = db();
       return firestore.runTransaction(async (tx) => {
         const ledger = await tx.get(firestore.doc(ledgerPath));
         if (ledger.exists) return 'duplicate';
