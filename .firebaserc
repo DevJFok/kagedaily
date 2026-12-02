@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "kagedaily-staging",
+    "staging": "kagedaily-staging"
+  }
+}
