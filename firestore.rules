@@ -1,17 +1,21 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Public reads of word and category data.
-    match /kagedaily/{doc=**} {
+    // Public: approved words and the category tree, read-only.
+    match /kagedaily/words/{word} {
       allow read: if true;
       allow write: if false;
     }
-    // Signed-in players can read their own daily scores. Nobody writes from the client.
+    match /kagedaily/categories/{name} {
+      allow read: if true;
+      allow write: if false;
+    }
+    // Players can read their own daily scores. Nobody writes from the client.
     match /scores/{gameId}/{uid}/{date} {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow write: if false;
     }
-    // Everything else, including request ledgers and stats, is closed to clients.
+    // Everything else is closed to clients: reviews, bans, intake caps, request ledgers, stats.
     match /{document=**} {
       allow read, write: if false;
     }
