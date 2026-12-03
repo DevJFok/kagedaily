@@ -29,6 +29,12 @@ test('a typo in the category keeps the row in review', () => {
   assert.equal(out.keep.length, 1);
 });
 
+test('rejecting a word already in the list does not ban it', () => {
+  const s = { ...state(), words: { apple: { categories: 'fruit', type: 'dictionary' } } };
+  const out = processReviewRows([['apple', '', 'reject', '', '', '']], s);
+  assert.deepEqual(out.ban, []);
+});
+
 test('reject goes to the ban list once', () => {
   const s = state();
   const out = processReviewRows([['spam', '', 'reject', '', '', ''], ['spam', '', 'reject', '', '', '']], s);

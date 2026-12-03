@@ -4,7 +4,7 @@
  * Does nothing until CONFIG.endpoint is set to the deployed Apps Script web app URL. */
 (function (root) {
   'use strict';
-  var CONFIG = { endpoint: '/api/submit-words', scoreEndpoint: '/api/score', statsEndpoint: '/api/stats', archivePost: false, statsEnabled: true, batchSize: 50, dailyCap: 50 };
+  var CONFIG = { endpoint: '/api/submit-words', scoreEndpoint: '/api/score', statsEndpoint: '/api/stats', archivePost: false, statsEnabled: true, batchSize: 50, dailyCap: 200 };
   var DEVICE_KEY = 'entendre_device', SENT_KEY = 'entendre_logged';
 
   function isLoggable(word) { return /^[a-z]+$/.test(word) && word.length >= 2 && word.length <= 30; }

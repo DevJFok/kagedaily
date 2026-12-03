@@ -20,8 +20,11 @@ function createIntakeStore() {
         { merge: true }
       );
     },
-    async isKnownWord(word) {
-      return (await firestore.doc(`kagedaily_words/${word}`).get()).exists;
+    async knownWithCategories(word, cats) {
+      const snap = await firestore.doc(`kagedaily_words/${word}`).get();
+      if (!snap.exists) return false;
+      const have = String(snap.data().categories || '').split(',').map((c) => c.trim().toLowerCase());
+      return cats.split(',').map((c) => c.trim()).filter(Boolean).every((c) => have.includes(c));
     },
     async isBanned(word) {
       return (await firestore.doc(`kagedaily_banned/${word}`).get()).exists;

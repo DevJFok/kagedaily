@@ -54,7 +54,7 @@ for (const f of ['index.html', 'about.html', 'privacy.html', 'entendre/index.htm
 fs.rmSync(path.join(OUT, 'entendre', 'ads.js'), { force: true });
 
 const reviewChanged = edit('entendre/review-queue.js', (s) =>
-  s.replace(/var CONFIG = \{[^}]*\};/, "var CONFIG = { endpoint: '/api/submit-words', scoreEndpoint: '/api/score', statsEndpoint: '/api/stats', archivePost: false, statsEnabled: true, batchSize: 50, dailyCap: 50 };"));
+  s.replace(/var CONFIG = \{[^}]*\};/, "var CONFIG = { endpoint: '/api/submit-words', scoreEndpoint: '/api/score', statsEndpoint: '/api/stats', archivePost: false, statsEnabled: true, batchSize: 50, dailyCap: 200 };"));
 // Staging has no production Firebase project: rooms and sign-in stay off instead of writing to the live database.
 // Staging web app config (public identifiers, no database URL) from infra/firebase-web-staging.json. Blank if absent.
 const stagingWebConfigPath = path.join(ROOT, 'infra', 'firebase-web-staging.json');

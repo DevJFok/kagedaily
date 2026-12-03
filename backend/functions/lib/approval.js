@@ -79,8 +79,11 @@ function processReviewRows(rows, { tree, words, banned }) {
       return;
     }
     if (word && status === 'reject') {
-      if (!banned[word]) ban.push(word);
-      banned[word] = true;
+      // A word already in the list stays there: rejecting one category does not ban it.
+      if (words[word] === undefined && !banned[word]) {
+        ban.push(word);
+        banned[word] = true;
+      }
       return;
     }
     if (word && status === 'approve' && toAdd) {

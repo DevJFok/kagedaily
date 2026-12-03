@@ -5,14 +5,14 @@ const { decideReview } = require('../lib/reviewService');
 
 const now = new Date('2026-12-02T12:00:00Z');
 
-function memIntake({ known = [], banned = [], pending = [] } = {}) {
+function memIntake({ known = {}, banned = [], pending = [] } = {}) {
   const caps = {};
   const reviews = [];
   return {
     reviews, caps,
     async getCap(k, d) { return caps[`${k}_${d}`] || 0; },
     async addCap(k, d, n) { caps[`${k}_${d}`] = (caps[`${k}_${d}`] || 0) + n; },
-    async isKnownWord(w) { return known.includes(w); },
+    async knownWithCategories(w, cats) { return (known[w] || []).length > 0 && cats.split(',').every((c) => known[w].includes(c)); },
     async isBanned(w) { return banned.includes(w); },
     async hasPendingReview(w) { return pending.includes(w); },
     async writeReviews(rows) { reviews.push(...rows); },
@@ -20,7 +20,7 @@ function memIntake({ known = [], banned = [], pending = [] } = {}) {
 }
 
 test('intake adds valid words and skips invalid, known, banned, and pending ones', async () => {
-  const store = memIntake({ known: ['apple'], banned: ['spam'], pending: ['pear'] });
+  const store = memIntake({ known: { apple: ['fruit'] }, banned: ['spam'], pending: ['pear'] });
   const r = await intake(store, {
     deviceKey: 'dev1', date: '2026-12-02', now,
     items: [
@@ -31,23 +31,26 @@ test('intake adds valid words and skips invalid, known, banned, and pending ones
       { word: 'a', categories: 'food' },
       { word: 'x1', categories: 'food' },
       { word: 'bread', categories: '' },
+      { word: 'apple', categories: 'brand' },
     ],
   });
-  assert.equal(r.body.added, 1);
+  assert.equal(r.body.added, 2);
   assert.equal(r.body.skipped, 6);
-  assert.equal(store.reviews[0].word, 'acura');
+  assert.deepEqual(store.reviews.map((x) => x.word), ['acura', 'apple']);
 });
 
 test('a device is capped at the daily limit per UTC day', async () => {
   const store = memIntake();
   const letters = (i) => { let s = ''; let n = i; do { s = String.fromCharCode(97 + (n % 26)) + s; n = Math.floor(n / 26); } while (n > 0); return 'zz' + s; };
-  const items = Array.from({ length: 50 }, (_, i) => ({ word: letters(i), categories: 'food' }));
-  await intake(store, { deviceKey: 'dev1', date: '2026-12-02', items, now });
+  for (let b = 0; b < DAILY_CAP / 50; b++) {
+    const items = Array.from({ length: 50 }, (_, i) => ({ word: letters(b * 50 + i), categories: 'food' }));
+    await intake(store, { deviceKey: 'dev1', date: '2026-12-02', items, now });
+  }
   const again = await intake(store, { deviceKey: 'dev1', date: '2026-12-02', items: [{ word: 'brand', categories: 'brand' }], now });
   assert.equal(again.status, 429);
   const nextDay = await intake(store, { deviceKey: 'dev1', date: '2026-12-03', items: [{ word: 'brand', categories: 'brand' }], now });
   assert.equal(nextDay.body.added, 1);
-  assert.equal(DAILY_CAP, 50);
+  assert.equal(DAILY_CAP, 200);
 });
 
 function memDecision({ review, tree = [], words = {}, banned = {} }) {
