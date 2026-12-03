@@ -4,7 +4,7 @@
  * Does nothing until CONFIG.endpoint is set to the deployed Apps Script web app URL. */
 (function (root) {
   'use strict';
-  var CONFIG = { endpoint: 'https://script.google.com/macros/s/AKfycbyi7vjwKRMYlcCgBXT69zPY4qghXJXrsR2fcCh8IKdSg5eJami5YQOBt4NLf5AiorcaCQ/exec', batchSize: 50, dailyCap: 50 };
+  var CONFIG = { endpoint: 'https://script.google.com/macros/s/AKfycbyi7vjwKRMYlcCgBXT69zPY4qghXJXrsR2fcCh8IKdSg5eJami5YQOBt4NLf5AiorcaCQ/exec', scoreEndpoint: '', archivePost: true, statsEnabled: true, batchSize: 50, dailyCap: 50 };
   var DEVICE_KEY = 'entendre_device', SENT_KEY = 'entendre_logged';
 
   function isLoggable(word) { return /^[a-z]+$/.test(word) && word.length >= 2 && word.length <= 30; }
@@ -82,7 +82,7 @@
   // Browser instance: uses the ban list loaded by remote.js and the device's local storage.
   // Records the day's categories in the archive sheet, once per device per day. The sheet ignores repeat dates too.
   root.postArchive = function (date, a, b) {
-    if (!CONFIG.endpoint || !root.fetch) return;
+    if (!CONFIG.archivePost || !CONFIG.endpoint || !root.fetch) return;
     var storage = root.localStorage;
     try { if (storage.getItem('entendre_archived') === date) return; } catch (e) { /* private mode */ }
     root.fetch(CONFIG.endpoint, {
@@ -98,13 +98,14 @@
   // uid is the signed-in Google account (blank for guests). request_id is made once per call; if this post is ever retried,
   // the same id must be reused so the sheet skips the duplicate.
   root.postScore = function (date, a, b, score, mode, room) {
-    if (!CONFIG.endpoint || !root.fetch) return;
+    var target = CONFIG.scoreEndpoint || CONFIG.endpoint;
+    if (!target || !root.fetch) return;
     var uid = '';
     try {
       var user = root.EntendreAccount && root.EntendreAccount.current ? root.EntendreAccount.current() : null;
       uid = user ? user.uid : '';
     } catch (e) { uid = ''; }
-    root.fetch(CONFIG.endpoint, {
+    root.fetch(target, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ action: 'score', date: date, category_a: a, category_b: b, score: score, mode: mode, room_number: room || '', uid: uid, request_id: newRequestId() }),
@@ -120,7 +121,7 @@
 
   // Reads today's daily-game stats for the results curve. Resolves with {n, mean, sd, beat}, or null if the read fails.
   root.scoreStats = function (date, a, b, score) {
-    if (!CONFIG.endpoint || !root.fetch) return Promise.resolve(null);
+    if (!CONFIG.statsEnabled || !CONFIG.endpoint || !root.fetch) return Promise.resolve(null);
     var q = '?action=stats&date=' + encodeURIComponent(date) + '&a=' + encodeURIComponent(a) +
       '&b=' + encodeURIComponent(b) + '&score=' + encodeURIComponent(score);
     return root.fetch(CONFIG.endpoint + q)

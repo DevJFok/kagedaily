@@ -28,6 +28,20 @@
           "functionId": "archive",
           "region": "us-central1"
         }
+      },
+      {
+        "source": "/api/score",
+        "function": {
+          "functionId": "score",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/submit-words",
+        "function": {
+          "functionId": "submitWord",
+          "region": "us-central1"
+        }
       }
     ]
   }

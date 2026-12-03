@@ -8,6 +8,13 @@ if (!admin.apps.length) admin.initializeApp();
 
 const ALLOWED_ORIGINS = ['https://kagedaily.com', 'https://staging.kagedaily.com'];
 
+// Browser posts send text/plain, so the body may arrive as a raw string rather than parsed JSON.
+function bodyOf(req) {
+  if (req.body && typeof req.body === 'object') return req.body;
+  const raw = req.rawBody ? req.rawBody.toString('utf8') : (typeof req.body === 'string' ? req.body : '');
+  try { return raw ? JSON.parse(raw) : {}; } catch (e) { return {}; }
+}
+
 function cors(req, res) {
   const origin = req.headers.origin;
   if (origin && ALLOWED_ORIGINS.includes(origin)) {
@@ -25,7 +32,7 @@ exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: 10
 
   // TODO before launch: App Check token check and per-IP / per-account rate limit.
   try {
-    const result = await submitScore(createFirestoreStore(), req.body, new Date());
+    const result = await submitScore(createFirestoreStore(), bodyOf(req), new Date());
     return res.status(result.status).json(result.body);
   } catch (err) {
     console.error('score submit failed', err && err.message);
@@ -47,7 +54,7 @@ exports.submitWord = onRequest({ region: 'us-central1', cors: false, maxInstance
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
 
-  const body = req.body || {};
+  const body = bodyOf(req);
   const device = String(body.device || '').slice(0, 100);
   if (!device) return res.status(400).json({ ok: false, error: 'nothing to add' });
   const deviceKey = crypto.createHash('sha256').update(device).digest('hex');

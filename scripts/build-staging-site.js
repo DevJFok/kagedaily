@@ -51,7 +51,10 @@ for (const f of ['index.html', 'about.html', 'privacy.html', 'entendre/index.htm
 fs.rmSync(path.join(OUT, 'entendre', 'ads.js'), { force: true });
 
 const reviewChanged = edit('entendre/review-queue.js', (s) =>
-  s.replace(/endpoint: 'https:\/\/script\.google\.com[^']*'/, "endpoint: ''"));
+  s.replace(/var CONFIG = \{[^}]*\};/, "var CONFIG = { endpoint: '/api/submit-words', scoreEndpoint: '/api/score', archivePost: false, statsEnabled: false, batchSize: 50, dailyCap: 50 };"));
+// Staging has no production Firebase project: rooms and sign-in stay off instead of writing to the live database.
+const firebaseChanged = edit('entendre/firebase-config.js', (s) =>
+  s.replace(/window\.ENTENDRE_FIREBASE = \{[\s\S]*?\};/, 'window.ENTENDRE_FIREBASE = {}; // staging: no production Firebase project'));
 const remoteChanged = edit('entendre/remote.js', (s) =>
   s.split(PROD_SHEET).join(STAGING_SHEET).split(PROD_ARCHIVE).join(STAGING_ARCHIVE)
     .replace("wordsApi: ''", "wordsApi: '/api/words'")
@@ -71,10 +74,11 @@ const leftovers = [];
     if (e.isDirectory()) scan(p);
     else if (/\.(html|js)$/.test(e.name)) {
       const s = fs.readFileSync(p, 'utf8');
-      if (s.includes(PROD_SHEET) || s.includes(PROD_ARCHIVE) || s.includes('script.google.com/macros/s/AKfycbyi7')) leftovers.push(p);
+      if (s.includes(PROD_SHEET) || s.includes(PROD_ARCHIVE) || s.includes('script.google.com/macros/s/AKfycbyi7')
+        || s.includes('entendre-cbf01') || s.includes('AIzaSyBZnIrwXTg7mcRBxwngL3YTa9gRjaBXmfc')) leftovers.push(p);
     }
   }
 })(OUT);
 if (leftovers.length) throw new Error('Production identifier left in: ' + leftovers.join(', '));
 
-console.log(JSON.stringify({ built: OUT, reviewEndpointBlanked: reviewChanged, sheetsRepointed: remoteChanged }));
+console.log(JSON.stringify({ built: OUT, reviewEndpointSet: reviewChanged, firebaseConfigRemoved: firebaseChanged, sheetsRepointed: remoteChanged }));
