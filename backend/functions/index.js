@@ -49,6 +49,7 @@ const { decideReview } = require('./lib/reviewService');
 const { buildWordPayload } = require('./lib/wordPayload');
 const { buildArchivePayload } = require('./lib/archivePayload');
 const { summarize, statsPathFor } = require('./lib/statsService');
+const { normCategory, CATEGORY } = require('./lib/validateScore');
 
 exports.submitWord = onRequest({ region: 'us-central1', cors: false, maxInstances: 10 }, async (req, res) => {
   cors(req, res);
@@ -114,10 +115,10 @@ exports.archive = onRequest({ region: 'us-central1', cors: false, maxInstances: 
 exports.stats = onRequest({ region: 'us-central1', cors: false, maxInstances: 10 }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   const date = String(req.query.date || '');
-  const a = String(req.query.a || '').trim().toLowerCase();
-  const b = String(req.query.b || '').trim().toLowerCase();
+  const a = normCategory(req.query.a);
+  const b = normCategory(req.query.b);
   const score = Math.round(Number(req.query.score));
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^[a-z]+$/.test(a) || !/^[a-z]+$/.test(b) || !Number.isFinite(score) || score < 0 || score > 100000) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !CATEGORY.test(a) || !CATEGORY.test(b) || !Number.isFinite(score) || score < 0 || score > 100000) {
     return res.status(400).json({ ok: false, error: 'bad stats request' });
   }
   try {

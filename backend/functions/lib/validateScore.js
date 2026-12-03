@@ -2,19 +2,25 @@
 // No I/O here, so it can be tested without Firebase or Sheets.
 
 const MODES = ['daily', 'archive', 'endless', 'room'];
-const WORD = /^[a-z]+$/;
+// Category names are lowercase words, separated by single spaces (for example "pizza topping").
+const CATEGORY = /^[a-z]+( [a-z]+)*$/;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 function norm(v) {
   return String(v == null ? '' : v).trim().toLowerCase();
 }
 
+// Lowercase, trimmed, with runs of spaces collapsed to one.
+function normCategory(v) {
+  return norm(v).replace(/\s+/g, ' ');
+}
+
 // Returns { ok: true, value } or { ok: false, error }.
 function validateScore(body) {
   body = body || {};
   const date = String(body.date == null ? '' : body.date).trim();
-  const a = norm(body.category_a);
-  const b = norm(body.category_b);
+  const a = normCategory(body.category_a);
+  const b = normCategory(body.category_b);
   const score = Math.round(Number(body.score));
   const mode = norm(body.mode);
   let room = String(body.room_number == null ? '' : body.room_number).trim();
@@ -23,8 +29,8 @@ function validateScore(body) {
 
   const bad =
     !ISO_DATE.test(date) ||
-    !WORD.test(a) ||
-    !WORD.test(b) ||
+    !CATEGORY.test(a) ||
+    !CATEGORY.test(b) ||
     !Number.isFinite(score) ||
     score < 0 ||
     score > 100000 ||
@@ -43,4 +49,4 @@ function validateScore(body) {
   };
 }
 
-module.exports = { validateScore, MODES };
+module.exports = { validateScore, MODES, normCategory, CATEGORY };
