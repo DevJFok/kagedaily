@@ -4,7 +4,7 @@ Database: `(default)`, location nam5. Written only by the backend (Admin SDK). B
 
 ## Collections
 
-### `kagedaily/words`
+### `kagedaily_words`
 One document per approved word. Document ID: the word, lowercased.
 | Field | Type | Notes |
 |---|---|---|
@@ -16,7 +16,7 @@ One document per approved word. Document ID: the word, lowercased.
 | `approved_at` | timestamp | |
 | `source_request_id` | string or null | Links back to the review submission |
 
-### `kagedaily/categories`
+### `kagedaily_categories`
 One document per category name. Document ID: the category name.
 | Field | Type | Notes |
 |---|---|---|
@@ -57,12 +57,12 @@ Counters for the results curve, so reads don't scan every score. Maintained by t
 Admin allow-list, mirrored into the custom claim `admin: true`. Admin page checks the claim, and the backend enforces it.
 
 ## Rules
-- Clients: read only `kagedaily/words`, `kagedaily/categories`, and their own `scores/...` documents. No client writes.
+- Clients: read only `kagedaily_words`, `kagedaily_categories`, and their own `scores/...` documents. No client writes.
 - The backend is the only writer, using the Admin SDK with a service account stored in Secret Manager.
 - Deny everything else by default.
 
 ## Mapping from Sheets (Phase 4)
-- `word_list` rows -> `kagedaily/words` (one document per word, categories merged).
-- `categories_list` rows -> `kagedaily/categories`.
+- `word_list` rows -> `kagedaily_words` (one document per word, categories merged).
+- `categories_list` rows -> `kagedaily_categories`.
 - `Historical_Scores` rows -> `scores/entendre/...`. Rows with the same `request_id` are written once.
-- `Archive` rows -> a `daily` document in `kagedaily/archive/{date}` with `category_a` and `category_b`.
+- `Archive` rows -> a `daily` document in `kagedaily_archive/{date}` with `category_a` and `category_b`.

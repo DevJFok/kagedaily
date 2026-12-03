@@ -61,7 +61,7 @@ exports.submitWord = onRequest({ region: 'us-central1', cors: false, maxInstance
 });
 
 // Runs when a reviewer sets a review to approve or reject. Writes words and bans, or returns the review.
-exports.onReviewDecided = onDocumentUpdated('kagedaily/reviews/{reviewId}', async (event) => {
+exports.onReviewDecided = onDocumentUpdated('kagedaily_reviews/{reviewId}', async (event) => {
   const after = event.data && event.data.after && event.data.after.data();
   if (!after) return;
   const status = String(after.status || '').toLowerCase();

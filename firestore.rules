@@ -2,11 +2,11 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     // Public: approved words and the category tree, read-only.
-    match /kagedaily/words/{word} {
+    match /kagedaily_words/{word} {
       allow read: if true;
       allow write: if false;
     }
-    match /kagedaily/categories/{name} {
+    match /kagedaily_categories/{name} {
       allow read: if true;
       allow write: if false;
     }
