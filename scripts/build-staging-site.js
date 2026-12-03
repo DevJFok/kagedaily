@@ -51,7 +51,7 @@ for (const f of ['index.html', 'about.html', 'privacy.html', 'entendre/index.htm
 fs.rmSync(path.join(OUT, 'entendre', 'ads.js'), { force: true });
 
 const reviewChanged = edit('entendre/review-queue.js', (s) =>
-  s.replace(/var CONFIG = \{[^}]*\};/, "var CONFIG = { endpoint: '/api/submit-words', scoreEndpoint: '/api/score', archivePost: false, statsEnabled: false, batchSize: 50, dailyCap: 50 };"));
+  s.replace(/var CONFIG = \{[^}]*\};/, "var CONFIG = { endpoint: '/api/submit-words', scoreEndpoint: '/api/score', statsEndpoint: '/api/stats', archivePost: false, statsEnabled: true, batchSize: 50, dailyCap: 50 };"));
 // Staging has no production Firebase project: rooms and sign-in stay off instead of writing to the live database.
 const firebaseChanged = edit('entendre/firebase-config.js', (s) =>
   s.replace(/window\.ENTENDRE_FIREBASE = \{[\s\S]*?\};/, 'window.ENTENDRE_FIREBASE = {}; // staging: no production Firebase project'));

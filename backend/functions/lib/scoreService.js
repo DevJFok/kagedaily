@@ -2,6 +2,7 @@
 // commitIfNew({ ledgerPath, dailyPath, scorePath, scoreDoc, ledgerDoc }), which writes
 // all documents in one transaction and returns 'added' or 'duplicate'.
 const { validateScore } = require('./validateScore');
+const { statsPathFor } = require('./statsService');
 
 const GAMES = ['entendre'];
 
@@ -39,7 +40,8 @@ async function submitScore(store, body, now) {
   };
   const ledgerDoc = { request_id: value.request_id, score_path: p.scorePath, created_at: now };
 
-  const result = await store.commitIfNew({ ...p, scoreDoc, ledgerDoc });
+  const statsPath = value.mode === 'daily' ? statsPathFor(gameId, value.date, value.category_a, value.category_b) : null;
+  const result = await store.commitIfNew({ ...p, scoreDoc, ledgerDoc, statsPath, score: value.score });
   if (result === 'duplicate') return { status: 200, body: { ok: true, added: 0, duplicate: true } };
   return { status: 200, body: { ok: true, added: 1 } };
 }

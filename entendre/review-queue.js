@@ -4,7 +4,7 @@
  * Does nothing until CONFIG.endpoint is set to the deployed Apps Script web app URL. */
 (function (root) {
   'use strict';
-  var CONFIG = { endpoint: 'https://script.google.com/macros/s/AKfycbyi7vjwKRMYlcCgBXT69zPY4qghXJXrsR2fcCh8IKdSg5eJami5YQOBt4NLf5AiorcaCQ/exec', scoreEndpoint: '', archivePost: true, statsEnabled: true, batchSize: 50, dailyCap: 50 };
+  var CONFIG = { endpoint: 'https://script.google.com/macros/s/AKfycbyi7vjwKRMYlcCgBXT69zPY4qghXJXrsR2fcCh8IKdSg5eJami5YQOBt4NLf5AiorcaCQ/exec', scoreEndpoint: '', statsEndpoint: '', archivePost: true, statsEnabled: true, batchSize: 50, dailyCap: 50 };
   var DEVICE_KEY = 'entendre_device', SENT_KEY = 'entendre_logged';
 
   function isLoggable(word) { return /^[a-z]+$/.test(word) && word.length >= 2 && word.length <= 30; }
@@ -121,10 +121,10 @@
 
   // Reads today's daily-game stats for the results curve. Resolves with {n, mean, sd, beat}, or null if the read fails.
   root.scoreStats = function (date, a, b, score) {
-    if (!CONFIG.statsEnabled || !CONFIG.endpoint || !root.fetch) return Promise.resolve(null);
+    if (!CONFIG.statsEnabled || !(CONFIG.statsEndpoint || CONFIG.endpoint) || !root.fetch) return Promise.resolve(null);
     var q = '?action=stats&date=' + encodeURIComponent(date) + '&a=' + encodeURIComponent(a) +
       '&b=' + encodeURIComponent(b) + '&score=' + encodeURIComponent(score);
-    return root.fetch(CONFIG.endpoint + q)
+    return root.fetch((CONFIG.statsEndpoint || CONFIG.endpoint) + q)
       .then(function (r) { return r.json(); })
       .then(function (j) { return j && j.ok ? j : null; }, function () { return null; });
   };
