@@ -67,8 +67,14 @@ async function main() {
     ref: db.doc(`kagedaily_words/${w.word}`), data: { ...w, approved_at: new Date(), source_request_id: null },
   }));
 
+  // Ban list: one word per row. These block words in intake and approval.
+  const bans = readRows(wb, 'ban_list').map((r) => r.word.toLowerCase()).filter(Boolean);
+  const banCount = await commitAll(db, [...new Set(bans)], (w) => ({
+    ref: db.doc(`kagedaily_banned/${w}`), data: { word: w, banned_at: new Date() },
+  }));
+
   console.log(JSON.stringify({ project: PROJECT_ID, categories: catCount, words: wordCount,
-    skipped_not_approved: all.length - approved.length }));
+    skipped_not_approved: all.length - approved.length, banned: banCount }));
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

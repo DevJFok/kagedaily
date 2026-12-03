@@ -39,6 +39,7 @@ const { onDocumentUpdated } = require('firebase-functions/v2/firestore');
 const { intake } = require('./lib/intake');
 const { createIntakeStore, createDecisionStore } = require('./lib/reviewStore');
 const { decideReview } = require('./lib/reviewService');
+const { buildWordPayload } = require('./lib/wordPayload');
 
 exports.submitWord = onRequest({ region: 'us-central1', cors: false, maxInstances: 10 }, async (req, res) => {
   cors(req, res);
@@ -67,4 +68,22 @@ exports.onReviewDecided = onDocumentUpdated('kagedaily_reviews/{reviewId}', asyn
   const status = String(after.status || '').toLowerCase();
   if (status !== 'approve' && status !== 'reject') return;
   await decideReview(createDecisionStore(), event.params.reviewId, new Date());
+});
+
+// Word list for the game. Served through Hosting at /api/words, so browsers get one cached response
+// instead of reading every word from Firestore. Cache lifetime is one hour: approvals show up within that.
+exports.words = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+  if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  try {
+    const db = admin.firestore();
+    const [wordsSnap, bannedSnap] = await Promise.all([
+      db.collection('kagedaily_words').get(),
+      db.collection('kagedaily_banned').get(),
+    ]);
+    res.set('Cache-Control', 'public, max-age=3600');
+    return res.json(buildWordPayload(wordsSnap.docs.map((d) => d.data()), bannedSnap.docs.map((d) => d.data())));
+  } catch (err) {
+    console.error('words read failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
 });

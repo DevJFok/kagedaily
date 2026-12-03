@@ -53,7 +53,11 @@ fs.rmSync(path.join(OUT, 'entendre', 'ads.js'), { force: true });
 const reviewChanged = edit('entendre/review-queue.js', (s) =>
   s.replace(/endpoint: 'https:\/\/script\.google\.com[^']*'/, "endpoint: ''"));
 const remoteChanged = edit('entendre/remote.js', (s) =>
-  s.split(PROD_SHEET).join(STAGING_SHEET).split(PROD_ARCHIVE).join(STAGING_ARCHIVE));
+  s.split(PROD_SHEET).join(STAGING_SHEET).split(PROD_ARCHIVE).join(STAGING_ARCHIVE)
+    .replace("wordsApi: ''", "wordsApi: '/api/words'"));
+if (!fs.readFileSync(path.join(OUT, 'entendre', 'remote.js'), 'utf8').includes("wordsApi: '/api/words'")) {
+  throw new Error('staging build did not set wordsApi');
+}
 
 // Guard: fail the build if any production identifier survived.
 const leftovers = [];

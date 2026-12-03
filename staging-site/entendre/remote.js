@@ -5,7 +5,8 @@
   'use strict';
   // One spreadsheet holds both the word list and the ban list, as separate tabs.
   // The archive is a separate sheet: one row per daily game (date, category_a, category_b).
-  var CONFIG = { sheetId: '1iazJdPIEY1HSpf_B42T3hM9N1m7B0n2Dw6lwIp4ssPM', archiveSheetId: '1VMeVhQK16GwzaQ_x_raqZWczSsoxmfoB-3gqds3Gtzo' };
+  var CONFIG = { sheetId: '1iazJdPIEY1HSpf_B42T3hM9N1m7B0n2Dw6lwIp4ssPM', archiveSheetId: '1VMeVhQK16GwzaQ_x_raqZWczSsoxmfoB-3gqds3Gtzo', wordsApi: '/api/words' };
+  // wordsApi, when set, returns {wordRows, blockRows} from Firestore and replaces the two word/ban sheet reads.
 
   function archiveUrl() { return 'https://docs.google.com/spreadsheets/d/' + CONFIG.archiveSheetId + '/gviz/tq?tqx=out:csv&sheet=Archive'; }
 
@@ -120,10 +121,16 @@
 
   async function load() {
     try {
-      var responses = await Promise.all([fetch(csvUrl('word_list')), fetch(csvUrl('ban_list'))]);
-      if (!responses[0].ok || !responses[1].ok) throw new Error('sheet not readable');
-      var texts = await Promise.all([responses[0].text(), responses[1].text()]);
-      buildLists(parseCsv(texts[0]), parseCsv(texts[1]));
+      if (CONFIG.wordsApi) {
+        var payload = await (await fetch(CONFIG.wordsApi)).json();
+        if (!payload || !payload.wordRows || !payload.blockRows) throw new Error('words api returned no lists');
+        buildLists(payload.wordRows, payload.blockRows);
+      } else {
+        var responses = await Promise.all([fetch(csvUrl('word_list')), fetch(csvUrl('ban_list'))]);
+        if (!responses[0].ok || !responses[1].ok) throw new Error('sheet not readable');
+        var texts = await Promise.all([responses[0].text(), responses[1].text()]);
+        buildLists(parseCsv(texts[0]), parseCsv(texts[1]));
+      }
       remote.loaded = true;
     } catch (err) {
       remote.error = String(err && err.message || err); // offline or sheet not shared: use bundled data
