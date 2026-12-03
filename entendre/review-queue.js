@@ -100,16 +100,16 @@
   root.postScore = function (date, a, b, score, mode, room) {
     var target = CONFIG.scoreEndpoint || CONFIG.endpoint;
     if (!target || !root.fetch) return;
-    var uid = '';
-    try {
-      var user = root.EntendreAccount && root.EntendreAccount.current ? root.EntendreAccount.current() : null;
-      uid = user ? user.uid : '';
-    } catch (e) { uid = ''; }
-    root.fetch(target, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'score', date: date, category_a: a, category_b: b, score: score, mode: mode, room_number: room || '', uid: uid, request_id: newRequestId() }),
-      keepalive: true
+    var user = null;
+    try { user = root.EntendreAccount && root.EntendreAccount.current ? root.EntendreAccount.current() : null; } catch (e) { user = null; }
+    var uid = user ? user.uid : '';
+    var body = JSON.stringify({ action: 'score', date: date, category_a: a, category_b: b, score: score, mode: mode, room_number: room || '', uid: uid, request_id: newRequestId() });
+    // Staging score API: a signed-in player sends their ID token; the server checks it. Production (Apps Script) is unchanged.
+    var tokenReady = (CONFIG.scoreEndpoint && user && user.getIdToken) ? user.getIdToken().catch(function () { return ''; }) : Promise.resolve('');
+    tokenReady.then(function (token) {
+      var headers = { 'Content-Type': 'text/plain;charset=utf-8' };
+      if (token) headers.Authorization = 'Bearer ' + token;
+      return root.fetch(target, { method: 'POST', headers: headers, body: body, keepalive: true });
     }).catch(function () {});
   };
 

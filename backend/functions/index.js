@@ -25,6 +25,17 @@ function cors(req, res) {
   res.set('Access-Control-Allow-Headers', 'Content-Type');
 }
 
+// A signed-in score must come with a Firebase ID token. The uid is taken from the token, never from the body.
+async function verifiedUid(req) {
+  const m = /^Bearer (.+)$/.exec(req.get('Authorization') || '');
+  if (!m) return null;
+  try {
+    return (await admin.auth().verifyIdToken(m[1])).uid;
+  } catch (e) {
+    return null;
+  }
+}
+
 exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: 10 }, async (req, res) => {
   cors(req, res);
   if (req.method === 'OPTIONS') return res.status(204).end();
@@ -32,7 +43,13 @@ exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: 10
 
   // TODO before launch: App Check token check and per-IP / per-account rate limit.
   try {
-    const result = await submitScore(createFirestoreStore(), bodyOf(req), new Date());
+    const body = bodyOf(req);
+    if (body.uid) {
+      const uid = await verifiedUid(req);
+      if (!uid) return res.status(401).json({ ok: false, error: 'sign-in token required' });
+      body.uid = uid;
+    }
+    const result = await submitScore(createFirestoreStore(), body, new Date());
     return res.status(result.status).json(result.body);
   } catch (err) {
     console.error('score submit failed', err && err.message);
