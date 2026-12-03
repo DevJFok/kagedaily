@@ -45,6 +45,9 @@ for (const f of ['index.html', 'about.html', 'privacy.html', 'CNAME']) {
 }
 copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
 copyDir(path.join(ROOT, 'entendre'), path.join(OUT, 'entendre'));
+// Staging-only review page for admins. It is not part of production and is marked noindex in its own source.
+fs.mkdirSync(path.join(OUT, 'admin'), { recursive: true });
+fs.copyFileSync(path.join(ROOT, 'staging-admin', 'index.html'), path.join(OUT, 'admin', 'index.html'));
 fs.rmSync(path.join(OUT, 'CNAME'), { force: true }); // staging is not a custom domain build
 
 for (const f of ['index.html', 'about.html', 'privacy.html', 'entendre/index.html']) edit(f, htmlStaging);

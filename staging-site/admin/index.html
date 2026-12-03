@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Entendre review (staging)</title>
+<style>
+  body { font: 15px system-ui, sans-serif; margin: 24px; background: #fafafa; color: #222; }
+  h1 { font-size: 20px; margin: 0 0 12px; }
+  .banner { background: #b00020; color: #fff; padding: 6px 10px; border-radius: 4px; margin-bottom: 16px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; }
+  th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
+  input { width: 100%; box-sizing: border-box; padding: 4px; }
+  button { margin-right: 6px; padding: 6px 12px; }
+  .msg { margin: 12px 0; min-height: 1.2em; }
+  .flag { color: #b00020; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="banner">STAGING review page. Test data only.</div>
+<h1>Pending word reviews</h1>
+<button id="signin" type="button" hidden>Sign in with Google</button>
+<button id="signout" type="button" hidden>Sign out</button>
+<div id="who"></div>
+<div class="msg" id="msg"></div>
+<table id="list" hidden>
+  <thead><tr><th>Word</th><th>Player's categories</th><th>Categories to approve</th><th>Plural</th><th>Singular</th><th></th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<script src="../entendre/firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+(function () {
+  'use strict';
+  var app = firebase.initializeApp(window.ENTENDRE_FIREBASE);
+  var auth = app.auth();
+  var $ = function (id) { return document.getElementById(id); };
+
+  function say(text) { $('msg').textContent = text || ''; }
+
+  function token() { return auth.currentUser ? auth.currentUser.getIdToken() : Promise.reject(new Error('Sign in first.')); }
+
+  function api(path, opts) {
+    return token().then(function (t) {
+      var init = Object.assign({ headers: { Authorization: 'Bearer ' + t } }, opts || {});
+      if (opts && opts.body) init.headers['Content-Type'] = 'text/plain;charset=utf-8';
+      return fetch(path, init);
+    }).then(function (r) {
+      return r.json().catch(function () { return { ok: false, error: 'bad response' }; }).then(function (j) {
+        if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+        return j;
+      });
+    });
+  }
+
+  function cell(text) { var td = document.createElement('td'); td.textContent = text; return td; }
+
+  function input(value) { var i = document.createElement('input'); i.value = value || ''; return i; }
+
+  function load() {
+    say('Loading…');
+    api('/api/admin/reviews').then(function (j) {
+      var rows = $('rows'); rows.textContent = '';
+      j.reviews.forEach(function (r) {
+        var tr = document.createElement('tr');
+        var word = cell(r.word); if (r.needs_fix) { var f = document.createElement('div'); f.className = 'flag'; f.textContent = 'needs fix'; word.appendChild(f); }
+        tr.appendChild(word);
+        tr.appendChild(cell(r.categories));
+        var cat = input(r.category_to_add || r.categories), plural = input(r.plural), singular = input(r.singular);
+        var td1 = document.createElement('td'); td1.appendChild(cat); tr.appendChild(td1);
+        var td2 = document.createElement('td'); td2.appendChild(plural); tr.appendChild(td2);
+        var td3 = document.createElement('td'); td3.appendChild(singular); tr.appendChild(td3);
+        var actions = document.createElement('td');
+        var approve = document.createElement('button'); approve.type = 'button'; approve.textContent = 'Approve';
+        var reject = document.createElement('button'); reject.type = 'button'; reject.textContent = 'Reject';
+        approve.onclick = function () { decide(r.id, 'approve', { category_to_add: cat.value, plural: plural.value, singular: singular.value }); };
+        reject.onclick = function () { decide(r.id, 'reject', {}); };
+        actions.appendChild(approve); actions.appendChild(reject); tr.appendChild(actions);
+        rows.appendChild(tr);
+      });
+      $('list').hidden = false;
+      say(j.reviews.length ? j.reviews.length + ' pending' : 'Nothing pending.');
+    }).catch(function (e) {
+      $('list').hidden = true;
+      say(e.message === 'admin only' ? 'This account is not an admin on the staging project.' : 'Could not load: ' + e.message);
+    });
+  }
+
+  function decide(id, status, extra) {
+    var body = Object.assign({ id: id, status: status }, extra);
+    say('Saving…');
+    api('/api/admin/decide', { method: 'POST', body: JSON.stringify(body) })
+      .then(function () { say('Saved. The review is applied in a moment.'); setTimeout(load, 1500); })
+      .catch(function (e) { say('Could not save: ' + e.message); });
+  }
+
+  auth.onAuthStateChanged(function (u) {
+    $('signin').hidden = !!u;
+    $('signout').hidden = !u;
+    $('who').textContent = u ? 'Signed in as ' + (u.email || u.uid) : '';
+    if (u) load(); else { $('list').hidden = true; say('Sign in with the admin account.'); }
+  });
+  $('signin').onclick = function () { say(''); auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function (e) { say('Sign-in failed: ' + e.message); }); };
+  $('signout').onclick = function () { auth.signOut(); };
+})();
+</script>
+</body>
+</html>

@@ -49,6 +49,20 @@
           "functionId": "stats",
           "region": "us-central1"
         }
+      },
+      {
+        "source": "/api/admin/reviews",
+        "function": {
+          "functionId": "adminReviews",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/admin/decide",
+        "function": {
+          "functionId": "adminDecide",
+          "region": "us-central1"
+        }
       }
     ]
   }

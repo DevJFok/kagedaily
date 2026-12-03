@@ -147,3 +147,70 @@ exports.stats = onRequest({ region: 'us-central1', cors: false, maxInstances: 10
     return res.status(500).json({ ok: false, error: 'server error' });
   }
 });
+
+// Review tools. A Firebase ID token whose custom claim admin is true. Used only by the staging admin page.
+async function adminUid(req) {
+  const m = /^Bearer (.+)$/.exec(req.get('Authorization') || '');
+  if (!m) return null;
+  try {
+    const decoded = await admin.auth().verifyIdToken(m[1]);
+    return decoded.admin === true ? decoded.uid : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function millis(ts) {
+  return ts && typeof ts.toMillis === 'function' ? ts.toMillis() : null;
+}
+
+exports.adminReviews = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+  if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  if (!(await adminUid(req))) return res.status(403).json({ ok: false, error: 'admin only' });
+  try {
+    const snap = await admin.firestore().collection('kagedaily_reviews').where('status', '==', 'pending').limit(200).get();
+    res.set('Cache-Control', 'no-store');
+    return res.json({
+      ok: true,
+      reviews: snap.docs.map((d) => {
+        const r = d.data();
+        return {
+          id: d.id, word: r.word || '', categories: r.categories || '', category_to_add: r.category_to_add || '',
+          plural: r.plural || '', singular: r.singular || '', needs_fix: !!r.needs_fix, created_at: millis(r.created_at),
+        };
+      }),
+    });
+  } catch (err) {
+    console.error('admin reviews read failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// Approve or reject one review. The onReviewDecided trigger applies the decision.
+exports.adminDecide = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+  if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  const uid = await adminUid(req);
+  if (!uid) return res.status(403).json({ ok: false, error: 'admin only' });
+  const body = bodyOf(req);
+  const id = String(body.id || '').trim();
+  const status = String(body.status || '').trim();
+  if (!/^[A-Za-z0-9_-]{1,128}$/.test(id) || !['approve', 'reject'].includes(status)) {
+    return res.status(400).json({ ok: false, error: 'bad decision' });
+  }
+  const ref = admin.firestore().doc(`kagedaily_reviews/${id}`);
+  try {
+    const snap = await ref.get();
+    if (!snap.exists) return res.status(404).json({ ok: false, error: 'no such review' });
+    const update = { status, decided_by: uid, decided_at: new Date() };
+    if (status === 'approve') {
+      update.category_to_add = String(body.category_to_add || '').trim().toLowerCase();
+      update.plural = String(body.plural || '').trim().toLowerCase();
+      update.singular = String(body.singular || '').trim().toLowerCase();
+    }
+    await ref.set(update, { merge: true });
+    return res.json({ ok: true });
+  } catch (err) {
+    console.error('admin decide failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
