@@ -85,7 +85,8 @@
   // Resolves with { 'YYYY-MM-DD': score } for the signed-in user, or null if nobody is signed in or the read fails.
   function loadScores() {
     var u = current();
-    if (!u || !init()) return Promise.resolve(null);
+    // Staging has no database: there is no account score list to read, so the caller gets null.
+    if (!u || !init() || !db) return Promise.resolve(null);
     return db.ref('scores/' + u.uid).once('value').then(function (snap) {
       var v = snap.val() || {}, out = {};
       Object.keys(v).forEach(function (d) { if (v[d] && typeof v[d].score === 'number') out[d] = v[d].score; });
