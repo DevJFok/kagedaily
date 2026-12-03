@@ -206,7 +206,11 @@
     var read = root.scoreStats ? root.scoreStats(date, a, b, total) : Promise.resolve(null);
     return read
       .then(function (s) { try { drawCurve(s, total); } catch (e) { drawCurve(null, total); } })
-      .then(function () { if (root.postScore) root.postScore(date, a, b, total, 'daily'); markPlayed(date, total); });
+      .then(function () {
+        // Save this browser's record first, so the homepage shows the day even if the network post fails.
+        markPlayed(date, total);
+        try { if (root.postScore) root.postScore(date, a, b, total, 'daily'); } catch (e) { /* never stops the results card */ }
+      });
   }
 
   // Remembers each finished daily date so the homepage can show the streak.
