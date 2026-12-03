@@ -1,7 +1,7 @@
 // One-off seed: loads approved words and the category tree into Firestore (staging).
 // Input: one .xlsx export of the staging words sheet (File > Download > Microsoft Excel). Reads tabs word_list and categories_list.
 // Usage (from backend/functions, after `gcloud auth application-default login`):
-//   node scripts/seed-staging.js --xlsx C:/Users/Jarrett/Downloads/KAGEDAILY_STAGING_words.xlsx
+//   node scripts/seed-staging.js --xlsx C:/Users/Jarrett/Downloads/KAGEDAILY_STAGING_words.xlsx [--archive-xlsx C:/Users/Jarrett/Downloads/KAGEDAILY_STAGING_archive.xlsx]
 // Safe to re-run: documents are overwritten by ID, nothing is deleted.
 const fs = require('fs');
 const path = require('path');
@@ -67,6 +67,24 @@ async function main() {
     ref: db.doc(`kagedaily_words/${w.word}`), data: { ...w, approved_at: new Date(), source_request_id: null },
   }));
 
+  // Daily archive: one document per date. Pass --archive-xlsx with the archive workbook export.
+  // Rows with an unreadable date or a missing category are skipped and counted.
+  let archiveCount = 0, archiveSkipped = 0;
+  if (process.argv.includes('--archive-xlsx')) {
+    const awb = XLSX.readFile(path.resolve(arg('--archive-xlsx')));
+    const entries = readRows(awb, 'Archive').map((r) => {
+      const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(r.date) || null;
+      const iso = m ? `${m[3]}-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}`
+        : (/^\d{4}-\d{2}-\d{2}$/.test(r.date) ? r.date : '');
+      return { date: iso, category_a: r.category_a.toLowerCase(), category_b: r.category_b.toLowerCase() };
+    });
+    const good = entries.filter((e) => e.date && e.category_a && e.category_b);
+    archiveSkipped = entries.length - good.length;
+    archiveCount = await commitAll(db, good, (e) => ({
+      ref: db.doc(`kagedaily_archive/${e.date}`), data: e,
+    }));
+  }
+
   // Ban list: one word per row. These block words in intake and approval.
   const bans = readRows(wb, 'ban_list').map((r) => r.word.toLowerCase()).filter(Boolean);
   const banCount = await commitAll(db, [...new Set(bans)], (w) => ({
@@ -74,7 +92,7 @@ async function main() {
   }));
 
   console.log(JSON.stringify({ project: PROJECT_ID, categories: catCount, words: wordCount,
-    skipped_not_approved: all.length - approved.length, banned: banCount }));
+    skipped_not_approved: all.length - approved.length, banned: banCount, archive: archiveCount, archive_skipped: archiveSkipped }));
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });

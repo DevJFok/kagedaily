@@ -5,7 +5,7 @@
   'use strict';
   // One spreadsheet holds both the word list and the ban list, as separate tabs.
   // The archive is a separate sheet: one row per daily game (date, category_a, category_b).
-  var CONFIG = { sheetId: '12vHqO51gMYOVlvb9UtITqnml6jExnSM6Vk84YYOdKJY', archiveSheetId: '1t81EHCzezSIF8Q1jeZd-gbf0b27fS6DhG-0VT88TpLw', wordsApi: '' };
+  var CONFIG = { sheetId: '12vHqO51gMYOVlvb9UtITqnml6jExnSM6Vk84YYOdKJY', archiveSheetId: '1t81EHCzezSIF8Q1jeZd-gbf0b27fS6DhG-0VT88TpLw', wordsApi: '', archiveApi: '' };
   // wordsApi, when set, returns {wordRows, blockRows} from Firestore and replaces the two word/ban sheet reads.
 
   function archiveUrl() { return 'https://docs.google.com/spreadsheets/d/' + CONFIG.archiveSheetId + '/gviz/tq?tqx=out:csv&sheet=Archive'; }
@@ -136,8 +136,13 @@
       remote.error = String(err && err.message || err); // offline or sheet not shared: use bundled data
     }
     try {
-      var ar = await fetch(archiveUrl());
-      if (ar.ok) remote.archive = parseArchive(parseCsv(await ar.text()));
+      if (CONFIG.archiveApi) {
+        var archivePayload = await (await fetch(CONFIG.archiveApi)).json();
+        remote.archive = parseArchive(archivePayload.archiveRows || []);
+      } else {
+        var ar = await fetch(archiveUrl());
+        if (ar.ok) remote.archive = parseArchive(parseCsv(await ar.text()));
+      }
     } catch (err) { /* archive is optional: the game still works without it */ }
     wrapWords();
     registerWithPuzzles();

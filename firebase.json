@@ -21,6 +21,13 @@
           "functionId": "words",
           "region": "us-central1"
         }
+      },
+      {
+        "source": "/api/archive",
+        "function": {
+          "functionId": "archive",
+          "region": "us-central1"
+        }
       }
     ]
   }

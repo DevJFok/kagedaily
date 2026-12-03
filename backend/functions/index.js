@@ -40,6 +40,7 @@ const { intake } = require('./lib/intake');
 const { createIntakeStore, createDecisionStore } = require('./lib/reviewStore');
 const { decideReview } = require('./lib/reviewService');
 const { buildWordPayload } = require('./lib/wordPayload');
+const { buildArchivePayload } = require('./lib/archivePayload');
 
 exports.submitWord = onRequest({ region: 'us-central1', cors: false, maxInstances: 10 }, async (req, res) => {
   cors(req, res);
@@ -84,6 +85,19 @@ exports.words = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 
     return res.json(buildWordPayload(wordsSnap.docs.map((d) => d.data()), bannedSnap.docs.map((d) => d.data())));
   } catch (err) {
     console.error('words read failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// Daily category pairs by date. Served at /api/archive through Hosting, cached for one hour.
+exports.archive = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+  if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  try {
+    const snap = await admin.firestore().collection('kagedaily_archive').get();
+    res.set('Cache-Control', 'public, max-age=3600');
+    return res.json(buildArchivePayload(snap.docs.map((d) => d.data())));
+  } catch (err) {
+    console.error('archive read failed', err && err.message);
     return res.status(500).json({ ok: false, error: 'server error' });
   }
 });
