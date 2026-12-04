@@ -1,6 +1,8 @@
 /* Entendre account: optional Google sign-in through Firebase Auth.
  * Signed-in players' daily scores are saved under scores/<uid>/<date> in Realtime Database.
- * Anonymous sessions (used for private rooms) are never saved. Used by the homepage and the game page. */
+ * Anonymous sessions (used for private rooms) are never saved. Used by the homepage and the game page.
+ * Staging sets scoresInDatabase: false in its config: it keeps the database for private rooms only, and account
+ * scores go through the score API instead. Production leaves it unset, so nothing changes there. */
 (function (root) {
   'use strict';
   var app = null, auth = null, db = null;
@@ -19,8 +21,9 @@
     if (!configured()) return false;
     app = root.firebase.apps.length ? root.firebase.app() : root.firebase.initializeApp(cfg());
     auth = app.auth();
-    // Realtime Database is optional: staging saves scores through the score API, so it has no database URL.
-    db = cfg().databaseURL && root.firebase.database ? app.database() : null;
+    // Account scores use Realtime Database only when the config has a database URL and does not turn it off.
+    // Staging turns it off: its database is for private rooms, and the score API saves account scores.
+    db = cfg().databaseURL && cfg().scoresInDatabase !== false && root.firebase.database ? app.database() : null;
     auth.onAuthStateChanged(function (u) {
       if (readyResolve) { readyResolve(u); readyResolve = null; }
       var signed = current();
@@ -66,7 +69,7 @@
     if (root.console && console.info) console.info('[Entendre account]', { signedIn: !!raw, anonymous: !!(raw && raw.isAnonymous), uid: raw ? raw.uid : null, providers: raw ? (raw.providerData || []).map(function (p) { return p.providerId; }) : [] });
     if (!raw) return Promise.resolve({ ok: false, message: 'This page doesn’t see your Google sign-in. Reload the page, then play again.' });
     if (raw.isAnonymous) return Promise.resolve({ ok: false, message: 'This page is using a guest session, not your Google account.' });
-    // No database configured (staging): the score API records the score for this account.
+    // Account scores not kept in the database (staging): the score API records the score for this account.
     if (!db) return Promise.resolve({ ok: true, message: 'Saved to your account.' });
     var u = raw;
     var stamp = root.firebase.database.ServerValue.TIMESTAMP;
@@ -85,7 +88,7 @@
   // Resolves with { 'YYYY-MM-DD': score } for the signed-in user, or null if nobody is signed in or the read fails.
   function loadScores() {
     var u = current();
-    // Staging has no database: there is no account score list to read, so the caller gets null.
+    // No account score list in the database (staging): the caller gets null and uses this browser's own scores.
     if (!u || !init() || !db) return Promise.resolve(null);
     return db.ref('scores/' + u.uid).once('value').then(function (snap) {
       var v = snap.val() || {}, out = {};
