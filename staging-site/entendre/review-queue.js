@@ -21,7 +21,7 @@
   function createQueue(opts) {
     var endpoint = opts.endpoint, batchSize = opts.batchSize, dailyCap = opts.dailyCap;
     var storage = opts.storage, doFetch = opts.fetch, isBlocked = opts.isBlocked, now = opts.now;
-    var flushDelayMs = opts.flushDelayMs || 2000;
+    var flushDelayMs = opts.flushDelayMs || 500;
     var schedule = opts.schedule || function (fn, ms) { return setTimeout(fn, ms); };
     var cancel = opts.cancel || function (t) { clearTimeout(t); };
     var pending = [], seen = Object.create(null), timer = null;
@@ -61,7 +61,7 @@
       return true;
     }
 
-    // Each rejected word starts a short pause; words that arrive within it go out together.
+    // Each rejected word starts a short pause (half a second); words that arrive within it go out together.
     function scheduleFlush() {
       if (timer !== null) cancel(timer);
       timer = schedule(function () { timer = null; flush(); }, flushDelayMs);

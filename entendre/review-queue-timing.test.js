@@ -23,11 +23,11 @@ function fakeTimers() {
   // A rejected word waits for the pause, then goes out.
   {
     const sent = []; const ft = fakeTimers();
-    const q = createQueue({ endpoint: 'x', batchSize: 50, dailyCap: 50, storage: memoryStorage(), now, flushDelayMs: 2000,
+    const q = createQueue({ endpoint: 'x', batchSize: 50, dailyCap: 50, storage: memoryStorage(), now, flushDelayMs: 500,
       schedule: ft.schedule, cancel: ft.cancel, fetch: (u, init) => { sent.push(JSON.parse(init.body)); return Promise.resolve({ status: 200 }); } });
     q.add('zebra', 'color,animal');
     assert.equal(sent.length, 0, 'not sent immediately');
-    assert.equal(ft.timers[0].ms, 2000);
+    assert.equal(ft.timers[0].ms, 500);
     ft.fire(); await new Promise(r => setImmediate(r));
     assert.equal(sent.length, 1); assert.equal(sent[0].words.length, 1);
   }
