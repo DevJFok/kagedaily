@@ -1,25 +1,23 @@
-// Builds the production site into prod-site/. Run from the repo root: node scripts/build-prod-site.js
-// Same source files as staging. Differences from staging: AdSense stays, no staging banner, no noindex, links stay on
-// kagedaily.com, and the Firebase, room database and App Check settings are production's.
+// Builds the staging site into staging-site/. Run from the repo root: node scripts/build-staging-site.js
+// Staging rules: no AdSense, no search indexing, no writes to any production endpoint, reads from staging sheets,
+// and no links that send a player to the production site.
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const OUT = path.join(ROOT, 'prod-site');
-const PROD_PROJECT = 'kagedaily';
-const DEFAULT_DB_URL = 'https://kagedaily-default-rtdb.firebaseio.com';
-const STAGING_APP_CHECK_KEY = '6LfRAj8uAAAAAJ_1-ziGFjwrvZtHdf8Li4xU1Jmb';
+const OUT = path.join(ROOT, 'staging-site');
+const STAGING_SHEET = '1iazJdPIEY1HSpf_B42T3hM9N1m7B0n2Dw6lwIp4ssPM';
+const STAGING_ARCHIVE = '1VMeVhQK16GwzaQ_x_raqZWczSsoxmfoB-3gqds3Gtzo';
+const PROD_SHEET = '12vHqO51gMYOVlvb9UtITqnml6jExnSM6Vk84YYOdKJY';
+const PROD_ARCHIVE = '1t81EHCzezSIF8Q1jeZd-gbf0b27fS6DhG-0VT88TpLw';
+const STAGING_ORIGIN = 'https://staging.kagedaily.com';
+const PROD_ORIGINS = ['https://www.kagedaily.com', 'https://kagedaily.com'];
+// Staging Realtime Database, used only by private rooms. Created 2026-12-04 in us-central1.
+const STAGING_DB_URL = 'https://swift-implement-516522-s8-default-rtdb.firebaseio.com';
+// App Check (Fraud Defense). On each page the App Check library loads after account.js. On the game page appcheck.js
+// loads before review-queue.js; on the homepage it loads after the library.
 const APP_CHECK_SDK = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js';
-// Anything from staging or the old Firebase project must not reach production.
-const FORBIDDEN = ['swift-implement-516522-s8', '1iazJdPIEY1HSpf_B42T3hM9N1m7B0n2Dw6lwIp4ssPM',
-  '1VMeVhQK16GwzaQ_x_raqZWczSsoxmfoB-3gqds3Gtzo', 'staging.kagedaily.com', 'STAGING: not the live site',
-  STAGING_APP_CHECK_KEY, 'entendre-cbf01', 'AIzaSyBZnIrwXTg7mcRBxwngL3YTa9gRjaBXmfc'];
-
-function readJson(rel) {
-  const p = path.join(ROOT, rel);
-  if (!fs.existsSync(p)) throw new Error('production build needs ' + rel);
-  return JSON.parse(fs.readFileSync(p, 'utf8'));
-}
+const BANNER = '<div style="background:#b00020;color:#fff;text-align:center;font:600 13px system-ui;padding:6px">STAGING: not the live site. Test data only.</div>';
 
 function copyDir(src, dest) {
   fs.mkdirSync(dest, { recursive: true });
@@ -48,62 +46,88 @@ function eachSiteFile(dir, fn) {
   }
 }
 
-const webConfig = readJson('infra/firebase-web-prod.json');
-if (webConfig.projectId !== PROD_PROJECT) throw new Error('infra/firebase-web-prod.json is not for project ' + PROD_PROJECT);
-const appCheckKey = readJson('infra/appcheck-prod.json').siteKey;
-if (!appCheckKey || /PASTE/.test(appCheckKey)) throw new Error('infra/appcheck-prod.json has no site key');
+function htmlStaging(s) {
+  s = s.replace(/<head>/i, '<head>\n  <meta name="robots" content="noindex,nofollow">');
+  s = s.replace(/<body([^>]*)>/i, (m) => m + '\n' + BANNER);
+  s = s.replace(/<script[^>]*src="[^"]*googlesyndication[^"]*"[^>]*><\/script>/gi, '');
+  s = s.replace(/<script src="ads\.js"><\/script>\s*/g, '');
+  // AdSense account tag belongs to production only.
+  s = s.replace(/<meta name="google-adsense-account"[^>]*>\s*/gi, '');
+  return s;
+}
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
-for (const f of ['index.html', 'about.html', 'privacy.html']) {
+for (const f of ['index.html', 'about.html', 'privacy.html', 'CNAME']) {
   if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
 }
 copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
 copyDir(path.join(ROOT, 'entendre'), path.join(OUT, 'entendre'));
-// Admin review page (replaces the Apps Script review path). Only accounts with the admin claim can use it.
+// Staging-only review page for admins. It is not part of production and is marked noindex in its own source.
 fs.mkdirSync(path.join(OUT, 'admin'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'staging-admin', 'index.html'), path.join(OUT, 'admin', 'index.html'));
+fs.rmSync(path.join(OUT, 'CNAME'), { force: true }); // staging is not a custom domain build
 
-// App Check with the production key, on the game page and the homepage.
-fs.writeFileSync(path.join(OUT, 'entendre', 'appcheck.js'),
-  fs.readFileSync(path.join(ROOT, 'staging-extras', 'appcheck.js'), 'utf8').split(STAGING_APP_CHECK_KEY).join(appCheckKey)
-    .replace('Staging only.', 'Production and staging.'));
+for (const f of ['index.html', 'about.html', 'privacy.html', 'entendre/index.html']) edit(f, htmlStaging);
+fs.rmSync(path.join(OUT, 'entendre', 'ads.js'), { force: true });
+
+// App Check, game page: the token wrapper loads before review-queue.js; the App Check library loads after account.js.
+fs.copyFileSync(path.join(ROOT, 'staging-extras', 'appcheck.js'), path.join(OUT, 'entendre', 'appcheck.js'));
 const appCheckAdded = edit('entendre/index.html', (s) => {
   const queueTag = '<script src="review-queue.js"></script>';
   const accountTag = '<script src="account.js"></script>';
-  if (!s.includes(queueTag) || !s.includes(accountTag)) throw new Error('could not place App Check in entendre/index.html');
+  if (!s.includes(queueTag)) throw new Error('staging build could not find review-queue.js in entendre/index.html');
+  if (!s.includes(accountTag)) throw new Error('staging build could not find account.js in entendre/index.html');
   return s.replace(queueTag, '<script src="appcheck.js"></script>\n' + queueTag)
     .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
 });
+// App Check, homepage: the library and appcheck.js load after account.js, so /api/my-scores carries the token.
 const homeAppCheckAdded = edit('index.html', (s) => {
   const accountTag = '<script src="entendre/account.js"></script>';
-  if (!s.includes(accountTag)) throw new Error('could not place App Check in index.html');
+  if (!s.includes(accountTag)) throw new Error('staging build could not find entendre/account.js in index.html');
   return s.replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>\n<script src="entendre/appcheck.js"></script>');
 });
 
 const reviewChanged = edit('entendre/review-queue.js', (s) =>
   s.replace(/var CONFIG = \{[^}]*\};/, "var CONFIG = { endpoint: '/api/submit-words', scoreEndpoint: '/api/score', statsEndpoint: '/api/stats', archivePost: false, statsEnabled: true, batchSize: 50, dailyCap: 200 };"));
-// Production web config, the production room database, and account scores through the score API (Firestore).
-const prodFirebase = { ...webConfig, databaseURL: webConfig.databaseURL || DEFAULT_DB_URL, scoresInDatabase: false };
+// Staging web app config (public identifiers) from infra/firebase-web-staging.json, plus the staging Realtime Database
+// URL so private rooms work against the staging project only. scoresInDatabase: false keeps account scores out of
+// that database: on staging they go through the score API to Firestore.
+const stagingWebConfigPath = path.join(ROOT, 'infra', 'firebase-web-staging.json');
+const stagingWebConfig = fs.existsSync(stagingWebConfigPath) ? JSON.parse(fs.readFileSync(stagingWebConfigPath, 'utf8')) : {};
+const stagingFirebase = { ...stagingWebConfig, databaseURL: STAGING_DB_URL, scoresInDatabase: false };
 const firebaseChanged = edit('entendre/firebase-config.js', (s) =>
-  s.replace(/window\.ENTENDRE_FIREBASE = \{[\s\S]*?\};/, 'window.ENTENDRE_FIREBASE = ' + JSON.stringify(prodFirebase) + ';'));
+  s.replace(/window\.ENTENDRE_FIREBASE = \{[\s\S]*?\};/, 'window.ENTENDRE_FIREBASE = ' + JSON.stringify(stagingFirebase) + '; // staging project only'));
 const remoteChanged = edit('entendre/remote.js', (s) =>
-  s.replace("wordsApi: ''", "wordsApi: '/api/words'").replace("archiveApi: ''", "archiveApi: '/api/archive'"));
+  s.split(PROD_SHEET).join(STAGING_SHEET).split(PROD_ARCHIVE).join(STAGING_ARCHIVE)
+    .replace("wordsApi: ''", "wordsApi: '/api/words'")
+    .replace("archiveApi: ''", "archiveApi: '/api/archive'"));
 {
   const built = fs.readFileSync(path.join(OUT, 'entendre', 'remote.js'), 'utf8');
   if (!built.includes("wordsApi: '/api/words'") || !built.includes("archiveApi: '/api/archive'")) {
-    throw new Error('production build did not set the word and archive APIs');
+    throw new Error('staging build did not set the word and archive APIs');
   }
 }
 
-// Guard: fail the build if anything from staging or the old Firebase project survived.
+// Links to the production site (back buttons, share links, page links) point at staging instead.
+let linksRepointed = 0;
+eachSiteFile(OUT, (p) => {
+  const before = fs.readFileSync(p, 'utf8');
+  let after = before;
+  for (const origin of PROD_ORIGINS) after = after.split(origin).join(STAGING_ORIGIN);
+  if (after !== before) { fs.writeFileSync(p, after); linksRepointed++; }
+});
+
+// Guard: fail the build if any production identifier or production link survived.
 const leftovers = [];
 eachSiteFile(OUT, (p) => {
   const s = fs.readFileSync(p, 'utf8');
-  const hit = FORBIDDEN.find((x) => s.includes(x));
-  if (hit) leftovers.push(path.relative(OUT, p) + ' (' + hit + ')');
+  if (s.includes(PROD_SHEET) || s.includes(PROD_ARCHIVE) || s.includes('script.google.com/macros/s/AKfycbyi7')
+    || s.includes('entendre-cbf01') || s.includes('AIzaSyBZnIrwXTg7mcRBxwngL3YTa9gRjaBXmfc')
+    || PROD_ORIGINS.some((o) => s.includes(o))) leftovers.push(p);
 });
-if (leftovers.length) throw new Error('Staging or old identifier left in: ' + leftovers.join(', '));
+if (leftovers.length) throw new Error('Production identifier left in: ' + leftovers.join(', '));
 
-console.log(JSON.stringify({ built: OUT, project: PROD_PROJECT, roomDatabase: prodFirebase.databaseURL,
-  reviewEndpointSet: reviewChanged, firebaseConfigSet: firebaseChanged, apisSet: remoteChanged, appCheckAdded, homeAppCheckAdded }));
+console.log(JSON.stringify({ built: OUT, reviewEndpointSet: reviewChanged, firebaseConfigRemoved: firebaseChanged,
+  sheetsRepointed: remoteChanged, roomDatabase: STAGING_DB_URL, prodLinksRepointed: linksRepointed, appCheckAdded,
+  homeAppCheckAdded }));
