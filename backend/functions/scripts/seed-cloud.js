@@ -113,4 +113,61 @@ async function commit(token, writes) {
     if (!res.ok) throw new Error(`firestore write failed: ${res.status} ${await res.text()}`);
     const body = await res.json();
     const failed = (body.status || []).filter((s) => s && s.code && s.code !== 0);
-    if (failed.length) throw new Error(`firestore write rejected ${failed.length} documents: ${JSON.stringify(failed[0])}
+    if (failed.length) throw new Error(`firestore write rejected ${failed.length} documents: ${JSON.stringify(failed[0])}`);
+  }
+  return writes.length;
+}
+
+async function readSheets(token, spreadsheetId, ranges) {
+  const q = ranges.map((r) => 'ranges=' + encodeURIComponent(r)).join('&');
+  const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}/values:batchGet?${q}`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!res.ok) throw new Error(`sheets read failed: ${res.status} ${await res.text()}`);
+  const body = await res.json();
+  const out = {};
+  for (const vr of body.valueRanges || []) out[vr.range.split('!')[0].replace(/^'|'$/g, '')] = vr.values || [];
+  return out;
+}
+
+async function main() {
+  const token = process.env.SEED_TOKEN;
+  if (!token) throw new Error('SEED_TOKEN is not set');
+
+  const words = await readSheets(token, WORDS_SHEET, ['word_list', 'categories_list', 'ban_list']);
+  const archive = await readSheets(token, ARCHIVE_SHEET, ['Archive']);
+
+  const wordRows = rowsOf(words.word_list);
+  const approved = buildWords(wordRows);
+  const cats = buildCategories(rowsOf(words.categories_list));
+  const bans = [...new Set(rowsOf(words.ban_list).map((r) => r.word.toLowerCase()).filter(Boolean))];
+
+  const catD = dedupe(cats, (c) => c.name, (a, b) => b);
+  const wordD = dedupe(approved, (w) => w.word, mergeWords);
+
+  // The game can only play a category that at least one approved word has.
+  const wordCats = new Set(wordD.items.flatMap((w) => w.categories.split(',')).filter(Boolean));
+  const arc = buildArchive(rowsOf(archive.Archive), wordCats);
+  const arcD = dedupe(arc.good, (e) => e.date, (a, b) => b);
+
+  const catCount = await commit(token, writesFor('kagedaily_categories', catD.items, (c) => c.name,
+    (c) => ({ ...c, updated_at: new Date() })));
+  const wordCount = await commit(token, writesFor('kagedaily_words', wordD.items, (w) => w.word,
+    (w) => ({ ...w, approved_at: new Date(), source_request_id: null })));
+  const banCount = await commit(token, writesFor('kagedaily_banned', bans, (w) => w,
+    (w) => ({ word: w, banned_at: new Date() })));
+  const archiveCount = await commit(token, writesFor('kagedaily_archive', arcD.items, (e) => e.date, (e) => e));
+  const archiveDeleted = await commit(token, deletesFor('kagedaily_archive', arc.dropDates));
+
+  console.log(JSON.stringify({ project: PROJECT_ID, categories: catCount, words: wordCount,
+    skipped_not_approved: wordRows.length - approved.length, banned: banCount,
+    archive: archiveCount, archive_skipped: arc.skipped, archive_cleared: archiveDeleted,
+    archive_invalid: arc.invalid,
+    duplicates_merged: { categories: catD.duplicates, words: wordD.duplicates, archive: arcD.duplicates } }));
+}
+
+module.exports = { rowsOf, buildWords, buildCategories, buildArchive, encode };
+
+if (require.main === module) {
+  main().catch((e) => { console.error(e.message || e); process.exit(1); });
+}
