@@ -3,6 +3,8 @@ const { onRequest } = require('firebase-functions/v2/https');
 const admin = require('firebase-admin');
 const { submitScore } = require('./lib/scoreService');
 const { createFirestoreStore } = require('./lib/firestoreStore');
+const { withinLimit } = require('./lib/rateLimit');
+const { createRateLimitStore } = require('./lib/rateLimitStore');
 
 if (!admin.apps.length) admin.initializeApp();
 
@@ -41,7 +43,10 @@ exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: 10
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
 
-  // TODO before launch: App Check token check and per-IP / per-account rate limit.
+  // TODO before launch: App Check token check.
+  if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'score', limit: 60, now: new Date() }))) {
+    return res.status(429).json({ ok: false, error: 'too many requests' });
+  }
   try {
     const body = bodyOf(req);
     if (body.uid) {
@@ -72,6 +77,9 @@ exports.submitWord = onRequest({ region: 'us-central1', cors: false, maxInstance
   cors(req, res);
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'submit', limit: 30, now: new Date() }))) {
+    return res.status(429).json({ ok: false, error: 'too many requests' });
+  }
 
   const body = bodyOf(req);
   const device = String(body.device || '').slice(0, 100);
