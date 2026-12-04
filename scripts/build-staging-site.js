@@ -14,6 +14,8 @@ const STAGING_ORIGIN = 'https://staging.kagedaily.com';
 const PROD_ORIGINS = ['https://www.kagedaily.com', 'https://kagedaily.com'];
 // Staging Realtime Database, used only by private rooms. Created 2026-12-04 in us-central1.
 const STAGING_DB_URL = 'https://swift-implement-516522-s8-default-rtdb.firebaseio.com';
+// App Check (reCAPTCHA v3) for staging. The script tag is added after account.js, which sets up the Firebase app.
+const APP_CHECK_SDK = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js';
 const BANNER = '<div style="background:#b00020;color:#fff;text-align:center;font:600 13px system-ui;padding:6px">STAGING: not the live site. Test data only.</div>';
 
 function copyDir(src, dest) {
@@ -68,6 +70,14 @@ fs.rmSync(path.join(OUT, 'CNAME'), { force: true }); // staging is not a custom 
 for (const f of ['index.html', 'about.html', 'privacy.html', 'entendre/index.html']) edit(f, htmlStaging);
 fs.rmSync(path.join(OUT, 'entendre', 'ads.js'), { force: true });
 
+// App Check: staging-only script, loaded right after account.js.
+fs.copyFileSync(path.join(ROOT, 'staging-extras', 'appcheck.js'), path.join(OUT, 'entendre', 'appcheck.js'));
+const appCheckAdded = edit('entendre/index.html', (s) => {
+  const tag = '<script src="account.js"></script>';
+  if (!s.includes(tag)) throw new Error('staging build could not find account.js in entendre/index.html');
+  return s.replace(tag, tag + '\n<script src="' + APP_CHECK_SDK + '"></script>\n<script src="appcheck.js"></script>');
+});
+
 const reviewChanged = edit('entendre/review-queue.js', (s) =>
   s.replace(/var CONFIG = \{[^}]*\};/, "var CONFIG = { endpoint: '/api/submit-words', scoreEndpoint: '/api/score', statsEndpoint: '/api/stats', archivePost: false, statsEnabled: true, batchSize: 50, dailyCap: 200 };"));
 // Staging web app config (public identifiers) from infra/firebase-web-staging.json, plus the staging Realtime Database
@@ -108,4 +118,4 @@ eachSiteFile(OUT, (p) => {
 if (leftovers.length) throw new Error('Production identifier left in: ' + leftovers.join(', '));
 
 console.log(JSON.stringify({ built: OUT, reviewEndpointSet: reviewChanged, firebaseConfigRemoved: firebaseChanged,
-  sheetsRepointed: remoteChanged, roomDatabase: STAGING_DB_URL, prodLinksRepointed: linksRepointed }));
+  sheetsRepointed: remoteChanged, roomDatabase: STAGING_DB_URL, prodLinksRepointed: linksRepointed, appCheckAdded }));
