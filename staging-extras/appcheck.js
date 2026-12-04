@@ -1,6 +1,8 @@
 /* Staging only. Turns on Firebase App Check (Fraud Defense, formerly reCAPTCHA Enterprise) and adds the
  * App Check token to every /api/ request. Copied into staging-site/entendre/ by scripts/build-staging-site.js.
  * Production does not load this file.
+ * Loaded before review-queue.js, so the fetch wrapper is in place before any game script keeps a copy of fetch.
+ * App Check itself starts on the page load event, once the Firebase scripts at the end of the page have run.
  * The token is kept in memory so requests sent while the page is closing (keepalive) still carry it without waiting. */
 (function (root) {
   'use strict';
@@ -38,5 +40,6 @@
     return origFetch(input, init);
   };
 
-  start();
+  if (document.readyState === 'complete') start();
+  else root.addEventListener('load', start);
 })(window);
