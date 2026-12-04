@@ -1,0 +1,41 @@
+/* Staging only. Turns on Firebase App Check (reCAPTCHA v3) and adds the App Check token to every /api/ request.
+ * Copied into staging-site/entendre/ by scripts/build-staging-site.js. Production does not load this file.
+ * The token is kept in memory so requests sent while the page is closing (keepalive) still carry it without waiting. */
+(function (root) {
+  'use strict';
+  var SITE_KEY = '6LcCIz8uAAAAAOXFZjyVjvrrsL4c8OOJSPZBu5n1';
+  var token = null;
+
+  function start() {
+    try {
+      if (!root.firebase || !root.firebase.appCheck) return;
+      if (root.EntendreAccount && root.EntendreAccount.init) root.EntendreAccount.init();
+      if (!root.firebase.apps.length) root.firebase.initializeApp(root.ENTENDRE_FIREBASE);
+      var ac = root.firebase.appCheck();
+      ac.activate(SITE_KEY, true);
+      ac.onTokenChanged(function (t) { token = t && t.token ? t.token : token; });
+      ac.getToken(false).then(function (t) { token = t.token; }, function () { /* no token: requests go without it */ });
+    } catch (e) { /* App Check unavailable: the game still works */ }
+  }
+
+  function isApi(input) {
+    var url = typeof input === 'string' ? input : (input && input.url) || '';
+    if (url.indexOf(root.location.origin) === 0) url = url.slice(root.location.origin.length);
+    return url.indexOf('/api/') === 0;
+  }
+
+  var origFetch = root.fetch.bind(root);
+  root.fetch = function (input, init) {
+    try {
+      if (token && isApi(input)) {
+        init = Object.assign({}, init);
+        var headers = new Headers(init.headers || (typeof input !== 'string' && input.headers) || {});
+        headers.set('X-Firebase-AppCheck', token);
+        init.headers = headers;
+      }
+    } catch (e) { /* send the request unchanged */ }
+    return origFetch(input, init);
+  };
+
+  start();
+})(window);
