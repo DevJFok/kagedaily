@@ -5,6 +5,9 @@ name: Seed staging data
 
 on:
   workflow_dispatch:
+  push:
+    branches: [staging-platform]
+    paths: [seed/run-seed.txt]
 
 permissions:
   contents: read
