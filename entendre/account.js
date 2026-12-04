@@ -1,19 +1,21 @@
 /* Entendre account: optional Google sign-in through Firebase Auth.
  * Signed-in players' daily scores are saved under scores/<uid>/<date> in Realtime Database.
  * Anonymous sessions (used for private rooms) are never saved. Used by the homepage and the game page.
- * Staging sets scoresInDatabase: false in its config: it keeps the database for private rooms only, and account
- * scores go through the score API instead. Production leaves it unset, so nothing changes there. */
+ * Staging sets scoresInDatabase: false in its config: it keeps the database for private rooms only. Account scores
+ * are saved through the score API, and read back through /api/my-scores. Production leaves it unset. */
 (function (root) {
   'use strict';
   var app = null, auth = null, db = null;
   var readyResolve = null, readyPromise = new Promise(function (r) { readyResolve = r; });
   var listeners = [];
+  var MY_SCORES_API = '/api/my-scores';
 
   function cfg() { return root.ENTENDRE_FIREBASE || {}; }
   function configured() {
     var c = cfg();
     return !!(c.apiKey && root.firebase && root.firebase.auth);
   }
+  function scoresFromApi() { return cfg().scoresInDatabase === false; }
 
   // Starts Firebase once. Returns false if the config is blank or the SDK did not load.
   function init() {
@@ -23,7 +25,7 @@
     auth = app.auth();
     // Account scores use Realtime Database only when the config has a database URL and does not turn it off.
     // Staging turns it off: its database is for private rooms, and the score API saves account scores.
-    db = cfg().databaseURL && cfg().scoresInDatabase !== false && root.firebase.database ? app.database() : null;
+    db = cfg().databaseURL && !scoresFromApi() && root.firebase.database ? app.database() : null;
     auth.onAuthStateChanged(function (u) {
       if (readyResolve) { readyResolve(u); readyResolve = null; }
       var signed = current();
@@ -85,11 +87,23 @@
     });
   }
 
+  // Staging: the account's scores from the score API, using the player's sign-in token.
+  function loadScoresFromApi(u) {
+    return u.getIdToken().then(function (idToken) {
+      return root.fetch(MY_SCORES_API, { headers: { Authorization: 'Bearer ' + idToken } });
+    }).then(function (res) {
+      return res.ok ? res.json() : null;
+    }).then(function (body) {
+      return body && body.ok && body.scores ? body.scores : null;
+    }).catch(function () { return null; });
+  }
+
   // Resolves with { 'YYYY-MM-DD': score } for the signed-in user, or null if nobody is signed in or the read fails.
   function loadScores() {
     var u = current();
-    // No account score list in the database (staging): the caller gets null and uses this browser's own scores.
-    if (!u || !init() || !db) return Promise.resolve(null);
+    if (!u || !init()) return Promise.resolve(null);
+    if (scoresFromApi()) return loadScoresFromApi(u);
+    if (!db) return Promise.resolve(null);
     return db.ref('scores/' + u.uid).once('value').then(function (snap) {
       var v = snap.val() || {}, out = {};
       Object.keys(v).forEach(function (d) { if (v[d] && typeof v[d].score === 'number') out[d] = v[d].score; });
