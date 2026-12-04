@@ -180,17 +180,26 @@ exports.words = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 
   }
 });
 
-// Daily category pairs by date. Served at /api/archive through Hosting, cached for one hour.
+// Daily category pairs by date. Served at /api/archive through Hosting, cached for five minutes.
 exports.archive = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   try {
     const snap = await admin.firestore().collection('kagedaily_archive').get();
-    res.set('Cache-Control', 'public, max-age=3600');
+    res.set('Cache-Control', 'public, max-age=300');
     return res.json(buildArchivePayload(snap.docs.map((d) => d.data())));
   } catch (err) {
     console.error('archive read failed', err && err.message);
     return res.status(500).json({ ok: false, error: 'server error' });
   }
+});
+
+// Every hour, copies this project's Archive sheet into kagedaily_archive (see lib/archiveSync.js), so sheet edits reach
+// the game without a release. The function's service account must be a Viewer on the sheet.
+const { onSchedule } = require('firebase-functions/v2/scheduler');
+const { syncArchive } = require('./lib/archiveSync');
+exports.archiveSync = onSchedule({ schedule: 'every 60 minutes', region: 'us-central1', timeZone: GAME_TIME_ZONE }, async () => {
+  const result = await syncArchive(PROJECT_ID);
+  console.log(JSON.stringify({ archiveSync: result }));
 });
 
 // Results-curve numbers for one daily game, from scores already stored. Served at /api/stats. Never cached.
