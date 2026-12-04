@@ -2,6 +2,7 @@
 // from the staging Google Sheets copies. Runs in the "Seed staging data" GitHub workflow, which passes a
 // Google access token in SEED_TOKEN. Uses only the Sheets and Firestore REST APIs, so no key file or local tools.
 // Same rules as seed-staging.js. Safe to re-run: documents are overwritten by ID, nothing is deleted.
+// Duplicate IDs in the sheets are merged before writing, because Firestore rejects two writes to one document in a request.
 const PROJECT_ID = 'swift-implement-516522-s8';
 const WORDS_SHEET = '1iazJdPIEY1HSpf_B42T3hM9N1m7B0n2Dw6lwIp4ssPM';
 const ARCHIVE_SHEET = '1VMeVhQK16GwzaQ_x_raqZWczSsoxmfoB-3gqds3Gtzo';
@@ -51,6 +52,22 @@ function buildArchive(rows) {
   });
   const good = entries.filter((e) => e.date && e.category_a && e.category_b);
   return { good, skipped: entries.length - good.length };
+}
+
+// Keeps one item per document ID. Items with the same ID are combined with merge(earlier, later).
+function dedupe(items, idOf, merge) {
+  const byId = new Map();
+  for (const it of items) {
+    const id = idOf(it);
+    byId.set(id, byId.has(id) ? merge(byId.get(id), it) : it);
+  }
+  return { items: [...byId.values()], duplicates: items.length - byId.size };
+}
+
+// Same word on two rows: keep the union of categories and any plural or singular form either row has.
+function mergeWords(a, b) {
+  const cats = [...new Set([...a.categories.split(','), ...b.categories.split(',')].filter(Boolean))].sort();
+  return { ...b, categories: cats.join(','), plural: b.plural || a.plural, singular: b.singular || a.singular };
 }
 
 function encode(v) {
@@ -113,17 +130,22 @@ async function main() {
   const bans = [...new Set(rowsOf(words.ban_list).map((r) => r.word.toLowerCase()).filter(Boolean))];
   const arc = buildArchive(rowsOf(archive.Archive));
 
-  const catCount = await commit(token, writesFor('kagedaily_categories', cats, (c) => c.name,
+  const catD = dedupe(cats, (c) => c.name, (a, b) => b);
+  const wordD = dedupe(approved, (w) => w.word, mergeWords);
+  const arcD = dedupe(arc.good, (e) => e.date, (a, b) => b);
+
+  const catCount = await commit(token, writesFor('kagedaily_categories', catD.items, (c) => c.name,
     (c) => ({ ...c, updated_at: new Date() })));
-  const wordCount = await commit(token, writesFor('kagedaily_words', approved, (w) => w.word,
+  const wordCount = await commit(token, writesFor('kagedaily_words', wordD.items, (w) => w.word,
     (w) => ({ ...w, approved_at: new Date(), source_request_id: null })));
   const banCount = await commit(token, writesFor('kagedaily_banned', bans, (w) => w,
     (w) => ({ word: w, banned_at: new Date() })));
-  const archiveCount = await commit(token, writesFor('kagedaily_archive', arc.good, (e) => e.date, (e) => e));
+  const archiveCount = await commit(token, writesFor('kagedaily_archive', arcD.items, (e) => e.date, (e) => e));
 
   console.log(JSON.stringify({ project: PROJECT_ID, categories: catCount, words: wordCount,
     skipped_not_approved: wordRows.length - approved.length, banned: banCount,
-    archive: archiveCount, archive_skipped: arc.skipped }));
+    archive: archiveCount, archive_skipped: arc.skipped,
+    duplicates_merged: { categories: catD.duplicates, words: wordD.duplicates, archive: arcD.duplicates } }));
 }
 
 module.exports = { rowsOf, buildWords, buildCategories, buildArchive, encode };
