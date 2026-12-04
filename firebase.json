@@ -6,6 +6,9 @@
   "firestore": {
     "rules": "firestore.rules"
   },
+  "database": {
+    "rules": "database.rules.json"
+  },
   "hosting": {
     "public": "staging-site",
     "ignore": [
@@ -15,55 +18,13 @@
     ],
     "cleanUrls": true,
     "rewrites": [
-      {
-        "source": "/api/words",
-        "function": {
-          "functionId": "words",
-          "region": "us-central1"
-        }
-      },
-      {
-        "source": "/api/archive",
-        "function": {
-          "functionId": "archive",
-          "region": "us-central1"
-        }
-      },
-      {
-        "source": "/api/score",
-        "function": {
-          "functionId": "score",
-          "region": "us-central1"
-        }
-      },
-      {
-        "source": "/api/submit-words",
-        "function": {
-          "functionId": "submitWord",
-          "region": "us-central1"
-        }
-      },
-      {
-        "source": "/api/stats",
-        "function": {
-          "functionId": "stats",
-          "region": "us-central1"
-        }
-      },
-      {
-        "source": "/api/admin/reviews",
-        "function": {
-          "functionId": "adminReviews",
-          "region": "us-central1"
-        }
-      },
-      {
-        "source": "/api/admin/decide",
-        "function": {
-          "functionId": "adminDecide",
-          "region": "us-central1"
-        }
-      }
+      { "source": "/api/words", "function": { "functionId": "words", "region": "us-central1" } },
+      { "source": "/api/archive", "function": { "functionId": "archive", "region": "us-central1" } },
+      { "source": "/api/score", "function": { "functionId": "score", "region": "us-central1" } },
+      { "source": "/api/submit-words", "function": { "functionId": "submitWord", "region": "us-central1" } },
+      { "source": "/api/stats", "function": { "functionId": "stats", "region": "us-central1" } },
+      { "source": "/api/admin/reviews", "function": { "functionId": "adminReviews", "region": "us-central1" } },
+      { "source": "/api/admin/decide", "function": { "functionId": "adminDecide", "region": "us-central1" } }
     ]
   }
 }
