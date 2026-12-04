@@ -1,0 +1,69 @@
+{
+  "functions": {
+    "source": "backend/functions",
+    "runtime": "nodejs22"
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "hosting": {
+    "public": "staging-site",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "cleanUrls": true,
+    "rewrites": [
+      {
+        "source": "/api/words",
+        "function": {
+          "functionId": "words",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/archive",
+        "function": {
+          "functionId": "archive",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/score",
+        "function": {
+          "functionId": "score",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/submit-words",
+        "function": {
+          "functionId": "submitWord",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/stats",
+        "function": {
+          "functionId": "stats",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/admin/reviews",
+        "function": {
+          "functionId": "adminReviews",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/admin/decide",
+        "function": {
+          "functionId": "adminDecide",
+          "region": "us-central1"
+        }
+      }
+    ]
+  }
+}

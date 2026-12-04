@@ -1,0 +1,45 @@
+# Makes one staging Google account a reviewer (admin claim) for the review page at /admin/.
+# Run by hand: Actions > Grant staging admin > Run workflow, on the staging-platform branch.
+# The account must have signed in once on staging first. Uses the same keyless login as deploys.
+name: Grant staging admin
+
+on:
+  workflow_dispatch:
+    inputs:
+      email:
+        description: Google account to make a staging reviewer
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  grant:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/functions/package-lock.json
+
+      - name: Install functions dependencies
+        working-directory: backend/functions
+        run: npm ci
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+
+      - name: Grant admin claim
+        working-directory: backend/functions
+        env:
+          ADMIN_EMAIL: ${{ inputs.email }}
+        run: node scripts/grant-admin.js "$ADMIN_EMAIL"

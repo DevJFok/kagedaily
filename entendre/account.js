@@ -10,7 +10,7 @@
   function cfg() { return root.ENTENDRE_FIREBASE || {}; }
   function configured() {
     var c = cfg();
-    return !!(c.apiKey && c.databaseURL && root.firebase && root.firebase.auth && root.firebase.database);
+    return !!(c.apiKey && root.firebase && root.firebase.auth);
   }
 
   // Starts Firebase once. Returns false if the config is blank or the SDK did not load.
@@ -19,7 +19,8 @@
     if (!configured()) return false;
     app = root.firebase.apps.length ? root.firebase.app() : root.firebase.initializeApp(cfg());
     auth = app.auth();
-    db = app.database();
+    // Realtime Database is optional: staging saves scores through the score API, so it has no database URL.
+    db = cfg().databaseURL && root.firebase.database ? app.database() : null;
     auth.onAuthStateChanged(function (u) {
       if (readyResolve) { readyResolve(u); readyResolve = null; }
       var signed = current();
@@ -65,6 +66,8 @@
     if (root.console && console.info) console.info('[Entendre account]', { signedIn: !!raw, anonymous: !!(raw && raw.isAnonymous), uid: raw ? raw.uid : null, providers: raw ? (raw.providerData || []).map(function (p) { return p.providerId; }) : [] });
     if (!raw) return Promise.resolve({ ok: false, message: 'This page doesn’t see your Google sign-in. Reload the page, then play again.' });
     if (raw.isAnonymous) return Promise.resolve({ ok: false, message: 'This page is using a guest session, not your Google account.' });
+    // No database configured (staging): the score API records the score for this account.
+    if (!db) return Promise.resolve({ ok: true, message: 'Saved to your account.' });
     var u = raw;
     var stamp = root.firebase.database.ServerValue.TIMESTAMP;
     var ref = db.ref('scores/' + u.uid + '/' + date);
@@ -82,7 +85,8 @@
   // Resolves with { 'YYYY-MM-DD': score } for the signed-in user, or null if nobody is signed in or the read fails.
   function loadScores() {
     var u = current();
-    if (!u || !init()) return Promise.resolve(null);
+    // Staging has no database: there is no account score list to read, so the caller gets null.
+    if (!u || !init() || !db) return Promise.resolve(null);
     return db.ref('scores/' + u.uid).once('value').then(function (snap) {
       var v = snap.val() || {}, out = {};
       Object.keys(v).forEach(function (d) { if (v[d] && typeof v[d].score === 'number') out[d] = v[d].score; });

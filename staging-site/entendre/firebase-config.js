@@ -1,0 +1,3 @@
+// Firebase settings for private rooms. Copy the values from Firebase console > Project settings > Your apps (Web app).
+// While apiKey or databaseURL is blank, the Private room button shows a "not set up" note and the rest of the game works as before.
+window.ENTENDRE_FIREBASE = {"projectId":"swift-implement-516522-s8","appId":"1:1003482982880:web:152a679abbeb9f8e1de385","storageBucket":"swift-implement-516522-s8.firebasestorage.app","apiKey":"AIzaSyCEZWPejC1pZNI8YiFGhRDiUhdJlkuq6oY","authDomain":"swift-implement-516522-s8.firebaseapp.com","messagingSenderId":"1003482982880","projectNumber":"1003482982880","version":"2"}; // staging project only

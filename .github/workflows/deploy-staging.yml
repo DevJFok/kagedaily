@@ -1,0 +1,51 @@
+# Deploys the staging platform to Firebase project swift-implement-516522-s8.
+# Runs on push to staging-platform. Authenticates with Workload Identity Federation (no keys).
+# Needs two repository variables: GCP_WIF_PROVIDER and GCP_DEPLOY_SA (see scripts/setup-staging-gcp.sh).
+name: Deploy staging
+
+on:
+  push:
+    branches: [staging-platform]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+env:
+  FIREBASE_PROJECT: swift-implement-516522-s8
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/functions/package-lock.json
+
+      - name: Test backend
+        working-directory: backend/functions
+        run: |
+          npm ci
+          npm test
+
+      - name: Build staging site
+        run: node scripts/build-staging-site.js
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+
+      - name: Deploy functions, hosting and Firestore rules
+        run: npx --yes firebase-tools@latest deploy --only functions,hosting,firestore:rules --project "$FIREBASE_PROJECT" --non-interactive
