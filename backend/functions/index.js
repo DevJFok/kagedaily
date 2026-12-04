@@ -26,7 +26,7 @@ function cors(req, res) {
     res.set('Access-Control-Allow-Origin', origin);
     res.set('Vary', 'Origin');
   }
-  res.set('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Firebase-AppCheck');
 }
 
@@ -41,7 +41,7 @@ async function appCheckAllows(req, endpoint) {
   return status === 'valid' || !APP_CHECK_ENFORCE;
 }
 
-// A signed-in score must come with a Firebase ID token. The uid is taken from the token, never from the body.
+// A signed-in request must come with a Firebase ID token. The uid is taken from the token, never from the body.
 async function verifiedUid(req) {
   const m = /^Bearer (.+)$/.exec(req.get('Authorization') || '');
   if (!m) return null;
@@ -72,6 +72,36 @@ exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: 10
     return res.status(result.status).json(result.body);
   } catch (err) {
     console.error('score submit failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// The signed-in player's own daily scores, newest 60 days: { ok, scores: { 'YYYY-MM-DD': score } }.
+// Served at /api/my-scores. Reads scores/entendre/{uid}/{date}, written by the score API. Never cached.
+exports.myScores = onRequest({ region: 'us-central1', cors: false, maxInstances: 10 }, async (req, res) => {
+  cors(req, res);
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  res.set('Cache-Control', 'no-store');
+  if (!(await appCheckAllows(req, 'myScores'))) return res.status(401).json({ ok: false, error: 'app check failed' });
+  if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'myscores', limit: 60, now: new Date() }))) {
+    return res.status(429).json({ ok: false, error: 'too many requests' });
+  }
+  const uid = await verifiedUid(req);
+  if (!uid) return res.status(401).json({ ok: false, error: 'sign-in token required' });
+  try {
+    const snap = await admin.firestore().collection(`scores/entendre/${uid}`)
+      .orderBy(admin.firestore.FieldPath.documentId(), 'desc').limit(60).get();
+    const scores = {};
+    snap.docs.forEach((d) => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d.id)) return;
+      const v = d.data() || {};
+      const s = typeof v.score === 'number' ? v.score : (typeof v.total === 'number' ? v.total : null);
+      if (s !== null) scores[d.id] = s;
+    });
+    return res.json({ ok: true, scores });
+  } catch (err) {
+    console.error('my scores read failed', err && err.message);
     return res.status(500).json({ ok: false, error: 'server error' });
   }
 });
