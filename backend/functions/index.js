@@ -10,8 +10,9 @@ if (!admin.apps.length) admin.initializeApp();
 
 const ALLOWED_ORIGINS = ['https://kagedaily.com', 'https://staging.kagedaily.com'];
 
-// App Check. While false, a missing or invalid token is only logged (monitor mode). Set to true to refuse those requests.
-const APP_CHECK_ENFORCE = false;
+// App Check. When true, requests without a valid App Check token are refused with 401. When false (monitor mode),
+// they are only logged. Turned on for staging 2026-12-04 after score, submitWord and myScores all logged valid.
+const APP_CHECK_ENFORCE = true;
 
 // The game's day: the puzzle and the per-device word cap both turn over at midnight New York time.
 const GAME_TIME_ZONE = 'America/New_York';
