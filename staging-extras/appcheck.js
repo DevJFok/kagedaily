@@ -1,9 +1,10 @@
-/* Staging only. Turns on Firebase App Check (reCAPTCHA v3) and adds the App Check token to every /api/ request.
- * Copied into staging-site/entendre/ by scripts/build-staging-site.js. Production does not load this file.
+/* Staging only. Turns on Firebase App Check (Fraud Defense, formerly reCAPTCHA Enterprise) and adds the
+ * App Check token to every /api/ request. Copied into staging-site/entendre/ by scripts/build-staging-site.js.
+ * Production does not load this file.
  * The token is kept in memory so requests sent while the page is closing (keepalive) still carry it without waiting. */
 (function (root) {
   'use strict';
-  var SITE_KEY = '6LcCIz8uAAAAAOXFZjyVjvrrsL4c8OOJSPZBu5n1';
+  var SITE_KEY = '6LfRAj8uAAAAAJ_1-ziGFjwrvZtHdf8Li4xU1Jmb';
   var token = null;
 
   function start() {
@@ -12,7 +13,7 @@
       if (root.EntendreAccount && root.EntendreAccount.init) root.EntendreAccount.init();
       if (!root.firebase.apps.length) root.firebase.initializeApp(root.ENTENDRE_FIREBASE);
       var ac = root.firebase.appCheck();
-      ac.activate(SITE_KEY, true);
+      ac.activate(new root.firebase.appCheck.ReCaptchaEnterpriseProvider(SITE_KEY), true);
       ac.onTokenChanged(function (t) { token = t && t.token ? t.token : token; });
       ac.getToken(false).then(function (t) { token = t.token; }, function () { /* no token: requests go without it */ });
     } catch (e) { /* App Check unavailable: the game still works */ }
