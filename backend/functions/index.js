@@ -10,6 +10,9 @@ if (!admin.apps.length) admin.initializeApp();
 
 const ALLOWED_ORIGINS = ['https://kagedaily.com', 'https://staging.kagedaily.com'];
 
+// App Check. While false, a missing or invalid token is only logged (monitor mode). Set to true to refuse those requests.
+const APP_CHECK_ENFORCE = false;
+
 // Browser posts send text/plain, so the body may arrive as a raw string rather than parsed JSON.
 function bodyOf(req) {
   if (req.body && typeof req.body === 'object') return req.body;
@@ -24,7 +27,18 @@ function cors(req, res) {
     res.set('Vary', 'Origin');
   }
   res.set('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.set('Access-Control-Allow-Headers', 'Content-Type');
+  res.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Firebase-AppCheck');
+}
+
+// Checks the App Check token and logs the result. Returns true when the request may continue.
+async function appCheckAllows(req, endpoint) {
+  const token = req.get('X-Firebase-AppCheck');
+  let status = 'missing';
+  if (token) {
+    try { await admin.appCheck().verifyToken(token); status = 'valid'; } catch (e) { status = 'invalid'; }
+  }
+  console.log(JSON.stringify({ appcheck: status, endpoint, enforced: APP_CHECK_ENFORCE }));
+  return status === 'valid' || !APP_CHECK_ENFORCE;
 }
 
 // A signed-in score must come with a Firebase ID token. The uid is taken from the token, never from the body.
@@ -43,7 +57,7 @@ exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: 10
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
 
-  // TODO before launch: App Check token check.
+  if (!(await appCheckAllows(req, 'score'))) return res.status(401).json({ ok: false, error: 'app check failed' });
   if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'score', limit: 60, now: new Date() }))) {
     return res.status(429).json({ ok: false, error: 'too many requests' });
   }
@@ -77,6 +91,7 @@ exports.submitWord = onRequest({ region: 'us-central1', cors: false, maxInstance
   cors(req, res);
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  if (!(await appCheckAllows(req, 'submitWord'))) return res.status(401).json({ ok: false, error: 'app check failed' });
   if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'submit', limit: 30, now: new Date() }))) {
     return res.status(429).json({ ok: false, error: 'too many requests' });
   }
