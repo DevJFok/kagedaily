@@ -23,7 +23,7 @@ fi
 
 for role in roles/firebase.admin roles/cloudfunctions.admin roles/cloudbuild.builds.editor \
   roles/iam.serviceAccountUser roles/run.admin roles/artifactregistry.admin \
-  roles/serviceusage.serviceUsageConsumer roles/storage.admin; do
+  roles/serviceusage.serviceUsageConsumer roles/storage.admin roles/firebaseauth.admin; do
   gcloud projects add-iam-policy-binding "$PROJECT" --member="serviceAccount:$SA_EMAIL" --role="$role" --condition=None >/dev/null
 done
 
