@@ -10,9 +10,12 @@ if (!admin.apps.length) admin.initializeApp();
 
 const ALLOWED_ORIGINS = ['https://kagedaily.com', 'https://staging.kagedaily.com'];
 
+// Which Firebase project this code runs in.
+const PROJECT_ID = process.env.GCLOUD_PROJECT || (JSON.parse(process.env.FIREBASE_CONFIG || '{}').projectId) || '';
+
 // App Check. When true, requests without a valid App Check token are refused with 401. When false (monitor mode),
-// they are only logged. Turned on for staging 2026-12-04 after score, submitWord and myScores all logged valid.
-const APP_CHECK_ENFORCE = true;
+// they are only logged. Staging enforces (since 2026-12-04). Production starts in monitor mode for its first week.
+const APP_CHECK_ENFORCE = PROJECT_ID !== 'kagedaily';
 
 // The game's day: the puzzle and the per-device word cap both turn over at midnight New York time.
 const GAME_TIME_ZONE = 'America/New_York';
@@ -210,7 +213,7 @@ exports.stats = onRequest({ region: 'us-central1', cors: false, maxInstances: 10
   }
 });
 
-// Review tools. A Firebase ID token whose custom claim admin is true. Used only by the staging admin page.
+// Review tools. A Firebase ID token whose custom claim admin is true. Used only by the admin page.
 async function adminUid(req) {
   const m = /^Bearer (.+)$/.exec(req.get('Authorization') || '');
   if (!m) return null;
