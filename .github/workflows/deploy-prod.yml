@@ -1,6 +1,7 @@
 # Deploys production to Firebase project kagedaily. Runs on push to the production branch.
 # Authenticates with Workload Identity Federation (no keys). Trust is limited to branch production.
 # Needs repository variables GCP_PROD_WIF_PROVIDER and GCP_PROD_DEPLOY_SA (see scripts/setup-prod-gcp.sh).
+# --force lets the deploy set the cleanup policy for old function builds without asking.
 name: Deploy production
 
 on:
@@ -47,4 +48,4 @@ jobs:
           service_account: ${{ vars.GCP_PROD_DEPLOY_SA }}
 
       - name: Deploy functions, hosting, Firestore rules and Realtime Database rules
-        run: npx --yes firebase-tools@latest deploy --config firebase.prod.json --only functions,hosting,firestore:rules,database --project "$FIREBASE_PROJECT" --non-interactive
+        run: npx --yes firebase-tools@latest deploy --config firebase.prod.json --only functions,hosting,firestore:rules,database --project "$FIREBASE_PROJECT" --non-interactive --force
