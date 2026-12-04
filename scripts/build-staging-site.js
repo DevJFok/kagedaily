@@ -35,6 +35,8 @@ function htmlStaging(s) {
   s = s.replace(/<body([^>]*)>/i, (m) => m + '\n' + BANNER);
   s = s.replace(/<script[^>]*src="[^"]*googlesyndication[^"]*"[^>]*><\/script>/gi, '');
   s = s.replace(/<script src="ads\.js"><\/script>\s*/g, '');
+  // AdSense account tag belongs to production only.
+  s = s.replace(/<meta name="google-adsense-account"[^>]*>\s*/gi, '');
   return s;
 }
 
