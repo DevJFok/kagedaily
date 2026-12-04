@@ -21,7 +21,10 @@
   function createQueue(opts) {
     var endpoint = opts.endpoint, batchSize = opts.batchSize, dailyCap = opts.dailyCap;
     var storage = opts.storage, doFetch = opts.fetch, isBlocked = opts.isBlocked, now = opts.now;
-    var pending = [], seen = Object.create(null);
+    var flushDelayMs = opts.flushDelayMs || 2000;
+    var schedule = opts.schedule || function (fn, ms) { return setTimeout(fn, ms); };
+    var cancel = opts.cancel || function (t) { clearTimeout(t); };
+    var pending = [], seen = Object.create(null), timer = null;
 
     function getStored(key, fallback) {
       try { var v = storage && storage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
@@ -54,11 +57,20 @@
       pending.push({ word: word, categories: puzzleCategories });
       setStored(SENT_KEY, { date: todayUtc(now), count: loggedToday() + 1 });
       if (pending.length >= batchSize) flush();
+      else scheduleFlush();
       return true;
+    }
+
+    // Each rejected word starts a short pause; words that arrive within it go out together.
+    function scheduleFlush() {
+      if (timer !== null) cancel(timer);
+      timer = schedule(function () { timer = null; flush(); }, flushDelayMs);
+      if (timer && typeof timer === 'object' && timer.unref) timer.unref();
     }
 
     // Sends everything queued, in batches. Failed batches go back in the queue for the next flush.
     function flush() {
+      if (timer !== null) { cancel(timer); timer = null; }
       if (!endpoint || !pending.length || !doFetch) return Promise.resolve();
       var toSend = pending.splice(0, pending.length);
       var jobs = batches(toSend, batchSize).map(function (chunk) {
@@ -67,7 +79,10 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // plain text avoids a CORS preflight
           body: JSON.stringify({ device: deviceId(), words: chunk }),
           keepalive: true
-        })).catch(function () { pending.push.apply(pending, chunk); });
+        })).then(function (res) {
+          // Over the per-IP limit: keep the words for the next flush.
+          if (res && res.status === 429) pending.push.apply(pending, chunk);
+        }, function () { pending.push.apply(pending, chunk); });
       });
       return Promise.all(jobs).then(function () {});
     }
@@ -138,4 +153,10 @@
     now: function () { return Date.now(); },
     isBlocked: function (w) { return !!(root.EntendreRemote && root.EntendreRemote.blocked && root.EntendreRemote.blocked.has(w)); }
   });
+
+  // Send what is queued when the player leaves or hides the page, so closing a tab does not lose words.
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden' && root.ReviewQueue) root.ReviewQueue.flush();
+  });
+  root.addEventListener('pagehide', function () { if (root.ReviewQueue) root.ReviewQueue.flush(); });
 })(typeof window !== 'undefined' ? window : globalThis);
