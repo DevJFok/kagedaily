@@ -78,6 +78,7 @@ exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: 10
 
 // The signed-in player's own daily scores, newest 60 days: { ok, scores: { 'YYYY-MM-DD': score } }.
 // Served at /api/my-scores. Reads scores/entendre/{uid}/{date}, written by the score API. Never cached.
+// The documents are read unsorted and sorted here, so Firestore needs no extra index. One player has few documents.
 exports.myScores = onRequest({ region: 'us-central1', cors: false, maxInstances: 10 }, async (req, res) => {
   cors(req, res);
   if (req.method === 'OPTIONS') return res.status(204).end();
@@ -90,11 +91,11 @@ exports.myScores = onRequest({ region: 'us-central1', cors: false, maxInstances:
   const uid = await verifiedUid(req);
   if (!uid) return res.status(401).json({ ok: false, error: 'sign-in token required' });
   try {
-    const snap = await admin.firestore().collection(`scores/entendre/${uid}`)
-      .orderBy(admin.firestore.FieldPath.documentId(), 'desc').limit(60).get();
+    const snap = await admin.firestore().collection(`scores/entendre/${uid}`).get();
+    const docs = snap.docs.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d.id))
+      .sort((x, y) => (x.id < y.id ? 1 : -1)).slice(0, 60);
     const scores = {};
-    snap.docs.forEach((d) => {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(d.id)) return;
+    docs.forEach((d) => {
       const v = d.data() || {};
       const s = typeof v.score === 'number' ? v.score : (typeof v.total === 'number' ? v.total : null);
       if (s !== null) scores[d.id] = s;
