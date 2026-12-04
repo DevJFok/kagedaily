@@ -13,6 +13,12 @@ const ALLOWED_ORIGINS = ['https://kagedaily.com', 'https://staging.kagedaily.com
 // App Check. While false, a missing or invalid token is only logged (monitor mode). Set to true to refuse those requests.
 const APP_CHECK_ENFORCE = false;
 
+// The game's day: the puzzle and the per-device word cap both turn over at midnight New York time.
+const GAME_TIME_ZONE = 'America/New_York';
+function gameDate(d) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: GAME_TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+}
+
 // Browser posts send text/plain, so the body may arrive as a raw string rather than parsed JSON.
 function bodyOf(req) {
   if (req.body && typeof req.body === 'object') return req.body;
@@ -131,7 +137,8 @@ exports.submitWord = onRequest({ region: 'us-central1', cors: false, maxInstance
   const device = String(body.device || '').slice(0, 100);
   if (!device) return res.status(400).json({ ok: false, error: 'nothing to add' });
   const deviceKey = crypto.createHash('sha256').update(device).digest('hex');
-  const date = new Date().toISOString().slice(0, 10);
+  // The daily cap resets at midnight New York time, the same moment the puzzle changes.
+  const date = gameDate(new Date());
 
   try {
     const result = await intake(createIntakeStore(), { deviceKey, date, items: body.words, now: new Date() });
