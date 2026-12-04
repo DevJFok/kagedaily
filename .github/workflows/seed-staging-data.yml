@@ -1,0 +1,37 @@
+# Loads the staging words, categories, bans, and daily archive into Firestore from the staging Google Sheets.
+# Run by hand: Actions > Seed staging data > Run workflow, on the staging-platform branch.
+# The sheets must be shared with the deployer account as Viewer (see scripts/setup-staging-gcp.sh output).
+name: Seed staging data
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: seed-staging-data
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+
+      - name: Seed Firestore from the staging sheets
+        working-directory: backend/functions
+        run: |
+          SEED_TOKEN="$(gcloud auth print-access-token)" node scripts/seed-cloud.js

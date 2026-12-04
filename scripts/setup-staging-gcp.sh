@@ -15,7 +15,7 @@ gcloud config set project "$PROJECT"
 PROJECT_NUMBER=$(gcloud projects describe "$PROJECT" --format='value(projectNumber)')
 SA_EMAIL="$SA_NAME@$PROJECT.iam.gserviceaccount.com"
 
-gcloud services enable iam.googleapis.com iamcredentials.googleapis.com sts.googleapis.com cloudresourcemanager.googleapis.com
+gcloud services enable iam.googleapis.com iamcredentials.googleapis.com sts.googleapis.com cloudresourcemanager.googleapis.com sheets.googleapis.com firestore.googleapis.com
 
 if ! gcloud iam service-accounts describe "$SA_EMAIL" >/dev/null 2>&1; then
   gcloud iam service-accounts create "$SA_NAME" --display-name="GitHub deployer (staging)"
@@ -23,7 +23,7 @@ fi
 
 for role in roles/firebase.admin roles/cloudfunctions.admin roles/cloudbuild.builds.editor \
   roles/iam.serviceAccountUser roles/run.admin roles/artifactregistry.admin \
-  roles/serviceusage.serviceUsageConsumer roles/storage.admin roles/firebaseauth.admin; do
+  roles/serviceusage.serviceUsageConsumer roles/storage.admin roles/firebaseauth.admin roles/datastore.user; do
   gcloud projects add-iam-policy-binding "$PROJECT" --member="serviceAccount:$SA_EMAIL" --role="$role" --condition=None >/dev/null
 done
 
@@ -47,3 +47,7 @@ echo
 echo "Add these two repository VARIABLES in GitHub: Settings > Secrets and variables > Actions > Variables"
 echo "GCP_WIF_PROVIDER = projects/$PROJECT_NUMBER/locations/global/workloadIdentityPools/$POOL/providers/$PROVIDER"
 echo "GCP_DEPLOY_SA    = $SA_EMAIL"
+echo
+echo "Share both staging sheets with $SA_EMAIL as Viewer (Share button, uncheck Notify):"
+echo "  words:   1iazJdPIEY1HSpf_B42T3hM9N1m7B0n2Dw6lwIp4ssPM"
+echo "  archive: 1VMeVhQK16GwzaQ_x_raqZWczSsoxmfoB-3gqds3Gtzo"
