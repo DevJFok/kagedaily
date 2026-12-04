@@ -4,9 +4,10 @@
 // Same rules as seed-staging.js. Safe to re-run: documents are overwritten by ID.
 // Duplicate IDs in the sheets are merged before writing, because Firestore rejects two writes to one document in a request.
 // Archive rows whose categories no approved word has are not written, are listed in the summary, and any old copy is deleted.
-const PROJECT_ID = 'swift-implement-516522-s8';
-const WORDS_SHEET = '1iazJdPIEY1HSpf_B42T3hM9N1m7B0n2Dw6lwIp4ssPM';
-const ARCHIVE_SHEET = '1VMeVhQK16GwzaQ_x_raqZWczSsoxmfoB-3gqds3Gtzo';
+// Staging by default. The production copy workflow sets SEED_PROJECT, SEED_WORDS_SHEET and SEED_ARCHIVE_SHEET.
+const PROJECT_ID = process.env.SEED_PROJECT || 'swift-implement-516522-s8';
+const WORDS_SHEET = process.env.SEED_WORDS_SHEET || '1iazJdPIEY1HSpf_B42T3hM9N1m7B0n2Dw6lwIp4ssPM';
+const ARCHIVE_SHEET = process.env.SEED_ARCHIVE_SHEET || '1VMeVhQK16GwzaQ_x_raqZWczSsoxmfoB-3gqds3Gtzo';
 const DB = `projects/${PROJECT_ID}/databases/(default)/documents`;
 
 // Turns a Sheets grid (first row is the header) into objects, skipping empty rows. Same as readRows in seed-staging.js.
@@ -166,7 +167,7 @@ async function main() {
     duplicates_merged: { categories: catD.duplicates, words: wordD.duplicates, archive: arcD.duplicates } }));
 }
 
-module.exports = { rowsOf, buildWords, buildCategories, buildArchive, encode };
+module.exports = { rowsOf, buildWords, buildCategories, buildArchive, encode, encodeFields, readSheets };
 
 if (require.main === module) {
   main().catch((e) => { console.error(e.message || e); process.exit(1); });
