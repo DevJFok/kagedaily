@@ -84,10 +84,11 @@ const appCheckAdded = edit('entendre/index.html', (s) => {
 const reviewChanged = edit('entendre/review-queue.js', (s) =>
   s.replace(/var CONFIG = \{[^}]*\};/, "var CONFIG = { endpoint: '/api/submit-words', scoreEndpoint: '/api/score', statsEndpoint: '/api/stats', archivePost: false, statsEnabled: true, batchSize: 50, dailyCap: 200 };"));
 // Staging web app config (public identifiers) from infra/firebase-web-staging.json, plus the staging Realtime Database
-// URL so private rooms work against the staging project only. Never the production database.
+// URL so private rooms work against the staging project only. scoresInDatabase: false keeps account scores out of
+// that database: on staging they go through the score API to Firestore.
 const stagingWebConfigPath = path.join(ROOT, 'infra', 'firebase-web-staging.json');
 const stagingWebConfig = fs.existsSync(stagingWebConfigPath) ? JSON.parse(fs.readFileSync(stagingWebConfigPath, 'utf8')) : {};
-const stagingFirebase = { ...stagingWebConfig, databaseURL: STAGING_DB_URL };
+const stagingFirebase = { ...stagingWebConfig, databaseURL: STAGING_DB_URL, scoresInDatabase: false };
 const firebaseChanged = edit('entendre/firebase-config.js', (s) =>
   s.replace(/window\.ENTENDRE_FIREBASE = \{[\s\S]*?\};/, 'window.ENTENDRE_FIREBASE = ' + JSON.stringify(stagingFirebase) + '; // staging project only'));
 const remoteChanged = edit('entendre/remote.js', (s) =>
