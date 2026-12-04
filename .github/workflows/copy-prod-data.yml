@@ -1,0 +1,55 @@
+# Copies the live data into the production project "kagedaily" before the switch:
+#   words, categories, bans and the daily archive from the production sheets (seed-cloud.js), then
+#   accounts, account scores and results-curve history from the old setup (copy-prod-data.js).
+# Runs when seed/run-copy-prod.txt changes on the production branch. Reads the old setup only.
+name: Copy production data
+
+on:
+  push:
+    branches: [production]
+    paths: [seed/run-copy-prod.txt]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: copy-production-data
+  cancel-in-progress: false
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Authenticate to Google Cloud
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_PROD_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_PROD_DEPLOY_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/spreadsheets.readonly,https://www.googleapis.com/auth/datastore,https://www.googleapis.com/auth/firebase.database,https://www.googleapis.com/auth/userinfo.email
+
+      - name: Words, categories, bans and archive from the production sheets
+        working-directory: backend/functions
+        env:
+          SEED_TOKEN: ${{ steps.auth.outputs.access_token }}
+          SEED_PROJECT: kagedaily
+          SEED_WORDS_SHEET: 12vHqO51gMYOVlvb9UtITqnml6jExnSM6Vk84YYOdKJY
+          SEED_ARCHIVE_SHEET: 1t81EHCzezSIF8Q1jeZd-gbf0b27fS6DhG-0VT88TpLw
+        run: |
+          npm ci
+          node scripts/seed-cloud.js
+
+      - name: Accounts, account scores and results-curve history from the old setup
+        working-directory: backend/functions
+        env:
+          SEED_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: node scripts/copy-prod-data.js
