@@ -21,6 +21,7 @@
       { "source": "/api/words", "function": { "functionId": "words", "region": "us-central1" } },
       { "source": "/api/archive", "function": { "functionId": "archive", "region": "us-central1" } },
       { "source": "/api/score", "function": { "functionId": "score", "region": "us-central1" } },
+      { "source": "/api/my-scores", "function": { "functionId": "myScores", "region": "us-central1" } },
       { "source": "/api/submit-words", "function": { "functionId": "submitWord", "region": "us-central1" } },
       { "source": "/api/stats", "function": { "functionId": "stats", "region": "us-central1" } },
       { "source": "/api/admin/reviews", "function": { "functionId": "adminReviews", "region": "us-central1" } },
