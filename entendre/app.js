@@ -183,10 +183,12 @@
     if (roomCode && root.EntendreRooms) root.EntendreRooms.finished(ScoringRef.total(state), { b: b, words: wordLog.slice() });
   }
 
-  // Results curve: only for today's daily game. Reads the earlier scores first, draws the curve without this player,
-  // then sends this player's score so it counts for later players.
+  // Results curve: for today's daily game and for endless. Reads the earlier scores first, draws the curve without this
+  // player, then sends this player's score so it counts for later players. Endless compares against every endless round
+  // ever played on the same pair. Archive and room rounds show no curve here.
   function showCurve(total) {
     var box = $('curveBox');
+    if (roundMode === 'endless') { $('saveNote').textContent = ''; return showEndlessCurve(total); }
     if (!isDaily) { box.hidden = true; $('beatLine').textContent = ''; if (root.postScore) root.postScore(roundDate, puzzle.categoryA.term, puzzle.categoryB.term, total, roundMode, roomCode); return; }
     box.hidden = false;
     $('beatLine').textContent = 'checking today’s scores…';
@@ -213,6 +215,17 @@
       });
   }
 
+  function showEndlessCurve(total) {
+    var date = roundDate, a = puzzle.categoryA.term, b = puzzle.categoryB.term;
+    var ui = { svg: $('curve'), beat: $('beatLine'), box: $('curveBox'), who: 'endless players', first: 'You’re the first endless player.' };
+    ui.box.hidden = false;
+    ui.beat.textContent = 'checking endless scores…';
+    var read = root.scoreStats ? root.scoreStats(date, a, b, total, 'endless') : Promise.resolve(null);
+    return read
+      .then(function (s) { try { drawCurve(s, total, ui); } catch (e) { drawCurve(null, total, ui); } })
+      .then(function () { try { if (root.postScore) root.postScore(date, a, b, total, 'endless'); } catch (e) { /* never stops the results card */ } });
+  }
+
   // Remembers each finished daily date so the homepage can show the streak.
   // Also keeps this browser's score for that date, so the homepage can show it under the day.
   function markPlayed(date, score) {
@@ -229,15 +242,17 @@
 
   // Draws a smooth bell curve of logged daily scores, with the player's score marked.
   // s: the stats from the sheet ({n, mean, sd, beat, scores}). ui: { svg, beat, box } to draw into; defaults to the daily results card.
+  // ui.who and ui.first change the wording (endless uses them); they default to the daily wording.
   // If the sheet does not return the score list yet, the curve is drawn from the mean and standard deviation instead.
   function drawCurve(s, total, ui) {
     ui = ui || { svg: $('curve'), beat: $('beatLine'), box: $('curveBox') };
     var svg = ui.svg, beat = ui.beat, box = ui.box;
     var W = 140, BASE = 72, TOP = 12, STEPS = 70;
     svg.innerHTML = '';
-    if (!s) { box.hidden = true; beat.textContent = 'Couldn’t load today’s scores.'; return; }
-    if (!s.n) { box.hidden = true; beat.textContent = 'You’re the first player today.'; return; }
-    beat.textContent = s.beat == null ? '' : 'You beat ' + Math.round(s.beat * 100) + '% of players today';
+    var who = ui.who || 'players today';
+    if (!s) { box.hidden = true; beat.textContent = 'Couldn’t load the scores.'; return; }
+    if (!s.n) { box.hidden = true; beat.textContent = ui.first || 'You’re the first player today.'; return; }
+    beat.textContent = s.beat == null ? '' : 'You beat ' + Math.round(s.beat * 100) + '% of ' + who;
     if (s.n < 2) { box.hidden = true; return; }
     var scores = Array.isArray(s.scores) && s.scores.length ? s.scores.slice() : null;
     if (!scores && !(s.sd > 0)) { box.hidden = true; return; }
@@ -342,12 +357,17 @@
 
   $('share').addEventListener('click', function () { root.shareResult && root.shareResult(state, puzzle); });
 
-  // Popup buttons: endless picks the best-overlap pair (same every time); archive lists past daily games.
-  $('endless').addEventListener('click', function () {
-    var pair = root.Puzzles.bestPair(root.EntendreRemote ? root.EntendreRemote.curated : {});
-    if (!pair) { showMsg('no endless game available yet'); return; }
-    startRound(puzzleFor(pair[0], pair[1]), 'endless');
-  });
+  // Endless: picks the best-overlap pair (same every time). Used by the start screen and the results popup.
+  // Waits for the word lists, since the start screen can be clicked before they finish loading.
+  function startEndless() {
+    (root.EntendreReady || Promise.resolve()).then(function () {
+      var pair = root.Puzzles.bestPair(root.EntendreRemote ? root.EntendreRemote.curated : {});
+      if (!pair) { showMsg('no endless game available yet'); return; }
+      startRound(puzzleFor(pair[0], pair[1]), 'endless');
+    });
+  }
+  $('endless').addEventListener('click', startEndless);
+  $('playEndless').addEventListener('click', startEndless);
   // Archive list: shared by the start screen's Play archive button and the results popup's Play archive button.
   function openArchive() {
     var today = localDateString(new Date());

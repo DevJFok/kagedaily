@@ -34,4 +34,9 @@ function statsPathFor(gameId, date, a, b) {
   return `stats/${gameId}/daily/${date}_${a}_${b}`;
 }
 
-module.exports = { applyScore, summarize, statsPathFor };
+// Endless has no daily reset and always uses the same pair, so its stats cover every endless round ever played on that pair.
+function endlessStatsPathFor(gameId, a, b) {
+  return `stats/${gameId}/endless/${a}_${b}`;
+}
+
+module.exports = { applyScore, summarize, statsPathFor, endlessStatsPathFor };

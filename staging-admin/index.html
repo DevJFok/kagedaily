@@ -1,237 +1,335 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Entendre review (staging)</title>
-<style>
-  body { font: 15px system-ui, sans-serif; margin: 24px; background: #fafafa; color: #222; }
-  h1 { font-size: 20px; margin: 0 0 12px; }
-  h2 { font-size: 18px; margin: 32px 0 8px; }
-  .banner { background: #b00020; color: #fff; padding: 6px 10px; border-radius: 4px; margin-bottom: 16px; }
-  table { border-collapse: collapse; width: 100%; background: #fff; }
-  th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
-  input, select { width: 100%; box-sizing: border-box; padding: 4px; }
-  button { margin-right: 6px; padding: 6px 12px; }
-  .msg { margin: 12px 0; min-height: 1.2em; }
-  .flag { color: #b00020; font-size: 13px; }
-  .today td { background: #fff8e1; }
-  .empty { color: #888; }
-  .low { color: #b00020; font-weight: 600; }
-  .note { color: #555; font-size: 13px; margin: 0 0 8px; }
-  details { margin-top: 12px; }
-</style>
-</head>
-<body>
-<div class="banner">STAGING review page. Test data only.</div>
-<h1>Pending word reviews</h1>
-<button id="signin" type="button" hidden>Sign in with Google</button>
-<button id="signout" type="button" hidden>Sign out</button>
-<div id="who"></div>
-<div class="msg" id="msg"></div>
-<table id="list" hidden>
-  <thead><tr><th>Word</th><th>Player's categories</th><th>Categories to approve</th><th>Plural</th><th>Singular</th><th></th></tr></thead>
-  <tbody id="rows"></tbody>
-</table>
+// Cloud Function: POST /score. Runs under the project's own service account, so no key is needed.
+const { onRequest } = require('firebase-functions/v2/https');
+const admin = require('firebase-admin');
+const { submitScore } = require('./lib/scoreService');
+const { createFirestoreStore } = require('./lib/firestoreStore');
+const { withinLimit } = require('./lib/rateLimit');
+const { createRateLimitStore } = require('./lib/rateLimitStore');
 
-<section id="archiveSection" hidden>
-  <h2>Daily puzzles</h2>
-  <p class="note">Each day's two categories. Changes reach the game within 5 minutes. A day left empty gets a random pair.
-    "Both" is how many words fit both categories; under 3 is marked red.</p>
-  <div class="msg" id="archiveMsg"></div>
-  <table>
-    <thead><tr><th>Date</th><th>Category A</th><th>Category B</th><th>Both</th><th></th></tr></thead>
-    <tbody id="archiveRows"></tbody>
-  </table>
-  <details>
-    <summary>Past days</summary>
-    <table>
-      <thead><tr><th>Date</th><th>Category A</th><th>Category B</th><th>Both</th></tr></thead>
-      <tbody id="pastRows"></tbody>
-    </table>
-  </details>
-</section>
+if (!admin.apps.length) admin.initializeApp();
 
-<script src="../entendre/firebase-config.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script>
-(function () {
-  'use strict';
-  var app = firebase.initializeApp(window.ENTENDRE_FIREBASE);
-  var auth = app.auth();
-  var $ = function (id) { return document.getElementById(id); };
-  var DAYS_AHEAD = 45;
+const ALLOWED_ORIGINS = ['https://kagedaily.com', 'https://staging.kagedaily.com'];
 
-  function say(text) { $('msg').textContent = text || ''; }
-  function sayArchive(text) { $('archiveMsg').textContent = text || ''; }
+// Which Firebase project this code runs in.
+const PROJECT_ID = process.env.GCLOUD_PROJECT || (JSON.parse(process.env.FIREBASE_CONFIG || '{}').projectId) || '';
 
-  function token() { return auth.currentUser ? auth.currentUser.getIdToken() : Promise.reject(new Error('Sign in first.')); }
+// App Check. When true, requests without a valid App Check token are refused with 401. When false (monitor mode),
+// they are only logged. Staging enforces (since 2026-12-04). Production starts in monitor mode for its first week.
+const APP_CHECK_ENFORCE = PROJECT_ID !== 'kagedaily';
 
-  function api(path, opts) {
-    return token().then(function (t) {
-      var init = Object.assign({ headers: { Authorization: 'Bearer ' + t } }, opts || {});
-      if (opts && opts.body) init.headers['Content-Type'] = 'text/plain;charset=utf-8';
-      return fetch(path, init);
-    }).then(function (r) {
-      return r.json().catch(function () { return { ok: false, error: 'bad response' }; }).then(function (j) {
-        if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
-        return j;
-      });
-    });
+// The game's day: the puzzle and the per-device word cap both turn over at midnight New York time.
+const GAME_TIME_ZONE = 'America/New_York';
+function gameDate(d) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: GAME_TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+}
+
+// Browser posts send text/plain, so the body may arrive as a raw string rather than parsed JSON.
+function bodyOf(req) {
+  if (req.body && typeof req.body === 'object') return req.body;
+  const raw = req.rawBody ? req.rawBody.toString('utf8') : (typeof req.body === 'string' ? req.body : '');
+  try { return raw ? JSON.parse(raw) : {}; } catch (e) { return {}; }
+}
+
+function cors(req, res) {
+  const origin = req.headers.origin;
+  if (origin && ALLOWED_ORIGINS.includes(origin)) {
+    res.set('Access-Control-Allow-Origin', origin);
+    res.set('Vary', 'Origin');
   }
+  res.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Firebase-AppCheck');
+}
 
-  function cell(text) { var td = document.createElement('td'); td.textContent = text; return td; }
-
-  function input(value) { var i = document.createElement('input'); i.value = value || ''; return i; }
-
-  // ----- Word reviews -----
-
-  function load() {
-    say('Loading…');
-    api('/api/admin/reviews').then(function (j) {
-      var rows = $('rows'); rows.textContent = '';
-      j.reviews.forEach(function (r) {
-        var tr = document.createElement('tr');
-        var word = cell(r.word); if (r.needs_fix) { var f = document.createElement('div'); f.className = 'flag'; f.textContent = 'needs fix'; word.appendChild(f); }
-        tr.appendChild(word);
-        tr.appendChild(cell(r.categories));
-        var cat = input(r.category_to_add || r.categories), plural = input(r.plural), singular = input(r.singular);
-        var td1 = document.createElement('td'); td1.appendChild(cat); tr.appendChild(td1);
-        var td2 = document.createElement('td'); td2.appendChild(plural); tr.appendChild(td2);
-        var td3 = document.createElement('td'); td3.appendChild(singular); tr.appendChild(td3);
-        var actions = document.createElement('td');
-        var approve = document.createElement('button'); approve.type = 'button'; approve.textContent = 'Approve';
-        var reject = document.createElement('button'); reject.type = 'button'; reject.textContent = 'Reject';
-        approve.onclick = function () { decide(r.id, 'approve', { category_to_add: cat.value, plural: plural.value, singular: singular.value }); };
-        reject.onclick = function () { decide(r.id, 'reject', {}); };
-        actions.appendChild(approve); actions.appendChild(reject); tr.appendChild(actions);
-        rows.appendChild(tr);
-      });
-      $('list').hidden = false;
-      say(j.reviews.length ? j.reviews.length + ' pending' : 'Nothing pending.');
-    }).catch(function (e) {
-      $('list').hidden = true;
-      say(e.message === 'admin only' ? 'This account is not an admin on the staging project.' : 'Could not load: ' + e.message);
-    });
+// Checks the App Check token and logs the result. Returns true when the request may continue.
+async function appCheckAllows(req, endpoint) {
+  const token = req.get('X-Firebase-AppCheck');
+  let status = 'missing';
+  if (token) {
+    try { await admin.appCheck().verifyToken(token); status = 'valid'; } catch (e) { status = 'invalid'; }
   }
+  console.log(JSON.stringify({ appcheck: status, endpoint, enforced: APP_CHECK_ENFORCE }));
+  return status === 'valid' || !APP_CHECK_ENFORCE;
+}
 
-  function decide(id, status, extra) {
-    var body = Object.assign({ id: id, status: status }, extra);
-    say('Saving…');
-    api('/api/admin/decide', { method: 'POST', body: JSON.stringify(body) })
-      .then(function () { say('Saved. The review is applied in a moment.'); setTimeout(load, 1500); })
-      .catch(function (e) { say('Could not save: ' + e.message); });
+// A signed-in request must come with a Firebase ID token. The uid is taken from the token, never from the body.
+async function verifiedUid(req) {
+  const m = /^Bearer (.+)$/.exec(req.get('Authorization') || '');
+  if (!m) return null;
+  try {
+    return (await admin.auth().verifyIdToken(m[1])).uid;
+  } catch (e) {
+    return null;
   }
+}
 
-  // ----- Daily puzzles -----
+exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: 10 }, async (req, res) => {
+  cors(req, res);
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
 
-  function addDays(dateStr, n) {
-    var d = new Date(dateStr + 'T12:00:00Z');
-    d.setUTCDate(d.getUTCDate() + n);
-    return d.toISOString().slice(0, 10);
+  if (!(await appCheckAllows(req, 'score'))) return res.status(401).json({ ok: false, error: 'app check failed' });
+  if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'score', limit: 60, now: new Date() }))) {
+    return res.status(429).json({ ok: false, error: 'too many requests' });
   }
-
-  function dayLabel(dateStr) {
-    var d = new Date(dateStr + 'T12:00:00Z');
-    return dateStr + ' ' + d.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
-  }
-
-  function categorySelect(categories, value) {
-    var s = document.createElement('select');
-    var blank = document.createElement('option'); blank.value = ''; blank.textContent = '(none)'; s.appendChild(blank);
-    var found = false;
-    categories.forEach(function (c) {
-      var o = document.createElement('option'); o.value = c.name; o.textContent = c.name + ' (' + c.words + ')';
-      if (c.name === value) { o.selected = true; found = true; }
-      s.appendChild(o);
-    });
-    if (value && !found) {
-      var o = document.createElement('option'); o.value = value; o.textContent = value + ' (no words)'; o.selected = true;
-      s.appendChild(o);
+  try {
+    const body = bodyOf(req);
+    if (body.uid) {
+      const uid = await verifiedUid(req);
+      if (!uid) return res.status(401).json({ ok: false, error: 'sign-in token required' });
+      body.uid = uid;
     }
-    return s;
+    const result = await submitScore(createFirestoreStore(), body, new Date());
+    return res.status(result.status).json(result.body);
+  } catch (err) {
+    console.error('score submit failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
   }
+});
 
-  function bothCell(day) {
-    var td = cell(day ? String(day.shared) : '');
-    if (day && day.shared < 3) td.className = 'low';
-    return td;
+// The signed-in player's own daily scores, newest 60 days: { ok, scores: { 'YYYY-MM-DD': score } }.
+// Served at /api/my-scores. Reads scores/entendre/{uid}/{date}, written by the score API. Never cached.
+// The documents are read unsorted and sorted here, so Firestore needs no extra index. One player has few documents.
+exports.myScores = onRequest({ region: 'us-central1', cors: false, maxInstances: 10 }, async (req, res) => {
+  cors(req, res);
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  res.set('Cache-Control', 'no-store');
+  if (!(await appCheckAllows(req, 'myScores'))) return res.status(401).json({ ok: false, error: 'app check failed' });
+  if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'myscores', limit: 60, now: new Date() }))) {
+    return res.status(429).json({ ok: false, error: 'too many requests' });
   }
-
-  function loadArchive() {
-    sayArchive('Loading…');
-    api('/api/admin/archive').then(function (j) {
-      var byDate = {};
-      j.days.forEach(function (d) { byDate[d.date] = d; });
-      var dates = [];
-      for (var i = 0; i < DAYS_AHEAD; i++) dates.push(addDays(j.today, i));
-      j.days.forEach(function (d) { if (d.date > dates[dates.length - 1]) dates.push(d.date); });
-
-      var rows = $('archiveRows'); rows.textContent = '';
-      dates.forEach(function (date) {
-        var day = byDate[date];
-        var tr = document.createElement('tr');
-        if (date === j.today) tr.className = 'today';
-        tr.appendChild(cell(dayLabel(date) + (date === j.today ? ' (today)' : '')));
-        var a = categorySelect(j.categories, day && day.category_a), b = categorySelect(j.categories, day && day.category_b);
-        var tdA = document.createElement('td'); tdA.appendChild(a); tr.appendChild(tdA);
-        var tdB = document.createElement('td'); tdB.appendChild(b); tr.appendChild(tdB);
-        var both = bothCell(day); if (!day) { both.textContent = 'empty'; both.className = 'empty'; }
-        tr.appendChild(both);
-        var actions = document.createElement('td');
-        var save = document.createElement('button'); save.type = 'button'; save.textContent = 'Save';
-        save.onclick = function () { setDay({ date: date, category_a: a.value, category_b: b.value }); };
-        actions.appendChild(save);
-        if (day) {
-          var clear = document.createElement('button'); clear.type = 'button'; clear.textContent = 'Clear';
-          clear.onclick = function () { if (confirm('Clear ' + date + '? That day will get a random pair.')) setDay({ date: date, clear: true }); };
-          actions.appendChild(clear);
-        }
-        tr.appendChild(actions);
-        rows.appendChild(tr);
-      });
-
-      var past = $('pastRows'); past.textContent = '';
-      j.days.filter(function (d) { return d.date < j.today; }).reverse().forEach(function (d) {
-        var tr = document.createElement('tr');
-        tr.appendChild(cell(dayLabel(d.date)));
-        tr.appendChild(cell(d.category_a));
-        tr.appendChild(cell(d.category_b));
-        tr.appendChild(bothCell(d));
-        past.appendChild(tr);
-      });
-
-      $('archiveSection').hidden = false;
-      var empty = dates.filter(function (d) { return !byDate[d]; }).length;
-      sayArchive(empty ? empty + ' of the next ' + DAYS_AHEAD + ' days are empty.' : 'The next ' + DAYS_AHEAD + ' days are all set.');
-    }).catch(function (e) {
-      $('archiveSection').hidden = e.message === 'admin only';
-      sayArchive('Could not load the schedule: ' + e.message);
+  const uid = await verifiedUid(req);
+  if (!uid) return res.status(401).json({ ok: false, error: 'sign-in token required' });
+  try {
+    const snap = await admin.firestore().collection(`scores/entendre/${uid}`).get();
+    const docs = snap.docs.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d.id))
+      .sort((x, y) => (x.id < y.id ? 1 : -1)).slice(0, 60);
+    const scores = {};
+    docs.forEach((d) => {
+      const v = d.data() || {};
+      const s = typeof v.score === 'number' ? v.score : (typeof v.total === 'number' ? v.total : null);
+      if (s !== null) scores[d.id] = s;
     });
+    return res.json({ ok: true, scores });
+  } catch (err) {
+    console.error('my scores read failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// Player word submissions. Device ID is hashed before it is stored.
+const crypto = require('crypto');
+const { onDocumentUpdated } = require('firebase-functions/v2/firestore');
+const { intake } = require('./lib/intake');
+const { createIntakeStore, createDecisionStore } = require('./lib/reviewStore');
+const { decideReview } = require('./lib/reviewService');
+const { buildWordPayload } = require('./lib/wordPayload');
+const { buildArchivePayload } = require('./lib/archivePayload');
+const { summarize, statsPathFor, endlessStatsPathFor } = require('./lib/statsService');
+const { normCategory, CATEGORY } = require('./lib/validateScore');
+
+exports.submitWord = onRequest({ region: 'us-central1', cors: false, maxInstances: 10 }, async (req, res) => {
+  cors(req, res);
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  if (!(await appCheckAllows(req, 'submitWord'))) return res.status(401).json({ ok: false, error: 'app check failed' });
+  if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'submit', limit: 30, now: new Date() }))) {
+    return res.status(429).json({ ok: false, error: 'too many requests' });
   }
 
-  function setDay(body) {
-    sayArchive('Saving ' + body.date + '…');
-    api('/api/admin/archive-set', { method: 'POST', body: JSON.stringify(body) })
-      .then(function (j) {
-        sayArchive(j.cleared ? 'Cleared ' + j.cleared + '.' : 'Saved ' + j.date + ' (' + j.shared + ' words fit both).');
-        loadArchive();
-      })
-      .catch(function (e) { sayArchive('Could not save ' + body.date + ': ' + e.message); });
-  }
+  const body = bodyOf(req);
+  const device = String(body.device || '').slice(0, 100);
+  if (!device) return res.status(400).json({ ok: false, error: 'nothing to add' });
+  const deviceKey = crypto.createHash('sha256').update(device).digest('hex');
+  // The daily cap resets at midnight New York time, the same moment the puzzle changes.
+  const date = gameDate(new Date());
 
-  auth.onAuthStateChanged(function (u) {
-    $('signin').hidden = !!u;
-    $('signout').hidden = !u;
-    $('who').textContent = u ? 'Signed in as ' + (u.email || u.uid) : '';
-    if (u) { load(); loadArchive(); }
-    else { $('list').hidden = true; $('archiveSection').hidden = true; say('Sign in with the admin account.'); }
-  });
-  $('signin').onclick = function () { say(''); auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function (e) { say('Sign-in failed: ' + e.message); }); };
-  $('signout').onclick = function () { auth.signOut(); };
-})();
-</script>
-</body>
-</html>
+  try {
+    const result = await intake(createIntakeStore(), { deviceKey, date, items: body.words, now: new Date() });
+    return res.status(result.status).json(result.body);
+  } catch (err) {
+    console.error('word submit failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// Runs when a reviewer sets a review to approve or reject. Writes words and bans, or returns the review.
+exports.onReviewDecided = onDocumentUpdated('kagedaily_reviews/{reviewId}', async (event) => {
+  const after = event.data && event.data.after && event.data.after.data();
+  if (!after) return;
+  const status = String(after.status || '').toLowerCase();
+  if (status !== 'approve' && status !== 'reject') return;
+  await decideReview(createDecisionStore(), event.params.reviewId, new Date());
+});
+
+// Word list for the game. Served through Hosting at /api/words, so browsers get one cached response
+// instead of reading every word from Firestore. Cache lifetime is one hour: approvals show up within that.
+exports.words = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+  if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  try {
+    const db = admin.firestore();
+    const [wordsSnap, bannedSnap] = await Promise.all([
+      db.collection('kagedaily_words').get(),
+      db.collection('kagedaily_banned').get(),
+    ]);
+    res.set('Cache-Control', 'public, max-age=3600');
+    return res.json(buildWordPayload(wordsSnap.docs.map((d) => d.data()), bannedSnap.docs.map((d) => d.data())));
+  } catch (err) {
+    console.error('words read failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// Daily category pairs by date. Served at /api/archive through Hosting, cached for five minutes.
+exports.archive = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+  if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  try {
+    const snap = await admin.firestore().collection('kagedaily_archive').get();
+    res.set('Cache-Control', 'public, max-age=300');
+    return res.json(buildArchivePayload(snap.docs.map((d) => d.data())));
+  } catch (err) {
+    console.error('archive read failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// Results-curve numbers, from scores already stored. Served at /api/stats. Never cached.
+// mode=endless reads the all-time endless curve for the pair (no date needed); otherwise the daily curve for the date.
+exports.stats = onRequest({ region: 'us-central1', cors: false, maxInstances: 10 }, async (req, res) => {
+  if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  const endless = req.query.mode === 'endless';
+  const date = String(req.query.date || '');
+  const a = normCategory(req.query.a);
+  const b = normCategory(req.query.b);
+  const score = Math.round(Number(req.query.score));
+  if ((!endless && !/^\d{4}-\d{2}-\d{2}$/.test(date)) || !CATEGORY.test(a) || !CATEGORY.test(b) || !Number.isFinite(score) || score < 0 || score > 100000) {
+    return res.status(400).json({ ok: false, error: 'bad stats request' });
+  }
+  try {
+    const path = endless ? endlessStatsPathFor('entendre', a, b) : statsPathFor('entendre', date, a, b);
+    const snap = await admin.firestore().doc(path).get();
+    res.set('Cache-Control', 'no-store');
+    return res.json({ ok: true, ...summarize(snap.exists ? snap.data() : null, score) });
+  } catch (err) {
+    console.error('stats read failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// Review tools. A Firebase ID token whose custom claim admin is true. Used only by the admin page.
+async function adminUid(req) {
+  const m = /^Bearer (.+)$/.exec(req.get('Authorization') || '');
+  if (!m) return null;
+  try {
+    const decoded = await admin.auth().verifyIdToken(m[1]);
+    return decoded.admin === true ? decoded.uid : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function millis(ts) {
+  return ts && typeof ts.toMillis === 'function' ? ts.toMillis() : null;
+}
+
+exports.adminReviews = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+  if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  if (!(await adminUid(req))) return res.status(403).json({ ok: false, error: 'admin only' });
+  try {
+    const snap = await admin.firestore().collection('kagedaily_reviews').where('status', '==', 'pending').limit(200).get();
+    res.set('Cache-Control', 'no-store');
+    return res.json({
+      ok: true,
+      reviews: snap.docs.map((d) => {
+        const r = d.data();
+        return {
+          id: d.id, word: r.word || '', categories: r.categories || '', category_to_add: r.category_to_add || '',
+          plural: r.plural || '', singular: r.singular || '', needs_fix: !!r.needs_fix, created_at: millis(r.created_at),
+        };
+      }),
+    });
+  } catch (err) {
+    console.error('admin reviews read failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// Approve or reject one review. The onReviewDecided trigger applies the decision.
+exports.adminDecide = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+  if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  const uid = await adminUid(req);
+  if (!uid) return res.status(403).json({ ok: false, error: 'admin only' });
+  const body = bodyOf(req);
+  const id = String(body.id || '').trim();
+  const status = String(body.status || '').trim();
+  if (!/^[A-Za-z0-9_-]{1,128}$/.test(id) || !['approve', 'reject'].includes(status)) {
+    return res.status(400).json({ ok: false, error: 'bad decision' });
+  }
+  const ref = admin.firestore().doc(`kagedaily_reviews/${id}`);
+  try {
+    const snap = await ref.get();
+    if (!snap.exists) return res.status(404).json({ ok: false, error: 'no such review' });
+    const update = { status, decided_by: uid, decided_at: new Date() };
+    if (status === 'approve') {
+      update.category_to_add = String(body.category_to_add || '').trim().toLowerCase();
+      update.plural = String(body.plural || '').trim().toLowerCase();
+      update.singular = String(body.singular || '').trim().toLowerCase();
+    }
+    await ref.set(update, { merge: true });
+    return res.json({ ok: true });
+  } catch (err) {
+    console.error('admin decide failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// Daily puzzle schedule (admin only). GET lists every scheduled day with how many words fit both categories, plus the
+// categories that have words. POST sets one day ({ date, category_a, category_b }) or clears it ({ date, clear: true }).
+// Firestore kagedaily_archive is the source of truth; the game reads it through /api/archive.
+const { categoryWords, sharedCount, validateArchiveChange } = require('./lib/archiveAdmin');
+
+async function playableMap() {
+  const snap = await admin.firestore().collection('kagedaily_words').get();
+  return categoryWords(snap.docs.map((d) => d.data()));
+}
+
+exports.adminArchive = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+  if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  if (!(await adminUid(req))) return res.status(403).json({ ok: false, error: 'admin only' });
+  try {
+    const [map, snap] = await Promise.all([playableMap(), admin.firestore().collection('kagedaily_archive').get()]);
+    const days = snap.docs.map((d) => d.data()).filter((e) => e && e.date)
+      .map((e) => ({ date: e.date, category_a: e.category_a || '', category_b: e.category_b || '',
+        shared: sharedCount(map, e.category_a, e.category_b) }))
+      .sort((x, y) => (x.date < y.date ? -1 : 1));
+    const categories = [...map.entries()].map(([name, set]) => ({ name, words: set.size }))
+      .sort((x, y) => (x.name < y.name ? -1 : 1));
+    res.set('Cache-Control', 'no-store');
+    return res.json({ ok: true, today: gameDate(new Date()), days, categories });
+  } catch (err) {
+    console.error('admin archive read failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+exports.adminArchiveSet = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+  if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  const uid = await adminUid(req);
+  if (!uid) return res.status(403).json({ ok: false, error: 'admin only' });
+  try {
+    const map = await playableMap();
+    const checked = validateArchiveChange(bodyOf(req), map);
+    if (!checked.ok) return res.status(400).json(checked);
+    const v = checked.value;
+    const ref = admin.firestore().doc(`kagedaily_archive/${v.date}`);
+    if (v.clear) {
+      await ref.delete();
+      return res.json({ ok: true, cleared: v.date });
+    }
+    await ref.set({ date: v.date, category_a: v.category_a, category_b: v.category_b, updated_by: uid, updated_at: new Date() });
+    return res.json({ ok: true, date: v.date, shared: sharedCount(map, v.category_a, v.category_b) });
+  } catch (err) {
+    console.error('admin archive set failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});

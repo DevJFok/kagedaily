@@ -134,11 +134,13 @@
     return Array.prototype.map.call(bytes, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
   }
 
-  // Reads today's daily-game stats for the results curve. Resolves with {n, mean, sd, beat}, or null if the read fails.
-  root.scoreStats = function (date, a, b, score) {
+  // Reads the stats for the results curve. Resolves with {n, mean, sd, beat}, or null if the read fails.
+  // mode 'endless' reads the all-time endless curve for the pair; anything else reads today's daily curve.
+  root.scoreStats = function (date, a, b, score, mode) {
     if (!CONFIG.statsEnabled || !(CONFIG.statsEndpoint || CONFIG.endpoint) || !root.fetch) return Promise.resolve(null);
+    if (mode === 'endless' && !CONFIG.statsEndpoint) return Promise.resolve(null); // the old sheet endpoint has no endless stats
     var q = '?action=stats&date=' + encodeURIComponent(date) + '&a=' + encodeURIComponent(a) +
-      '&b=' + encodeURIComponent(b) + '&score=' + encodeURIComponent(score);
+      '&b=' + encodeURIComponent(b) + '&score=' + encodeURIComponent(score) + (mode === 'endless' ? '&mode=endless' : '');
     return root.fetch((CONFIG.statsEndpoint || CONFIG.endpoint) + q)
       .then(function (r) { return r.json(); })
       .then(function (j) { return j && j.ok ? j : null; }, function () { return null; });
