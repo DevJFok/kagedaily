@@ -193,15 +193,6 @@ exports.archive = onRequest({ region: 'us-central1', cors: false, maxInstances: 
   }
 });
 
-// Every hour, copies this project's Archive sheet into kagedaily_archive (see lib/archiveSync.js), so sheet edits reach
-// the game without a release. The function's service account must be a Viewer on the sheet.
-const { onSchedule } = require('firebase-functions/v2/scheduler');
-const { syncArchive } = require('./lib/archiveSync');
-exports.archiveSync = onSchedule({ schedule: 'every 60 minutes', region: 'us-central1', timeZone: GAME_TIME_ZONE }, async () => {
-  const result = await syncArchive(PROJECT_ID);
-  console.log(JSON.stringify({ archiveSync: result }));
-});
-
 // Results-curve numbers for one daily game, from scores already stored. Served at /api/stats. Never cached.
 exports.stats = onRequest({ region: 'us-central1', cors: false, maxInstances: 10 }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
@@ -285,6 +276,57 @@ exports.adminDecide = onRequest({ region: 'us-central1', cors: false, maxInstanc
     return res.json({ ok: true });
   } catch (err) {
     console.error('admin decide failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// Daily puzzle schedule (admin only). GET lists every scheduled day with how many words fit both categories, plus the
+// categories that have words. POST sets one day ({ date, category_a, category_b }) or clears it ({ date, clear: true }).
+// Firestore kagedaily_archive is the source of truth; the game reads it through /api/archive.
+const { categoryWords, sharedCount, validateArchiveChange } = require('./lib/archiveAdmin');
+
+async function playableMap() {
+  const snap = await admin.firestore().collection('kagedaily_words').get();
+  return categoryWords(snap.docs.map((d) => d.data()));
+}
+
+exports.adminArchive = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+  if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  if (!(await adminUid(req))) return res.status(403).json({ ok: false, error: 'admin only' });
+  try {
+    const [map, snap] = await Promise.all([playableMap(), admin.firestore().collection('kagedaily_archive').get()]);
+    const days = snap.docs.map((d) => d.data()).filter((e) => e && e.date)
+      .map((e) => ({ date: e.date, category_a: e.category_a || '', category_b: e.category_b || '',
+        shared: sharedCount(map, e.category_a, e.category_b) }))
+      .sort((x, y) => (x.date < y.date ? -1 : 1));
+    const categories = [...map.entries()].map(([name, set]) => ({ name, words: set.size }))
+      .sort((x, y) => (x.name < y.name ? -1 : 1));
+    res.set('Cache-Control', 'no-store');
+    return res.json({ ok: true, today: gameDate(new Date()), days, categories });
+  } catch (err) {
+    console.error('admin archive read failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+exports.adminArchiveSet = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+  if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  const uid = await adminUid(req);
+  if (!uid) return res.status(403).json({ ok: false, error: 'admin only' });
+  try {
+    const map = await playableMap();
+    const checked = validateArchiveChange(bodyOf(req), map);
+    if (!checked.ok) return res.status(400).json(checked);
+    const v = checked.value;
+    const ref = admin.firestore().doc(`kagedaily_archive/${v.date}`);
+    if (v.clear) {
+      await ref.delete();
+      return res.json({ ok: true, cleared: v.date });
+    }
+    await ref.set({ date: v.date, category_a: v.category_a, category_b: v.category_b, updated_by: uid, updated_at: new Date() });
+    return res.json({ ok: true, date: v.date, shared: sharedCount(map, v.category_a, v.category_b) });
+  } catch (err) {
+    console.error('admin archive set failed', err && err.message);
     return res.status(500).json({ ok: false, error: 'server error' });
   }
 });

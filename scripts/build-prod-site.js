@@ -21,6 +21,12 @@ function readJson(rel) {
   return JSON.parse(fs.readFileSync(p, 'utf8'));
 }
 
+// Template placeholders must all be replaced with real values.
+function assertFilled(rel, obj) {
+  const left = Object.entries(obj).filter(([, v]) => /PASTE/i.test(String(v))).map(([k]) => k);
+  if (left.length) throw new Error(rel + ' still has placeholder values for: ' + left.join(', '));
+}
+
 function copyDir(src, dest) {
   fs.mkdirSync(dest, { recursive: true });
   for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
@@ -49,9 +55,12 @@ function eachSiteFile(dir, fn) {
 }
 
 const webConfig = readJson('infra/firebase-web-prod.json');
+assertFilled('infra/firebase-web-prod.json', webConfig);
 if (webConfig.projectId !== PROD_PROJECT) throw new Error('infra/firebase-web-prod.json is not for project ' + PROD_PROJECT);
-const appCheckKey = readJson('infra/appcheck-prod.json').siteKey;
-if (!appCheckKey || /PASTE/.test(appCheckKey)) throw new Error('infra/appcheck-prod.json has no site key');
+const appCheckConfig = readJson('infra/appcheck-prod.json');
+assertFilled('infra/appcheck-prod.json', appCheckConfig);
+const appCheckKey = appCheckConfig.siteKey;
+if (!appCheckKey) throw new Error('infra/appcheck-prod.json has no site key');
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
@@ -61,8 +70,13 @@ for (const f of ['index.html', 'about.html', 'privacy.html']) {
 copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
 copyDir(path.join(ROOT, 'entendre'), path.join(OUT, 'entendre'));
 // Admin review page (replaces the Apps Script review path). Only accounts with the admin claim can use it.
+// The source page is labelled for staging; production gets its own labels. It stays noindex.
 fs.mkdirSync(path.join(OUT, 'admin'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'staging-admin', 'index.html'), path.join(OUT, 'admin', 'index.html'));
+const adminRelabelled = edit('admin/index.html', (s) => s
+  .replace('<title>Entendre review (staging)</title>', '<title>Entendre review</title>')
+  .replace('STAGING review page. Test data only.', 'PRODUCTION review page. Changes affect the live game.')
+  .replace('This account is not an admin on the staging project.', 'This account is not an admin on the production project.'));
 
 // App Check with the production key, on the game page and the homepage.
 fs.writeFileSync(path.join(OUT, 'entendre', 'appcheck.js'),
@@ -106,4 +120,5 @@ eachSiteFile(OUT, (p) => {
 if (leftovers.length) throw new Error('Staging or old identifier left in: ' + leftovers.join(', '));
 
 console.log(JSON.stringify({ built: OUT, project: PROD_PROJECT, roomDatabase: prodFirebase.databaseURL,
-  reviewEndpointSet: reviewChanged, firebaseConfigSet: firebaseChanged, apisSet: remoteChanged, appCheckAdded, homeAppCheckAdded }));
+  reviewEndpointSet: reviewChanged, firebaseConfigSet: firebaseChanged, apisSet: remoteChanged, appCheckAdded,
+  homeAppCheckAdded, adminRelabelled }));
