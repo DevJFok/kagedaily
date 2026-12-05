@@ -183,10 +183,12 @@
     if (roomCode && root.EntendreRooms) root.EntendreRooms.finished(ScoringRef.total(state), { b: b, words: wordLog.slice() });
   }
 
-  // Results curve: only for today's daily game. Reads the earlier scores first, draws the curve without this player,
-  // then sends this player's score so it counts for later players.
+  // Results curve: for today's daily game and for endless. Reads the earlier scores first, draws the curve without this
+  // player, then sends this player's score so it counts for later players. Endless compares against every endless round
+  // ever played on the same pair. Archive and room rounds show no curve here.
   function showCurve(total) {
     var box = $('curveBox');
+    if (roundMode === 'endless') { $('saveNote').textContent = ''; return showEndlessCurve(total); }
     if (!isDaily) { box.hidden = true; $('beatLine').textContent = ''; if (root.postScore) root.postScore(roundDate, puzzle.categoryA.term, puzzle.categoryB.term, total, roundMode, roomCode); return; }
     box.hidden = false;
     $('beatLine').textContent = 'checking today’s scores…';
@@ -213,6 +215,17 @@
       });
   }
 
+  function showEndlessCurve(total) {
+    var date = roundDate, a = puzzle.categoryA.term, b = puzzle.categoryB.term;
+    var ui = { svg: $('curve'), beat: $('beatLine'), box: $('curveBox'), who: 'endless players', first: 'You’re the first endless player.' };
+    ui.box.hidden = false;
+    ui.beat.textContent = 'checking endless scores…';
+    var read = root.scoreStats ? root.scoreStats(date, a, b, total, 'endless') : Promise.resolve(null);
+    return read
+      .then(function (s) { try { drawCurve(s, total, ui); } catch (e) { drawCurve(null, total, ui); } })
+      .then(function () { try { if (root.postScore) root.postScore(date, a, b, total, 'endless'); } catch (e) { /* never stops the results card */ } });
+  }
+
   // Remembers each finished daily date so the homepage can show the streak.
   // Also keeps this browser's score for that date, so the homepage can show it under the day.
   function markPlayed(date, score) {
@@ -228,198 +241,4 @@
   }
 
   // Draws a smooth bell curve of logged daily scores, with the player's score marked.
-  // s: the stats from the sheet ({n, mean, sd, beat, scores}). ui: { svg, beat, box } to draw into; defaults to the daily results card.
-  // If the sheet does not return the score list yet, the curve is drawn from the mean and standard deviation instead.
-  function drawCurve(s, total, ui) {
-    ui = ui || { svg: $('curve'), beat: $('beatLine'), box: $('curveBox') };
-    var svg = ui.svg, beat = ui.beat, box = ui.box;
-    var W = 140, BASE = 72, TOP = 12, STEPS = 70;
-    svg.innerHTML = '';
-    if (!s) { box.hidden = true; beat.textContent = 'Couldn’t load today’s scores.'; return; }
-    if (!s.n) { box.hidden = true; beat.textContent = 'You’re the first player today.'; return; }
-    beat.textContent = s.beat == null ? '' : 'You beat ' + Math.round(s.beat * 100) + '% of players today';
-    if (s.n < 2) { box.hidden = true; return; }
-    var scores = Array.isArray(s.scores) && s.scores.length ? s.scores.slice() : null;
-    if (!scores && !(s.sd > 0)) { box.hidden = true; return; }
-    var hi = Math.max(1, total, scores ? scores[scores.length - 1] : s.mean + 3 * s.sd);
-    var yAt = scores
-      ? function (x) { return ScoringRef.density(scores, [x])[0]; }
-      : function (x) { var z = (x - s.mean) / s.sd; return Math.exp(-0.5 * z * z); };
-    box.hidden = false;
-
-    var xs = [], i;
-    for (i = 0; i <= STEPS; i++) xs.push(hi * i / STEPS);
-    var ys = xs.map(yAt);
-    var peak = Math.max.apply(null, ys) || 1;
-    var k = (BASE - TOP) / peak;
-    var pts = xs.map(function (x, j) { return [(W * j / STEPS), BASE - ys[j] * k]; });
-    var line = pts.map(function (p, j) { return (j ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
-    var parts = [];
-    parts.push('<path class="curve-area" d="' + line + ' L' + W + ',' + BASE + ' L0,' + BASE + ' Z"></path>');
-    parts.push('<path class="curve-line" d="' + line + '"></path>');
-
-    var ux = W * total / hi;
-    var uy = BASE - yAt(total) * k;
-    parts.push('<line class="curve-you" x1="' + ux.toFixed(1) + '" y1="' + (TOP + 6) + '" x2="' + ux.toFixed(1) + '" y2="' + BASE + '"></line>');
-    parts.push('<circle class="curve-dot" cx="' + ux.toFixed(1) + '" cy="' + uy.toFixed(1) + '" r="2.6"></circle>');
-    parts.push('<text class="curve-you-label" x="' + Math.min(W - 10, Math.max(10, ux)).toFixed(1) + '" y="' + (TOP - 2) + '" text-anchor="middle">you</text>');
-    parts.push('<text class="curve-text" x="0" y="' + (BASE + 10) + '">0</text>');
-    parts.push('<text class="curve-text" x="' + W + '" y="' + (BASE + 10) + '" text-anchor="end">' + Math.round(hi) + '</text>');
-    svg.innerHTML = parts.join('');
-  }
-
-  // If an in-flight submit resolves right at expiry, it is scored before the overlay reads state: wait for busy to clear.
-  function finishWhenIdle() { if (busy) setTimeout(finishWhenIdle, 30); else endGame(); }
-
-  // deadline is null for endless: no timer, the round ends only when the player gives up.
-  var deadline = 0, iv = null, roomCode = null;
-  function tick() {
-    if (over || deadline === null) return;
-    var left = Math.max(0, deadline - Date.now());
-    var s = Math.ceil(left / 1000);
-    $('timer').textContent = Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + (s % 60);
-    $('timer').classList.toggle('low', s <= 10);
-    if (left <= 0) { clearInterval(iv); input.disabled = true; $('enter').disabled = true; finishWhenIdle(); }
-  }
-  // Starts a round with the given puzzle. Daily, archive and room rounds use a 2-minute timer; endless has none.
-  // opts.deadline (ms) sets the end time for a private room, so every player in the room ends together.
-  // opts.roomCode marks a private room round, which is reported to the room and not to the daily curve.
-  function startRound(p, mode, date, opts) {
-    opts = opts || {};
-    document.body.classList.add('in-round');
-    clearInterval(iv);
-    puzzle = p;
-    roundDate = date || localDateString(new Date());
-    state = ScoringRef.createState();
-    wordLog = [];
-    over = false; busy = false;
-    list.innerHTML = '';
-    input.value = ''; showMsg('');
-    $('end').hidden = true; $('reopen').hidden = false; $('archivePage').hidden = true;
-    $('start').hidden = true; started = true; roundMode = mode; isDaily = mode === 'daily';
-    roomCode = mode === 'room' ? (opts.roomCode || null) : null;
-    $('endless').hidden = mode === 'room'; $('archive').hidden = mode === 'room'; $('privateRoomEnd').hidden = mode === 'room';
-    $('catA').textContent = p.categoryA.label;
-    $('catB').textContent = p.categoryB.label;
-    render();
-    input.disabled = false; $('enter').disabled = false;
-    if (mode === 'endless') {
-      deadline = null;
-      $('timer').textContent = 'no limit';
-      $('timer').classList.remove('low');
-    } else {
-      deadline = opts.deadline || (Date.now() + DURATION_MS);
-      iv = setInterval(tick, 250);
-      tick();
-    }
-    input.focus();
-  }
-
-  // Today's categories come from the Archive tab when it has them; otherwise the built-in daily draw is used.
-  function scheduledFor(date) {
-    var r = (root.EntendreRemote && root.EntendreRemote.archive || []).filter(function (x) { return x.date === date; })[0];
-    if (!r) return null;
-    var cur = root.EntendreRemote.curated;
-    return cur[r.a] && cur[r.b] ? puzzleFor(r.a, r.b) : null;
-  }
-
-  // Play today: starts the daily round and timer once the word sheets are loaded (or have failed to load).
-  function startToday() {
-    (root.EntendreReady || Promise.resolve()).then(function () {
-      var today = localDateString(new Date());
-      startRound(scheduledFor(today) || root.Puzzles.dailyPuzzle(today), 'daily', today);
-    });
-  }
-  $('playToday').addEventListener('click', startToday);
-
-  function labelOf(term) {
-    var p = root.Puzzles.pool.filter(function (x) { return x.term === term; })[0];
-    return p ? p.label : term;
-  }
-  function puzzleFor(a, b) {
-    return { categoryA: { label: labelOf(a), term: a }, categoryB: { label: labelOf(b), term: b } };
-  }
-
-  $('share').addEventListener('click', function () { root.shareResult && root.shareResult(state, puzzle); });
-
-  // Endless: picks the best-overlap pair (same every time). Used by the start screen and the results popup.
-  // Waits for the word lists, since the start screen can be clicked before they finish loading.
-  function startEndless() {
-    (root.EntendreReady || Promise.resolve()).then(function () {
-      var pair = root.Puzzles.bestPair(root.EntendreRemote ? root.EntendreRemote.curated : {});
-      if (!pair) { showMsg('no endless game available yet'); return; }
-      startRound(puzzleFor(pair[0], pair[1]), 'endless');
-    });
-  }
-  $('endless').addEventListener('click', startEndless);
-  $('playEndless').addEventListener('click', startEndless);
-  // Archive list: shared by the start screen's Play archive button and the results popup's Play archive button.
-  function openArchive() {
-    var today = localDateString(new Date());
-    var rows = ((root.EntendreRemote && root.EntendreRemote.archive) || []).filter(function (r) { return r.date <= today; });
-    if (!rows.length) { showMsg('no archive yet'); return; }
-    var ul = $('archiveList'); ul.innerHTML = '';
-    rows.slice().reverse().forEach(function (r) {
-      var li = document.createElement('li');
-      var btn = document.createElement('button');
-      btn.type = 'button'; btn.className = 'archive-row';
-      var dateEl = document.createElement('span'); dateEl.className = 'archive-date'; dateEl.textContent = r.date;
-      var catsEl = document.createElement('span'); catsEl.className = 'archive-cats';
-      catsEl.textContent = labelOf(r.a) + ' + ' + labelOf(r.b);
-      btn.appendChild(dateEl); btn.appendChild(catsEl);
-      btn.addEventListener('click', function () { startRound(puzzleFor(r.a, r.b), 'archive', r.date); });
-      li.appendChild(btn); ul.appendChild(li);
-    });
-    $('end').hidden = true;
-    $('start').hidden = true;
-    $('archivePage').hidden = false;
-  }
-  $('archive').addEventListener('click', openArchive);
-  $('playArchive').addEventListener('click', openArchive);
-  function setHowTo(open) { $('howTo').hidden = !open; }
-  $('howToBtn').addEventListener('click', function () { setHowTo(true); });
-  $('howToOk').addEventListener('click', function () { setHowTo(false); });
-  $('howToClose').addEventListener('click', function () { setHowTo(false); });
-  // Back to where the player came from: the start buttons before any round, the results card after one.
-  $('closeArchive').addEventListener('click', function () {
-    $('archivePage').hidden = true;
-    if (started) $('end').hidden = false; else $('start').hidden = false;
-  });
-  // X closes the popup and keeps the finished game on screen. Results brings the popup back.
-  $('closeEnd').addEventListener('click', function () { $('end').hidden = true; $('reopen').hidden = false; });
-  // Results: during a round it asks to give up; after the round it brings the results card back.
-  $('reopen').addEventListener('click', function () {
-    if (!over) { $('giveUp').hidden = false; return; }
-    $('end').hidden = false; $('reopen').hidden = true;
-  });
-  $('giveUpNo').addEventListener('click', function () { $('giveUp').hidden = true; input.focus(); });
-  $('giveUpYes').addEventListener('click', function () {
-    $('giveUp').hidden = true;
-    if (over) return;
-    clearInterval(iv); input.disabled = true; $('enter').disabled = true;
-    finishWhenIdle();
-  });
-
-  // Used by private rooms (rooms.js): start the shared round at the room's end time, and read today's puzzle for a new room.
-  root.EntendreGame.startRoom = function (code, a, b, deadline) {
-    startRound(puzzleFor(a, b), 'room', localDateString(new Date()), { deadline: deadline, roomCode: code });
-  };
-  // Used by private rooms to draw the same curve on the room results card.
-  root.EntendreGame.drawCurve = drawCurve;
-  root.EntendreGame.todayPuzzle = function () {
-    var today = localDateString(new Date());
-    var p = scheduledFor(today) || root.Puzzles.dailyPuzzle(today);
-    return { a: p.categoryA.term, b: p.categoryB.term };
-  };
-
-  // keep the input visible above the on-screen keyboard
-  if (root.visualViewport) {
-    var fit = function () {
-      $('game').style.height = root.visualViewport.height + 'px';
-      root.scrollTo(0, 0);
-    };
-    root.visualViewport.addEventListener('resize', fit);
-    root.visualViewport.addEventListener('scroll', fit);
-  }
-  input.focus();
-})(typeof window !== 'undefined' ? window : globalThis);
+  // s: the stats from the sheet ({n, mean, sd,
