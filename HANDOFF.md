@@ -30,7 +30,7 @@ Entendre is a daily word game at https://kagedaily.com/entendre/. Each day has t
 | Category B only | +1 to the multiplier |
 | Both (an "entendre") | +10 points, +1 to the multiplier, and the total doubles |
 
-The final score is points × multiplier × 2 for each entendre. **The code starts the multiplier at x0** (`entendre/scoring.js`), so a round with only A words scores 0. The written spec said x1. The owner has not yet decided which is right (see task list).
+The final score is points × multiplier × 2 for each entendre. **The multiplier starts at x0** (`entendre/scoring.js`), so a round with only A words scores 0. The written spec said x1. On 2026-12-04 the owner decided to keep x0. Do not change `entendre/scoring.js` or its tests for this.
 
 Other modes:
 - **Endless:** no timer; always the same "best overlap" pair of categories. It has its own results curve, covering every endless round ever played on that pair.
@@ -205,9 +205,7 @@ The Google Sheets (word list and archive) are now **historical copies only**. Pr
 ### C. Production admin housekeeping
 7. **Pending reviews:** work through the ~22. Fix categories such as `plant` → `plants`, and only reject junk.
 8. **Daily puzzles:** fill the next few weeks. Avoid pairs with a red "Both" count (under 3).
-9. **Scoring decision:** should the multiplier start at x0 (current code) or x1 (original spec)?
-   - x1 means changing `entendre/scoring.js` and its tests (`entendre/scoring.test.js`, `entendre/game.test.js`, `entendre/share.test.js`, `entendre/curve.test.js`).
-   - It changes everyone's scores from then on.
+9. **Scoring decision: done.** Keep x0. Do not change `entendre/scoring.js`, `entendre/scoring.test.js`, `entendre/game.test.js`, `entendre/share.test.js`, or `entendre/curve.test.js` for this. Changing to x1 would change everyone's scores from then on.
 
 ### D. To build
 10. **One-way copy from production to staging, run on demand.**
