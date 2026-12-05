@@ -342,12 +342,17 @@
 
   $('share').addEventListener('click', function () { root.shareResult && root.shareResult(state, puzzle); });
 
-  // Popup buttons: endless picks the best-overlap pair (same every time); archive lists past daily games.
-  $('endless').addEventListener('click', function () {
-    var pair = root.Puzzles.bestPair(root.EntendreRemote ? root.EntendreRemote.curated : {});
-    if (!pair) { showMsg('no endless game available yet'); return; }
-    startRound(puzzleFor(pair[0], pair[1]), 'endless');
-  });
+  // Endless: picks the best-overlap pair (same every time). Used by the start screen and the results popup.
+  // Waits for the word lists, since the start screen can be clicked before they finish loading.
+  function startEndless() {
+    (root.EntendreReady || Promise.resolve()).then(function () {
+      var pair = root.Puzzles.bestPair(root.EntendreRemote ? root.EntendreRemote.curated : {});
+      if (!pair) { showMsg('no endless game available yet'); return; }
+      startRound(puzzleFor(pair[0], pair[1]), 'endless');
+    });
+  }
+  $('endless').addEventListener('click', startEndless);
+  $('playEndless').addEventListener('click', startEndless);
   // Archive list: shared by the start screen's Play archive button and the results popup's Play archive button.
   function openArchive() {
     var today = localDateString(new Date());
