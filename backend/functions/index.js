@@ -125,7 +125,7 @@ const { createIntakeStore, createDecisionStore } = require('./lib/reviewStore');
 const { decideReview } = require('./lib/reviewService');
 const { buildWordPayload } = require('./lib/wordPayload');
 const { buildArchivePayload } = require('./lib/archivePayload');
-const { summarize, statsPathFor } = require('./lib/statsService');
+const { summarize, statsPathFor, endlessStatsPathFor } = require('./lib/statsService');
 const { normCategory, CATEGORY } = require('./lib/validateScore');
 
 exports.submitWord = onRequest({ region: 'us-central1', cors: false, maxInstances: 10 }, async (req, res) => {
@@ -154,7 +154,8 @@ exports.submitWord = onRequest({ region: 'us-central1', cors: false, maxInstance
 });
 
 // Runs when a reviewer sets a review to approve or reject. Writes words and bans, or returns the review.
-exports.onReviewDecided = onDocumentUpdated('kagedaily_reviews/{reviewId}', async (event) => {
+// maxInstances is set so it does not reserve Google's default of 100 copies, which pushes deploys over the CPU quota.
+exports.onReviewDecided = onDocumentUpdated({ document: 'kagedaily_reviews/{reviewId}', region: 'us-central1', maxInstances: 3 }, async (event) => {
   const after = event.data && event.data.after && event.data.after.data();
   if (!after) return;
   const status = String(after.status || '').toLowerCase();
@@ -164,7 +165,7 @@ exports.onReviewDecided = onDocumentUpdated('kagedaily_reviews/{reviewId}', asyn
 
 // Word list for the game. Served through Hosting at /api/words, so browsers get one cached response
 // instead of reading every word from Firestore. Cache lifetime is one hour: approvals show up within that.
-exports.words = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+exports.words = onRequest({ region: 'us-central1', cors: false, maxInstances: 3 }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   try {
     const db = admin.firestore();
@@ -181,7 +182,7 @@ exports.words = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 
 });
 
 // Daily category pairs by date. Served at /api/archive through Hosting, cached for five minutes.
-exports.archive = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+exports.archive = onRequest({ region: 'us-central1', cors: false, maxInstances: 3 }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   try {
     const snap = await admin.firestore().collection('kagedaily_archive').get();
@@ -193,18 +194,21 @@ exports.archive = onRequest({ region: 'us-central1', cors: false, maxInstances: 
   }
 });
 
-// Results-curve numbers for one daily game, from scores already stored. Served at /api/stats. Never cached.
-exports.stats = onRequest({ region: 'us-central1', cors: false, maxInstances: 10 }, async (req, res) => {
+// Results-curve numbers, from scores already stored. Served at /api/stats. Never cached.
+// mode=endless reads the all-time endless curve for the pair (no date needed); otherwise the daily curve for the date.
+exports.stats = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  const endless = req.query.mode === 'endless';
   const date = String(req.query.date || '');
   const a = normCategory(req.query.a);
   const b = normCategory(req.query.b);
   const score = Math.round(Number(req.query.score));
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !CATEGORY.test(a) || !CATEGORY.test(b) || !Number.isFinite(score) || score < 0 || score > 100000) {
+  if ((!endless && !/^\d{4}-\d{2}-\d{2}$/.test(date)) || !CATEGORY.test(a) || !CATEGORY.test(b) || !Number.isFinite(score) || score < 0 || score > 100000) {
     return res.status(400).json({ ok: false, error: 'bad stats request' });
   }
   try {
-    const snap = await admin.firestore().doc(statsPathFor('entendre', date, a, b)).get();
+    const path = endless ? endlessStatsPathFor('entendre', a, b) : statsPathFor('entendre', date, a, b);
+    const snap = await admin.firestore().doc(path).get();
     res.set('Cache-Control', 'no-store');
     return res.json({ ok: true, ...summarize(snap.exists ? snap.data() : null, score) });
   } catch (err) {
@@ -229,7 +233,7 @@ function millis(ts) {
   return ts && typeof ts.toMillis === 'function' ? ts.toMillis() : null;
 }
 
-exports.adminReviews = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+exports.adminReviews = onRequest({ region: 'us-central1', cors: false, maxInstances: 2 }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   if (!(await adminUid(req))) return res.status(403).json({ ok: false, error: 'admin only' });
   try {
@@ -252,7 +256,7 @@ exports.adminReviews = onRequest({ region: 'us-central1', cors: false, maxInstan
 });
 
 // Approve or reject one review. The onReviewDecided trigger applies the decision.
-exports.adminDecide = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+exports.adminDecide = onRequest({ region: 'us-central1', cors: false, maxInstances: 2 }, async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
   const uid = await adminUid(req);
   if (!uid) return res.status(403).json({ ok: false, error: 'admin only' });
@@ -290,7 +294,7 @@ async function playableMap() {
   return categoryWords(snap.docs.map((d) => d.data()));
 }
 
-exports.adminArchive = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+exports.adminArchive = onRequest({ region: 'us-central1', cors: false, maxInstances: 2 }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   if (!(await adminUid(req))) return res.status(403).json({ ok: false, error: 'admin only' });
   try {
@@ -309,7 +313,7 @@ exports.adminArchive = onRequest({ region: 'us-central1', cors: false, maxInstan
   }
 });
 
-exports.adminArchiveSet = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+exports.adminArchiveSet = onRequest({ region: 'us-central1', cors: false, maxInstances: 2 }, async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
   const uid = await adminUid(req);
   if (!uid) return res.status(403).json({ ok: false, error: 'admin only' });
