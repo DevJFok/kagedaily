@@ -35,8 +35,20 @@ test('daily scores update stats once; a repeated request does not', async () => 
   assert.strictEqual(st.sum, 400);
 });
 
-test('room and endless scores do not touch the daily stats', async () => {
+test('endless scores go to the all-time endless stats for the pair, never the daily stats', async () => {
   const store = createMemoryStore();
   await submitScore(store, { date: '2026-12-02', category_a: 'animal', category_b: 'brand', score: 90, mode: 'endless', request_id: 'e1' }, new Date());
+  await submitScore(store, { date: '2026-12-03', category_a: 'animal', category_b: 'brand', score: 310, mode: 'endless', request_id: 'e2' }, new Date());
   assert.strictEqual(store.docs.get('stats/entendre/daily/2026-12-02_animal_brand'), undefined);
+  const st = store.docs.get('stats/entendre/endless/animal_brand');
+  assert.strictEqual(st.n, 2);
+  assert.strictEqual(st.sum, 400);
+});
+
+test('room and archive scores do not touch any stats', async () => {
+  const store = createMemoryStore();
+  await submitScore(store, { date: '2026-12-02', category_a: 'animal', category_b: 'brand', score: 90, mode: 'room', room_number: '12345', request_id: 'r1' }, new Date());
+  await submitScore(store, { date: '2026-12-02', category_a: 'animal', category_b: 'brand', score: 90, mode: 'archive', request_id: 'a1' }, new Date());
+  assert.strictEqual(store.docs.get('stats/entendre/daily/2026-12-02_animal_brand'), undefined);
+  assert.strictEqual(store.docs.get('stats/entendre/endless/animal_brand'), undefined);
 });
