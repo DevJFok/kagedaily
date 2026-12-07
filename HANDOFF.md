@@ -99,6 +99,7 @@ Players can sign in with Google. Daily scores are saved per account and shown on
 | `deploy-prod.yml` | Deploy production | push to `production` | Same, using `firebase.prod.json` |
 | `seed-staging-data.yml` | Seed staging data | push to `staging-platform` that changes `seed/run-seed.txt` | Copies the staging Google Sheets into staging Firestore. Mostly obsolete now that data lives in Firebase. |
 | `copy-prod-data.yml` | Copy production data | push to `production` that changes `seed/run-copy-prod.txt` | One-time cutover copy (last run "copy 4"). **Do not run again**: it would overwrite production words with the old sheet. |
+| `copy-to-staging.yml` | Copy production to staging | push to `staging-platform` that changes `seed/run-copy-to-staging.txt` to something other than `idle`, or Actions → Run workflow | Reads production Firestore and writes staging. See task 11. |
 | `grant-staging-admin.yml` | Grant staging admin | manual | Gives an account the `admin` claim on staging |
 
 Repository variables: `GCP_WIF_PROVIDER`, `GCP_DEPLOY_SA`, `GCP_PROD_WIF_PROVIDER`, `GCP_PROD_DEPLOY_SA`. These are keyless and hold no secrets.
@@ -208,15 +209,14 @@ The Google Sheets (word list and archive) are now **historical copies only**. Pr
 9. **Scoring decision: done.** Keep x0. Do not change `entendre/scoring.js`, `entendre/scoring.test.js`, `entendre/game.test.js`, `entendre/share.test.js`, or `entendre/curve.test.js` for this. Changing to x1 would change everyone's scores from then on.
 
 ### D. To build
-10. **One-way copy from production to staging, run on demand.**
-    - Copy `kagedaily_words`, `kagedaily_categories`, `kagedaily_banned`, `kagedaily_archive` and the `stats/*` documents from project `kagedaily` into `swift-implement-516522-s8`.
-    - **Never copy real accounts or account scores.**
-    - Suggested shape:
-      - a new workflow on branch `staging-platform`, triggered by a change to a file such as `seed/run-copy-to-staging.txt`;
-      - it runs a script in `backend/functions/scripts/` that reads production with read-only access and writes to staging;
-      - the staging deploy service account needs Firestore read access (`roles/datastore.viewer`) on project `kagedaily`.
-    - Production must never be written to.
-11. **Add a small "Run on demand" note** on how to use the copy once it exists.
+10. **One-way copy from production to staging: built.** `backend/functions/scripts/copy-to-staging.js` and `.github/workflows/copy-to-staging.yml`. It copies `kagedaily_words`, `kagedaily_categories`, `kagedaily_banned`, `kagedaily_archive`, and the documents under `stats/entendre/` from project `kagedaily` into `swift-implement-516522-s8`. It does not copy accounts, account scores, or reviews. Production is never written to. The copy has not been run yet.
+11. **How to run the copy.**
+    - One time, before the first run: Google Cloud Shell, signed in as the owner, paste:
+      `gcloud projects add-iam-policy-binding kagedaily --member="serviceAccount:github-deployer@swift-implement-516522-s8.iam.gserviceaccount.com" --role="roles/datastore.viewer" --condition=None`
+      That role can read production Firestore and cannot write to it. The same command is in `scripts/setup-staging-gcp.sh`.
+    - Then either edit `seed/run-copy-to-staging.txt` on branch `staging-platform` (pencil, replace `idle` with `run 1`, Commit changes) or use Actions → Copy production to staging → Run workflow.
+    - The newest run should be green. The next run uses `run 2`, and so on. Leaving the file as `idle` does not copy.
+    - Staging copies of those collections are replaced, including removal of staging documents production does not have. Accounts and scores on staging are left as they are.
 
 ### E. Later, on a calendar
 12. **About 2026-12-11:** if the production App Check logs show mostly `valid`, turn on enforcement.
