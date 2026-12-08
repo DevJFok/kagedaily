@@ -84,7 +84,8 @@ exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: 10
 });
 
 // The signed-in player's own daily scores, newest 60 days: { ok, scores: { 'YYYY-MM-DD': score } }.
-// Served at /api/my-scores. Reads scores/entendre/{uid}/{date}, written by the score API. Never cached.
+// Served at /api/my-scores. Reads scores/{game}/{uid}/{date}, written by the score API. Never cached.
+// ?game=staircase reads Staircase; anything else (or omitted) reads Entendre.
 // The documents are read unsorted and sorted here, so Firestore needs no extra index. One player has few documents.
 exports.myScores = onRequest({ region: 'us-central1', cors: false, maxInstances: 10 }, async (req, res) => {
   cors(req, res);
@@ -97,8 +98,10 @@ exports.myScores = onRequest({ region: 'us-central1', cors: false, maxInstances:
   }
   const uid = await verifiedUid(req);
   if (!uid) return res.status(401).json({ ok: false, error: 'sign-in token required' });
+  const gameId = String(req.query.game || 'entendre').trim().toLowerCase();
+  if (gameId !== 'entendre' && gameId !== 'staircase') return res.status(400).json({ ok: false, error: 'unknown game' });
   try {
-    const snap = await admin.firestore().collection(`scores/entendre/${uid}`).get();
+    const snap = await admin.firestore().collection(`scores/${gameId}/${uid}`).get();
     const docs = snap.docs.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d.id))
       .sort((x, y) => (x.id < y.id ? 1 : -1)).slice(0, 60);
     const scores = {};
@@ -203,8 +206,10 @@ exports.stats = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 
   if ((!endless && !/^\d{4}-\d{2}-\d{2}$/.test(date)) || !CATEGORY.test(a) || !CATEGORY.test(b) || !Number.isFinite(score) || score < 0 || score > 100000) {
     return res.status(400).json({ ok: false, error: 'bad stats request' });
   }
+  const gameId = String(req.query.game || 'entendre').trim().toLowerCase();
+  if (gameId !== 'entendre' && gameId !== 'staircase') return res.status(400).json({ ok: false, error: 'unknown game' });
   try {
-    const path = endless ? endlessStatsPathFor('entendre', a, b) : statsPathFor('entendre', date, a, b);
+    const path = endless ? endlessStatsPathFor(gameId, a, b) : statsPathFor(gameId, date, a, b);
     const snap = await admin.firestore().doc(path).get();
     res.set('Cache-Control', 'no-store');
     return res.json({ ok: true, ...summarize(snap.exists ? snap.data() : null, score) });

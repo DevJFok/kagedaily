@@ -112,13 +112,17 @@
   // (00001 for daily, the 5-digit code for a private room, blank otherwise).
   // uid is the signed-in Google account (blank for guests). request_id is made once per call; if this post is ever retried,
   // the same id must be reused so the sheet skips the duplicate.
-  root.postScore = function (date, a, b, score, mode, room) {
+  // gameId defaults to entendre. Pass 'staircase' for Staircase daily scores.
+  root.postScore = function (date, a, b, score, mode, room, gameId) {
     var target = CONFIG.scoreEndpoint || CONFIG.endpoint;
     if (!target || !root.fetch) return;
     var user = null;
     try { user = root.EntendreAccount && root.EntendreAccount.current ? root.EntendreAccount.current() : null; } catch (e) { user = null; }
     var uid = user ? user.uid : '';
-    var body = JSON.stringify({ action: 'score', date: date, category_a: a, category_b: b, score: score, mode: mode, room_number: room || '', uid: uid, request_id: newRequestId() });
+    var body = JSON.stringify({
+      action: 'score', game_id: gameId || 'entendre', date: date, category_a: a, category_b: b,
+      score: score, mode: mode, room_number: room || '', uid: uid, request_id: newRequestId(),
+    });
     // Staging score API: a signed-in player sends their ID token; the server checks it. Production (Apps Script) is unchanged.
     var tokenReady = (CONFIG.scoreEndpoint && user && user.getIdToken) ? user.getIdToken().catch(function () { return ''; }) : Promise.resolve('');
     tokenReady.then(function (token) {
@@ -136,11 +140,14 @@
 
   // Reads the stats for the results curve. Resolves with {n, mean, sd, beat}, or null if the read fails.
   // mode 'endless' reads the all-time endless curve for the pair; anything else reads today's daily curve.
-  root.scoreStats = function (date, a, b, score, mode) {
+  // gameId defaults to entendre. Pass 'staircase' for the Staircase daily curve.
+  root.scoreStats = function (date, a, b, score, mode, gameId) {
     if (!CONFIG.statsEnabled || !(CONFIG.statsEndpoint || CONFIG.endpoint) || !root.fetch) return Promise.resolve(null);
     if (mode === 'endless' && !CONFIG.statsEndpoint) return Promise.resolve(null); // the old sheet endpoint has no endless stats
     var q = '?action=stats&date=' + encodeURIComponent(date) + '&a=' + encodeURIComponent(a) +
-      '&b=' + encodeURIComponent(b) + '&score=' + encodeURIComponent(score) + (mode === 'endless' ? '&mode=endless' : '');
+      '&b=' + encodeURIComponent(b) + '&score=' + encodeURIComponent(score) +
+      (mode === 'endless' ? '&mode=endless' : '') +
+      (gameId && gameId !== 'entendre' ? '&game=' + encodeURIComponent(gameId) : '');
     return root.fetch((CONFIG.statsEndpoint || CONFIG.endpoint) + q)
       .then(function (r) { return r.json(); })
       .then(function (j) { return j && j.ok ? j : null; }, function () { return null; });

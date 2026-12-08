@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Staircase</title>
+<meta name="description" content="Climb a category by filling words of increasing length.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div style="background:#b00020;color:#fff;text-align:center;font:600 13px system-ui;padding:6px">STAGING: not the live site. Test data only.</div>
+<div class="wrap" id="app">
+  <header class="top">
+    <a class="home" href="../" aria-label="Back to Kage Daily" title="Back to Kage Daily">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 8l-4 4 4 4M9 12h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <p class="brand">Kage Daily</p>
+    <div class="score" id="score" aria-label="Score">0</div>
+  </header>
+
+  <div class="loading" id="loading">Loading today's staircase…</div>
+
+  <main id="game" hidden>
+    <section class="hero">
+      <h1>Staircase</h1>
+      <p>Fill one valid word for each rung. Skip a length if you like.</p>
+      <div class="category" id="category">Category</div>
+    </section>
+
+    <section class="stairs" id="stairs" aria-label="Word rungs"></section>
+    <div class="msg" id="msg" role="status"></div>
+    <div class="entry">
+      <input id="input" type="text" placeholder="Type a word" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Type a word">
+      <button type="button" id="enter">Enter</button>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn primary" id="finish">Finish</button>
+    </div>
+  </main>
+</div>
+
+<div class="overlay" id="end" hidden>
+  <div class="card">
+    <button type="button" class="close" id="closeEnd" aria-label="Close">&times;</button>
+    <h2>Staircase complete</h2>
+    <div class="final" id="finalTotal">0</div>
+    <div class="label">final score</div>
+    <div class="beat" id="beatLine"></div>
+    <div class="beat" id="saveNote" role="status"></div>
+    <button type="button" class="btn primary" id="share">Share results</button>
+    <button type="button" class="btn" id="homeEnd">Back home</button>
+  </div>
+</div>
+
+<script src="../entendre/remote.js"></script>
+<script src="../entendre/appcheck.js"></script>
+<script src="../entendre/review-queue.js"></script>
+<script src="../entendre/firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="../entendre/account.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
+<script src="daily.js"></script>
+<script src="scoring.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

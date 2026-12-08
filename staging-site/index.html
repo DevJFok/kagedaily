@@ -52,7 +52,11 @@
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .section-title { font-size: 15px; font-weight: 500; margin: 24px 0 10px; }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .tile { aspect-ratio: 1 / 1; border-radius: 12px; background: var(--panel); border: 1px dashed var(--line); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; color: var(--muted); padding: 8px; }
+  .tile { aspect-ratio: 1 / 1; border-radius: 12px; background: var(--panel); border: 1px dashed var(--line); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; color: var(--muted); padding: 8px; text-decoration: none; }
+  a.tile.live { border-style: solid; border-color: var(--line); color: var(--cream); background: #18352d; }
+  a.tile.live:hover, a.tile.live:focus-visible { border-color: var(--accent-text); color: #fff; outline: none; }
+  a.tile.live strong { display: block; font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  a.tile.live span { display: block; font-size: 12px; color: var(--muted); }
   .foot { margin-top: 32px; font-size: 13px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
   .foot a:hover, .foot a:focus-visible { color: var(--cream); }
 
@@ -108,8 +112,8 @@
     </section>
 
     <h2 class="section-title">More games</h2>
-    <div class="grid" aria-label="Upcoming games">
-      <div class="tile" aria-disabled="true">Coming soon</div>
+    <div class="grid" aria-label="More games">
+      <a class="tile live" href="staircase/"><strong>Staircase</strong><span>Daily climb</span></a>
       <div class="tile" aria-disabled="true">Coming soon</div>
       <div class="tile" aria-disabled="true">Coming soon</div>
       <div class="tile" aria-disabled="true">Coming soon</div>
@@ -129,12 +133,14 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="entendre/account.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
+<script src="entendre/appcheck.js"></script>
 <script>
   (function () {
     var TZ = 'America/New_York';
     var PLAYED_KEY = 'entendre_played';
     var SCORES_KEY = 'entendre_scores';
-    var remote = null; // scores from the signed-in account; null until loaded or when signed out
+    var remote = null; // scores from the signed-in account; null until loaded, when signed out, or when the account has no list
     var acct = window.EntendreAccount;
     var authBtn = document.getElementById('auth-btn');
     var authStatus = document.getElementById('auth-status');
@@ -160,10 +166,15 @@
 
     function signedIn() { return !!(acct && acct.current()); }
 
-    // Signed-in players see their account scores. Guests see the scores kept in this browser.
+    // Each day shows the account's score when the account has one for that day, and otherwise the score kept in this
+    // browser. Staging keeps account scores in Firestore, which this page doesn't read yet, so it shows the browser's.
     function scoresForView() {
-      if (signedIn()) return remote || {};
-      return readJson(SCORES_KEY, {});
+      var local = readJson(SCORES_KEY, {});
+      if (!signedIn() || !remote) return local;
+      var merged = {};
+      Object.keys(local).forEach(function (d) { merged[d] = local[d]; });
+      Object.keys(remote).forEach(function (d) { merged[d] = remote[d]; });
+      return merged;
     }
 
     function playedDates() {

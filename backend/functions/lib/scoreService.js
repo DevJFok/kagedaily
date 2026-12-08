@@ -4,7 +4,7 @@
 const { validateScore } = require('./validateScore');
 const { statsPathFor, endlessStatsPathFor } = require('./statsService');
 
-const GAMES = ['entendre'];
+const GAMES = ['entendre', 'staircase'];
 
 function paths(gameId, value) {
   const base = `scores/${gameId}`;

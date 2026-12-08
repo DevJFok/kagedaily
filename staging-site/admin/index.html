@@ -8,13 +8,19 @@
 <style>
   body { font: 15px system-ui, sans-serif; margin: 24px; background: #fafafa; color: #222; }
   h1 { font-size: 20px; margin: 0 0 12px; }
+  h2 { font-size: 18px; margin: 32px 0 8px; }
   .banner { background: #b00020; color: #fff; padding: 6px 10px; border-radius: 4px; margin-bottom: 16px; }
   table { border-collapse: collapse; width: 100%; background: #fff; }
   th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
-  input { width: 100%; box-sizing: border-box; padding: 4px; }
+  input, select { width: 100%; box-sizing: border-box; padding: 4px; }
   button { margin-right: 6px; padding: 6px 12px; }
   .msg { margin: 12px 0; min-height: 1.2em; }
   .flag { color: #b00020; font-size: 13px; }
+  .today td { background: #fff8e1; }
+  .empty { color: #888; }
+  .low { color: #b00020; font-weight: 600; }
+  .note { color: #555; font-size: 13px; margin: 0 0 8px; }
+  details { margin-top: 12px; }
 </style>
 </head>
 <body>
@@ -28,6 +34,25 @@
   <thead><tr><th>Word</th><th>Player's categories</th><th>Categories to approve</th><th>Plural</th><th>Singular</th><th></th></tr></thead>
   <tbody id="rows"></tbody>
 </table>
+
+<section id="archiveSection" hidden>
+  <h2>Daily puzzles</h2>
+  <p class="note">Each day's two categories. Changes reach the game within 5 minutes. A day left empty gets a random pair.
+    "Both" is how many words fit both categories; under 3 is marked red.</p>
+  <div class="msg" id="archiveMsg"></div>
+  <table>
+    <thead><tr><th>Date</th><th>Category A</th><th>Category B</th><th>Both</th><th></th></tr></thead>
+    <tbody id="archiveRows"></tbody>
+  </table>
+  <details>
+    <summary>Past days</summary>
+    <table>
+      <thead><tr><th>Date</th><th>Category A</th><th>Category B</th><th>Both</th></tr></thead>
+      <tbody id="pastRows"></tbody>
+    </table>
+  </details>
+</section>
+
 <script src="../entendre/firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -37,8 +62,10 @@
   var app = firebase.initializeApp(window.ENTENDRE_FIREBASE);
   var auth = app.auth();
   var $ = function (id) { return document.getElementById(id); };
+  var DAYS_AHEAD = 45;
 
   function say(text) { $('msg').textContent = text || ''; }
+  function sayArchive(text) { $('archiveMsg').textContent = text || ''; }
 
   function token() { return auth.currentUser ? auth.currentUser.getIdToken() : Promise.reject(new Error('Sign in first.')); }
 
@@ -58,6 +85,8 @@
   function cell(text) { var td = document.createElement('td'); td.textContent = text; return td; }
 
   function input(value) { var i = document.createElement('input'); i.value = value || ''; return i; }
+
+  // ----- Word reviews -----
 
   function load() {
     say('Loading…');
@@ -96,11 +125,109 @@
       .catch(function (e) { say('Could not save: ' + e.message); });
   }
 
+  // ----- Daily puzzles -----
+
+  function addDays(dateStr, n) {
+    var d = new Date(dateStr + 'T12:00:00Z');
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function dayLabel(dateStr) {
+    var d = new Date(dateStr + 'T12:00:00Z');
+    return dateStr + ' ' + d.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
+  }
+
+  function categorySelect(categories, value) {
+    var s = document.createElement('select');
+    var blank = document.createElement('option'); blank.value = ''; blank.textContent = '(none)'; s.appendChild(blank);
+    var found = false;
+    categories.forEach(function (c) {
+      var o = document.createElement('option'); o.value = c.name; o.textContent = c.name + ' (' + c.words + ')';
+      if (c.name === value) { o.selected = true; found = true; }
+      s.appendChild(o);
+    });
+    if (value && !found) {
+      var o = document.createElement('option'); o.value = value; o.textContent = value + ' (no words)'; o.selected = true;
+      s.appendChild(o);
+    }
+    return s;
+  }
+
+  function bothCell(day) {
+    var td = cell(day ? String(day.shared) : '');
+    if (day && day.shared < 3) td.className = 'low';
+    return td;
+  }
+
+  function loadArchive() {
+    sayArchive('Loading…');
+    api('/api/admin/archive').then(function (j) {
+      var byDate = {};
+      j.days.forEach(function (d) { byDate[d.date] = d; });
+      var dates = [];
+      for (var i = 0; i < DAYS_AHEAD; i++) dates.push(addDays(j.today, i));
+      j.days.forEach(function (d) { if (d.date > dates[dates.length - 1]) dates.push(d.date); });
+
+      var rows = $('archiveRows'); rows.textContent = '';
+      dates.forEach(function (date) {
+        var day = byDate[date];
+        var tr = document.createElement('tr');
+        if (date === j.today) tr.className = 'today';
+        tr.appendChild(cell(dayLabel(date) + (date === j.today ? ' (today)' : '')));
+        var a = categorySelect(j.categories, day && day.category_a), b = categorySelect(j.categories, day && day.category_b);
+        var tdA = document.createElement('td'); tdA.appendChild(a); tr.appendChild(tdA);
+        var tdB = document.createElement('td'); tdB.appendChild(b); tr.appendChild(tdB);
+        var both = bothCell(day); if (!day) { both.textContent = 'empty'; both.className = 'empty'; }
+        tr.appendChild(both);
+        var actions = document.createElement('td');
+        var save = document.createElement('button'); save.type = 'button'; save.textContent = 'Save';
+        save.onclick = function () { setDay({ date: date, category_a: a.value, category_b: b.value }); };
+        actions.appendChild(save);
+        if (day) {
+          var clear = document.createElement('button'); clear.type = 'button'; clear.textContent = 'Clear';
+          clear.onclick = function () { if (confirm('Clear ' + date + '? That day will get a random pair.')) setDay({ date: date, clear: true }); };
+          actions.appendChild(clear);
+        }
+        tr.appendChild(actions);
+        rows.appendChild(tr);
+      });
+
+      var past = $('pastRows'); past.textContent = '';
+      j.days.filter(function (d) { return d.date < j.today; }).reverse().forEach(function (d) {
+        var tr = document.createElement('tr');
+        tr.appendChild(cell(dayLabel(d.date)));
+        tr.appendChild(cell(d.category_a));
+        tr.appendChild(cell(d.category_b));
+        tr.appendChild(bothCell(d));
+        past.appendChild(tr);
+      });
+
+      $('archiveSection').hidden = false;
+      var empty = dates.filter(function (d) { return !byDate[d]; }).length;
+      sayArchive(empty ? empty + ' of the next ' + DAYS_AHEAD + ' days are empty.' : 'The next ' + DAYS_AHEAD + ' days are all set.');
+    }).catch(function (e) {
+      $('archiveSection').hidden = e.message === 'admin only';
+      sayArchive('Could not load the schedule: ' + e.message);
+    });
+  }
+
+  function setDay(body) {
+    sayArchive('Saving ' + body.date + '…');
+    api('/api/admin/archive-set', { method: 'POST', body: JSON.stringify(body) })
+      .then(function (j) {
+        sayArchive(j.cleared ? 'Cleared ' + j.cleared + '.' : 'Saved ' + j.date + ' (' + j.shared + ' words fit both).');
+        loadArchive();
+      })
+      .catch(function (e) { sayArchive('Could not save ' + body.date + ': ' + e.message); });
+  }
+
   auth.onAuthStateChanged(function (u) {
     $('signin').hidden = !!u;
     $('signout').hidden = !u;
     $('who').textContent = u ? 'Signed in as ' + (u.email || u.uid) : '';
-    if (u) load(); else { $('list').hidden = true; say('Sign in with the admin account.'); }
+    if (u) { load(); loadArchive(); }
+    else { $('list').hidden = true; $('archiveSection').hidden = true; say('Sign in with the admin account.'); }
   });
   $('signin').onclick = function () { say(''); auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function (e) { say('Sign-in failed: ' + e.message); }); };
   $('signout').onclick = function () { auth.signOut(); };

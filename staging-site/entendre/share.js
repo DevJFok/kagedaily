@@ -3,7 +3,7 @@
    buildShareText is pure and exported for tests (module.exports in Node). */
 (function (root) {
   'use strict';
-  var SITE_URL = 'https://kagedaily.com/entendre/';
+  var SITE_URL = 'https://staging.kagedaily.com/entendre/';
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
     'August', 'September', 'October', 'November', 'December'];
 

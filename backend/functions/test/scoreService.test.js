@@ -49,6 +49,16 @@ test('rejects a missing request_id and an unknown game', async () => {
   assert.equal(badGame.status, 400);
 });
 
+test('staircase daily scores write under scores/staircase', async () => {
+  const store = createMemoryStore();
+  const r = await submitScore(store, daily({
+    game_id: 'staircase', category_a: 'flower', category_b: 'staircase', request_id: 's-1', score: 30,
+  }), now);
+  assert.equal(r.status, 200);
+  assert.equal(store.docs.get('scores/staircase/rounds/s-1').score, 30);
+  assert.ok(store.docs.get('stats/staircase/daily/2026-12-02_flower_staircase'));
+});
+
 test('rejects invalid scores before touching the store', async () => {
   const store = createMemoryStore();
   const r = await submitScore(store, daily({ score: -5 }), now);

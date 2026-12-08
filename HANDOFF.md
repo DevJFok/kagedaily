@@ -109,7 +109,8 @@ Repository variables: `GCP_WIF_PROVIDER`, `GCP_DEPLOY_SA`, `GCP_PROD_WIF_PROVIDE
 ## 4. Code map
 
 ### Front end (static, served by Firebase Hosting)
-- `index.html` (homepage): shows days, streak and scores. For signed-in players, `scoresForView` merges local scores with account scores.
+- `index.html` (homepage): shows days, streak and scores. For signed-in players, `scoresForView` merges local scores with account scores. The first More games tile links to Staircase.
+- `staircase/index.html`: Staircase daily. One category (separate from Entendre's daily pair), rungs by word length from that category's Entendre word list. Score is 10 points per filled valid word. Posts `game_id: staircase` with `category_b: staircase`.
 - `entendre/index.html`: the game page.
   - **Start popup buttons:** Play today, Play endless, Play archive, Private room, How to play.
   - **Results popup buttons:** Share, Play endless, Private room, Play archive.
@@ -199,7 +200,7 @@ The Google Sheets (word list and archive) are now **historical copies only**. Pr
 ### B. Finish the live checks on kagedaily.com
 4. **Word submission:** in endless, type `zorbling`. It should appear under Pending word reviews on the production admin page. Reject it.
 5. **Private room:** create a room and join it from a phone.
-6. **Ads: client and slots filled on staging-platform.** `entendre/ads.js` uses `ca-pub-5667804921944524` and unit `2647402410` for both start and results. https://kagedaily.com/ads.txt already lists both publishers. Production still needs a release of this ads.js change before the boxes load. Blank ads for a day or two on a new domain is normal.
+6. **Ads: done and live.** `entendre/ads.js` uses `ca-pub-5667804921944524` and unit `2647402410` for both start and results. https://kagedaily.com/ads.txt lists both publishers. Blank ads for a day or two on a new domain is normal.
 
 ### C. Production admin housekeeping
 7. **Pending reviews:** work through the ~22. Fix categories such as `plant` → `plants`, and only reject junk.
@@ -228,6 +229,10 @@ The Google Sheets (word list and archive) are now **historical copies only**. Pr
 16. **Optional:**
     - Close the 3 GitHub secret-scanning alerts as "Won't fix", with the comment "Firebase web config key, public by design".
     - Unshare the archive sheets from the cloud service accounts.
+17. **Staircase dictionary expansion (later).** Validation today uses only the Entendre approved word list for the day's category. Later: allow a broader dictionary (or player submissions) so more lengths fill out.
+18. **Staircase scoring stretch (later).** v1 is flat points per filled word. Later: weight by word popularity / rarity.
+19. **Homepage cross-game leaderboard (later).** Show scores across Entendre, Staircase, and future games on the homepage.
+20. **Staircase on staging (in progress).** Daily-only mockup at `/staircase/`, homepage tile, score + stats `game_id=staircase`. Separate daily category via date hash (avoids Entendre's A/B when possible). Production release waits for an explicit release.
 
 ### Known small issues
 - `/api/words` is cached for 1 hour, so newly approved words take up to an hour to appear in the game.

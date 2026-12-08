@@ -1,0 +1,92 @@
+:root {
+  --bg: #10241f;
+  --panel: #18352d;
+  --ink: #f3ead7;
+  --muted: #a8c0b4;
+  --accent: #e2b15a;
+  --good: #6fbf8b;
+  --bad: #d96b5c;
+  --slot: #0c1a16;
+  --line: #2f5649;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body {
+  margin: 0; min-height: 100%;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(226, 177, 90, 0.12), transparent 45%),
+    linear-gradient(180deg, #16352c 0%, var(--bg) 48%, #0a1612 100%);
+  color: var(--ink);
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+a { color: inherit; }
+.wrap { max-width: 480px; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) 16px 28px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+.home {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--muted); color: var(--ink); text-decoration: none;
+}
+.brand { margin: 0; font-size: 15px; letter-spacing: 0.04em; color: var(--muted); }
+.score {
+  min-width: 4.5rem; text-align: right; font-size: 1.6rem; font-weight: 700; color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.hero { text-align: center; margin: 8px 0 18px; }
+.hero h1 { margin: 0 0 6px; font-size: clamp(2rem, 8vw, 2.6rem); font-weight: 600; color: #fff; }
+.hero p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+.category {
+  display: inline-block; margin-top: 14px; padding: 10px 18px; border: 2px solid var(--accent);
+  border-radius: 999px; color: var(--accent); font-weight: 700; font-size: 1.15rem;
+}
+.stairs { display: flex; flex-direction: column; gap: 10px; margin: 22px 0; }
+.rung {
+  display: grid; grid-template-columns: 2.4rem 1fr; gap: 10px; align-items: center;
+  padding: 8px 10px; border-radius: 12px; background: rgba(12, 26, 22, 0.55); border: 1px solid var(--line);
+}
+.rung[data-filled="1"] { border-color: var(--good); }
+.rung-len { font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.slots { display: flex; flex-wrap: wrap; gap: 5px; }
+.slot {
+  width: clamp(1.55rem, 7vw, 1.9rem); height: clamp(1.9rem, 8vw, 2.3rem);
+  border-radius: 6px; border: 1.5px solid var(--line); background: var(--slot);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.05rem; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase;
+}
+.rung[data-filled="1"] .slot { border-color: var(--good); color: var(--good); }
+.msg { min-height: 1.4rem; text-align: center; color: var(--bad); font-weight: 700; margin: 4px 0 10px; }
+.entry {
+  display: flex; border: 2px solid var(--accent); border-radius: 999px; overflow: hidden; background: #f7efe0;
+}
+.entry input {
+  flex: 1; min-width: 0; border: 0; padding: 16px 18px; font: inherit; font-size: 17px;
+  background: transparent; color: #16352c; outline: none;
+}
+.entry button {
+  border: 0; border-left: 2px solid var(--accent); background: var(--accent); color: #16352c;
+  font: inherit; font-weight: 700; padding: 0 18px; cursor: pointer;
+}
+.actions { display: grid; gap: 10px; margin-top: 14px; }
+.btn {
+  width: 100%; border: 2px solid var(--accent); border-radius: 999px; background: transparent;
+  color: var(--ink); font: inherit; font-weight: 700; font-size: 1.05rem; padding: 14px; cursor: pointer;
+}
+.btn.primary { background: var(--accent); color: #16352c; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.overlay {
+  position: fixed; inset: 0; background: rgba(8, 18, 15, 0.82);
+  display: flex; align-items: center; justify-content: center;
+  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); z-index: 20;
+}
+.card {
+  width: 100%; max-width: 400px; max-height: calc(100dvh - 24px); overflow-y: auto;
+  background: var(--panel); border-radius: 16px; padding: 22px 18px; text-align: center; position: relative;
+}
+.card h2 { margin: 0 0 8px; }
+.final { font-size: 2.6rem; font-weight: 800; color: var(--good); line-height: 1; }
+.label { color: var(--muted); margin-bottom: 12px; }
+.beat { min-height: 1.3rem; margin: 8px 0 14px; font-weight: 700; }
+.card .close {
+  position: absolute; top: 6px; right: 10px; width: auto; border: 0; background: transparent;
+  color: var(--ink); font-size: 1.8rem; line-height: 1; padding: 4px 8px; cursor: pointer;
+}
+.loading { text-align: center; color: var(--muted); padding: 40px 12px; }
