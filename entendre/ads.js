@@ -2,8 +2,8 @@
 // Nothing loads and no ad slot shows until ADSENSE_CLIENT and the slot IDs are filled in
 // after AdSense approval. Ads never appear on the play screen, so the 2-minute timer is never interrupted.
 (function (root) {
-  var ADSENSE_CLIENT = ''; // e.g. 'ca-pub-1234567890123456'
-  var AD_SLOTS = { start: '', results: '' }; // ad unit IDs from the AdSense dashboard
+  var ADSENSE_CLIENT = 'ca-pub-5667804921944524';
+  var AD_SLOTS = { start: '2647402410', results: '2647402410' }; // one AdSense unit for both game slots
   var SCRIPT_URL = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
 
   function enabled() { return /^ca-pub-\d+$/.test(ADSENSE_CLIENT); }
