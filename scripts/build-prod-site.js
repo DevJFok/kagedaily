@@ -67,8 +67,8 @@ fs.mkdirSync(OUT, { recursive: true });
 for (const f of ['index.html', 'about.html', 'privacy.html', 'ads.txt']) {
   if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
 }
-const adsTxt = fs.readFileSync(path.join(OUT, 'ads.txt'), 'utf8');
-if (!/^google\.com, pub-\d+, DIRECT, f08c47fec0942fa0\n?$/.test(adsTxt)) {
+const adsTxt = fs.readFileSync(path.join(OUT, 'ads.txt'), 'utf8').replace(/\r\n/g, '\n').trimEnd() + '\n';
+if (!/^(google\.com, pub-\d+, DIRECT, f08c47fec0942fa0\n)+$/.test(adsTxt)) {
   throw new Error('production build did not copy a valid ads.txt');
 }
 copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
