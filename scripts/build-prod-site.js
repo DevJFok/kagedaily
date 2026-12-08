@@ -108,7 +108,7 @@ const homeAppCheckAdded = edit('index.html', (s) => {
 });
 
 const reviewChanged = edit('entendre/review-queue.js', (s) =>
-  s.replace(/var CONFIG = \{[^}]*\};/, "var CONFIG = { endpoint: '/api/submit-words', scoreEndpoint: '/api/score', statsEndpoint: '/api/stats', archivePost: false, statsEnabled: true, batchSize: 50, dailyCap: 200 };"));
+  s.replace(/var CONFIG = \{[^}]*\};/, "var CONFIG = { endpoint: '/api/submit-words', scoreEndpoint: '/api/score', statsEndpoint: '/api/stats', staircaseWordEndpoint: '/api/staircase-word', staircasePopularityEndpoint: '/api/staircase-popularity', archivePost: false, statsEnabled: true, batchSize: 50, dailyCap: 200 };"));
 // Production web config, the production room database, and account scores through the score API (Firestore).
 const prodFirebase = { ...webConfig, databaseURL: webConfig.databaseURL || DEFAULT_DB_URL, scoresInDatabase: false };
 const firebaseChanged = edit('entendre/firebase-config.js', (s) =>

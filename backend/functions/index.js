@@ -127,6 +127,27 @@ const { buildWordPayload } = require('./lib/wordPayload');
 const { buildArchivePayload } = require('./lib/archivePayload');
 const { summarize, statsPathFor, endlessStatsPathFor } = require('./lib/statsService');
 const { normCategory, CATEGORY } = require('./lib/validateScore');
+const { incrementWord, readPopularity } = require('./lib/staircasePopularity');
+
+function createPopularityStore() {
+  const db = admin.firestore();
+  function collectionRef(path) {
+    const parts = String(path).split('/').filter(Boolean);
+    let ref = db;
+    for (let i = 0; i < parts.length; i++) {
+      ref = i % 2 === 0 ? ref.collection(parts[i]) : ref.doc(parts[i]);
+    }
+    return ref;
+  }
+  return {
+    doc(path) { return db.doc(path); },
+    runTransaction(fn) { return db.runTransaction(fn); },
+    async list(prefix) {
+      const snap = await collectionRef(prefix).get();
+      return snap.docs.map((d) => ({ id: d.id, data: d.data() || {} }));
+    },
+  };
+}
 
 exports.submitWord = onRequest({ region: 'us-central1', cors: false, maxInstances: 10 }, async (req, res) => {
   cors(req, res);
@@ -190,6 +211,57 @@ exports.archive = onRequest({ region: 'us-central1', cors: false, maxInstances: 
     return res.json(buildArchivePayload(snap.docs.map((d) => d.data())));
   } catch (err) {
     console.error('archive read failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// Staircase: record an accepted word toward that day's category popularity counters.
+// One increment per device+word+day+category. Served at /api/staircase-word.
+exports.staircaseWord = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+  cors(req, res);
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  if (!(await appCheckAllows(req, 'staircaseWord'))) return res.status(401).json({ ok: false, error: 'app check failed' });
+  if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'stairword', limit: 60, now: new Date() }))) {
+    return res.status(429).json({ ok: false, error: 'too many requests' });
+  }
+  const body = bodyOf(req);
+  const device = String(body.device || '').slice(0, 100);
+  if (!device) return res.status(400).json({ ok: false, error: 'missing device' });
+  const deviceKey = crypto.createHash('sha256').update(device).digest('hex').slice(0, 40);
+  try {
+    const result = await incrementWord(createPopularityStore(), {
+      date: String(body.date || gameDate(new Date())),
+      category: body.category,
+      word: body.word,
+      deviceKey,
+      now: new Date(),
+    });
+    return res.status(result.status).json(result.body);
+  } catch (err) {
+    console.error('staircase word count failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// Staircase: word counts for a day+category. Used at finish for relative scoring. /api/staircase-popularity
+exports.staircasePopularity = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+  cors(req, res);
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  res.set('Cache-Control', 'no-store');
+  if (!(await appCheckAllows(req, 'staircasePopularity'))) return res.status(401).json({ ok: false, error: 'app check failed' });
+  if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'stairpop', limit: 60, now: new Date() }))) {
+    return res.status(429).json({ ok: false, error: 'too many requests' });
+  }
+  try {
+    const result = await readPopularity(createPopularityStore(), {
+      date: String(req.query.date || ''),
+      category: req.query.category || req.query.a || '',
+    });
+    return res.status(result.status).json(result.body);
+  } catch (err) {
+    console.error('staircase popularity read failed', err && err.message);
     return res.status(500).json({ ok: false, error: 'server error' });
   }
 });

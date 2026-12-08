@@ -6,6 +6,8 @@
   var SCORES_KEY = 'staircase_scores';
   var FILLS_KEY = 'staircase_fills';
   var DURATION_MS = 60000;
+  // Staging testing: allow unlimited replays of the same day.
+  var ALLOW_REPLAY = true;
 
   var $ = function (id) { return document.getElementById(id); };
   var state = {
@@ -30,7 +32,10 @@
     try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* private mode */ }
   }
 
-  function scoreNow() { return root.StaircaseScoring.scoreForFills(state.fills); }
+  // Live HUD stays flat (10/word). Finish recomputes with popularity counts when available.
+  function scoreNow(counts) {
+    return root.StaircaseScoring.scoreForFills(state.fills, counts);
+  }
 
   function updateScore() { $('score').textContent = String(scoreNow()); }
 
@@ -62,7 +67,38 @@
     tick();
   }
 
-  function renderStairs() {
+  function preferReducedMotion() {
+    try {
+      return !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    } catch (e) { return false; }
+  }
+
+  // Keep the ladder in the visible viewport when the mobile keyboard opens.
+  function syncViewport() {
+    var vv = root.visualViewport;
+    var h = vv && vv.height ? vv.height : (root.innerHeight || document.documentElement.clientHeight);
+    document.documentElement.style.setProperty('--vvh', Math.max(240, Math.round(h)) + 'px');
+    var keyboardLikely = vv && root.innerHeight && (root.innerHeight - vv.height) > 120;
+    document.body.classList.toggle('keyboard-open', !!keyboardLikely);
+  }
+
+  function bindViewport() {
+    syncViewport();
+    var vv = root.visualViewport;
+    if (vv) {
+      vv.addEventListener('resize', syncViewport);
+      vv.addEventListener('scroll', syncViewport);
+    }
+    root.addEventListener('resize', syncViewport);
+    $('input').addEventListener('focus', function () { setTimeout(syncViewport, 50); });
+    $('input').addEventListener('blur', function () { setTimeout(syncViewport, 50); });
+  }
+
+  // opts.flipLen: Wordle-like flip for that newly accepted rung only.
+  function renderStairs(opts) {
+    opts = opts || {};
+    var flipLen = opts.flipLen || 0;
+    var animate = flipLen && !preferReducedMotion();
     var host = $('stairs');
     host.textContent = '';
     // Rungs = lengths that exist in today's category list only (no placeholder gaps).
@@ -72,17 +108,31 @@
       rung.className = 'rung';
       rung.dataset.len = String(len);
       var word = state.fills[len] || '';
-      rung.dataset.filled = word ? '1' : '0';
+      var flipping = animate && len === flipLen && !!word;
+      rung.dataset.filled = word && !flipping ? '1' : '0';
       var label = document.createElement('div');
       label.className = 'rung-len';
       label.textContent = len;
       var slots = document.createElement('div');
       slots.className = 'slots';
+      slots.style.setProperty('--letters', String(len));
       slots.setAttribute('aria-label', len + ' letter word');
       for (var i = 0; i < len; i++) {
         var slot = document.createElement('div');
         slot.className = 'slot';
-        slot.textContent = word ? word.charAt(i) : '';
+        if (flipping) {
+          slot.classList.add('flip');
+          slot.style.animationDelay = (i * 0.12) + 's';
+          (function (slotEl, ch, delayMs, isLast) {
+            setTimeout(function () {
+              slotEl.textContent = ch;
+              slotEl.classList.add('reveal');
+              if (isLast) rung.dataset.filled = '1';
+            }, delayMs + 280);
+          })(slot, word.charAt(i), i * 120, i === len - 1);
+        } else {
+          slot.textContent = word ? word.charAt(i) : '';
+        }
         slots.appendChild(slot);
       }
       rung.appendChild(label);
@@ -104,8 +154,18 @@
       setJson(PLAYED_KEY, played);
     }
     var scores = getJson(SCORES_KEY, {});
-    scores[state.daily.date] = score;
+    var prev = scores[state.daily.date];
+    if (typeof prev !== 'number' || score > prev) scores[state.daily.date] = score;
     setJson(SCORES_KEY, scores);
+  }
+
+  function clearPlayedToday() {
+    if (!state.daily) return;
+    var date = state.daily.date;
+    setJson(PLAYED_KEY, getJson(PLAYED_KEY, []).filter(function (d) { return d !== date; }));
+    var fills = getJson(FILLS_KEY, {});
+    delete fills[date];
+    setJson(FILLS_KEY, fills);
   }
 
   function tryWord(raw) {
@@ -130,9 +190,14 @@
     persistFills();
     say('');
     updateScore();
-    renderStairs();
+    renderStairs({ flipLen: len });
     $('input').value = '';
     $('input').focus();
+    try {
+      if (root.recordStaircaseWord) {
+        root.recordStaircaseWord(state.daily.date, state.daily.category, word);
+      }
+    } catch (e) { /* popularity is best-effort */ }
   }
 
   // Same results-curve drawing as Entendre (entendre/app.js drawCurve), using Scoring.density.
@@ -201,20 +266,42 @@
     $('enter').disabled = true;
     $('finish').hidden = true;
     $('reopen').hidden = false;
+    if (ALLOW_REPLAY) $('again').hidden = false;
+  }
+
+  function unlockPlay() {
+    state.finished = false;
+    endedByTimer = false;
+    $('input').disabled = false;
+    $('enter').disabled = false;
+    $('finish').hidden = false;
+    $('reopen').hidden = true;
+    $('again').hidden = true;
   }
 
   function finish() {
     if (state.finished || !state.daily) return;
     state.finished = true;
     lockPlay();
-    var total = scoreNow();
     $('endTitle').textContent = endedByTimer ? "Time's up!" : 'Staircase complete';
-    $('finalTotal').textContent = String(total);
-    $('saveNote').textContent = 'Saving…';
+    $('finalTotal').textContent = '…';
+    $('saveNote').textContent = 'Scoring…';
     $('curveBox').hidden = true;
     $('beatLine').textContent = '';
     $('end').hidden = false;
-    showCurve(total);
+    var pop = root.staircasePopularity
+      ? root.staircasePopularity(state.daily.date, state.daily.category)
+      : Promise.resolve(null);
+    pop.then(function (counts) {
+      var total = scoreNow(counts || undefined);
+      $('finalTotal').textContent = String(total);
+      $('score').textContent = String(total);
+      showCurve(total);
+    }, function () {
+      var total = scoreNow();
+      $('finalTotal').textContent = String(total);
+      showCurve(total);
+    });
   }
 
   function reopenResults() {
@@ -222,7 +309,7 @@
     var total = scoreNow();
     var saved = getJson(SCORES_KEY, {});
     if (typeof saved[state.daily.date] === 'number') total = saved[state.daily.date];
-    $('endTitle').textContent = "Time's up!";
+    $('endTitle').textContent = 'Results';
     $('finalTotal').textContent = String(total);
     $('saveNote').textContent = '';
     $('curveBox').hidden = true;
@@ -235,8 +322,24 @@
     read.then(function (s) { try { drawCurve(s, total); } catch (e) { drawCurve(null, total); } });
   }
 
+  function playAgain() {
+    if (!ALLOW_REPLAY || !state.daily) return;
+    $('end').hidden = true;
+    clearPlayedToday();
+    state.fills = {};
+    unlockPlay();
+    updateScore();
+    renderStairs();
+    say('');
+    startTimer();
+    syncViewport();
+    $('input').focus();
+  }
+
   function share() {
     var total = scoreNow();
+    var saved = getJson(SCORES_KEY, {});
+    if (typeof saved[state.daily.date] === 'number') total = saved[state.daily.date];
     var lines = ['Staircase ' + state.daily.date, root.StaircaseDaily.label(state.daily.category), 'Score: ' + total];
     state.daily.lengths.forEach(function (len) {
       lines.push(len + ': ' + (state.fills[len] ? state.fills[len].toUpperCase() : '—'));
@@ -278,23 +381,20 @@
     Object.keys(state.fills).forEach(function (k) {
       if (state.daily.lengths.indexOf(Number(k)) < 0) delete state.fills[k];
     });
-    var already = getJson(PLAYED_KEY, []).indexOf(date) >= 0;
     $('loading').hidden = true;
     $('game').hidden = false;
     $('category').textContent = root.StaircaseDaily.label(daily.category);
     updateScore();
     renderStairs();
-    if (already) {
-      state.finished = true;
-      $('timer').textContent = '0:00';
-      lockPlay();
-      say('Already finished today. Your fills are still here.');
-    } else {
-      $('finish').hidden = false;
-      $('reopen').hidden = true;
-      startTimer();
-      $('input').focus();
+    // Staging: always allow a fresh timed round (replay). Prior fills stay until Play again.
+    unlockPlay();
+    if (Object.keys(state.fills).length) {
+      say('Resumed fills from this device. Finish or Play again.');
+      $('again').hidden = false;
     }
+    startTimer();
+    syncViewport();
+    $('input').focus();
   }
 
   $('enter').onclick = function () { tryWord($('input').value); };
@@ -303,9 +403,13 @@
   });
   $('finish').onclick = function () { endedByTimer = false; finish(); };
   $('reopen').onclick = reopenResults;
+  $('again').onclick = playAgain;
+  $('againEnd').onclick = playAgain;
   $('closeEnd').onclick = function () { $('end').hidden = true; };
   $('homeEnd').onclick = function () { root.location.href = '../'; };
   $('share').onclick = share;
+
+  bindViewport();
 
   var ready = root.EntendreReady || Promise.resolve();
   ready.then(start, function () {

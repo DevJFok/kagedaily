@@ -110,7 +110,7 @@ Repository variables: `GCP_WIF_PROVIDER`, `GCP_DEPLOY_SA`, `GCP_PROD_WIF_PROVIDE
 
 ### Front end (static, served by Firebase Hosting)
 - `index.html` (homepage): shows days, streak and scores. For signed-in players, `scoresForView` merges local scores with account scores. The first More games tile links to Staircase.
-- `staircase/index.html`: Staircase daily. One category (separate from Entendre's daily pair), rungs by word length from that category's Entendre word list. One-minute timer; Finish (or time up) shows the Entendre-style results curve. Score is 10 points per filled valid word. Posts `game_id: staircase` with `category_b: staircase`.
+- `staircase/index.html`: Staircase daily. One category (separate from Entendre's daily pair), rungs only for lengths that exist in that category's Entendre word list (gaps omitted). One-minute timer; Wordle-like flip on accept; Finish uses popularity-weighted score (most common words at a length score more). Staging allows Play again (no one-play lock). Long rungs stay one line; layout follows `visualViewport` when the keyboard is open. Posts `game_id: staircase` with `category_b: staircase`.
 - `entendre/index.html`: the game page.
   - **Start popup buttons:** Play today, Play endless, Play archive, Private room, How to play.
   - **Results popup buttons:** Share, Play endless, Private room, Play archive.
@@ -143,6 +143,8 @@ Hosting rewrites `/api/*` to these functions; the rewrites are in `firebase.json
 | `/api/my-scores` | `myScores` | A signed-in player's last 60 daily scores |
 | `/api/submit-words` | `submitWord` | Rejected words go into the review queue. Cap: 200 per device per game day. |
 | `/api/stats` | `stats` | Curve numbers; `mode=endless` returns the endless curve |
+| `/api/staircase-word` | `staircaseWord` | Increment Staircase word popularity for date+category (once per device) |
+| `/api/staircase-popularity` | `staircasePopularity` | Read Staircase word counts for finish scoring |
 | `/api/admin/reviews` | `adminReviews` | Pending reviews (admin only) |
 | `/api/admin/decide` | `adminDecide` | Approve or reject a review (admin only) |
 | `/api/admin/archive` | `adminArchive` | Read the schedule (admin only) |
@@ -230,7 +232,7 @@ The Google Sheets (word list and archive) are now **historical copies only**. Pr
     - Close the 3 GitHub secret-scanning alerts as "Won't fix", with the comment "Firebase web config key, public by design".
     - Unshare the archive sheets from the cloud service accounts.
 17. **Staircase dictionary expansion (later).** Validation today uses only the Entendre approved word list for the day's category. Later: allow a broader dictionary (or player submissions) so more lengths fill out.
-18. **Staircase scoring stretch (later).** v1 is flat points per filled word. Later: weight by word popularity / rarity.
+18. **Staircase scoring stretch: live on staging (PR #37).** Accepted words increment Firestore `staircase_popularity/{date}__{category}/words/{word}` (once per device). Finish score scales by relative frequency within each length (most common → 10 pts). APIs: `/api/staircase-word`, `/api/staircase-popularity`.
 19. **Homepage cross-game leaderboard (later).** Show scores across Entendre, Staircase, and future games on the homepage.
 20. **Staircase on staging: mockup in PR #37.** Daily-only at `/staircase/`, homepage tile, score + stats `game_id=staircase`. Separate daily category via date hash (avoids Entendre's A/B when possible). Do **not** merge to `production` until the owner says release.
 

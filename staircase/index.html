@@ -22,19 +22,22 @@
   <main id="game" hidden>
     <section class="hero">
       <h1>Staircase</h1>
-      <p>One minute. Fill one valid word for each rung. Skip a length if you like.</p>
+      <p>One minute. Fill one valid word for each rung. Common answers score more at the end.</p>
       <div class="category" id="category">Category</div>
     </section>
 
     <section class="stairs" id="stairs" aria-label="Word rungs"></section>
     <div class="msg" id="msg" role="status"></div>
-    <div class="entry">
-      <input id="input" type="text" placeholder="Type a word" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Type a word">
-      <button type="button" id="enter">Enter</button>
-    </div>
-    <div class="actions">
-      <button type="button" class="btn primary" id="finish">Finish</button>
-      <button type="button" class="btn" id="reopen" hidden>Results</button>
+    <div class="dock">
+      <div class="entry">
+        <input id="input" type="text" placeholder="Type a word" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Type a word">
+        <button type="button" id="enter">Enter</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn primary" id="finish">Finish</button>
+        <button type="button" class="btn" id="reopen" hidden>Results</button>
+        <button type="button" class="btn" id="again" hidden>Play again</button>
+      </div>
     </div>
   </main>
 </div>
@@ -55,6 +58,7 @@
     <div class="beat" id="saveNote" role="status"></div>
     <div class="beat" id="beatLine"></div>
     <button type="button" class="btn primary" id="share">Share results</button>
+    <button type="button" class="btn" id="againEnd">Play again</button>
     <button type="button" class="btn" id="homeEnd">Back home</button>
   </div>
 </div>
