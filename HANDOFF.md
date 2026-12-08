@@ -232,7 +232,7 @@ The Google Sheets (word list and archive) are now **historical copies only**. Pr
 17. **Staircase dictionary expansion (later).** Validation today uses only the Entendre approved word list for the day's category. Later: allow a broader dictionary (or player submissions) so more lengths fill out.
 18. **Staircase scoring stretch (later).** v1 is flat points per filled word. Later: weight by word popularity / rarity.
 19. **Homepage cross-game leaderboard (later).** Show scores across Entendre, Staircase, and future games on the homepage.
-20. **Staircase on staging (in progress).** Daily-only mockup at `/staircase/`, homepage tile, score + stats `game_id=staircase`. Separate daily category via date hash (avoids Entendre's A/B when possible). Production release waits for an explicit release.
+20. **Staircase on staging: mockup in PR #37.** Daily-only at `/staircase/`, homepage tile, score + stats `game_id=staircase`. Separate daily category via date hash (avoids Entendre's A/B when possible). Do **not** merge to `production` until the owner says release.
 
 ### Known small issues
 - `/api/words` is cached for 1 hour, so newly approved words take up to an hour to appear in the game.
