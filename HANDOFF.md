@@ -51,7 +51,7 @@ Players can sign in with Google. Daily scores are saved per account and shown on
 | GitHub Actions workflow | Deploy staging | Deploy production |
 | Firebase config used by build | `firebase.json` (serves `staging-site/`) | `firebase.prod.json` (serves `prod-site/`) |
 | Build script | `scripts/build-staging-site.js` | `scripts/build-prod-site.js` |
-| App Check | Enforced (requests without a token get 401) | **Monitor mode** (logged only), since 2026-12-04 |
+| App Check | Enforced (requests without a token get 401) | Enforced since 2026-12-08. Monitor logs before that were valid. |
 | reCAPTCHA Enterprise site key | `6LfRAj8uAAAAAJ_1-ziGFjwrvZtHdf8Li4xU1Jmb` | `6LdHcD8uAAAAAI-Whh0QAm87Dk_IX3C_IgPprSef` |
 | Admin page | https://staging.kagedaily.com/admin/ | https://kagedaily.com/admin/ (red PRODUCTION banner) |
 | Admin account | owner's account (granted with the "Grant staging admin" workflow) | `kagedaily.admin@gmail.com` |
@@ -151,7 +151,7 @@ Hosting rewrites `/api/*` to these functions; the rewrites are in `firebase.json
 **Rules built into `backend/functions/index.js`:**
 - **Game day** is New York time (`gameDate`). The puzzle and the word cap reset at midnight Eastern.
 - **Rate limits** are per hashed IP per minute: score 60, submitWord 30, myScores 60.
-- **App Check:** `APP_CHECK_ENFORCE = PROJECT_ID !== 'kagedaily'`, so staging enforces and production only logs.
+- **App Check:** `APP_CHECK_ENFORCE = true` in `backend/functions/index.js`. A request without a valid token gets 401 on score, myScores, and submitWord.
 - **`maxInstances` limits:** score, myScores and submitWord 10; stats 5; words, archive and onReviewDecided 3; admin functions 2. Keep these low because of the CPU quota.
 
 Helper modules live in `backend/functions/lib/`, and their tests in `backend/functions/test/`. Run them with `npm test` in `backend/functions`; there were 55 tests, all passing, on 2026-12-04. Game tests are `entendre/*.test.js`; run each with `node --test`.
@@ -219,9 +219,7 @@ The Google Sheets (word list and archive) are now **historical copies only**. Pr
     - Staging copies of those collections are replaced, including removal of staging documents production does not have. Accounts and scores on staging are left as they are.
 
 ### E. Later, on a calendar
-12. **About 2026-12-11:** if the production App Check logs show mostly `valid`, turn on enforcement.
-    - Change the line `const APP_CHECK_ENFORCE = PROJECT_ID !== 'kagedaily';` in `backend/functions/index.js` to `const APP_CHECK_ENFORCE = true;`, then release.
-    - To check the logs: Google Cloud console → Logging → Logs Explorer, project `kagedaily`, search `"appcheck"`.
+12. **App Check enforcement: done on 2026-12-08.** Logs Explorer for project `kagedaily`, query `appcheck`, showed valid tokens on score, myScores, and submitWord. `APP_CHECK_ENFORCE` is `true`. Players whose ad blocker stops reCAPTCHA can no longer submit scores.
 13. **Privacy page** (`privacy.html`): add a disclosure for Google reCAPTCHA / Fraud Defense and Firebase (Auth, Firestore, Analytics if used).
 14. **Upgrade `firebase-functions`** in `backend/functions/package.json` (the deploy warning). It has breaking changes, so test on staging first.
 15. **About 2026-12-24, after the rollback window:**
