@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Staircase</title>
+<title>Staircase · Kage Daily</title>
 <meta name="description" content="Climb a category by filling words of increasing length.">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -11,20 +11,24 @@
 <div class="wrap" id="app">
   <header class="top">
     <a class="home" href="../" aria-label="Back to Kage Daily" title="Back to Kage Daily">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 8l-4 4 4 4M9 12h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+        <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
     </a>
-    <div class="timer" id="timer" aria-live="off">1:00</div>
-    <div class="score" id="score" aria-label="Score">0</div>
+    <div class="brand" aria-label="Kage Daily">Kage Daily</div>
+    <div class="hud">
+      <div class="timer" id="timer" aria-live="off">1:00</div>
+      <div class="score" id="score" aria-label="Score">
+        <span class="score-star" aria-hidden="true">★</span>
+        <span class="score-num">0</span>
+      </div>
+    </div>
   </header>
 
   <div class="loading" id="loading">Loading today's staircase…</div>
 
   <main id="game" hidden>
-    <section class="hero">
-      <h1>Staircase</h1>
-      <p>One minute. Fill one valid word for each rung. Common answers score more at the end.</p>
-      <div class="category" id="category">Category</div>
-    </section>
+    <h1 class="category" id="category">Category:</h1>
 
     <section class="stairs" id="stairs" aria-label="Word rungs"></section>
     <div class="msg" id="msg" role="status"></div>

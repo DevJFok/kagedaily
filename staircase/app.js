@@ -37,7 +37,12 @@
     return root.StaircaseScoring.scoreForFills(state.fills, counts);
   }
 
-  function updateScore() { $('score').textContent = String(scoreNow()); }
+  function updateScore() {
+    var n = String(scoreNow());
+    var num = document.querySelector('#score .score-num');
+    if (num) num.textContent = n;
+    else $('score').textContent = n;
+  }
 
   function formatClock(msLeft) {
     var s = Math.max(0, Math.ceil(msLeft / 1000));
@@ -80,6 +85,7 @@
     document.documentElement.style.setProperty('--vvh', Math.max(240, Math.round(h)) + 'px');
     var keyboardLikely = vv && root.innerHeight && (root.innerHeight - vv.height) > 120;
     document.body.classList.toggle('keyboard-open', !!keyboardLikely);
+    sizeTiles();
   }
 
   function bindViewport() {
@@ -94,6 +100,20 @@
     $('input').addEventListener('blur', function () { setTimeout(syncViewport, 50); });
   }
 
+  // Equal fixed tile size for every rung. Scale down so the longest rung still fits one line.
+  function sizeTiles() {
+    if (!state.daily || !state.daily.lengths || !state.daily.lengths.length) return;
+    var maxLen = 0;
+    state.daily.lengths.forEach(function (n) { if (n > maxLen) maxLen = n; });
+    var host = $('stairs');
+    var avail = host && host.clientWidth ? host.clientWidth : (document.getElementById('app').clientWidth - 32);
+    var gap = 6;
+    var tile = Math.floor((avail - gap * Math.max(0, maxLen - 1)) / maxLen);
+    tile = Math.max(16, Math.min(42, tile));
+    document.documentElement.style.setProperty('--tile', tile + 'px');
+    document.documentElement.style.setProperty('--slot-gap', gap + 'px');
+  }
+
   // opts.flipLen: Wordle-like flip for that newly accepted rung only.
   function renderStairs(opts) {
     opts = opts || {};
@@ -101,7 +121,9 @@
     var animate = flipLen && !preferReducedMotion();
     var host = $('stairs');
     host.textContent = '';
+    sizeTiles();
     // Rungs = lengths that exist in today's category list only (no placeholder gaps).
+    // Left-aligned staircase: fixed equal tiles; short rows stay short (do not stretch).
     var lengths = state.daily.lengths || [];
     lengths.forEach(function (len) {
       var rung = document.createElement('div');
@@ -110,12 +132,8 @@
       var word = state.fills[len] || '';
       var flipping = animate && len === flipLen && !!word;
       rung.dataset.filled = word && !flipping ? '1' : '0';
-      var label = document.createElement('div');
-      label.className = 'rung-len';
-      label.textContent = len;
       var slots = document.createElement('div');
       slots.className = 'slots';
-      slots.style.setProperty('--letters', String(len));
       slots.setAttribute('aria-label', len + ' letter word');
       for (var i = 0; i < len; i++) {
         var slot = document.createElement('div');
@@ -135,7 +153,6 @@
         }
         slots.appendChild(slot);
       }
-      rung.appendChild(label);
       rung.appendChild(slots);
       host.appendChild(rung);
     });
@@ -295,7 +312,8 @@
     pop.then(function (counts) {
       var total = scoreNow(counts || undefined);
       $('finalTotal').textContent = String(total);
-      $('score').textContent = String(total);
+      var num = document.querySelector('#score .score-num');
+      if (num) num.textContent = String(total);
       showCurve(total);
     }, function () {
       var total = scoreNow();
@@ -383,7 +401,7 @@
     });
     $('loading').hidden = true;
     $('game').hidden = false;
-    $('category').textContent = root.StaircaseDaily.label(daily.category);
+    $('category').textContent = root.StaircaseDaily.label(daily.category) + ':';
     updateScore();
     renderStairs();
     // Staging: always allow a fresh timed round (replay). Prior fills stay until Play again.
