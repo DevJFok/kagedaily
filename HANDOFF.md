@@ -193,15 +193,13 @@ The Google Sheets (word list and archive) are now **historical copies only**. Pr
 
 ### A. Confirm the last release (do first)
 1. **Deploy production:** Actions → Deploy production. The newest run (PR #31, "Convert index.html to staging review page…") should be green. If it failed on CPU quota, use Re-run failed jobs.
-2. **Game page:** open https://kagedaily.com/entendre/ and press Ctrl+Shift+R.
-   - Play endless should be on the start popup.
-   - Finish an endless round with Results → Yes. It should say "You're the first endless player."
+2. **Game page: done.** Play endless is on the start popup; the endless results path was confirmed.
 3. **Admin page:** https://kagedaily.com/admin/ should show the PRODUCTION banner, the reviews, and Daily puzzles, with today = animal + color.
 
 ### B. Finish the live checks on kagedaily.com
 4. **Word submission:** in endless, type `zorbling`. It should appear under Pending word reviews on the production admin page. Reject it.
 5. **Private room:** create a room and join it from a phone.
-6. **Ads:** ad slots show (blank for a day or two is normal on a new domain), and https://kagedaily.com/ads.txt shows a `google.com, pub-…` line.
+6. **Ads:** https://kagedaily.com/ads.txt lists both publishers (`pub-2041369033795929` and `pub-5667804921944524`). Ad boxes stay hidden until `entendre/ads.js` has `ADSENSE_CLIENT` and the `start` / `results` slot IDs from the AdSense dashboard.
 
 ### C. Production admin housekeeping
 7. **Pending reviews:** work through the ~22. Fix categories such as `plant` → `plants`, and only reject junk.
@@ -220,7 +218,7 @@ The Google Sheets (word list and archive) are now **historical copies only**. Pr
 
 ### E. Later, on a calendar
 12. **App Check enforcement: done on 2026-12-08.** Logs Explorer for project `kagedaily`, query `appcheck`, showed valid tokens on score, myScores, and submitWord. `APP_CHECK_ENFORCE` is `true`. Players whose ad blocker stops reCAPTCHA can no longer submit scores.
-13. **Privacy page** (`privacy.html`): add a disclosure for Google reCAPTCHA / Fraud Defense and Firebase (Auth, Firestore, Analytics if used).
+13. **Privacy page: done on staging-platform.** `privacy.html` discloses Firebase Authentication, Firestore, Realtime Database, and App Check with reCAPTCHA Enterprise / Fraud Defense. Analytics is not loaded, so it is not listed.
 14. **Upgrade `firebase-functions`** in `backend/functions/package.json` (the deploy warning). It has breaking changes, so test on staging first.
 15. **About 2026-12-24, after the rollback window:**
     - merge `production` into `main`;
