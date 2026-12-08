@@ -199,7 +199,7 @@ The Google Sheets (word list and archive) are now **historical copies only**. Pr
 ### B. Finish the live checks on kagedaily.com
 4. **Word submission:** in endless, type `zorbling`. It should appear under Pending word reviews on the production admin page. Reject it.
 5. **Private room:** create a room and join it from a phone.
-6. **Ads:** https://kagedaily.com/ads.txt lists both publishers (`pub-2041369033795929` and `pub-5667804921944524`). Ad boxes stay hidden until `entendre/ads.js` has `ADSENSE_CLIENT` and the `start` / `results` slot IDs from the AdSense dashboard.
+6. **Ads: client and slots filled on staging-platform.** `entendre/ads.js` uses `ca-pub-5667804921944524` and unit `2647402410` for both start and results. https://kagedaily.com/ads.txt already lists both publishers. Production still needs a release of this ads.js change before the boxes load. Blank ads for a day or two on a new domain is normal.
 
 ### C. Production admin housekeeping
 7. **Pending reviews:** work through the ~22. Fix categories such as `plant` → `plants`, and only reject junk.
