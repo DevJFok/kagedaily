@@ -13,7 +13,7 @@
     <a class="home" href="../" aria-label="Back to Kage Daily" title="Back to Kage Daily">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 8l-4 4 4 4M9 12h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
-    <p class="brand">Kage Daily</p>
+    <div class="timer" id="timer" aria-live="off">1:00</div>
     <div class="score" id="score" aria-label="Score">0</div>
   </header>
 
@@ -22,7 +22,7 @@
   <main id="game" hidden>
     <section class="hero">
       <h1>Staircase</h1>
-      <p>Fill one valid word for each rung. Skip a length if you like.</p>
+      <p>One minute. Fill one valid word for each rung. Skip a length if you like.</p>
       <div class="category" id="category">Category</div>
     </section>
 
@@ -34,6 +34,7 @@
     </div>
     <div class="actions">
       <button type="button" class="btn primary" id="finish">Finish</button>
+      <button type="button" class="btn" id="reopen" hidden>Results</button>
     </div>
   </main>
 </div>
@@ -41,11 +42,18 @@
 <div class="overlay" id="end" hidden>
   <div class="card">
     <button type="button" class="close" id="closeEnd" aria-label="Close">&times;</button>
-    <h2>Staircase complete</h2>
-    <div class="final" id="finalTotal">0</div>
-    <div class="label">final score</div>
-    <div class="beat" id="beatLine"></div>
+    <h2 id="endTitle">Time's up!</h2>
+    <div class="end-top">
+      <div class="end-left">
+        <div class="final" id="finalTotal">0</div>
+        <div class="label">final score</div>
+      </div>
+      <div class="curve-box" id="curveBox" hidden>
+        <svg id="curve" viewBox="0 0 140 90" role="img" aria-label="Today's Staircase score distribution with your score marked"></svg>
+      </div>
+    </div>
     <div class="beat" id="saveNote" role="status"></div>
+    <div class="beat" id="beatLine"></div>
     <button type="button" class="btn primary" id="share">Share results</button>
     <button type="button" class="btn" id="homeEnd">Back home</button>
   </div>
@@ -57,6 +65,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="../entendre/account.js"></script>
+<script src="../entendre/scoring.js"></script>
 <script src="daily.js"></script>
 <script src="scoring.js"></script>
 <script src="app.js"></script>

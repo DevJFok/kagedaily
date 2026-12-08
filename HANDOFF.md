@@ -110,7 +110,7 @@ Repository variables: `GCP_WIF_PROVIDER`, `GCP_DEPLOY_SA`, `GCP_PROD_WIF_PROVIDE
 
 ### Front end (static, served by Firebase Hosting)
 - `index.html` (homepage): shows days, streak and scores. For signed-in players, `scoresForView` merges local scores with account scores. The first More games tile links to Staircase.
-- `staircase/index.html`: Staircase daily. One category (separate from Entendre's daily pair), rungs by word length from that category's Entendre word list. Score is 10 points per filled valid word. Posts `game_id: staircase` with `category_b: staircase`.
+- `staircase/index.html`: Staircase daily. One category (separate from Entendre's daily pair), rungs by word length from that category's Entendre word list. One-minute timer; Finish (or time up) shows the Entendre-style results curve. Score is 10 points per filled valid word. Posts `game_id: staircase` with `category_b: staircase`.
 - `entendre/index.html`: the game page.
   - **Start popup buttons:** Play today, Play endless, Play archive, Private room, How to play.
   - **Results popup buttons:** Share, Play endless, Private room, Play archive.
