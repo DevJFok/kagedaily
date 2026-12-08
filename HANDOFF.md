@@ -218,8 +218,8 @@ The Google Sheets (word list and archive) are now **historical copies only**. Pr
 
 ### E. Later, on a calendar
 12. **App Check enforcement: done on 2026-12-08.** Logs Explorer for project `kagedaily`, query `appcheck`, showed valid tokens on score, myScores, and submitWord. `APP_CHECK_ENFORCE` is `true`. Players whose ad blocker stops reCAPTCHA can no longer submit scores.
-13. **Privacy page: done on staging-platform.** `privacy.html` discloses Firebase Authentication, Firestore, Realtime Database, and App Check with reCAPTCHA Enterprise / Fraud Defense. Analytics is not loaded, so it is not listed.
-14. **Upgrade `firebase-functions`** in `backend/functions/package.json` (the deploy warning). It has breaking changes, so test on staging first.
+13. **Privacy page: done and live.** `privacy.html` discloses Firebase Authentication, Firestore, Realtime Database, and App Check with reCAPTCHA Enterprise / Fraud Defense. Analytics is not loaded, so it is not listed. The About page (`about.html`) was not part of this task; it still describes Entendre and contact only.
+14. **Upgrade `firebase-functions`: on staging-platform.** Bumped from 5.1.1 to `^7.4.0` (lockfile 7.4.0) in `backend/functions/package.json`. Backend tests pass. Awaiting Deploy staging and a production release.
 15. **About 2026-12-24, after the rollback window:**
     - merge `production` into `main`;
     - turn off GitHub Pages (repo Settings → Pages);
