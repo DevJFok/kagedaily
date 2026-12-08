@@ -23,10 +23,15 @@
     return Math.abs(h);
   }
 
+  // Only lengths that have at least one playable word (a–z, in range). Never invent
+  // empty rungs for gaps — e.g. words of length 3,4,6 → [3,4,6], not [3,4,5,6].
   function lengthsFor(words) {
     var have = {};
-    words.forEach(function (w) {
-      var n = String(w).length;
+    var list = words && typeof words.forEach === 'function' ? words : [];
+    list.forEach(function (raw) {
+      var w = String(raw || '').trim().toLowerCase();
+      if (!/^[a-z]+$/.test(w)) return;
+      var n = w.length;
       if (n >= MIN_LEN && n <= MAX_LEN) have[n] = true;
     });
     return Object.keys(have).map(Number).sort(function (a, b) { return a - b; });
@@ -37,9 +42,7 @@
     Object.keys(curated || {}).forEach(function (cat) {
       var set = curated[cat];
       if (!set || !set.size) return;
-      var words = [];
-      set.forEach(function (w) { words.push(w); });
-      var lengths = lengthsFor(words);
+      var lengths = lengthsFor(set);
       if (lengths.length >= MIN_RUNGS) out.push({ name: cat, lengths: lengths, words: set });
     });
     out.sort(function (a, b) { return a.name < b.name ? -1 : 1; });

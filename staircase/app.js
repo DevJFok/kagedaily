@@ -65,7 +65,9 @@
   function renderStairs() {
     var host = $('stairs');
     host.textContent = '';
-    state.daily.lengths.forEach(function (len) {
+    // Rungs = lengths that exist in today's category list only (no placeholder gaps).
+    var lengths = state.daily.lengths || [];
+    lengths.forEach(function (len) {
       var rung = document.createElement('div');
       rung.className = 'rung';
       rung.dataset.len = String(len);
@@ -264,8 +266,18 @@
       return;
     }
     state.daily = daily;
+    // Recompute from the live category set so rungs never include lengths with no words.
+    state.daily.lengths = root.StaircaseDaily.lengthsFor(state.daily.words);
+    if (!state.daily.lengths.length) {
+      $('loading').textContent = 'No category has enough word lengths yet.';
+      return;
+    }
     var saved = getJson(FILLS_KEY, {});
     state.fills = saved[date] && typeof saved[date] === 'object' ? saved[date] : {};
+    // Drop any saved fill whose length is not a rung today.
+    Object.keys(state.fills).forEach(function (k) {
+      if (state.daily.lengths.indexOf(Number(k)) < 0) delete state.fills[k];
+    });
     var already = getJson(PLAYED_KEY, []).indexOf(date) >= 0;
     $('loading').hidden = true;
     $('game').hidden = false;
