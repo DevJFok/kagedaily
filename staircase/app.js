@@ -78,13 +78,26 @@
     } catch (e) { return false; }
   }
 
-  // Keep the ladder in the visible viewport when the mobile keyboard opens.
+  // Pin document scroll so iOS Safari cannot scroll-into-view the focused input
+  // (that jump leaves a huge blank gap above the keyboard).
+  function pinScroll() {
+    if (root.scrollTo) root.scrollTo(0, 0);
+    if (document.documentElement) document.documentElement.scrollTop = 0;
+    if (document.body) document.body.scrollTop = 0;
+  }
+
+  // Keep ladder+dock inside the visualViewport shell (no browser layout jump).
   function syncViewport() {
     var vv = root.visualViewport;
     var h = vv && vv.height ? vv.height : (root.innerHeight || document.documentElement.clientHeight);
+    var top = vv && typeof vv.offsetTop === 'number' ? vv.offsetTop : 0;
+    var left = vv && typeof vv.offsetLeft === 'number' ? vv.offsetLeft : 0;
     document.documentElement.style.setProperty('--vvh', Math.max(240, Math.round(h)) + 'px');
+    document.documentElement.style.setProperty('--vv-top', Math.round(top) + 'px');
+    document.documentElement.style.setProperty('--vv-left', Math.round(left) + 'px');
     var keyboardLikely = vv && root.innerHeight && (root.innerHeight - vv.height) > 120;
     document.body.classList.toggle('keyboard-open', !!keyboardLikely);
+    pinScroll();
     sizeTiles();
   }
 
@@ -96,8 +109,21 @@
       vv.addEventListener('scroll', syncViewport);
     }
     root.addEventListener('resize', syncViewport);
-    $('input').addEventListener('focus', function () { setTimeout(syncViewport, 50); });
-    $('input').addEventListener('blur', function () { setTimeout(syncViewport, 50); });
+    root.addEventListener('scroll', pinScroll, { passive: true });
+
+    var input = $('input');
+    // Stop Safari from scrolling the focused field to the top of the layout viewport.
+    input.scrollIntoView = function () { pinScroll(); };
+    input.addEventListener('focus', function () {
+      pinScroll();
+      syncViewport();
+      root.requestAnimationFrame(function () { pinScroll(); syncViewport(); });
+      setTimeout(function () { pinScroll(); syncViewport(); }, 50);
+      setTimeout(function () { pinScroll(); syncViewport(); }, 300);
+    });
+    input.addEventListener('blur', function () {
+      setTimeout(function () { pinScroll(); syncViewport(); }, 50);
+    });
   }
 
   // Equal fixed tile size for every rung. Scale down so the longest rung still fits one line.
