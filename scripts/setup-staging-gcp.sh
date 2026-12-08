@@ -43,6 +43,14 @@ gcloud iam service-accounts add-iam-policy-binding "$SA_EMAIL" \
   --role=roles/iam.workloadIdentityUser \
   --member="principalSet://iam.googleapis.com/projects/$PROJECT_NUMBER/locations/global/workloadIdentityPools/$POOL/attribute.repository/$REPO" >/dev/null
 
+# Read-only access to production Firestore so the on-demand copy can read project kagedaily.
+# roles/datastore.viewer cannot write to production.
+gcloud projects add-iam-policy-binding kagedaily \
+  --member="serviceAccount:$SA_EMAIL" \
+  --role="roles/datastore.viewer" \
+  --condition=None >/dev/null
+echo "Granted roles/datastore.viewer on kagedaily to $SA_EMAIL (read only)."
+
 echo
 echo "Add these two repository VARIABLES in GitHub: Settings > Secrets and variables > Actions > Variables"
 echo "GCP_WIF_PROVIDER = projects/$PROJECT_NUMBER/locations/global/workloadIdentityPools/$POOL/providers/$PROVIDER"

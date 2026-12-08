@@ -10,12 +10,9 @@ if (!admin.apps.length) admin.initializeApp();
 
 const ALLOWED_ORIGINS = ['https://kagedaily.com', 'https://staging.kagedaily.com'];
 
-// Which Firebase project this code runs in.
-const PROJECT_ID = process.env.GCLOUD_PROJECT || (JSON.parse(process.env.FIREBASE_CONFIG || '{}').projectId) || '';
-
-// App Check. When true, requests without a valid App Check token are refused with 401. When false (monitor mode),
-// they are only logged. Staging enforces (since 2026-12-04). Production starts in monitor mode for its first week.
-const APP_CHECK_ENFORCE = PROJECT_ID !== 'kagedaily';
+// App Check. Requests without a valid token are refused with 401. Production monitor logs through
+// 2026-12-08 were valid, so enforcement is on for both projects.
+const APP_CHECK_ENFORCE = true;
 
 // The game's day: the puzzle and the per-device word cap both turn over at midnight New York time.
 const GAME_TIME_ZONE = 'America/New_York';
