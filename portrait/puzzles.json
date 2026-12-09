@@ -109,6 +109,357 @@
           ]
         }
       ]
+    },
+    {
+      "id": "guan-yu-a",
+      "name": "Guan Yu",
+      "aliases": [
+        "guan yu",
+        "关羽",
+        "關羽",
+        "guan gong",
+        "关公",
+        "關公",
+        "guan yunchang",
+        "关云长",
+        "關雲長",
+        "guan di",
+        "关帝",
+        "關帝",
+        "lord guan",
+        "god of war guan yu",
+        "guandi"
+      ],
+      "reveal": "Guan Yu (关羽) — ladder A (Current judgment call). Niche→popular media: Stele rubbing → Ming silk painting → Ukiyo-e woodblock print → Romance book illustration → Live-action opera photograph → Giant public statue.",
+      "images": [
+        {
+          "src": "images/guan-yu/guan-yu-stele.jpg",
+          "medium": "Stele rubbing",
+          "mediumAnswers": [
+            "stele rubbing",
+            "stone rubbing",
+            "rubbing",
+            "stele",
+            "ink rubbing",
+            "碑拓",
+            "拓片",
+            "stone stele rubbing"
+          ]
+        },
+        {
+          "src": "images/guan-yu/guan-yu-ming-painting.jpg",
+          "medium": "Ming silk painting",
+          "mediumAnswers": [
+            "ming silk painting",
+            "silk painting",
+            "ming painting",
+            "court painting",
+            "chinese painting",
+            "ink and color painting",
+            "palace museum painting",
+            "painting"
+          ]
+        },
+        {
+          "src": "images/guan-yu/guan-yu-ukiyo-e.jpg",
+          "medium": "Ukiyo-e woodblock print",
+          "mediumAnswers": [
+            "ukiyo-e woodblock print",
+            "ukiyo-e",
+            "ukiyo e",
+            "ukiyoe",
+            "japanese woodblock",
+            "woodblock print",
+            "kuniyoshi print",
+            "musha-e",
+            "japanese print"
+          ]
+        },
+        {
+          "src": "images/guan-yu/guan-yu-romance-print.jpg",
+          "medium": "Romance book illustration",
+          "mediumAnswers": [
+            "romance book illustration",
+            "book illustration",
+            "woodblock illustration",
+            "novel illustration",
+            "literary illustration",
+            "qing illustration",
+            "romance of the three kingdoms illustration",
+            "book print",
+            "illustration"
+          ]
+        },
+        {
+          "src": "images/guan-yu/guan-yu-opera.jpg",
+          "medium": "Live-action opera photograph",
+          "mediumAnswers": [
+            "live-action opera photograph",
+            "live action opera photograph",
+            "opera photograph",
+            "beijing opera",
+            "peking opera",
+            "jingju",
+            "opera photo",
+            "stage photograph",
+            "live-action opera",
+            "chinese opera photograph",
+            "opera still"
+          ]
+        },
+        {
+          "src": "images/guan-yu/guan-yu-statue.jpg",
+          "medium": "Giant public statue",
+          "mediumAnswers": [
+            "giant public statue",
+            "public statue",
+            "statue",
+            "sculpture",
+            "bronze statue",
+            "monument",
+            "jingzhou statue",
+            "colossal statue",
+            "statue photograph",
+            "outdoor statue"
+          ]
+        }
+      ],
+      "ladderPack": "A",
+      "ladderMethod": "Current judgment call"
+    },
+    {
+      "id": "guan-yu-b",
+      "name": "Guan Yu",
+      "aliases": [
+        "guan yu",
+        "关羽",
+        "關羽",
+        "guan gong",
+        "关公",
+        "關公",
+        "guan yunchang",
+        "关云长",
+        "關雲長",
+        "guan di",
+        "关帝",
+        "關帝",
+        "lord guan",
+        "god of war guan yu",
+        "guandi"
+      ],
+      "reveal": "Guan Yu (关羽) — ladder B (Google Trends (US, today 5-y, ascending mean interest)). Niche→popular media: Ming silk painting → Ukiyo-e woodblock print → Stele rubbing → Live-action opera photograph → Romance book illustration → Giant public statue.",
+      "images": [
+        {
+          "src": "images/guan-yu/guan-yu-ming-painting.jpg",
+          "medium": "Ming silk painting",
+          "mediumAnswers": [
+            "ming silk painting",
+            "silk painting",
+            "ming painting",
+            "court painting",
+            "chinese painting",
+            "ink and color painting",
+            "palace museum painting",
+            "painting"
+          ]
+        },
+        {
+          "src": "images/guan-yu/guan-yu-ukiyo-e.jpg",
+          "medium": "Ukiyo-e woodblock print",
+          "mediumAnswers": [
+            "ukiyo-e woodblock print",
+            "ukiyo-e",
+            "ukiyo e",
+            "ukiyoe",
+            "japanese woodblock",
+            "woodblock print",
+            "kuniyoshi print",
+            "musha-e",
+            "japanese print"
+          ]
+        },
+        {
+          "src": "images/guan-yu/guan-yu-stele.jpg",
+          "medium": "Stele rubbing",
+          "mediumAnswers": [
+            "stele rubbing",
+            "stone rubbing",
+            "rubbing",
+            "stele",
+            "ink rubbing",
+            "碑拓",
+            "拓片",
+            "stone stele rubbing"
+          ]
+        },
+        {
+          "src": "images/guan-yu/guan-yu-opera.jpg",
+          "medium": "Live-action opera photograph",
+          "mediumAnswers": [
+            "live-action opera photograph",
+            "live action opera photograph",
+            "opera photograph",
+            "beijing opera",
+            "peking opera",
+            "jingju",
+            "opera photo",
+            "stage photograph",
+            "live-action opera",
+            "chinese opera photograph",
+            "opera still"
+          ]
+        },
+        {
+          "src": "images/guan-yu/guan-yu-romance-print.jpg",
+          "medium": "Romance book illustration",
+          "mediumAnswers": [
+            "romance book illustration",
+            "book illustration",
+            "woodblock illustration",
+            "novel illustration",
+            "literary illustration",
+            "qing illustration",
+            "romance of the three kingdoms illustration",
+            "book print",
+            "illustration"
+          ]
+        },
+        {
+          "src": "images/guan-yu/guan-yu-statue.jpg",
+          "medium": "Giant public statue",
+          "mediumAnswers": [
+            "giant public statue",
+            "public statue",
+            "statue",
+            "sculpture",
+            "bronze statue",
+            "monument",
+            "jingzhou statue",
+            "colossal statue",
+            "statue photograph",
+            "outdoor statue"
+          ]
+        }
+      ],
+      "ladderPack": "B",
+      "ladderMethod": "Google Trends (US, today 5-y, ascending mean interest)"
+    },
+    {
+      "id": "guan-yu-c",
+      "name": "Guan Yu",
+      "aliases": [
+        "guan yu",
+        "关羽",
+        "關羽",
+        "guan gong",
+        "关公",
+        "關公",
+        "guan yunchang",
+        "关云长",
+        "關雲長",
+        "guan di",
+        "关帝",
+        "關帝",
+        "lord guan",
+        "god of war guan yu",
+        "guandi"
+      ],
+      "reveal": "Guan Yu (关羽) — ladder C (Wikimedia Commons file pageviews (365d user views, ascending)). Niche→popular media: Stele rubbing → Live-action opera photograph → Romance book illustration → Ming silk painting → Giant public statue → Ukiyo-e woodblock print.",
+      "images": [
+        {
+          "src": "images/guan-yu/guan-yu-stele.jpg",
+          "medium": "Stele rubbing",
+          "mediumAnswers": [
+            "stele rubbing",
+            "stone rubbing",
+            "rubbing",
+            "stele",
+            "ink rubbing",
+            "碑拓",
+            "拓片",
+            "stone stele rubbing"
+          ]
+        },
+        {
+          "src": "images/guan-yu/guan-yu-opera.jpg",
+          "medium": "Live-action opera photograph",
+          "mediumAnswers": [
+            "live-action opera photograph",
+            "live action opera photograph",
+            "opera photograph",
+            "beijing opera",
+            "peking opera",
+            "jingju",
+            "opera photo",
+            "stage photograph",
+            "live-action opera",
+            "chinese opera photograph",
+            "opera still"
+          ]
+        },
+        {
+          "src": "images/guan-yu/guan-yu-romance-print.jpg",
+          "medium": "Romance book illustration",
+          "mediumAnswers": [
+            "romance book illustration",
+            "book illustration",
+            "woodblock illustration",
+            "novel illustration",
+            "literary illustration",
+            "qing illustration",
+            "romance of the three kingdoms illustration",
+            "book print",
+            "illustration"
+          ]
+        },
+        {
+          "src": "images/guan-yu/guan-yu-ming-painting.jpg",
+          "medium": "Ming silk painting",
+          "mediumAnswers": [
+            "ming silk painting",
+            "silk painting",
+            "ming painting",
+            "court painting",
+            "chinese painting",
+            "ink and color painting",
+            "palace museum painting",
+            "painting"
+          ]
+        },
+        {
+          "src": "images/guan-yu/guan-yu-statue.jpg",
+          "medium": "Giant public statue",
+          "mediumAnswers": [
+            "giant public statue",
+            "public statue",
+            "statue",
+            "sculpture",
+            "bronze statue",
+            "monument",
+            "jingzhou statue",
+            "colossal statue",
+            "statue photograph",
+            "outdoor statue"
+          ]
+        },
+        {
+          "src": "images/guan-yu/guan-yu-ukiyo-e.jpg",
+          "medium": "Ukiyo-e woodblock print",
+          "mediumAnswers": [
+            "ukiyo-e woodblock print",
+            "ukiyo-e",
+            "ukiyo e",
+            "ukiyoe",
+            "japanese woodblock",
+            "woodblock print",
+            "kuniyoshi print",
+            "musha-e",
+            "japanese print"
+          ]
+        }
+      ],
+      "ladderPack": "C",
+      "ladderMethod": "Wikimedia Commons file pageviews (365d user views, ascending)"
     }
   ],
   "schedule": {
