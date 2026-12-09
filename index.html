@@ -53,6 +53,16 @@
   .board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
   .board-head h2 { font-size: 15px; font-weight: 500; margin: 0; }
   .board-note { font-size: 13px; color: var(--muted); margin: 0; }
+  .board-tabs { display: flex; gap: 6px; margin: 0 0 12px; flex-wrap: wrap; }
+  .board-tab { min-height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
+  .board-tab[aria-selected="true"] { border-color: var(--accent-text); color: var(--cream); }
+  .board-tab:hover, .board-tab:focus-visible { border-color: var(--cream); color: var(--cream); outline: none; }
+  .board-handle { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+  .board-handle[hidden] { display: none !important; }
+  .board-handle label { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .board-handle input { min-height: 32px; min-width: 10ch; max-width: 16ch; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--cream); font: inherit; font-size: 13px; }
+  .board-handle button { min-height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--muted); background: transparent; color: var(--cream); font: inherit; font-size: 13px; cursor: pointer; }
+  .board-handle button:hover, .board-handle button:focus-visible { border-color: var(--cream); outline: none; }
   .board-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
   .board-table th { font-weight: 500; color: var(--muted); text-align: right; padding: 0 0 8px; border-bottom: 0.5px solid var(--line); }
   .board-table th:first-child, .board-table th:nth-child(2) { text-align: left; }
@@ -127,7 +137,19 @@
     <section class="board" aria-labelledby="board-title">
       <div class="board-head">
         <h2 id="board-title">Today’s leaderboard</h2>
-        <p class="board-note" id="board-note">Entendre + Staircase · combined</p>
+        <p class="board-note" id="board-note">Equal-weight Overall · NY day</p>
+      </div>
+      <div class="board-tabs" role="tablist" aria-label="Leaderboard views">
+        <button type="button" class="board-tab" role="tab" id="tab-overall" data-view="overall" aria-selected="true">Overall</button>
+        <button type="button" class="board-tab" role="tab" id="tab-entendre" data-view="entendre" aria-selected="false">Entendre</button>
+        <button type="button" class="board-tab" role="tab" id="tab-staircase" data-view="staircase" aria-selected="false">Staircase</button>
+      </div>
+      <div class="board-handle" id="handle-row" hidden>
+        <label>Leaderboard name
+          <input id="handle-input" maxlength="16" autocomplete="nickname" spellcheck="false" placeholder="YourHandle">
+        </label>
+        <button type="button" id="handle-save">Save name</button>
+        <span id="handle-status" role="status"></span>
       </div>
       <div id="board-body">
         <p class="board-empty" id="board-empty">Loading today’s scores…</p>
@@ -284,6 +306,8 @@
       document.getElementById('countdown').textContent = pad(h) + ':' + pad(m) + ':' + pad(sec);
     }
 
+    var boardView = 'overall';
+
     function fmtScore(v) {
       return typeof v === 'number' ? String(v) : '—';
     }
@@ -302,18 +326,26 @@
       return el;
     }
 
+    function setBoardTabs() {
+      document.querySelectorAll('.board-tab').forEach(function (btn) {
+        btn.setAttribute('aria-selected', btn.getAttribute('data-view') === boardView ? 'true' : 'false');
+      });
+    }
+
     function renderLeaderboard(payload) {
       var body = document.getElementById('board-body');
       var note = document.getElementById('board-note');
+      var view = (payload && payload.view) || boardView;
       var entries = payload && Array.isArray(payload.entries) ? payload.entries : [];
-      if (payload && payload.date) {
-        note.textContent = 'Entendre + Staircase · ' + payload.date + ' (NY)';
-      }
+      var dateLabel = payload && payload.date ? payload.date + ' (NY)' : 'today (NY)';
+      if (view === 'entendre') note.textContent = 'Entendre only · ' + dateLabel;
+      else if (view === 'staircase') note.textContent = 'Staircase only · ' + dateLabel;
+      else note.textContent = 'Equal-weight Overall · ' + dateLabel;
       body.textContent = '';
       if (!entries.length) {
         var empty = document.createElement('p');
         empty.className = 'board-empty';
-        empty.textContent = 'No signed-in scores yet today. Play Entendre or Staircase while signed in to appear here.';
+        empty.textContent = 'No scores yet today. Finish a daily game to appear here (anonymous players get a random name).';
         body.appendChild(empty);
         return;
       }
@@ -321,7 +353,10 @@
       table.className = 'board-table';
       var head = document.createElement('thead');
       var headRow = document.createElement('tr');
-      ['#', 'Player', 'Ent', 'Str', 'Total'].forEach(function (label) { headRow.appendChild(th(label)); });
+      var cols = view === 'overall'
+        ? ['#', 'Player', 'Ent', 'Str', 'Overall']
+        : ['#', 'Player', 'Score'];
+      cols.forEach(function (label) { headRow.appendChild(th(label)); });
       head.appendChild(headRow);
       table.appendChild(head);
       var tbody = document.createElement('tbody');
@@ -329,9 +364,13 @@
         var row = document.createElement('tr');
         row.appendChild(td(String(e.rank), 'board-rank'));
         row.appendChild(td(e.name || 'Player'));
-        row.appendChild(td(fmtScore(e.entendre)));
-        row.appendChild(td(fmtScore(e.staircase)));
-        row.appendChild(td(fmtScore(e.total)));
+        if (view === 'overall') {
+          row.appendChild(td(fmtScore(e.entendre)));
+          row.appendChild(td(fmtScore(e.staircase)));
+          row.appendChild(td(fmtScore(e.overall)));
+        } else {
+          row.appendChild(td(fmtScore(typeof e.score === 'number' ? e.score : e[view])));
+        }
         tbody.appendChild(row);
       });
       table.appendChild(tbody);
@@ -340,21 +379,72 @@
 
     function loadLeaderboard() {
       var today = nyDateString(new Date());
-      var url = '/api/leaderboard?date=' + encodeURIComponent(today) + '&limit=20';
+      var url = '/api/leaderboard?date=' + encodeURIComponent(today)
+        + '&view=' + encodeURIComponent(boardView) + '&limit=20';
       if (!window.fetch) {
-        renderLeaderboard({ date: today, entries: [] });
+        renderLeaderboard({ date: today, view: boardView, entries: [] });
         return;
       }
       window.fetch(url)
         .then(function (r) { return r.json(); })
         .then(function (j) {
           if (j && j.ok) renderLeaderboard(j);
-          else renderLeaderboard({ date: today, entries: [] });
+          else renderLeaderboard({ date: today, view: boardView, entries: [] });
         }, function () {
-          document.getElementById('board-body').innerHTML =
-            '<p class="board-empty">Couldn’t load the leaderboard right now.</p>';
+          var body = document.getElementById('board-body');
+          body.textContent = '';
+          var err = document.createElement('p');
+          err.className = 'board-empty';
+          err.textContent = 'Couldn’t load the leaderboard right now.';
+          body.appendChild(err);
         });
     }
+
+    function renderHandleRow() {
+      var row = document.getElementById('handle-row');
+      var input = document.getElementById('handle-input');
+      var status = document.getElementById('handle-status');
+      // Chosen handle for Google accounts; anonymous names stay random unless they save one.
+      if (!signedIn() || !acct) {
+        row.hidden = true;
+        return;
+      }
+      row.hidden = false;
+      status.textContent = '';
+      if (acct.loadHandle) {
+        acct.loadHandle().then(function (h) { if (h) input.value = h; });
+      } else if (acct.localHandle) {
+        input.value = acct.localHandle();
+      }
+    }
+
+    document.querySelectorAll('.board-tab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        boardView = btn.getAttribute('data-view') || 'overall';
+        setBoardTabs();
+        loadLeaderboard();
+      });
+    });
+
+    document.getElementById('handle-save').addEventListener('click', function () {
+      var input = document.getElementById('handle-input');
+      var status = document.getElementById('handle-status');
+      status.textContent = 'Saving…';
+      if (!(acct && acct.saveHandle)) { status.textContent = 'Couldn’t save.'; return; }
+      acct.saveHandle(input.value).then(function (h) {
+        input.value = h;
+        status.textContent = 'Saved.';
+        loadLeaderboard();
+      }, function () {
+        status.textContent = 'Use 3–16 letters/numbers (start with a letter).';
+      });
+    });
+
+    var prevRefresh = refresh;
+    refresh = function () {
+      prevRefresh();
+      renderHandleRow();
+    };
 
     // Sign-in needs Firebase. If it can't start, the page still works as a guest.
     if (acct && acct.init()) {
@@ -363,6 +453,8 @@
     }
     renderAuth();
     renderWeek();
+    renderHandleRow();
+    setBoardTabs();
     loadLeaderboard();
     tick();
     setInterval(tick, 1000);

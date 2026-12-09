@@ -29,6 +29,7 @@
       { "source": "/api/score", "function": { "functionId": "score", "region": "us-central1" } },
       { "source": "/api/my-scores", "function": { "functionId": "myScores", "region": "us-central1" } },
       { "source": "/api/leaderboard", "function": { "functionId": "leaderboard", "region": "us-central1" } },
+      { "source": "/api/profile", "function": { "functionId": "profile", "region": "us-central1" } },
       { "source": "/api/submit-words", "function": { "functionId": "submitWord", "region": "us-central1" } },
       { "source": "/api/stats", "function": { "functionId": "stats", "region": "us-central1" } },
       { "source": "/api/staircase-word", "function": { "functionId": "staircaseWord", "region": "us-central1" } },

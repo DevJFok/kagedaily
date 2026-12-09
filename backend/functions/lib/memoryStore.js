@@ -15,7 +15,12 @@ function createMemoryStore() {
       if (leaderboard) {
         const previous = docs.get(leaderboard.entryPath) || null;
         const other = docs.get(leaderboard.otherScorePath) || null;
-        docs.set(leaderboard.entryPath, leaderboard.build(previous, scoreOf(other)));
+        const profile = leaderboard.profilePath ? (docs.get(leaderboard.profilePath) || null) : null;
+        const entry = leaderboard.build(previous, scoreOf(other), profile);
+        docs.set(leaderboard.entryPath, entry);
+        if (leaderboard.profilePath && leaderboard.profileDoc) {
+          docs.set(leaderboard.profilePath, { ...(profile || {}), ...leaderboard.profileDoc(entry) });
+        }
       }
       return 'added';
     },

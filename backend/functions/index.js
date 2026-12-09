@@ -6,7 +6,8 @@ const { createFirestoreStore } = require('./lib/firestoreStore');
 const { withinLimit } = require('./lib/rateLimit');
 const { createRateLimitStore } = require('./lib/rateLimitStore');
 const {
-  leaderboardPlayersPath, formatEntries, normalizeLimit,
+  leaderboardPlayersPath, leaderboardEntryPath, profilePath,
+  formatEntries, normalizeLimit, normalizeView, publicHandle,
 } = require('./lib/leaderboardService');
 
 if (!admin.apps.length) admin.initializeApp();
@@ -57,13 +58,13 @@ async function verifiedUid(req) {
   return user ? user.uid : null;
 }
 
-// Same as verifiedUid, plus a public first name from the token (for the leaderboard).
+// Same as verifiedUid. Google and anonymous tokens both count (leaderboard includes both).
 async function verifiedUser(req) {
   const m = /^Bearer (.+)$/.exec(req.get('Authorization') || '');
   if (!m) return null;
   try {
     const decoded = await admin.auth().verifyIdToken(m[1]);
-    return { uid: decoded.uid, name: decoded.name || '' };
+    return { uid: decoded.uid, anonymous: !!(decoded.firebase && decoded.firebase.sign_in_provider === 'anonymous') };
   } catch (e) {
     return null;
   }
@@ -84,7 +85,7 @@ exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: 10
       const user = await verifiedUser(req);
       if (!user) return res.status(401).json({ ok: false, error: 'sign-in token required' });
       body.uid = user.uid;
-      body.display_name = user.name;
+      // Keep client display_name (chosen/random handle). Do not replace with Google account name.
     }
     const result = await submitScore(createFirestoreStore(), body, new Date());
     return res.status(result.status).json(result.body);
@@ -292,7 +293,8 @@ exports.staircasePopularity = onRequest({ region: 'us-central1', cors: false, ma
 });
 
 // Cross-game daily board for the homepage. Served at /api/leaderboard.
-// Defaults to today's New York game day. Public read (like /api/stats); only signed-in daily scores appear.
+// Defaults to today's New York game day. ?view=overall|entendre|staircase.
+// Public read (like /api/stats). Rows come from Google and anonymous daily scores.
 exports.leaderboard = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
   cors(req, res);
   if (req.method === 'OPTIONS') return res.status(204).end();
@@ -300,6 +302,7 @@ exports.leaderboard = onRequest({ region: 'us-central1', cors: false, maxInstanc
   const date = String(req.query.date || gameDate(new Date()));
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return res.status(400).json({ ok: false, error: 'bad date' });
   const limit = normalizeLimit(req.query.limit);
+  const view = normalizeView(req.query.view);
   try {
     const snap = await admin.firestore().collection(leaderboardPlayersPath(date)).get();
     const docs = snap.docs.map((d) => d.data() || {});
@@ -308,12 +311,51 @@ exports.leaderboard = onRequest({ region: 'us-central1', cors: false, maxInstanc
       ok: true,
       date,
       period: 'daily',
+      view,
       games: ['entendre', 'staircase'],
-      metric: 'combined_total',
-      entries: formatEntries(docs, limit),
+      metric: view === 'overall' ? 'equal_weight_normalized' : view,
+      entries: formatEntries(docs, limit, view),
     });
   } catch (err) {
     console.error('leaderboard read failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// Chosen leaderboard handle for the signed-in (or anonymous) player. Served at /api/profile.
+// GET returns { ok, handle }. POST { handle } saves it and renames today's board row when present.
+exports.profile = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+  cors(req, res);
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  if (req.method !== 'GET' && req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  res.set('Cache-Control', 'no-store');
+  if (!(await appCheckAllows(req, 'profile'))) return res.status(401).json({ ok: false, error: 'app check failed' });
+  if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'profile', limit: 30, now: new Date() }))) {
+    return res.status(429).json({ ok: false, error: 'too many requests' });
+  }
+  const user = await verifiedUser(req);
+  if (!user) return res.status(401).json({ ok: false, error: 'sign-in token required' });
+  const ref = admin.firestore().doc(profilePath(user.uid));
+  try {
+    if (req.method === 'GET') {
+      const snap = await ref.get();
+      const handle = publicHandle(snap.exists ? (snap.data() || {}).handle : '');
+      return res.json({ ok: true, handle: handle || null });
+    }
+    const body = bodyOf(req);
+    const handle = publicHandle(body.handle || body.display_name);
+    if (!handle) return res.status(400).json({ ok: false, error: 'bad handle' });
+    const now = new Date();
+    const today = gameDate(now);
+    const lbRef = admin.firestore().doc(leaderboardEntryPath(today, user.uid));
+    await admin.firestore().runTransaction(async (tx) => {
+      const lbSnap = await tx.get(lbRef);
+      tx.set(ref, { handle, updated_at: now }, { merge: true });
+      if (lbSnap.exists) tx.set(lbRef, { name: handle, updated_at: now }, { merge: true });
+    });
+    return res.json({ ok: true, handle });
+  } catch (err) {
+    console.error('profile failed', err && err.message);
     return res.status(500).json({ ok: false, error: 'server error' });
   }
 });

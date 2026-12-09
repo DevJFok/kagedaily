@@ -23,20 +23,29 @@ function createFirestoreStore() {
         let lbRef = null;
         let lbSnap = null;
         let otherSnap = null;
+        let profileRef = null;
+        let profileSnap = null;
         if (leaderboard) {
           lbRef = firestore.doc(leaderboard.entryPath);
           lbSnap = await tx.get(lbRef);
           otherSnap = await tx.get(firestore.doc(leaderboard.otherScorePath));
+          if (leaderboard.profilePath) {
+            profileRef = firestore.doc(leaderboard.profilePath);
+            profileSnap = await tx.get(profileRef);
+          }
         }
 
         tx.set(firestore.doc(ledgerPath), ledgerDoc);
         tx.set(firestore.doc(dailyPath || scorePath), scoreDoc);
         if (statsRef) tx.set(statsRef, applyScore(statsSnap.exists ? statsSnap.data() : null, score));
         if (lbRef) {
-          tx.set(lbRef, leaderboard.build(
+          const entry = leaderboard.build(
             lbSnap.exists ? lbSnap.data() : null,
             scoreOf(otherSnap.exists ? otherSnap.data() : null),
-          ));
+            profileSnap && profileSnap.exists ? profileSnap.data() : null,
+          );
+          tx.set(lbRef, entry);
+          if (profileRef && leaderboard.profileDoc) tx.set(profileRef, leaderboard.profileDoc(entry), { merge: true });
         }
         return 'added';
       });

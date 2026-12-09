@@ -4,7 +4,7 @@
 const { validateScore } = require('./validateScore');
 const { statsPathFor, endlessStatsPathFor } = require('./statsService');
 const {
-  leaderboardEntryPath, otherGameScorePath, buildEntry,
+  leaderboardEntryPath, otherGameScorePath, profilePath, buildEntry, publicHandle,
 } = require('./leaderboardService');
 
 const GAMES = ['entendre', 'staircase'];
@@ -47,22 +47,28 @@ async function submitScore(store, body, now) {
   const statsPath = value.mode === 'daily' ? statsPathFor(gameId, value.date, value.category_a, value.category_b)
     : value.mode === 'endless' ? endlessStatsPathFor(gameId, value.category_a, value.category_b) : null;
 
-  // Signed-in daily scores also refresh the homepage cross-game board for that date.
+  // Daily scores with a verified uid (Google or anonymous) refresh the homepage board for that date.
   let leaderboard = null;
   if (p.dailyPath && value.uid) {
+    const handle = publicHandle(body.display_name);
     leaderboard = {
       entryPath: leaderboardEntryPath(value.date, value.uid),
       otherScorePath: otherGameScorePath(gameId, value.uid, value.date),
-      build(previous, otherScore) {
+      profilePath: profilePath(value.uid),
+      build(previous, otherScore, profile) {
         return buildEntry({
           uid: value.uid,
-          name: body.display_name,
+          name: handle,
           gameId,
           score: value.score,
           otherScore,
           previous,
+          profile,
           now,
         });
+      },
+      profileDoc(entry) {
+        return { handle: entry.name, updated_at: now };
       },
     };
   }
