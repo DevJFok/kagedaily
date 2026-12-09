@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Portrait · Kage Daily</title>
-<meta name="description" content="Guess today’s subject from six images that grow clearer. One daily Portrait for everyone.">
+<meta name="description" content="Guess today’s subject from a six-image gallery. Wrong guesses reveal another picture. One daily Portrait for everyone.">
 <link rel="stylesheet" href="../assets/site-chrome.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -38,7 +38,7 @@
         <span class="stat">Best <strong id="best">0</strong></span>
       </div>
     </div>
-    <p class="lead">Six images, least to most clear. Guess as soon as you know — fewer reveals, higher score.</p>
+    <p class="lead">Six pictures in a gallery — all present, mostly blurred. Each wrong guess reveals another. Guess sooner for a higher score.</p>
     <div class="mode-actions">
       <button type="button" class="btn primary" id="play-daily">Play today</button>
       <button type="button" class="btn" id="play-unlimited">Unlimited</button>
@@ -51,18 +51,12 @@
       <span class="mode-tag" id="mode-tag">Daily</span>
       <span class="score-live" id="score-live" aria-live="polite">—</span>
     </div>
-    <div class="stage">
-      <div class="frame" id="frame">
-        <img id="main-image" alt="Current portrait clue" width="640" height="800">
-      </div>
-      <div class="strip" id="strip" aria-label="Previous images"></div>
-    </div>
+    <div class="gallery" id="gallery" aria-label="Portrait gallery of six clues"></div>
     <div class="msg" id="msg" role="status"></div>
     <div class="dock">
       <div class="guess-wrap">
-        <div class="suggestions" id="suggestions" hidden role="listbox" aria-label="Subject suggestions"></div>
         <div class="entry">
-          <input id="guess" type="text" inputmode="text" autocomplete="off" placeholder="Who or what is it?" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Guess the subject" aria-autocomplete="list" aria-controls="suggestions">
+          <input id="guess" type="text" inputmode="text" autocomplete="off" placeholder="Who or what is it?" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Guess the subject">
           <button type="button" id="submit-guess">Guess</button>
         </div>
       </div>

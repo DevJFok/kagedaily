@@ -1,56 +1,45 @@
 /* Portrait puzzle store. Loads portrait/puzzles.json (or embedded fallback) and
- * exposes subject lookup + autocomplete helpers as global PortraitPuzzles. */
+ * exposes subject lookup + guess matching as global PortraitPuzzles. */
 (function (root) {
   'use strict';
 
   var FALLBACK = {
     subjects: [
       {
-        id: 'mona-lisa',
-        name: 'Mona Lisa',
-        aliases: ['the mona lisa', 'la gioconda', 'gioconda'],
-        reveal: 'Leonardo da Vinci’s Mona Lisa — the Louvre’s most visited portrait.',
-        bonus: { prompt: 'In which museum does she hang?', answers: ['louvre', 'the louvre', 'musee du louvre', 'musée du louvre'] },
+        id: 'monkey-king',
+        name: 'Monkey King',
+        aliases: [
+          'sun wukong', '孫悟空', '孙悟空', 'the monkey king', 'wukong',
+          '孫行者', '孙行者', '齊天大聖', '齐天大圣', 'mei hou wang', '美猴王',
+          'son goku', 'journey to the west monkey'
+        ],
+        reveal: 'Sun Wukong (孫悟空), the Monkey King from Journey to the West — shown here across opera makeup, woodblock, ukiyo-e, classic illustration, sculpture, and stage performance.',
+        bonus: {
+          prompt: 'What classic Chinese novel is he from?',
+          answers: [
+            'journey to the west', 'xi you ji', 'xiyouji', '西遊記', '西游记',
+            'the journey to the west'
+          ]
+        },
         images: [
-          'images/mona-lisa-1.svg', 'images/mona-lisa-2.svg', 'images/mona-lisa-3.svg',
-          'images/mona-lisa-4.svg', 'images/mona-lisa-5.svg', 'images/mona-lisa-6.svg'
-        ]
-      },
-      {
-        id: 'eiffel-tower',
-        name: 'Eiffel Tower',
-        aliases: ['the eiffel tower', 'tour eiffel', 'la tour eiffel'],
-        reveal: 'The Eiffel Tower in Paris, built for the 1889 Exposition Universelle.',
-        bonus: { prompt: 'In which year was it completed?', answers: ['1889'] },
-        images: [
-          'images/eiffel-tower-1.svg', 'images/eiffel-tower-2.svg', 'images/eiffel-tower-3.svg',
-          'images/eiffel-tower-4.svg', 'images/eiffel-tower-5.svg', 'images/eiffel-tower-6.svg'
-        ]
-      },
-      {
-        id: 'statue-of-liberty',
-        name: 'Statue of Liberty',
-        aliases: ['liberty', 'the statue of liberty', 'lady liberty'],
-        reveal: 'The Statue of Liberty on Liberty Island in New York Harbor.',
-        bonus: { prompt: 'Which country gifted her to the United States?', answers: ['france', 'the french republic'] },
-        images: [
-          'images/statue-of-liberty-1.svg', 'images/statue-of-liberty-2.svg', 'images/statue-of-liberty-3.svg',
-          'images/statue-of-liberty-4.svg', 'images/statue-of-liberty-5.svg', 'images/statue-of-liberty-6.svg'
+          'images/monkey-king-1.jpg', 'images/monkey-king-2.jpg', 'images/monkey-king-3.jpg',
+          'images/monkey-king-4.jpg', 'images/monkey-king-5.jpg', 'images/monkey-king-6.jpg'
         ]
       }
     ],
-    schedule: {}
+    schedule: { '2026-12-09': 'monkey-king' }
   };
 
   var store = FALLBACK;
   var byId = Object.create(null);
 
+  // Normalize for matching: case-fold Latin, strip diacritics, keep CJK / letters / digits.
   function norm(s) {
     return String(s || '')
       .toLowerCase()
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-z0-9\s]/g, ' ')
+      .replace(/[^\p{L}\p{N}\s]/gu, ' ')
       .replace(/\s+/g, ' ')
       .trim();
   }
@@ -103,22 +92,7 @@
 
   function schedule() { return store.schedule || {}; }
 
-  // Autocomplete: names that start with or contain the query (max 8).
-  function suggest(query, limit) {
-    var q = norm(query);
-    var max = typeof limit === 'number' ? limit : 8;
-    if (!q) return [];
-    var starts = [];
-    var contains = [];
-    store.subjects.forEach(function (s) {
-      var n = norm(s.name);
-      if (n.indexOf(q) === 0) starts.push(s.name);
-      else if (n.indexOf(q) >= 0) contains.push(s.name);
-    });
-    return starts.concat(contains).slice(0, max);
-  }
-
-  // Exact match against name or aliases (normalized).
+  // Exact match against name or aliases (normalized). Free-text only — no autocomplete.
   function matchGuess(subject, guess) {
     if (!subject) return false;
     var g = norm(guess);
@@ -149,7 +123,6 @@
     subjectNames: subjectNames,
     getById: getById,
     schedule: schedule,
-    suggest: suggest,
     matchGuess: matchGuess,
     matchBonus: matchBonus,
     norm: norm,
