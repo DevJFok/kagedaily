@@ -405,23 +405,34 @@
     return null;
   }
 
-  // Admin schedule for Staircase; empty days keep the hash pick. Failures are ignored (hash fallback).
+  // Admin schedule for Staircase. cache:'no-store' avoids a stale CDN/browser hit of an empty
+  // or Entendre-shaped /api/archive response (that used to leave play on the Color hash pick).
   function loadSchedule() {
-    return fetch('/api/archive?game=staircase')
-      .then(function (r) { return r.ok ? r.json() : { archiveRows: [] }; })
-      .then(function (j) { return root.StaircaseDaily.parseSchedule(j.archiveRows || []); })
-      .catch(function () { return Object.create(null); });
+    var day = root.StaircaseDaily.gameDate(new Date());
+    var url = '/api/archive?game=staircase&day=' + encodeURIComponent(day);
+    function once(cacheMode) {
+      return fetch(url, { cache: cacheMode || 'no-store' })
+        .then(function (r) {
+          if (!r.ok) throw new Error('schedule ' + r.status);
+          return r.json();
+        })
+        .then(function (j) { return root.StaircaseDaily.parseSchedule(j.archiveRows || []); });
+    }
+    return once('no-store').catch(function () {
+      return once('reload').catch(function () { return Object.create(null); });
+    });
   }
 
   function start(schedule) {
     var date = root.StaircaseDaily.gameDate(new Date());
-    var scheduled = schedule && schedule[date];
-    var daily = scheduled
-      ? root.StaircaseDaily.forCategory(root.EntendreRemote.curated, date, scheduled)
-      : null;
-    if (!daily) {
-      daily = root.StaircaseDaily.pickDaily(root.EntendreRemote.curated, date, entendreExclude(date));
+    var resolved = root.StaircaseDaily.resolveDaily(
+      root.EntendreRemote.curated, date, schedule, entendreExclude(date)
+    );
+    if (resolved.missing) {
+      $('loading').textContent = 'Today\'s scheduled category ("' + resolved.scheduled + '") is not playable yet.';
+      return;
     }
+    var daily = resolved.daily;
     if (!daily) {
       $('loading').textContent = 'No category has enough word lengths yet.';
       return;

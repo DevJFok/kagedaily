@@ -88,23 +88,49 @@
   }
 
   // Rows from /api/archive?game=staircase → { 'YYYY-MM-DD': 'category', ... }.
+  // Rejects Entendre-shaped archives (category_a / category_b) so a wrong/cached payload
+  // cannot be mistaken for an admin Staircase schedule.
   function parseSchedule(archiveRows) {
     var out = Object.create(null);
     if (!archiveRows || !archiveRows.length) return out;
     var start = 0;
-    if (archiveRows[0] && String(archiveRows[0][0]).toLowerCase() === 'date') start = 1;
+    var header = archiveRows[0];
+    if (header && String(header[0]).trim().toLowerCase() === 'date') {
+      var col = String(header[1] == null ? '' : header[1]).trim().toLowerCase();
+      if (col !== 'category') return out;
+      start = 1;
+    }
     for (var i = start; i < archiveRows.length; i++) {
       var row = archiveRows[i];
       if (!row || !row[0] || !row[1]) continue;
-      out[String(row[0]).trim()] = String(row[1]).trim().toLowerCase();
+      var date = String(row[0]).trim();
+      var cat = String(row[1]).trim().toLowerCase().replace(/\s+/g, ' ');
+      if (!date || !cat) continue;
+      out[date] = cat;
     }
     return out;
+  }
+
+  // Admin schedule wins when that day is set. Hash pick only for days with no admin row.
+  // Returns { daily, scheduled, missing } — missing means admin named a category that is not playable.
+  function resolveDaily(curated, dateStr, schedule, exclude) {
+    var scheduled = schedule && schedule[dateStr] ? String(schedule[dateStr]) : '';
+    if (scheduled) {
+      var picked = forCategory(curated, dateStr, scheduled);
+      if (picked) return { daily: picked, scheduled: scheduled, missing: false };
+      return { daily: null, scheduled: scheduled, missing: true };
+    }
+    return {
+      daily: pickDaily(curated, dateStr, exclude),
+      scheduled: '',
+      missing: false,
+    };
   }
 
   var api = {
     SCORE_B: SCORE_B, gameDate: gameDate, hashDate: hashDate, lengthsFor: lengthsFor,
     playableCategories: playableCategories, forCategory: forCategory, pickDaily: pickDaily,
-    parseSchedule: parseSchedule, label: label,
+    parseSchedule: parseSchedule, resolveDaily: resolveDaily, label: label,
   };
   root.StaircaseDaily = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
