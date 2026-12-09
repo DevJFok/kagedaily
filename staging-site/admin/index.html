@@ -42,7 +42,7 @@
 
 <section id="gamePicker" hidden>
   <h1>Choose a game</h1>
-  <p class="note">Admin tools for Entendre and Staircase. Wrong-answer reviews share the same approve/reject queue.</p>
+  <p class="note">Admin tools for Entendre and Staircase. Each game’s pending reviews are listed separately; approve/reject still updates the shared word database.</p>
   <div class="picker">
     <button id="pickEntendre" type="button">Entendre</button>
     <button id="pickStaircase" type="button">Staircase</button>
@@ -52,6 +52,7 @@
 <section id="entendreAdmin" hidden>
   <button id="backEntendre" class="back" type="button">← Games</button>
   <h1>Entendre — pending word reviews</h1>
+  <p class="note">Entendre-sourced pending only. Approve/reject updates the shared word database.</p>
   <table id="entendreList" hidden>
     <thead><tr><th>Word</th><th>Player's categories</th><th>Categories to approve</th><th>Plural</th><th>Singular</th><th></th></tr></thead>
     <tbody id="entendreRows"></tbody>
@@ -79,7 +80,7 @@
 <section id="staircaseAdmin" hidden>
   <button id="backStaircase" class="back" type="button">← Games</button>
   <h1>Staircase — pending word reviews</h1>
-  <p class="note">Same approve/reject process as Entendre. Staircase wrong answers usually show one category.</p>
+  <p class="note">Staircase-sourced pending only. Same approve/reject process as Entendre (shared word database). Wrong answers usually show one category.</p>
   <table id="staircaseList" hidden>
     <thead><tr><th>Word</th><th>Player's categories</th><th>Categories to approve</th><th>Plural</th><th>Singular</th><th></th></tr></thead>
     <tbody id="staircaseRows"></tbody>
@@ -144,11 +145,11 @@
     $('staircaseAdmin').hidden = next !== 'staircase';
   }
 
-  // ----- Word reviews (shared process; rendered into either game panel) -----
+  // ----- Word reviews (filtered by game; approve/reject still hits the shared word DB) -----
 
-  function renderReviews(targetRowsId, targetListId, reload) {
+  function renderReviews(game, targetRowsId, targetListId, reload) {
     say('Loading…');
-    api('/api/admin/reviews').then(function (j) {
+    api('/api/admin/reviews?game=' + encodeURIComponent(game)).then(function (j) {
       var rows = $(targetRowsId); rows.textContent = '';
       j.reviews.forEach(function (r) {
         var tr = document.createElement('tr');
@@ -183,8 +184,8 @@
       .catch(function (e) { say('Could not save: ' + e.message); });
   }
 
-  function loadEntendreReviews() { renderReviews('entendreRows', 'entendreList', loadEntendreReviews); }
-  function loadStaircaseReviews() { renderReviews('staircaseRows', 'staircaseList', loadStaircaseReviews); }
+  function loadEntendreReviews() { renderReviews('entendre', 'entendreRows', 'entendreList', loadEntendreReviews); }
+  function loadStaircaseReviews() { renderReviews('staircase', 'staircaseRows', 'staircaseList', loadStaircaseReviews); }
 
   // ----- Shared schedule helpers -----
 

@@ -322,19 +322,21 @@ function millis(ts) {
 exports.adminReviews = onRequest({ region: 'us-central1', cors: false, maxInstances: 2 }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   if (!(await adminUid(req))) return res.status(403).json({ ok: false, error: 'admin only' });
+  const game = String(req.query.game || 'entendre').trim().toLowerCase();
+  if (game !== 'entendre' && game !== 'staircase') return res.status(400).json({ ok: false, error: 'unknown game' });
   try {
+    // Pending docs without game are treated as Entendre (legacy intake before game tagging).
     const snap = await admin.firestore().collection('kagedaily_reviews').where('status', '==', 'pending').limit(200).get();
+    const reviews = snap.docs.map((d) => {
+      const r = d.data();
+      return {
+        id: d.id, word: r.word || '', categories: r.categories || '', category_to_add: r.category_to_add || '',
+        plural: r.plural || '', singular: r.singular || '', needs_fix: !!r.needs_fix, created_at: millis(r.created_at),
+        game: String(r.game || 'entendre').toLowerCase() === 'staircase' ? 'staircase' : 'entendre',
+      };
+    }).filter((r) => r.game === game);
     res.set('Cache-Control', 'no-store');
-    return res.json({
-      ok: true,
-      reviews: snap.docs.map((d) => {
-        const r = d.data();
-        return {
-          id: d.id, word: r.word || '', categories: r.categories || '', category_to_add: r.category_to_add || '',
-          plural: r.plural || '', singular: r.singular || '', needs_fix: !!r.needs_fix, created_at: millis(r.created_at),
-        };
-      }),
-    });
+    return res.json({ ok: true, game, reviews });
   } catch (err) {
     console.error('admin reviews read failed', err && err.message);
     return res.status(500).json({ ok: false, error: 'server error' });

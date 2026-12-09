@@ -36,8 +36,18 @@ assert.deepStrictEqual(batches([1, 2, 3, 4, 5], 2), [[1, 2], [3, 4], [5]]);
   await q.flush();
   assert.equal(calls.length, 1);
   assert.equal(calls[0].headers['Content-Type'], 'text/plain;charset=utf-8');
-  assert.deepStrictEqual(calls[0].body.words, [{ word: 'zebra', categories: 'color,animal' }, { word: 'zebra', categories: 'food,fruit' }]);
+  assert.deepStrictEqual(calls[0].body.words, [
+    { word: 'zebra', categories: 'color,animal', game: 'entendre' },
+    { word: 'zebra', categories: 'food,fruit', game: 'entendre' },
+  ]);
   assert.equal(q.pendingCount(), 0);
+
+  // Optional game override tags Staircase wrong answers for the Staircase admin queue.
+  calls = [];
+  q = createQueue(base(calls));
+  assert.ok(q.add('rose', 'flower', 'staircase'));
+  await q.flush();
+  assert.deepStrictEqual(calls[0].body.words, [{ word: 'rose', categories: 'flower', game: 'staircase' }]);
 
   // Daily cap: 50 logged words per device per day, and the count survives a reload.
   calls = [];
