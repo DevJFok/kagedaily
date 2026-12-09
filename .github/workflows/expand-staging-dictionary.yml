@@ -1,23 +1,14 @@
 # KH-7: copy production → staging, naming cleanup, then full quality-filtered dictionary expand.
 # Staging project only (swift-implement-516522-s8). Never writes production.
-# Run by hand: Actions → Expand staging dictionary → Run workflow.
+# Trigger: push to staging-platform that changes seed/run-expand-dictionary.txt to something
+# other than "idle", or Actions → Expand staging dictionary → Run workflow (once on default branch).
 name: Expand staging dictionary
 
 on:
   workflow_dispatch:
-    inputs:
-      skip_copy:
-        description: 'Skip prod→staging copy (use if staging already synced)'
-        type: boolean
-        default: false
-      skip_cleanup:
-        description: 'Skip naming cleanup (plant/first name)'
-        type: boolean
-        default: false
-      skip_expand:
-        description: 'Skip dictionary expand'
-        type: boolean
-        default: false
+  push:
+    branches: [staging-platform]
+    paths: [seed/run-expand-dictionary.txt]
 
 permissions:
   contents: read
@@ -34,11 +25,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: See if this change asked for an expand
+        id: trigger
+        run: |
+          value=$(tr -d '[:space:]' < seed/run-expand-dictionary.txt)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$value" != "idle" ]; then
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+            echo "Trigger value: $value"
+          else
+            echo "run=no" >> "$GITHUB_OUTPUT"
+            echo "Trigger file is idle. No staging expand ran."
+          fi
+
       - uses: actions/setup-node@v4
+        if: steps.trigger.outputs.run == 'yes'
         with:
           node-version: 22
 
       - name: Authenticate to Google Cloud
+        if: steps.trigger.outputs.run == 'yes'
         id: auth
         uses: google-github-actions/auth@v2
         with:
@@ -48,25 +53,26 @@ jobs:
           access_token_scopes: https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/datastore
 
       - name: Install function deps
+        if: steps.trigger.outputs.run == 'yes'
         working-directory: backend/functions
         run: npm ci
 
       - name: Copy production Firestore into staging
-        if: ${{ inputs.skip_copy != true }}
+        if: steps.trigger.outputs.run == 'yes'
         working-directory: backend/functions
         env:
           SEED_TOKEN: ${{ steps.auth.outputs.access_token }}
         run: node scripts/copy-to-staging.js
 
       - name: Naming cleanup on staging
-        if: ${{ inputs.skip_cleanup != true }}
+        if: steps.trigger.outputs.run == 'yes'
         working-directory: backend/functions
         env:
           SEED_TOKEN: ${{ steps.auth.outputs.access_token }}
         run: node scripts/cleanup-categories.js --apply
 
       - name: Full quality-filtered dictionary expand on staging
-        if: ${{ inputs.skip_expand != true }}
+        if: steps.trigger.outputs.run == 'yes'
         working-directory: backend/functions
         env:
           SEED_TOKEN: ${{ steps.auth.outputs.access_token }}
