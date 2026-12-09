@@ -214,7 +214,9 @@ exports.archive = onRequest({ region: 'us-central1', cors: false, maxInstances: 
       snap.docs.map((d) => d.data()).filter((e) => e && e.date && e.category)
         .sort((a, b) => (a.date < b.date ? -1 : 1))
         .forEach((e) => archiveRows.push([e.date, e.category]));
-      res.set('Cache-Control', 'public, max-age=300');
+      // Short cache: admin schedule changes should reach play quickly. Clients also fetch
+      // with cache:'no-store' so a prior empty/400 hit cannot stick as Color forever.
+      res.set('Cache-Control', 'public, max-age=60, must-revalidate');
       return res.json({ archiveRows });
     }
     if (game !== 'entendre') return res.status(400).json({ ok: false, error: 'unknown game' });
