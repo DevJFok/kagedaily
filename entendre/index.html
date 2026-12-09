@@ -4,11 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Entendre</title>
+<link rel="stylesheet" href="../assets/site-chrome.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="has-site-chrome">
+<header class="site-chrome" data-chrome>
+  <div class="site-chrome-left">
+    <button type="button" class="site-menu-btn" id="site-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-menu" id="site-menu" hidden aria-label="Site">
+      <a href="../index.html">Home</a>
+      <a href="../leaderboard.html">Leaderboard</a>
+    </nav>
+  </div>
+  <a class="site-chrome-brand" href="../index.html">Kage Daily</a>
+  <div class="site-chrome-right">
+    <span class="site-auth-status" id="auth-status" hidden></span>
+    <button type="button" class="site-auth-btn" id="auth-btn" hidden>Sign in with Google</button>
+  </div>
+</header>
+<p class="site-auth-error" id="auth-error" role="status" hidden></p>
 <main id="game">
-  <div class="home-row"><a class="home-link" href="https://kagedaily.com/" aria-label="Back to Kage Daily" title="Back to Kage Daily"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 8l-4 4 4 4M9 12h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   <header class="top">
     <div class="score" id="aScore" aria-label="Base points">+ 0</div>
     <div class="timer" id="timer" aria-live="off">2:00</div>
@@ -31,7 +48,6 @@
 </main>
 <div class="overlay" id="end" hidden>
   <div class="card">
-    <a class="home-link" href="https://kagedaily.com/" aria-label="Back to Kage Daily" title="Back to Kage Daily"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 8l-4 4 4 4M9 12h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <button type="button" class="close" id="closeEnd" aria-label="Close">&times;</button>
     <h2>Time's up!</h2>
     <div class="end-top">
@@ -55,7 +71,6 @@
 </div>
 <div class="overlay" id="start">
   <div class="card">
-    <a class="home-link" href="https://kagedaily.com/" aria-label="Back to Kage Daily" title="Back to Kage Daily"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 8l-4 4 4 4M9 12h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <h2>Entendre</h2>
     <div class="label">pick a game</div>
     <button type="button" id="playToday" class="btn yellow">Play today</button>
@@ -159,6 +174,10 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="account.js"></script>
+<script src="../assets/site-chrome.js"></script>
 <script src="rooms.js"></script>
+<script>
+  if (window.SiteChrome) window.SiteChrome.init();
+</script>
 </body>
 </html>
