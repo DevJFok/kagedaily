@@ -19,3 +19,12 @@ Lives on the **`production`** branch (prod WIF only trusts `refs/heads/productio
 | `run 1` (or any non-idle) | Replay cleanup + phase1 + phase2 on **production** Firestore (`kagedaily`) using prod WIF. Does **not** touch staging. |
 
 Requires `--i-understand-production` in scripts / workflow. Default game flow remains staging → prod; this prod expand is the ad-hoc catch-up path.
+
+## DICT_STR high-confidence trigger `run-dict-str-high.txt`
+
+| Value | Behavior |
+|---|---|
+| `idle` | No-op |
+| `run 1` (or any non-idle) | Apply high-confidence DICT_STR placements into **existing** categories via corpora/ISO lists (`apply-dict-str-high.js`). On `staging-platform` → staging Firestore; on `production` → prod Firestore (WIF). |
+
+Low-confidence leftovers stay in the proposal doc for review after KH-8.
