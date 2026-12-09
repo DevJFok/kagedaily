@@ -110,15 +110,18 @@ function isPlayableWord(word) {
 }
 
 // Scientific / obscure WordNet entries make poor daily-game answers.
+// Length alone is NOT low quality: 11–12 letter everyday words (afghanistan,
+// cheeseburger, mississippi, …) are fine daily answers. Only sci/Latin-family
+// suffix penalties push a word below zero.
 function qualityScore(word) {
   let s = 0;
   if (word.length <= 6) s += 3;
   else if (word.length <= 8) s += 2;
   else if (word.length <= 10) s += 1;
+  // Long words get no length bonus, but also no length penalty.
   if (/(idae|aceae|iformes|osauria|phyll|chro|haem|chlor)$/.test(word)) s -= 6;
   if (/(idae|aceae|iformes)/.test(word)) s -= 4;
   if (word.endsWith('ae') || word.endsWith('ii')) s -= 2;
-  if (word.length >= 11) s -= 1;
   return s;
 }
 

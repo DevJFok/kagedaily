@@ -7,6 +7,7 @@
 #   idle              — no-op
 #   run 1             — copy prod→staging, naming cleanup, phase1 expand (wipes staging extras)
 #   run 2 nocopy      — naming ensure + phase2 new categories; does NOT copy prod (keeps staging expand)
+#   run 3 nocopy      — no copy; phase1 then phase2 (e.g. quality-filter follow-up on both maps)
 name: Expand staging dictionary
 
 on:
@@ -48,9 +49,9 @@ jobs:
           else
             echo "skip_copy=no" >> "$GITHUB_OUTPUT"
           fi
-          if echo "$raw" | grep -Eqi '(^|[ ])phase2([ ]|$)'; then
-            echo "map=phase2" >> "$GITHUB_OUTPUT"
-          elif echo "$raw" | grep -Eqi 'run[[:space:]]*2'; then
+          if echo "$raw" | grep -Eqi '(^|[ ])both([ ]|$)' || echo "$raw" | grep -Eqi 'run[[:space:]]*3'; then
+            echo "map=both" >> "$GITHUB_OUTPUT"
+          elif echo "$raw" | grep -Eqi '(^|[ ])phase2([ ]|$)' || echo "$raw" | grep -Eqi 'run[[:space:]]*2'; then
             echo "map=phase2" >> "$GITHUB_OUTPUT"
           else
             echo "map=phase1" >> "$GITHUB_OUTPUT"
@@ -90,8 +91,8 @@ jobs:
           SEED_TOKEN: ${{ steps.auth.outputs.access_token }}
         run: node scripts/cleanup-categories.js --apply
 
-      - name: Dictionary expand on staging
-        if: steps.trigger.outputs.run == 'yes'
+      - name: Dictionary expand on staging (single map)
+        if: steps.trigger.outputs.run == 'yes' && steps.trigger.outputs.map != 'both'
         working-directory: backend/functions
         env:
           SEED_TOKEN: ${{ steps.auth.outputs.access_token }}
@@ -102,3 +103,29 @@ jobs:
           --force-large
           --apply
           --out ../../seed/dictionary-expand-proposal.json
+
+      - name: Dictionary expand on staging (phase1)
+        if: steps.trigger.outputs.run == 'yes' && steps.trigger.outputs.map == 'both'
+        working-directory: backend/functions
+        env:
+          SEED_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: >
+          node scripts/expand-dictionary.js
+          --mode all
+          --map phase1
+          --force-large
+          --apply
+          --out ../../seed/dictionary-expand-proposal-phase1.json
+
+      - name: Dictionary expand on staging (phase2)
+        if: steps.trigger.outputs.run == 'yes' && steps.trigger.outputs.map == 'both'
+        working-directory: backend/functions
+        env:
+          SEED_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: >
+          node scripts/expand-dictionary.js
+          --mode all
+          --map phase2
+          --force-large
+          --apply
+          --out ../../seed/dictionary-expand-proposal-phase2.json
