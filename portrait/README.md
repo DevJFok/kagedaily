@@ -14,7 +14,7 @@ Same idea as iterating Staircase content: edit data + assets, rebuild staging, p
 
 1. **Images** — put exactly six files under `portrait/images/` (clear names). Prefer royalty-free / Commons with licenses in `portrait/images/SOURCES.md`.
 2. **Ladder** — order images **niche → popular** (judgment call OK). Cell 1 should be the hardest/most obscure depiction; cell 6 the most recognizable.
-3. **Distinct media** — each of the six should be a clearly different medium so the post-solve medium bonus is fair (e.g. woodblock ≠ mural ≠ sculpture ≠ film poster).
+3. **Distinct media** — each of the six should be a clearly different medium so the post-solve medium bonus is fair (e.g. woodblock ≠ shadow puppet ≠ sculpture ≠ animation ≠ live-action). Avoid near-duplicates (two woodcuts, poster + cel of the same film).
 4. **Puzzle row** — edit `portrait/puzzles.json`:
    - `id`, `name`, `aliases[]` (Chinese + English spellings you want to accept)
    - `reveal` blurb for the results card
@@ -30,8 +30,11 @@ Same idea as iterating Staircase content: edit data + assets, rebuild staging, p
 
 Current dummy subject is **Monkey King / 孫悟空** (`id: monkey-king`).
 
+Current ladder (niche → popular): opera face painting → shadow puppet → Ming woodblock → sculpture → **animation cel** (*Havoc in Heaven*) → **live-action film still** (1962 Shao opera / *People’s Pictorial*). Licenses + Commons links live in `portrait/images/SOURCES.md`.
+
 - To **re-order** the popularity ladder: reorder the six image objects in `puzzles.json` (and rename files if you like).
-- To **swap pictures / media**: replace `portrait/images/monkey-king-*.jpg`, update each object’s `medium` + `mediumAnswers`, refresh `SOURCES.md`.
+- To **swap pictures / media**: replace `portrait/images/monkey-king-*.jpg`, update each object’s `medium` + `mediumAnswers`, refresh `SOURCES.md`, and keep the embedded `FALLBACK` in `puzzles.js` aligned.
+- Prefer one clear **animation** card and one clear **live-action movie/TV** (or filmed-opera still) card; do not pair two print styles that read the same.
 - To **force today**: set `schedule["YYYY-MM-DD"]` to `"monkey-king"` for the NY date you are testing.
 - To **try a new subject pack**: add another object under `subjects` (or replace this one), drop its six images in `images/`, pin or hash-pick as above.
 

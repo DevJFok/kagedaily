@@ -62,7 +62,9 @@ test('images normalize to src + medium answers; no novel bonus', () => {
   assert.equal(typeof subject.images[0].src, 'string');
   assert.ok(subject.images[0].medium);
   assert.equal(puzzles.matchMedium(subject.images[0], 'Opera face painting'), true);
-  assert.equal(puzzles.matchMedium(subject.images[1], 'woodblock'), true);
-  assert.equal(puzzles.matchMedium(subject.images[5], 'movie poster'), true);
+  assert.equal(puzzles.matchMedium(subject.images[1], 'shadow puppet'), true);
+  assert.equal(puzzles.matchMedium(subject.images[2], 'woodblock'), true);
+  assert.equal(puzzles.matchMedium(subject.images[4], 'animation'), true);
+  assert.equal(puzzles.matchMedium(subject.images[5], 'live action'), true);
   assert.equal(puzzles.matchMedium(subject.images[5], 'journey to the west'), false);
 });

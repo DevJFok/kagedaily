@@ -13,7 +13,7 @@
           '孫行者', '孙行者', '齊天大聖', '齐天大圣', 'mei hou wang', '美猴王',
           'son goku', 'journey to the west monkey'
         ],
-        reveal: 'Sun Wukong (孫悟空), the Monkey King — six depictions climbing from niche to widely known: opera face album, Ming woodblock, ukiyo-e, temple mural, sculpture, and the Havoc in Heaven film poster.',
+        reveal: 'Sun Wukong (孫悟空), the Monkey King — six depictions climbing from niche to widely known: opera face album, shadow puppet, Ming woodblock, sculpture, Havoc in Heaven animation cel, and a live-action Shao opera film still.',
         images: [
           {
             src: 'images/monkey-king-1.jpg',
@@ -26,6 +26,15 @@
           },
           {
             src: 'images/monkey-king-2.jpg',
+            medium: 'Shadow puppet',
+            mediumAnswers: [
+              'shadow puppet', 'shadow puppets', 'shadow play', 'shadow theatre',
+              'shadow theater', 'piying', 'pi ying', 'leather puppet', 'puppet shadow',
+              'chinese shadow puppet'
+            ]
+          },
+          {
+            src: 'images/monkey-king-3.jpg',
             medium: 'Woodblock print',
             mediumAnswers: [
               'woodblock', 'woodblock print', 'wood block', 'wood cut', 'woodcut',
@@ -33,23 +42,7 @@
             ]
           },
           {
-            src: 'images/monkey-king-3.jpg',
-            medium: 'Ukiyo-e print',
-            mediumAnswers: [
-              'ukiyo-e', 'ukiyo e', 'ukiyoe', 'ukiyo-e print', 'japanese woodblock',
-              'japanese print', 'yoshitoshi', 'color woodcut'
-            ]
-          },
-          {
             src: 'images/monkey-king-4.jpg',
-            medium: 'Temple mural',
-            mediumAnswers: [
-              'temple mural', 'mural', 'wall painting', 'fresco', 'corridor mural',
-              'long corridor', 'painted mural', 'architecture mural'
-            ]
-          },
-          {
-            src: 'images/monkey-king-5.jpg',
             medium: 'Sculpture',
             mediumAnswers: [
               'sculpture', 'statue', 'bronze sculpture', 'bronze statue',
@@ -57,12 +50,23 @@
             ]
           },
           {
-            src: 'images/monkey-king-6.jpg',
-            medium: 'Film poster',
+            src: 'images/monkey-king-5.jpg',
+            medium: 'Animation cel',
             mediumAnswers: [
-              'film poster', 'movie poster', 'poster', 'animation poster',
-              'animated film poster', 'havoc in heaven poster', 'cinema poster',
-              'movie still', 'film still'
+              'animation cel', 'animation', 'animated', 'cel animation', 'cel',
+              'cartoon', 'animated film', 'animation still', 'animated still',
+              'havoc in heaven', '2d animation'
+            ]
+          },
+          {
+            src: 'images/monkey-king-6.jpg',
+            medium: 'Live-action film still',
+            mediumAnswers: [
+              'live-action film still', 'live action film still', 'live-action',
+              'live action', 'film still', 'movie still', 'live-action still',
+              'live action still', 'live-action movie', 'live action movie',
+              'live-action tv', 'live action tv', 'photograph', 'photo',
+              'shao opera', 'opera film', 'filmed opera'
             ]
           }
         ]
