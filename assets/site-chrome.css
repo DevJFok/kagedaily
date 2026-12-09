@@ -3,7 +3,7 @@
   --sc-fg: #f8ecd8;
   --sc-muted: #d0aab5;
   --sc-line: rgba(248, 236, 216, 0.28);
-  --sc-panel: rgba(11, 20, 48, 0.92);
+  --sc-panel: #0b1430;
   position: relative;
   z-index: 40;
   display: grid;
@@ -14,6 +14,7 @@
   padding: 8px 12px;
   color: var(--sc-fg);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: rgba(11, 20, 48, 0.55);
 }
 .site-chrome-left { justify-self: start; position: relative; }
 .site-chrome-brand {
@@ -94,11 +95,13 @@
 .site-auth-status {
   font-size: 12px;
   color: var(--sc-muted);
-  max-width: 28vw;
+  max-width: 18ch;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.site-auth-status:empty,
+.site-auth-status[hidden] { display: none !important; }
 .site-auth-btn {
   min-height: 36px;
   padding: 0 12px;
@@ -116,8 +119,7 @@
   border-color: var(--sc-fg);
   outline: none;
 }
-.site-auth-btn[hidden],
-.site-auth-status:empty { display: none; }
+.site-auth-btn[hidden] { display: none; }
 .site-auth-error {
   margin: 0;
   padding: 0 12px 8px;

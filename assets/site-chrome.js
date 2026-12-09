@@ -44,11 +44,12 @@
     var user = acct && acct.current ? acct.current() : null;
     btn.hidden = false;
     if (!user) {
-      if (status) status.textContent = 'Playing as a guest';
+      // Keep the center brand clear: no guest label, only the Sign in control.
+      if (status) { status.textContent = ''; status.hidden = true; }
       btn.textContent = 'Sign in with Google';
     } else {
       var first = (user.displayName || '').split(' ')[0] || 'player';
-      if (status) status.textContent = 'Signed in as ' + first;
+      if (status) { status.hidden = false; status.textContent = 'Signed in as ' + first; }
       btn.textContent = 'Sign out';
     }
   }
