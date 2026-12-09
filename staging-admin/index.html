@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Kage Daily review (staging)</title>
+<link rel="stylesheet" href="../assets/site-chrome.css">
 <style>
   body { font: 15px system-ui, sans-serif; margin: 24px; background: #fafafa; color: #222; }
   h1 { font-size: 20px; margin: 0 0 12px; }
@@ -31,7 +32,20 @@
   .auth { margin-bottom: 8px; }
 </style>
 </head>
-<body>
+<body data-site-chrome-auth="off">
+<header class="site-chrome site-chrome-light" data-chrome>
+  <div class="site-chrome-left">
+    <button type="button" class="site-menu-btn" id="site-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-menu" id="site-menu" hidden aria-label="Site">
+      <a href="../index.html">Home</a>
+      <a href="../leaderboard.html">Leaderboard</a>
+    </nav>
+  </div>
+  <a class="site-chrome-brand" href="../index.html">Kage Daily</a>
+  <div class="site-chrome-right" aria-hidden="true"></div>
+</header>
 <div class="banner">STAGING review page. Test data only.</div>
 <div class="auth">
   <button id="signin" type="button" hidden>Sign in with Google</button>
@@ -108,9 +122,11 @@
 <script src="../entendre/firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="../assets/site-chrome.js"></script>
 <script>
 (function () {
   'use strict';
+  if (window.SiteChrome) window.SiteChrome.init();
   var app = firebase.initializeApp(window.ENTENDRE_FIREBASE);
   var auth = app.auth();
   var $ = function (id) { return document.getElementById(id); };

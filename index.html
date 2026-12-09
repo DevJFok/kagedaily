@@ -6,6 +6,7 @@
 <meta name="google-adsense-account" content="ca-pub-5667804921944524">
 <title>Kage Daily: daily word games</title>
 <meta name="description" content="Kage Daily is a home for small daily word games. Play today's Entendre, keep your streak, and share your score.">
+<link rel="stylesheet" href="assets/site-chrome.css">
 <style>
   :root {
     --bg: #2b0a16;
@@ -21,19 +22,7 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; min-height: 100%; background: #0b1430 url("assets/home-bg.svg") center top / cover no-repeat fixed; color: var(--cream); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   a { color: inherit; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 16px 16px 32px; }
-  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0 16px; flex-wrap: wrap; }
-  .logo { font-size: 18px; font-weight: 500; letter-spacing: 0.5px; margin: 0; text-decoration: none; }
-  .logo:hover, .logo:focus-visible { color: #fff; outline: none; }
-  .top-nav { display: flex; align-items: center; gap: 4px; margin-right: auto; }
-  .nav-link { font-size: 14px; color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 8px; border: 1px solid transparent; }
-  .nav-link:hover, .nav-link:focus-visible { color: var(--cream); outline: none; }
-  .nav-link[aria-current="page"] { color: var(--cream); border-color: var(--line); }
-  .top-right { display: flex; align-items: center; justify-content: flex-end; gap: 14px; flex-wrap: wrap; margin-left: auto; text-align: right; font-size: 14px; color: var(--muted); }
-  .auth { min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--muted); background: transparent; color: var(--cream); font: inherit; font-size: 14px; cursor: pointer; }
-  .auth:hover, .auth:focus-visible { border-color: var(--cream); outline: none; }
-  .auth-status { font-size: 13px; color: var(--muted); }
-  .auth-error { font-size: 13px; color: var(--accent-text); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 8px 16px 32px; }
   .banner { border-radius: 12px; padding: 20px 18px; background: #0b1430 url("assets/entendre-bg.svg") center / cover no-repeat; color: var(--cream); }
   .kicker { font-size: 12px; color: var(--cream); opacity: 0.85; margin: 0 0 4px; }
   .name { font-size: 30px; font-weight: 500; margin: 0 0 4px; color: #ffffff; }
@@ -63,16 +52,8 @@
   .foot { margin-top: 32px; font-size: 13px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
   .foot a:hover, .foot a:focus-visible { color: var(--cream); }
 
-  @media (max-width: 520px) {
-    .top { flex-wrap: nowrap; }
-    .top-nav { gap: 0; }
-    .nav-link { padding: 6px 8px; font-size: 13px; }
-    .top-right { flex-wrap: nowrap; gap: 8px; min-width: 0; }
-    .auth-status { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-    .auth { min-height: 30px; padding: 0 10px; font-size: 12px; white-space: nowrap; flex-shrink: 0; }
-  }
   @media (min-width: 640px) {
-    .wrap { padding: 24px 24px 40px; }
+    .wrap { padding: 12px 24px 40px; }
     .banner { padding: 32px 36px; }
     .name { font-size: 44px; }
     .desc { font-size: 17px; }
@@ -89,18 +70,23 @@
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
-    <a class="logo" href="index.html">Kage Daily</a>
-    <nav class="top-nav" aria-label="Site">
-      <a class="nav-link" href="index.html" aria-current="page">Games</a>
-      <a class="nav-link" href="leaderboard.html">Leaderboard</a>
-    </nav>
-    <div class="top-right">
-      <span class="auth-status" id="auth-status"></span>
-      <button type="button" class="auth" id="auth-btn" hidden>Sign in with Google</button>
+  <header class="site-chrome" data-chrome>
+    <div class="site-chrome-left">
+      <button type="button" class="site-menu-btn" id="site-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-menu" id="site-menu" hidden aria-label="Site">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="leaderboard.html">Leaderboard</a>
+      </nav>
+    </div>
+    <a class="site-chrome-brand" href="index.html">Kage Daily</a>
+    <div class="site-chrome-right">
+      <span class="site-auth-status" id="auth-status"></span>
+      <button type="button" class="site-auth-btn" id="auth-btn" hidden>Sign in with Google</button>
     </div>
   </header>
-  <p class="auth-error" id="auth-error" role="status" hidden></p>
+  <p class="site-auth-error" id="auth-error" role="status" hidden></p>
 
   <main>
     <section class="banner" aria-labelledby="today-title">
@@ -141,16 +127,14 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="entendre/account.js"></script>
+<script src="assets/site-chrome.js"></script>
 <script>
   (function () {
     var TZ = 'America/New_York';
     var PLAYED_KEY = 'entendre_played';
     var SCORES_KEY = 'entendre_scores';
-    var remote = null; // scores from the signed-in account; null until loaded, when signed out, or when the account has no list
+    var remote = null;
     var acct = window.EntendreAccount;
-    var authBtn = document.getElementById('auth-btn');
-    var authStatus = document.getElementById('auth-status');
-    var authError = document.getElementById('auth-error');
 
     function nyDateString(d) {
       return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
@@ -172,8 +156,6 @@
 
     function signedIn() { return !!(acct && acct.current()); }
 
-    // Each day shows the account's score when the account has one for that day, and otherwise the score kept in this
-    // browser. Staging keeps account scores in Firestore, which this page doesn't read yet, so it shows the browser's.
     function scoresForView() {
       var local = readJson(SCORES_KEY, {});
       if (!signedIn() || !remote) return local;
@@ -218,40 +200,17 @@
         days.appendChild(cell);
       }
 
-      // Streak counts back from today, or from yesterday if today's puzzle isn't played yet.
       var start = played.indexOf(today) >= 0 ? 0 : 1;
       var streak = 0;
       for (var j = start; played.indexOf(shiftDate(today, -j)) >= 0; j++) streak++;
       document.getElementById('streak-count').textContent = streak > 0 ? streak + '-day streak' : 'Play today to start a streak';
     }
 
-    function renderAuth() {
-      var user = acct && acct.current();
-      if (!user) {
-        authStatus.textContent = 'Playing as a guest';
-        authBtn.textContent = 'Sign in with Google';
-      } else {
-        var first = (user.displayName || '').split(' ')[0] || 'player';
-        authStatus.textContent = 'Signed in as ' + first;
-        authBtn.textContent = 'Sign out';
-      }
-    }
-
-    // Runs on every sign-in change. Reloads the account's scores when someone is signed in.
-    function refresh() {
+    function refreshScores() {
       remote = null;
-      renderAuth();
       renderWeek();
       if (signedIn()) acct.loadScores().then(function (s) { remote = s; renderWeek(); });
     }
-
-    function showError(msg) { authError.textContent = msg; authError.hidden = !msg; }
-
-    authBtn.addEventListener('click', function () {
-      showError('');
-      var pending = signedIn() ? acct.signOut() : acct.signIn();
-      pending.catch(function () { showError('Couldn’t sign in. Try again.'); });
-    });
 
     function secondsUntilMidnightNY() {
       var parts = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
@@ -269,12 +228,7 @@
       document.getElementById('countdown').textContent = pad(h) + ':' + pad(m) + ':' + pad(sec);
     }
 
-    // Sign-in needs Firebase. If it can't start, the page still works as a guest.
-    if (acct && acct.init()) {
-      authBtn.hidden = false;
-      acct.onChange(refresh);
-    }
-    renderAuth();
+    if (window.SiteChrome) window.SiteChrome.init({ onAuthChange: refreshScores });
     renderWeek();
     tick();
     setInterval(tick, 1000);

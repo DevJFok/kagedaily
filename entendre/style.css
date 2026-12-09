@@ -117,12 +117,9 @@ html,body{margin:0;height:100%;overflow-x:hidden;background:var(--purple) url("d
 /* Ad slots: hidden until AdSense is configured (see ads.js). */
 .ad { margin-top: 12px; text-align: center; }
 
-/* Back to Kage Daily. Hidden on the game screen while a round is in progress. */
-.home-row{display:flex;justify-content:flex-start;min-height:36px}
-.home-link{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;color:var(--ink);opacity:.9;border-radius:50%;text-decoration:none}
-.home-link:hover,.home-link:focus-visible{opacity:1;outline:2px solid var(--ink);outline-offset:2px}
-.card > .home-link{position:absolute;top:8px;left:8px}
-.in-round .home-row{display:none}
+/* Site chrome sits above the game HUD; keep padding tight on the game column. */
+#game > .site-chrome{margin:0 -6px 4px;padding-left:6px;padding-right:6px}
+#game > .site-auth-error{padding-left:6px;padding-right:6px}
 
 /* Keep the word list visible above the keyboard on short screens. */
 .words{min-height:4.5rem}
