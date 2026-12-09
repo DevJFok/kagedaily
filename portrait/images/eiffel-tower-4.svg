@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" width="640" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a2e24"/>
+      <stop offset="100%" stop-color="#1a1510"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg)"/>
+  <path d="M220 680 L320 110 L420 680" fill="none" stroke="#a8947a" stroke-width="10"/>
+     <path d="M245 680 L320 200 L395 680" fill="none" stroke="#a8947a" stroke-width="8"/>
+     <line x1="255" y1="480" x2="385" y2="480" stroke="#c4a574" stroke-width="12"/>
+     <line x1="270" y1="320" x2="370" y2="320" stroke="#c4a574" stroke-width="10"/>
+     <rect x="308" y="90" width="24" height="40" fill="#c4a574"/>
+     <text x="320" y="760" text-anchor="middle" fill="#a8947a" font-family="Georgia, serif" font-size="22">Portrait · stage 4</text>
+</svg>
