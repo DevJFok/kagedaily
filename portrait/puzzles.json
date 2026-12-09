@@ -109,6 +109,327 @@
           ]
         }
       ]
+    },
+    {
+      "id": "james-bond-a",
+      "name": "James Bond",
+      "aliases": [
+        "james bond",
+        "007",
+        "agent 007",
+        "bond",
+        "james bond 007",
+        "ian fleming bond",
+        "secret agent bond"
+      ],
+      "reveal": "James Bond — ladder A (Current judgment call). Niche→popular media: Portrait photograph → Book cover illustration → Live-action TV still → Newspaper advertisement → Animated title sequence → Live-action film still.",
+      "images": [
+        {
+          "src": "images/bond/bond-ornithologist.jpg",
+          "medium": "Portrait photograph",
+          "mediumAnswers": [
+            "portrait photograph",
+            "photograph",
+            "photo",
+            "portrait photo",
+            "headshot",
+            "studio photograph",
+            "portrait"
+          ]
+        },
+        {
+          "src": "images/bond/bond-paperback.jpg",
+          "medium": "Book cover illustration",
+          "mediumAnswers": [
+            "book cover illustration",
+            "book cover",
+            "paperback cover",
+            "pulp cover",
+            "cover illustration",
+            "novel cover",
+            "illustration",
+            "painted cover"
+          ]
+        },
+        {
+          "src": "images/bond/bond-tv-1954.jpg",
+          "medium": "Live-action TV still",
+          "mediumAnswers": [
+            "live-action tv still",
+            "live action tv still",
+            "tv still",
+            "television still",
+            "live-action television",
+            "live action television",
+            "tv screenshot",
+            "television screenshot",
+            "climax still",
+            "live-action tv"
+          ]
+        },
+        {
+          "src": "images/bond/bond-ad-1967.jpg",
+          "medium": "Newspaper advertisement",
+          "mediumAnswers": [
+            "newspaper advertisement",
+            "newspaper ad",
+            "display ad",
+            "print advertisement",
+            "print ad",
+            "newspaper promo",
+            "theatre ad",
+            "movie ad",
+            "advertisement"
+          ]
+        },
+        {
+          "src": "images/bond/bond-titles.jpg",
+          "medium": "Animated title sequence",
+          "mediumAnswers": [
+            "animated title sequence",
+            "title sequence",
+            "opening titles",
+            "animated titles",
+            "film titles",
+            "movie titles",
+            "animation",
+            "animated sequence",
+            "binder titles",
+            "opening sequence"
+          ]
+        },
+        {
+          "src": "images/bond/bond-film-connery.jpg",
+          "medium": "Live-action film still",
+          "mediumAnswers": [
+            "live-action film still",
+            "live action film still",
+            "film still",
+            "movie still",
+            "live-action film",
+            "live action film",
+            "cinema still",
+            "film photograph",
+            "movie photograph"
+          ]
+        }
+      ],
+      "ladderPack": "A",
+      "ladderMethod": "Current judgment call"
+    },
+    {
+      "id": "james-bond-b",
+      "name": "James Bond",
+      "aliases": [
+        "james bond",
+        "007",
+        "agent 007",
+        "bond",
+        "james bond 007",
+        "ian fleming bond",
+        "secret agent bond"
+      ],
+      "reveal": "James Bond — ladder B (Google Trends (US, today 5-y, ascending mean interest)). Niche→popular media: Book cover illustration → Portrait photograph → Live-action TV still → Animated title sequence → Newspaper advertisement → Live-action film still.",
+      "images": [
+        {
+          "src": "images/bond/bond-paperback.jpg",
+          "medium": "Book cover illustration",
+          "mediumAnswers": [
+            "book cover illustration",
+            "book cover",
+            "paperback cover",
+            "pulp cover",
+            "cover illustration",
+            "novel cover",
+            "illustration",
+            "painted cover"
+          ]
+        },
+        {
+          "src": "images/bond/bond-ornithologist.jpg",
+          "medium": "Portrait photograph",
+          "mediumAnswers": [
+            "portrait photograph",
+            "photograph",
+            "photo",
+            "portrait photo",
+            "headshot",
+            "studio photograph",
+            "portrait"
+          ]
+        },
+        {
+          "src": "images/bond/bond-tv-1954.jpg",
+          "medium": "Live-action TV still",
+          "mediumAnswers": [
+            "live-action tv still",
+            "live action tv still",
+            "tv still",
+            "television still",
+            "live-action television",
+            "live action television",
+            "tv screenshot",
+            "television screenshot",
+            "climax still",
+            "live-action tv"
+          ]
+        },
+        {
+          "src": "images/bond/bond-titles.jpg",
+          "medium": "Animated title sequence",
+          "mediumAnswers": [
+            "animated title sequence",
+            "title sequence",
+            "opening titles",
+            "animated titles",
+            "film titles",
+            "movie titles",
+            "animation",
+            "animated sequence",
+            "binder titles",
+            "opening sequence"
+          ]
+        },
+        {
+          "src": "images/bond/bond-ad-1967.jpg",
+          "medium": "Newspaper advertisement",
+          "mediumAnswers": [
+            "newspaper advertisement",
+            "newspaper ad",
+            "display ad",
+            "print advertisement",
+            "print ad",
+            "newspaper promo",
+            "theatre ad",
+            "movie ad",
+            "advertisement"
+          ]
+        },
+        {
+          "src": "images/bond/bond-film-connery.jpg",
+          "medium": "Live-action film still",
+          "mediumAnswers": [
+            "live-action film still",
+            "live action film still",
+            "film still",
+            "movie still",
+            "live-action film",
+            "live action film",
+            "cinema still",
+            "film photograph",
+            "movie photograph"
+          ]
+        }
+      ],
+      "ladderPack": "B",
+      "ladderMethod": "Google Trends (US, today 5-y, ascending mean interest)"
+    },
+    {
+      "id": "james-bond-c",
+      "name": "James Bond",
+      "aliases": [
+        "james bond",
+        "007",
+        "agent 007",
+        "bond",
+        "james bond 007",
+        "ian fleming bond",
+        "secret agent bond"
+      ],
+      "reveal": "James Bond — ladder C (Wikimedia Commons file pageviews (365d user views, ascending)). Niche→popular media: Newspaper advertisement → Animated title sequence → Book cover illustration → Portrait photograph → Live-action TV still → Live-action film still.",
+      "images": [
+        {
+          "src": "images/bond/bond-ad-1967.jpg",
+          "medium": "Newspaper advertisement",
+          "mediumAnswers": [
+            "newspaper advertisement",
+            "newspaper ad",
+            "display ad",
+            "print advertisement",
+            "print ad",
+            "newspaper promo",
+            "theatre ad",
+            "movie ad",
+            "advertisement"
+          ]
+        },
+        {
+          "src": "images/bond/bond-titles.jpg",
+          "medium": "Animated title sequence",
+          "mediumAnswers": [
+            "animated title sequence",
+            "title sequence",
+            "opening titles",
+            "animated titles",
+            "film titles",
+            "movie titles",
+            "animation",
+            "animated sequence",
+            "binder titles",
+            "opening sequence"
+          ]
+        },
+        {
+          "src": "images/bond/bond-paperback.jpg",
+          "medium": "Book cover illustration",
+          "mediumAnswers": [
+            "book cover illustration",
+            "book cover",
+            "paperback cover",
+            "pulp cover",
+            "cover illustration",
+            "novel cover",
+            "illustration",
+            "painted cover"
+          ]
+        },
+        {
+          "src": "images/bond/bond-ornithologist.jpg",
+          "medium": "Portrait photograph",
+          "mediumAnswers": [
+            "portrait photograph",
+            "photograph",
+            "photo",
+            "portrait photo",
+            "headshot",
+            "studio photograph",
+            "portrait"
+          ]
+        },
+        {
+          "src": "images/bond/bond-tv-1954.jpg",
+          "medium": "Live-action TV still",
+          "mediumAnswers": [
+            "live-action tv still",
+            "live action tv still",
+            "tv still",
+            "television still",
+            "live-action television",
+            "live action television",
+            "tv screenshot",
+            "television screenshot",
+            "climax still",
+            "live-action tv"
+          ]
+        },
+        {
+          "src": "images/bond/bond-film-connery.jpg",
+          "medium": "Live-action film still",
+          "mediumAnswers": [
+            "live-action film still",
+            "live action film still",
+            "film still",
+            "movie still",
+            "live-action film",
+            "live action film",
+            "cinema still",
+            "film photograph",
+            "movie photograph"
+          ]
+        }
+      ],
+      "ladderPack": "C",
+      "ladderMethod": "Wikimedia Commons file pageviews (365d user views, ascending)"
     }
   ],
   "schedule": {

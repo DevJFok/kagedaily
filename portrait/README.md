@@ -35,6 +35,18 @@ Current dummy subject is **Monkey King / 孫悟空** (`id: monkey-king`).
 - To **force today**: set `schedule["YYYY-MM-DD"]` to `"monkey-king"` for the NY date you are testing.
 - To **try a new subject pack**: add another object under `subjects` (or replace this one), drop its six images in `images/`, pin or hash-pick as above.
 
+### Bond ladder ranking experiment (KH-22, staging only)
+
+Three alternate James Bond packs share the same six Commons images, ordered niche→popular by different methods:
+
+| Pack | Subject id | Method | Play |
+|---|---|---|---|
+| A | `james-bond-a` | Judgment call | `/portrait/?pack=a` |
+| B | `james-bond-b` | Google Trends (US, 5y) | `/portrait/?pack=b` |
+| C | `james-bond-c` | Commons file pageviews (365d) | `/portrait/?pack=c` |
+
+Catalog: `portrait/bond-ladders.json`. Licenses: `portrait/images/bond/SOURCES.md`. Comparison write-up lives in the project store (`docs/portrait-bond-ladder-comparison.md`). **Do not merge to production unless asked.**
+
 ## Scoring
 
 Correct on 1…6 images revealed → 600…100 points. Each correct medium guess → +10 (only for cards that were revealed). Share text includes `media k/n`.

@@ -463,6 +463,29 @@
     beginRound('unlimited', subject, '', null);
   }
 
+  // KH-22 Bond ladder playtest: ?pack=a|b|c forces that ordering (not for production merge).
+  function bondPackFromQuery() {
+    try {
+      var params = new URLSearchParams(root.location.search || '');
+      var pack = String(params.get('pack') || '').toLowerCase();
+      if (pack === 'a' || pack === 'b' || pack === 'c') return pack;
+    } catch (e) { /* ignore */ }
+    return '';
+  }
+
+  function startBondPack(pack) {
+    var id = 'james-bond-' + String(pack || '').toLowerCase();
+    var subject = root.PortraitPuzzles.getById(id);
+    if (!subject) {
+      say('Bond ladder ' + String(pack).toUpperCase() + ' is not in the puzzle store.');
+      return;
+    }
+    clearProgress();
+    beginRound('unlimited', subject, '', null);
+    var method = subject.ladderMethod || ('pack ' + String(pack).toUpperCase());
+    $('mode-tag').textContent = 'Bond ladder ' + String(pack).toUpperCase() + ' · ' + method;
+  }
+
   function goHome() {
     refreshHomeStats();
     showScreen('home');
@@ -489,9 +512,21 @@
   $('result-home').onclick = goHome;
   $('again-unlimited').onclick = startUnlimited;
 
+  var bondA = $('play-bond-a');
+  var bondB = $('play-bond-b');
+  var bondC = $('play-bond-c');
+  if (bondA) bondA.onclick = function () { startBondPack('a'); };
+  if (bondB) bondB.onclick = function () { startBondPack('b'); };
+  if (bondC) bondC.onclick = function () { startBondPack('c'); };
+
   root.PortraitPuzzles.load().then(function () {
     $('loading').hidden = true;
     refreshHomeStats();
+    var forced = bondPackFromQuery();
+    if (forced) {
+      startBondPack(forced);
+      return;
+    }
     showScreen('home');
   });
 })(typeof window !== 'undefined' ? window : globalThis);
