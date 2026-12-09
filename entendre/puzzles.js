@@ -53,6 +53,18 @@
     });
   }
 
+  // When the word sheet has loaded, only pairs whose two categories both exist in it can be drawn.
+  // A pair like plant|vegetable is skipped if the sheet names the category "plants". Offline, every pair stays available.
+  function playablePairs() {
+    var curated = root.EntendreRemote && root.EntendreRemote.curated;
+    if (!curated || !Object.keys(curated).length) return VIABLE;
+    var ok = VIABLE.filter(function (key) {
+      var p = key.split('|');
+      return curated[p[0]] && curated[p[1]] && byTerm[p[0]] && byTerm[p[1]];
+    });
+    return ok.length ? ok : VIABLE;
+  }
+
   function dailyPuzzle(dateString) {
     var rnd = mulberry32(hashString('entendre:' + dateString));
     var a, b;
@@ -60,7 +72,8 @@
     if (pinned && byTerm[pinned[0]] && byTerm[pinned[1]]) {
       a = byTerm[pinned[0]]; b = byTerm[pinned[1]];
     } else {
-      var pair = VIABLE[Math.floor(rnd() * VIABLE.length)].split('|');
+      var pairs = playablePairs();
+      var pair = pairs[Math.floor(rnd() * pairs.length)].split('|');
       a = byTerm[pair[0]]; b = byTerm[pair[1]];
       if (rnd() < 0.5) { var t = a; a = b; b = t; } // randomize which category is A
     }
@@ -86,5 +99,5 @@
     return best ? best.pair : null;
   }
 
-  root.Puzzles = { pool: pool, dailyPuzzle: dailyPuzzle, addCategories: addCategories, bestPair: bestPair, schedule: schedule, VIABLE: VIABLE };
+  root.Puzzles = { pool: pool, dailyPuzzle: dailyPuzzle, addCategories: addCategories, bestPair: bestPair, schedule: schedule, VIABLE: VIABLE, playablePairs: playablePairs };
 })(typeof window !== 'undefined' ? window : globalThis);

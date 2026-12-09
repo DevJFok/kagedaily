@@ -3,10 +3,22 @@ const { onRequest } = require('firebase-functions/v2/https');
 const admin = require('firebase-admin');
 const { submitScore } = require('./lib/scoreService');
 const { createFirestoreStore } = require('./lib/firestoreStore');
+const { withinLimit } = require('./lib/rateLimit');
+const { createRateLimitStore } = require('./lib/rateLimitStore');
 
 if (!admin.apps.length) admin.initializeApp();
 
 const ALLOWED_ORIGINS = ['https://kagedaily.com', 'https://staging.kagedaily.com'];
+
+// App Check. Requests without a valid token are refused with 401. Production monitor logs through
+// 2026-12-08 were valid, so enforcement is on for both projects.
+const APP_CHECK_ENFORCE = true;
+
+// The game's day: the puzzle and the per-device word cap both turn over at midnight New York time.
+const GAME_TIME_ZONE = 'America/New_York';
+function gameDate(d) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: GAME_TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+}
 
 // Browser posts send text/plain, so the body may arrive as a raw string rather than parsed JSON.
 function bodyOf(req) {
@@ -21,11 +33,22 @@ function cors(req, res) {
     res.set('Access-Control-Allow-Origin', origin);
     res.set('Vary', 'Origin');
   }
-  res.set('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.set('Access-Control-Allow-Headers', 'Content-Type');
+  res.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Firebase-AppCheck');
 }
 
-// A signed-in score must come with a Firebase ID token. The uid is taken from the token, never from the body.
+// Checks the App Check token and logs the result. Returns true when the request may continue.
+async function appCheckAllows(req, endpoint) {
+  const token = req.get('X-Firebase-AppCheck');
+  let status = 'missing';
+  if (token) {
+    try { await admin.appCheck().verifyToken(token); status = 'valid'; } catch (e) { status = 'invalid'; }
+  }
+  console.log(JSON.stringify({ appcheck: status, endpoint, enforced: APP_CHECK_ENFORCE }));
+  return status === 'valid' || !APP_CHECK_ENFORCE;
+}
+
+// A signed-in request must come with a Firebase ID token. The uid is taken from the token, never from the body.
 async function verifiedUid(req) {
   const m = /^Bearer (.+)$/.exec(req.get('Authorization') || '');
   if (!m) return null;
@@ -41,7 +64,10 @@ exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: 10
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
 
-  // TODO before launch: App Check token check and per-IP / per-account rate limit.
+  if (!(await appCheckAllows(req, 'score'))) return res.status(401).json({ ok: false, error: 'app check failed' });
+  if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'score', limit: 60, now: new Date() }))) {
+    return res.status(429).json({ ok: false, error: 'too many requests' });
+  }
   try {
     const body = bodyOf(req);
     if (body.uid) {
@@ -57,6 +83,40 @@ exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: 10
   }
 });
 
+// The signed-in player's own daily scores, newest 60 days: { ok, scores: { 'YYYY-MM-DD': score } }.
+// Served at /api/my-scores. Reads scores/{game}/{uid}/{date}, written by the score API. Never cached.
+// ?game=staircase reads Staircase; anything else (or omitted) reads Entendre.
+// The documents are read unsorted and sorted here, so Firestore needs no extra index. One player has few documents.
+exports.myScores = onRequest({ region: 'us-central1', cors: false, maxInstances: 10 }, async (req, res) => {
+  cors(req, res);
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  res.set('Cache-Control', 'no-store');
+  if (!(await appCheckAllows(req, 'myScores'))) return res.status(401).json({ ok: false, error: 'app check failed' });
+  if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'myscores', limit: 60, now: new Date() }))) {
+    return res.status(429).json({ ok: false, error: 'too many requests' });
+  }
+  const uid = await verifiedUid(req);
+  if (!uid) return res.status(401).json({ ok: false, error: 'sign-in token required' });
+  const gameId = String(req.query.game || 'entendre').trim().toLowerCase();
+  if (gameId !== 'entendre' && gameId !== 'staircase') return res.status(400).json({ ok: false, error: 'unknown game' });
+  try {
+    const snap = await admin.firestore().collection(`scores/${gameId}/${uid}`).get();
+    const docs = snap.docs.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d.id))
+      .sort((x, y) => (x.id < y.id ? 1 : -1)).slice(0, 60);
+    const scores = {};
+    docs.forEach((d) => {
+      const v = d.data() || {};
+      const s = typeof v.score === 'number' ? v.score : (typeof v.total === 'number' ? v.total : null);
+      if (s !== null) scores[d.id] = s;
+    });
+    return res.json({ ok: true, scores });
+  } catch (err) {
+    console.error('my scores read failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
 // Player word submissions. Device ID is hashed before it is stored.
 const crypto = require('crypto');
 const { onDocumentUpdated } = require('firebase-functions/v2/firestore');
@@ -65,19 +125,45 @@ const { createIntakeStore, createDecisionStore } = require('./lib/reviewStore');
 const { decideReview } = require('./lib/reviewService');
 const { buildWordPayload } = require('./lib/wordPayload');
 const { buildArchivePayload } = require('./lib/archivePayload');
-const { summarize, statsPathFor } = require('./lib/statsService');
+const { summarize, statsPathFor, endlessStatsPathFor } = require('./lib/statsService');
 const { normCategory, CATEGORY } = require('./lib/validateScore');
+const { incrementWord, readPopularity } = require('./lib/staircasePopularity');
+
+function createPopularityStore() {
+  const db = admin.firestore();
+  function collectionRef(path) {
+    const parts = String(path).split('/').filter(Boolean);
+    let ref = db;
+    for (let i = 0; i < parts.length; i++) {
+      ref = i % 2 === 0 ? ref.collection(parts[i]) : ref.doc(parts[i]);
+    }
+    return ref;
+  }
+  return {
+    doc(path) { return db.doc(path); },
+    runTransaction(fn) { return db.runTransaction(fn); },
+    async list(prefix) {
+      const snap = await collectionRef(prefix).get();
+      return snap.docs.map((d) => ({ id: d.id, data: d.data() || {} }));
+    },
+  };
+}
 
 exports.submitWord = onRequest({ region: 'us-central1', cors: false, maxInstances: 10 }, async (req, res) => {
   cors(req, res);
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  if (!(await appCheckAllows(req, 'submitWord'))) return res.status(401).json({ ok: false, error: 'app check failed' });
+  if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'submit', limit: 30, now: new Date() }))) {
+    return res.status(429).json({ ok: false, error: 'too many requests' });
+  }
 
   const body = bodyOf(req);
   const device = String(body.device || '').slice(0, 100);
   if (!device) return res.status(400).json({ ok: false, error: 'nothing to add' });
   const deviceKey = crypto.createHash('sha256').update(device).digest('hex');
-  const date = new Date().toISOString().slice(0, 10);
+  // The daily cap resets at midnight New York time, the same moment the puzzle changes.
+  const date = gameDate(new Date());
 
   try {
     const result = await intake(createIntakeStore(), { deviceKey, date, items: body.words, now: new Date() });
@@ -89,7 +175,8 @@ exports.submitWord = onRequest({ region: 'us-central1', cors: false, maxInstance
 });
 
 // Runs when a reviewer sets a review to approve or reject. Writes words and bans, or returns the review.
-exports.onReviewDecided = onDocumentUpdated('kagedaily_reviews/{reviewId}', async (event) => {
+// maxInstances is set so it does not reserve Google's default of 100 copies, which pushes deploys over the CPU quota.
+exports.onReviewDecided = onDocumentUpdated({ document: 'kagedaily_reviews/{reviewId}', region: 'us-central1', maxInstances: 3 }, async (event) => {
   const after = event.data && event.data.after && event.data.after.data();
   if (!after) return;
   const status = String(after.status || '').toLowerCase();
@@ -99,7 +186,7 @@ exports.onReviewDecided = onDocumentUpdated('kagedaily_reviews/{reviewId}', asyn
 
 // Word list for the game. Served through Hosting at /api/words, so browsers get one cached response
 // instead of reading every word from Firestore. Cache lifetime is one hour: approvals show up within that.
-exports.words = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+exports.words = onRequest({ region: 'us-central1', cors: false, maxInstances: 3 }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   try {
     const db = admin.firestore();
@@ -115,12 +202,26 @@ exports.words = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 
   }
 });
 
-// Daily category pairs by date. Served at /api/archive through Hosting, cached for one hour.
-exports.archive = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+// Daily category pairs by date. Served at /api/archive through Hosting, cached for five minutes.
+// ?game=staircase returns Staircase's single-category schedule (kagedaily_staircase_archive).
+exports.archive = onRequest({ region: 'us-central1', cors: false, maxInstances: 3 }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   try {
+    const game = String(req.query.game || 'entendre').trim().toLowerCase();
+    if (game === 'staircase') {
+      const snap = await admin.firestore().collection('kagedaily_staircase_archive').get();
+      const archiveRows = [['date', 'category']];
+      snap.docs.map((d) => d.data()).filter((e) => e && e.date && e.category)
+        .sort((a, b) => (a.date < b.date ? -1 : 1))
+        .forEach((e) => archiveRows.push([e.date, e.category]));
+      // Short cache: admin schedule changes should reach play quickly. Clients also fetch
+      // with cache:'no-store' so a prior empty/400 hit cannot stick as Color forever.
+      res.set('Cache-Control', 'public, max-age=60, must-revalidate');
+      return res.json({ archiveRows });
+    }
+    if (game !== 'entendre') return res.status(400).json({ ok: false, error: 'unknown game' });
     const snap = await admin.firestore().collection('kagedaily_archive').get();
-    res.set('Cache-Control', 'public, max-age=3600');
+    res.set('Cache-Control', 'public, max-age=300');
     return res.json(buildArchivePayload(snap.docs.map((d) => d.data())));
   } catch (err) {
     console.error('archive read failed', err && err.message);
@@ -128,18 +229,74 @@ exports.archive = onRequest({ region: 'us-central1', cors: false, maxInstances: 
   }
 });
 
-// Results-curve numbers for one daily game, from scores already stored. Served at /api/stats. Never cached.
-exports.stats = onRequest({ region: 'us-central1', cors: false, maxInstances: 10 }, async (req, res) => {
+// Staircase: record an accepted word toward that day's category popularity counters.
+// One increment per device+word+day+category. Served at /api/staircase-word.
+exports.staircaseWord = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+  cors(req, res);
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  if (!(await appCheckAllows(req, 'staircaseWord'))) return res.status(401).json({ ok: false, error: 'app check failed' });
+  if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'stairword', limit: 60, now: new Date() }))) {
+    return res.status(429).json({ ok: false, error: 'too many requests' });
+  }
+  const body = bodyOf(req);
+  const device = String(body.device || '').slice(0, 100);
+  if (!device) return res.status(400).json({ ok: false, error: 'missing device' });
+  const deviceKey = crypto.createHash('sha256').update(device).digest('hex').slice(0, 40);
+  try {
+    const result = await incrementWord(createPopularityStore(), {
+      date: String(body.date || gameDate(new Date())),
+      category: body.category,
+      word: body.word,
+      deviceKey,
+      now: new Date(),
+    });
+    return res.status(result.status).json(result.body);
+  } catch (err) {
+    console.error('staircase word count failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// Staircase: word counts for a day+category. Used at finish for relative scoring. /api/staircase-popularity
+exports.staircasePopularity = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+  cors(req, res);
+  if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  res.set('Cache-Control', 'no-store');
+  if (!(await appCheckAllows(req, 'staircasePopularity'))) return res.status(401).json({ ok: false, error: 'app check failed' });
+  if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'stairpop', limit: 60, now: new Date() }))) {
+    return res.status(429).json({ ok: false, error: 'too many requests' });
+  }
+  try {
+    const result = await readPopularity(createPopularityStore(), {
+      date: String(req.query.date || ''),
+      category: req.query.category || req.query.a || '',
+    });
+    return res.status(result.status).json(result.body);
+  } catch (err) {
+    console.error('staircase popularity read failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// Results-curve numbers, from scores already stored. Served at /api/stats. Never cached.
+// mode=endless reads the all-time endless curve for the pair (no date needed); otherwise the daily curve for the date.
+exports.stats = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+  if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  const endless = req.query.mode === 'endless';
   const date = String(req.query.date || '');
   const a = normCategory(req.query.a);
   const b = normCategory(req.query.b);
   const score = Math.round(Number(req.query.score));
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !CATEGORY.test(a) || !CATEGORY.test(b) || !Number.isFinite(score) || score < 0 || score > 100000) {
+  if ((!endless && !/^\d{4}-\d{2}-\d{2}$/.test(date)) || !CATEGORY.test(a) || !CATEGORY.test(b) || !Number.isFinite(score) || score < 0 || score > 100000) {
     return res.status(400).json({ ok: false, error: 'bad stats request' });
   }
+  const gameId = String(req.query.game || 'entendre').trim().toLowerCase();
+  if (gameId !== 'entendre' && gameId !== 'staircase') return res.status(400).json({ ok: false, error: 'unknown game' });
   try {
-    const snap = await admin.firestore().doc(statsPathFor('entendre', date, a, b)).get();
+    const path = endless ? endlessStatsPathFor(gameId, a, b) : statsPathFor(gameId, date, a, b);
+    const snap = await admin.firestore().doc(path).get();
     res.set('Cache-Control', 'no-store');
     return res.json({ ok: true, ...summarize(snap.exists ? snap.data() : null, score) });
   } catch (err) {
@@ -148,7 +305,7 @@ exports.stats = onRequest({ region: 'us-central1', cors: false, maxInstances: 10
   }
 });
 
-// Review tools. A Firebase ID token whose custom claim admin is true. Used only by the staging admin page.
+// Review tools. A Firebase ID token whose custom claim admin is true. Used only by the admin page.
 async function adminUid(req) {
   const m = /^Bearer (.+)$/.exec(req.get('Authorization') || '');
   if (!m) return null;
@@ -164,22 +321,24 @@ function millis(ts) {
   return ts && typeof ts.toMillis === 'function' ? ts.toMillis() : null;
 }
 
-exports.adminReviews = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+exports.adminReviews = onRequest({ region: 'us-central1', cors: false, maxInstances: 2 }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   if (!(await adminUid(req))) return res.status(403).json({ ok: false, error: 'admin only' });
+  const game = String(req.query.game || 'entendre').trim().toLowerCase();
+  if (game !== 'entendre' && game !== 'staircase') return res.status(400).json({ ok: false, error: 'unknown game' });
   try {
+    // Pending docs without game are treated as Entendre (legacy intake before game tagging).
     const snap = await admin.firestore().collection('kagedaily_reviews').where('status', '==', 'pending').limit(200).get();
+    const reviews = snap.docs.map((d) => {
+      const r = d.data();
+      return {
+        id: d.id, word: r.word || '', categories: r.categories || '', category_to_add: r.category_to_add || '',
+        plural: r.plural || '', singular: r.singular || '', needs_fix: !!r.needs_fix, created_at: millis(r.created_at),
+        game: String(r.game || 'entendre').toLowerCase() === 'staircase' ? 'staircase' : 'entendre',
+      };
+    }).filter((r) => r.game === game);
     res.set('Cache-Control', 'no-store');
-    return res.json({
-      ok: true,
-      reviews: snap.docs.map((d) => {
-        const r = d.data();
-        return {
-          id: d.id, word: r.word || '', categories: r.categories || '', category_to_add: r.category_to_add || '',
-          plural: r.plural || '', singular: r.singular || '', needs_fix: !!r.needs_fix, created_at: millis(r.created_at),
-        };
-      }),
-    });
+    return res.json({ ok: true, game, reviews });
   } catch (err) {
     console.error('admin reviews read failed', err && err.message);
     return res.status(500).json({ ok: false, error: 'server error' });
@@ -187,7 +346,7 @@ exports.adminReviews = onRequest({ region: 'us-central1', cors: false, maxInstan
 });
 
 // Approve or reject one review. The onReviewDecided trigger applies the decision.
-exports.adminDecide = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+exports.adminDecide = onRequest({ region: 'us-central1', cors: false, maxInstances: 2 }, async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
   const uid = await adminUid(req);
   if (!uid) return res.status(403).json({ ok: false, error: 'admin only' });
@@ -211,6 +370,105 @@ exports.adminDecide = onRequest({ region: 'us-central1', cors: false, maxInstanc
     return res.json({ ok: true });
   } catch (err) {
     console.error('admin decide failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// Daily puzzle schedule (admin only). GET lists every scheduled day with how many words fit both categories, plus the
+// categories that have words. POST sets one day ({ date, category_a, category_b }) or clears it ({ date, clear: true }).
+// Firestore kagedaily_archive is the source of truth; the game reads it through /api/archive.
+// ?game=staircase (GET) / body.game=staircase (POST) uses kagedaily_staircase_archive with a single category per day.
+const {
+  categoryWords, sharedCount, validateArchiveChange,
+  staircaseCategories, validateStaircaseArchiveChange, lengthsForWords,
+} = require('./lib/archiveAdmin');
+
+async function playableMap() {
+  const snap = await admin.firestore().collection('kagedaily_words').get();
+  return categoryWords(snap.docs.map((d) => d.data()));
+}
+
+function gameOf(req, body) {
+  const fromQuery = String((req.query && req.query.game) || '').trim().toLowerCase();
+  const fromBody = String((body && body.game) || '').trim().toLowerCase();
+  return fromQuery || fromBody || 'entendre';
+}
+
+exports.adminArchive = onRequest({ region: 'us-central1', cors: false, maxInstances: 2 }, async (req, res) => {
+  if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  if (!(await adminUid(req))) return res.status(403).json({ ok: false, error: 'admin only' });
+  try {
+    const game = gameOf(req);
+    if (game === 'staircase') {
+      const [map, snap] = await Promise.all([
+        playableMap(),
+        admin.firestore().collection('kagedaily_staircase_archive').get(),
+      ]);
+      const categories = staircaseCategories(map);
+      const days = snap.docs.map((d) => d.data()).filter((e) => e && e.date)
+        .map((e) => {
+          const set = map.get(e.category);
+          const lengths = set ? lengthsForWords(set) : [];
+          return {
+            date: e.date,
+            category: e.category || '',
+            words: set ? set.size : 0,
+            lengths: lengths.length,
+          };
+        })
+        .sort((x, y) => (x.date < y.date ? -1 : 1));
+      res.set('Cache-Control', 'no-store');
+      return res.json({ ok: true, game: 'staircase', today: gameDate(new Date()), days, categories });
+    }
+    if (game !== 'entendre') return res.status(400).json({ ok: false, error: 'unknown game' });
+    const [map, snap] = await Promise.all([playableMap(), admin.firestore().collection('kagedaily_archive').get()]);
+    const days = snap.docs.map((d) => d.data()).filter((e) => e && e.date)
+      .map((e) => ({ date: e.date, category_a: e.category_a || '', category_b: e.category_b || '',
+        shared: sharedCount(map, e.category_a, e.category_b) }))
+      .sort((x, y) => (x.date < y.date ? -1 : 1));
+    const categories = [...map.entries()].map(([name, set]) => ({ name, words: set.size }))
+      .sort((x, y) => (x.name < y.name ? -1 : 1));
+    res.set('Cache-Control', 'no-store');
+    return res.json({ ok: true, game: 'entendre', today: gameDate(new Date()), days, categories });
+  } catch (err) {
+    console.error('admin archive read failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+exports.adminArchiveSet = onRequest({ region: 'us-central1', cors: false, maxInstances: 2 }, async (req, res) => {
+  if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  const uid = await adminUid(req);
+  if (!uid) return res.status(403).json({ ok: false, error: 'admin only' });
+  try {
+    const body = bodyOf(req);
+    const game = gameOf(req, body);
+    const map = await playableMap();
+    if (game === 'staircase') {
+      const checked = validateStaircaseArchiveChange(body, map);
+      if (!checked.ok) return res.status(400).json(checked);
+      const v = checked.value;
+      const ref = admin.firestore().doc(`kagedaily_staircase_archive/${v.date}`);
+      if (v.clear) {
+        await ref.delete();
+        return res.json({ ok: true, game: 'staircase', cleared: v.date });
+      }
+      await ref.set({ date: v.date, category: v.category, updated_by: uid, updated_at: new Date() });
+      return res.json({ ok: true, game: 'staircase', date: v.date, category: v.category, lengths: v.lengths });
+    }
+    if (game !== 'entendre') return res.status(400).json({ ok: false, error: 'unknown game' });
+    const checked = validateArchiveChange(body, map);
+    if (!checked.ok) return res.status(400).json(checked);
+    const v = checked.value;
+    const ref = admin.firestore().doc(`kagedaily_archive/${v.date}`);
+    if (v.clear) {
+      await ref.delete();
+      return res.json({ ok: true, game: 'entendre', cleared: v.date });
+    }
+    await ref.set({ date: v.date, category_a: v.category_a, category_b: v.category_b, updated_by: uid, updated_at: new Date() });
+    return res.json({ ok: true, game: 'entendre', date: v.date, shared: sharedCount(map, v.category_a, v.category_b) });
+  } catch (err) {
+    console.error('admin archive set failed', err && err.message);
     return res.status(500).json({ ok: false, error: 'server error' });
   }
 });

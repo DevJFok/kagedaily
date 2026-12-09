@@ -1,6 +1,7 @@
 # Deploys the staging platform to Firebase project swift-implement-516522-s8.
 # Runs on push to staging-platform. Authenticates with Workload Identity Federation (no keys).
 # Needs two repository variables: GCP_WIF_PROVIDER and GCP_DEPLOY_SA (see scripts/setup-staging-gcp.sh).
+# --force lets the deploy remove functions that are no longer in the code, without asking.
 name: Deploy staging
 
 on:
@@ -47,5 +48,5 @@ jobs:
           workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
           service_account: ${{ vars.GCP_DEPLOY_SA }}
 
-      - name: Deploy functions, hosting and Firestore rules
-        run: npx --yes firebase-tools@latest deploy --only functions,hosting,firestore:rules --project "$FIREBASE_PROJECT" --non-interactive
+      - name: Deploy functions, hosting, Firestore rules and Realtime Database rules
+        run: npx --yes firebase-tools@latest deploy --only functions,hosting,firestore:rules,database --project "$FIREBASE_PROJECT" --non-interactive --force

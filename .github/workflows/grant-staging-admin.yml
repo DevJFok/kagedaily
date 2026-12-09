@@ -1,6 +1,7 @@
 # Makes one staging Google account a reviewer (admin claim) for the review page at /admin/.
 # Run by hand: Actions > Grant staging admin > Run workflow, on the staging-platform branch.
 # The account must have signed in once on staging first. Uses the same keyless login as deploys.
+# Calls the Identity Toolkit API directly, so it does not depend on the Node admin SDK reading credentials.
 name: Grant staging admin
 
 on:
@@ -20,18 +21,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: backend/functions/package-lock.json
-
-      - name: Install functions dependencies
-        working-directory: backend/functions
-        run: npm ci
-
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v2
         with:
@@ -39,7 +28,24 @@ jobs:
           service_account: ${{ vars.GCP_DEPLOY_SA }}
 
       - name: Grant admin claim
-        working-directory: backend/functions
         env:
           ADMIN_EMAIL: ${{ inputs.email }}
-        run: node scripts/grant-admin.js "$ADMIN_EMAIL"
+          PROJECT: swift-implement-516522-s8
+        run: |
+          set -euo pipefail
+          TOKEN=$(gcloud auth print-access-token)
+          API="https://identitytoolkit.googleapis.com/v1/projects/$PROJECT"
+          AUTH=(-H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json")
+
+          USER_ID=$(curl -sf -X POST "${AUTH[@]}" \
+            -d "$(jq -n --arg e "$ADMIN_EMAIL" '{email: [$e]}')" \
+            "$API/accounts:lookup" | jq -r '.users[0].localId // empty')
+          if [ -z "$USER_ID" ]; then
+            echo "No staging account for $ADMIN_EMAIL. Sign in once at /admin/ first, then run this again."
+            exit 1
+          fi
+
+          curl -sf -X POST "${AUTH[@]}" \
+            -d "$(jq -n --arg u "$USER_ID" '{localId: $u, customAttributes: ({admin: true} | tostring)}')" \
+            "$API/accounts:update" >/dev/null
+          echo "{\"granted\": \"$ADMIN_EMAIL\", \"uid\": \"$USER_ID\"}"

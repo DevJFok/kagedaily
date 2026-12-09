@@ -6,6 +6,9 @@
   "firestore": {
     "rules": "firestore.rules"
   },
+  "database": {
+    "rules": "database.rules.json"
+  },
   "hosting": {
     "public": "staging-site",
     "ignore": [
@@ -14,56 +17,25 @@
       "**/node_modules/**"
     ],
     "cleanUrls": true,
-    "rewrites": [
+    "headers": [
       {
-        "source": "/api/words",
-        "function": {
-          "functionId": "words",
-          "region": "us-central1"
-        }
-      },
-      {
-        "source": "/api/archive",
-        "function": {
-          "functionId": "archive",
-          "region": "us-central1"
-        }
-      },
-      {
-        "source": "/api/score",
-        "function": {
-          "functionId": "score",
-          "region": "us-central1"
-        }
-      },
-      {
-        "source": "/api/submit-words",
-        "function": {
-          "functionId": "submitWord",
-          "region": "us-central1"
-        }
-      },
-      {
-        "source": "/api/stats",
-        "function": {
-          "functionId": "stats",
-          "region": "us-central1"
-        }
-      },
-      {
-        "source": "/api/admin/reviews",
-        "function": {
-          "functionId": "adminReviews",
-          "region": "us-central1"
-        }
-      },
-      {
-        "source": "/api/admin/decide",
-        "function": {
-          "functionId": "adminDecide",
-          "region": "us-central1"
-        }
+        "source": "/staircase/**/*.@(js|css)",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=60, must-revalidate" }]
       }
+    ],
+    "rewrites": [
+      { "source": "/api/words", "function": { "functionId": "words", "region": "us-central1" } },
+      { "source": "/api/archive", "function": { "functionId": "archive", "region": "us-central1" } },
+      { "source": "/api/score", "function": { "functionId": "score", "region": "us-central1" } },
+      { "source": "/api/my-scores", "function": { "functionId": "myScores", "region": "us-central1" } },
+      { "source": "/api/submit-words", "function": { "functionId": "submitWord", "region": "us-central1" } },
+      { "source": "/api/stats", "function": { "functionId": "stats", "region": "us-central1" } },
+      { "source": "/api/staircase-word", "function": { "functionId": "staircaseWord", "region": "us-central1" } },
+      { "source": "/api/staircase-popularity", "function": { "functionId": "staircasePopularity", "region": "us-central1" } },
+      { "source": "/api/admin/reviews", "function": { "functionId": "adminReviews", "region": "us-central1" } },
+      { "source": "/api/admin/decide", "function": { "functionId": "adminDecide", "region": "us-central1" } },
+      { "source": "/api/admin/archive", "function": { "functionId": "adminArchive", "region": "us-central1" } },
+      { "source": "/api/admin/archive-set", "function": { "functionId": "adminArchiveSet", "region": "us-central1" } }
     ]
   }
 }

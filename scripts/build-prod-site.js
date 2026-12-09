@@ -1,0 +1,136 @@
+// Builds the production site into prod-site/. Run from the repo root: node scripts/build-prod-site.js
+// Same source files as staging. Differences from staging: AdSense stays, no staging banner, no noindex, links stay on
+// kagedaily.com, and the Firebase, room database and App Check settings are production's.
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.resolve(__dirname, '..');
+const OUT = path.join(ROOT, 'prod-site');
+const PROD_PROJECT = 'kagedaily';
+const DEFAULT_DB_URL = 'https://kagedaily-default-rtdb.firebaseio.com';
+const STAGING_APP_CHECK_KEY = '6LfRAj8uAAAAAJ_1-ziGFjwrvZtHdf8Li4xU1Jmb';
+const APP_CHECK_SDK = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js';
+// Anything from staging or the old Firebase project must not reach production.
+const FORBIDDEN = ['swift-implement-516522-s8', '1iazJdPIEY1HSpf_B42T3hM9N1m7B0n2Dw6lwIp4ssPM',
+  '1VMeVhQK16GwzaQ_x_raqZWczSsoxmfoB-3gqds3Gtzo', 'staging.kagedaily.com', 'STAGING: not the live site',
+  STAGING_APP_CHECK_KEY, 'entendre-cbf01', 'AIzaSyBZnIrwXTg7mcRBxwngL3YTa9gRjaBXmfc'];
+
+function readJson(rel) {
+  const p = path.join(ROOT, rel);
+  if (!fs.existsSync(p)) throw new Error('production build needs ' + rel);
+  return JSON.parse(fs.readFileSync(p, 'utf8'));
+}
+
+// Template placeholders must all be replaced with real values.
+function assertFilled(rel, obj) {
+  const left = Object.entries(obj).filter(([, v]) => /PASTE/i.test(String(v))).map(([k]) => k);
+  if (left.length) throw new Error(rel + ' still has placeholder values for: ' + left.join(', '));
+}
+
+function copyDir(src, dest) {
+  fs.mkdirSync(dest, { recursive: true });
+  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    if (entry.name.endsWith('.test.js')) continue;
+    const from = path.join(src, entry.name);
+    const to = path.join(dest, entry.name);
+    if (entry.isDirectory()) copyDir(from, to);
+    else fs.copyFileSync(from, to);
+  }
+}
+
+function edit(file, fn) {
+  const p = path.join(OUT, file);
+  const before = fs.readFileSync(p, 'utf8');
+  const after = fn(before);
+  fs.writeFileSync(p, after);
+  return before !== after;
+}
+
+function eachSiteFile(dir, fn) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) eachSiteFile(p, fn);
+    else if (/\.(html|js)$/.test(e.name)) fn(p);
+  }
+}
+
+const webConfig = readJson('infra/firebase-web-prod.json');
+assertFilled('infra/firebase-web-prod.json', webConfig);
+if (webConfig.projectId !== PROD_PROJECT) throw new Error('infra/firebase-web-prod.json is not for project ' + PROD_PROJECT);
+const appCheckConfig = readJson('infra/appcheck-prod.json');
+assertFilled('infra/appcheck-prod.json', appCheckConfig);
+const appCheckKey = appCheckConfig.siteKey;
+if (!appCheckKey) throw new Error('infra/appcheck-prod.json has no site key');
+
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(OUT, { recursive: true });
+for (const f of ['index.html', 'about.html', 'privacy.html', 'ads.txt']) {
+  if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
+}
+const adsTxt = fs.readFileSync(path.join(OUT, 'ads.txt'), 'utf8').replace(/\r\n/g, '\n').trimEnd() + '\n';
+if (!/^(google\.com, pub-\d+, DIRECT, f08c47fec0942fa0\n)+$/.test(adsTxt)) {
+  throw new Error('production build did not copy a valid ads.txt');
+}
+copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
+copyDir(path.join(ROOT, 'entendre'), path.join(OUT, 'entendre'));
+copyDir(path.join(ROOT, 'staircase'), path.join(OUT, 'staircase'));
+// Admin review page (replaces the Apps Script review path). Only accounts with the admin claim can use it.
+// The source page is labelled for staging; production gets its own labels. It stays noindex.
+fs.mkdirSync(path.join(OUT, 'admin'), { recursive: true });
+fs.copyFileSync(path.join(ROOT, 'staging-admin', 'index.html'), path.join(OUT, 'admin', 'index.html'));
+const adminRelabelled = edit('admin/index.html', (s) => s
+  .replace('<title>Kage Daily review (staging)</title>', '<title>Kage Daily review</title>')
+  .replace('STAGING review page. Test data only.', 'PRODUCTION review page. Changes affect the live game.')
+  .replace('This account is not an admin on the staging project.', 'This account is not an admin on the production project.'));
+
+// App Check with the production key, on the game page and the homepage.
+fs.writeFileSync(path.join(OUT, 'entendre', 'appcheck.js'),
+  fs.readFileSync(path.join(ROOT, 'staging-extras', 'appcheck.js'), 'utf8').split(STAGING_APP_CHECK_KEY).join(appCheckKey)
+    .replace('Staging only.', 'Production and staging.'));
+const appCheckAdded = edit('entendre/index.html', (s) => {
+  const queueTag = '<script src="review-queue.js"></script>';
+  const accountTag = '<script src="account.js"></script>';
+  if (!s.includes(queueTag) || !s.includes(accountTag)) throw new Error('could not place App Check in entendre/index.html');
+  return s.replace(queueTag, '<script src="appcheck.js"></script>\n' + queueTag)
+    .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
+});
+const staircaseAppCheckAdded = edit('staircase/index.html', (s) => {
+  const queueTag = '<script src="../entendre/review-queue.js"></script>';
+  const accountTag = '<script src="../entendre/account.js"></script>';
+  if (!s.includes(queueTag) || !s.includes(accountTag)) throw new Error('could not place App Check in staircase/index.html');
+  return s.replace(queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag)
+    .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
+});
+const homeAppCheckAdded = edit('index.html', (s) => {
+  const accountTag = '<script src="entendre/account.js"></script>';
+  if (!s.includes(accountTag)) throw new Error('could not place App Check in index.html');
+  return s.replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>\n<script src="entendre/appcheck.js"></script>');
+});
+
+const reviewChanged = edit('entendre/review-queue.js', (s) =>
+  s.replace(/var CONFIG = \{[^}]*\};/, "var CONFIG = { endpoint: '/api/submit-words', scoreEndpoint: '/api/score', statsEndpoint: '/api/stats', staircaseWordEndpoint: '/api/staircase-word', staircasePopularityEndpoint: '/api/staircase-popularity', archivePost: false, statsEnabled: true, batchSize: 50, dailyCap: 200 };"));
+// Production web config, the production room database, and account scores through the score API (Firestore).
+const prodFirebase = { ...webConfig, databaseURL: webConfig.databaseURL || DEFAULT_DB_URL, scoresInDatabase: false };
+const firebaseChanged = edit('entendre/firebase-config.js', (s) =>
+  s.replace(/window\.ENTENDRE_FIREBASE = \{[\s\S]*?\};/, 'window.ENTENDRE_FIREBASE = ' + JSON.stringify(prodFirebase) + ';'));
+const remoteChanged = edit('entendre/remote.js', (s) =>
+  s.replace("wordsApi: ''", "wordsApi: '/api/words'").replace("archiveApi: ''", "archiveApi: '/api/archive'"));
+{
+  const built = fs.readFileSync(path.join(OUT, 'entendre', 'remote.js'), 'utf8');
+  if (!built.includes("wordsApi: '/api/words'") || !built.includes("archiveApi: '/api/archive'")) {
+    throw new Error('production build did not set the word and archive APIs');
+  }
+}
+
+// Guard: fail the build if anything from staging or the old Firebase project survived.
+const leftovers = [];
+eachSiteFile(OUT, (p) => {
+  const s = fs.readFileSync(p, 'utf8');
+  const hit = FORBIDDEN.find((x) => s.includes(x));
+  if (hit) leftovers.push(path.relative(OUT, p) + ' (' + hit + ')');
+});
+if (leftovers.length) throw new Error('Staging or old identifier left in: ' + leftovers.join(', '));
+
+console.log(JSON.stringify({ built: OUT, project: PROD_PROJECT, roomDatabase: prodFirebase.databaseURL,
+  reviewEndpointSet: reviewChanged, firebaseConfigSet: firebaseChanged, apisSet: remoteChanged, appCheckAdded,
+  homeAppCheckAdded, staircaseAppCheckAdded, adminRelabelled }));

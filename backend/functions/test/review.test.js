@@ -37,6 +37,27 @@ test('intake adds valid words and skips invalid, known, banned, and pending ones
   assert.equal(r.body.added, 2);
   assert.equal(r.body.skipped, 6);
   assert.deepEqual(store.reviews.map((x) => x.word), ['acura', 'apple']);
+  assert.deepEqual(store.reviews.map((x) => x.game), ['entendre', 'entendre']);
+});
+
+test('intake tags reviews by game so admin queues can split', async () => {
+  const store = memIntake();
+  const r = await intake(store, {
+    deviceKey: 'dev1', date: '2026-12-02', now,
+    items: [
+      { word: 'rose', categories: 'flower', game: 'staircase' },
+      { word: 'acura', categories: 'brand' },
+      { word: 'daisy', categories: 'flower', game_id: 'staircase' },
+      { word: 'other', categories: 'food', game: 'unknown' },
+    ],
+  });
+  assert.equal(r.body.added, 4);
+  assert.deepEqual(store.reviews.map((x) => [x.word, x.game]), [
+    ['rose', 'staircase'],
+    ['acura', 'entendre'],
+    ['daisy', 'staircase'],
+    ['other', 'entendre'],
+  ]);
 });
 
 test('a device is capped at the daily limit per UTC day', async () => {

@@ -1,0 +1,62 @@
+# Copies production Firestore into staging. Reads project kagedaily and writes only
+# swift-implement-516522-s8. Does not copy accounts, account scores, or reviews.
+# The file seed/run-copy-to-staging.txt must not be the word "idle", or run this workflow by hand.
+# One-time setup: the staging deployer needs roles/datastore.viewer on project kagedaily.
+# Authenticate as the staging deployer only. Never switch this to the production service account.
+name: Copy production to staging
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [staging-platform]
+    paths: [seed/run-copy-to-staging.txt]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: copy-to-staging
+  cancel-in-progress: false
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: See if this change asked for a copy
+        id: trigger
+        run: |
+          value=$(tr -d '[:space:]' < seed/run-copy-to-staging.txt)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$value" != "idle" ]; then
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=no" >> "$GITHUB_OUTPUT"
+            echo "Trigger file is idle. No data was copied."
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.trigger.outputs.run == 'yes'
+        with:
+          node-version: 22
+
+      - name: Authenticate to Google Cloud
+        if: steps.trigger.outputs.run == 'yes'
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/datastore
+
+      - name: Copy production Firestore into staging
+        if: steps.trigger.outputs.run == 'yes'
+        working-directory: backend/functions
+        env:
+          SEED_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          npm ci
+          node scripts/copy-to-staging.js

@@ -4,7 +4,7 @@
  * Does nothing until CONFIG.endpoint is set to the deployed Apps Script web app URL. */
 (function (root) {
   'use strict';
-  var CONFIG = { endpoint: '/api/submit-words', scoreEndpoint: '/api/score', statsEndpoint: '/api/stats', archivePost: false, statsEnabled: true, batchSize: 50, dailyCap: 200 };
+  var CONFIG = { endpoint: '/api/submit-words', scoreEndpoint: '/api/score', statsEndpoint: '/api/stats', staircaseWordEndpoint: '/api/staircase-word', staircasePopularityEndpoint: '/api/staircase-popularity', archivePost: false, statsEnabled: true, batchSize: 50, dailyCap: 200 };
   var DEVICE_KEY = 'entendre_device', SENT_KEY = 'entendre_logged';
 
   function isLoggable(word) { return /^[a-z]+$/.test(word) && word.length >= 2 && word.length <= 30; }
@@ -17,11 +17,20 @@
 
   function todayUtc(now) { return new Date(now()).toISOString().slice(0, 10); }
 
+  function normalizeGame(game) {
+    return String(game == null ? '' : game).trim().toLowerCase() === 'staircase' ? 'staircase' : 'entendre';
+  }
+
   // Builds a queue. Options are injectable so the logic can be tested without a browser.
+  // gameId tags wrong-answer intake so each admin view only lists its own pending reviews.
   function createQueue(opts) {
     var endpoint = opts.endpoint, batchSize = opts.batchSize, dailyCap = opts.dailyCap;
     var storage = opts.storage, doFetch = opts.fetch, isBlocked = opts.isBlocked, now = opts.now;
-    var pending = [], seen = Object.create(null);
+    var gameId = normalizeGame(opts.gameId);
+    var flushDelayMs = opts.flushDelayMs || 500;
+    var schedule = opts.schedule || function (fn, ms) { return setTimeout(fn, ms); };
+    var cancel = opts.cancel || function (t) { clearTimeout(t); };
+    var pending = [], seen = Object.create(null), timer = null;
 
     function getStored(key, fallback) {
       try { var v = storage && storage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
@@ -43,22 +52,32 @@
       return rec && rec.date === day ? rec.count : 0;
     }
 
-    function add(rawWord, puzzleCategories) {
+    function add(rawWord, puzzleCategories, gameOverride) {
       var word = String(rawWord == null ? '' : rawWord).trim().toLowerCase();
       if (!isLoggable(word)) return false;
       if (isBlocked && isBlocked(word)) return false;
-      var key = word + '|' + puzzleCategories;
+      var game = normalizeGame(gameOverride != null ? gameOverride : gameId);
+      var key = game + '|' + word + '|' + puzzleCategories;
       if (seen[key]) return false;
       if (loggedToday() >= dailyCap) return false;
       seen[key] = true;
-      pending.push({ word: word, categories: puzzleCategories });
+      pending.push({ word: word, categories: puzzleCategories, game: game });
       setStored(SENT_KEY, { date: todayUtc(now), count: loggedToday() + 1 });
       if (pending.length >= batchSize) flush();
+      else scheduleFlush();
       return true;
+    }
+
+    // Each rejected word starts a short pause (half a second); words that arrive within it go out together.
+    function scheduleFlush() {
+      if (timer !== null) cancel(timer);
+      timer = schedule(function () { timer = null; flush(); }, flushDelayMs);
+      if (timer && typeof timer === 'object' && timer.unref) timer.unref();
     }
 
     // Sends everything queued, in batches. Failed batches go back in the queue for the next flush.
     function flush() {
+      if (timer !== null) { cancel(timer); timer = null; }
       if (!endpoint || !pending.length || !doFetch) return Promise.resolve();
       var toSend = pending.splice(0, pending.length);
       var jobs = batches(toSend, batchSize).map(function (chunk) {
@@ -67,7 +86,10 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // plain text avoids a CORS preflight
           body: JSON.stringify({ device: deviceId(), words: chunk }),
           keepalive: true
-        })).catch(function () { pending.push.apply(pending, chunk); });
+        })).then(function (res) {
+          // Over the per-IP limit: keep the words for the next flush.
+          if (res && res.status === 429) pending.push.apply(pending, chunk);
+        }, function () { pending.push.apply(pending, chunk); });
       });
       return Promise.all(jobs).then(function () {});
     }
@@ -97,13 +119,17 @@
   // (00001 for daily, the 5-digit code for a private room, blank otherwise).
   // uid is the signed-in Google account (blank for guests). request_id is made once per call; if this post is ever retried,
   // the same id must be reused so the sheet skips the duplicate.
-  root.postScore = function (date, a, b, score, mode, room) {
+  // gameId defaults to entendre. Pass 'staircase' for Staircase daily scores.
+  root.postScore = function (date, a, b, score, mode, room, gameId) {
     var target = CONFIG.scoreEndpoint || CONFIG.endpoint;
     if (!target || !root.fetch) return;
     var user = null;
     try { user = root.EntendreAccount && root.EntendreAccount.current ? root.EntendreAccount.current() : null; } catch (e) { user = null; }
     var uid = user ? user.uid : '';
-    var body = JSON.stringify({ action: 'score', date: date, category_a: a, category_b: b, score: score, mode: mode, room_number: room || '', uid: uid, request_id: newRequestId() });
+    var body = JSON.stringify({
+      action: 'score', game_id: gameId || 'entendre', date: date, category_a: a, category_b: b,
+      score: score, mode: mode, room_number: room || '', uid: uid, request_id: newRequestId(),
+    });
     // Staging score API: a signed-in player sends their ID token; the server checks it. Production (Apps Script) is unchanged.
     var tokenReady = (CONFIG.scoreEndpoint && user && user.getIdToken) ? user.getIdToken().catch(function () { return ''; }) : Promise.resolve('');
     tokenReady.then(function (token) {
@@ -119,14 +145,45 @@
     return Array.prototype.map.call(bytes, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
   }
 
-  // Reads today's daily-game stats for the results curve. Resolves with {n, mean, sd, beat}, or null if the read fails.
-  root.scoreStats = function (date, a, b, score) {
+  // Reads the stats for the results curve. Resolves with {n, mean, sd, beat}, or null if the read fails.
+  // mode 'endless' reads the all-time endless curve for the pair; anything else reads today's daily curve.
+  // gameId defaults to entendre. Pass 'staircase' for the Staircase daily curve.
+  root.scoreStats = function (date, a, b, score, mode, gameId) {
     if (!CONFIG.statsEnabled || !(CONFIG.statsEndpoint || CONFIG.endpoint) || !root.fetch) return Promise.resolve(null);
+    if (mode === 'endless' && !CONFIG.statsEndpoint) return Promise.resolve(null); // the old sheet endpoint has no endless stats
     var q = '?action=stats&date=' + encodeURIComponent(date) + '&a=' + encodeURIComponent(a) +
-      '&b=' + encodeURIComponent(b) + '&score=' + encodeURIComponent(score);
+      '&b=' + encodeURIComponent(b) + '&score=' + encodeURIComponent(score) +
+      (mode === 'endless' ? '&mode=endless' : '') +
+      (gameId && gameId !== 'entendre' ? '&game=' + encodeURIComponent(gameId) : '');
     return root.fetch((CONFIG.statsEndpoint || CONFIG.endpoint) + q)
       .then(function (r) { return r.json(); })
       .then(function (j) { return j && j.ok ? j : null; }, function () { return null; });
+  };
+
+  // Staircase: bump the day+category counter when a player accepts a word (once per device).
+  root.recordStaircaseWord = function (date, category, word) {
+    var target = CONFIG.staircaseWordEndpoint;
+    if (!target || !root.fetch || !root.ReviewQueue) return Promise.resolve(null);
+    var body = JSON.stringify({
+      date: date, category: category, word: word, device: root.ReviewQueue.deviceId(),
+    });
+    return root.fetch(target, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: body,
+      keepalive: true,
+    }).then(function (r) { return r.json(); }, function () { return null; })
+      .then(function (j) { return j && j.ok ? j : null; });
+  };
+
+  // Staircase: read popularity counts for finish scoring.
+  root.staircasePopularity = function (date, category) {
+    var target = CONFIG.staircasePopularityEndpoint;
+    if (!target || !root.fetch) return Promise.resolve(null);
+    var q = '?date=' + encodeURIComponent(date) + '&category=' + encodeURIComponent(category);
+    return root.fetch(target + q)
+      .then(function (r) { return r.json(); })
+      .then(function (j) { return j && j.ok ? j.counts || {} : null; }, function () { return null; });
   };
 
   root.ReviewQueue = createQueue({
@@ -138,4 +195,10 @@
     now: function () { return Date.now(); },
     isBlocked: function (w) { return !!(root.EntendreRemote && root.EntendreRemote.blocked && root.EntendreRemote.blocked.has(w)); }
   });
+
+  // Send what is queued when the player leaves or hides the page, so closing a tab does not lose words.
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden' && root.ReviewQueue) root.ReviewQueue.flush();
+  });
+  root.addEventListener('pagehide', function () { if (root.ReviewQueue) root.ReviewQueue.flush(); });
 })(typeof window !== 'undefined' ? window : globalThis);

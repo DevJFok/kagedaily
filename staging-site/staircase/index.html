@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Staircase · Kage Daily</title>
+<meta name="description" content="Climb a category by filling words of increasing length.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div style="background:#b00020;color:#fff;text-align:center;font:600 13px system-ui;padding:6px">STAGING: not the live site. Test data only.</div>
+<div class="wrap" id="app">
+  <header class="top">
+    <a class="home" href="../" aria-label="Back to Kage Daily" title="Back to Kage Daily">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+        <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+    <div class="brand" aria-label="Kage Daily">Kage Daily</div>
+    <div class="hud">
+      <div class="timer" id="timer" aria-live="off">1:00</div>
+      <div class="score" id="score" aria-label="Score">
+        <span class="score-star" aria-hidden="true">★</span>
+        <span class="score-num">0</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="loading" id="loading">Loading today's staircase…</div>
+
+  <main id="game" hidden>
+    <h1 class="category" id="category">Category:</h1>
+
+    <section class="stairs" id="stairs" aria-label="Word rungs"></section>
+    <div class="msg" id="msg" role="status"></div>
+    <div class="dock">
+      <div class="entry">
+        <input id="input" type="text" inputmode="text" autocomplete="off" placeholder="Type a word" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Type a word">
+        <button type="button" id="enter">Enter</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn primary" id="finish">Finish</button>
+        <button type="button" class="btn" id="reopen" hidden>Results</button>
+        <button type="button" class="btn" id="again" hidden>Play again</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="overlay" id="end" hidden>
+  <div class="card">
+    <button type="button" class="close" id="closeEnd" aria-label="Close">&times;</button>
+    <h2 id="endTitle">Time's up!</h2>
+    <div class="end-top">
+      <div class="end-left">
+        <div class="final" id="finalTotal">0</div>
+        <div class="label">final score</div>
+      </div>
+      <div class="curve-box" id="curveBox" hidden>
+        <svg id="curve" viewBox="0 0 140 90" role="img" aria-label="Today's Staircase score distribution with your score marked"></svg>
+      </div>
+    </div>
+    <div class="beat" id="saveNote" role="status"></div>
+    <div class="beat" id="beatLine"></div>
+    <button type="button" class="btn primary" id="share">Share results</button>
+    <button type="button" class="btn" id="againEnd">Play again</button>
+    <button type="button" class="btn" id="homeEnd">Back home</button>
+  </div>
+</div>
+
+<script src="../entendre/remote.js"></script>
+<script src="../entendre/appcheck.js"></script>
+<script src="../entendre/review-queue.js"></script>
+<script src="../entendre/firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="../entendre/account.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
+<script src="../entendre/scoring.js"></script>
+<script src="daily.js"></script>
+<script src="scoring.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

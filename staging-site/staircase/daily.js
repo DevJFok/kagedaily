@@ -1,0 +1,137 @@
+/* Staircase daily category. Separate from Entendre's archive pair: pick one playable category
+ * from the shared word list by hashing the game date (America/New_York). Prefer categories that
+ * are not Entendre's A or B for that day when the archive is available. */
+(function (root) {
+  'use strict';
+
+  var GAME_TZ = 'America/New_York';
+  var MIN_RUNGS = 3;
+  var MAX_LEN = 12;
+  var MIN_LEN = 3;
+  // Stored as category_b on score docs so Staircase stats paths stay distinct from Entendre.
+  var SCORE_B = 'staircase';
+
+  function gameDate(d) {
+    return new Intl.DateTimeFormat('en-CA', {
+      timeZone: GAME_TZ, year: 'numeric', month: '2-digit', day: '2-digit',
+    }).format(d || new Date());
+  }
+
+  function hashDate(dateStr) {
+    var h = 0;
+    for (var i = 0; i < dateStr.length; i++) h = ((h << 5) - h + dateStr.charCodeAt(i)) | 0;
+    return Math.abs(h);
+  }
+
+  // Only lengths that have at least one playable word (a–z, in range). Never invent
+  // empty rungs for gaps — e.g. words of length 3,4,6 → [3,4,6], not [3,4,5,6].
+  function lengthsFor(words) {
+    var have = {};
+    var list = words && typeof words.forEach === 'function' ? words : [];
+    list.forEach(function (raw) {
+      var w = String(raw || '').trim().toLowerCase();
+      if (!/^[a-z]+$/.test(w)) return;
+      var n = w.length;
+      if (n >= MIN_LEN && n <= MAX_LEN) have[n] = true;
+    });
+    return Object.keys(have).map(Number).sort(function (a, b) { return a - b; });
+  }
+
+  function playableCategories(curated) {
+    var out = [];
+    Object.keys(curated || {}).forEach(function (cat) {
+      var set = curated[cat];
+      if (!set || !set.size) return;
+      var lengths = lengthsFor(set);
+      if (lengths.length >= MIN_RUNGS) out.push({ name: cat, lengths: lengths, words: set });
+    });
+    out.sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+    return out;
+  }
+
+  function dailyFrom(pick, dateStr) {
+    if (!pick) return null;
+    return {
+      date: dateStr,
+      category: pick.name,
+      lengths: pick.lengths,
+      words: pick.words,
+      scoreB: SCORE_B,
+    };
+  }
+
+  // Use an admin-scheduled category when it is still playable; otherwise null (caller falls back to pickDaily).
+  function forCategory(curated, dateStr, categoryName) {
+    var want = String(categoryName || '').trim().toLowerCase();
+    if (!want) return null;
+    var all = playableCategories(curated);
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].name === want) return dailyFrom(all[i], dateStr);
+    }
+    return null;
+  }
+
+  // exclude: optional { a, b } from Entendre's archive for the same date.
+  function pickDaily(curated, dateStr, exclude) {
+    var all = playableCategories(curated);
+    if (!all.length) return null;
+    var preferred = all.filter(function (c) {
+      return !exclude || (c.name !== exclude.a && c.name !== exclude.b);
+    });
+    var pool = preferred.length ? preferred : all;
+    var pick = pool[hashDate(dateStr) % pool.length];
+    return dailyFrom(pick, dateStr);
+  }
+
+  function label(cat) {
+    return String(cat || '').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+  }
+
+  // Rows from /api/archive?game=staircase → { 'YYYY-MM-DD': 'category', ... }.
+  // Rejects Entendre-shaped archives (category_a / category_b) so a wrong/cached payload
+  // cannot be mistaken for an admin Staircase schedule.
+  function parseSchedule(archiveRows) {
+    var out = Object.create(null);
+    if (!archiveRows || !archiveRows.length) return out;
+    var start = 0;
+    var header = archiveRows[0];
+    if (header && String(header[0]).trim().toLowerCase() === 'date') {
+      var col = String(header[1] == null ? '' : header[1]).trim().toLowerCase();
+      if (col !== 'category') return out;
+      start = 1;
+    }
+    for (var i = start; i < archiveRows.length; i++) {
+      var row = archiveRows[i];
+      if (!row || !row[0] || !row[1]) continue;
+      var date = String(row[0]).trim();
+      var cat = String(row[1]).trim().toLowerCase().replace(/\s+/g, ' ');
+      if (!date || !cat) continue;
+      out[date] = cat;
+    }
+    return out;
+  }
+
+  // Admin schedule wins when that day is set. Hash pick only for days with no admin row.
+  // Returns { daily, scheduled, missing } — missing means admin named a category that is not playable.
+  function resolveDaily(curated, dateStr, schedule, exclude) {
+    var scheduled = schedule && schedule[dateStr] ? String(schedule[dateStr]) : '';
+    if (scheduled) {
+      var picked = forCategory(curated, dateStr, scheduled);
+      if (picked) return { daily: picked, scheduled: scheduled, missing: false };
+      return { daily: null, scheduled: scheduled, missing: true };
+    }
+    return {
+      daily: pickDaily(curated, dateStr, exclude),
+      scheduled: '',
+      missing: false,
+    };
+  }
+
+  var api = {
+    SCORE_B: SCORE_B, gameDate: gameDate, hashDate: hashDate, lengthsFor: lengthsFor,
+    playableCategories: playableCategories, forCategory: forCategory, pickDaily: pickDaily,
+    parseSchedule: parseSchedule, resolveDaily: resolveDaily, label: label,
+  };
+  root.StaircaseDaily = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
