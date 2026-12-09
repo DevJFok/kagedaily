@@ -1,0 +1,212 @@
+// Propose dictionary expansions into existing categories (KH-7 / HANDOFF task 17).
+// Dry-run by default: prints a summary and optionally writes a JSON proposal file.
+// Apply writes only to staging project swift-implement-516522-s8, and only with --apply
+// plus SEED_TOKEN. Production is never written.
+//
+// Broad quality-filtered (uncapped — needs --force-large to apply):
+//   node scripts/expand-dictionary.js --mode all --out ../../seed/dictionary-expand-proposal.json
+// Capped batch:
+//   node scripts/expand-dictionary.js --mode all --cap 20 --min-quality 3
+const fs = require('fs');
+const path = require('path');
+const { buildWordPayload } = require('../lib/wordPayload');
+const {
+  STAGING_PROJECT,
+  parseCatsRaw,
+  proposeExpansion,
+  assertStagingOnly,
+  writesForStaging,
+  DEFAULT_TARGET_PER_LEN,
+} = require('../lib/dictionaryExpand');
+
+function argValue(name, fallback) {
+  const i = process.argv.indexOf(name);
+  if (i < 0 || !process.argv[i + 1]) return fallback;
+  return process.argv[i + 1];
+}
+
+function hasFlag(name) {
+  return process.argv.includes(name);
+}
+
+function fieldString(fields, key) {
+  const f = fields && fields[key];
+  if (!f) return '';
+  if (f.stringValue != null) return f.stringValue;
+  return '';
+}
+
+async function loadPayload(wordsUrl) {
+  const res = await fetch(wordsUrl);
+  if (!res.ok) throw new Error(`words fetch failed: ${res.status}`);
+  return res.json();
+}
+
+async function listCollection(token, project, collection) {
+  assertStagingOnly(project);
+  const docs = [];
+  let pageToken = '';
+  const base = `projects/${project}/databases/(default)/documents/${collection}`;
+  for (let page = 0; page < 200; page++) {
+    const url = `https://firestore.googleapis.com/v1/${base}?pageSize=300`
+      + (pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : '');
+    const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+    if (!res.ok) throw new Error(`list ${collection} failed: ${res.status} ${await res.text()}`);
+    const body = await res.json();
+    for (const d of body.documents || []) {
+      docs.push({ id: d.name.split('/').pop(), fields: d.fields || {} });
+    }
+    pageToken = body.nextPageToken || '';
+    if (!pageToken) return docs;
+  }
+  throw new Error('refusing partial read of ' + collection);
+}
+
+// Prefer Firestore over cached /api/words when applying, so post-copy state is accurate.
+async function loadPayloadFromFirestore(token) {
+  assertStagingOnly(STAGING_PROJECT);
+  const [wordDocs, banDocs] = await Promise.all([
+    listCollection(token, STAGING_PROJECT, 'kagedaily_words'),
+    listCollection(token, STAGING_PROJECT, 'kagedaily_banned'),
+  ]);
+  const words = wordDocs.map((d) => ({
+    word: fieldString(d.fields, 'word') || d.id,
+    categories: fieldString(d.fields, 'categories'),
+    plural: fieldString(d.fields, 'plural') || null,
+    singular: fieldString(d.fields, 'singular') || null,
+  }));
+  const banned = banDocs.map((d) => ({ word: fieldString(d.fields, 'word') || d.id }));
+  return buildWordPayload(words, banned);
+}
+
+async function commitWrites(token, projectId, writes) {
+  assertStagingOnly(projectId);
+  const db = `projects/${projectId}/databases/(default)/documents`;
+  for (let i = 0; i < writes.length; i += 500) {
+    const chunk = writes.slice(i, i + 500);
+    for (const w of chunk) {
+      if (!w.update || !w.update.name.startsWith(`projects/${STAGING_PROJECT}/`)) {
+        throw new Error('refusing write outside staging');
+      }
+    }
+    const res = await fetch(`https://firestore.googleapis.com/v1/${db}:batchWrite`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ writes: chunk }),
+    });
+    if (!res.ok) throw new Error(`firestore write failed: ${res.status} ${await res.text()}`);
+    const body = await res.json();
+    const failed = (body.status || []).filter((s) => s && s.code && s.code !== 0);
+    if (failed.length) throw new Error(`firestore write rejected: ${JSON.stringify(failed[0])}`);
+  }
+  return writes.length;
+}
+
+async function main() {
+  const mode = argValue('--mode', 'all');
+  if (mode !== 'thin' && mode !== 'all') throw new Error('--mode must be thin or all');
+  const targetPerLen = Number(argValue('--target', String(DEFAULT_TARGET_PER_LEN)));
+  if (!Number.isFinite(targetPerLen) || targetPerLen < 1) throw new Error('--target must be a positive number');
+  const capPerCategory = Number(argValue('--cap', '0'));
+  if (!Number.isFinite(capPerCategory) || capPerCategory < 0) throw new Error('--cap must be >= 0');
+  const minQuality = Number(argValue('--min-quality', '0'));
+  if (!Number.isFinite(minQuality)) throw new Error('--min-quality must be a number');
+  const wordsUrl = argValue('--words-url', 'https://staging.kagedaily.com/api/words');
+  const catsPath = path.resolve(argValue('--cats-from', path.join(__dirname, '../../../entendre/words.js')));
+  const outPath = argValue('--out', '');
+  const apply = hasFlag('--apply');
+  const includeLowQuality = hasFlag('--include-low-quality');
+  const fromFirestore = hasFlag('--from-firestore') || apply;
+
+  const token = process.env.SEED_TOKEN || '';
+  if (fromFirestore && !token) throw new Error('SEED_TOKEN is required for --from-firestore / --apply');
+
+  const catsRaw = parseCatsRaw(fs.readFileSync(catsPath, 'utf8'));
+  const payload = fromFirestore ? await loadPayloadFromFirestore(token) : await loadPayload(wordsUrl);
+  const proposal = proposeExpansion({
+    catsRaw,
+    payload,
+    mode,
+    targetPerLen,
+    includeLowQuality,
+    minQuality,
+    capPerCategory,
+  });
+
+  if (mode === 'all' && !capPerCategory && proposal.counts.total > 300) {
+    console.error(
+      `WARNING: uncapped broad proposal is ${proposal.counts.total} items (>300). `
+      + 'Apply requires --force-large after owner confirmation.'
+    );
+  }
+
+  const report = {
+    generated_at: new Date().toISOString(),
+    words_source: fromFirestore ? `firestore:${STAGING_PROJECT}` : wordsUrl,
+    cats_from: catsPath,
+    project_if_applied: STAGING_PROJECT,
+    apply: false,
+    ...proposal,
+    sample: proposal.items.slice(0, 40).map((i) => ({
+      word: i.word,
+      action: i.action,
+      target: i.target,
+      categories: i.categories.filter((c) => !/^(starts with|word length|\d+ letters|11 or more)/.test(c)),
+    })),
+  };
+
+  console.log(JSON.stringify({
+    mode: report.mode,
+    targetPerLen: report.targetPerLen,
+    minQuality: report.minQuality,
+    capPerCategory: report.capPerCategory,
+    words_source: report.words_source,
+    counts: report.counts,
+    per_category: report.summary.map((s) => ({
+      target: s.target,
+      source: s.source,
+      already: s.already,
+      candidates: s.candidates,
+      proposed: s.proposed,
+    })),
+    sample: report.sample,
+    note: apply
+      ? 'APPLY requested'
+      : 'Dry-run only. Pass --apply with SEED_TOKEN after owner confirmation to write staging.',
+  }, null, 2));
+
+  if (outPath) {
+    fs.writeFileSync(path.resolve(outPath), JSON.stringify(report, null, 2));
+    console.error(`Wrote proposal to ${path.resolve(outPath)}`);
+  }
+
+  if (!apply) return;
+
+  if (proposal.counts.total > 300 && !hasFlag('--force-large')) {
+    throw new Error(`refusing --apply of ${proposal.counts.total} items without --force-large`);
+  }
+
+  assertStagingOnly(STAGING_PROJECT);
+  if (!proposal.items.length) {
+    console.error('Nothing to write.');
+    return;
+  }
+  const writes = writesForStaging(proposal.items, STAGING_PROJECT, new Date());
+  const n = await commitWrites(token, STAGING_PROJECT, writes);
+  console.error(JSON.stringify({
+    applied: true,
+    project: STAGING_PROJECT,
+    writes: n,
+    create: proposal.counts.create,
+    retag: proposal.counts.retag,
+  }));
+}
+
+module.exports = { loadPayload, loadPayloadFromFirestore, commitWrites };
+
+if (require.main === module) {
+  main().catch((e) => {
+    console.error(e && e.message ? e.message : e);
+    process.exit(1);
+  });
+}
