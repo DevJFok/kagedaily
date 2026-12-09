@@ -1,0 +1,20 @@
+# Dictionary expansion (KH-7)
+
+## Staging trigger `run-expand-dictionary.txt`
+
+| Value | Behavior |
+|---|---|
+| `idle` | No-op |
+| `run 1` | Copy prod→staging (wipes staging-only words), naming cleanup, phase1 expand |
+| `run 2 nocopy` | **No prod copy.** Naming/jaimie ensure + phase2 new-category import |
+
+## Production trigger `run-expand-production.txt`
+
+Lives on the **`production`** branch (prod WIF only trusts `refs/heads/production`).
+
+| Value | Behavior |
+|---|---|
+| `idle` | No-op |
+| `run 1` (or any non-idle) | Replay cleanup + phase1 + phase2 on **production** Firestore (`kagedaily`) using prod WIF. Does **not** touch staging. |
+
+Requires `--i-understand-production` in scripts / workflow. Default game flow remains staging → prod; this prod expand is the ad-hoc catch-up path.
