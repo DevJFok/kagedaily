@@ -35,6 +35,18 @@ Current dummy subject is **Monkey King / 孫悟空** (`id: monkey-king`).
 - To **force today**: set `schedule["YYYY-MM-DD"]` to `"monkey-king"` for the NY date you are testing.
 - To **try a new subject pack**: add another object under `subjects` (or replace this one), drop its six images in `images/`, pin or hash-pick as above.
 
+### Bond item/location association experiment (KH-22, staging only)
+
+Concept pivot: subject = character; each card is an **item or location** associated with that subject (not depictions in different media). Same six Commons photos of James Bond associations, ordered **least → most associated** three ways:
+
+| Pack | Subject id | Method | Play |
+|---|---|---|---|
+| A | `james-bond-a` | Judgment call of association strength | `/portrait/?pack=a` |
+| B | `james-bond-b` | Google Trends Bond-tethered interest (US, 5y) | `/portrait/?pack=b` |
+| C | `james-bond-c` | Commons file pageviews (365d) | `/portrait/?pack=c` |
+
+Catalog: `portrait/bond-item-ladders.json`. Licenses: `portrait/images/bond-items/SOURCES.md`. Comparison write-up: project store `docs/portrait-bond-item-association.md`. **Do not merge to production unless asked.**
+
 ## Scoring
 
 Correct on 1…6 images revealed → 600…100 points. Each correct medium guess → +10 (only for cards that were revealed). Share text includes `media k/n`.
