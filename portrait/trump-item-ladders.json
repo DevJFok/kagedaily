@@ -1,0 +1,77 @@
+{
+  "topic": "Donald Trump",
+  "experiment": "KH-22 item/location association ranking A/B/C (judgment A preferred)",
+  "concept": "Subject is a character; each of six images is an item or location associated with that subject, ordered least→most associated.",
+  "cards": {
+    "atlantic-city": {
+      "src": "images/trump-items/trump-atlantic-city.jpg",
+      "medium": "Boardwalk",
+      "mediumAnswers": [
+        "boardwalk", "atlantic city boardwalk", "board walk", "seaside boardwalk",
+        "promenade", "ocean boardwalk", "pier boardwalk"
+      ],
+      "label": "Atlantic City Boardwalk"
+    },
+    "white-house": {
+      "src": "images/trump-items/trump-white-house.jpg",
+      "medium": "Residence",
+      "mediumAnswers": [
+        "residence", "presidential residence", "executive residence", "white house",
+        "government residence", "official residence", "mansion"
+      ],
+      "label": "White House (Washington, D.C.)"
+    },
+    "mar-a-lago": {
+      "src": "images/trump-items/trump-mar-a-lago.jpg",
+      "medium": "Club",
+      "mediumAnswers": [
+        "club", "private club", "country club", "resort club", "members club",
+        "mar-a-lago", "mar a lago", "florida club", "estate club"
+      ],
+      "label": "Mar-a-Lago (Palm Beach)"
+    },
+    "trump-tower": {
+      "src": "images/trump-items/trump-tower.jpg",
+      "medium": "Skyscraper",
+      "mediumAnswers": [
+        "skyscraper", "tower", "office tower", "high-rise", "skyscraper building",
+        "trump tower", "glass tower", "manhattan tower"
+      ],
+      "label": "Trump Tower (New York)"
+    },
+    "trump-force-one": {
+      "src": "images/trump-items/trump-force-one.jpg",
+      "medium": "Airplane",
+      "mediumAnswers": [
+        "airplane", "plane", "jet", "aircraft", "airliner", "boeing",
+        "private jet", "trump force one", "757", "boeing 757"
+      ],
+      "label": "Trump Force One (Boeing 757)"
+    },
+    "maga-hat": {
+      "src": "images/trump-items/trump-maga-hat.jpg",
+      "medium": "Cap",
+      "mediumAnswers": [
+        "cap", "hat", "baseball cap", "red cap", "red hat", "campaign hat",
+        "maga hat", "make america great again hat", "campaign cap"
+      ],
+      "label": "Make America Great Again hat"
+    }
+  },
+  "orders": {
+    "A": {
+      "method": "Judgment call of association strength with Donald Trump",
+      "order": ["atlantic-city", "white-house", "mar-a-lago", "trump-tower", "trump-force-one", "maga-hat"]
+    },
+    "B": {
+      "method": "Google Trends Trump-tethered search interest (US, today 5-y, ascending mean)",
+      "order": ["atlantic-city", "maga-hat", "mar-a-lago", "trump-force-one", "trump-tower", "white-house"],
+      "notes": "White House and Trump Tower inflate as news/search phrases; MAGA hat co-query sits near the floor with Atlantic City."
+    },
+    "C": {
+      "method": "Wikimedia Commons file pageviews (365d user views ending 2026-12-08, ascending)",
+      "order": ["trump-tower", "atlantic-city", "white-house", "trump-force-one", "maga-hat", "mar-a-lago"],
+      "notes": "Tower file is Dec 2024 upload (low views); Mar-a-Lago file is heavily viewed — measures Commons attention, not association."
+    }
+  }
+}
