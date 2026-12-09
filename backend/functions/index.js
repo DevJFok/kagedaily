@@ -7,7 +7,7 @@ const { withinLimit } = require('./lib/rateLimit');
 const { createRateLimitStore } = require('./lib/rateLimitStore');
 const {
   leaderboardPlayersPath, leaderboardEntryPath, profilePath,
-  formatEntries, normalizeLimit, normalizeView, publicHandle,
+  formatBoard, normalizeLimit, normalizeView, publicHandle,
 } = require('./lib/leaderboardService');
 
 if (!admin.apps.length) admin.initializeApp();
@@ -294,7 +294,7 @@ exports.staircasePopularity = onRequest({ region: 'us-central1', cors: false, ma
 
 // Cross-game daily board for the homepage. Served at /api/leaderboard.
 // Defaults to today's New York game day. ?view=overall|entendre|staircase.
-// Public read (like /api/stats). Rows come from Google and anonymous daily scores.
+// Optional Bearer token: response includes `me` (that player's full-board rank for the sticky row).
 exports.leaderboard = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
   cors(req, res);
   if (req.method === 'OPTIONS') return res.status(204).end();
@@ -303,10 +303,15 @@ exports.leaderboard = onRequest({ region: 'us-central1', cors: false, maxInstanc
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return res.status(400).json({ ok: false, error: 'bad date' });
   const limit = normalizeLimit(req.query.limit);
   const view = normalizeView(req.query.view);
+  const user = await verifiedUser(req);
   try {
     const snap = await admin.firestore().collection(leaderboardPlayersPath(date)).get();
-    const docs = snap.docs.map((d) => d.data() || {});
-    res.set('Cache-Control', 'public, max-age=30, must-revalidate');
+    const docs = snap.docs.map((d) => {
+      const data = d.data() || {};
+      return { ...data, uid: data.uid || d.id };
+    });
+    const board = formatBoard(docs, limit, view, user ? user.uid : null);
+    res.set('Cache-Control', user ? 'private, no-store' : 'public, max-age=30, must-revalidate');
     return res.json({
       ok: true,
       date,
@@ -314,7 +319,8 @@ exports.leaderboard = onRequest({ region: 'us-central1', cors: false, maxInstanc
       view,
       games: ['entendre', 'staircase'],
       metric: view === 'overall' ? 'equal_weight_normalized' : view,
-      entries: formatEntries(docs, limit, view),
+      entries: board.entries,
+      me: board.me,
     });
   } catch (err) {
     console.error('leaderboard read failed', err && err.message);

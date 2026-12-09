@@ -71,6 +71,16 @@
   .board-table tr:last-child td { border-bottom: 0; }
   .board-rank { color: var(--accent-text); width: 2ch; }
   .board-empty { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .board-frame { display: flex; flex-direction: column; max-height: min(42vh, 280px); border: 0.5px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg); }
+  .board-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .board-scroll .board-table { margin: 0; }
+  .board-scroll .board-table thead th { position: sticky; top: 0; background: var(--bg); z-index: 1; padding-top: 8px; padding-left: 10px; padding-right: 10px; }
+  .board-scroll .board-table td { padding-left: 10px; padding-right: 10px; }
+  .board-you { flex: 0 0 auto; border-top: 1px solid var(--accent-text); background: var(--panel); }
+  .board-you .board-table { margin: 0; }
+  .board-you .board-table td { padding: 10px; border-bottom: 0; font-weight: 500; }
+  .board-you .board-you-label { color: var(--accent-text); font-size: 12px; font-weight: 500; }
+  .board-you-empty td { color: var(--muted); font-weight: 400; text-align: left; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .section-title { font-size: 15px; font-weight: 500; margin: 24px 0 10px; }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -332,49 +342,104 @@
       });
     }
 
+    function boardColumns(view) {
+      return view === 'overall'
+        ? ['#', 'Player', 'Ent', 'Str', 'Overall']
+        : ['#', 'Player', 'Score'];
+    }
+
+    function fillScoreCells(row, e, view) {
+      if (view === 'overall') {
+        row.appendChild(td(fmtScore(e.entendre)));
+        row.appendChild(td(fmtScore(e.staircase)));
+        row.appendChild(td(fmtScore(e.overall)));
+      } else {
+        row.appendChild(td(fmtScore(typeof e.score === 'number' ? e.score : e[view])));
+      }
+    }
+
+    function buildBoardTable(view, entries, opts) {
+      opts = opts || {};
+      var table = document.createElement('table');
+      table.className = 'board-table';
+      if (opts.withHead) {
+        var head = document.createElement('thead');
+        var headRow = document.createElement('tr');
+        boardColumns(view).forEach(function (label) { headRow.appendChild(th(label)); });
+        head.appendChild(headRow);
+        table.appendChild(head);
+      }
+      var tbody = document.createElement('tbody');
+      if (opts.emptyMessage) {
+        var emptyRow = document.createElement('tr');
+        emptyRow.className = 'board-you-empty';
+        var emptyCell = document.createElement('td');
+        emptyCell.colSpan = boardColumns(view).length;
+        emptyCell.textContent = opts.emptyMessage;
+        emptyRow.appendChild(emptyCell);
+        tbody.appendChild(emptyRow);
+      } else {
+        (entries || []).forEach(function (e) {
+          var row = document.createElement('tr');
+          if (opts.you) row.className = 'board-you-row';
+          row.appendChild(td(e.rank != null ? String(e.rank) : '—', 'board-rank'));
+          var nameCell = td(e.name || 'Player');
+          if (opts.you) {
+            var you = document.createElement('span');
+            you.className = 'board-you-label';
+            you.textContent = ' · you';
+            nameCell.appendChild(you);
+          }
+          row.appendChild(nameCell);
+          fillScoreCells(row, e, view);
+          tbody.appendChild(row);
+        });
+      }
+      table.appendChild(tbody);
+      return table;
+    }
+
     function renderLeaderboard(payload) {
       var body = document.getElementById('board-body');
       var note = document.getElementById('board-note');
       var view = (payload && payload.view) || boardView;
       var entries = payload && Array.isArray(payload.entries) ? payload.entries : [];
+      var me = payload && payload.me ? payload.me : null;
       var dateLabel = payload && payload.date ? payload.date + ' (NY)' : 'today (NY)';
       if (view === 'entendre') note.textContent = 'Entendre only · ' + dateLabel;
       else if (view === 'staircase') note.textContent = 'Staircase only · ' + dateLabel;
       else note.textContent = 'Equal-weight Overall · ' + dateLabel;
       body.textContent = '';
+
+      var frame = document.createElement('div');
+      frame.className = 'board-frame';
+
+      var scroll = document.createElement('div');
+      scroll.className = 'board-scroll';
       if (!entries.length) {
         var empty = document.createElement('p');
         empty.className = 'board-empty';
+        empty.style.padding = '10px';
         empty.textContent = 'No scores yet today. Finish a daily game to appear here (anonymous players get a random name).';
-        body.appendChild(empty);
-        return;
+        scroll.appendChild(empty);
+      } else {
+        scroll.appendChild(buildBoardTable(view, entries, { withHead: true }));
       }
-      var table = document.createElement('table');
-      table.className = 'board-table';
-      var head = document.createElement('thead');
-      var headRow = document.createElement('tr');
-      var cols = view === 'overall'
-        ? ['#', 'Player', 'Ent', 'Str', 'Overall']
-        : ['#', 'Player', 'Score'];
-      cols.forEach(function (label) { headRow.appendChild(th(label)); });
-      head.appendChild(headRow);
-      table.appendChild(head);
-      var tbody = document.createElement('tbody');
-      entries.forEach(function (e) {
-        var row = document.createElement('tr');
-        row.appendChild(td(String(e.rank), 'board-rank'));
-        row.appendChild(td(e.name || 'Player'));
-        if (view === 'overall') {
-          row.appendChild(td(fmtScore(e.entendre)));
-          row.appendChild(td(fmtScore(e.staircase)));
-          row.appendChild(td(fmtScore(e.overall)));
-        } else {
-          row.appendChild(td(fmtScore(typeof e.score === 'number' ? e.score : e[view])));
-        }
-        tbody.appendChild(row);
-      });
-      table.appendChild(tbody);
-      body.appendChild(table);
+      frame.appendChild(scroll);
+
+      // Sticky personal row: always pinned under the scroll area for Google or anonymous sessions.
+      var youWrap = document.createElement('div');
+      youWrap.className = 'board-you';
+      youWrap.setAttribute('aria-label', 'Your rank');
+      if (me) {
+        youWrap.appendChild(buildBoardTable(view, [me], { you: true }));
+      } else {
+        youWrap.appendChild(buildBoardTable(view, [], {
+          emptyMessage: 'Your rank shows here after you finish today’s game.',
+        }));
+      }
+      frame.appendChild(youWrap);
+      body.appendChild(frame);
     }
 
     function loadLeaderboard() {
@@ -382,14 +447,28 @@
       var url = '/api/leaderboard?date=' + encodeURIComponent(today)
         + '&view=' + encodeURIComponent(boardView) + '&limit=20';
       if (!window.fetch) {
-        renderLeaderboard({ date: today, view: boardView, entries: [] });
+        renderLeaderboard({ date: today, view: boardView, entries: [], me: null });
         return;
       }
-      window.fetch(url)
-        .then(function (r) { return r.json(); })
+
+      // Prefer a Firebase session (Google or anonymous) so the sticky you-row can load.
+      var sessionReady = Promise.resolve(null);
+      try {
+        if (acct && acct.ensurePlayer) sessionReady = acct.ensurePlayer().catch(function () { return acct.session ? acct.session() : null; });
+        else if (acct && acct.session) sessionReady = Promise.resolve(acct.session());
+      } catch (e) { sessionReady = Promise.resolve(null); }
+
+      sessionReady.then(function (user) {
+        var headers = {};
+        var tokenReady = (user && user.getIdToken) ? user.getIdToken().catch(function () { return ''; }) : Promise.resolve('');
+        return tokenReady.then(function (token) {
+          if (token) headers.Authorization = 'Bearer ' + token;
+          return window.fetch(url, { headers: headers });
+        });
+      }).then(function (r) { return r.json(); })
         .then(function (j) {
           if (j && j.ok) renderLeaderboard(j);
-          else renderLeaderboard({ date: today, view: boardView, entries: [] });
+          else renderLeaderboard({ date: today, view: boardView, entries: [], me: null });
         }, function () {
           var body = document.getElementById('board-body');
           body.textContent = '';
@@ -444,6 +523,7 @@
     refresh = function () {
       prevRefresh();
       renderHandleRow();
+      loadLeaderboard();
     };
 
     // Sign-in needs Firebase. If it can't start, the page still works as a guest.

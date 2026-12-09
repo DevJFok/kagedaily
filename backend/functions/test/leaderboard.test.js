@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
-  publicHandle, randomHandle, buildEntry, formatEntries, overallScore, dayMax,
+  publicHandle, randomHandle, buildEntry, formatEntries, formatBoard, overallScore, dayMax,
   normalizeLimit, normalizeView, leaderboardEntryPath, otherGameScorePath, profilePath,
 } = require('../lib/leaderboardService');
 const { submitScore } = require('../lib/scoreService');
@@ -120,4 +120,27 @@ test('guest daily scores without uid do not write a leaderboard entry', async ()
     score: 100, mode: 'daily', request_id: 'g-1',
   }, now);
   assert.equal([...store.docs.keys()].some((k) => k.startsWith('leaderboards/')), false);
+});
+
+test('formatBoard returns me with full-board rank outside the visible limit', () => {
+  const docs = [];
+  for (let i = 0; i < 5; i++) {
+    docs.push({ uid: 'u' + i, name: 'Player' + i + 'x', entendre: 1000 - i * 10, staircase: 10 + i });
+  }
+  docs.push({ uid: 'me', name: 'MeHandle', entendre: 100, staircase: 1 });
+  const board = formatBoard(docs, 3, 'entendre', 'me');
+  assert.equal(board.entries.length, 3);
+  assert.equal(board.me.name, 'MeHandle');
+  assert.equal(board.me.rank, 6);
+  assert.equal(board.me.score, 100);
+  assert.equal(board.me.uid, undefined);
+});
+
+test('formatBoard me is null when uid has no row for that view', () => {
+  const docs = [
+    { uid: 'u1', name: 'OnlyEnt', entendre: 50, staircase: null },
+  ];
+  const board = formatBoard(docs, 10, 'staircase', 'u1');
+  assert.equal(board.me, null);
+  assert.equal(board.entries.length, 0);
 });

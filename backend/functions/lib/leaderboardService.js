@@ -137,36 +137,60 @@ function roundOverall(n) {
   return Math.round(n * 1000) / 1000;
 }
 
-// Public rows for the homepage: no uid. view = overall | entendre | staircase.
-function formatEntries(docs, limit, view) {
-  const v = normalizeView(view);
-  const lim = normalizeLimit(limit);
-  if (v === 'entendre' || v === 'staircase') {
-    const field = v;
-    const sorted = docs.filter((d) => typeof d[field] === 'number')
-      .slice()
-      .sort(compareGame(field))
-      .slice(0, lim);
-    return sorted.map((row, i) => ({
-      rank: i + 1,
-      name: publicHandle(row.name) || 'Player',
-      score: row[field],
-      entendre: typeof row.entendre === 'number' ? row.entendre : null,
-      staircase: typeof row.staircase === 'number' ? row.staircase : null,
-    }));
-  }
-
-  const maxE = dayMax(docs, 'entendre');
-  const maxS = dayMax(docs, 'staircase');
-  const sorted = docs.slice().sort((a, b) => compareOverall(a, b, maxE, maxS)).slice(0, lim);
-  return sorted.map((row, i) => ({
-    rank: i + 1,
+function publicRow(row, view, rank, maxE, maxS) {
+  const base = {
+    rank,
     name: publicHandle(row.name) || 'Player',
     entendre: typeof row.entendre === 'number' ? row.entendre : null,
     staircase: typeof row.staircase === 'number' ? row.staircase : null,
+  };
+  if (view === 'entendre' || view === 'staircase') {
+    return { ...base, score: row[view] };
+  }
+  return {
+    ...base,
     overall: roundOverall(overallScore(row, maxE, maxS)),
     total: typeof row.total === 'number' ? row.total : 0,
-  }));
+  };
+}
+
+// Full ranking for a view (keeps uid for the sticky “you” lookup).
+function rankAll(docs, view) {
+  const v = normalizeView(view);
+  if (v === 'entendre' || v === 'staircase') {
+    const field = v;
+    return docs.filter((d) => typeof d[field] === 'number')
+      .slice()
+      .sort(compareGame(field))
+      .map((row, i) => ({ ...publicRow(row, v, i + 1), uid: row.uid || null }));
+  }
+  const maxE = dayMax(docs, 'entendre');
+  const maxS = dayMax(docs, 'staircase');
+  return docs.slice()
+    .sort((a, b) => compareOverall(a, b, maxE, maxS))
+    .map((row, i) => ({ ...publicRow(row, 'overall', i + 1, maxE, maxS), uid: row.uid || null }));
+}
+
+function stripUid(row) {
+  const { uid, ...rest } = row;
+  return rest;
+}
+
+// Public rows for the homepage. Optional meUid adds `me` (full-board rank, even outside the limit).
+function formatBoard(docs, limit, view, meUid) {
+  const ranked = rankAll(docs, view);
+  const entries = ranked.slice(0, normalizeLimit(limit)).map(stripUid);
+  let me = null;
+  if (meUid) {
+    const found = ranked.find((row) => row.uid === meUid);
+    me = found ? stripUid(found) : null;
+  }
+  return { entries, me };
+}
+
+// Back-compat helper used by older tests.
+function formatEntries(docs, limit, view) {
+  return formatBoard(docs, limit, view, null).entries;
 }
 
 module.exports = {
@@ -192,5 +216,8 @@ module.exports = {
   compareGame,
   normalizeLimit,
   normalizeView,
+  publicRow,
+  rankAll,
+  formatBoard,
   formatEntries,
 };
