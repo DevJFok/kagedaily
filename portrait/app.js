@@ -212,8 +212,8 @@
     var host = $('medium-list');
     host.textContent = '';
     $('bonus-prompt').textContent = count === 1
-      ? 'What medium is this revealed card? (+10 if correct)'
-      : ('Name the medium of each of the ' + count + ' revealed cards (+10 each).');
+      ? 'What type is this revealed card — item or place category? (+10 if correct)'
+      : ('Name the type of each of the ' + count + ' revealed cards — item or place category (+10 each).');
     $('bonus-msg').textContent = '';
 
     for (var i = 1; i <= count; i++) {
@@ -232,7 +232,7 @@
       var fields = document.createElement('div');
       var label = document.createElement('label');
       label.setAttribute('for', 'medium-input-' + i);
-      label.textContent = 'Card ' + i + ' · medium';
+      label.textContent = 'Card ' + i + ' · type';
       var input = document.createElement('input');
       input.id = 'medium-input-' + i;
       input.type = 'text';
@@ -240,8 +240,8 @@
       input.autocomplete = 'off';
       input.autocapitalize = 'sentences';
       input.spellcheck = false;
-      input.placeholder = 'e.g. sculpture, mural…';
-      input.setAttribute('aria-label', 'Medium for card ' + i);
+      input.placeholder = 'e.g. casino, sports car…';
+      input.setAttribute('aria-label', 'Type for card ' + i);
       fields.appendChild(label);
       fields.appendChild(input);
       row.appendChild(fields);
@@ -280,7 +280,7 @@
             : ('Answer: ' + (entry && entry.medium ? entry.medium : '—'));
         }
       }
-      $('bonus-msg').textContent = correct + ' of ' + asked + ' media correct (+'
+      $('bonus-msg').textContent = correct + ' of ' + asked + ' types correct (+'
         + root.PortraitScoring.mediumBonus(correct) + ').';
       $('bonus-msg').classList.toggle('ok', correct > 0);
       setTimeout(function () { finishRound(correct); }, 700);
@@ -313,7 +313,7 @@
     }
     if (btn) {
       btn.setAttribute('aria-expanded', 'false');
-      btn.textContent = 'Show media answers';
+      btn.textContent = 'Show type answers';
     }
   }
 
@@ -360,7 +360,7 @@
     renderResultMediums();
     panel.hidden = false;
     btn.setAttribute('aria-expanded', 'true');
-    btn.textContent = 'Hide media answers';
+    btn.textContent = 'Hide type answers';
   }
 
   function showResults(total) {
@@ -463,6 +463,29 @@
     beginRound('unlimited', subject, '', null);
   }
 
+  // Bond association order comparisons: ?pack=a|b|c (A is also the staged daily).
+  function bondPackFromQuery() {
+    try {
+      var params = new URLSearchParams(root.location.search || '');
+      var pack = String(params.get('pack') || '').toLowerCase();
+      if (pack === 'a' || pack === 'b' || pack === 'c') return pack;
+    } catch (e) { /* ignore */ }
+    return '';
+  }
+
+  function startBondPack(pack) {
+    var id = 'james-bond-' + String(pack || '').toLowerCase();
+    var subject = root.PortraitPuzzles.getById(id);
+    if (!subject) {
+      say('Bond items ' + String(pack).toUpperCase() + ' is not in the puzzle store.');
+      return;
+    }
+    clearProgress();
+    beginRound('unlimited', subject, '', null);
+    var method = subject.ladderMethod || ('pack ' + String(pack).toUpperCase());
+    $('mode-tag').textContent = 'Bond items ' + String(pack).toUpperCase() + ' · ' + method;
+  }
+
   function goHome() {
     refreshHomeStats();
     showScreen('home');
@@ -489,9 +512,21 @@
   $('result-home').onclick = goHome;
   $('again-unlimited').onclick = startUnlimited;
 
+  var bondA = $('play-bond-a');
+  var bondB = $('play-bond-b');
+  var bondC = $('play-bond-c');
+  if (bondA) bondA.onclick = function () { startBondPack('a'); };
+  if (bondB) bondB.onclick = function () { startBondPack('b'); };
+  if (bondC) bondC.onclick = function () { startBondPack('c'); };
+
   root.PortraitPuzzles.load().then(function () {
     $('loading').hidden = true;
     refreshHomeStats();
+    var forced = bondPackFromQuery();
+    if (forced) {
+      startBondPack(forced);
+      return;
+    }
     showScreen('home');
   });
 })(typeof window !== 'undefined' ? window : globalThis);

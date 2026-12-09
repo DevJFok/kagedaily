@@ -109,9 +109,337 @@
           ]
         }
       ]
+    },
+    {
+      "id": "james-bond-a",
+      "name": "James Bond",
+      "aliases": [
+        "james bond",
+        "007",
+        "agent 007",
+        "bond",
+        "james bond 007",
+        "ian fleming bond",
+        "secret agent bond",
+        "bond james bond"
+      ],
+      "reveal": "James Bond — six associated items and places, least to most tied to 007: Casino de Monte-Carlo, SIS Building (Vauxhall Cross), Goldeneye estate, Walther PPK, vodka martini, Aston Martin DB5.",
+      "images": [
+        {
+          "src": "images/bond-items/bond-monte-carlo.jpg",
+          "medium": "Casino",
+          "mediumAnswers": [
+            "casino",
+            "monte carlo casino",
+            "monte-carlo casino",
+            "casino de monte-carlo",
+            "casino building",
+            "gambling house",
+            "casino exterior"
+          ]
+        },
+        {
+          "src": "images/bond-items/bond-sis.jpg",
+          "medium": "Headquarters",
+          "mediumAnswers": [
+            "headquarters",
+            "hq",
+            "intelligence headquarters",
+            "government building",
+            "office building",
+            "mi6 building",
+            "sis building",
+            "spy headquarters",
+            "secret intelligence service building",
+            "vauxhall cross"
+          ]
+        },
+        {
+          "src": "images/bond-items/bond-goldeneye.jpg",
+          "medium": "Estate",
+          "mediumAnswers": [
+            "estate",
+            "villa",
+            "writer's estate",
+            "writers estate",
+            "house",
+            "jamaica estate",
+            "goldeneye estate",
+            "fleming estate",
+            "beach house"
+          ]
+        },
+        {
+          "src": "images/bond-items/bond-walther-ppk.jpg",
+          "medium": "Handgun",
+          "mediumAnswers": [
+            "handgun",
+            "pistol",
+            "gun",
+            "firearm",
+            "semi-automatic pistol",
+            "walther ppk",
+            "ppk",
+            "sidearm"
+          ]
+        },
+        {
+          "src": "images/bond-items/bond-martini.jpg",
+          "medium": "Cocktail",
+          "mediumAnswers": [
+            "cocktail",
+            "drink",
+            "martini",
+            "vodka martini",
+            "mixed drink",
+            "cocktail glass",
+            "beverage"
+          ]
+        },
+        {
+          "src": "images/bond-items/bond-db5.jpg",
+          "medium": "Sports car",
+          "mediumAnswers": [
+            "sports car",
+            "car",
+            "automobile",
+            "grand tourer",
+            "aston martin",
+            "aston martin db5",
+            "db5",
+            "classic car",
+            "coupe"
+          ]
+        }
+      ],
+      "ladderPack": "A",
+      "ladderMethod": "Judgment call of association strength with James Bond"
+    },
+    {
+      "id": "james-bond-b",
+      "name": "James Bond",
+      "aliases": [
+        "james bond",
+        "007",
+        "agent 007",
+        "bond",
+        "james bond 007",
+        "ian fleming bond",
+        "secret agent bond",
+        "bond james bond"
+      ],
+      "reveal": "James Bond — item/location association pack B (Google Trends Bond-tethered search interest (US, today 5-y, ascending mean)). Least→most associated: Casino → Headquarters → Handgun → Cocktail → Estate → Sports car (Casino de Monte-Carlo (Monaco); SIS / MI6 Building, Vauxhall Cross; Walther PPK; Vodka martini; Goldeneye estate (Oracabessa, Jamaica); Aston Martin DB5 (Skyfall film car)).",
+      "images": [
+        {
+          "src": "images/bond-items/bond-monte-carlo.jpg",
+          "medium": "Casino",
+          "mediumAnswers": [
+            "casino",
+            "monte carlo casino",
+            "monte-carlo casino",
+            "casino de monte-carlo",
+            "casino building",
+            "gambling house",
+            "casino exterior"
+          ]
+        },
+        {
+          "src": "images/bond-items/bond-sis.jpg",
+          "medium": "Headquarters",
+          "mediumAnswers": [
+            "headquarters",
+            "hq",
+            "intelligence headquarters",
+            "government building",
+            "office building",
+            "mi6 building",
+            "sis building",
+            "spy headquarters",
+            "secret intelligence service building",
+            "vauxhall cross"
+          ]
+        },
+        {
+          "src": "images/bond-items/bond-walther-ppk.jpg",
+          "medium": "Handgun",
+          "mediumAnswers": [
+            "handgun",
+            "pistol",
+            "gun",
+            "firearm",
+            "semi-automatic pistol",
+            "walther ppk",
+            "ppk",
+            "sidearm"
+          ]
+        },
+        {
+          "src": "images/bond-items/bond-martini.jpg",
+          "medium": "Cocktail",
+          "mediumAnswers": [
+            "cocktail",
+            "drink",
+            "martini",
+            "vodka martini",
+            "mixed drink",
+            "cocktail glass",
+            "beverage"
+          ]
+        },
+        {
+          "src": "images/bond-items/bond-goldeneye.jpg",
+          "medium": "Estate",
+          "mediumAnswers": [
+            "estate",
+            "villa",
+            "writer's estate",
+            "writers estate",
+            "house",
+            "jamaica estate",
+            "goldeneye estate",
+            "fleming estate",
+            "beach house"
+          ]
+        },
+        {
+          "src": "images/bond-items/bond-db5.jpg",
+          "medium": "Sports car",
+          "mediumAnswers": [
+            "sports car",
+            "car",
+            "automobile",
+            "grand tourer",
+            "aston martin",
+            "aston martin db5",
+            "db5",
+            "classic car",
+            "coupe"
+          ]
+        }
+      ],
+      "ladderPack": "B",
+      "ladderMethod": "Google Trends Bond-tethered search interest (US, today 5-y, ascending mean)"
+    },
+    {
+      "id": "james-bond-c",
+      "name": "James Bond",
+      "aliases": [
+        "james bond",
+        "007",
+        "agent 007",
+        "bond",
+        "james bond 007",
+        "ian fleming bond",
+        "secret agent bond",
+        "bond james bond"
+      ],
+      "reveal": "James Bond — item/location association pack C (Wikimedia Commons file pageviews (365d user views, ascending)). Least→most associated: Cocktail → Headquarters → Casino → Estate → Sports car → Handgun (Vodka martini; SIS / MI6 Building, Vauxhall Cross; Casino de Monte-Carlo (Monaco); Goldeneye estate (Oracabessa, Jamaica); Aston Martin DB5 (Skyfall film car); Walther PPK).",
+      "images": [
+        {
+          "src": "images/bond-items/bond-martini.jpg",
+          "medium": "Cocktail",
+          "mediumAnswers": [
+            "cocktail",
+            "drink",
+            "martini",
+            "vodka martini",
+            "mixed drink",
+            "cocktail glass",
+            "beverage"
+          ]
+        },
+        {
+          "src": "images/bond-items/bond-sis.jpg",
+          "medium": "Headquarters",
+          "mediumAnswers": [
+            "headquarters",
+            "hq",
+            "intelligence headquarters",
+            "government building",
+            "office building",
+            "mi6 building",
+            "sis building",
+            "spy headquarters",
+            "secret intelligence service building",
+            "vauxhall cross"
+          ]
+        },
+        {
+          "src": "images/bond-items/bond-monte-carlo.jpg",
+          "medium": "Casino",
+          "mediumAnswers": [
+            "casino",
+            "monte carlo casino",
+            "monte-carlo casino",
+            "casino de monte-carlo",
+            "casino building",
+            "gambling house",
+            "casino exterior"
+          ]
+        },
+        {
+          "src": "images/bond-items/bond-goldeneye.jpg",
+          "medium": "Estate",
+          "mediumAnswers": [
+            "estate",
+            "villa",
+            "writer's estate",
+            "writers estate",
+            "house",
+            "jamaica estate",
+            "goldeneye estate",
+            "fleming estate",
+            "beach house"
+          ]
+        },
+        {
+          "src": "images/bond-items/bond-db5.jpg",
+          "medium": "Sports car",
+          "mediumAnswers": [
+            "sports car",
+            "car",
+            "automobile",
+            "grand tourer",
+            "aston martin",
+            "aston martin db5",
+            "db5",
+            "classic car",
+            "coupe"
+          ]
+        },
+        {
+          "src": "images/bond-items/bond-walther-ppk.jpg",
+          "medium": "Handgun",
+          "mediumAnswers": [
+            "handgun",
+            "pistol",
+            "gun",
+            "firearm",
+            "semi-automatic pistol",
+            "walther ppk",
+            "ppk",
+            "sidearm"
+          ]
+        }
+      ],
+      "ladderPack": "C",
+      "ladderMethod": "Wikimedia Commons file pageviews (365d user views, ascending)"
     }
   ],
   "schedule": {
-    "2026-12-09": "monkey-king"
+    "2026-12-09": "james-bond-a",
+    "2026-12-10": "james-bond-a",
+    "2026-12-11": "james-bond-a",
+    "2026-12-12": "james-bond-a",
+    "2026-12-13": "james-bond-a",
+    "2026-12-14": "james-bond-a",
+    "2026-12-15": "james-bond-a",
+    "2026-12-16": "james-bond-a",
+    "2026-12-17": "james-bond-a",
+    "2026-12-18": "james-bond-a",
+    "2026-12-19": "james-bond-a",
+    "2026-12-20": "james-bond-a",
+    "2026-12-21": "james-bond-a",
+    "2026-12-22": "james-bond-a"
   }
 }

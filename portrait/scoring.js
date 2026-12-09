@@ -1,5 +1,5 @@
 /* Portrait scoring: fewer images seen before a correct guess → higher score.
- * 1 image → 600 … 6 images → 100. Each correct medium guess is +10. */
+ * 1 image → 600 … 6 images → 100. Each correct type guess is +10. */
 (function (root) {
   'use strict';
 
@@ -43,7 +43,7 @@
     var mediumCorrect = typeof opts.mediumCorrect === 'number' ? opts.mediumCorrect : 0;
     var mediumAsked = typeof opts.mediumAsked === 'number' ? opts.mediumAsked : shown;
     var mediumBit = mediumAsked > 0
-      ? (' · media ' + mediumCorrect + '/' + mediumAsked)
+      ? (' · types ' + mediumCorrect + '/' + mediumAsked)
       : '';
     var url = opts.url || 'https://kagedaily.com/portrait/';
     var lines = [
