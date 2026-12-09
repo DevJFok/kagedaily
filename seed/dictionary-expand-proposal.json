@@ -1,0 +1,1297 @@
+{
+  "generated_at": "2026-12-09T01:43:10.858Z",
+  "words_url": "https://staging.kagedaily.com/api/words",
+  "cats_from": "/agent/repos/kagedaily/entendre/words.js",
+  "project_if_applied": "swift-implement-516522-s8",
+  "apply": false,
+  "mode": "thin",
+  "targetPerLen": 8,
+  "counts": {
+    "create": 39,
+    "retag": 5,
+    "total": 44
+  },
+  "summary": [
+    {
+      "source": "animal",
+      "target": "animal",
+      "already": 513,
+      "candidates": 2033,
+      "proposed": 0,
+      "haveByLen": {
+        "3": 24,
+        "4": 69,
+        "5": 89,
+        "6": 100,
+        "7": 92,
+        "8": 63,
+        "9": 41,
+        "10": 18,
+        "11": 10,
+        "12": 5
+      }
+    },
+    {
+      "source": "bird",
+      "target": "bird",
+      "already": 202,
+      "candidates": 414,
+      "proposed": 3,
+      "haveByLen": {
+        "3": 5,
+        "4": 20,
+        "5": 31,
+        "6": 38,
+        "7": 39,
+        "8": 29,
+        "9": 20,
+        "10": 9,
+        "11": 8,
+        "12": 3
+      }
+    },
+    {
+      "source": "car",
+      "target": "car",
+      "already": 85,
+      "candidates": 40,
+      "proposed": 8,
+      "haveByLen": {
+        "3": 2,
+        "4": 8,
+        "5": 17,
+        "6": 14,
+        "7": 19,
+        "8": 14,
+        "9": 6,
+        "10": 3,
+        "11": 1,
+        "12": 1
+      }
+    },
+    {
+      "source": "color",
+      "target": "color",
+      "already": 274,
+      "candidates": 142,
+      "proposed": 3,
+      "haveByLen": {
+        "3": 5,
+        "4": 33,
+        "5": 61,
+        "6": 55,
+        "7": 42,
+        "8": 41,
+        "9": 22,
+        "10": 10,
+        "11": 4,
+        "12": 1
+      }
+    },
+    {
+      "source": "flower",
+      "target": "flower",
+      "already": 192,
+      "candidates": 100,
+      "proposed": 2,
+      "haveByLen": {
+        "4": 6,
+        "5": 25,
+        "6": 23,
+        "7": 29,
+        "8": 38,
+        "9": 31,
+        "10": 25,
+        "11": 6,
+        "12": 6
+      }
+    },
+    {
+      "source": "food",
+      "target": "food",
+      "already": 679,
+      "candidates": 1229,
+      "proposed": 0,
+      "haveByLen": {
+        "3": 16,
+        "4": 64,
+        "5": 108,
+        "6": 129,
+        "7": 129,
+        "8": 103,
+        "9": 50,
+        "10": 47,
+        "11": 19,
+        "12": 11
+      }
+    },
+    {
+      "source": "fruit",
+      "target": "fruit",
+      "already": 148,
+      "candidates": 207,
+      "proposed": 7,
+      "haveByLen": {
+        "3": 1,
+        "4": 9,
+        "5": 17,
+        "6": 20,
+        "7": 19,
+        "8": 17,
+        "9": 18,
+        "10": 23,
+        "11": 13,
+        "12": 8
+      }
+    },
+    {
+      "source": "furniture",
+      "target": "furniture",
+      "already": 86,
+      "candidates": 61,
+      "proposed": 7,
+      "haveByLen": {
+        "3": 2,
+        "4": 6,
+        "5": 16,
+        "6": 15,
+        "7": 18,
+        "8": 13,
+        "9": 8,
+        "10": 7,
+        "12": 1
+      }
+    },
+    {
+      "source": "tool",
+      "target": "tool",
+      "already": 147,
+      "candidates": 131,
+      "proposed": 4,
+      "haveByLen": {
+        "3": 5,
+        "4": 11,
+        "5": 29,
+        "6": 39,
+        "7": 31,
+        "8": 9,
+        "9": 11,
+        "10": 7,
+        "11": 5
+      }
+    },
+    {
+      "source": "tree",
+      "target": "tree",
+      "already": 489,
+      "candidates": 46,
+      "proposed": 0,
+      "haveByLen": {
+        "3": 8,
+        "4": 33,
+        "5": 74,
+        "6": 98,
+        "7": 83,
+        "8": 71,
+        "9": 67,
+        "10": 40,
+        "11": 12,
+        "12": 3
+      }
+    },
+    {
+      "source": "vegetable",
+      "target": "vegetable",
+      "already": 107,
+      "candidates": 64,
+      "proposed": 4,
+      "haveByLen": {
+        "3": 4,
+        "4": 10,
+        "5": 10,
+        "6": 24,
+        "7": 23,
+        "8": 18,
+        "9": 10,
+        "10": 5,
+        "11": 2,
+        "12": 1
+      }
+    },
+    {
+      "source": "plant",
+      "target": "plants",
+      "already": 714,
+      "candidates": 1276,
+      "proposed": 0,
+      "haveByLen": {
+        "3": 13,
+        "4": 50,
+        "5": 98,
+        "6": 137,
+        "7": 125,
+        "8": 110,
+        "9": 97,
+        "10": 60,
+        "11": 18,
+        "12": 4
+      }
+    },
+    {
+      "source": "musical instrument",
+      "target": "instrument",
+      "already": 145,
+      "candidates": 77,
+      "proposed": 2,
+      "haveByLen": {
+        "3": 3,
+        "4": 17,
+        "5": 26,
+        "6": 14,
+        "7": 25,
+        "8": 23,
+        "9": 19,
+        "10": 14,
+        "11": 3,
+        "12": 1
+      }
+    },
+    {
+      "source": "job",
+      "target": "occupation",
+      "already": 456,
+      "candidates": 173,
+      "proposed": 5,
+      "haveByLen": {
+        "3": 1,
+        "4": 7,
+        "5": 28,
+        "6": 64,
+        "7": 56,
+        "8": 55,
+        "9": 74,
+        "10": 67,
+        "11": 42,
+        "12": 33
+      }
+    }
+  ],
+  "items": [
+    {
+      "word": "adz",
+      "target": "tool",
+      "source": "tool",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "starts with a",
+        "starts with letter",
+        "tool",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "ambulance",
+      "target": "car",
+      "source": "car",
+      "action": "create",
+      "categories": [
+        "9 letters",
+        "car",
+        "starts with a",
+        "starts with letter",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "ani",
+      "target": "bird",
+      "source": "bird",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "animal",
+        "bird",
+        "starts with a",
+        "starts with letter",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "auk",
+      "target": "bird",
+      "source": "bird",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "animal",
+        "bird",
+        "starts with a",
+        "starts with letter",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "automobile",
+      "target": "car",
+      "source": "car",
+      "action": "create",
+      "categories": [
+        "10 letters",
+        "car",
+        "starts with a",
+        "starts with letter",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "bar",
+      "target": "furniture",
+      "source": "furniture",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "furniture",
+        "starts with b",
+        "starts with letter",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "bit",
+      "target": "tool",
+      "source": "tool",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "starts with b",
+        "starts with letter",
+        "tool",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "biz",
+      "target": "occupation",
+      "source": "job",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "occupation",
+        "starts with b",
+        "starts with letter",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "box",
+      "target": "furniture",
+      "source": "furniture",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "furniture",
+        "starts with b",
+        "starts with letter",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "bur",
+      "target": "tool",
+      "source": "tool",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "starts with b",
+        "starts with letter",
+        "tool",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "bus",
+      "target": "car",
+      "source": "car",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "car",
+        "starts with b",
+        "starts with letter",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "butterbean",
+      "target": "vegetable",
+      "source": "vegetable",
+      "action": "create",
+      "categories": [
+        "10 letters",
+        "food",
+        "starts with b",
+        "starts with letter",
+        "vegetable",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "cab",
+      "target": "car",
+      "source": "car",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "car",
+        "starts with c",
+        "starts with letter",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "car",
+      "target": "car",
+      "source": "car",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "car",
+        "starts with c",
+        "starts with letter",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "chiffonier",
+      "target": "furniture",
+      "source": "furniture",
+      "action": "create",
+      "categories": [
+        "10 letters",
+        "furniture",
+        "starts with c",
+        "starts with letter",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "clawhammer",
+      "target": "tool",
+      "source": "tool",
+      "action": "create",
+      "categories": [
+        "10 letters",
+        "starts with c",
+        "starts with letter",
+        "tool",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "cob",
+      "target": "bird,fruit",
+      "source": "bird,fruit",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "animal",
+        "bird",
+        "food",
+        "fruit",
+        "starts with c",
+        "starts with letter",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "cos",
+      "target": "vegetable",
+      "source": "vegetable",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "food",
+        "starts with c",
+        "starts with letter",
+        "vegetable",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "cot",
+      "target": "furniture",
+      "source": "furniture",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "furniture",
+        "starts with c",
+        "starts with letter",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "disa",
+      "target": "flower",
+      "source": "flower",
+      "action": "create",
+      "categories": [
+        "4 letters",
+        "flower",
+        "plants",
+        "starts with d",
+        "starts with letter",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "dun",
+      "target": "color",
+      "source": "color",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "color",
+        "starts with d",
+        "starts with letter",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "dye",
+      "target": "color",
+      "source": "color",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "color",
+        "starts with d",
+        "starts with letter",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "ear",
+      "target": "fruit",
+      "source": "fruit",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "food",
+        "fruit",
+        "starts with e",
+        "starts with letter",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "fifo",
+      "target": "occupation",
+      "source": "job",
+      "action": "create",
+      "categories": [
+        "4 letters",
+        "occupation",
+        "starts with f",
+        "starts with letter",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "file",
+      "target": "furniture",
+      "source": "furniture",
+      "action": "retag",
+      "categories": [
+        "4 letters",
+        "furniture",
+        "starts with f",
+        "starts with letter",
+        "tool",
+        "word length"
+      ],
+      "previous": [
+        "4 letters",
+        "starts with f",
+        "starts with letter",
+        "tool",
+        "word length"
+      ]
+    },
+    {
+      "word": "gig",
+      "target": "occupation",
+      "source": "job",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "occupation",
+        "starts with g",
+        "starts with letter",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "hatchback",
+      "target": "car",
+      "source": "car",
+      "action": "create",
+      "categories": [
+        "9 letters",
+        "car",
+        "starts with h",
+        "starts with letter",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "hip",
+      "target": "fruit",
+      "source": "fruit",
+      "action": "retag",
+      "categories": [
+        "3 letters",
+        "food",
+        "fruit",
+        "slang",
+        "starts with h",
+        "starts with letter",
+        "word length"
+      ],
+      "previous": [
+        "slang"
+      ]
+    },
+    {
+      "word": "jak",
+      "target": "fruit",
+      "source": "fruit",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "food",
+        "fruit",
+        "starts with j",
+        "starts with letter",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "job",
+      "target": "occupation",
+      "source": "job",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "occupation",
+        "starts with j",
+        "starts with letter",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "key",
+      "target": "fruit",
+      "source": "fruit",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "food",
+        "fruit",
+        "starts with k",
+        "starts with letter",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "lamp",
+      "target": "furniture",
+      "source": "furniture",
+      "action": "create",
+      "categories": [
+        "4 letters",
+        "furniture",
+        "starts with l",
+        "starts with letter",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "law",
+      "target": "occupation",
+      "source": "job",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "occupation",
+        "starts with l",
+        "starts with letter",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "mum",
+      "target": "flower",
+      "source": "flower",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "flower",
+        "plants",
+        "starts with letter",
+        "starts with m",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "nut",
+      "target": "fruit",
+      "source": "fruit",
+      "action": "retag",
+      "categories": [
+        "3 letters",
+        "food",
+        "fruit",
+        "plants",
+        "slang",
+        "starts with letter",
+        "starts with n",
+        "word length"
+      ],
+      "previous": [
+        "3 letters",
+        "food",
+        "plants",
+        "slang",
+        "starts with letter",
+        "starts with n",
+        "word length"
+      ]
+    },
+    {
+      "word": "oil",
+      "target": "color",
+      "source": "color",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "color",
+        "starts with letter",
+        "starts with o",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "pea",
+      "target": "fruit",
+      "source": "fruit",
+      "action": "retag",
+      "categories": [
+        "3 letters",
+        "food",
+        "fruit",
+        "plants",
+        "starts with letter",
+        "starts with p",
+        "vegetable",
+        "word length"
+      ],
+      "previous": [
+        "3 letters",
+        "food",
+        "plants",
+        "starts with letter",
+        "starts with p",
+        "vegetable",
+        "word length"
+      ]
+    },
+    {
+      "word": "pew",
+      "target": "furniture",
+      "source": "furniture",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "furniture",
+        "starts with letter",
+        "starts with p",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "sax",
+      "target": "instrument",
+      "source": "musical instrument",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "entertainment",
+        "instrument",
+        "starts with letter",
+        "starts with s",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "soy",
+      "target": "vegetable",
+      "source": "vegetable",
+      "action": "retag",
+      "categories": [
+        "3 letters",
+        "food",
+        "starts with letter",
+        "starts with s",
+        "vegetable",
+        "word length"
+      ],
+      "previous": [
+        "3 letters",
+        "food",
+        "starts with letter",
+        "starts with s",
+        "word length"
+      ]
+    },
+    {
+      "word": "subcompact",
+      "target": "car",
+      "source": "car",
+      "action": "create",
+      "categories": [
+        "10 letters",
+        "car",
+        "starts with letter",
+        "starts with s",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "suv",
+      "target": "car",
+      "source": "car",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "car",
+        "starts with letter",
+        "starts with s",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "uke",
+      "target": "instrument",
+      "source": "musical instrument",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "entertainment",
+        "instrument",
+        "starts with letter",
+        "starts with u",
+        "word length"
+      ],
+      "previous": []
+    },
+    {
+      "word": "veg",
+      "target": "vegetable",
+      "source": "vegetable",
+      "action": "create",
+      "categories": [
+        "3 letters",
+        "food",
+        "starts with letter",
+        "starts with v",
+        "vegetable",
+        "word length"
+      ],
+      "previous": []
+    }
+  ],
+  "sample": [
+    {
+      "word": "adz",
+      "action": "create",
+      "target": "tool",
+      "categories": [
+        "tool"
+      ]
+    },
+    {
+      "word": "ambulance",
+      "action": "create",
+      "target": "car",
+      "categories": [
+        "car"
+      ]
+    },
+    {
+      "word": "ani",
+      "action": "create",
+      "target": "bird",
+      "categories": [
+        "animal",
+        "bird"
+      ]
+    },
+    {
+      "word": "auk",
+      "action": "create",
+      "target": "bird",
+      "categories": [
+        "animal",
+        "bird"
+      ]
+    },
+    {
+      "word": "automobile",
+      "action": "create",
+      "target": "car",
+      "categories": [
+        "car"
+      ]
+    },
+    {
+      "word": "bar",
+      "action": "create",
+      "target": "furniture",
+      "categories": [
+        "furniture"
+      ]
+    },
+    {
+      "word": "bit",
+      "action": "create",
+      "target": "tool",
+      "categories": [
+        "tool"
+      ]
+    },
+    {
+      "word": "biz",
+      "action": "create",
+      "target": "occupation",
+      "categories": [
+        "occupation"
+      ]
+    },
+    {
+      "word": "box",
+      "action": "create",
+      "target": "furniture",
+      "categories": [
+        "furniture"
+      ]
+    },
+    {
+      "word": "bur",
+      "action": "create",
+      "target": "tool",
+      "categories": [
+        "tool"
+      ]
+    },
+    {
+      "word": "bus",
+      "action": "create",
+      "target": "car",
+      "categories": [
+        "car"
+      ]
+    },
+    {
+      "word": "butterbean",
+      "action": "create",
+      "target": "vegetable",
+      "categories": [
+        "food",
+        "vegetable"
+      ]
+    },
+    {
+      "word": "cab",
+      "action": "create",
+      "target": "car",
+      "categories": [
+        "car"
+      ]
+    },
+    {
+      "word": "car",
+      "action": "create",
+      "target": "car",
+      "categories": [
+        "car"
+      ]
+    },
+    {
+      "word": "chiffonier",
+      "action": "create",
+      "target": "furniture",
+      "categories": [
+        "furniture"
+      ]
+    },
+    {
+      "word": "clawhammer",
+      "action": "create",
+      "target": "tool",
+      "categories": [
+        "tool"
+      ]
+    },
+    {
+      "word": "cob",
+      "action": "create",
+      "target": "bird,fruit",
+      "categories": [
+        "animal",
+        "bird",
+        "food",
+        "fruit"
+      ]
+    },
+    {
+      "word": "cos",
+      "action": "create",
+      "target": "vegetable",
+      "categories": [
+        "food",
+        "vegetable"
+      ]
+    },
+    {
+      "word": "cot",
+      "action": "create",
+      "target": "furniture",
+      "categories": [
+        "furniture"
+      ]
+    },
+    {
+      "word": "disa",
+      "action": "create",
+      "target": "flower",
+      "categories": [
+        "flower",
+        "plants"
+      ]
+    },
+    {
+      "word": "dun",
+      "action": "create",
+      "target": "color",
+      "categories": [
+        "color"
+      ]
+    },
+    {
+      "word": "dye",
+      "action": "create",
+      "target": "color",
+      "categories": [
+        "color"
+      ]
+    },
+    {
+      "word": "ear",
+      "action": "create",
+      "target": "fruit",
+      "categories": [
+        "food",
+        "fruit"
+      ]
+    },
+    {
+      "word": "fifo",
+      "action": "create",
+      "target": "occupation",
+      "categories": [
+        "occupation"
+      ]
+    },
+    {
+      "word": "file",
+      "action": "retag",
+      "target": "furniture",
+      "categories": [
+        "furniture",
+        "tool"
+      ]
+    },
+    {
+      "word": "gig",
+      "action": "create",
+      "target": "occupation",
+      "categories": [
+        "occupation"
+      ]
+    },
+    {
+      "word": "hatchback",
+      "action": "create",
+      "target": "car",
+      "categories": [
+        "car"
+      ]
+    },
+    {
+      "word": "hip",
+      "action": "retag",
+      "target": "fruit",
+      "categories": [
+        "food",
+        "fruit",
+        "slang"
+      ]
+    },
+    {
+      "word": "jak",
+      "action": "create",
+      "target": "fruit",
+      "categories": [
+        "food",
+        "fruit"
+      ]
+    },
+    {
+      "word": "job",
+      "action": "create",
+      "target": "occupation",
+      "categories": [
+        "occupation"
+      ]
+    },
+    {
+      "word": "key",
+      "action": "create",
+      "target": "fruit",
+      "categories": [
+        "food",
+        "fruit"
+      ]
+    },
+    {
+      "word": "lamp",
+      "action": "create",
+      "target": "furniture",
+      "categories": [
+        "furniture"
+      ]
+    },
+    {
+      "word": "law",
+      "action": "create",
+      "target": "occupation",
+      "categories": [
+        "occupation"
+      ]
+    },
+    {
+      "word": "mum",
+      "action": "create",
+      "target": "flower",
+      "categories": [
+        "flower",
+        "plants"
+      ]
+    },
+    {
+      "word": "nut",
+      "action": "retag",
+      "target": "fruit",
+      "categories": [
+        "food",
+        "fruit",
+        "plants",
+        "slang"
+      ]
+    },
+    {
+      "word": "oil",
+      "action": "create",
+      "target": "color",
+      "categories": [
+        "color"
+      ]
+    },
+    {
+      "word": "pea",
+      "action": "retag",
+      "target": "fruit",
+      "categories": [
+        "food",
+        "fruit",
+        "plants",
+        "vegetable"
+      ]
+    },
+    {
+      "word": "pew",
+      "action": "create",
+      "target": "furniture",
+      "categories": [
+        "furniture"
+      ]
+    },
+    {
+      "word": "sax",
+      "action": "create",
+      "target": "instrument",
+      "categories": [
+        "entertainment",
+        "instrument"
+      ]
+    },
+    {
+      "word": "soy",
+      "action": "retag",
+      "target": "vegetable",
+      "categories": [
+        "food",
+        "vegetable"
+      ]
+    }
+  ]
+}
