@@ -115,6 +115,8 @@
     // Stop Safari from scrolling the focused field to the top of the layout viewport.
     input.scrollIntoView = function () { pinScroll(); };
     input.addEventListener('focus', function () {
+      // Hide Play again while typing so it does not compete with the dock/keyboard.
+      document.body.classList.add('input-focused');
       pinScroll();
       syncViewport();
       root.requestAnimationFrame(function () { pinScroll(); syncViewport(); });
@@ -122,6 +124,7 @@
       setTimeout(function () { pinScroll(); syncViewport(); }, 300);
     });
     input.addEventListener('blur', function () {
+      document.body.classList.remove('input-focused');
       setTimeout(function () { pinScroll(); syncViewport(); }, 50);
     });
   }
