@@ -46,6 +46,7 @@
   .play:hover, .play:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
   .banner-status { display: inline-block; margin: 0 0 10px; font-size: 12px; color: var(--done); font-weight: 500; }
   .banner-status[hidden] { display: none; }
+  .banner-logo { display: block; width: 72px; height: 72px; border-radius: 14px; object-fit: cover; margin: 0 0 12px; background: rgba(0, 0, 0, 0.18); }
   .timer { font-size: 14px; color: var(--cream); margin: 12px 0 0; }
   .timer strong { font-weight: 500; font-variant-numeric: tabular-nums; }
   .streak { margin: 16px 0 0; padding: 14px; border-radius: 12px; background: var(--panel); border: 0.5px solid var(--line); }
@@ -69,7 +70,7 @@
   a.tile.live:hover, a.tile.live:focus-visible { border-color: var(--accent-text); color: #fff; outline: none; }
   a.tile.live strong { display: block; font-size: 15px; font-weight: 500; margin-bottom: 0; }
   a.tile.live span { display: block; font-size: 12px; color: var(--muted); }
-  a.tile.live .tile-mark { display: block; width: 40px; height: 40px; margin: 0 auto 6px; border-radius: 10px; border: 1px dashed rgba(248, 236, 216, 0.35); background: rgba(0, 0, 0, 0.18); }
+  a.tile.live .tile-logo { display: block; width: 56px; height: 56px; margin: 0 auto 6px; border-radius: 12px; object-fit: cover; background: rgba(0, 0, 0, 0.18); }
   a.tile.live .tile-done { font-size: 11px; color: var(--done); }
   .foot { margin-top: 32px; font-size: 13px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
   .foot a:hover, .foot a:focus-visible { color: var(--cream); }
@@ -117,6 +118,7 @@
     <section class="banner theme-entendre" id="today-box" aria-labelledby="today-title">
       <p class="kicker" id="today-kicker">Today's puzzle</p>
       <p class="banner-status" id="today-status" hidden>Finished today</p>
+      <img class="banner-logo" id="today-logo" src="assets/entendre-logo.png" width="72" height="72" alt="">
       <h1 class="name" id="today-title">Entendre</h1>
       <p class="desc" id="today-desc">Two categories. Two minutes. Words that fit both score the most.</p>
       <a class="play" id="today-play" href="entendre/">Play today</a>
@@ -133,7 +135,7 @@
 
     <h2 class="section-title" id="more-title">More games</h2>
     <div class="grid" id="games-grid" aria-label="More games">
-      <!-- Filled by renderGameBoxes(): unfinished bubble up; finished drop below. Logo assets held until pick. -->
+      <!-- Filled by renderGameBoxes(): unfinished bubble up; finished drop below. -->
     </div>
   </main>
 
@@ -164,6 +166,7 @@
         tileBlurb: 'Double meanings',
         href: 'entendre/',
         theme: 'theme-entendre',
+        logo: 'assets/entendre-logo.png',
         playedKey: PLAYED_KEY
       },
       {
@@ -173,6 +176,7 @@
         tileBlurb: 'Daily climb',
         href: 'staircase/',
         theme: 'theme-staircase',
+        logo: 'assets/staircase-logo.png',
         playedKey: STAIRCASE_PLAYED_KEY
       }
     ];
@@ -247,6 +251,9 @@
       box.className = 'banner ' + featured.theme + (finished ? ' done' : '');
       document.getElementById('today-kicker').textContent = finished ? 'Finished today' : "Today's puzzle";
       status.hidden = !finished;
+      var logo = document.getElementById('today-logo');
+      logo.src = featured.logo;
+      logo.alt = '';
       document.getElementById('today-title').textContent = featured.name;
       document.getElementById('today-desc').textContent = featured.blurb;
       var play = document.getElementById('today-play');
@@ -260,10 +267,12 @@
         var a = document.createElement('a');
         a.className = 'tile live ' + g.theme + (done ? ' done' : '');
         a.href = g.href;
-        // Logo placeholder until the user picks from the 6 concept options.
-        var mark = document.createElement('span');
-        mark.className = 'tile-mark';
-        mark.setAttribute('aria-hidden', 'true');
+        var mark = document.createElement('img');
+        mark.className = 'tile-logo';
+        mark.src = g.logo;
+        mark.width = 56;
+        mark.height = 56;
+        mark.alt = '';
         a.appendChild(mark);
         var strong = document.createElement('strong');
         strong.textContent = g.name;
