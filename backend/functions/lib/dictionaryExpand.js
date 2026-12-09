@@ -24,6 +24,63 @@ const SOURCE_MAP = [
   { source: 'job', target: 'occupation', ancestors: [] },
 ];
 
+// KH-7 phase 2: create/import remaining review-list categories into staging (no prod copy).
+// Food children dual-tag parent `food`; animal children dual-tag `animal` (same pattern as bird⊂animal).
+// `season` maps into existing `time of year` instead of creating a duplicate category.
+const PHASE2_FOOD_CHILDREN = ['bread', 'candy', 'dessert', 'cheese'];
+const PHASE2_ANIMAL_CHILDREN = ['dog', 'reptile', 'mammal'];
+const PHASE2_TOP_LEVEL = [
+  'aircraft', 'board game', 'boat', 'body part', 'city', 'clothing', 'cooking', 'country',
+  'dance', 'drink', 'fabric', 'fish', 'gem', 'hat', 'herb', 'insect', 'kitchen utensil',
+  'metal', 'mountain', 'nut', 'planet', 'river', 'shape', 'ship', 'shoe', 'spice', 'sport',
+  'vehicle', 'weapon', 'weather',
+];
+
+const PHASE2_SOURCE_MAP = [
+  ...PHASE2_FOOD_CHILDREN.map((c) => ({ source: c, target: c, ancestors: ['food'] })),
+  ...PHASE2_ANIMAL_CHILDREN.map((c) => ({ source: c, target: c, ancestors: ['animal'] })),
+  { source: 'season', target: 'time of year', ancestors: [] },
+  ...PHASE2_TOP_LEVEL.map((c) => ({ source: c, target: c, ancestors: [] })),
+];
+
+function categoryDocFor(target, parent) {
+  const name = norm(target);
+  if (!name) throw new Error('empty category name');
+  if (parent) {
+    return {
+      name,
+      path: [norm(parent), name, ''],
+      level: 2,
+      parent: norm(parent),
+      word_count: 0,
+      status: 'live',
+    };
+  }
+  return {
+    name,
+    path: [name, '', ''],
+    level: 1,
+    parent: null,
+    word_count: 0,
+    status: 'live',
+  };
+}
+
+// Category docs to upsert for phase 2 (excludes time of year — already live; no `season` doc).
+function phase2CategoryDocs() {
+  const docs = [];
+  for (const c of PHASE2_FOOD_CHILDREN) docs.push(categoryDocFor(c, 'food'));
+  for (const c of PHASE2_ANIMAL_CHILDREN) docs.push(categoryDocFor(c, 'animal'));
+  for (const c of PHASE2_TOP_LEVEL) docs.push(categoryDocFor(c, null));
+  return docs;
+}
+
+function sourceMapFor(name) {
+  if (!name || name === 'phase1' || name === 'default') return SOURCE_MAP;
+  if (name === 'phase2') return PHASE2_SOURCE_MAP;
+  throw new Error(`unknown source map: ${name}`);
+}
+
 const MIN_LEN = 3;
 const MAX_LEN = 12;
 const DEFAULT_TARGET_PER_LEN = 8;
@@ -329,10 +386,27 @@ function writesForStaging(items, projectId = STAGING_PROJECT, now = new Date()) 
   });
 }
 
+function writesForCategoryDocs(docs, projectId = STAGING_PROJECT, now = new Date()) {
+  assertStagingOnly(projectId);
+  const db = `projects/${projectId}/databases/(default)/documents`;
+  return docs.map((c) => ({
+    update: {
+      name: `${db}/kagedaily_categories/${c.name}`,
+      fields: Object.fromEntries(
+        Object.entries({ ...c, updated_at: now }).map(([k, v]) => [k, encodeValue(v)])
+      ),
+    },
+  }));
+}
+
 module.exports = {
   STAGING_PROJECT,
   PROD_PROJECT,
   SOURCE_MAP,
+  PHASE2_SOURCE_MAP,
+  PHASE2_FOOD_CHILDREN,
+  PHASE2_ANIMAL_CHILDREN,
+  PHASE2_TOP_LEVEL,
   MIN_LEN,
   MAX_LEN,
   DEFAULT_TARGET_PER_LEN,
@@ -351,5 +425,9 @@ module.exports = {
   assertStagingOnly,
   wordDocFields,
   writesForStaging,
+  writesForCategoryDocs,
+  categoryDocFor,
+  phase2CategoryDocs,
+  sourceMapFor,
   encodeValue,
 };

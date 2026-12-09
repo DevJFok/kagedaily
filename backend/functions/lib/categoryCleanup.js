@@ -37,6 +37,11 @@ function planWordRetags(wordDocs) {
       if (!after.includes('name')) after.push('name');
       reason.push('first name→name');
     }
+    // jaimie must remain a real female name (never strip female name / name when cleaning first name).
+    if (word === 'jaimie') {
+      if (!after.includes('female name')) { after.push('female name'); reason.push('ensure female name'); }
+      if (!after.includes('name')) { after.push('name'); reason.push('ensure name'); }
+    }
 
     after = [...new Set(after)].sort();
     if (after.join(',') === before.slice().sort().join(',')) continue;

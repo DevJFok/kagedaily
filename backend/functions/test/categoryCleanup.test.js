@@ -22,12 +22,21 @@ test('plant retags to plants and drops plant', () => {
   assert.equal(changes[0].categories.includes('plant'), false);
 });
 
-test('first name retags into name', () => {
+test('first name retags into name and keeps female name on jaimie', () => {
   const changes = planWordRetags([
     { id: 'jaimie', categories: 'female name,first name,name' },
   ]);
   assert.equal(changes.length, 1);
   assert.deepEqual(changes[0].categories, ['female name', 'name']);
+});
+
+test('jaimie ensure restores female name and name if stripped', () => {
+  const changes = planWordRetags([
+    { id: 'jaimie', categories: '6 letters,starts with j' },
+  ]);
+  assert.equal(changes.length, 1);
+  assert.ok(changes[0].categories.includes('female name'));
+  assert.ok(changes[0].categories.includes('name'));
 });
 
 test('archive remaps first name to name on either side', () => {
