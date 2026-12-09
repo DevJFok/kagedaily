@@ -17,15 +17,19 @@ function tok(s) {
 }
 
 function addTokens(set, values) {
-  if (!values) return;
+  if (values == null) return;
+  if (typeof values === 'string') {
+    const t = tok(values);
+    if (isPlayableWord(t)) set.add(t);
+    return;
+  }
   const list = Array.isArray(values) ? values : Object.values(values);
   for (const v of list) {
     if (v && typeof v === 'object') {
       addTokens(set, v.name || v.color || v.city || v.breed || v.members || Object.values(v));
       continue;
     }
-    const t = tok(v);
-    if (isPlayableWord(t)) set.add(t);
+    addTokens(set, v);
   }
 }
 
