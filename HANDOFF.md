@@ -109,7 +109,8 @@ Repository variables: `GCP_WIF_PROVIDER`, `GCP_DEPLOY_SA`, `GCP_PROD_WIF_PROVIDE
 ## 4. Code map
 
 ### Front end (static, served by Firebase Hosting)
-- `index.html` (homepage): shows days, streak and scores. For signed-in players, `scoresForView` merges local scores with account scores. The first More games tile links to Staircase.
+- `index.html` (homepage / Games): shows days, streak and scores. Top nav links Games ↔ Leaderboard. For signed-in players, `scoresForView` merges local scores with account scores. The first More games tile links to Staircase.
+- `leaderboard.html`: cross-game daily board (Overall / Entendre / Staircase + sticky you-row). Not embedded on the homepage body.
 - `staircase/index.html`: Staircase daily. One category (separate from Entendre's daily pair), rungs only for lengths that exist in that category's Entendre word list (gaps omitted). One-minute timer; Wordle-like flip on accept; Finish uses popularity-weighted score (most common words at a length score more). Staging allows Play again (no one-play lock). Long rungs stay one line; layout follows `visualViewport` when the keyboard is open. Posts `game_id: staircase` with `category_b: staircase`.
 - `entendre/index.html`: the game page.
   - **Start popup buttons:** Play today, Play endless, Play archive, Private room, How to play.
