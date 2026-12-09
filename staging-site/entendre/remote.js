@@ -101,8 +101,11 @@
     root.Puzzles.addCategories(cats, remote.curated);
   }
 
+  // Words.js is only on the Entendre page. Other games (e.g. Staircase) still load this file
+  // for curated lists; skip wrapping when Words is not present.
   function wrapWords() {
     var W = root.Words;
+    if (!W || typeof W.isDictionaryWord !== 'function' || typeof W.fits !== 'function') return;
     var origDict = W.isDictionaryWord, origFits = W.fits;
     W.isDictionaryWord = function (w) {
       w = norm(w);

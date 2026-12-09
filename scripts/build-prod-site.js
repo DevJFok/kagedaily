@@ -79,7 +79,7 @@ copyDir(path.join(ROOT, 'staircase'), path.join(OUT, 'staircase'));
 fs.mkdirSync(path.join(OUT, 'admin'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'staging-admin', 'index.html'), path.join(OUT, 'admin', 'index.html'));
 const adminRelabelled = edit('admin/index.html', (s) => s
-  .replace('<title>Entendre review (staging)</title>', '<title>Entendre review</title>')
+  .replace('<title>Kage Daily review (staging)</title>', '<title>Kage Daily review</title>')
   .replace('STAGING review page. Test data only.', 'PRODUCTION review page. Changes affect the live game.')
   .replace('This account is not an admin on the staging project.', 'This account is not an admin on the production project.'));
 

@@ -23,10 +23,15 @@
     return Math.abs(h);
   }
 
+  // Only lengths that have at least one playable word (a–z, in range). Never invent
+  // empty rungs for gaps — e.g. words of length 3,4,6 → [3,4,6], not [3,4,5,6].
   function lengthsFor(words) {
     var have = {};
-    words.forEach(function (w) {
-      var n = String(w).length;
+    var list = words && typeof words.forEach === 'function' ? words : [];
+    list.forEach(function (raw) {
+      var w = String(raw || '').trim().toLowerCase();
+      if (!/^[a-z]+$/.test(w)) return;
+      var n = w.length;
       if (n >= MIN_LEN && n <= MAX_LEN) have[n] = true;
     });
     return Object.keys(have).map(Number).sort(function (a, b) { return a - b; });
@@ -37,13 +42,33 @@
     Object.keys(curated || {}).forEach(function (cat) {
       var set = curated[cat];
       if (!set || !set.size) return;
-      var words = [];
-      set.forEach(function (w) { words.push(w); });
-      var lengths = lengthsFor(words);
+      var lengths = lengthsFor(set);
       if (lengths.length >= MIN_RUNGS) out.push({ name: cat, lengths: lengths, words: set });
     });
     out.sort(function (a, b) { return a.name < b.name ? -1 : 1; });
     return out;
+  }
+
+  function dailyFrom(pick, dateStr) {
+    if (!pick) return null;
+    return {
+      date: dateStr,
+      category: pick.name,
+      lengths: pick.lengths,
+      words: pick.words,
+      scoreB: SCORE_B,
+    };
+  }
+
+  // Use an admin-scheduled category when it is still playable; otherwise null (caller falls back to pickDaily).
+  function forCategory(curated, dateStr, categoryName) {
+    var want = String(categoryName || '').trim().toLowerCase();
+    if (!want) return null;
+    var all = playableCategories(curated);
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].name === want) return dailyFrom(all[i], dateStr);
+    }
+    return null;
   }
 
   // exclude: optional { a, b } from Entendre's archive for the same date.
@@ -55,22 +80,31 @@
     });
     var pool = preferred.length ? preferred : all;
     var pick = pool[hashDate(dateStr) % pool.length];
-    return {
-      date: dateStr,
-      category: pick.name,
-      lengths: pick.lengths,
-      words: pick.words,
-      scoreB: SCORE_B,
-    };
+    return dailyFrom(pick, dateStr);
   }
 
   function label(cat) {
     return String(cat || '').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
   }
 
+  // Rows from /api/archive?game=staircase → { 'YYYY-MM-DD': 'category', ... }.
+  function parseSchedule(archiveRows) {
+    var out = Object.create(null);
+    if (!archiveRows || !archiveRows.length) return out;
+    var start = 0;
+    if (archiveRows[0] && String(archiveRows[0][0]).toLowerCase() === 'date') start = 1;
+    for (var i = start; i < archiveRows.length; i++) {
+      var row = archiveRows[i];
+      if (!row || !row[0] || !row[1]) continue;
+      out[String(row[0]).trim()] = String(row[1]).trim().toLowerCase();
+    }
+    return out;
+  }
+
   var api = {
     SCORE_B: SCORE_B, gameDate: gameDate, hashDate: hashDate, lengthsFor: lengthsFor,
-    playableCategories: playableCategories, pickDaily: pickDaily, label: label,
+    playableCategories: playableCategories, forCategory: forCategory, pickDaily: pickDaily,
+    parseSchedule: parseSchedule, label: label,
   };
   root.StaircaseDaily = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

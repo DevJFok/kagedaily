@@ -42,3 +42,20 @@ test('pickDaily lengths match lengthsFor for the chosen category', () => {
   assert.deepEqual(pick.lengths, [3, 4, 5, 7, 8, 9, 10]);
   assert.ok(!pick.lengths.includes(6), 'must omit empty 6-letter rung');
 });
+
+test('forCategory uses the admin-picked category when playable', () => {
+  const curated = {
+    color: new Set(['red', 'blue', 'green', 'yellow', 'scarlet']),
+    food: new Set(['pie', 'soup', 'bread', 'butter', 'pancake']),
+  };
+  const picked = daily.forCategory(curated, '2026-12-09', 'food');
+  assert.equal(picked.category, 'food');
+  assert.deepEqual(picked.lengths, daily.lengthsFor(curated.food));
+  assert.equal(daily.forCategory(curated, '2026-12-09', 'missing'), null);
+});
+
+test('parseSchedule reads staircase archive rows', () => {
+  const map = daily.parseSchedule([['date', 'category'], ['2026-12-09', 'Color'], ['2026-12-10', 'food']]);
+  assert.equal(map['2026-12-09'], 'color');
+  assert.equal(map['2026-12-10'], 'food');
+});

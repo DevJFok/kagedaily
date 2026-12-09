@@ -405,9 +405,23 @@
     return null;
   }
 
-  function start() {
+  // Admin schedule for Staircase; empty days keep the hash pick. Failures are ignored (hash fallback).
+  function loadSchedule() {
+    return fetch('/api/archive?game=staircase')
+      .then(function (r) { return r.ok ? r.json() : { archiveRows: [] }; })
+      .then(function (j) { return root.StaircaseDaily.parseSchedule(j.archiveRows || []); })
+      .catch(function () { return Object.create(null); });
+  }
+
+  function start(schedule) {
     var date = root.StaircaseDaily.gameDate(new Date());
-    var daily = root.StaircaseDaily.pickDaily(root.EntendreRemote.curated, date, entendreExclude(date));
+    var scheduled = schedule && schedule[date];
+    var daily = scheduled
+      ? root.StaircaseDaily.forCategory(root.EntendreRemote.curated, date, scheduled)
+      : null;
+    if (!daily) {
+      daily = root.StaircaseDaily.pickDaily(root.EntendreRemote.curated, date, entendreExclude(date));
+    }
     if (!daily) {
       $('loading').textContent = 'No category has enough word lengths yet.';
       return;
@@ -456,7 +470,9 @@
   bindViewport();
 
   var ready = root.EntendreReady || Promise.resolve();
-  ready.then(start, function () {
+  ready.then(function () {
+    return loadSchedule().then(start);
+  }, function () {
     $('loading').textContent = 'Could not load the word list.';
   });
 })(typeof window !== 'undefined' ? window : globalThis);
