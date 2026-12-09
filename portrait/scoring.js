@@ -1,12 +1,12 @@
 /* Portrait scoring: fewer images seen before a correct guess → higher score.
- * 1 image → 600 … 6 images → 100. Bonus question is +50 or 0. */
+ * 1 image → 600 … 6 images → 100. Each correct medium guess is +10. */
 (function (root) {
   'use strict';
 
   var IMAGE_COUNT = 6;
   var BASE_FOR_ONE = 600;
   var STEP = 100;
-  var BONUS_POINTS = 50;
+  var BONUS_PER_MEDIUM = 10;
 
   // imagesShown: 1..6 when the correct guess was made.
   function guessScore(imagesShown) {
@@ -16,12 +16,14 @@
     return BASE_FOR_ONE - (n - 1) * STEP;
   }
 
-  function bonusScore(correct) {
-    return correct ? BONUS_POINTS : 0;
+  function mediumBonus(correctCount) {
+    var n = Number(correctCount);
+    if (!Number.isFinite(n) || n <= 0) return 0;
+    return Math.floor(n) * BONUS_PER_MEDIUM;
   }
 
-  function totalScore(imagesShown, bonusCorrect) {
-    return guessScore(imagesShown) + bonusScore(!!bonusCorrect);
+  function totalScore(imagesShown, mediumCorrectCount) {
+    return guessScore(imagesShown) + mediumBonus(mediumCorrectCount);
   }
 
   // Share grid: filled squares for images revealed before/at solve; empty for unused.
@@ -38,11 +40,15 @@
     var date = opts.date || '';
     var score = typeof opts.score === 'number' ? opts.score : 0;
     var shown = opts.imagesShown || 1;
-    var bonus = opts.bonusCorrect ? ' +bonus' : '';
+    var mediumCorrect = typeof opts.mediumCorrect === 'number' ? opts.mediumCorrect : 0;
+    var mediumAsked = typeof opts.mediumAsked === 'number' ? opts.mediumAsked : shown;
+    var mediumBit = mediumAsked > 0
+      ? (' · media ' + mediumCorrect + '/' + mediumAsked)
+      : '';
     var url = opts.url || 'https://kagedaily.com/portrait/';
     var lines = [
       'Portrait ' + mode + (date ? ' ' + date : ''),
-      shareMarks(shown) + ' · ' + score + bonus,
+      shareMarks(shown) + ' · ' + score + mediumBit,
       'Play: ' + url
     ];
     return lines.join('\n');
@@ -52,9 +58,9 @@
     IMAGE_COUNT: IMAGE_COUNT,
     BASE_FOR_ONE: BASE_FOR_ONE,
     STEP: STEP,
-    BONUS_POINTS: BONUS_POINTS,
+    BONUS_PER_MEDIUM: BONUS_PER_MEDIUM,
     guessScore: guessScore,
-    bonusScore: bonusScore,
+    mediumBonus: mediumBonus,
     totalScore: totalScore,
     shareMarks: shareMarks,
     buildShareText: buildShareText,

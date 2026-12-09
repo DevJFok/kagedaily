@@ -13,17 +13,58 @@
           '孫行者', '孙行者', '齊天大聖', '齐天大圣', 'mei hou wang', '美猴王',
           'son goku', 'journey to the west monkey'
         ],
-        reveal: 'Sun Wukong (孫悟空), the Monkey King from Journey to the West — shown here across opera makeup, woodblock, ukiyo-e, classic illustration, sculpture, and stage performance.',
-        bonus: {
-          prompt: 'What classic Chinese novel is he from?',
-          answers: [
-            'journey to the west', 'xi you ji', 'xiyouji', '西遊記', '西游记',
-            'the journey to the west'
-          ]
-        },
+        reveal: 'Sun Wukong (孫悟空), the Monkey King — six depictions climbing from niche to widely known: opera face album, Ming woodblock, ukiyo-e, temple mural, sculpture, and the Havoc in Heaven film poster.',
         images: [
-          'images/monkey-king-1.jpg', 'images/monkey-king-2.jpg', 'images/monkey-king-3.jpg',
-          'images/monkey-king-4.jpg', 'images/monkey-king-5.jpg', 'images/monkey-king-6.jpg'
+          {
+            src: 'images/monkey-king-1.jpg',
+            medium: 'Opera face painting',
+            mediumAnswers: [
+              'opera face painting', 'opera face', 'face painting', 'opera makeup',
+              'makeup chart', 'face chart', 'jingju face', 'peking opera face',
+              'beijing opera face', 'opera album'
+            ]
+          },
+          {
+            src: 'images/monkey-king-2.jpg',
+            medium: 'Woodblock print',
+            mediumAnswers: [
+              'woodblock', 'woodblock print', 'wood block', 'wood cut', 'woodcut',
+              'woodcut print', 'ming woodblock', 'print', 'block print', 'comic print'
+            ]
+          },
+          {
+            src: 'images/monkey-king-3.jpg',
+            medium: 'Ukiyo-e print',
+            mediumAnswers: [
+              'ukiyo-e', 'ukiyo e', 'ukiyoe', 'ukiyo-e print', 'japanese woodblock',
+              'japanese print', 'yoshitoshi', 'color woodcut'
+            ]
+          },
+          {
+            src: 'images/monkey-king-4.jpg',
+            medium: 'Temple mural',
+            mediumAnswers: [
+              'temple mural', 'mural', 'wall painting', 'fresco', 'corridor mural',
+              'long corridor', 'painted mural', 'architecture mural'
+            ]
+          },
+          {
+            src: 'images/monkey-king-5.jpg',
+            medium: 'Sculpture',
+            mediumAnswers: [
+              'sculpture', 'statue', 'bronze sculpture', 'bronze statue',
+              'statue photo', 'figurine', '3d sculpture'
+            ]
+          },
+          {
+            src: 'images/monkey-king-6.jpg',
+            medium: 'Film poster',
+            mediumAnswers: [
+              'film poster', 'movie poster', 'poster', 'animation poster',
+              'animated film poster', 'havoc in heaven poster', 'cinema poster',
+              'movie still', 'film still'
+            ]
+          }
         ]
       }
     ],
@@ -44,6 +85,38 @@
       .trim();
   }
 
+  function normalizeImageEntry(entry) {
+    if (typeof entry === 'string') {
+      return { src: entry, medium: '', mediumAnswers: [] };
+    }
+    if (!entry || typeof entry !== 'object' || !entry.src) return null;
+    return {
+      src: String(entry.src),
+      medium: String(entry.medium || ''),
+      mediumAnswers: Array.isArray(entry.mediumAnswers)
+        ? entry.mediumAnswers.map(function (a) { return String(a); })
+        : []
+    };
+  }
+
+  function normalizeSubject(s) {
+    if (!s || !s.id || !s.name) return null;
+    if (!Array.isArray(s.images) || s.images.length !== 6) return null;
+    var images = [];
+    for (var i = 0; i < s.images.length; i++) {
+      var img = normalizeImageEntry(s.images[i]);
+      if (!img) return null;
+      images.push(img);
+    }
+    return {
+      id: s.id,
+      name: s.name,
+      aliases: Array.isArray(s.aliases) ? s.aliases.slice() : [],
+      reveal: s.reveal || '',
+      images: images
+    };
+  }
+
   function indexSubjects(subjects) {
     byId = Object.create(null);
     (subjects || []).forEach(function (s) {
@@ -51,15 +124,15 @@
     });
   }
 
-  function validateSubject(s) {
-    if (!s || !s.id || !s.name) return false;
-    if (!Array.isArray(s.images) || s.images.length !== 6) return false;
-    return true;
-  }
-
   function setStore(data) {
-    var subjects = (data && data.subjects || []).filter(validateSubject);
-    if (!subjects.length) subjects = FALLBACK.subjects;
+    var subjects = [];
+    (data && data.subjects || []).forEach(function (raw) {
+      var s = normalizeSubject(raw);
+      if (s) subjects.push(s);
+    });
+    if (!subjects.length) {
+      subjects = FALLBACK.subjects.map(function (s) { return normalizeSubject(s); }).filter(Boolean);
+    }
     store = {
       subjects: subjects,
       schedule: (data && data.schedule && typeof data.schedule === 'object') ? data.schedule : {}
@@ -92,6 +165,11 @@
 
   function schedule() { return store.schedule || {}; }
 
+  function imageAt(subject, index1) {
+    if (!subject || !Array.isArray(subject.images)) return null;
+    return subject.images[index1 - 1] || null;
+  }
+
   // Exact match against name or aliases (normalized). Free-text only — no autocomplete.
   function matchGuess(subject, guess) {
     if (!subject) return false;
@@ -105,11 +183,13 @@
     return false;
   }
 
-  function matchBonus(subject, guess) {
-    if (!subject || !subject.bonus) return false;
+  // Match a free-text medium guess for one gallery card.
+  function matchMedium(imageEntry, guess) {
+    if (!imageEntry) return false;
     var g = norm(guess);
     if (!g) return false;
-    var answers = subject.bonus.answers || [];
+    if (imageEntry.medium && g === norm(imageEntry.medium)) return true;
+    var answers = imageEntry.mediumAnswers || [];
     for (var i = 0; i < answers.length; i++) {
       if (g === norm(answers[i])) return true;
     }
@@ -123,8 +203,9 @@
     subjectNames: subjectNames,
     getById: getById,
     schedule: schedule,
+    imageAt: imageAt,
     matchGuess: matchGuess,
-    matchBonus: matchBonus,
+    matchMedium: matchMedium,
     norm: norm,
     FALLBACK: FALLBACK,
   };

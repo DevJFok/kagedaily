@@ -38,7 +38,7 @@
         <span class="stat">Best <strong id="best">0</strong></span>
       </div>
     </div>
-    <p class="lead">Six pictures in a gallery — all present, mostly blurred. Each wrong guess reveals another. Guess sooner for a higher score.</p>
+    <p class="lead">Six pictures in a gallery — all present, mostly blurred. Each wrong guess reveals another. Guess the subject sooner for a higher score, then name each revealed card’s medium for bonus points.</p>
     <div class="mode-actions">
       <button type="button" class="btn primary" id="play-daily">Play today</button>
       <button type="button" class="btn" id="play-unlimited">Unlimited</button>
@@ -68,14 +68,14 @@
 
   <section class="screen" id="bonus" hidden>
     <div class="bonus-card">
-      <h2>Bonus (+50)</h2>
-      <p id="bonus-prompt">Optional question</p>
-      <div class="entry" style="margin-bottom:10px">
-        <input id="bonus-input" type="text" inputmode="text" autocomplete="off" placeholder="Your answer" autocapitalize="sentences" enterkeyhint="done" aria-label="Bonus answer">
-        <button type="button" id="bonus-submit">Answer</button>
-      </div>
+      <h2>Medium bonus</h2>
+      <p id="bonus-prompt">Name the medium of each revealed card (+10 each).</p>
+      <div class="medium-list" id="medium-list" aria-label="Guess the medium of each revealed card"></div>
       <div class="msg" id="bonus-msg" role="status"></div>
-      <button type="button" class="btn ghost" id="bonus-skip">Skip</button>
+      <div class="mode-actions" style="margin-top:12px">
+        <button type="button" class="btn primary" id="bonus-submit">Check media</button>
+        <button type="button" class="btn ghost" id="bonus-skip">Skip media</button>
+      </div>
     </div>
   </section>
 

@@ -53,3 +53,16 @@ test('matchGuess accepts English and Chinese aliases', () => {
   assert.equal(puzzles.matchGuess(subject, '孫悟空'), true);
   assert.equal(puzzles.matchGuess(subject, 'van gogh'), false);
 });
+
+test('images normalize to src + medium answers; no novel bonus', () => {
+  puzzles.setStore(puzzles.FALLBACK);
+  const subject = puzzles.getById('monkey-king');
+  assert.equal(subject.bonus, undefined);
+  assert.equal(subject.images.length, 6);
+  assert.equal(typeof subject.images[0].src, 'string');
+  assert.ok(subject.images[0].medium);
+  assert.equal(puzzles.matchMedium(subject.images[0], 'Opera face painting'), true);
+  assert.equal(puzzles.matchMedium(subject.images[1], 'woodblock'), true);
+  assert.equal(puzzles.matchMedium(subject.images[5], 'movie poster'), true);
+  assert.equal(puzzles.matchMedium(subject.images[5], 'journey to the west'), false);
+});
