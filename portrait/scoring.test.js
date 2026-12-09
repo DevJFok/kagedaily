@@ -24,7 +24,7 @@ test('totalScore adds +10 per correct medium', () => {
   assert.equal(scoring.mediumBonus(4), 40);
 });
 
-test('share text includes mode, marks, score, and media hits', () => {
+test('share text includes mode, marks, score, and type hits', () => {
   const text = scoring.buildShareText({
     mode: 'daily',
     date: '2026-12-09',
@@ -36,6 +36,6 @@ test('share text includes mode, marks, score, and media hits', () => {
   });
   assert.match(text, /Portrait Daily 2026-12-09/);
   assert.match(text, /▣▣▣□□□/);
-  assert.match(text, /430 · media 2\/3/);
+  assert.match(text, /430 · types 2\/3/);
   assert.match(text, /staging\.kagedaily\.com\/portrait\//);
 });

@@ -42,3 +42,15 @@ test('bond item image files exist on disk', () => {
     assert.ok(fs.existsSync(file), file);
   }
 });
+
+test('daily schedule pins Bond judgment A (james-bond-a)', () => {
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname, 'puzzles.json'), 'utf8'));
+  assert.equal(data.schedule['2026-12-09'], 'james-bond-a');
+  assert.equal(data.schedule['2026-12-10'], 'james-bond-a');
+  puzzles.setStore(data);
+  const daily = require('./daily.js');
+  const resolved = daily.resolveDaily(puzzles, '2026-12-10');
+  assert.equal(resolved.subject.id, 'james-bond-a');
+  assert.equal(resolved.subject.images[0].medium, 'Casino');
+  assert.equal(resolved.subject.images[5].medium, 'Sports car');
+});

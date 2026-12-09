@@ -123,7 +123,7 @@
         "secret agent bond",
         "bond james bond"
       ],
-      "reveal": "James Bond — item/location association pack A (Judgment call of association strength with James Bond). Least→most associated: Casino → Headquarters → Estate → Handgun → Cocktail → Sports car (Casino de Monte-Carlo (Monaco); SIS / MI6 Building, Vauxhall Cross; Goldeneye estate (Oracabessa, Jamaica); Walther PPK; Vodka martini; Aston Martin DB5 (Skyfall film car)).",
+      "reveal": "James Bond — six associated items and places, least to most tied to 007: Casino de Monte-Carlo, SIS Building (Vauxhall Cross), Goldeneye estate, Walther PPK, vodka martini, Aston Martin DB5.",
       "images": [
         {
           "src": "images/bond-items/bond-monte-carlo.jpg",
@@ -427,6 +427,19 @@
     }
   ],
   "schedule": {
-    "2026-12-09": "monkey-king"
+    "2026-12-09": "james-bond-a",
+    "2026-12-10": "james-bond-a",
+    "2026-12-11": "james-bond-a",
+    "2026-12-12": "james-bond-a",
+    "2026-12-13": "james-bond-a",
+    "2026-12-14": "james-bond-a",
+    "2026-12-15": "james-bond-a",
+    "2026-12-16": "james-bond-a",
+    "2026-12-17": "james-bond-a",
+    "2026-12-18": "james-bond-a",
+    "2026-12-19": "james-bond-a",
+    "2026-12-20": "james-bond-a",
+    "2026-12-21": "james-bond-a",
+    "2026-12-22": "james-bond-a"
   }
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Portrait · Kage Daily</title>
-<meta name="description" content="Guess today’s subject from a six-image gallery. Wrong guesses reveal another picture. One daily Portrait for everyone.">
+<meta name="description" content="Guess today’s character from six associated items and places, ordered least to most tied to them. Wrong guesses reveal another clue. One daily Portrait for everyone.">
 <link rel="stylesheet" href="../assets/site-chrome.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -38,18 +38,18 @@
         <span class="stat">Best <strong id="best">0</strong></span>
       </div>
     </div>
-    <p class="lead">Six pictures in a gallery — all present, mostly blurred. Each wrong guess reveals another. Guess the subject sooner for a higher score, then name each revealed card’s medium for bonus points.</p>
+    <p class="lead">Six items and places associated with one character — least associated first, most associated last. Wrong guesses reveal the next clue. Guess who sooner for a higher score, then name each revealed card’s type for bonus points.</p>
     <div class="mode-actions">
       <button type="button" class="btn primary" id="play-daily">Play today</button>
       <button type="button" class="btn" id="play-unlimited">Unlimited</button>
       <button type="button" class="btn ghost" id="home-link">Back home</button>
     </div>
-    <div class="bond-experiment" id="bond-experiment" aria-label="Bond item association ranking experiment">
-      <p class="bond-experiment-note">Internal Bond <strong>item/location association</strong> experiment (not production). Same six photos, three least→most associated orders — or open with <code>?pack=a</code> / <code>b</code> / <code>c</code>.</p>
+    <div class="bond-experiment" id="bond-experiment" aria-label="Bond association order comparisons">
+      <p class="bond-experiment-note">Daily uses Bond judgment order <strong>A</strong>. Optional comparisons (same six photos): Trends <code>?pack=b</code>, Commons views <code>?pack=c</code>.</p>
       <div class="mode-actions">
-        <button type="button" class="btn" id="play-bond-a">Bond items A · judgment</button>
-        <button type="button" class="btn" id="play-bond-b">Bond items B · Trends</button>
-        <button type="button" class="btn" id="play-bond-c">Bond items C · Commons views</button>
+        <button type="button" class="btn" id="play-bond-a">Bond A · judgment (daily)</button>
+        <button type="button" class="btn" id="play-bond-b">Bond B · Trends</button>
+        <button type="button" class="btn" id="play-bond-c">Bond C · Commons views</button>
       </div>
     </div>
   </section>
@@ -76,13 +76,13 @@
 
   <section class="screen" id="bonus" hidden>
     <div class="bonus-card">
-      <h2>Medium bonus</h2>
-      <p id="bonus-prompt">Name the medium of each revealed card (+10 each).</p>
-      <div class="medium-list" id="medium-list" aria-label="Guess the medium of each revealed card"></div>
+      <h2>Type bonus</h2>
+      <p id="bonus-prompt">Name the type of each revealed card — item or place category (+10 each).</p>
+      <div class="medium-list" id="medium-list" aria-label="Guess the type of each revealed card"></div>
       <div class="msg" id="bonus-msg" role="status"></div>
       <div class="mode-actions" style="margin-top:12px">
-        <button type="button" class="btn primary" id="bonus-submit">Check media</button>
-        <button type="button" class="btn ghost" id="bonus-skip">Skip media</button>
+        <button type="button" class="btn primary" id="bonus-submit">Check types</button>
+        <button type="button" class="btn ghost" id="bonus-skip">Skip types</button>
       </div>
     </div>
   </section>
@@ -96,8 +96,8 @@
       <pre class="share-preview" id="share-preview" aria-label="Share text"></pre>
       <div class="mode-actions result-actions">
         <button type="button" class="btn primary" id="share">Share results</button>
-        <button type="button" class="btn" id="show-mediums" aria-expanded="false" aria-controls="result-mediums">Show media answers</button>
-        <div class="result-mediums" id="result-mediums" hidden aria-label="Correct mediums for revealed cards"></div>
+        <button type="button" class="btn" id="show-mediums" aria-expanded="false" aria-controls="result-mediums">Show type answers</button>
+        <div class="result-mediums" id="result-mediums" hidden aria-label="Correct types for revealed cards"></div>
         <button type="button" class="btn" id="again-unlimited" hidden>Another Unlimited</button>
         <button type="button" class="btn ghost" id="result-home">Back to menu</button>
       </div>

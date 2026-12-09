@@ -11,4 +11,4 @@ All files from Wikimedia Commons. Cropped/resized for Portrait cards.
 | `bond-martini.jpg` | Vodka martini (lemon twist) | [Classic vodka martini lemon twist.jpg](https://commons.wikimedia.org/wiki/File:Classic_vodka_martini_lemon_twist.jpg) | CC BY-SA 3.0 | 50N916 / Lemonjello |
 | `bond-db5.jpg` | Aston Martin DB5 used in *Skyfall* | [Aston Martin DB5 (Skyfall).jpg](https://commons.wikimedia.org/wiki/File:Aston_Martin_DB5_(Skyfall).jpg) | CC BY-SA 4.0 | DeFacto |
 
-Retrieved 2026-12-09. Experiment only — not for production merge unless asked.
+Retrieved 2026-12-09. Staged daily uses judgment order A. Staging only — not for production merge unless asked.
