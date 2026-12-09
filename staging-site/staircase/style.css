@@ -200,6 +200,8 @@ body.keyboard-open .category {
 }
 .actions { display: grid; gap: 8px; margin-top: 8px; }
 body.keyboard-open .actions { display: none; }
+/* Play again stays game-state-visible via [hidden]; hide it only while the word input is focused. */
+body.input-focused #again { display: none !important; }
 .btn {
   width: 100%; border: 2px solid var(--accent); border-radius: 999px; background: transparent;
   color: var(--ink); font: inherit; font-weight: 700; font-size: 1.05rem; padding: 12px; cursor: pointer;
