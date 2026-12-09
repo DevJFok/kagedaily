@@ -304,8 +304,68 @@
     showResults(total);
   }
 
+  function hideResultMediums() {
+    var panel = $('result-mediums');
+    var btn = $('show-mediums');
+    if (panel) {
+      panel.hidden = true;
+      panel.textContent = '';
+    }
+    if (btn) {
+      btn.setAttribute('aria-expanded', 'false');
+      btn.textContent = 'Show media answers';
+    }
+  }
+
+  function renderResultMediums() {
+    var host = $('result-mediums');
+    if (!host || !state.subject) return;
+    host.textContent = '';
+    var count = Math.max(1, Math.min(state.shown || 1, root.PortraitScoring.IMAGE_COUNT));
+    for (var i = 1; i <= count; i++) {
+      var entry = imageEntry(i);
+      var row = document.createElement('div');
+      row.className = 'result-medium-row';
+
+      var thumb = document.createElement('img');
+      thumb.className = 'medium-thumb';
+      thumb.src = entry && entry.src ? entry.src : '';
+      thumb.alt = 'Revealed card ' + i;
+      thumb.draggable = false;
+      row.appendChild(thumb);
+
+      var meta = document.createElement('div');
+      meta.className = 'result-medium-meta';
+      var card = document.createElement('span');
+      card.className = 'result-medium-card';
+      card.textContent = 'Card ' + i;
+      var label = document.createElement('span');
+      label.className = 'result-medium-label';
+      label.textContent = entry && entry.medium ? entry.medium : '—';
+      meta.appendChild(card);
+      meta.appendChild(label);
+      row.appendChild(meta);
+      host.appendChild(row);
+    }
+  }
+
+  function toggleResultMediums() {
+    var panel = $('result-mediums');
+    var btn = $('show-mediums');
+    if (!panel || !btn) return;
+    if (!panel.hidden) {
+      hideResultMediums();
+      return;
+    }
+    renderResultMediums();
+    panel.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    btn.textContent = 'Hide media answers';
+  }
+
   function showResults(total) {
     showScreen('result');
+    hideResultMediums();
     $('result-title').textContent = state.subject.name;
     $('final-score').textContent = String(total);
     $('reveal-note').textContent = state.subject.reveal || '';
@@ -320,6 +380,7 @@
     });
     $('share-preview').textContent = text;
     $('again-unlimited').hidden = state.mode !== 'unlimited';
+    $('show-mediums').hidden = !(state.shown >= 1 && state.subject);
   }
 
   function share() {
@@ -424,6 +485,7 @@
     }
   });
   $('share').onclick = share;
+  $('show-mediums').onclick = toggleResultMediums;
   $('result-home').onclick = goHome;
   $('again-unlimited').onclick = startUnlimited;
 
