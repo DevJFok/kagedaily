@@ -52,7 +52,11 @@
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .section-title { font-size: 15px; font-weight: 500; margin: 24px 0 10px; }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .tile { aspect-ratio: 1 / 1; border-radius: 12px; background: var(--panel); border: 1px dashed var(--line); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; color: var(--muted); padding: 8px; }
+  .tile { aspect-ratio: 1 / 1; border-radius: 12px; background: var(--panel); border: 1px dashed var(--line); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; color: var(--muted); padding: 8px; text-decoration: none; }
+  a.tile.live { border-style: solid; border-color: var(--line); color: var(--cream); background: #18352d; }
+  a.tile.live:hover, a.tile.live:focus-visible { border-color: var(--accent-text); color: #fff; outline: none; }
+  a.tile.live strong { display: block; font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  a.tile.live span { display: block; font-size: 12px; color: var(--muted); }
   .foot { margin-top: 32px; font-size: 13px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
   .foot a:hover, .foot a:focus-visible { color: var(--cream); }
 
@@ -107,8 +111,8 @@
     </section>
 
     <h2 class="section-title">More games</h2>
-    <div class="grid" aria-label="Upcoming games">
-      <div class="tile" aria-disabled="true">Coming soon</div>
+    <div class="grid" aria-label="More games">
+      <a class="tile live" href="staircase/"><strong>Staircase</strong><span>Daily climb</span></a>
       <div class="tile" aria-disabled="true">Coming soon</div>
       <div class="tile" aria-disabled="true">Coming soon</div>
       <div class="tile" aria-disabled="true">Coming soon</div>

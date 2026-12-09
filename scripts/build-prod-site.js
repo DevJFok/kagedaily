@@ -73,12 +73,13 @@ if (!/^(google\.com, pub-\d+, DIRECT, f08c47fec0942fa0\n)+$/.test(adsTxt)) {
 }
 copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
 copyDir(path.join(ROOT, 'entendre'), path.join(OUT, 'entendre'));
+copyDir(path.join(ROOT, 'staircase'), path.join(OUT, 'staircase'));
 // Admin review page (replaces the Apps Script review path). Only accounts with the admin claim can use it.
 // The source page is labelled for staging; production gets its own labels. It stays noindex.
 fs.mkdirSync(path.join(OUT, 'admin'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'staging-admin', 'index.html'), path.join(OUT, 'admin', 'index.html'));
 const adminRelabelled = edit('admin/index.html', (s) => s
-  .replace('<title>Entendre review (staging)</title>', '<title>Entendre review</title>')
+  .replace('<title>Kage Daily review (staging)</title>', '<title>Kage Daily review</title>')
   .replace('STAGING review page. Test data only.', 'PRODUCTION review page. Changes affect the live game.')
   .replace('This account is not an admin on the staging project.', 'This account is not an admin on the production project.'));
 
@@ -93,6 +94,13 @@ const appCheckAdded = edit('entendre/index.html', (s) => {
   return s.replace(queueTag, '<script src="appcheck.js"></script>\n' + queueTag)
     .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
 });
+const staircaseAppCheckAdded = edit('staircase/index.html', (s) => {
+  const queueTag = '<script src="../entendre/review-queue.js"></script>';
+  const accountTag = '<script src="../entendre/account.js"></script>';
+  if (!s.includes(queueTag) || !s.includes(accountTag)) throw new Error('could not place App Check in staircase/index.html');
+  return s.replace(queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag)
+    .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
+});
 const homeAppCheckAdded = edit('index.html', (s) => {
   const accountTag = '<script src="entendre/account.js"></script>';
   if (!s.includes(accountTag)) throw new Error('could not place App Check in index.html');
@@ -100,7 +108,7 @@ const homeAppCheckAdded = edit('index.html', (s) => {
 });
 
 const reviewChanged = edit('entendre/review-queue.js', (s) =>
-  s.replace(/var CONFIG = \{[^}]*\};/, "var CONFIG = { endpoint: '/api/submit-words', scoreEndpoint: '/api/score', statsEndpoint: '/api/stats', archivePost: false, statsEnabled: true, batchSize: 50, dailyCap: 200 };"));
+  s.replace(/var CONFIG = \{[^}]*\};/, "var CONFIG = { endpoint: '/api/submit-words', scoreEndpoint: '/api/score', statsEndpoint: '/api/stats', staircaseWordEndpoint: '/api/staircase-word', staircasePopularityEndpoint: '/api/staircase-popularity', archivePost: false, statsEnabled: true, batchSize: 50, dailyCap: 200 };"));
 // Production web config, the production room database, and account scores through the score API (Firestore).
 const prodFirebase = { ...webConfig, databaseURL: webConfig.databaseURL || DEFAULT_DB_URL, scoresInDatabase: false };
 const firebaseChanged = edit('entendre/firebase-config.js', (s) =>
@@ -125,4 +133,4 @@ if (leftovers.length) throw new Error('Staging or old identifier left in: ' + le
 
 console.log(JSON.stringify({ built: OUT, project: PROD_PROJECT, roomDatabase: prodFirebase.databaseURL,
   reviewEndpointSet: reviewChanged, firebaseConfigSet: firebaseChanged, apisSet: remoteChanged, appCheckAdded,
-  homeAppCheckAdded, adminRelabelled }));
+  homeAppCheckAdded, staircaseAppCheckAdded, adminRelabelled }));

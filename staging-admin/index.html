@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Entendre review (staging)</title>
+<title>Kage Daily review (staging)</title>
 <style>
   body { font: 15px system-ui, sans-serif; margin: 24px; background: #fafafa; color: #222; }
   h1 { font-size: 20px; margin: 0 0 12px; }
@@ -21,36 +21,88 @@
   .low { color: #b00020; font-weight: 600; }
   .note { color: #555; font-size: 13px; margin: 0 0 8px; }
   details { margin-top: 12px; }
+  .picker { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 8px; }
+  .picker button {
+    min-width: 160px; padding: 16px 20px; font-size: 16px; font-weight: 600;
+    background: #fff; border: 1px solid #bbb; border-radius: 6px; cursor: pointer;
+  }
+  .picker button:hover { border-color: #222; }
+  .back { margin: 0 0 16px; }
+  .auth { margin-bottom: 8px; }
 </style>
 </head>
 <body>
 <div class="banner">STAGING review page. Test data only.</div>
-<h1>Pending word reviews</h1>
-<button id="signin" type="button" hidden>Sign in with Google</button>
-<button id="signout" type="button" hidden>Sign out</button>
-<div id="who"></div>
+<div class="auth">
+  <button id="signin" type="button" hidden>Sign in with Google</button>
+  <button id="signout" type="button" hidden>Sign out</button>
+  <div id="who"></div>
+</div>
 <div class="msg" id="msg"></div>
-<table id="list" hidden>
-  <thead><tr><th>Word</th><th>Player's categories</th><th>Categories to approve</th><th>Plural</th><th>Singular</th><th></th></tr></thead>
-  <tbody id="rows"></tbody>
-</table>
 
-<section id="archiveSection" hidden>
-  <h2>Daily puzzles</h2>
-  <p class="note">Each day's two categories. Changes reach the game within 5 minutes. A day left empty gets a random pair.
-    "Both" is how many words fit both categories; under 3 is marked red.</p>
-  <div class="msg" id="archiveMsg"></div>
-  <table>
-    <thead><tr><th>Date</th><th>Category A</th><th>Category B</th><th>Both</th><th></th></tr></thead>
-    <tbody id="archiveRows"></tbody>
+<section id="gamePicker" hidden>
+  <h1>Choose a game</h1>
+  <p class="note">Admin tools for Entendre and Staircase. Each game’s pending reviews are listed separately; approve/reject still updates the shared word database.</p>
+  <div class="picker">
+    <button id="pickEntendre" type="button">Entendre</button>
+    <button id="pickStaircase" type="button">Staircase</button>
+  </div>
+</section>
+
+<section id="entendreAdmin" hidden>
+  <button id="backEntendre" class="back" type="button">← Games</button>
+  <h1>Entendre — pending word reviews</h1>
+  <p class="note">Entendre-sourced pending only. Approve/reject updates the shared word database.</p>
+  <table id="entendreList" hidden>
+    <thead><tr><th>Word</th><th>Player's categories</th><th>Categories to approve</th><th>Plural</th><th>Singular</th><th></th></tr></thead>
+    <tbody id="entendreRows"></tbody>
   </table>
-  <details>
-    <summary>Past days</summary>
+
+  <section id="entendreArchive" hidden>
+    <h2>Daily puzzles</h2>
+    <p class="note">Each day's two categories. Changes reach the game within 5 minutes. A day left empty gets a random pair.
+      "Both" is how many words fit both categories; under 3 is marked red.</p>
+    <div class="msg" id="entendreArchiveMsg"></div>
     <table>
-      <thead><tr><th>Date</th><th>Category A</th><th>Category B</th><th>Both</th></tr></thead>
-      <tbody id="pastRows"></tbody>
+      <thead><tr><th>Date</th><th>Category A</th><th>Category B</th><th>Both</th><th></th></tr></thead>
+      <tbody id="entendreArchiveRows"></tbody>
     </table>
-  </details>
+    <details>
+      <summary>Past days</summary>
+      <table>
+        <thead><tr><th>Date</th><th>Category A</th><th>Category B</th><th>Both</th></tr></thead>
+        <tbody id="entendrePastRows"></tbody>
+      </table>
+    </details>
+  </section>
+</section>
+
+<section id="staircaseAdmin" hidden>
+  <button id="backStaircase" class="back" type="button">← Games</button>
+  <h1>Staircase — pending word reviews</h1>
+  <p class="note">Staircase-sourced pending only. Same approve/reject process as Entendre (shared word database). Wrong answers usually show one category.</p>
+  <table id="staircaseList" hidden>
+    <thead><tr><th>Word</th><th>Player's categories</th><th>Categories to approve</th><th>Plural</th><th>Singular</th><th></th></tr></thead>
+    <tbody id="staircaseRows"></tbody>
+  </table>
+
+  <section id="staircaseArchive" hidden>
+    <h2>Daily categories</h2>
+    <p class="note">One category per day. Changes reach the game within 5 minutes. A day left empty uses the automatic pick.
+      Only categories with at least three word lengths (3–12 letters) are listed. "Rungs" is how many lengths that category has.</p>
+    <div class="msg" id="staircaseArchiveMsg"></div>
+    <table>
+      <thead><tr><th>Date</th><th>Category</th><th>Rungs</th><th></th></tr></thead>
+      <tbody id="staircaseArchiveRows"></tbody>
+    </table>
+    <details>
+      <summary>Past days</summary>
+      <table>
+        <thead><tr><th>Date</th><th>Category</th><th>Rungs</th></tr></thead>
+        <tbody id="staircasePastRows"></tbody>
+      </table>
+    </details>
+  </section>
 </section>
 
 <script src="../entendre/firebase-config.js"></script>
@@ -63,9 +115,10 @@
   var auth = app.auth();
   var $ = function (id) { return document.getElementById(id); };
   var DAYS_AHEAD = 45;
+  var view = 'picker'; // picker | entendre | staircase
 
   function say(text) { $('msg').textContent = text || ''; }
-  function sayArchive(text) { $('archiveMsg').textContent = text || ''; }
+  function sayArchive(id, text) { $(id).textContent = text || ''; }
 
   function token() { return auth.currentUser ? auth.currentUser.getIdToken() : Promise.reject(new Error('Sign in first.')); }
 
@@ -83,15 +136,21 @@
   }
 
   function cell(text) { var td = document.createElement('td'); td.textContent = text; return td; }
-
   function input(value) { var i = document.createElement('input'); i.value = value || ''; return i; }
 
-  // ----- Word reviews -----
+  function showView(next) {
+    view = next;
+    $('gamePicker').hidden = next !== 'picker' || !auth.currentUser;
+    $('entendreAdmin').hidden = next !== 'entendre';
+    $('staircaseAdmin').hidden = next !== 'staircase';
+  }
 
-  function load() {
+  // ----- Word reviews (filtered by game; approve/reject still hits the shared word DB) -----
+
+  function renderReviews(game, targetRowsId, targetListId, reload) {
     say('Loading…');
-    api('/api/admin/reviews').then(function (j) {
-      var rows = $('rows'); rows.textContent = '';
+    api('/api/admin/reviews?game=' + encodeURIComponent(game)).then(function (j) {
+      var rows = $(targetRowsId); rows.textContent = '';
       j.reviews.forEach(function (r) {
         var tr = document.createElement('tr');
         var word = cell(r.word); if (r.needs_fix) { var f = document.createElement('div'); f.className = 'flag'; f.textContent = 'needs fix'; word.appendChild(f); }
@@ -104,28 +163,31 @@
         var actions = document.createElement('td');
         var approve = document.createElement('button'); approve.type = 'button'; approve.textContent = 'Approve';
         var reject = document.createElement('button'); reject.type = 'button'; reject.textContent = 'Reject';
-        approve.onclick = function () { decide(r.id, 'approve', { category_to_add: cat.value, plural: plural.value, singular: singular.value }); };
-        reject.onclick = function () { decide(r.id, 'reject', {}); };
+        approve.onclick = function () { decide(r.id, 'approve', { category_to_add: cat.value, plural: plural.value, singular: singular.value }, reload); };
+        reject.onclick = function () { decide(r.id, 'reject', {}, reload); };
         actions.appendChild(approve); actions.appendChild(reject); tr.appendChild(actions);
         rows.appendChild(tr);
       });
-      $('list').hidden = false;
+      $(targetListId).hidden = false;
       say(j.reviews.length ? j.reviews.length + ' pending' : 'Nothing pending.');
     }).catch(function (e) {
-      $('list').hidden = true;
+      $(targetListId).hidden = true;
       say(e.message === 'admin only' ? 'This account is not an admin on the staging project.' : 'Could not load: ' + e.message);
     });
   }
 
-  function decide(id, status, extra) {
+  function decide(id, status, extra, reload) {
     var body = Object.assign({ id: id, status: status }, extra);
     say('Saving…');
     api('/api/admin/decide', { method: 'POST', body: JSON.stringify(body) })
-      .then(function () { say('Saved. The review is applied in a moment.'); setTimeout(load, 1500); })
+      .then(function () { say('Saved. The review is applied in a moment.'); setTimeout(reload, 1500); })
       .catch(function (e) { say('Could not save: ' + e.message); });
   }
 
-  // ----- Daily puzzles -----
+  function loadEntendreReviews() { renderReviews('entendre', 'entendreRows', 'entendreList', loadEntendreReviews); }
+  function loadStaircaseReviews() { renderReviews('staircase', 'staircaseRows', 'staircaseList', loadStaircaseReviews); }
+
+  // ----- Shared schedule helpers -----
 
   function addDays(dateStr, n) {
     var d = new Date(dateStr + 'T12:00:00Z');
@@ -138,12 +200,12 @@
     return dateStr + ' ' + d.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
   }
 
-  function categorySelect(categories, value) {
+  function categorySelect(categories, value, labelFn) {
     var s = document.createElement('select');
     var blank = document.createElement('option'); blank.value = ''; blank.textContent = '(none)'; s.appendChild(blank);
     var found = false;
     categories.forEach(function (c) {
-      var o = document.createElement('option'); o.value = c.name; o.textContent = c.name + ' (' + c.words + ')';
+      var o = document.createElement('option'); o.value = c.name; o.textContent = labelFn ? labelFn(c) : (c.name + ' (' + c.words + ')');
       if (c.name === value) { o.selected = true; found = true; }
       s.appendChild(o);
     });
@@ -160,8 +222,10 @@
     return td;
   }
 
-  function loadArchive() {
-    sayArchive('Loading…');
+  // ----- Entendre daily puzzles -----
+
+  function loadEntendreArchive() {
+    sayArchive('entendreArchiveMsg', 'Loading…');
     api('/api/admin/archive').then(function (j) {
       var byDate = {};
       j.days.forEach(function (d) { byDate[d.date] = d; });
@@ -169,7 +233,7 @@
       for (var i = 0; i < DAYS_AHEAD; i++) dates.push(addDays(j.today, i));
       j.days.forEach(function (d) { if (d.date > dates[dates.length - 1]) dates.push(d.date); });
 
-      var rows = $('archiveRows'); rows.textContent = '';
+      var rows = $('entendreArchiveRows'); rows.textContent = '';
       dates.forEach(function (date) {
         var day = byDate[date];
         var tr = document.createElement('tr');
@@ -182,18 +246,18 @@
         tr.appendChild(both);
         var actions = document.createElement('td');
         var save = document.createElement('button'); save.type = 'button'; save.textContent = 'Save';
-        save.onclick = function () { setDay({ date: date, category_a: a.value, category_b: b.value }); };
+        save.onclick = function () { setEntendreDay({ date: date, category_a: a.value, category_b: b.value }); };
         actions.appendChild(save);
         if (day) {
           var clear = document.createElement('button'); clear.type = 'button'; clear.textContent = 'Clear';
-          clear.onclick = function () { if (confirm('Clear ' + date + '? That day will get a random pair.')) setDay({ date: date, clear: true }); };
+          clear.onclick = function () { if (confirm('Clear ' + date + '? That day will get a random pair.')) setEntendreDay({ date: date, clear: true }); };
           actions.appendChild(clear);
         }
         tr.appendChild(actions);
         rows.appendChild(tr);
       });
 
-      var past = $('pastRows'); past.textContent = '';
+      var past = $('entendrePastRows'); past.textContent = '';
       j.days.filter(function (d) { return d.date < j.today; }).reverse().forEach(function (d) {
         var tr = document.createElement('tr');
         tr.appendChild(cell(dayLabel(d.date)));
@@ -203,34 +267,143 @@
         past.appendChild(tr);
       });
 
-      $('archiveSection').hidden = false;
+      $('entendreArchive').hidden = false;
       var empty = dates.filter(function (d) { return !byDate[d]; }).length;
-      sayArchive(empty ? empty + ' of the next ' + DAYS_AHEAD + ' days are empty.' : 'The next ' + DAYS_AHEAD + ' days are all set.');
+      sayArchive('entendreArchiveMsg', empty ? empty + ' of the next ' + DAYS_AHEAD + ' days are empty.' : 'The next ' + DAYS_AHEAD + ' days are all set.');
     }).catch(function (e) {
-      $('archiveSection').hidden = e.message === 'admin only';
-      sayArchive('Could not load the schedule: ' + e.message);
+      $('entendreArchive').hidden = e.message === 'admin only';
+      sayArchive('entendreArchiveMsg', 'Could not load the schedule: ' + e.message);
     });
   }
 
-  function setDay(body) {
-    sayArchive('Saving ' + body.date + '…');
+  function setEntendreDay(body) {
+    sayArchive('entendreArchiveMsg', 'Saving ' + body.date + '…');
     api('/api/admin/archive-set', { method: 'POST', body: JSON.stringify(body) })
       .then(function (j) {
-        sayArchive(j.cleared ? 'Cleared ' + j.cleared + '.' : 'Saved ' + j.date + ' (' + j.shared + ' words fit both).');
-        loadArchive();
+        sayArchive('entendreArchiveMsg', j.cleared ? 'Cleared ' + j.cleared + '.' : 'Saved ' + j.date + ' (' + j.shared + ' words fit both).');
+        loadEntendreArchive();
       })
-      .catch(function (e) { sayArchive('Could not save ' + body.date + ': ' + e.message); });
+      .catch(function (e) { sayArchive('entendreArchiveMsg', 'Could not save ' + body.date + ': ' + e.message); });
+  }
+
+  // ----- Staircase daily categories -----
+
+  function loadStaircaseArchive() {
+    sayArchive('staircaseArchiveMsg', 'Loading…');
+    api('/api/admin/archive?game=staircase').then(function (j) {
+      var byDate = {};
+      j.days.forEach(function (d) { byDate[d.date] = d; });
+      var dates = [];
+      for (var i = 0; i < DAYS_AHEAD; i++) dates.push(addDays(j.today, i));
+      j.days.forEach(function (d) { if (d.date > dates[dates.length - 1]) dates.push(d.date); });
+
+      var rows = $('staircaseArchiveRows'); rows.textContent = '';
+      dates.forEach(function (date) {
+        var day = byDate[date];
+        var tr = document.createElement('tr');
+        if (date === j.today) tr.className = 'today';
+        tr.appendChild(cell(dayLabel(date) + (date === j.today ? ' (today)' : '')));
+        var cat = categorySelect(j.categories, day && day.category, function (c) {
+          return c.name + ' (' + c.words + ' words, ' + c.lengths + ' rungs)';
+        });
+        var tdCat = document.createElement('td'); tdCat.appendChild(cat); tr.appendChild(tdCat);
+        var rungs = cell(day ? String(day.lengths) : 'empty');
+        if (!day) rungs.className = 'empty';
+        else if (day.lengths < 3) rungs.className = 'low';
+        tr.appendChild(rungs);
+        var actions = document.createElement('td');
+        var save = document.createElement('button'); save.type = 'button'; save.textContent = 'Save';
+        save.onclick = function () { setStaircaseDay({ date: date, category: cat.value, game: 'staircase' }); };
+        actions.appendChild(save);
+        if (day) {
+          var clear = document.createElement('button'); clear.type = 'button'; clear.textContent = 'Clear';
+          clear.onclick = function () {
+            if (confirm('Clear ' + date + '? That day will use the automatic category pick.')) {
+              setStaircaseDay({ date: date, clear: true, game: 'staircase' });
+            }
+          };
+          actions.appendChild(clear);
+        }
+        tr.appendChild(actions);
+        rows.appendChild(tr);
+      });
+
+      var past = $('staircasePastRows'); past.textContent = '';
+      j.days.filter(function (d) { return d.date < j.today; }).reverse().forEach(function (d) {
+        var tr = document.createElement('tr');
+        tr.appendChild(cell(dayLabel(d.date)));
+        tr.appendChild(cell(d.category));
+        tr.appendChild(cell(String(d.lengths)));
+        past.appendChild(tr);
+      });
+
+      $('staircaseArchive').hidden = false;
+      var empty = dates.filter(function (d) { return !byDate[d]; }).length;
+      sayArchive('staircaseArchiveMsg', empty ? empty + ' of the next ' + DAYS_AHEAD + ' days are empty.' : 'The next ' + DAYS_AHEAD + ' days are all set.');
+    }).catch(function (e) {
+      $('staircaseArchive').hidden = e.message === 'admin only';
+      sayArchive('staircaseArchiveMsg', 'Could not load the schedule: ' + e.message);
+    });
+  }
+
+  function setStaircaseDay(body) {
+    sayArchive('staircaseArchiveMsg', 'Saving ' + body.date + '…');
+    api('/api/admin/archive-set', { method: 'POST', body: JSON.stringify(body) })
+      .then(function (j) {
+        sayArchive('staircaseArchiveMsg', j.cleared
+          ? 'Cleared ' + j.cleared + '.'
+          : 'Saved ' + j.date + ' → ' + j.category + ' (' + j.lengths + ' rungs).');
+        loadStaircaseArchive();
+      })
+      .catch(function (e) { sayArchive('staircaseArchiveMsg', 'Could not save ' + body.date + ': ' + e.message); });
+  }
+
+  function openEntendre() {
+    showView('entendre');
+    say('');
+    loadEntendreReviews();
+    loadEntendreArchive();
+  }
+
+  function openStaircase() {
+    showView('staircase');
+    say('');
+    loadStaircaseReviews();
+    loadStaircaseArchive();
+  }
+
+  function backToPicker() {
+    showView('picker');
+    say('');
+    $('entendreList').hidden = true;
+    $('entendreArchive').hidden = true;
+    $('staircaseList').hidden = true;
+    $('staircaseArchive').hidden = true;
   }
 
   auth.onAuthStateChanged(function (u) {
     $('signin').hidden = !!u;
     $('signout').hidden = !u;
     $('who').textContent = u ? 'Signed in as ' + (u.email || u.uid) : '';
-    if (u) { load(); loadArchive(); }
-    else { $('list').hidden = true; $('archiveSection').hidden = true; say('Sign in with the admin account.'); }
+    if (u) {
+      showView(view === 'entendre' || view === 'staircase' ? view : 'picker');
+      if (view === 'entendre') openEntendre();
+      else if (view === 'staircase') openStaircase();
+      else say('Pick a game to continue.');
+    } else {
+      $('gamePicker').hidden = true;
+      $('entendreAdmin').hidden = true;
+      $('staircaseAdmin').hidden = true;
+      view = 'picker';
+      say('Sign in with the admin account.');
+    }
   });
   $('signin').onclick = function () { say(''); auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function (e) { say('Sign-in failed: ' + e.message); }); };
   $('signout').onclick = function () { auth.signOut(); };
+  $('pickEntendre').onclick = openEntendre;
+  $('pickStaircase').onclick = openStaircase;
+  $('backEntendre').onclick = backToPicker;
+  $('backStaircase').onclick = backToPicker;
 })();
 </script>
 </body>
