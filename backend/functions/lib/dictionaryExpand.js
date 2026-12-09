@@ -1,6 +1,7 @@
 // Propose (and optionally apply) dictionary words into existing Entendre/Staircase categories.
 // Source lists come from the bundled CATS_RAW in entendre/words.js (WordNet-style category bags).
-// Default mode fills thin length buckets only; approve-all is available but noisy.
+// Preferred path: mode "all" with quality filter + optional per-category cap (broad shared-DB fill).
+// mode "thin" remains for Staircase length-bucket top-ups only.
 
 const STAGING_PROJECT = 'swift-implement-516522-s8';
 const PROD_PROJECT = 'kagedaily';
@@ -153,11 +154,21 @@ function candidateWordsForSource(catsRaw, sourceName, { banned, alreadyInTarget 
 }
 
 function sortCandidates(words) {
-  return words.slice().sort((a, b) => qualityScore(b) - qualityScore(a) || a.localeCompare(b));
+  return words.slice().sort((a, b) => qualityScore(b) - qualityScore(a) || a.length - b.length || a.localeCompare(b));
 }
 
-// mode: 'thin' fills each length up to targetPerLen; 'all' takes every non-low-quality candidate.
-function proposeExpansion({ catsRaw, payload, mode = 'thin', targetPerLen = DEFAULT_TARGET_PER_LEN, includeLowQuality = false, sourceMap = SOURCE_MAP }) {
+// mode: 'all' takes quality-filtered candidates (optionally capped per category);
+// 'thin' fills each length up to targetPerLen only.
+function proposeExpansion({
+  catsRaw,
+  payload,
+  mode = 'all',
+  targetPerLen = DEFAULT_TARGET_PER_LEN,
+  includeLowQuality = false,
+  minQuality = 0,
+  capPerCategory = 0,
+  sourceMap = SOURCE_MAP,
+}) {
   const { byWord, byCat, banned } = parseWordsPayload(payload);
   const additions = []; // { word, target, categories, action: 'create'|'retag', source }
   const summary = [];
@@ -165,7 +176,8 @@ function proposeExpansion({ catsRaw, payload, mode = 'thin', targetPerLen = DEFA
   for (const entry of sourceMap) {
     const have = byCat.get(entry.target) || new Set();
     const pool = candidateWordsForSource(catsRaw, entry.source, { banned, alreadyInTarget: have });
-    const filtered = includeLowQuality ? pool : pool.filter((w) => !isLowQuality(w));
+    let filtered = includeLowQuality ? pool : pool.filter((w) => !isLowQuality(w));
+    if (minQuality > 0) filtered = filtered.filter((w) => qualityScore(w) >= minQuality);
     const byLen = {};
     for (const w of filtered) (byLen[w.length] = byLen[w.length] || []).push(w);
 
@@ -177,6 +189,7 @@ function proposeExpansion({ catsRaw, payload, mode = 'thin', targetPerLen = DEFA
     let picked = [];
     if (mode === 'all') {
       picked = sortCandidates(filtered);
+      if (capPerCategory > 0) picked = picked.slice(0, capPerCategory);
     } else {
       for (let len = MIN_LEN; len <= MAX_LEN; len++) {
         const need = Math.max(0, targetPerLen - (haveByLen[len] || 0));
@@ -240,6 +253,8 @@ function proposeExpansion({ catsRaw, payload, mode = 'thin', targetPerLen = DEFA
   return {
     mode,
     targetPerLen: mode === 'thin' ? targetPerLen : null,
+    minQuality: minQuality || 0,
+    capPerCategory: capPerCategory || 0,
     counts: {
       create: items.filter((i) => i.action === 'create').length,
       retag: items.filter((i) => i.action === 'retag').length,

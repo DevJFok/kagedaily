@@ -3,11 +3,12 @@
 // Apply writes only to staging project swift-implement-516522-s8, and only with --apply
 // plus SEED_TOKEN. Production is never written.
 //
-// Usage (from backend/functions):
-//   node scripts/expand-dictionary.js
-//   node scripts/expand-dictionary.js --mode thin --target 8 --out ../../seed/dictionary-expand-proposal.json
+// Preferred (broad shared-DB fill, quality-filtered + capped — ask before uncapped):
+//   node scripts/expand-dictionary.js --mode all --cap 20 --min-quality 3 --out ../../seed/dictionary-expand-proposal.json
+// Uncapped quality-filtered (thousands — do not --apply without owner OK):
 //   node scripts/expand-dictionary.js --mode all --out /tmp/all.json
-//   SEED_TOKEN=... node scripts/expand-dictionary.js --apply --mode thin --target 8
+// Thin length top-up only:
+//   node scripts/expand-dictionary.js --mode thin --target 8
 const fs = require('fs');
 const path = require('path');
 const {
@@ -59,10 +60,14 @@ async function commitWrites(token, projectId, writes) {
 }
 
 async function main() {
-  const mode = argValue('--mode', 'thin');
+  const mode = argValue('--mode', 'all');
   if (mode !== 'thin' && mode !== 'all') throw new Error('--mode must be thin or all');
   const targetPerLen = Number(argValue('--target', String(DEFAULT_TARGET_PER_LEN)));
   if (!Number.isFinite(targetPerLen) || targetPerLen < 1) throw new Error('--target must be a positive number');
+  const capPerCategory = Number(argValue('--cap', '0'));
+  if (!Number.isFinite(capPerCategory) || capPerCategory < 0) throw new Error('--cap must be >= 0');
+  const minQuality = Number(argValue('--min-quality', '0'));
+  if (!Number.isFinite(minQuality)) throw new Error('--min-quality must be a number');
   const wordsUrl = argValue('--words-url', 'https://staging.kagedaily.com/api/words');
   const catsPath = path.resolve(argValue('--cats-from', path.join(__dirname, '../../../entendre/words.js')));
   const outPath = argValue('--out', '');
@@ -77,7 +82,16 @@ async function main() {
     mode,
     targetPerLen,
     includeLowQuality,
+    minQuality,
+    capPerCategory,
   });
+
+  if (mode === 'all' && !capPerCategory && proposal.counts.total > 300) {
+    console.error(
+      `WARNING: uncapped broad proposal is ${proposal.counts.total} items (>300). `
+      + 'Ask the owner before --apply. Prefer --cap 20 --min-quality 3 for a first batch.'
+    );
+  }
 
   const report = {
     generated_at: new Date().toISOString(),
@@ -97,6 +111,8 @@ async function main() {
   console.log(JSON.stringify({
     mode: report.mode,
     targetPerLen: report.targetPerLen,
+    minQuality: report.minQuality,
+    capPerCategory: report.capPerCategory,
     counts: report.counts,
     per_category: report.summary.map((s) => ({
       target: s.target,
@@ -117,6 +133,13 @@ async function main() {
   }
 
   if (!apply) return;
+
+  if (mode === 'all' && !capPerCategory && proposal.counts.total > 300) {
+    throw new Error('refusing uncapped --apply over 300 items; pass --cap or get owner confirmation and use --force-large');
+  }
+  if (proposal.counts.total > 300 && !hasFlag('--force-large')) {
+    throw new Error(`refusing --apply of ${proposal.counts.total} items without --force-large`);
+  }
 
   const token = process.env.SEED_TOKEN;
   if (!token) throw new Error('SEED_TOKEN is not set');

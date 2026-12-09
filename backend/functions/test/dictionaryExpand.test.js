@@ -120,3 +120,24 @@ test('parseWordsPayload builds category sets and bans', () => {
   assert.equal(parsed.byCat.get('animal').has('tiger'), true);
   assert.equal(parsed.banned.has('nope'), true);
 });
+
+test('broad mode respects per-category cap and min quality', () => {
+  const catsRaw = {
+    color: 'red blue green yellow orange purple indigo violet crimson scarlet azure',
+  };
+  const payload = {
+    wordRows: [['category', 'word', 'status'], ['5 letters,food', 'apple', 'approved']],
+    blockRows: [['word']],
+  };
+  const proposal = proposeExpansion({
+    catsRaw,
+    payload,
+    mode: 'all',
+    minQuality: 2,
+    capPerCategory: 3,
+    sourceMap: [{ source: 'color', target: 'color', ancestors: [] }],
+  });
+  assert.equal(proposal.items.length, 3);
+  assert.equal(proposal.capPerCategory, 3);
+  assert.equal(proposal.minQuality, 2);
+});
