@@ -7,6 +7,7 @@
 | `idle` | No-op |
 | `run 1` | Copy prod→staging (wipes staging-only words), naming cleanup, phase1 expand |
 | `run 2 nocopy` | **No prod copy.** Naming/jaimie ensure + phase2 new-category import |
+| `run 3 nocopy` | **No prod copy.** Phase1 then phase2 (quality-filter follow-ups on both maps) |
 
 ## Production trigger `run-expand-production.txt`
 
