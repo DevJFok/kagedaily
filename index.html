@@ -34,12 +34,18 @@
   .auth:hover, .auth:focus-visible { border-color: var(--cream); outline: none; }
   .auth-status { font-size: 13px; color: var(--muted); }
   .auth-error { font-size: 13px; color: var(--accent-text); }
+  /* Top "today" box + lower tiles rotate by unfinished-first order (Entendre → Staircase → future). */
   .banner { border-radius: 12px; padding: 20px 18px; background: #0b1430 url("assets/entendre-bg.svg") center / cover no-repeat; color: var(--cream); }
+  .banner.theme-entendre { background: #0b1430 url("assets/entendre-bg.svg") center / cover no-repeat; }
+  .banner.theme-staircase { background: #1a3a2f; }
+  .banner.done { opacity: 0.92; }
   .kicker { font-size: 12px; color: var(--cream); opacity: 0.85; margin: 0 0 4px; }
   .name { font-size: 30px; font-weight: 500; margin: 0 0 4px; color: #ffffff; }
   .desc { font-size: 15px; margin: 0 0 16px; }
   .play { display: inline-block; min-height: 44px; line-height: 44px; padding: 0 22px; border-radius: 8px; background: var(--cream); color: var(--plum); font-size: 15px; font-weight: 500; text-decoration: none; }
   .play:hover, .play:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+  .banner-status { display: inline-block; margin: 0 0 10px; font-size: 12px; color: var(--done); font-weight: 500; }
+  .banner-status[hidden] { display: none; }
   .timer { font-size: 14px; color: var(--cream); margin: 12px 0 0; }
   .timer strong { font-weight: 500; font-variant-numeric: tabular-nums; }
   .streak { margin: 16px 0 0; padding: 14px; border-radius: 12px; background: var(--panel); border: 0.5px solid var(--line); }
@@ -56,10 +62,15 @@
   .section-title { font-size: 15px; font-weight: 500; margin: 24px 0 10px; }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .tile { aspect-ratio: 1 / 1; border-radius: 12px; background: var(--panel); border: 1px dashed var(--line); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; color: var(--muted); padding: 8px; text-decoration: none; }
-  a.tile.live { border-style: solid; border-color: var(--line); color: var(--cream); background: #18352d; }
+  a.tile.live { border-style: solid; border-color: var(--line); color: var(--cream); background: #18352d; flex-direction: column; gap: 4px; }
+  a.tile.live.theme-entendre { background: #0b1430; }
+  a.tile.live.theme-staircase { background: #18352d; }
+  a.tile.live.done { border-color: var(--done); }
   a.tile.live:hover, a.tile.live:focus-visible { border-color: var(--accent-text); color: #fff; outline: none; }
-  a.tile.live strong { display: block; font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  a.tile.live strong { display: block; font-size: 15px; font-weight: 500; margin-bottom: 0; }
   a.tile.live span { display: block; font-size: 12px; color: var(--muted); }
+  a.tile.live .tile-mark { display: block; width: 40px; height: 40px; margin: 0 auto 6px; border-radius: 10px; border: 1px dashed rgba(248, 236, 216, 0.35); background: rgba(0, 0, 0, 0.18); }
+  a.tile.live .tile-done { font-size: 11px; color: var(--done); }
   .foot { margin-top: 32px; font-size: 13px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
   .foot a:hover, .foot a:focus-visible { color: var(--cream); }
 
@@ -103,11 +114,12 @@
   <p class="auth-error" id="auth-error" role="status" hidden></p>
 
   <main>
-    <section class="banner" aria-labelledby="today-title">
-      <p class="kicker">Today's puzzle</p>
+    <section class="banner theme-entendre" id="today-box" aria-labelledby="today-title">
+      <p class="kicker" id="today-kicker">Today's puzzle</p>
+      <p class="banner-status" id="today-status" hidden>Finished today</p>
       <h1 class="name" id="today-title">Entendre</h1>
-      <p class="desc">Two categories. Two minutes. Words that fit both score the most.</p>
-      <a class="play" href="entendre/">Play today</a>
+      <p class="desc" id="today-desc">Two categories. Two minutes. Words that fit both score the most.</p>
+      <a class="play" id="today-play" href="entendre/">Play today</a>
       <p class="timer" id="timer" aria-live="off">Next puzzle in <strong id="countdown">--:--:--</strong></p>
     </section>
 
@@ -119,14 +131,9 @@
       <div class="days" id="days"></div>
     </section>
 
-    <h2 class="section-title">More games</h2>
-    <div class="grid" aria-label="More games">
-      <a class="tile live" href="staircase/"><strong>Staircase</strong><span>Daily climb</span></a>
-      <div class="tile" aria-disabled="true">Coming soon</div>
-      <div class="tile" aria-disabled="true">Coming soon</div>
-      <div class="tile" aria-disabled="true">Coming soon</div>
-      <div class="tile" aria-disabled="true">Coming soon</div>
-      <div class="tile" aria-disabled="true">Coming soon</div>
+    <h2 class="section-title" id="more-title">More games</h2>
+    <div class="grid" id="games-grid" aria-label="More games">
+      <!-- Filled by renderGameBoxes(): unfinished bubble up; finished drop below. Logo assets held until pick. -->
     </div>
   </main>
 
@@ -146,6 +153,29 @@
     var TZ = 'America/New_York';
     var PLAYED_KEY = 'entendre_played';
     var SCORES_KEY = 'entendre_scores';
+    var STAIRCASE_PLAYED_KEY = 'staircase_played';
+    var COMING_SOON_SLOTS = 5;
+    // Canonical order: Entendre → Staircase → future games. Unfinished bubble to the top box.
+    var GAMES = [
+      {
+        id: 'entendre',
+        name: 'Entendre',
+        blurb: 'Two categories. Two minutes. Words that fit both score the most.',
+        tileBlurb: 'Double meanings',
+        href: 'entendre/',
+        theme: 'theme-entendre',
+        playedKey: PLAYED_KEY
+      },
+      {
+        id: 'staircase',
+        name: 'Staircase',
+        blurb: 'Climb a category by filling words of increasing length.',
+        tileBlurb: 'Daily climb',
+        href: 'staircase/',
+        theme: 'theme-staircase',
+        playedKey: STAIRCASE_PLAYED_KEY
+      }
+    ];
     var remote = null; // scores from the signed-in account; null until loaded, when signed out, or when the account has no list
     var acct = window.EntendreAccount;
     var authBtn = document.getElementById('auth-btn');
@@ -187,6 +217,76 @@
       var list = readJson(PLAYED_KEY, []);
       if (signedIn() && remote) Object.keys(remote).forEach(function (d) { if (list.indexOf(d) < 0) list.push(d); });
       return list;
+    }
+
+    function gameFinishedToday(game, today) {
+      if (game.id === 'entendre') return playedDates().indexOf(today) >= 0;
+      return readJson(game.playedKey, []).indexOf(today) >= 0;
+    }
+
+    // Unfinished first (canonical order), then finished (same order). First slot = top box.
+    function orderedGames(today) {
+      var open = [];
+      var done = [];
+      GAMES.forEach(function (g) {
+        if (gameFinishedToday(g, today)) done.push(g);
+        else open.push(g);
+      });
+      return open.concat(done);
+    }
+
+    function renderGameBoxes() {
+      var today = nyDateString(new Date());
+      var ordered = orderedGames(today);
+      var featured = ordered[0] || GAMES[0];
+      var rest = ordered.slice(1);
+      var box = document.getElementById('today-box');
+      var status = document.getElementById('today-status');
+      var finished = gameFinishedToday(featured, today);
+
+      box.className = 'banner ' + featured.theme + (finished ? ' done' : '');
+      document.getElementById('today-kicker').textContent = finished ? 'Finished today' : "Today's puzzle";
+      status.hidden = !finished;
+      document.getElementById('today-title').textContent = featured.name;
+      document.getElementById('today-desc').textContent = featured.blurb;
+      var play = document.getElementById('today-play');
+      play.href = featured.href;
+      play.textContent = finished ? 'Play again' : 'Play today';
+
+      var grid = document.getElementById('games-grid');
+      grid.innerHTML = '';
+      rest.forEach(function (g) {
+        var done = gameFinishedToday(g, today);
+        var a = document.createElement('a');
+        a.className = 'tile live ' + g.theme + (done ? ' done' : '');
+        a.href = g.href;
+        // Logo placeholder until the user picks from the 6 concept options.
+        var mark = document.createElement('span');
+        mark.className = 'tile-mark';
+        mark.setAttribute('aria-hidden', 'true');
+        a.appendChild(mark);
+        var strong = document.createElement('strong');
+        strong.textContent = g.name;
+        a.appendChild(strong);
+        var span = document.createElement('span');
+        span.textContent = g.tileBlurb;
+        a.appendChild(span);
+        if (done) {
+          var doneLabel = document.createElement('span');
+          doneLabel.className = 'tile-done';
+          doneLabel.textContent = 'Done';
+          a.appendChild(doneLabel);
+        }
+        grid.appendChild(a);
+      });
+      for (var i = 0; i < COMING_SOON_SLOTS; i++) {
+        var soon = document.createElement('div');
+        soon.className = 'tile';
+        soon.setAttribute('aria-disabled', 'true');
+        soon.textContent = 'Coming soon';
+        grid.appendChild(soon);
+      }
+      document.getElementById('more-title').textContent = rest.length ? 'More games' : 'Coming soon';
     }
 
     function renderWeek() {
@@ -242,7 +342,8 @@
       remote = null;
       renderAuth();
       renderWeek();
-      if (signedIn()) acct.loadScores().then(function (s) { remote = s; renderWeek(); });
+      renderGameBoxes();
+      if (signedIn()) acct.loadScores().then(function (s) { remote = s; renderWeek(); renderGameBoxes(); });
     }
 
     function showError(msg) { authError.textContent = msg; authError.hidden = !msg; }
@@ -276,6 +377,7 @@
     }
     renderAuth();
     renderWeek();
+    renderGameBoxes();
     tick();
     setInterval(tick, 1000);
   })();
