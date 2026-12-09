@@ -95,13 +95,22 @@ function encodeValue(v) {
   return { stringValue: String(v) };
 }
 
-function assertStagingOnly(projectId) {
-  if (projectId !== STAGING_PROJECT) throw new Error(`refusing write: want ${STAGING_PROJECT}, got ${projectId}`);
-  if (projectId === PROD_PROJECT) throw new Error('refusing to write to production');
+function assertProjectAllowed(projectId, { allowProd = false } = {}) {
+  if (projectId === STAGING_PROJECT) return;
+  if (projectId === PROD_PROJECT) {
+    if (!allowProd) throw new Error('refusing to write to production without allowProd');
+    return;
+  }
+  throw new Error(`refusing project ${projectId}; expected ${STAGING_PROJECT} or ${PROD_PROJECT}`);
 }
 
-function writesForWordRetags(changes, projectId = STAGING_PROJECT, now = new Date()) {
-  assertStagingOnly(projectId);
+function assertStagingOnly(projectId) {
+  assertProjectAllowed(projectId, { allowProd: false });
+  if (projectId !== STAGING_PROJECT) throw new Error(`refusing write: want ${STAGING_PROJECT}, got ${projectId}`);
+}
+
+function writesForWordRetags(changes, projectId = STAGING_PROJECT, now = new Date(), { allowProd = false } = {}) {
+  assertProjectAllowed(projectId, { allowProd });
   const db = `projects/${projectId}/databases/(default)/documents`;
   return changes.map((c) => ({
     update: {
@@ -115,8 +124,8 @@ function writesForWordRetags(changes, projectId = STAGING_PROJECT, now = new Dat
   }));
 }
 
-function writesForArchiveRemaps(changes, projectId = STAGING_PROJECT) {
-  assertStagingOnly(projectId);
+function writesForArchiveRemaps(changes, projectId = STAGING_PROJECT, { allowProd = false } = {}) {
+  assertProjectAllowed(projectId, { allowProd });
   const db = `projects/${projectId}/databases/(default)/documents`;
   return changes.map((c) => ({
     update: {
@@ -132,8 +141,8 @@ function writesForArchiveRemaps(changes, projectId = STAGING_PROJECT) {
 }
 
 // Drop orphan category docs so they are not offered as known tree names.
-function deletesForOrphanCategories(names, projectId = STAGING_PROJECT) {
-  assertStagingOnly(projectId);
+function deletesForOrphanCategories(names, projectId = STAGING_PROJECT, { allowProd = false } = {}) {
+  assertProjectAllowed(projectId, { allowProd });
   const db = `projects/${projectId}/databases/(default)/documents`;
   return names.map((name) => ({ delete: `${db}/kagedaily_categories/${name}` }));
 }
@@ -162,6 +171,7 @@ function unmappedCatsRawReview(catsRaw, livePlayableCats, sourceMap) {
 
 module.exports = {
   STAGING_PROJECT,
+  PROD_PROJECT,
   ORPHAN_CATEGORY_DOCS,
   norm,
   parseCategoriesField,
@@ -173,5 +183,6 @@ module.exports = {
   deletesForOrphanCategories,
   unmappedCatsRawReview,
   assertStagingOnly,
+  assertProjectAllowed,
   encodeValue,
 };
