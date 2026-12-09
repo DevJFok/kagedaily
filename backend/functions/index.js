@@ -5,6 +5,9 @@ const { submitScore } = require('./lib/scoreService');
 const { createFirestoreStore } = require('./lib/firestoreStore');
 const { withinLimit } = require('./lib/rateLimit');
 const { createRateLimitStore } = require('./lib/rateLimitStore');
+const {
+  leaderboardPlayersPath, formatEntries, normalizeLimit,
+} = require('./lib/leaderboardService');
 
 if (!admin.apps.length) admin.initializeApp();
 
@@ -50,10 +53,17 @@ async function appCheckAllows(req, endpoint) {
 
 // A signed-in request must come with a Firebase ID token. The uid is taken from the token, never from the body.
 async function verifiedUid(req) {
+  const user = await verifiedUser(req);
+  return user ? user.uid : null;
+}
+
+// Same as verifiedUid, plus a public first name from the token (for the leaderboard).
+async function verifiedUser(req) {
   const m = /^Bearer (.+)$/.exec(req.get('Authorization') || '');
   if (!m) return null;
   try {
-    return (await admin.auth().verifyIdToken(m[1])).uid;
+    const decoded = await admin.auth().verifyIdToken(m[1]);
+    return { uid: decoded.uid, name: decoded.name || '' };
   } catch (e) {
     return null;
   }
@@ -71,9 +81,10 @@ exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: 10
   try {
     const body = bodyOf(req);
     if (body.uid) {
-      const uid = await verifiedUid(req);
-      if (!uid) return res.status(401).json({ ok: false, error: 'sign-in token required' });
-      body.uid = uid;
+      const user = await verifiedUser(req);
+      if (!user) return res.status(401).json({ ok: false, error: 'sign-in token required' });
+      body.uid = user.uid;
+      body.display_name = user.name;
     }
     const result = await submitScore(createFirestoreStore(), body, new Date());
     return res.status(result.status).json(result.body);
@@ -276,6 +287,33 @@ exports.staircasePopularity = onRequest({ region: 'us-central1', cors: false, ma
     return res.status(result.status).json(result.body);
   } catch (err) {
     console.error('staircase popularity read failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// Cross-game daily board for the homepage. Served at /api/leaderboard.
+// Defaults to today's New York game day. Public read (like /api/stats); only signed-in daily scores appear.
+exports.leaderboard = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+  cors(req, res);
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  const date = String(req.query.date || gameDate(new Date()));
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return res.status(400).json({ ok: false, error: 'bad date' });
+  const limit = normalizeLimit(req.query.limit);
+  try {
+    const snap = await admin.firestore().collection(leaderboardPlayersPath(date)).get();
+    const docs = snap.docs.map((d) => d.data() || {});
+    res.set('Cache-Control', 'public, max-age=30, must-revalidate');
+    return res.json({
+      ok: true,
+      date,
+      period: 'daily',
+      games: ['entendre', 'staircase'],
+      metric: 'combined_total',
+      entries: formatEntries(docs, limit),
+    });
+  } catch (err) {
+    console.error('leaderboard read failed', err && err.message);
     return res.status(500).json({ ok: false, error: 'server error' });
   }
 });

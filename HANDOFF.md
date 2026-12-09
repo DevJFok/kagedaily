@@ -141,6 +141,7 @@ Hosting rewrites `/api/*` to these functions; the rewrites are in `firebase.json
 | `/api/archive` | `archive` | Daily schedule, cached for 5 minutes |
 | `/api/score` | `score` | Saves a score. One daily score per account per day. Updates the daily curve stats or the endless curve stats. |
 | `/api/my-scores` | `myScores` | A signed-in player's last 60 daily scores |
+| `/api/leaderboard` | `leaderboard` | Homepage cross-game daily board (Entendre + Staircase combined total for the NY game day) |
 | `/api/submit-words` | `submitWord` | Rejected words go into the review queue. Cap: 200 per device per game day. |
 | `/api/stats` | `stats` | Curve numbers; `mode=endless` returns the endless curve |
 | `/api/staircase-word` | `staircaseWord` | Increment Staircase word popularity for date+category (once per device) |
@@ -233,7 +234,7 @@ The Google Sheets (word list and archive) are now **historical copies only**. Pr
     - Unshare the archive sheets from the cloud service accounts.
 17. **Staircase dictionary expansion (later).** Validation today uses only the Entendre approved word list for the day's category. Later: allow a broader dictionary (or player submissions) so more lengths fill out.
 18. **Staircase scoring stretch: live on staging (PR #37).** Accepted words increment Firestore `staircase_popularity/{date}__{category}/words/{word}` (once per device). Finish score scales by relative frequency within each length (most common → 10 pts). APIs: `/api/staircase-word`, `/api/staircase-popularity`.
-19. **Homepage cross-game leaderboard (later).** Show scores across Entendre, Staircase, and future games on the homepage.
+19. **Homepage cross-game leaderboard: built on staging (PR pending).** `/api/leaderboard` + `leaderboards/{date}/players/{uid}`; homepage section ranks signed-in daily Entendre + Staircase by combined total. Only scores submitted after this ships appear (no historical backfill yet).
 20. **Staircase on staging: mockup in PR #37.** Daily-only at `/staircase/`, homepage tile, score + stats `game_id=staircase`. Separate daily category via date hash (avoids Entendre's A/B when possible). Do **not** merge to `production` until the owner says release.
 
 ### Known small issues

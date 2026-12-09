@@ -49,6 +49,18 @@
   .dot.done { background: var(--done); border-color: var(--done); }
   .dot.today { border: 2px solid var(--accent-text); }
   .score { min-height: 18px; margin-top: 4px; font-size: 13px; font-weight: 500; color: var(--cream); font-variant-numeric: tabular-nums; }
+  .board { margin: 16px 0 0; padding: 14px; border-radius: 12px; background: var(--panel); border: 0.5px solid var(--line); }
+  .board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+  .board-head h2 { font-size: 15px; font-weight: 500; margin: 0; }
+  .board-note { font-size: 13px; color: var(--muted); margin: 0; }
+  .board-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .board-table th { font-weight: 500; color: var(--muted); text-align: right; padding: 0 0 8px; border-bottom: 0.5px solid var(--line); }
+  .board-table th:first-child, .board-table th:nth-child(2) { text-align: left; }
+  .board-table td { padding: 8px 0; border-bottom: 0.5px solid var(--line); text-align: right; color: var(--cream); }
+  .board-table td:first-child, .board-table td:nth-child(2) { text-align: left; }
+  .board-table tr:last-child td { border-bottom: 0; }
+  .board-rank { color: var(--accent-text); width: 2ch; }
+  .board-empty { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .section-title { font-size: 15px; font-weight: 500; margin: 24px 0 10px; }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -74,6 +86,8 @@
     .play { min-height: 48px; line-height: 48px; padding: 0 28px; font-size: 16px; }
     .grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .streak { padding: 18px 20px; }
+    .board { padding: 18px 20px; }
+    .board-table { font-size: 14px; }
     .dot { max-width: 44px; }
     .score { font-size: 14px; }
   }
@@ -108,6 +122,16 @@
         <span class="streak-count" id="streak-count"></span>
       </div>
       <div class="days" id="days"></div>
+    </section>
+
+    <section class="board" aria-labelledby="board-title">
+      <div class="board-head">
+        <h2 id="board-title">Today’s leaderboard</h2>
+        <p class="board-note" id="board-note">Entendre + Staircase · combined</p>
+      </div>
+      <div id="board-body">
+        <p class="board-empty" id="board-empty">Loading today’s scores…</p>
+      </div>
     </section>
 
     <h2 class="section-title">More games</h2>
@@ -260,6 +284,78 @@
       document.getElementById('countdown').textContent = pad(h) + ':' + pad(m) + ':' + pad(sec);
     }
 
+    function fmtScore(v) {
+      return typeof v === 'number' ? String(v) : '—';
+    }
+
+    function th(label) {
+      var el = document.createElement('th');
+      el.scope = 'col';
+      el.textContent = label;
+      return el;
+    }
+
+    function td(text, className) {
+      var el = document.createElement('td');
+      if (className) el.className = className;
+      el.textContent = text;
+      return el;
+    }
+
+    function renderLeaderboard(payload) {
+      var body = document.getElementById('board-body');
+      var note = document.getElementById('board-note');
+      var entries = payload && Array.isArray(payload.entries) ? payload.entries : [];
+      if (payload && payload.date) {
+        note.textContent = 'Entendre + Staircase · ' + payload.date + ' (NY)';
+      }
+      body.textContent = '';
+      if (!entries.length) {
+        var empty = document.createElement('p');
+        empty.className = 'board-empty';
+        empty.textContent = 'No signed-in scores yet today. Play Entendre or Staircase while signed in to appear here.';
+        body.appendChild(empty);
+        return;
+      }
+      var table = document.createElement('table');
+      table.className = 'board-table';
+      var head = document.createElement('thead');
+      var headRow = document.createElement('tr');
+      ['#', 'Player', 'Ent', 'Str', 'Total'].forEach(function (label) { headRow.appendChild(th(label)); });
+      head.appendChild(headRow);
+      table.appendChild(head);
+      var tbody = document.createElement('tbody');
+      entries.forEach(function (e) {
+        var row = document.createElement('tr');
+        row.appendChild(td(String(e.rank), 'board-rank'));
+        row.appendChild(td(e.name || 'Player'));
+        row.appendChild(td(fmtScore(e.entendre)));
+        row.appendChild(td(fmtScore(e.staircase)));
+        row.appendChild(td(fmtScore(e.total)));
+        tbody.appendChild(row);
+      });
+      table.appendChild(tbody);
+      body.appendChild(table);
+    }
+
+    function loadLeaderboard() {
+      var today = nyDateString(new Date());
+      var url = '/api/leaderboard?date=' + encodeURIComponent(today) + '&limit=20';
+      if (!window.fetch) {
+        renderLeaderboard({ date: today, entries: [] });
+        return;
+      }
+      window.fetch(url)
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j && j.ok) renderLeaderboard(j);
+          else renderLeaderboard({ date: today, entries: [] });
+        }, function () {
+          document.getElementById('board-body').innerHTML =
+            '<p class="board-empty">Couldn’t load the leaderboard right now.</p>';
+        });
+    }
+
     // Sign-in needs Firebase. If it can't start, the page still works as a guest.
     if (acct && acct.init()) {
       authBtn.hidden = false;
@@ -267,6 +363,7 @@
     }
     renderAuth();
     renderWeek();
+    loadLeaderboard();
     tick();
     setInterval(tick, 1000);
   })();

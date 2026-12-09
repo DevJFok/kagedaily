@@ -53,6 +53,17 @@ Counters for the results curve, so reads don't scan every score. Maintained by t
 | `sum_sq` | number | For the standard deviation |
 | `scores_bucket` | map<string, number> | Histogram by 100-point bucket, for "share below me" |
 
+### `leaderboards/{date}/players/{uid}`
+Homepage cross-game daily board. Written only when a signed-in account saves a `daily` score. Guests never appear. On each write the backend also reads the player's other-game score for that date (if any) so the row stays in sync.
+| Field | Type | Notes |
+|---|---|---|
+| `uid` | string | Google account ID |
+| `name` | string | Public first name only |
+| `entendre` | number or null | That day's Entendre daily score |
+| `staircase` | number or null | That day's Staircase daily score |
+| `total` | number | Sum of the non-null game scores (nulls count as 0) |
+| `updated_at` | timestamp | |
+
 ### `admins/{uid}`
 Admin allow-list, mirrored into the custom claim `admin: true`. Admin page checks the claim, and the backend enforces it.
 
