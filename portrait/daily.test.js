@@ -20,11 +20,11 @@ test('hashDate is stable and date-sensitive', () => {
 test('resolveDaily uses schedule when present', () => {
   puzzles.setStore({
     subjects: puzzles.FALLBACK.subjects,
-    schedule: { '2026-12-09': 'eiffel-tower' },
+    schedule: { '2026-12-09': 'monkey-king' },
   });
   const resolved = daily.resolveDaily(puzzles, '2026-12-09');
-  assert.equal(resolved.subject.id, 'eiffel-tower');
-  assert.equal(resolved.scheduled, 'eiffel-tower');
+  assert.equal(resolved.subject.id, 'monkey-king');
+  assert.equal(resolved.scheduled, 'monkey-king');
   assert.equal(resolved.missing, false);
 });
 
@@ -45,10 +45,11 @@ test('pickByHash is deterministic for a date', () => {
   assert.equal(a.id, b.id);
 });
 
-test('matchGuess accepts name and aliases', () => {
+test('matchGuess accepts English and Chinese aliases', () => {
   puzzles.setStore(puzzles.FALLBACK);
-  const subject = puzzles.getById('mona-lisa');
-  assert.equal(puzzles.matchGuess(subject, 'Mona Lisa'), true);
-  assert.equal(puzzles.matchGuess(subject, 'la gioconda'), true);
+  const subject = puzzles.getById('monkey-king');
+  assert.equal(puzzles.matchGuess(subject, 'Monkey King'), true);
+  assert.equal(puzzles.matchGuess(subject, 'Sun Wukong'), true);
+  assert.equal(puzzles.matchGuess(subject, '孫悟空'), true);
   assert.equal(puzzles.matchGuess(subject, 'van gogh'), false);
 });

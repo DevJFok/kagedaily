@@ -14,15 +14,13 @@
     mode: 'daily', // daily | unlimited
     subject: null,
     date: '',
-    shown: 1, // 1..6 currently visible index (count of images revealed)
-    viewing: 1, // which image is in the main frame
+    shown: 1, // 1..6 count of gallery cells revealed (clear)
     solved: false,
     wrongGuesses: 0,
     guessScore: 0,
     bonusCorrect: false,
     finished: false,
   };
-  var suggestIndex = -1;
 
   function say(text, ok) {
     var el = $('msg');
@@ -64,96 +62,36 @@
     return state.subject.images[index1 - 1];
   }
 
-  function renderMain() {
-    var img = $('main-image');
-    var frame = $('frame');
-    img.src = imageSrc(state.viewing);
-    img.alt = 'Portrait clue ' + state.viewing + ' of 6';
-    frame.classList.remove('reveal-pulse');
-    void frame.offsetWidth;
-    frame.classList.add('reveal-pulse');
-    renderStrip();
+  // All six cells stay in the grid. Unrevealed cells stay blurred/hidden; wrong guesses clear the next.
+  function renderGallery(pulseIndex) {
+    var host = $('gallery');
+    host.textContent = '';
+    for (var i = 1; i <= root.PortraitScoring.IMAGE_COUNT; i++) {
+      var cell = document.createElement('div');
+      cell.className = 'gallery-cell';
+      var revealed = i <= state.shown;
+      cell.classList.toggle('revealed', revealed);
+      cell.classList.toggle('hidden-clue', !revealed);
+      if (pulseIndex && i === pulseIndex) cell.classList.add('just-revealed');
+      cell.setAttribute('aria-label', revealed
+        ? ('Clue ' + i + ' of 6, revealed')
+        : ('Clue ' + i + ' of 6, still hidden'));
+
+      var img = document.createElement('img');
+      img.src = imageSrc(i);
+      img.alt = '';
+      img.draggable = false;
+      cell.appendChild(img);
+
+      if (!revealed) {
+        var veil = document.createElement('span');
+        veil.className = 'veil';
+        veil.setAttribute('aria-hidden', 'true');
+        cell.appendChild(veil);
+      }
+      host.appendChild(cell);
+    }
     updateLiveScore();
-  }
-
-  function renderStrip() {
-    var host = $('strip');
-    host.textContent = '';
-    // Only earlier reveals belong in the strip; the current clue stays in the main frame.
-    for (var i = 1; i < state.shown; i++) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.setAttribute('aria-label', 'Show image ' + i);
-      if (i === state.viewing) btn.setAttribute('aria-current', 'true');
-      var thumb = document.createElement('img');
-      thumb.src = imageSrc(i);
-      thumb.alt = '';
-      btn.appendChild(thumb);
-      (function (idx) {
-        btn.onclick = function () {
-          state.viewing = idx;
-          renderMain();
-        };
-      })(i);
-      host.appendChild(btn);
-    }
-    if (state.shown > 1 && state.viewing < state.shown) {
-      var latest = document.createElement('button');
-      latest.type = 'button';
-      latest.className = 'strip-latest';
-      latest.textContent = 'Latest';
-      latest.setAttribute('aria-label', 'Show latest clue');
-      latest.onclick = function () {
-        state.viewing = state.shown;
-        renderMain();
-      };
-      host.appendChild(latest);
-    }
-  }
-
-  function hideSuggestions() {
-    $('suggestions').hidden = true;
-    $('suggestions').textContent = '';
-    suggestIndex = -1;
-    $('guess').setAttribute('aria-expanded', 'false');
-  }
-
-  function renderSuggestions(q) {
-    var list = root.PortraitPuzzles.suggest(q, 8);
-    var host = $('suggestions');
-    host.textContent = '';
-    if (!list.length || !String(q || '').trim()) {
-      hideSuggestions();
-      return;
-    }
-    list.forEach(function (name, i) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.setAttribute('role', 'option');
-      btn.textContent = name;
-      btn.onmousedown = function (e) { e.preventDefault(); };
-      btn.onclick = function () {
-        $('guess').value = name;
-        hideSuggestions();
-        $('guess').focus();
-      };
-      host.appendChild(btn);
-    });
-    host.hidden = false;
-    $('guess').setAttribute('aria-expanded', 'true');
-    suggestIndex = -1;
-  }
-
-  function moveSuggest(delta) {
-    var host = $('suggestions');
-    if (host.hidden) return;
-    var items = host.querySelectorAll('button');
-    if (!items.length) return;
-    suggestIndex = (suggestIndex + delta + items.length) % items.length;
-    items.forEach(function (el, i) {
-      el.setAttribute('aria-selected', i === suggestIndex ? 'true' : 'false');
-    });
-    $('guess').value = items[suggestIndex].textContent;
   }
 
   function persistProgress() {
@@ -162,7 +100,6 @@
       date: state.date,
       subjectId: state.subject && state.subject.id,
       shown: state.shown,
-      viewing: state.viewing,
       wrongGuesses: state.wrongGuesses,
       solved: state.solved,
       finished: state.finished,
@@ -230,16 +167,14 @@
   function revealNext() {
     if (state.shown >= root.PortraitScoring.IMAGE_COUNT) return false;
     state.shown += 1;
-    state.viewing = state.shown;
     persistProgress();
-    renderMain();
+    renderGallery(state.shown);
     return true;
   }
 
   function submitGuess() {
     if (state.finished || state.solved || !state.subject) return;
     var raw = $('guess').value;
-    hideSuggestions();
     if (!String(raw || '').trim()) {
       say('Type a guess.');
       return;
@@ -247,7 +182,6 @@
     if (root.PortraitPuzzles.matchGuess(state.subject, raw)) {
       state.solved = true;
       state.guessScore = root.PortraitScoring.guessScore(state.shown);
-      state.viewing = state.shown;
       persistProgress();
       say('Correct!', true);
       $('guess').value = '';
@@ -264,7 +198,7 @@
       persistProgress();
       return;
     }
-    say('Not yet — next image.');
+    say('Not yet — another image opens.');
     revealNext();
   }
 
@@ -344,7 +278,6 @@
     $('submit-guess').disabled = false;
     $('guess').value = '';
     say('');
-    hideSuggestions();
   }
 
   function beginRound(mode, subject, date, resume) {
@@ -357,7 +290,6 @@
     state.subject = subject;
     state.date = date || '';
     state.shown = resume && resume.shown ? resume.shown : 1;
-    state.viewing = resume && resume.viewing ? resume.viewing : state.shown;
     state.solved = !!(resume && resume.solved);
     state.wrongGuesses = resume && resume.wrongGuesses ? resume.wrongGuesses : 0;
     state.guessScore = resume && resume.guessScore ? resume.guessScore : 0;
@@ -379,7 +311,7 @@
       return;
     }
     showScreen('play');
-    renderMain();
+    renderGallery();
     persistProgress();
     $('guess').focus();
   }
@@ -398,10 +330,6 @@
       resume = progress;
     }
     // If already finished today, still allow replay (staging-friendly), starting fresh.
-    var played = getJson(PLAYED_KEY, []);
-    if (!resume && played.indexOf(resolved.date) >= 0) {
-      // Fresh replay; do not clear played history.
-    }
     beginRound('daily', resolved.subject, resolved.date, resume);
   }
 
@@ -412,7 +340,6 @@
   }
 
   function goHome() {
-    hideSuggestions();
     refreshHomeStats();
     showScreen('home');
   }
@@ -422,11 +349,7 @@
   $('home-link').onclick = function () { root.location.href = '../'; };
   $('quit-play').onclick = goHome;
   $('submit-guess').onclick = submitGuess;
-  $('guess').addEventListener('input', function () { renderSuggestions($('guess').value); });
   $('guess').addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowDown') { e.preventDefault(); moveSuggest(1); return; }
-    if (e.key === 'ArrowUp') { e.preventDefault(); moveSuggest(-1); return; }
-    if (e.key === 'Escape') { hideSuggestions(); return; }
     if (e.key === 'Enter') { e.preventDefault(); submitGuess(); }
   });
   $('bonus-submit').onclick = function () { submitBonus(false); };
