@@ -1,13 +1,15 @@
 # KH-7: replay naming cleanup + phase1/phase2 dictionary expand on PRODUCTION.
-# Uses prod WIF (GCP_PROD_*). Never copies staging→prod collections; never writes staging.
-# Trigger: push to staging-platform changing seed/run-expand-production.txt away from "idle",
-# or Actions → Expand production dictionary → Run workflow.
+# Uses prod WIF (GCP_PROD_*). WIF attribute condition only allows branch `production`
+# (see scripts/setup-prod-gcp.sh) — same as deploy-prod / copy-prod-data.
+# Never copies staging↔prod collections; never writes staging.
+# Trigger: push to production changing seed/run-expand-production.txt away from "idle",
+# or Actions → Expand production dictionary → Run workflow (must run on production ref).
 name: Expand production dictionary
 
 on:
   workflow_dispatch:
   push:
-    branches: [staging-platform]
+    branches: [production]
     paths: [seed/run-expand-production.txt]
 
 permissions:
