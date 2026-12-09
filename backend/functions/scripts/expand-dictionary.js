@@ -1,21 +1,16 @@
-// Propose dictionary expansions into existing categories (KH-7 / HANDOFF task 17).
-// Dry-run by default: prints a summary and optionally writes a JSON proposal file.
-// Apply writes only to staging project swift-implement-516522-s8, and only with --apply
-// plus SEED_TOKEN. Production is never written.
-//
-// Broad quality-filtered (uncapped — needs --force-large to apply):
-//   node scripts/expand-dictionary.js --mode all --out ../../seed/dictionary-expand-proposal.json
-// Capped batch:
-//   node scripts/expand-dictionary.js --mode all --cap 20 --min-quality 3
+// Propose / apply dictionary expansions (KH-7).
+// Default project: staging. Production requires --project kagedaily --i-understand-production.
 const fs = require('fs');
 const path = require('path');
 const { buildWordPayload } = require('../lib/wordPayload');
 const {
   STAGING_PROJECT,
+  PROD_PROJECT,
   parseCatsRaw,
   proposeExpansion,
-  assertStagingOnly,
-  writesForStaging,
+  assertProjectAllowed,
+  resolveProject,
+  writesForWords,
   writesForCategoryDocs,
   phase2CategoryDocs,
   sourceMapFor,
@@ -45,8 +40,8 @@ async function loadPayload(wordsUrl) {
   return res.json();
 }
 
-async function listCollection(token, project, collection) {
-  assertStagingOnly(project);
+async function listCollection(token, project, collection, allowProd) {
+  assertProjectAllowed(project, { allowProd });
   const docs = [];
   let pageToken = '';
   const base = `projects/${project}/databases/(default)/documents/${collection}`;
@@ -65,12 +60,10 @@ async function listCollection(token, project, collection) {
   throw new Error('refusing partial read of ' + collection);
 }
 
-// Prefer Firestore over cached /api/words when applying, so post-copy state is accurate.
-async function loadPayloadFromFirestore(token) {
-  assertStagingOnly(STAGING_PROJECT);
+async function loadPayloadFromFirestore(token, projectId, allowProd) {
   const [wordDocs, banDocs] = await Promise.all([
-    listCollection(token, STAGING_PROJECT, 'kagedaily_words'),
-    listCollection(token, STAGING_PROJECT, 'kagedaily_banned'),
+    listCollection(token, projectId, 'kagedaily_words', allowProd),
+    listCollection(token, projectId, 'kagedaily_banned', allowProd),
   ]);
   const words = wordDocs.map((d) => ({
     word: fieldString(d.fields, 'word') || d.id,
@@ -82,14 +75,14 @@ async function loadPayloadFromFirestore(token) {
   return buildWordPayload(words, banned);
 }
 
-async function commitWrites(token, projectId, writes) {
-  assertStagingOnly(projectId);
+async function commitWrites(token, projectId, writes, allowProd) {
+  assertProjectAllowed(projectId, { allowProd });
   const db = `projects/${projectId}/databases/(default)/documents`;
   for (let i = 0; i < writes.length; i += 500) {
     const chunk = writes.slice(i, i + 500);
     for (const w of chunk) {
-      if (!w.update || !w.update.name.startsWith(`projects/${STAGING_PROJECT}/`)) {
-        throw new Error('refusing write outside staging');
+      if (!w.update || !w.update.name.startsWith(`projects/${projectId}/`)) {
+        throw new Error(`refusing write outside ${projectId}`);
       }
     }
     const res = await fetch(`https://firestore.googleapis.com/v1/${db}:batchWrite`, {
@@ -114,7 +107,17 @@ async function main() {
   if (!Number.isFinite(capPerCategory) || capPerCategory < 0) throw new Error('--cap must be >= 0');
   const minQuality = Number(argValue('--min-quality', '0'));
   if (!Number.isFinite(minQuality)) throw new Error('--min-quality must be a number');
-  const wordsUrl = argValue('--words-url', 'https://staging.kagedaily.com/api/words');
+  const projectId = resolveProject(argValue('--project', STAGING_PROJECT), {
+    allowProd: hasFlag('--i-understand-production'),
+  });
+  if (projectId === PROD_PROJECT && !hasFlag('--i-understand-production')) {
+    throw new Error('production writes require --i-understand-production');
+  }
+  const allowProd = projectId === PROD_PROJECT && hasFlag('--i-understand-production');
+  const defaultWordsUrl = projectId === PROD_PROJECT
+    ? 'https://kagedaily.com/api/words'
+    : 'https://staging.kagedaily.com/api/words';
+  const wordsUrl = argValue('--words-url', defaultWordsUrl);
   const catsPath = path.resolve(argValue('--cats-from', path.join(__dirname, '../../../entendre/words.js')));
   const outPath = argValue('--out', '');
   const apply = hasFlag('--apply');
@@ -128,7 +131,9 @@ async function main() {
   if (fromFirestore && !token) throw new Error('SEED_TOKEN is required for --from-firestore / --apply');
 
   const catsRaw = parseCatsRaw(fs.readFileSync(catsPath, 'utf8'));
-  const payload = fromFirestore ? await loadPayloadFromFirestore(token) : await loadPayload(wordsUrl);
+  const payload = fromFirestore
+    ? await loadPayloadFromFirestore(token, projectId, allowProd)
+    : await loadPayload(wordsUrl);
   const proposal = proposeExpansion({
     catsRaw,
     payload,
@@ -149,9 +154,9 @@ async function main() {
 
   const report = {
     generated_at: new Date().toISOString(),
-    words_source: fromFirestore ? `firestore:${STAGING_PROJECT}` : wordsUrl,
+    words_source: fromFirestore ? `firestore:${projectId}` : wordsUrl,
     cats_from: catsPath,
-    project_if_applied: STAGING_PROJECT,
+    project_if_applied: projectId,
     apply: false,
     ...proposal,
     sample: proposal.items.slice(0, 40).map((i) => ({
@@ -165,6 +170,7 @@ async function main() {
   console.log(JSON.stringify({
     mode: report.mode,
     map: mapName,
+    project: projectId,
     targetPerLen: report.targetPerLen,
     minQuality: report.minQuality,
     capPerCategory: report.capPerCategory,
@@ -180,8 +186,8 @@ async function main() {
     })),
     sample: report.sample,
     note: apply
-      ? 'APPLY requested'
-      : 'Dry-run only. Pass --apply with SEED_TOKEN after owner confirmation to write staging.',
+      ? `APPLY requested for ${projectId}`
+      : `Dry-run only. Pass --apply to write ${projectId}.`,
   }, null, 2));
 
   if (outPath) {
@@ -195,19 +201,21 @@ async function main() {
     throw new Error(`refusing --apply of ${proposal.counts.total} items without --force-large`);
   }
 
-  assertStagingOnly(STAGING_PROJECT);
   const now = new Date();
-  const catWrites = writeCategoryDocs ? writesForCategoryDocs(phase2CategoryDocs(), STAGING_PROJECT, now) : [];
-  const wordWrites = writesForStaging(proposal.items, STAGING_PROJECT, now);
+  const opts = { allowProd };
+  const catWrites = writeCategoryDocs
+    ? writesForCategoryDocs(phase2CategoryDocs(), projectId, now, opts)
+    : [];
+  const wordWrites = writesForWords(proposal.items, projectId, now, opts);
   const writes = [...catWrites, ...wordWrites];
   if (!writes.length) {
     console.error('Nothing to write.');
     return;
   }
-  const n = await commitWrites(token, STAGING_PROJECT, writes);
+  const n = await commitWrites(token, projectId, writes, allowProd);
   console.error(JSON.stringify({
     applied: true,
-    project: STAGING_PROJECT,
+    project: projectId,
     map: mapName,
     writes: n,
     category_docs: catWrites.length,

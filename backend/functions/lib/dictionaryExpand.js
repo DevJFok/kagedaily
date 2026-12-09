@@ -322,11 +322,27 @@ function proposeExpansion({
   };
 }
 
+// allowProd must be true (and caller must pass --i-understand-production) to write kagedaily.
+function assertProjectAllowed(projectId, { allowProd = false } = {}) {
+  if (projectId === STAGING_PROJECT) return;
+  if (projectId === PROD_PROJECT) {
+    if (!allowProd) throw new Error('refusing to write to production without allowProd');
+    return;
+  }
+  throw new Error(`refusing project ${projectId}; expected ${STAGING_PROJECT} or ${PROD_PROJECT}`);
+}
+
 function assertStagingOnly(projectId) {
+  assertProjectAllowed(projectId, { allowProd: false });
   if (projectId !== STAGING_PROJECT) {
     throw new Error(`refusing to write: project must be ${STAGING_PROJECT}, got ${projectId}`);
   }
-  if (projectId === PROD_PROJECT) throw new Error('refusing to write to production');
+}
+
+function resolveProject(projectId, { allowProd = false } = {}) {
+  const id = projectId || STAGING_PROJECT;
+  assertProjectAllowed(id, { allowProd });
+  return id;
 }
 
 function encodeValue(v) {
@@ -358,8 +374,8 @@ function wordDocFields(item, now = new Date()) {
 }
 
 // Creates write the full document. Retags only patch categories so plural/singular/type stay intact.
-function writesForStaging(items, projectId = STAGING_PROJECT, now = new Date()) {
-  assertStagingOnly(projectId);
+function writesForWords(items, projectId = STAGING_PROJECT, now = new Date(), { allowProd = false } = {}) {
+  assertProjectAllowed(projectId, { allowProd });
   const db = `projects/${projectId}/databases/(default)/documents`;
   return items.map((item) => {
     const name = `${db}/kagedaily_words/${item.word}`;
@@ -386,8 +402,12 @@ function writesForStaging(items, projectId = STAGING_PROJECT, now = new Date()) 
   });
 }
 
-function writesForCategoryDocs(docs, projectId = STAGING_PROJECT, now = new Date()) {
-  assertStagingOnly(projectId);
+function writesForStaging(items, projectId = STAGING_PROJECT, now = new Date()) {
+  return writesForWords(items, projectId, now, { allowProd: false });
+}
+
+function writesForCategoryDocs(docs, projectId = STAGING_PROJECT, now = new Date(), { allowProd = false } = {}) {
+  assertProjectAllowed(projectId, { allowProd });
   const db = `projects/${projectId}/databases/(default)/documents`;
   return docs.map((c) => ({
     update: {
@@ -423,7 +443,10 @@ module.exports = {
   candidateWordsForSource,
   proposeExpansion,
   assertStagingOnly,
+  assertProjectAllowed,
+  resolveProject,
   wordDocFields,
+  writesForWords,
   writesForStaging,
   writesForCategoryDocs,
   categoryDocFor,

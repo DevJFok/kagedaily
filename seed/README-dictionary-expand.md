@@ -1,20 +1,18 @@
 # Dictionary expansion (KH-7)
 
-## Trigger file `run-expand-dictionary.txt`
+## Staging trigger `run-expand-dictionary.txt`
 
 | Value | Behavior |
 |---|---|
 | `idle` | No-op |
 | `run 1` | Copy prod→staging (wipes staging-only words), naming cleanup, phase1 expand |
-| `run 2 nocopy` | **No prod copy.** Naming/jaimie ensure + phase2 new-category import on current staging |
+| `run 2 nocopy` | **No prod copy.** Naming/jaimie ensure + phase2 new-category import |
 
-Push a non-idle value to `staging-platform` to run Actions → Expand staging dictionary.
+## Production trigger `run-expand-production.txt`
 
-## Phase 2 categories
+| Value | Behavior |
+|---|---|
+| `idle` | No-op |
+| `run 1` (or any non-idle) | Replay cleanup + phase1 + phase2 on **production** (`kagedaily`) using prod WIF. Does **not** touch staging. |
 
-- Food children (dual-tag `food`): bread, candy, dessert, cheese  
-- Animal children (dual-tag `animal`): dog, reptile, mammal  
-- `season` → existing `time of year` (no new `season` category)  
-- Remaining review-list bags as new top-level categories  
-
-Never writes production.
+Requires `--i-understand-production` in scripts / workflow. Default game flow remains staging → prod; this prod expand is the ad-hoc catch-up path.

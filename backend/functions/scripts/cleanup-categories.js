@@ -1,24 +1,30 @@
-// Apply KH-7 naming cleanups on staging only.
-// - plant → plants on words; delete orphan category doc `plant`
-// - first name → name on words; remap Entendre archive days; delete orphan `first name`
-// Does NOT touch street names / nyc street names hierarchy.
+// Apply KH-7 naming cleanups.
+// Default project: staging. Production requires --project kagedaily --i-understand-production.
 //
 // Usage:
-//   SEED_TOKEN=... node scripts/cleanup-categories.js           # dry-run
+//   SEED_TOKEN=... node scripts/cleanup-categories.js
 //   SEED_TOKEN=... node scripts/cleanup-categories.js --apply
+//   SEED_TOKEN=... node scripts/cleanup-categories.js --project kagedaily --i-understand-production --apply
 const {
   STAGING_PROJECT,
+  PROD_PROJECT,
   ORPHAN_CATEGORY_DOCS,
   planWordRetags,
   planArchiveRemaps,
   writesForWordRetags,
   writesForArchiveRemaps,
   deletesForOrphanCategories,
-  assertStagingOnly,
+  assertProjectAllowed,
 } = require('../lib/categoryCleanup');
 
 function hasFlag(name) {
   return process.argv.includes(name);
+}
+
+function argValue(name, fallback) {
+  const i = process.argv.indexOf(name);
+  if (i < 0 || !process.argv[i + 1]) return fallback;
+  return process.argv[i + 1];
 }
 
 function fieldString(fields, key) {
@@ -38,8 +44,8 @@ async function call(token, url, opts) {
   return text ? JSON.parse(text) : {};
 }
 
-async function listCollection(token, project, collection) {
-  assertStagingOnly(project);
+async function listCollection(token, project, collection, allowProd) {
+  assertProjectAllowed(project, { allowProd });
   const docs = [];
   let pageToken = '';
   const base = `projects/${project}/databases/(default)/documents/${collection}`;
@@ -57,15 +63,15 @@ async function listCollection(token, project, collection) {
   throw new Error('refusing partial read of ' + collection);
 }
 
-async function commit(token, writes) {
-  assertStagingOnly(STAGING_PROJECT);
-  const db = `projects/${STAGING_PROJECT}/databases/(default)/documents`;
+async function commit(token, projectId, writes, allowProd) {
+  assertProjectAllowed(projectId, { allowProd });
+  const db = `projects/${projectId}/databases/(default)/documents`;
   for (let i = 0; i < writes.length; i += 500) {
     const chunk = writes.slice(i, i + 500);
     for (const w of chunk) {
       const name = w.update ? w.update.name : w.delete;
-      if (!String(name).startsWith(`projects/${STAGING_PROJECT}/`)) {
-        throw new Error('refusing write outside staging');
+      if (!String(name).startsWith(`projects/${projectId}/`)) {
+        throw new Error(`refusing write outside ${projectId}`);
       }
     }
     const body = await call(token, `https://firestore.googleapis.com/v1/${db}:batchWrite`, {
@@ -81,13 +87,19 @@ async function commit(token, writes) {
 async function main() {
   const token = process.env.SEED_TOKEN;
   if (!token) throw new Error('SEED_TOKEN is not set');
-  assertStagingOnly(STAGING_PROJECT);
+  const projectId = argValue('--project', STAGING_PROJECT);
+  const allowProd = hasFlag('--i-understand-production');
+  if (projectId === PROD_PROJECT && !allowProd) {
+    throw new Error('production writes require --i-understand-production');
+  }
+  assertProjectAllowed(projectId, { allowProd: projectId === PROD_PROJECT && allowProd });
   const apply = hasFlag('--apply');
+  const opts = { allowProd: projectId === PROD_PROJECT && allowProd };
 
   const [wordDocs, archiveDocs, catDocs] = await Promise.all([
-    listCollection(token, STAGING_PROJECT, 'kagedaily_words'),
-    listCollection(token, STAGING_PROJECT, 'kagedaily_archive'),
-    listCollection(token, STAGING_PROJECT, 'kagedaily_categories'),
+    listCollection(token, projectId, 'kagedaily_words', opts.allowProd),
+    listCollection(token, projectId, 'kagedaily_archive', opts.allowProd),
+    listCollection(token, projectId, 'kagedaily_categories', opts.allowProd),
   ]);
 
   const words = wordDocs.map((d) => ({
@@ -105,7 +117,7 @@ async function main() {
   const existingOrphans = ORPHAN_CATEGORY_DOCS.filter((name) => catDocs.some((d) => d.id === name));
 
   const plan = {
-    project: STAGING_PROJECT,
+    project: projectId,
     apply: false,
     word_retags: wordChanges.length,
     archive_remaps: archiveChanges.length,
@@ -116,19 +128,19 @@ async function main() {
   console.log(JSON.stringify(plan, null, 2));
 
   if (!apply) {
-    console.error('Dry-run only. Pass --apply to write staging.');
+    console.error(`Dry-run only. Pass --apply to write ${projectId}.`);
     return;
   }
 
   const writes = [
-    ...writesForWordRetags(wordChanges),
-    ...writesForArchiveRemaps(archiveChanges),
-    ...deletesForOrphanCategories(existingOrphans),
+    ...writesForWordRetags(wordChanges, projectId, new Date(), opts),
+    ...writesForArchiveRemaps(archiveChanges, projectId, opts),
+    ...deletesForOrphanCategories(existingOrphans, projectId, opts),
   ];
-  const n = await commit(token, writes);
+  const n = await commit(token, projectId, writes, opts.allowProd);
   console.error(JSON.stringify({
     applied: true,
-    project: STAGING_PROJECT,
+    project: projectId,
     writes: n,
     word_retags: wordChanges.length,
     archive_remaps: archiveChanges.length,

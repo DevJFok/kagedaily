@@ -99,6 +99,18 @@ test('staging writes refuse production project ids', () => {
   assert.equal(writes[0].updateMask, undefined);
 });
 
+test('prod word writes require allowProd', () => {
+  const { writesForWords, PROD_PROJECT: prod } = require('../lib/dictionaryExpand');
+  assert.throws(() => writesForWords([{ word: 'oak', action: 'create', categories: ['plants'] }], prod));
+  const writes = writesForWords(
+    [{ word: 'oak', action: 'create', categories: ['plants'] }],
+    prod,
+    new Date(),
+    { allowProd: true }
+  );
+  assert.match(writes[0].update.name, /projects\/kagedaily\/databases/);
+});
+
 test('retag writes only patch categories', () => {
   const writes = writesForStaging([{ word: 'blue', action: 'retag', categories: ['color', 'food'] }]);
   assert.deepEqual(writes[0].updateMask.fieldPaths, ['categories', 'approved_at']);

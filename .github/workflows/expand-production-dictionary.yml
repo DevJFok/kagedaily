@@ -1,0 +1,97 @@
+# KH-7: replay naming cleanup + phase1/phase2 dictionary expand on PRODUCTION.
+# Uses prod WIF (GCP_PROD_*). Never copies staging→prod collections; never writes staging.
+# Trigger: push to staging-platform changing seed/run-expand-production.txt away from "idle",
+# or Actions → Expand production dictionary → Run workflow.
+name: Expand production dictionary
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [staging-platform]
+    paths: [seed/run-expand-production.txt]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: expand-production-dictionary
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: See if this change asked for a production expand
+        id: trigger
+        run: |
+          value=$(tr -d '[:space:]' < seed/run-expand-production.txt)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$value" != "idle" ]; then
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+            echo "Trigger value: $value"
+          else
+            echo "run=no" >> "$GITHUB_OUTPUT"
+            echo "Trigger file is idle. No production expand ran."
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.trigger.outputs.run == 'yes'
+        with:
+          node-version: 22
+
+      - name: Authenticate to Google Cloud (production)
+        if: steps.trigger.outputs.run == 'yes'
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_PROD_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_PROD_DEPLOY_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/datastore
+
+      - name: Install function deps
+        if: steps.trigger.outputs.run == 'yes'
+        working-directory: backend/functions
+        run: npm ci
+
+      - name: Naming cleanup on production
+        if: steps.trigger.outputs.run == 'yes'
+        working-directory: backend/functions
+        env:
+          SEED_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: >
+          node scripts/cleanup-categories.js
+          --project kagedaily
+          --i-understand-production
+          --apply
+
+      - name: Phase1 dictionary expand on production
+        if: steps.trigger.outputs.run == 'yes'
+        working-directory: backend/functions
+        env:
+          SEED_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: >
+          node scripts/expand-dictionary.js
+          --project kagedaily
+          --i-understand-production
+          --mode all
+          --map phase1
+          --force-large
+          --apply
+
+      - name: Phase2 new categories expand on production
+        if: steps.trigger.outputs.run == 'yes'
+        working-directory: backend/functions
+        env:
+          SEED_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: >
+          node scripts/expand-dictionary.js
+          --project kagedaily
+          --i-understand-production
+          --mode all
+          --map phase2
+          --force-large
+          --apply
