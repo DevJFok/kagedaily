@@ -33,6 +33,12 @@ test('length tags match live word list conventions', () => {
 test('low-quality filter rejects scientific-looking bags', () => {
   assert.equal(isLowQuality('dog'), false);
   assert.equal(isLowQuality('aegypiidae'), true);
+  assert.equal(isLowQuality('cyrilliaceae'), true);
+  assert.equal(isLowQuality('chlorophyll'), true);
+  // Length ≥11 alone is not low quality (everyday long answers).
+  assert.equal(isLowQuality('afghanistan'), false);
+  assert.equal(isLowQuality('cheeseburger'), false);
+  assert.equal(isLowQuality('mississippi'), false);
 });
 
 test('thin mode only fills short length buckets for mapped categories', () => {
