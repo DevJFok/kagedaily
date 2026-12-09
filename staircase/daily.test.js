@@ -59,3 +59,48 @@ test('parseSchedule reads staircase archive rows', () => {
   assert.equal(map['2026-12-09'], 'color');
   assert.equal(map['2026-12-10'], 'food');
 });
+
+test('parseSchedule rejects Entendre-shaped archives', () => {
+  const map = daily.parseSchedule([
+    ['date', 'category_a', 'category_b'],
+    ['2026-12-08', 'plants', 'movie title'],
+    ['2026-12-09', 'name', 'entertainment'],
+  ]);
+  assert.equal(Object.keys(map).length, 0);
+});
+
+test('resolveDaily prefers admin schedule over the Color hash pick', () => {
+  // Mirrors staging 2026-12-08: without a schedule, hash+exclude lands on color.
+  const curated = {
+    animal: new Set(['cat', 'wolf', 'tiger', 'leopard', 'elephant', 'alligator', 'chimpanzee', 'hippopotamus']),
+    color: new Set(['red', 'blue', 'green', 'yellow', 'scarlet', 'turquoise', 'chartreuse', 'aquamarine']),
+    food: new Set(['pie', 'soup', 'bread', 'butter', 'pancake', 'spaghetti', 'blueberry']),
+    'female name': new Set(['ann', 'mary', 'susan', 'andrea', 'barbara', 'catherine', 'alexandra']),
+    plants: new Set(['ivy', 'fern', 'lilac', 'bamboo', 'redwood', 'eucalyptus']),
+    'movie title': new Set(['jaws', 'rocky', 'batman', 'titanic', 'inception', 'casablanca']),
+  };
+  const exclude = { a: 'plants', b: 'movie title' };
+  assert.equal(daily.pickDaily(curated, '2026-12-08', exclude).category, 'color');
+
+  const schedule = daily.parseSchedule([
+    ['date', 'category'],
+    ['2026-12-08', 'animal'],
+    ['2026-12-09', 'female name'],
+  ]);
+  const d8 = daily.resolveDaily(curated, '2026-12-08', schedule, exclude);
+  assert.equal(d8.daily.category, 'animal');
+  assert.equal(d8.scheduled, 'animal');
+  assert.equal(d8.missing, false);
+
+  const d9 = daily.resolveDaily(curated, '2026-12-09', schedule, exclude);
+  assert.equal(d9.daily.category, 'female name');
+
+  const empty = daily.resolveDaily(curated, '2026-12-08', Object.create(null), exclude);
+  assert.equal(empty.daily.category, 'color');
+  assert.equal(empty.scheduled, '');
+
+  const bad = daily.resolveDaily(curated, '2026-12-08', { '2026-12-08': 'missing-cat' }, exclude);
+  assert.equal(bad.daily, null);
+  assert.equal(bad.missing, true);
+  assert.equal(bad.scheduled, 'missing-cat');
+});
