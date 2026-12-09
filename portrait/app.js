@@ -463,6 +463,29 @@
     beginRound('unlimited', subject, '', null);
   }
 
+  // KH-22 Guan Yu ladder playtest: ?pack=a|b|c forces that ordering (not for production merge).
+  function ladderPackFromQuery() {
+    try {
+      var params = new URLSearchParams(root.location.search || '');
+      var pack = String(params.get('pack') || '').toLowerCase();
+      if (pack === 'a' || pack === 'b' || pack === 'c') return pack;
+    } catch (e) { /* ignore */ }
+    return '';
+  }
+
+  function startGuanYuPack(pack) {
+    var id = 'guan-yu-' + String(pack || '').toLowerCase();
+    var subject = root.PortraitPuzzles.getById(id);
+    if (!subject) {
+      say('Guan Yu ladder ' + String(pack).toUpperCase() + ' is not in the puzzle store.');
+      return;
+    }
+    clearProgress();
+    beginRound('unlimited', subject, '', null);
+    var method = subject.ladderMethod || ('pack ' + String(pack).toUpperCase());
+    $('mode-tag').textContent = 'Guan Yu ladder ' + String(pack).toUpperCase() + ' · ' + method;
+  }
+
   function goHome() {
     refreshHomeStats();
     showScreen('home');
@@ -489,9 +512,21 @@
   $('result-home').onclick = goHome;
   $('again-unlimited').onclick = startUnlimited;
 
+  var gyA = $('play-guan-yu-a');
+  var gyB = $('play-guan-yu-b');
+  var gyC = $('play-guan-yu-c');
+  if (gyA) gyA.onclick = function () { startGuanYuPack('a'); };
+  if (gyB) gyB.onclick = function () { startGuanYuPack('b'); };
+  if (gyC) gyC.onclick = function () { startGuanYuPack('c'); };
+
   root.PortraitPuzzles.load().then(function () {
     $('loading').hidden = true;
     refreshHomeStats();
+    var forced = ladderPackFromQuery();
+    if (forced) {
+      startGuanYuPack(forced);
+      return;
+    }
     showScreen('home');
   });
 })(typeof window !== 'undefined' ? window : globalThis);

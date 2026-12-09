@@ -72,6 +72,22 @@ body.has-site-chrome > .site-auth-error { flex: 0 0 auto; width: 100%; }
 .stat strong { color: var(--ink); font-weight: 700; }
 
 .screen { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.ladder-experiment {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.ladder-experiment-note {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+.ladder-experiment-note code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  color: var(--accent);
+}
 .lead {
   margin: 4px 0 18px;
   color: var(--muted);

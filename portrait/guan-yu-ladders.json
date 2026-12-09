@@ -1,0 +1,80 @@
+{
+  "topic": "Guan Yu",
+  "experiment": "KH-22 niche→popular ranking A/B/C",
+  "cards": {
+    "stele": {
+      "src": "images/guan-yu/guan-yu-stele.jpg",
+      "medium": "Stele rubbing",
+      "mediumAnswers": [
+        "stele rubbing", "stone rubbing", "rubbing", "stele",
+        "ink rubbing", "碑拓", "拓片", "stone stele rubbing"
+      ],
+      "label": "Guan Gong & Zhou Cang — rubbing of 1574 stele"
+    },
+    "ming-painting": {
+      "src": "images/guan-yu/guan-yu-ming-painting.jpg",
+      "medium": "Ming silk painting",
+      "mediumAnswers": [
+        "ming silk painting", "silk painting", "ming painting",
+        "court painting", "chinese painting", "ink and color painting",
+        "palace museum painting", "painting"
+      ],
+      "label": "Shang Xi — Guan Yu Captures General Pang De (Palace Museum)"
+    },
+    "romance-print": {
+      "src": "images/guan-yu/guan-yu-romance-print.jpg",
+      "medium": "Romance book illustration",
+      "mediumAnswers": [
+        "romance book illustration", "book illustration", "woodblock illustration",
+        "novel illustration", "literary illustration", "qing illustration",
+        "romance of the three kingdoms illustration", "book print", "illustration"
+      ],
+      "label": "Qing Romance of the Three Kingdoms edition portrait"
+    },
+    "ukiyo-e": {
+      "src": "images/guan-yu/guan-yu-ukiyo-e.jpg",
+      "medium": "Ukiyo-e woodblock print",
+      "mediumAnswers": [
+        "ukiyo-e woodblock print", "ukiyo-e", "ukiyo e", "ukiyoe",
+        "japanese woodblock", "woodblock print", "kuniyoshi print",
+        "musha-e", "japanese print"
+      ],
+      "label": "Utagawa Kuniyoshi — Hua Tuo scrapes Guan Yu’s bone"
+    },
+    "opera": {
+      "src": "images/guan-yu/guan-yu-opera.jpg",
+      "medium": "Live-action opera photograph",
+      "mediumAnswers": [
+        "live-action opera photograph", "live action opera photograph",
+        "opera photograph", "beijing opera", "peking opera", "jingju",
+        "opera photo", "stage photograph", "live-action opera",
+        "chinese opera photograph", "opera still"
+      ],
+      "label": "Yin Qiurui as Guan Gong — Beijing opera"
+    },
+    "statue": {
+      "src": "images/guan-yu/guan-yu-statue.jpg",
+      "medium": "Giant public statue",
+      "mediumAnswers": [
+        "giant public statue", "public statue", "statue", "sculpture",
+        "bronze statue", "monument", "jingzhou statue", "colossal statue",
+        "statue photograph", "outdoor statue"
+      ],
+      "label": "Han Meilin — Statue of Guan Yu, Jingzhou (2016)"
+    }
+  },
+  "orders": {
+    "A": {
+      "method": "Current judgment call",
+      "order": ["stele", "ming-painting", "ukiyo-e", "romance-print", "opera", "statue"]
+    },
+    "B": {
+      "method": "Google Trends (US, today 5-y, ascending mean interest)",
+      "order": ["ming-painting", "ukiyo-e", "stele", "opera", "romance-print", "statue"]
+    },
+    "C": {
+      "method": "Wikimedia Commons file pageviews (365d user views, ascending)",
+      "order": ["stele", "opera", "romance-print", "ming-painting", "statue", "ukiyo-e"]
+    }
+  }
+}

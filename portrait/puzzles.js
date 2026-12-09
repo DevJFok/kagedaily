@@ -108,13 +108,16 @@
       if (!img) return null;
       images.push(img);
     }
-    return {
+    var out = {
       id: s.id,
       name: s.name,
       aliases: Array.isArray(s.aliases) ? s.aliases.slice() : [],
       reveal: s.reveal || '',
       images: images
     };
+    if (s.ladderPack) out.ladderPack = String(s.ladderPack);
+    if (s.ladderMethod) out.ladderMethod = String(s.ladderMethod);
+    return out;
   }
 
   function indexSubjects(subjects) {
