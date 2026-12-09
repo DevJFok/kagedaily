@@ -17,10 +17,16 @@
 
   function todayUtc(now) { return new Date(now()).toISOString().slice(0, 10); }
 
+  function normalizeGame(game) {
+    return String(game == null ? '' : game).trim().toLowerCase() === 'staircase' ? 'staircase' : 'entendre';
+  }
+
   // Builds a queue. Options are injectable so the logic can be tested without a browser.
+  // gameId tags wrong-answer intake so each admin view only lists its own pending reviews.
   function createQueue(opts) {
     var endpoint = opts.endpoint, batchSize = opts.batchSize, dailyCap = opts.dailyCap;
     var storage = opts.storage, doFetch = opts.fetch, isBlocked = opts.isBlocked, now = opts.now;
+    var gameId = normalizeGame(opts.gameId);
     var flushDelayMs = opts.flushDelayMs || 500;
     var schedule = opts.schedule || function (fn, ms) { return setTimeout(fn, ms); };
     var cancel = opts.cancel || function (t) { clearTimeout(t); };
@@ -46,15 +52,16 @@
       return rec && rec.date === day ? rec.count : 0;
     }
 
-    function add(rawWord, puzzleCategories) {
+    function add(rawWord, puzzleCategories, gameOverride) {
       var word = String(rawWord == null ? '' : rawWord).trim().toLowerCase();
       if (!isLoggable(word)) return false;
       if (isBlocked && isBlocked(word)) return false;
-      var key = word + '|' + puzzleCategories;
+      var game = normalizeGame(gameOverride != null ? gameOverride : gameId);
+      var key = game + '|' + word + '|' + puzzleCategories;
       if (seen[key]) return false;
       if (loggedToday() >= dailyCap) return false;
       seen[key] = true;
-      pending.push({ word: word, categories: puzzleCategories });
+      pending.push({ word: word, categories: puzzleCategories, game: game });
       setStored(SENT_KEY, { date: todayUtc(now), count: loggedToday() + 1 });
       if (pending.length >= batchSize) flush();
       else scheduleFlush();

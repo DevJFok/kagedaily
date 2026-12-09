@@ -229,7 +229,7 @@
     }
     if (!root.StaircaseScoring.isValidWord(word, state.daily.words, len)) {
       say('Not in this category.');
-      if (root.ReviewQueue) root.ReviewQueue.add(word, state.daily.category);
+      if (root.ReviewQueue) root.ReviewQueue.add(word, state.daily.category, 'staircase');
       return;
     }
     state.fills[len] = word;

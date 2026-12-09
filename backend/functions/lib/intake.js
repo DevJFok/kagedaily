@@ -7,6 +7,11 @@ function norm(v) {
   return String(v == null ? '' : v).trim().toLowerCase();
 }
 
+function gameOf(item) {
+  const g = norm(item && (item.game || item.game_id));
+  return g === 'staircase' ? 'staircase' : 'entendre';
+}
+
 // store: { getCap(key, date), addCap(key, date, n), knownWithCategories(w, cats), isBanned(w), hasPendingReview(w, cats), writeReviews(rows) }
 async function intake(store, { deviceKey, date, items, now }) {
   if (!deviceKey || !Array.isArray(items) || !items.length) {
@@ -22,7 +27,8 @@ async function intake(store, { deviceKey, date, items, now }) {
   for (const item of items.slice(0, BATCH_MAX)) {
     const word = norm(item && item.word);
     const cats = norm(item && item.categories);
-    const key = `${word}|${cats}`;
+    const game = gameOf(item);
+    const key = `${game}|${word}|${cats}`;
     const valid = /^[a-z]+$/.test(word) && word.length >= 2 && word.length <= 30 && cats && rows.length < room;
     if (!valid || seen[key]) { skipped++; continue; }
     // A word already in the list is skipped only when it carries every category the player submitted.
@@ -32,7 +38,8 @@ async function intake(store, { deviceKey, date, items, now }) {
       continue;
     }
     seen[key] = true;
-    rows.push({ word, categories: cats, status: 'pending', created_at: now });
+    // game tags the source admin queue; approve/reject still write the shared word/ban stores.
+    rows.push({ word, categories: cats, status: 'pending', created_at: now, game });
   }
   if (rows.length) {
     await store.writeReviews(rows);
