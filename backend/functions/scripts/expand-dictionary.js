@@ -3,14 +3,13 @@
 // Apply writes only to staging project swift-implement-516522-s8, and only with --apply
 // plus SEED_TOKEN. Production is never written.
 //
-// Preferred (broad shared-DB fill, quality-filtered + capped — ask before uncapped):
-//   node scripts/expand-dictionary.js --mode all --cap 20 --min-quality 3 --out ../../seed/dictionary-expand-proposal.json
-// Uncapped quality-filtered (thousands — do not --apply without owner OK):
-//   node scripts/expand-dictionary.js --mode all --out /tmp/all.json
-// Thin length top-up only:
-//   node scripts/expand-dictionary.js --mode thin --target 8
+// Broad quality-filtered (uncapped — needs --force-large to apply):
+//   node scripts/expand-dictionary.js --mode all --out ../../seed/dictionary-expand-proposal.json
+// Capped batch:
+//   node scripts/expand-dictionary.js --mode all --cap 20 --min-quality 3
 const fs = require('fs');
 const path = require('path');
+const { buildWordPayload } = require('../lib/wordPayload');
 const {
   STAGING_PROJECT,
   parseCatsRaw,
@@ -30,10 +29,54 @@ function hasFlag(name) {
   return process.argv.includes(name);
 }
 
+function fieldString(fields, key) {
+  const f = fields && fields[key];
+  if (!f) return '';
+  if (f.stringValue != null) return f.stringValue;
+  return '';
+}
+
 async function loadPayload(wordsUrl) {
   const res = await fetch(wordsUrl);
   if (!res.ok) throw new Error(`words fetch failed: ${res.status}`);
   return res.json();
+}
+
+async function listCollection(token, project, collection) {
+  assertStagingOnly(project);
+  const docs = [];
+  let pageToken = '';
+  const base = `projects/${project}/databases/(default)/documents/${collection}`;
+  for (let page = 0; page < 200; page++) {
+    const url = `https://firestore.googleapis.com/v1/${base}?pageSize=300`
+      + (pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : '');
+    const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+    if (!res.ok) throw new Error(`list ${collection} failed: ${res.status} ${await res.text()}`);
+    const body = await res.json();
+    for (const d of body.documents || []) {
+      docs.push({ id: d.name.split('/').pop(), fields: d.fields || {} });
+    }
+    pageToken = body.nextPageToken || '';
+    if (!pageToken) return docs;
+  }
+  throw new Error('refusing partial read of ' + collection);
+}
+
+// Prefer Firestore over cached /api/words when applying, so post-copy state is accurate.
+async function loadPayloadFromFirestore(token) {
+  assertStagingOnly(STAGING_PROJECT);
+  const [wordDocs, banDocs] = await Promise.all([
+    listCollection(token, STAGING_PROJECT, 'kagedaily_words'),
+    listCollection(token, STAGING_PROJECT, 'kagedaily_banned'),
+  ]);
+  const words = wordDocs.map((d) => ({
+    word: fieldString(d.fields, 'word') || d.id,
+    categories: fieldString(d.fields, 'categories'),
+    plural: fieldString(d.fields, 'plural') || null,
+    singular: fieldString(d.fields, 'singular') || null,
+  }));
+  const banned = banDocs.map((d) => ({ word: fieldString(d.fields, 'word') || d.id }));
+  return buildWordPayload(words, banned);
 }
 
 async function commitWrites(token, projectId, writes) {
@@ -73,9 +116,13 @@ async function main() {
   const outPath = argValue('--out', '');
   const apply = hasFlag('--apply');
   const includeLowQuality = hasFlag('--include-low-quality');
+  const fromFirestore = hasFlag('--from-firestore') || apply;
+
+  const token = process.env.SEED_TOKEN || '';
+  if (fromFirestore && !token) throw new Error('SEED_TOKEN is required for --from-firestore / --apply');
 
   const catsRaw = parseCatsRaw(fs.readFileSync(catsPath, 'utf8'));
-  const payload = await loadPayload(wordsUrl);
+  const payload = fromFirestore ? await loadPayloadFromFirestore(token) : await loadPayload(wordsUrl);
   const proposal = proposeExpansion({
     catsRaw,
     payload,
@@ -89,13 +136,13 @@ async function main() {
   if (mode === 'all' && !capPerCategory && proposal.counts.total > 300) {
     console.error(
       `WARNING: uncapped broad proposal is ${proposal.counts.total} items (>300). `
-      + 'Ask the owner before --apply. Prefer --cap 20 --min-quality 3 for a first batch.'
+      + 'Apply requires --force-large after owner confirmation.'
     );
   }
 
   const report = {
     generated_at: new Date().toISOString(),
-    words_url: wordsUrl,
+    words_source: fromFirestore ? `firestore:${STAGING_PROJECT}` : wordsUrl,
     cats_from: catsPath,
     project_if_applied: STAGING_PROJECT,
     apply: false,
@@ -113,6 +160,7 @@ async function main() {
     targetPerLen: report.targetPerLen,
     minQuality: report.minQuality,
     capPerCategory: report.capPerCategory,
+    words_source: report.words_source,
     counts: report.counts,
     per_category: report.summary.map((s) => ({
       target: s.target,
@@ -134,15 +182,10 @@ async function main() {
 
   if (!apply) return;
 
-  if (mode === 'all' && !capPerCategory && proposal.counts.total > 300) {
-    throw new Error('refusing uncapped --apply over 300 items; pass --cap or get owner confirmation and use --force-large');
-  }
   if (proposal.counts.total > 300 && !hasFlag('--force-large')) {
     throw new Error(`refusing --apply of ${proposal.counts.total} items without --force-large`);
   }
 
-  const token = process.env.SEED_TOKEN;
-  if (!token) throw new Error('SEED_TOKEN is not set');
   assertStagingOnly(STAGING_PROJECT);
   if (!proposal.items.length) {
     console.error('Nothing to write.');
@@ -150,10 +193,16 @@ async function main() {
   }
   const writes = writesForStaging(proposal.items, STAGING_PROJECT, new Date());
   const n = await commitWrites(token, STAGING_PROJECT, writes);
-  console.error(JSON.stringify({ applied: true, project: STAGING_PROJECT, writes: n }));
+  console.error(JSON.stringify({
+    applied: true,
+    project: STAGING_PROJECT,
+    writes: n,
+    create: proposal.counts.create,
+    retag: proposal.counts.retag,
+  }));
 }
 
-module.exports = { loadPayload, commitWrites };
+module.exports = { loadPayload, loadPayloadFromFirestore, commitWrites };
 
 if (require.main === module) {
   main().catch((e) => {

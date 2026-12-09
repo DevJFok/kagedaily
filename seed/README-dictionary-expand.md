@@ -1,14 +1,20 @@
 # Dictionary expansion (KH-7)
 
-Broad shared-DB fill from bundled `CATS_RAW` into **existing** live categories (Entendre + Staircase).
+Broad shared-DB fill from bundled `CATS_RAW` into **existing** live categories.
 
-- Artifact: `dictionary-expand-proposal.json` (capped broad dry-run).
-- Script: `backend/functions/scripts/expand-dictionary.js`
-- Naming cleanup recommendations live in the project store doc `docs/kh-7-dictionary-expansion.md` — **confirm before any retag or `--apply`.**
-- Writes staging only (`swift-implement-516522-s8`). Prefer copy prod → staging first; sync after each add.
+## Apply on staging (approved path)
+
+GitHub Actions → **Expand staging dictionary** → Run workflow  
+(or `gh workflow run "Expand staging dictionary" --ref <branch-with-workflow>`)
+
+That job: copy prod→staging → naming cleanup → full quality-filtered `--mode all --force-large --apply`.
+
+## Local dry-run
 
 ```bash
 cd backend/functions
-# Recommended first batch (~272). Uncapped is ~5k — ask before apply.
-node scripts/expand-dictionary.js --mode all --cap 20 --min-quality 3 --out ../../seed/dictionary-expand-proposal.json
+node scripts/expand-dictionary.js --mode all --out ../../seed/dictionary-expand-proposal.json
+node scripts/cleanup-categories.js   # needs SEED_TOKEN; dry-run without --apply
 ```
+
+Production is never written by these scripts. Ask before any prod promotion.
