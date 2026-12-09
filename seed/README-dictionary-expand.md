@@ -10,9 +10,11 @@
 
 ## Production trigger `run-expand-production.txt`
 
+Lives on the **`production`** branch (prod WIF only trusts `refs/heads/production`).
+
 | Value | Behavior |
 |---|---|
 | `idle` | No-op |
-| `run 1` (or any non-idle) | Replay cleanup + phase1 + phase2 on **production** (`kagedaily`) using prod WIF. Does **not** touch staging. |
+| `run 1` (or any non-idle) | Replay cleanup + phase1 + phase2 on **production** Firestore (`kagedaily`) using prod WIF. Does **not** touch staging. |
 
 Requires `--i-understand-production` in scripts / workflow. Default game flow remains staging → prod; this prod expand is the ad-hoc catch-up path.
