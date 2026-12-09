@@ -5,6 +5,10 @@ const { submitScore } = require('./lib/scoreService');
 const { createFirestoreStore } = require('./lib/firestoreStore');
 const { withinLimit } = require('./lib/rateLimit');
 const { createRateLimitStore } = require('./lib/rateLimitStore');
+const {
+  leaderboardPlayersPath, leaderboardEntryPath, profilePath,
+  formatBoard, normalizeLimit, normalizeView, publicHandle,
+} = require('./lib/leaderboardService');
 
 if (!admin.apps.length) admin.initializeApp();
 
@@ -50,10 +54,17 @@ async function appCheckAllows(req, endpoint) {
 
 // A signed-in request must come with a Firebase ID token. The uid is taken from the token, never from the body.
 async function verifiedUid(req) {
+  const user = await verifiedUser(req);
+  return user ? user.uid : null;
+}
+
+// Same as verifiedUid. Google and anonymous tokens both count (leaderboard includes both).
+async function verifiedUser(req) {
   const m = /^Bearer (.+)$/.exec(req.get('Authorization') || '');
   if (!m) return null;
   try {
-    return (await admin.auth().verifyIdToken(m[1])).uid;
+    const decoded = await admin.auth().verifyIdToken(m[1]);
+    return { uid: decoded.uid, anonymous: !!(decoded.firebase && decoded.firebase.sign_in_provider === 'anonymous') };
   } catch (e) {
     return null;
   }
@@ -71,9 +82,10 @@ exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: 10
   try {
     const body = bodyOf(req);
     if (body.uid) {
-      const uid = await verifiedUid(req);
-      if (!uid) return res.status(401).json({ ok: false, error: 'sign-in token required' });
-      body.uid = uid;
+      const user = await verifiedUser(req);
+      if (!user) return res.status(401).json({ ok: false, error: 'sign-in token required' });
+      body.uid = user.uid;
+      // Keep client display_name (chosen/random handle). Do not replace with Google account name.
     }
     const result = await submitScore(createFirestoreStore(), body, new Date());
     return res.status(result.status).json(result.body);
@@ -276,6 +288,80 @@ exports.staircasePopularity = onRequest({ region: 'us-central1', cors: false, ma
     return res.status(result.status).json(result.body);
   } catch (err) {
     console.error('staircase popularity read failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// Cross-game daily board for the homepage. Served at /api/leaderboard.
+// Defaults to today's New York game day. ?view=overall|entendre|staircase.
+// Optional Bearer token: response includes `me` (that player's full-board rank for the sticky row).
+exports.leaderboard = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+  cors(req, res);
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  const date = String(req.query.date || gameDate(new Date()));
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return res.status(400).json({ ok: false, error: 'bad date' });
+  const limit = normalizeLimit(req.query.limit);
+  const view = normalizeView(req.query.view);
+  const user = await verifiedUser(req);
+  try {
+    const snap = await admin.firestore().collection(leaderboardPlayersPath(date)).get();
+    const docs = snap.docs.map((d) => {
+      const data = d.data() || {};
+      return { ...data, uid: data.uid || d.id };
+    });
+    const board = formatBoard(docs, limit, view, user ? user.uid : null);
+    res.set('Cache-Control', user ? 'private, no-store' : 'public, max-age=30, must-revalidate');
+    return res.json({
+      ok: true,
+      date,
+      period: 'daily',
+      view,
+      games: ['entendre', 'staircase'],
+      metric: view === 'overall' ? 'equal_weight_normalized' : view,
+      entries: board.entries,
+      me: board.me,
+    });
+  } catch (err) {
+    console.error('leaderboard read failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// Chosen leaderboard handle for the signed-in (or anonymous) player. Served at /api/profile.
+// GET returns { ok, handle }. POST { handle } saves it and renames today's board row when present.
+exports.profile = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+  cors(req, res);
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  if (req.method !== 'GET' && req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  res.set('Cache-Control', 'no-store');
+  if (!(await appCheckAllows(req, 'profile'))) return res.status(401).json({ ok: false, error: 'app check failed' });
+  if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'profile', limit: 30, now: new Date() }))) {
+    return res.status(429).json({ ok: false, error: 'too many requests' });
+  }
+  const user = await verifiedUser(req);
+  if (!user) return res.status(401).json({ ok: false, error: 'sign-in token required' });
+  const ref = admin.firestore().doc(profilePath(user.uid));
+  try {
+    if (req.method === 'GET') {
+      const snap = await ref.get();
+      const handle = publicHandle(snap.exists ? (snap.data() || {}).handle : '');
+      return res.json({ ok: true, handle: handle || null });
+    }
+    const body = bodyOf(req);
+    const handle = publicHandle(body.handle || body.display_name);
+    if (!handle) return res.status(400).json({ ok: false, error: 'bad handle' });
+    const now = new Date();
+    const today = gameDate(now);
+    const lbRef = admin.firestore().doc(leaderboardEntryPath(today, user.uid));
+    await admin.firestore().runTransaction(async (tx) => {
+      const lbSnap = await tx.get(lbRef);
+      tx.set(ref, { handle, updated_at: now }, { merge: true });
+      if (lbSnap.exists) tx.set(lbRef, { name: handle, updated_at: now }, { merge: true });
+    });
+    return res.json({ ok: true, handle });
+  } catch (err) {
+    console.error('profile failed', err && err.message);
     return res.status(500).json({ ok: false, error: 'server error' });
   }
 });

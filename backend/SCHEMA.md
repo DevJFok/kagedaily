@@ -53,6 +53,24 @@ Counters for the results curve, so reads don't scan every score. Maintained by t
 | `sum_sq` | number | For the standard deviation |
 | `scores_bucket` | map<string, number> | Histogram by 100-point bucket, for "share below me" |
 
+### `leaderboards/{date}/players/{uid}`
+Homepage cross-game daily board. Written when a verified Firebase uid (Google or anonymous) saves a `daily` score. On each write the backend also reads the player's other-game score for that date (if any) so the row stays in sync.
+| Field | Type | Notes |
+|---|---|---|
+| `uid` | string | Firebase Auth uid |
+| `name` | string | Chosen or random handle (3–16 chars) |
+| `entendre` | number or null | That day's Entendre daily score |
+| `staircase` | number or null | That day's Staircase daily score |
+| `total` | number | Raw sum (display helper; Overall ranking uses equal-weight normalization) |
+| `updated_at` | timestamp | |
+
+### `profiles/{uid}`
+Leaderboard display handle for a Firebase Auth uid (Google or anonymous).
+| Field | Type | Notes |
+|---|---|---|
+| `handle` | string | Public handle |
+| `updated_at` | timestamp | |
+
 ### `admins/{uid}`
 Admin allow-list, mirrored into the custom claim `admin: true`. Admin page checks the claim, and the backend enforces it.
 

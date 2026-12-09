@@ -1,8 +1,11 @@
 // Score submission rules, independent of storage. The store must provide
-// commitIfNew({ ledgerPath, dailyPath, scorePath, scoreDoc, ledgerDoc }), which writes
+// commitIfNew({ ledgerPath, dailyPath, scorePath, scoreDoc, ledgerDoc, ... }), which writes
 // all documents in one transaction and returns 'added' or 'duplicate'.
 const { validateScore } = require('./validateScore');
 const { statsPathFor, endlessStatsPathFor } = require('./statsService');
+const {
+  leaderboardEntryPath, otherGameScorePath, profilePath, buildEntry, publicHandle,
+} = require('./leaderboardService');
 
 const GAMES = ['entendre', 'staircase'];
 
@@ -43,7 +46,36 @@ async function submitScore(store, body, now) {
   // Daily rounds count toward that day's curve; endless rounds toward the all-time endless curve for the pair.
   const statsPath = value.mode === 'daily' ? statsPathFor(gameId, value.date, value.category_a, value.category_b)
     : value.mode === 'endless' ? endlessStatsPathFor(gameId, value.category_a, value.category_b) : null;
-  const result = await store.commitIfNew({ ...p, scoreDoc, ledgerDoc, statsPath, score: value.score });
+
+  // Daily scores with a verified uid (Google or anonymous) refresh the homepage board for that date.
+  let leaderboard = null;
+  if (p.dailyPath && value.uid) {
+    const handle = publicHandle(body.display_name);
+    leaderboard = {
+      entryPath: leaderboardEntryPath(value.date, value.uid),
+      otherScorePath: otherGameScorePath(gameId, value.uid, value.date),
+      profilePath: profilePath(value.uid),
+      build(previous, otherScore, profile) {
+        return buildEntry({
+          uid: value.uid,
+          name: handle,
+          gameId,
+          score: value.score,
+          otherScore,
+          previous,
+          profile,
+          now,
+        });
+      },
+      profileDoc(entry) {
+        return { handle: entry.name, updated_at: now };
+      },
+    };
+  }
+
+  const result = await store.commitIfNew({
+    ...p, scoreDoc, ledgerDoc, statsPath, score: value.score, leaderboard,
+  });
   if (result === 'duplicate') return { status: 200, body: { ok: true, added: 0, duplicate: true } };
   return { status: 200, body: { ok: true, added: 1 } };
 }

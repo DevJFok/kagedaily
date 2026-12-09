@@ -1,0 +1,223 @@
+// Cross-game daily leaderboard. One entry per auth uid (Google or anonymous) per game day.
+// Updated when a daily score is saved with a verified uid.
+const GAMES = ['entendre', 'staircase'];
+const VIEWS = ['overall', 'entendre', 'staircase'];
+const DEFAULT_LIMIT = 20;
+const MAX_LIMIT = 50;
+const HANDLE_RE = /^[A-Za-z][A-Za-z0-9_-]{2,15}$/;
+
+const ADJECTIVES = [
+  'Swift', 'Bright', 'Calm', 'Bold', 'Keen', 'Lucky', 'Quiet', 'Wild', 'Clever', 'Brave',
+  'Nimble', 'Sunny', 'Cosmic', 'Hidden', 'Rapid', 'Gentle', 'Mighty', 'Silver', 'Coral', 'Amber',
+];
+const NOUNS = [
+  'Otter', 'Kite', 'Pine', 'Fox', 'Heron', 'Maple', 'Sparrow', 'Cedar', 'Finch', 'River',
+  'Comet', 'Pebble', 'Willow', 'Falcon', 'Orchid', 'Badger', 'Harbor', 'Canyon', 'Lumen', 'Quill',
+];
+
+function leaderboardPlayersPath(date) {
+  return `leaderboards/${date}/players`;
+}
+
+function leaderboardEntryPath(date, uid) {
+  return `${leaderboardPlayersPath(date)}/${uid}`;
+}
+
+function profilePath(uid) {
+  return `profiles/${uid}`;
+}
+
+function otherGame(gameId) {
+  return gameId === 'staircase' ? 'entendre' : 'staircase';
+}
+
+function otherGameScorePath(gameId, uid, date) {
+  return `scores/${otherGame(gameId)}/${uid}/${date}`;
+}
+
+// Chosen / random handles: 3–16 chars, letter start, then letters/digits/_/-.
+function publicHandle(raw) {
+  const cleaned = String(raw == null ? '' : raw).trim().slice(0, 16);
+  if (HANDLE_RE.test(cleaned)) return cleaned;
+  return '';
+}
+
+function randomHandle(seed) {
+  let n = typeof seed === 'number' ? seed >>> 0 : Math.floor(Math.random() * 0xffffffff);
+  const adj = ADJECTIVES[n % ADJECTIVES.length];
+  n = Math.floor(n / ADJECTIVES.length) ^ 0x9e3779b9;
+  const noun = NOUNS[n % NOUNS.length];
+  const num = (n % 90) + 10;
+  return publicHandle(adj + noun + num) || 'Player' + String(num);
+}
+
+function scoreOf(doc) {
+  if (!doc || typeof doc !== 'object') return null;
+  if (typeof doc.score === 'number' && Number.isFinite(doc.score)) return doc.score;
+  if (typeof doc.total === 'number' && Number.isFinite(doc.total)) return doc.total;
+  return null;
+}
+
+function resolveName({ name, previous, profile }) {
+  return publicHandle(name)
+    || publicHandle(previous && previous.name)
+    || publicHandle(profile && profile.handle)
+    || '';
+}
+
+// Builds the entry written under leaderboards/{date}/players/{uid}.
+function buildEntry({ uid, name, gameId, score, otherScore, previous, profile, now }) {
+  const entendre = gameId === 'entendre' ? score : otherScore;
+  const staircase = gameId === 'staircase' ? score : otherScore;
+  const e = typeof entendre === 'number' ? entendre : null;
+  const s = typeof staircase === 'number' ? staircase : null;
+  const handle = resolveName({ name, previous, profile }) || randomHandle();
+  return {
+    uid,
+    name: handle,
+    entendre: e,
+    staircase: s,
+    total: (e || 0) + (s || 0),
+    updated_at: now,
+  };
+}
+
+function dayMax(docs, field) {
+  let max = 0;
+  docs.forEach((row) => {
+    const v = row && row[field];
+    if (typeof v === 'number' && v > max) max = v;
+  });
+  return max;
+}
+
+function normScore(score, max) {
+  if (typeof score !== 'number' || !(max > 0)) return 0;
+  return score / max;
+}
+
+// Equal-weight overall: each game is scaled 0–1 by that day's max on the board, then summed (missing = 0).
+function overallScore(row, maxE, maxS) {
+  return normScore(row.entendre, maxE) + normScore(row.staircase, maxS);
+}
+
+function gamesPlayed(row) {
+  return (row.entendre != null ? 1 : 0) + (row.staircase != null ? 1 : 0);
+}
+
+function compareOverall(a, b, maxE, maxS) {
+  const oa = overallScore(a, maxE, maxS);
+  const ob = overallScore(b, maxE, maxS);
+  if (ob !== oa) return ob - oa;
+  if (gamesPlayed(b) !== gamesPlayed(a)) return gamesPlayed(b) - gamesPlayed(a);
+  return String(a.name || '').localeCompare(String(b.name || ''));
+}
+
+function compareGame(field) {
+  return (a, b) => {
+    const va = typeof a[field] === 'number' ? a[field] : -1;
+    const vb = typeof b[field] === 'number' ? b[field] : -1;
+    if (vb !== va) return vb - va;
+    return String(a.name || '').localeCompare(String(b.name || ''));
+  };
+}
+
+function normalizeLimit(raw) {
+  const n = Math.round(Number(raw));
+  if (!Number.isFinite(n) || n < 1) return DEFAULT_LIMIT;
+  return Math.min(MAX_LIMIT, n);
+}
+
+function normalizeView(raw) {
+  const v = String(raw == null ? 'overall' : raw).trim().toLowerCase();
+  return VIEWS.includes(v) ? v : 'overall';
+}
+
+function roundOverall(n) {
+  return Math.round(n * 1000) / 1000;
+}
+
+function publicRow(row, view, rank, maxE, maxS) {
+  const base = {
+    rank,
+    name: publicHandle(row.name) || 'Player',
+    entendre: typeof row.entendre === 'number' ? row.entendre : null,
+    staircase: typeof row.staircase === 'number' ? row.staircase : null,
+  };
+  if (view === 'entendre' || view === 'staircase') {
+    return { ...base, score: row[view] };
+  }
+  return {
+    ...base,
+    overall: roundOverall(overallScore(row, maxE, maxS)),
+    total: typeof row.total === 'number' ? row.total : 0,
+  };
+}
+
+// Full ranking for a view (keeps uid for the sticky “you” lookup).
+function rankAll(docs, view) {
+  const v = normalizeView(view);
+  if (v === 'entendre' || v === 'staircase') {
+    const field = v;
+    return docs.filter((d) => typeof d[field] === 'number')
+      .slice()
+      .sort(compareGame(field))
+      .map((row, i) => ({ ...publicRow(row, v, i + 1), uid: row.uid || null }));
+  }
+  const maxE = dayMax(docs, 'entendre');
+  const maxS = dayMax(docs, 'staircase');
+  return docs.slice()
+    .sort((a, b) => compareOverall(a, b, maxE, maxS))
+    .map((row, i) => ({ ...publicRow(row, 'overall', i + 1, maxE, maxS), uid: row.uid || null }));
+}
+
+function stripUid(row) {
+  const { uid, ...rest } = row;
+  return rest;
+}
+
+// Public rows for the homepage. Optional meUid adds `me` (full-board rank, even outside the limit).
+function formatBoard(docs, limit, view, meUid) {
+  const ranked = rankAll(docs, view);
+  const entries = ranked.slice(0, normalizeLimit(limit)).map(stripUid);
+  let me = null;
+  if (meUid) {
+    const found = ranked.find((row) => row.uid === meUid);
+    me = found ? stripUid(found) : null;
+  }
+  return { entries, me };
+}
+
+// Back-compat helper used by older tests.
+function formatEntries(docs, limit, view) {
+  return formatBoard(docs, limit, view, null).entries;
+}
+
+module.exports = {
+  GAMES,
+  VIEWS,
+  DEFAULT_LIMIT,
+  MAX_LIMIT,
+  HANDLE_RE,
+  leaderboardPlayersPath,
+  leaderboardEntryPath,
+  profilePath,
+  otherGame,
+  otherGameScorePath,
+  publicHandle,
+  randomHandle,
+  scoreOf,
+  resolveName,
+  buildEntry,
+  dayMax,
+  normScore,
+  overallScore,
+  compareOverall,
+  compareGame,
+  normalizeLimit,
+  normalizeView,
+  publicRow,
+  rankAll,
+  formatBoard,
+  formatEntries,
+};

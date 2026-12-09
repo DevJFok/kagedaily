@@ -1,6 +1,6 @@
 /* Entendre account: optional Google sign-in through Firebase Auth.
  * Signed-in players' daily scores are saved under scores/<uid>/<date> in Realtime Database.
- * Anonymous sessions (used for private rooms) are never saved. Used by the homepage and the game page.
+ * Anonymous Firebase sessions are used for private rooms and for leaderboard scores when not on Google.
  * Staging sets scoresInDatabase: false in its config: it keeps the database for private rooms only. Account scores
  * are saved through the score API, and read back through /api/my-scores. Production leaves it unset. */
 (function (root) {
@@ -9,6 +9,17 @@
   var readyResolve = null, readyPromise = new Promise(function (r) { readyResolve = r; });
   var listeners = [];
   var MY_SCORES_API = '/api/my-scores';
+  var PROFILE_API = '/api/profile';
+  var HANDLE_KEY = 'kagedaily_handle';
+  var HANDLE_RE = /^[A-Za-z][A-Za-z0-9_-]{2,15}$/;
+  var ADJECTIVES = [
+    'Swift', 'Bright', 'Calm', 'Bold', 'Keen', 'Lucky', 'Quiet', 'Wild', 'Clever', 'Brave',
+    'Nimble', 'Sunny', 'Cosmic', 'Hidden', 'Rapid', 'Gentle', 'Mighty', 'Silver', 'Coral', 'Amber'
+  ];
+  var NOUNS = [
+    'Otter', 'Kite', 'Pine', 'Fox', 'Heron', 'Maple', 'Sparrow', 'Cedar', 'Finch', 'River',
+    'Comet', 'Pebble', 'Willow', 'Falcon', 'Orchid', 'Badger', 'Harbor', 'Canyon', 'Lumen', 'Quill'
+  ];
 
   function cfg() { return root.ENTENDRE_FIREBASE || {}; }
   function configured() {
@@ -44,6 +55,22 @@
     return u && !u.isAnonymous ? u : null;
   }
 
+  // Any Firebase user, including anonymous (for leaderboard score posts).
+  function session() {
+    init();
+    return (app && auth.currentUser) || null;
+  }
+
+  // Google user if present, otherwise sign in anonymously so daily scores can join the board.
+  function ensurePlayer() {
+    if (!init()) return Promise.reject(new Error('Sign-in is not set up yet.'));
+    return ready().then(function () {
+      var u = auth.currentUser;
+      if (u) return u;
+      return auth.signInAnonymously().then(function (cred) { return cred.user; });
+    });
+  }
+
   function onChange(cb) { listeners.push(cb); }
 
   function signIn() {
@@ -58,6 +85,85 @@
   }
 
   function signOut() { return init() ? auth.signOut() : Promise.resolve(); }
+
+  function validHandle(raw) {
+    var h = String(raw == null ? '' : raw).trim().slice(0, 16);
+    return HANDLE_RE.test(h) ? h : '';
+  }
+
+  function randomHandle() {
+    var adj = ADJECTIVES[Math.floor(Math.random() * ADJECTIVES.length)];
+    var noun = NOUNS[Math.floor(Math.random() * NOUNS.length)];
+    var num = 10 + Math.floor(Math.random() * 90);
+    return adj + noun + num;
+  }
+
+  function readStoredHandle() {
+    try {
+      return validHandle(root.localStorage && root.localStorage.getItem(HANDLE_KEY));
+    } catch (e) { return ''; }
+  }
+
+  function writeStoredHandle(handle) {
+    try {
+      if (root.localStorage) root.localStorage.setItem(HANDLE_KEY, handle);
+    } catch (e) { /* private mode */ }
+  }
+
+  // Local chosen/random handle used on score posts and the homepage editor.
+  function localHandle() {
+    var existing = readStoredHandle();
+    if (existing) return existing;
+    var made = randomHandle();
+    writeStoredHandle(made);
+    return made;
+  }
+
+  function setLocalHandle(raw) {
+    var handle = validHandle(raw);
+    if (!handle) return '';
+    writeStoredHandle(handle);
+    return handle;
+  }
+
+  function authHeaders(idToken) {
+    var headers = { 'Content-Type': 'text/plain;charset=utf-8', Authorization: 'Bearer ' + idToken };
+    return headers;
+  }
+
+  // Loads the server handle when signed in (Google or anonymous); falls back to local.
+  function loadHandle() {
+    var u = session();
+    if (!u || !root.fetch) return Promise.resolve(localHandle());
+    return u.getIdToken().then(function (token) {
+      return root.fetch(PROFILE_API, { headers: { Authorization: 'Bearer ' + token } });
+    }).then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (body) {
+        var remote = body && body.ok ? validHandle(body.handle) : '';
+        if (remote) { writeStoredHandle(remote); return remote; }
+        return localHandle();
+      }, function () { return localHandle(); });
+  }
+
+  // Saves a chosen handle for Google (or anonymous) players. Updates today's board row on the server.
+  function saveHandle(raw) {
+    var handle = setLocalHandle(raw);
+    if (!handle) return Promise.reject(new Error('bad handle'));
+    return ensurePlayer().then(function (u) {
+      return u.getIdToken().then(function (token) {
+        return root.fetch(PROFILE_API, {
+          method: 'POST',
+          headers: authHeaders(token),
+          body: JSON.stringify({ handle: handle }),
+        });
+      });
+    }).then(function (res) { return res.json(); })
+      .then(function (body) {
+        if (!(body && body.ok && body.handle)) throw new Error('save failed');
+        writeStoredHandle(body.handle);
+        return body.handle;
+      });
+  }
 
   // Saves one daily score for the signed-in user. Resolves with { ok, message } so the results card can say what happened.
   function saveDailyScore(date, a, b, score) {
@@ -112,7 +218,9 @@
   }
 
   root.EntendreAccount = {
-    init: init, ready: ready, current: current, onChange: onChange,
-    signIn: signIn, signOut: signOut, saveDailyScore: saveDailyScore, loadScores: loadScores
+    init: init, ready: ready, current: current, session: session, ensurePlayer: ensurePlayer,
+    onChange: onChange, signIn: signIn, signOut: signOut,
+    localHandle: localHandle, setLocalHandle: setLocalHandle, loadHandle: loadHandle, saveHandle: saveHandle,
+    saveDailyScore: saveDailyScore, loadScores: loadScores
   };
 })(window);
