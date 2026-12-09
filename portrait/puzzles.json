@@ -1,0 +1,59 @@
+{
+  "subjects": [
+    {
+      "id": "mona-lisa",
+      "name": "Mona Lisa",
+      "aliases": ["the mona lisa", "la gioconda", "gioconda"],
+      "reveal": "Leonardo da Vinci’s Mona Lisa — the Louvre’s most visited portrait.",
+      "bonus": {
+        "prompt": "In which museum does she hang?",
+        "answers": ["louvre", "the louvre", "musee du louvre", "musée du louvre"]
+      },
+      "images": [
+        "images/mona-lisa-1.svg",
+        "images/mona-lisa-2.svg",
+        "images/mona-lisa-3.svg",
+        "images/mona-lisa-4.svg",
+        "images/mona-lisa-5.svg",
+        "images/mona-lisa-6.svg"
+      ]
+    },
+    {
+      "id": "eiffel-tower",
+      "name": "Eiffel Tower",
+      "aliases": ["the eiffel tower", "tour eiffel", "la tour eiffel"],
+      "reveal": "The Eiffel Tower in Paris, built for the 1889 Exposition Universelle.",
+      "bonus": {
+        "prompt": "In which year was it completed?",
+        "answers": ["1889"]
+      },
+      "images": [
+        "images/eiffel-tower-1.svg",
+        "images/eiffel-tower-2.svg",
+        "images/eiffel-tower-3.svg",
+        "images/eiffel-tower-4.svg",
+        "images/eiffel-tower-5.svg",
+        "images/eiffel-tower-6.svg"
+      ]
+    },
+    {
+      "id": "statue-of-liberty",
+      "name": "Statue of Liberty",
+      "aliases": ["liberty", "the statue of liberty", "lady liberty"],
+      "reveal": "The Statue of Liberty on Liberty Island in New York Harbor.",
+      "bonus": {
+        "prompt": "Which country gifted her to the United States?",
+        "answers": ["france", "the french republic"]
+      },
+      "images": [
+        "images/statue-of-liberty-1.svg",
+        "images/statue-of-liberty-2.svg",
+        "images/statue-of-liberty-3.svg",
+        "images/statue-of-liberty-4.svg",
+        "images/statue-of-liberty-5.svg",
+        "images/statue-of-liberty-6.svg"
+      ]
+    }
+  ],
+  "schedule": {}
+}

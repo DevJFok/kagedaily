@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Portrait · Kage Daily</title>
+<meta name="description" content="Guess today’s subject from six images that grow clearer. One daily Portrait for everyone.">
+<link rel="stylesheet" href="../assets/site-chrome.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="has-site-chrome">
+<header class="site-chrome" data-chrome>
+  <div class="site-chrome-left">
+    <button type="button" class="site-menu-btn" id="site-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-menu" id="site-menu" hidden aria-label="Site">
+      <a href="../index.html">Home</a>
+      <a href="../leaderboard.html">Leaderboard</a>
+    </nav>
+  </div>
+  <a class="site-chrome-brand" href="../index.html">Kage Daily</a>
+  <div class="site-chrome-right">
+    <span class="site-auth-status" id="auth-status" hidden></span>
+    <button type="button" class="site-auth-btn" id="auth-btn" hidden>Sign in with Google</button>
+  </div>
+</header>
+<p class="site-auth-error" id="auth-error" role="status" hidden></p>
+
+<div class="wrap" id="app">
+  <div class="loading" id="loading">Loading today’s Portrait…</div>
+
+  <section class="screen" id="home" hidden>
+    <div class="hud">
+      <h1 class="brand-mark">Portrait</h1>
+      <div class="stats" aria-label="Your stats">
+        <span class="stat">Streak <strong id="streak">0</strong></span>
+        <span class="stat">Best <strong id="best">0</strong></span>
+      </div>
+    </div>
+    <p class="lead">Six images, least to most clear. Guess as soon as you know — fewer reveals, higher score.</p>
+    <div class="mode-actions">
+      <button type="button" class="btn primary" id="play-daily">Play today</button>
+      <button type="button" class="btn" id="play-unlimited">Unlimited</button>
+      <button type="button" class="btn ghost" id="home-link">Back home</button>
+    </div>
+  </section>
+
+  <section class="screen" id="play" hidden>
+    <div class="play-top">
+      <span class="mode-tag" id="mode-tag">Daily</span>
+      <span class="score-live" id="score-live" aria-live="polite">—</span>
+    </div>
+    <div class="stage">
+      <div class="frame" id="frame">
+        <img id="main-image" alt="Current portrait clue" width="640" height="800">
+      </div>
+      <div class="strip" id="strip" aria-label="Previous images"></div>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+    <div class="dock">
+      <div class="guess-wrap">
+        <div class="suggestions" id="suggestions" hidden role="listbox" aria-label="Subject suggestions"></div>
+        <div class="entry">
+          <input id="guess" type="text" inputmode="text" autocomplete="off" placeholder="Who or what is it?" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Guess the subject" aria-autocomplete="list" aria-controls="suggestions">
+          <button type="button" id="submit-guess">Guess</button>
+        </div>
+      </div>
+      <div class="play-actions">
+        <button type="button" class="btn ghost" id="quit-play">Quit to menu</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="bonus" hidden>
+    <div class="bonus-card">
+      <h2>Bonus (+50)</h2>
+      <p id="bonus-prompt">Optional question</p>
+      <div class="entry" style="margin-bottom:10px">
+        <input id="bonus-input" type="text" inputmode="text" autocomplete="off" placeholder="Your answer" autocapitalize="sentences" enterkeyhint="done" aria-label="Bonus answer">
+        <button type="button" id="bonus-submit">Answer</button>
+      </div>
+      <div class="msg" id="bonus-msg" role="status"></div>
+      <button type="button" class="btn ghost" id="bonus-skip">Skip</button>
+    </div>
+  </section>
+
+  <section class="screen" id="result" hidden>
+    <div class="result-card">
+      <h2 id="result-title">Portrait solved</h2>
+      <div class="final" id="final-score">0</div>
+      <div class="label">final score</div>
+      <p class="reveal-note" id="reveal-note"></p>
+      <pre class="share-preview" id="share-preview" aria-label="Share text"></pre>
+      <div class="mode-actions">
+        <button type="button" class="btn primary" id="share">Share results</button>
+        <button type="button" class="btn" id="again-unlimited" hidden>Another Unlimited</button>
+        <button type="button" class="btn ghost" id="result-home">Back to menu</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="../entendre/firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="../entendre/account.js"></script>
+<script src="../assets/site-chrome.js"></script>
+<script src="puzzles.js"></script>
+<script src="daily.js"></script>
+<script src="scoring.js"></script>
+<script src="app.js"></script>
+<script>
+  if (window.SiteChrome) window.SiteChrome.init();
+</script>
+</body>
+</html>

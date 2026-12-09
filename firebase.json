@@ -21,6 +21,10 @@
       {
         "source": "/staircase/**/*.@(js|css)",
         "headers": [{ "key": "Cache-Control", "value": "public, max-age=60, must-revalidate" }]
+      },
+      {
+        "source": "/portrait/**/*.@(js|css|json)",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=60, must-revalidate" }]
       }
     ],
     "rewrites": [

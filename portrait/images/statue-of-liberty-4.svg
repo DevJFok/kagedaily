@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" width="640" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a2e24"/>
+      <stop offset="100%" stop-color="#1a1510"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg)"/>
+  <g fill="#7fa888">
+       <polygon points="320,130 300,190 340,190"/>
+       <polygon points="290,145 275,200 310,185"/>
+       <polygon points="350,145 365,200 330,185"/>
+       <polygon points="270,170 250,215 295,200"/>
+       <polygon points="370,170 390,215 345,200"/>
+       <polygon points="255,200 235,240 285,220"/>
+       <polygon points="385,200 405,240 355,220"/>
+     </g>
+     <ellipse cx="320" cy="260" rx="55" ry="65" fill="#8fba98"/>
+     <path d="M250 330 L390 330 L410 660 L230 660 Z" fill="#628a6e"/>
+     <line x1="375" y1="200" x2="470" y2="95" stroke="#8fba98" stroke-width="14"/>
+     <rect x="460" y="70" width="28" height="50" rx="4" fill="#d4a04a"/>
+     <circle cx="474" cy="62" r="14" fill="#f0d27a"/>
+     <text x="320" y="760" text-anchor="middle" fill="#a8947a" font-family="Georgia, serif" font-size="22">Portrait · stage 4</text>
+</svg>

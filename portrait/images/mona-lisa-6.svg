@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" width="640" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a2e24"/>
+      <stop offset="100%" stop-color="#1a1510"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bg)"/>
+  <rect x="70" y="30" width="500" height="720" rx="10" fill="#1a1510" stroke="#d4a04a" stroke-width="4"/>
+     <path d="M185 210 Q320 80 455 210 Q480 390 425 450 Q320 390 215 450 Q160 390 185 210 Z" fill="#1c1612"/>
+     <ellipse cx="320" cy="295" rx="82" ry="96" fill="#c4a888"/>
+     <ellipse cx="287" cy="288" rx="8" ry="4.5" fill="#1a1510"/>
+     <ellipse cx="353" cy="288" rx="8" ry="4.5" fill="#1a1510"/>
+     <path d="M308 318 Q320 330 332 318" fill="none" stroke="#5a4638" stroke-width="2"/>
+     <path d="M298 358 Q320 372 342 358" fill="none" stroke="#5a4638" stroke-width="2.5"/>
+     <path d="M250 450 Q320 530 390 450 L380 750 L260 750 Z" fill="#163528"/>
+     <text x="320" y="70" text-anchor="middle" fill="#d4a04a" font-family="Georgia, serif" font-size="18">Mona Lisa</text>
+     <text x="320" y="780" text-anchor="middle" fill="#a8947a" font-family="Georgia, serif" font-size="18">Portrait · stage 6</text>
+</svg>
