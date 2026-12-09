@@ -37,6 +37,14 @@ Catalog: `portrait/bond-item-ladders.json`. Licenses: `portrait/images/bond-item
 
 Optional comparisons (same photos): `/portrait/?pack=b` (Trends), `?pack=c` (Commons views). **Staging only — do not merge to production unless asked.**
 
+### Playtest: Donald Trump (judgment A + B/C)
+
+Subject ids `donald-trump-a|b|c`. Judgment A (revised): golf → trump-tower → white-house → mar-a-lago → border-wall → maga-hat.
+
+Catalog: `portrait/trump-item-ladders.json`. Licenses: `portrait/images/trump-items/SOURCES.md`. Comparison write-up: project store `docs/portrait-trump-item-association.md`.
+
+Play: `/portrait/?pack=trump-a` (also `trump-b`, `trump-c`). Does **not** replace the Bond A daily unless scheduled.
+
 ### Legacy: Monkey King depiction pack
 
 Still in `subjects` as `monkey-king` (depiction / medium ladder). Useful for Unlimited variety; not the staged daily.

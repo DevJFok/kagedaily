@@ -463,28 +463,36 @@
     beginRound('unlimited', subject, '', null);
   }
 
-  // Bond association order comparisons: ?pack=a|b|c (A is also the staged daily).
-  function bondPackFromQuery() {
+  // Association order playtests: ?pack=a|b|c (Bond) or trump-a|trump-b|trump-c.
+  function packFromQuery() {
     try {
       var params = new URLSearchParams(root.location.search || '');
       var pack = String(params.get('pack') || '').toLowerCase();
-      if (pack === 'a' || pack === 'b' || pack === 'c') return pack;
+      if (pack === 'a' || pack === 'b' || pack === 'c') return { topic: 'bond', pack: pack };
+      if (pack === 'trump-a' || pack === 'trump-b' || pack === 'trump-c') {
+        return { topic: 'trump', pack: pack.replace('trump-', '') };
+      }
     } catch (e) { /* ignore */ }
-    return '';
+    return null;
   }
 
-  function startBondPack(pack) {
-    var id = 'james-bond-' + String(pack || '').toLowerCase();
+  function startAssociationPack(topic, pack) {
+    var idPrefix = topic === 'trump' ? 'donald-trump-' : 'james-bond-';
+    var label = topic === 'trump' ? 'Trump items' : 'Bond items';
+    var id = idPrefix + String(pack || '').toLowerCase();
     var subject = root.PortraitPuzzles.getById(id);
     if (!subject) {
-      say('Bond items ' + String(pack).toUpperCase() + ' is not in the puzzle store.');
+      say(label + ' ' + String(pack).toUpperCase() + ' is not in the puzzle store.');
       return;
     }
     clearProgress();
     beginRound('unlimited', subject, '', null);
     var method = subject.ladderMethod || ('pack ' + String(pack).toUpperCase());
-    $('mode-tag').textContent = 'Bond items ' + String(pack).toUpperCase() + ' · ' + method;
+    $('mode-tag').textContent = label + ' ' + String(pack).toUpperCase() + ' · ' + method;
   }
+
+  function startBondPack(pack) { startAssociationPack('bond', pack); }
+  function startTrumpPack(pack) { startAssociationPack('trump', pack); }
 
   function goHome() {
     refreshHomeStats();
@@ -518,13 +526,19 @@
   if (bondA) bondA.onclick = function () { startBondPack('a'); };
   if (bondB) bondB.onclick = function () { startBondPack('b'); };
   if (bondC) bondC.onclick = function () { startBondPack('c'); };
+  var trumpA = $('play-trump-a');
+  var trumpB = $('play-trump-b');
+  var trumpC = $('play-trump-c');
+  if (trumpA) trumpA.onclick = function () { startTrumpPack('a'); };
+  if (trumpB) trumpB.onclick = function () { startTrumpPack('b'); };
+  if (trumpC) trumpC.onclick = function () { startTrumpPack('c'); };
 
   root.PortraitPuzzles.load().then(function () {
     $('loading').hidden = true;
     refreshHomeStats();
-    var forced = bondPackFromQuery();
+    var forced = packFromQuery();
     if (forced) {
-      startBondPack(forced);
+      startAssociationPack(forced.topic, forced.pack);
       return;
     }
     showScreen('home');

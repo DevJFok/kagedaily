@@ -424,6 +424,321 @@
       ],
       "ladderPack": "C",
       "ladderMethod": "Wikimedia Commons file pageviews (365d user views, ascending)"
+    },
+    {
+      "id": "donald-trump-a",
+      "name": "Donald Trump",
+      "aliases": [
+        "donald trump",
+        "trump",
+        "donald j trump",
+        "donald j. trump",
+        "president trump",
+        "donald john trump",
+        "dj trump",
+        "the donald"
+      ],
+      "reveal": "Donald Trump — six associated items and places, least to most tied to him: Trump National Golf Club (Los Angeles); Trump Tower (New York); White House (Washington, D.C.); Mar-a-Lago (Palm Beach); Border wall prototypes (Otay Mesa); Make America Great Again hat.",
+      "images": [
+        {
+          "src": "images/trump-items/trump-golf.jpg",
+          "medium": "Golf course",
+          "mediumAnswers": [
+            "golf course",
+            "golf",
+            "golf club",
+            "country club golf",
+            "links",
+            "golf course fairway",
+            "coastal golf course",
+            "trump national"
+          ]
+        },
+        {
+          "src": "images/trump-items/trump-tower.jpg",
+          "medium": "Skyscraper",
+          "mediumAnswers": [
+            "skyscraper",
+            "tower",
+            "office tower",
+            "high-rise",
+            "skyscraper building",
+            "trump tower",
+            "glass tower",
+            "manhattan tower"
+          ]
+        },
+        {
+          "src": "images/trump-items/trump-white-house.jpg",
+          "medium": "Residence",
+          "mediumAnswers": [
+            "residence",
+            "presidential residence",
+            "executive residence",
+            "white house",
+            "government residence",
+            "official residence",
+            "mansion"
+          ]
+        },
+        {
+          "src": "images/trump-items/trump-mar-a-lago.jpg",
+          "medium": "Club",
+          "mediumAnswers": [
+            "club",
+            "private club",
+            "country club",
+            "resort club",
+            "members club",
+            "mar-a-lago",
+            "mar a lago",
+            "florida club",
+            "estate club"
+          ]
+        },
+        {
+          "src": "images/trump-items/trump-border-wall.jpg",
+          "medium": "Barrier",
+          "mediumAnswers": [
+            "barrier",
+            "wall",
+            "border wall",
+            "border barrier",
+            "fence",
+            "border fence",
+            "security barrier",
+            "prototype wall",
+            "the wall"
+          ]
+        },
+        {
+          "src": "images/trump-items/trump-maga-hat.jpg",
+          "medium": "Cap",
+          "mediumAnswers": [
+            "cap",
+            "hat",
+            "baseball cap",
+            "red cap",
+            "red hat",
+            "campaign hat",
+            "maga hat",
+            "make america great again hat",
+            "campaign cap"
+          ]
+        }
+      ],
+      "ladderPack": "A",
+      "ladderMethod": "Judgment call of association strength with Donald Trump (user-revised keepers + replacements)"
+    },
+    {
+      "id": "donald-trump-b",
+      "name": "Donald Trump",
+      "aliases": [
+        "donald trump",
+        "trump",
+        "donald j trump",
+        "donald j. trump",
+        "president trump",
+        "donald john trump",
+        "dj trump",
+        "the donald"
+      ],
+      "reveal": "Donald Trump — item/location association pack B (Google Trends Trump-tethered search interest (US, today 5-y, ascending mean)). Least→most: Cap → Barrier → Club → Skyscraper → Golf course → Residence (Make America Great Again hat; Border wall prototypes (Otay Mesa); Mar-a-Lago (Palm Beach); Trump Tower (New York); Trump National Golf Club (Los Angeles); White House (Washington, D.C.)).",
+      "images": [
+        {
+          "src": "images/trump-items/trump-maga-hat.jpg",
+          "medium": "Cap",
+          "mediumAnswers": [
+            "cap",
+            "hat",
+            "baseball cap",
+            "red cap",
+            "red hat",
+            "campaign hat",
+            "maga hat",
+            "make america great again hat",
+            "campaign cap"
+          ]
+        },
+        {
+          "src": "images/trump-items/trump-border-wall.jpg",
+          "medium": "Barrier",
+          "mediumAnswers": [
+            "barrier",
+            "wall",
+            "border wall",
+            "border barrier",
+            "fence",
+            "border fence",
+            "security barrier",
+            "prototype wall",
+            "the wall"
+          ]
+        },
+        {
+          "src": "images/trump-items/trump-mar-a-lago.jpg",
+          "medium": "Club",
+          "mediumAnswers": [
+            "club",
+            "private club",
+            "country club",
+            "resort club",
+            "members club",
+            "mar-a-lago",
+            "mar a lago",
+            "florida club",
+            "estate club"
+          ]
+        },
+        {
+          "src": "images/trump-items/trump-tower.jpg",
+          "medium": "Skyscraper",
+          "mediumAnswers": [
+            "skyscraper",
+            "tower",
+            "office tower",
+            "high-rise",
+            "skyscraper building",
+            "trump tower",
+            "glass tower",
+            "manhattan tower"
+          ]
+        },
+        {
+          "src": "images/trump-items/trump-golf.jpg",
+          "medium": "Golf course",
+          "mediumAnswers": [
+            "golf course",
+            "golf",
+            "golf club",
+            "country club golf",
+            "links",
+            "golf course fairway",
+            "coastal golf course",
+            "trump national"
+          ]
+        },
+        {
+          "src": "images/trump-items/trump-white-house.jpg",
+          "medium": "Residence",
+          "mediumAnswers": [
+            "residence",
+            "presidential residence",
+            "executive residence",
+            "white house",
+            "government residence",
+            "official residence",
+            "mansion"
+          ]
+        }
+      ],
+      "ladderPack": "B",
+      "ladderMethod": "Google Trends Trump-tethered search interest (US, today 5-y, ascending mean)"
+    },
+    {
+      "id": "donald-trump-c",
+      "name": "Donald Trump",
+      "aliases": [
+        "donald trump",
+        "trump",
+        "donald j trump",
+        "donald j. trump",
+        "president trump",
+        "donald john trump",
+        "dj trump",
+        "the donald"
+      ],
+      "reveal": "Donald Trump — item/location association pack C (Wikimedia Commons file pageviews (365d user views ending 2026-12-08, ascending)). Least→most: Barrier → Golf course → Residence → Cap → Skyscraper → Club (Border wall prototypes (Otay Mesa); Trump National Golf Club (Los Angeles); White House (Washington, D.C.); Make America Great Again hat; Trump Tower (New York); Mar-a-Lago (Palm Beach)).",
+      "images": [
+        {
+          "src": "images/trump-items/trump-border-wall.jpg",
+          "medium": "Barrier",
+          "mediumAnswers": [
+            "barrier",
+            "wall",
+            "border wall",
+            "border barrier",
+            "fence",
+            "border fence",
+            "security barrier",
+            "prototype wall",
+            "the wall"
+          ]
+        },
+        {
+          "src": "images/trump-items/trump-golf.jpg",
+          "medium": "Golf course",
+          "mediumAnswers": [
+            "golf course",
+            "golf",
+            "golf club",
+            "country club golf",
+            "links",
+            "golf course fairway",
+            "coastal golf course",
+            "trump national"
+          ]
+        },
+        {
+          "src": "images/trump-items/trump-white-house.jpg",
+          "medium": "Residence",
+          "mediumAnswers": [
+            "residence",
+            "presidential residence",
+            "executive residence",
+            "white house",
+            "government residence",
+            "official residence",
+            "mansion"
+          ]
+        },
+        {
+          "src": "images/trump-items/trump-maga-hat.jpg",
+          "medium": "Cap",
+          "mediumAnswers": [
+            "cap",
+            "hat",
+            "baseball cap",
+            "red cap",
+            "red hat",
+            "campaign hat",
+            "maga hat",
+            "make america great again hat",
+            "campaign cap"
+          ]
+        },
+        {
+          "src": "images/trump-items/trump-tower.jpg",
+          "medium": "Skyscraper",
+          "mediumAnswers": [
+            "skyscraper",
+            "tower",
+            "office tower",
+            "high-rise",
+            "skyscraper building",
+            "trump tower",
+            "glass tower",
+            "manhattan tower"
+          ]
+        },
+        {
+          "src": "images/trump-items/trump-mar-a-lago.jpg",
+          "medium": "Club",
+          "mediumAnswers": [
+            "club",
+            "private club",
+            "country club",
+            "resort club",
+            "members club",
+            "mar-a-lago",
+            "mar a lago",
+            "florida club",
+            "estate club"
+          ]
+        }
+      ],
+      "ladderPack": "C",
+      "ladderMethod": "Wikimedia Commons file pageviews (365d user views ending 2026-12-08, ascending)"
     }
   ],
   "schedule": {
