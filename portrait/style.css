@@ -308,7 +308,7 @@ body.has-site-chrome > .site-auth-error { flex: 0 0 auto; width: 100%; }
 .result-mediums {
   display: grid;
   gap: 8px;
-  max-height: min(48vh, 360px);
+  max-height: min(62vh, 520px);
   overflow: auto;
   padding: 4px 0;
   text-align: left;
