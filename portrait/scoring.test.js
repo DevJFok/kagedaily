@@ -16,24 +16,26 @@ test('guessScore clamps out-of-range values', () => {
   assert.equal(scoring.guessScore(9), 100);
 });
 
-test('totalScore adds bonus only when correct', () => {
-  assert.equal(scoring.totalScore(2, true), 550);
-  assert.equal(scoring.totalScore(2, false), 500);
-  assert.equal(scoring.bonusScore(true), 50);
-  assert.equal(scoring.bonusScore(false), 0);
+test('totalScore adds +10 per correct medium', () => {
+  assert.equal(scoring.totalScore(2, 0), 500);
+  assert.equal(scoring.totalScore(2, 2), 520);
+  assert.equal(scoring.totalScore(3, 3), 430);
+  assert.equal(scoring.mediumBonus(0), 0);
+  assert.equal(scoring.mediumBonus(4), 40);
 });
 
-test('share text includes mode, marks, and score', () => {
+test('share text includes mode, marks, score, and media hits', () => {
   const text = scoring.buildShareText({
     mode: 'daily',
     date: '2026-12-09',
-    score: 450,
+    score: 430,
     imagesShown: 3,
-    bonusCorrect: true,
+    mediumCorrect: 2,
+    mediumAsked: 3,
     url: 'https://staging.kagedaily.com/portrait/',
   });
   assert.match(text, /Portrait Daily 2026-12-09/);
   assert.match(text, /▣▣▣□□□/);
-  assert.match(text, /450 \+bonus/);
+  assert.match(text, /430 · media 2\/3/);
   assert.match(text, /staging\.kagedaily\.com\/portrait\//);
 });

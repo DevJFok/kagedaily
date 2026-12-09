@@ -18,25 +18,96 @@
         "son goku",
         "journey to the west monkey"
       ],
-      "reveal": "Sun Wukong (孫悟空), the Monkey King from Journey to the West — shown here across opera makeup, woodblock, ukiyo-e, classic illustration, sculpture, and stage performance.",
-      "bonus": {
-        "prompt": "What classic Chinese novel is he from?",
-        "answers": [
-          "journey to the west",
-          "xi you ji",
-          "xiyouji",
-          "西遊記",
-          "西游记",
-          "the journey to the west"
-        ]
-      },
+      "reveal": "Sun Wukong (孫悟空), the Monkey King — six depictions climbing from niche to widely known: opera face album, Ming woodblock, ukiyo-e, temple mural, sculpture, and the Havoc in Heaven film poster.",
       "images": [
-        "images/monkey-king-1.jpg",
-        "images/monkey-king-2.jpg",
-        "images/monkey-king-3.jpg",
-        "images/monkey-king-4.jpg",
-        "images/monkey-king-5.jpg",
-        "images/monkey-king-6.jpg"
+        {
+          "src": "images/monkey-king-1.jpg",
+          "medium": "Opera face painting",
+          "mediumAnswers": [
+            "opera face painting",
+            "opera face",
+            "face painting",
+            "opera makeup",
+            "makeup chart",
+            "face chart",
+            "jingju face",
+            "peking opera face",
+            "beijing opera face",
+            "opera album"
+          ]
+        },
+        {
+          "src": "images/monkey-king-2.jpg",
+          "medium": "Woodblock print",
+          "mediumAnswers": [
+            "woodblock",
+            "woodblock print",
+            "wood block",
+            "wood cut",
+            "woodcut",
+            "woodcut print",
+            "ming woodblock",
+            "print",
+            "block print",
+            "comic print"
+          ]
+        },
+        {
+          "src": "images/monkey-king-3.jpg",
+          "medium": "Ukiyo-e print",
+          "mediumAnswers": [
+            "ukiyo-e",
+            "ukiyo e",
+            "ukiyoe",
+            "ukiyo-e print",
+            "japanese woodblock",
+            "japanese print",
+            "yoshitoshi",
+            "color woodcut"
+          ]
+        },
+        {
+          "src": "images/monkey-king-4.jpg",
+          "medium": "Temple mural",
+          "mediumAnswers": [
+            "temple mural",
+            "mural",
+            "wall painting",
+            "fresco",
+            "corridor mural",
+            "long corridor",
+            "painted mural",
+            "architecture mural"
+          ]
+        },
+        {
+          "src": "images/monkey-king-5.jpg",
+          "medium": "Sculpture",
+          "mediumAnswers": [
+            "sculpture",
+            "statue",
+            "bronze sculpture",
+            "bronze statue",
+            "statue photo",
+            "figurine",
+            "3d sculpture"
+          ]
+        },
+        {
+          "src": "images/monkey-king-6.jpg",
+          "medium": "Film poster",
+          "mediumAnswers": [
+            "film poster",
+            "movie poster",
+            "poster",
+            "animation poster",
+            "animated film poster",
+            "havoc in heaven poster",
+            "cinema poster",
+            "movie still",
+            "film still"
+          ]
+        }
       ]
     }
   ],

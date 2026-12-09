@@ -18,7 +18,7 @@
     solved: false,
     wrongGuesses: 0,
     guessScore: 0,
-    bonusCorrect: false,
+    mediumCorrect: 0,
     finished: false,
   };
 
@@ -58,8 +58,13 @@
     $('score-live').textContent = potentialScore() + ' if correct';
   }
 
+  function imageEntry(index1) {
+    return root.PortraitPuzzles.imageAt(state.subject, index1);
+  }
+
   function imageSrc(index1) {
-    return state.subject.images[index1 - 1];
+    var entry = imageEntry(index1);
+    return entry && entry.src ? entry.src : '';
   }
 
   // All six cells stay in the grid. Unrevealed cells stay blurred/hidden; wrong guesses clear the next.
@@ -104,7 +109,7 @@
       solved: state.solved,
       finished: state.finished,
       guessScore: state.guessScore,
-      bonusCorrect: state.bonusCorrect,
+      mediumCorrect: state.mediumCorrect,
     });
   }
 
@@ -188,7 +193,7 @@
       $('guess').disabled = true;
       $('submit-guess').disabled = true;
       updateLiveScore();
-      setTimeout(function () { openBonus(); }, 450);
+      setTimeout(function () { openMediumBonus(); }, 450);
       return;
     }
     state.wrongGuesses += 1;
@@ -202,36 +207,93 @@
     revealNext();
   }
 
-  function openBonus() {
-    if (!state.subject.bonus || !state.subject.bonus.prompt) {
-      finishRound(false);
+  function openMediumBonus() {
+    var count = state.shown;
+    var host = $('medium-list');
+    host.textContent = '';
+    $('bonus-prompt').textContent = count === 1
+      ? 'What medium is this revealed card? (+10 if correct)'
+      : ('Name the medium of each of the ' + count + ' revealed cards (+10 each).');
+    $('bonus-msg').textContent = '';
+
+    for (var i = 1; i <= count; i++) {
+      var entry = imageEntry(i);
+      var row = document.createElement('div');
+      row.className = 'medium-row';
+      row.dataset.index = String(i);
+
+      var thumb = document.createElement('img');
+      thumb.className = 'medium-thumb';
+      thumb.src = entry && entry.src ? entry.src : '';
+      thumb.alt = 'Revealed card ' + i;
+      thumb.draggable = false;
+      row.appendChild(thumb);
+
+      var fields = document.createElement('div');
+      var label = document.createElement('label');
+      label.setAttribute('for', 'medium-input-' + i);
+      label.textContent = 'Card ' + i + ' · medium';
+      var input = document.createElement('input');
+      input.id = 'medium-input-' + i;
+      input.type = 'text';
+      input.inputMode = 'text';
+      input.autocomplete = 'off';
+      input.autocapitalize = 'sentences';
+      input.spellcheck = false;
+      input.placeholder = 'e.g. sculpture, mural…';
+      input.setAttribute('aria-label', 'Medium for card ' + i);
+      fields.appendChild(label);
+      fields.appendChild(input);
+      row.appendChild(fields);
+      host.appendChild(row);
+    }
+
+    showScreen('bonus');
+    var first = $('medium-input-1');
+    if (first) first.focus();
+  }
+
+  function submitMediumBonus(skip) {
+    if (state.finished) return;
+    var correct = 0;
+    var asked = state.shown;
+
+    if (!skip) {
+      for (var i = 1; i <= asked; i++) {
+        var input = $('medium-input-' + i);
+        var row = input && input.closest ? input.closest('.medium-row') : null;
+        var entry = imageEntry(i);
+        var ok = root.PortraitPuzzles.matchMedium(entry, input ? input.value : '');
+        if (ok) correct += 1;
+        if (row) {
+          row.classList.toggle('ok', ok);
+          row.classList.toggle('bad', !ok);
+          var note = row.querySelector('.medium-answer');
+          if (!note) {
+            note = document.createElement('div');
+            note.className = 'medium-answer';
+            var fields = row.children[1];
+            if (fields) fields.appendChild(note);
+          }
+          note.textContent = ok
+            ? ('Yes — ' + (entry && entry.medium ? entry.medium : 'correct'))
+            : ('Answer: ' + (entry && entry.medium ? entry.medium : '—'));
+        }
+      }
+      $('bonus-msg').textContent = correct + ' of ' + asked + ' media correct (+'
+        + root.PortraitScoring.mediumBonus(correct) + ').';
+      $('bonus-msg').classList.toggle('ok', correct > 0);
+      setTimeout(function () { finishRound(correct); }, 700);
       return;
     }
-    showScreen('bonus');
-    $('bonus-prompt').textContent = state.subject.bonus.prompt;
-    $('bonus-input').value = '';
-    $('bonus-msg').textContent = '';
-    $('bonus-input').focus();
+
+    finishRound(0);
   }
 
-  function submitBonus(skip) {
-    if (state.finished) return;
-    var correct = false;
-    if (!skip) {
-      correct = root.PortraitPuzzles.matchBonus(state.subject, $('bonus-input').value);
-      if (!correct && String($('bonus-input').value || '').trim()) {
-        $('bonus-msg').textContent = 'Not this time — bonus is 0.';
-        setTimeout(function () { finishRound(false); }, 500);
-        return;
-      }
-    }
-    finishRound(correct);
-  }
-
-  function finishRound(bonusCorrect) {
-    state.bonusCorrect = !!bonusCorrect;
+  function finishRound(mediumCorrect) {
+    state.mediumCorrect = Number(mediumCorrect) || 0;
     state.finished = true;
-    var total = root.PortraitScoring.totalScore(state.shown, state.bonusCorrect);
+    var total = root.PortraitScoring.totalScore(state.shown, state.mediumCorrect);
     if (state.mode === 'daily') {
       markPlayed(total);
       clearProgress();
@@ -252,7 +314,8 @@
       date: state.mode === 'daily' ? state.date : '',
       score: total,
       imagesShown: state.shown,
-      bonusCorrect: state.bonusCorrect,
+      mediumCorrect: state.mediumCorrect,
+      mediumAsked: state.shown,
       url: SITE_URL,
     });
     $('share-preview').textContent = text;
@@ -293,7 +356,7 @@
     state.solved = !!(resume && resume.solved);
     state.wrongGuesses = resume && resume.wrongGuesses ? resume.wrongGuesses : 0;
     state.guessScore = resume && resume.guessScore ? resume.guessScore : 0;
-    state.bonusCorrect = !!(resume && resume.bonusCorrect);
+    state.mediumCorrect = resume && resume.mediumCorrect ? resume.mediumCorrect : 0;
     state.finished = !!(resume && resume.finished);
 
     $('mode-tag').textContent = mode === 'unlimited' ? 'Unlimited' : 'Daily · ' + state.date;
@@ -301,13 +364,13 @@
     $('loading').hidden = true;
 
     if (state.finished && state.mode === 'daily') {
-      showResults(root.PortraitScoring.totalScore(state.shown, state.bonusCorrect));
+      showResults(root.PortraitScoring.totalScore(state.shown, state.mediumCorrect));
       return;
     }
     if (state.solved) {
       $('guess').disabled = true;
       $('submit-guess').disabled = true;
-      openBonus();
+      openMediumBonus();
       return;
     }
     showScreen('play');
@@ -352,10 +415,13 @@
   $('guess').addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); submitGuess(); }
   });
-  $('bonus-submit').onclick = function () { submitBonus(false); };
-  $('bonus-skip').onclick = function () { submitBonus(true); };
-  $('bonus-input').addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') { e.preventDefault(); submitBonus(false); }
+  $('bonus-submit').onclick = function () { submitMediumBonus(false); };
+  $('bonus-skip').onclick = function () { submitMediumBonus(true); };
+  $('medium-list').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT') {
+      e.preventDefault();
+      submitMediumBonus(false);
+    }
   });
   $('share').onclick = share;
   $('result-home').onclick = goHome;
