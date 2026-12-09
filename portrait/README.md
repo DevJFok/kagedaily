@@ -39,7 +39,7 @@ Optional comparisons (same photos): `/portrait/?pack=b` (Trends), `?pack=c` (Com
 
 ### Playtest: Donald Trump (judgment A + B/C)
 
-Subject ids `donald-trump-a|b|c`. Judgment A: atlantic-city → white-house → mar-a-lago → trump-tower → trump-force-one → maga-hat.
+Subject ids `donald-trump-a|b|c`. Judgment A (revised): golf → trump-tower → white-house → mar-a-lago → border-wall → maga-hat.
 
 Catalog: `portrait/trump-item-ladders.json`. Licenses: `portrait/images/trump-items/SOURCES.md`. Comparison write-up: project store `docs/portrait-trump-item-association.md`.
 

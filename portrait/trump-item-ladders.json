@@ -1,16 +1,26 @@
 {
   "topic": "Donald Trump",
-  "experiment": "KH-22 item/location association ranking A/B/C (judgment A preferred)",
+  "experiment": "KH-22 item/location association ranking A/B/C (judgment A preferred; revised after user feedback)",
   "concept": "Subject is a character; each of six images is an item or location associated with that subject, ordered least→most associated.",
+  "revisionNotes": "2026-12-10: removed atlantic-city (too unconnected) and trump-force-one (redundant with White House). Replacements: golf (lifestyle brand) and border-wall (signature policy object). Keeper relative order per user: trump-tower → white-house → mar-a-lago → maga-hat. Trump Tower photo swapped for gold-lettering street view.",
   "cards": {
-    "atlantic-city": {
-      "src": "images/trump-items/trump-atlantic-city.jpg",
-      "medium": "Boardwalk",
+    "golf": {
+      "src": "images/trump-items/trump-golf.jpg",
+      "medium": "Golf course",
       "mediumAnswers": [
-        "boardwalk", "atlantic city boardwalk", "board walk", "seaside boardwalk",
-        "promenade", "ocean boardwalk", "pier boardwalk"
+        "golf course", "golf", "golf club", "country club golf", "links",
+        "golf course fairway", "coastal golf course", "trump national"
       ],
-      "label": "Atlantic City Boardwalk"
+      "label": "Trump National Golf Club (Los Angeles)"
+    },
+    "trump-tower": {
+      "src": "images/trump-items/trump-tower.jpg",
+      "medium": "Skyscraper",
+      "mediumAnswers": [
+        "skyscraper", "tower", "office tower", "high-rise", "skyscraper building",
+        "trump tower", "glass tower", "manhattan tower"
+      ],
+      "label": "Trump Tower (New York)"
     },
     "white-house": {
       "src": "images/trump-items/trump-white-house.jpg",
@@ -30,23 +40,14 @@
       ],
       "label": "Mar-a-Lago (Palm Beach)"
     },
-    "trump-tower": {
-      "src": "images/trump-items/trump-tower.jpg",
-      "medium": "Skyscraper",
+    "border-wall": {
+      "src": "images/trump-items/trump-border-wall.jpg",
+      "medium": "Barrier",
       "mediumAnswers": [
-        "skyscraper", "tower", "office tower", "high-rise", "skyscraper building",
-        "trump tower", "glass tower", "manhattan tower"
+        "barrier", "wall", "border wall", "border barrier", "fence",
+        "border fence", "security barrier", "prototype wall", "the wall"
       ],
-      "label": "Trump Tower (New York)"
-    },
-    "trump-force-one": {
-      "src": "images/trump-items/trump-force-one.jpg",
-      "medium": "Airplane",
-      "mediumAnswers": [
-        "airplane", "plane", "jet", "aircraft", "airliner", "boeing",
-        "private jet", "trump force one", "757", "boeing 757"
-      ],
-      "label": "Trump Force One (Boeing 757)"
+      "label": "Border wall prototypes (Otay Mesa)"
     },
     "maga-hat": {
       "src": "images/trump-items/trump-maga-hat.jpg",
@@ -60,18 +61,18 @@
   },
   "orders": {
     "A": {
-      "method": "Judgment call of association strength with Donald Trump",
-      "order": ["atlantic-city", "white-house", "mar-a-lago", "trump-tower", "trump-force-one", "maga-hat"]
+      "method": "Judgment call of association strength with Donald Trump (user-revised keepers + replacements)",
+      "order": ["golf", "trump-tower", "white-house", "mar-a-lago", "border-wall", "maga-hat"]
     },
     "B": {
       "method": "Google Trends Trump-tethered search interest (US, today 5-y, ascending mean)",
-      "order": ["atlantic-city", "maga-hat", "mar-a-lago", "trump-force-one", "trump-tower", "white-house"],
-      "notes": "White House and Trump Tower inflate as news/search phrases; MAGA hat co-query sits near the floor with Atlantic City."
+      "order": ["maga-hat", "border-wall", "mar-a-lago", "trump-tower", "golf", "white-house"],
+      "notes": "White House / golf / Tower inflate as news phrases; MAGA hat and border wall co-queries sit near the Trends floor — so B disagrees with judgment on the strongest items."
     },
     "C": {
       "method": "Wikimedia Commons file pageviews (365d user views ending 2026-12-08, ascending)",
-      "order": ["trump-tower", "atlantic-city", "white-house", "trump-force-one", "maga-hat", "mar-a-lago"],
-      "notes": "Tower file is Dec 2024 upload (low views); Mar-a-Lago file is heavily viewed — measures Commons attention, not association."
+      "order": ["border-wall", "golf", "white-house", "maga-hat", "trump-tower", "mar-a-lago"],
+      "notes": "Measures Commons attention on the chosen file, not association strength. Mar-a-Lago file is heavily trafficked; Otay Mesa prototype upload is near the floor."
     }
   }
 }

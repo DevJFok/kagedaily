@@ -5,20 +5,20 @@
       "name": "Monkey King",
       "aliases": [
         "sun wukong",
-        "\u5b6b\u609f\u7a7a",
-        "\u5b59\u609f\u7a7a",
+        "孫悟空",
+        "孙悟空",
         "the monkey king",
         "wukong",
-        "\u5b6b\u884c\u8005",
-        "\u5b59\u884c\u8005",
-        "\u9f4a\u5929\u5927\u8056",
-        "\u9f50\u5929\u5927\u5723",
+        "孫行者",
+        "孙行者",
+        "齊天大聖",
+        "齐天大圣",
         "mei hou wang",
-        "\u7f8e\u7334\u738b",
+        "美猴王",
         "son goku",
         "journey to the west monkey"
       ],
-      "reveal": "Sun Wukong (\u5b6b\u609f\u7a7a), the Monkey King \u2014 six depictions climbing from niche to widely known: opera face album, Ming woodblock, ukiyo-e, temple mural, sculpture, and the Havoc in Heaven film poster.",
+      "reveal": "Sun Wukong (孫悟空), the Monkey King — six depictions climbing from niche to widely known: opera face album, Ming woodblock, ukiyo-e, temple mural, sculpture, and the Havoc in Heaven film poster.",
       "images": [
         {
           "src": "images/monkey-king-1.jpg",
@@ -123,7 +123,7 @@
         "secret agent bond",
         "bond james bond"
       ],
-      "reveal": "James Bond \u2014 six associated items and places, least to most tied to 007: Casino de Monte-Carlo, SIS Building (Vauxhall Cross), Goldeneye estate, Walther PPK, vodka martini, Aston Martin DB5.",
+      "reveal": "James Bond — six associated items and places, least to most tied to 007: Casino de Monte-Carlo, SIS Building (Vauxhall Cross), Goldeneye estate, Walther PPK, vodka martini, Aston Martin DB5.",
       "images": [
         {
           "src": "images/bond-items/bond-monte-carlo.jpg",
@@ -228,7 +228,7 @@
         "secret agent bond",
         "bond james bond"
       ],
-      "reveal": "James Bond \u2014 item/location association pack B (Google Trends Bond-tethered search interest (US, today 5-y, ascending mean)). Least\u2192most associated: Casino \u2192 Headquarters \u2192 Handgun \u2192 Cocktail \u2192 Estate \u2192 Sports car (Casino de Monte-Carlo (Monaco); SIS / MI6 Building, Vauxhall Cross; Walther PPK; Vodka martini; Goldeneye estate (Oracabessa, Jamaica); Aston Martin DB5 (Skyfall film car)).",
+      "reveal": "James Bond — item/location association pack B (Google Trends Bond-tethered search interest (US, today 5-y, ascending mean)). Least→most associated: Casino → Headquarters → Handgun → Cocktail → Estate → Sports car (Casino de Monte-Carlo (Monaco); SIS / MI6 Building, Vauxhall Cross; Walther PPK; Vodka martini; Goldeneye estate (Oracabessa, Jamaica); Aston Martin DB5 (Skyfall film car)).",
       "images": [
         {
           "src": "images/bond-items/bond-monte-carlo.jpg",
@@ -333,7 +333,7 @@
         "secret agent bond",
         "bond james bond"
       ],
-      "reveal": "James Bond \u2014 item/location association pack C (Wikimedia Commons file pageviews (365d user views, ascending)). Least\u2192most associated: Cocktail \u2192 Headquarters \u2192 Casino \u2192 Estate \u2192 Sports car \u2192 Handgun (Vodka martini; SIS / MI6 Building, Vauxhall Cross; Casino de Monte-Carlo (Monaco); Goldeneye estate (Oracabessa, Jamaica); Aston Martin DB5 (Skyfall film car); Walther PPK).",
+      "reveal": "James Bond — item/location association pack C (Wikimedia Commons file pageviews (365d user views, ascending)). Least→most associated: Cocktail → Headquarters → Casino → Estate → Sports car → Handgun (Vodka martini; SIS / MI6 Building, Vauxhall Cross; Casino de Monte-Carlo (Monaco); Goldeneye estate (Oracabessa, Jamaica); Aston Martin DB5 (Skyfall film car); Walther PPK).",
       "images": [
         {
           "src": "images/bond-items/bond-martini.jpg",
@@ -438,19 +438,34 @@
         "dj trump",
         "the donald"
       ],
-      "reveal": "Donald Trump \u2014 six associated items and places, least to most tied to him: Atlantic City Boardwalk; White House (Washington, D.C.); Mar-a-Lago (Palm Beach); Trump Tower (New York); Trump Force One (Boeing 757); Make America Great Again hat.",
+      "reveal": "Donald Trump — six associated items and places, least to most tied to him: Trump National Golf Club (Los Angeles); Trump Tower (New York); White House (Washington, D.C.); Mar-a-Lago (Palm Beach); Border wall prototypes (Otay Mesa); Make America Great Again hat.",
       "images": [
         {
-          "src": "images/trump-items/trump-atlantic-city.jpg",
-          "medium": "Boardwalk",
+          "src": "images/trump-items/trump-golf.jpg",
+          "medium": "Golf course",
           "mediumAnswers": [
-            "boardwalk",
-            "atlantic city boardwalk",
-            "board walk",
-            "seaside boardwalk",
-            "promenade",
-            "ocean boardwalk",
-            "pier boardwalk"
+            "golf course",
+            "golf",
+            "golf club",
+            "country club golf",
+            "links",
+            "golf course fairway",
+            "coastal golf course",
+            "trump national"
+          ]
+        },
+        {
+          "src": "images/trump-items/trump-tower.jpg",
+          "medium": "Skyscraper",
+          "mediumAnswers": [
+            "skyscraper",
+            "tower",
+            "office tower",
+            "high-rise",
+            "skyscraper building",
+            "trump tower",
+            "glass tower",
+            "manhattan tower"
           ]
         },
         {
@@ -482,33 +497,18 @@
           ]
         },
         {
-          "src": "images/trump-items/trump-tower.jpg",
-          "medium": "Skyscraper",
+          "src": "images/trump-items/trump-border-wall.jpg",
+          "medium": "Barrier",
           "mediumAnswers": [
-            "skyscraper",
-            "tower",
-            "office tower",
-            "high-rise",
-            "skyscraper building",
-            "trump tower",
-            "glass tower",
-            "manhattan tower"
-          ]
-        },
-        {
-          "src": "images/trump-items/trump-force-one.jpg",
-          "medium": "Airplane",
-          "mediumAnswers": [
-            "airplane",
-            "plane",
-            "jet",
-            "aircraft",
-            "airliner",
-            "boeing",
-            "private jet",
-            "trump force one",
-            "757",
-            "boeing 757"
+            "barrier",
+            "wall",
+            "border wall",
+            "border barrier",
+            "fence",
+            "border fence",
+            "security barrier",
+            "prototype wall",
+            "the wall"
           ]
         },
         {
@@ -528,7 +528,7 @@
         }
       ],
       "ladderPack": "A",
-      "ladderMethod": "Judgment call of association strength with Donald Trump"
+      "ladderMethod": "Judgment call of association strength with Donald Trump (user-revised keepers + replacements)"
     },
     {
       "id": "donald-trump-b",
@@ -543,21 +543,8 @@
         "dj trump",
         "the donald"
       ],
-      "reveal": "Donald Trump \u2014 item/location association pack B (Google Trends Trump-tethered search interest (US, today 5-y, ascending mean)). Least\u2192most: Boardwalk \u2192 Cap \u2192 Club \u2192 Airplane \u2192 Skyscraper \u2192 Residence (Atlantic City Boardwalk; Make America Great Again hat; Mar-a-Lago (Palm Beach); Trump Force One (Boeing 757); Trump Tower (New York); White House (Washington, D.C.)).",
+      "reveal": "Donald Trump — item/location association pack B (Google Trends Trump-tethered search interest (US, today 5-y, ascending mean)). Least→most: Cap → Barrier → Club → Skyscraper → Golf course → Residence (Make America Great Again hat; Border wall prototypes (Otay Mesa); Mar-a-Lago (Palm Beach); Trump Tower (New York); Trump National Golf Club (Los Angeles); White House (Washington, D.C.)).",
       "images": [
-        {
-          "src": "images/trump-items/trump-atlantic-city.jpg",
-          "medium": "Boardwalk",
-          "mediumAnswers": [
-            "boardwalk",
-            "atlantic city boardwalk",
-            "board walk",
-            "seaside boardwalk",
-            "promenade",
-            "ocean boardwalk",
-            "pier boardwalk"
-          ]
-        },
         {
           "src": "images/trump-items/trump-maga-hat.jpg",
           "medium": "Cap",
@@ -571,6 +558,21 @@
             "maga hat",
             "make america great again hat",
             "campaign cap"
+          ]
+        },
+        {
+          "src": "images/trump-items/trump-border-wall.jpg",
+          "medium": "Barrier",
+          "mediumAnswers": [
+            "barrier",
+            "wall",
+            "border wall",
+            "border barrier",
+            "fence",
+            "border fence",
+            "security barrier",
+            "prototype wall",
+            "the wall"
           ]
         },
         {
@@ -589,22 +591,6 @@
           ]
         },
         {
-          "src": "images/trump-items/trump-force-one.jpg",
-          "medium": "Airplane",
-          "mediumAnswers": [
-            "airplane",
-            "plane",
-            "jet",
-            "aircraft",
-            "airliner",
-            "boeing",
-            "private jet",
-            "trump force one",
-            "757",
-            "boeing 757"
-          ]
-        },
-        {
           "src": "images/trump-items/trump-tower.jpg",
           "medium": "Skyscraper",
           "mediumAnswers": [
@@ -616,6 +602,20 @@
             "trump tower",
             "glass tower",
             "manhattan tower"
+          ]
+        },
+        {
+          "src": "images/trump-items/trump-golf.jpg",
+          "medium": "Golf course",
+          "mediumAnswers": [
+            "golf course",
+            "golf",
+            "golf club",
+            "country club golf",
+            "links",
+            "golf course fairway",
+            "coastal golf course",
+            "trump national"
           ]
         },
         {
@@ -648,33 +648,35 @@
         "dj trump",
         "the donald"
       ],
-      "reveal": "Donald Trump \u2014 item/location association pack C (Wikimedia Commons file pageviews (365d user views ending 2026-12-08, ascending)). Least\u2192most: Skyscraper \u2192 Boardwalk \u2192 Residence \u2192 Airplane \u2192 Cap \u2192 Club (Trump Tower (New York); Atlantic City Boardwalk; White House (Washington, D.C.); Trump Force One (Boeing 757); Make America Great Again hat; Mar-a-Lago (Palm Beach)).",
+      "reveal": "Donald Trump — item/location association pack C (Wikimedia Commons file pageviews (365d user views ending 2026-12-08, ascending)). Least→most: Barrier → Golf course → Residence → Cap → Skyscraper → Club (Border wall prototypes (Otay Mesa); Trump National Golf Club (Los Angeles); White House (Washington, D.C.); Make America Great Again hat; Trump Tower (New York); Mar-a-Lago (Palm Beach)).",
       "images": [
         {
-          "src": "images/trump-items/trump-tower.jpg",
-          "medium": "Skyscraper",
+          "src": "images/trump-items/trump-border-wall.jpg",
+          "medium": "Barrier",
           "mediumAnswers": [
-            "skyscraper",
-            "tower",
-            "office tower",
-            "high-rise",
-            "skyscraper building",
-            "trump tower",
-            "glass tower",
-            "manhattan tower"
+            "barrier",
+            "wall",
+            "border wall",
+            "border barrier",
+            "fence",
+            "border fence",
+            "security barrier",
+            "prototype wall",
+            "the wall"
           ]
         },
         {
-          "src": "images/trump-items/trump-atlantic-city.jpg",
-          "medium": "Boardwalk",
+          "src": "images/trump-items/trump-golf.jpg",
+          "medium": "Golf course",
           "mediumAnswers": [
-            "boardwalk",
-            "atlantic city boardwalk",
-            "board walk",
-            "seaside boardwalk",
-            "promenade",
-            "ocean boardwalk",
-            "pier boardwalk"
+            "golf course",
+            "golf",
+            "golf club",
+            "country club golf",
+            "links",
+            "golf course fairway",
+            "coastal golf course",
+            "trump national"
           ]
         },
         {
@@ -691,22 +693,6 @@
           ]
         },
         {
-          "src": "images/trump-items/trump-force-one.jpg",
-          "medium": "Airplane",
-          "mediumAnswers": [
-            "airplane",
-            "plane",
-            "jet",
-            "aircraft",
-            "airliner",
-            "boeing",
-            "private jet",
-            "trump force one",
-            "757",
-            "boeing 757"
-          ]
-        },
-        {
           "src": "images/trump-items/trump-maga-hat.jpg",
           "medium": "Cap",
           "mediumAnswers": [
@@ -719,6 +705,20 @@
             "maga hat",
             "make america great again hat",
             "campaign cap"
+          ]
+        },
+        {
+          "src": "images/trump-items/trump-tower.jpg",
+          "medium": "Skyscraper",
+          "mediumAnswers": [
+            "skyscraper",
+            "tower",
+            "office tower",
+            "high-rise",
+            "skyscraper building",
+            "trump tower",
+            "glass tower",
+            "manhattan tower"
           ]
         },
         {

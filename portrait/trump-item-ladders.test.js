@@ -17,13 +17,13 @@ test('trump item ladders define six shared cards and three full orders', () => {
   }
 });
 
-test('trump judgment A is atlantic-city → … → maga-hat', () => {
+test('trump judgment A is golf → tower → white-house → mar-a-lago → border-wall → maga-hat', () => {
   assert.deepEqual(ladders.orders.A.order, [
-    'atlantic-city',
+    'golf',
+    'trump-tower',
     'white-house',
     'mar-a-lago',
-    'trump-tower',
-    'trump-force-one',
+    'border-wall',
     'maga-hat',
   ]);
 });
@@ -35,16 +35,18 @@ test('trump item A/B/C subjects load with distinct association orders', () => {
   const b = puzzles.getById('donald-trump-b');
   const c = puzzles.getById('donald-trump-c');
   assert.ok(a && b && c);
-  assert.equal(a.images[0].medium, 'Boardwalk');
+  assert.equal(a.images[0].medium, 'Golf course');
   assert.equal(a.images[5].medium, 'Cap');
-  assert.equal(b.images[0].medium, 'Boardwalk');
+  assert.equal(a.images[4].medium, 'Barrier');
+  assert.equal(b.images[0].medium, 'Cap');
   assert.equal(b.images[5].medium, 'Residence');
-  assert.equal(c.images[0].medium, 'Skyscraper');
+  assert.equal(c.images[0].medium, 'Barrier');
   assert.equal(c.images[5].medium, 'Club');
   assert.equal(puzzles.matchGuess(a, 'Donald Trump'), true);
   assert.equal(puzzles.matchGuess(a, 'Trump'), true);
   assert.equal(puzzles.matchMedium(a.images[5], 'maga hat'), true);
-  assert.equal(puzzles.matchMedium(a.images[4], 'boeing 757'), true);
+  assert.equal(puzzles.matchMedium(a.images[4], 'border wall'), true);
+  assert.equal(puzzles.matchMedium(a.images[0], 'golf course'), true);
 });
 
 test('trump item image files exist on disk', () => {
@@ -52,4 +54,6 @@ test('trump item image files exist on disk', () => {
     const file = path.join(__dirname, card.src);
     assert.ok(fs.existsSync(file), file);
   }
+  assert.equal(fs.existsSync(path.join(__dirname, 'images/trump-items/trump-atlantic-city.jpg')), false);
+  assert.equal(fs.existsSync(path.join(__dirname, 'images/trump-items/trump-force-one.jpg')), false);
 });
