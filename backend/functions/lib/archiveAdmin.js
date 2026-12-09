@@ -48,4 +48,54 @@ function validateArchiveChange(body, playable) {
   return { ok: true, value: { date, category_a: a, category_b: b } };
 }
 
-module.exports = { isHiddenTag, categoryWords, sharedCount, validateArchiveChange, normCat };
+// Staircase needs enough distinct lengths (3–12) for a playable board. Same idea as staircase/daily.js.
+const STAIR_MIN_LEN = 3;
+const STAIR_MAX_LEN = 12;
+const STAIR_MIN_RUNGS = 3;
+
+function lengthsForWords(words) {
+  const have = {};
+  for (const raw of words || []) {
+    const w = String(raw || '').trim().toLowerCase();
+    if (!/^[a-z]+$/.test(w)) continue;
+    const n = w.length;
+    if (n >= STAIR_MIN_LEN && n <= STAIR_MAX_LEN) have[n] = true;
+  }
+  return Object.keys(have).map(Number).sort((a, b) => a - b);
+}
+
+// playable: Map category -> Set of words (from categoryWords).
+function staircaseCategories(playable) {
+  const out = [];
+  for (const [name, set] of playable || []) {
+    const lengths = lengthsForWords(set);
+    if (lengths.length < STAIR_MIN_RUNGS) continue;
+    out.push({ name, words: set.size, lengths: lengths.length, length_list: lengths });
+  }
+  out.sort((a, b) => (a.name < b.name ? -1 : 1));
+  return out;
+}
+
+// body: { date, category } or { date, clear: true }. playable: Map from categoryWords.
+function validateStaircaseArchiveChange(body, playable) {
+  body = body || {};
+  const date = String(body.date || '').trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date + 'T00:00:00Z'))) {
+    return { ok: false, error: 'date must be YYYY-MM-DD' };
+  }
+  if (body.clear === true) return { ok: true, value: { date, clear: true } };
+  const category = normCat(body.category);
+  if (!category) return { ok: false, error: 'pick a category' };
+  if (!playable || !playable.has(category)) return { ok: false, error: 'no words in category: ' + category };
+  const lengths = lengthsForWords(playable.get(category));
+  if (lengths.length < STAIR_MIN_RUNGS) {
+    return { ok: false, error: 'category needs at least ' + STAIR_MIN_RUNGS + ' word lengths: ' + category };
+  }
+  return { ok: true, value: { date, category, lengths: lengths.length } };
+}
+
+module.exports = {
+  isHiddenTag, categoryWords, sharedCount, validateArchiveChange, normCat,
+  lengthsForWords, staircaseCategories, validateStaircaseArchiveChange,
+  STAIR_MIN_RUNGS,
+};

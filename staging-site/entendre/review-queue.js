@@ -4,7 +4,7 @@
  * Does nothing until CONFIG.endpoint is set to the deployed Apps Script web app URL. */
 (function (root) {
   'use strict';
-  var CONFIG = { endpoint: '/api/submit-words', scoreEndpoint: '/api/score', statsEndpoint: '/api/stats', archivePost: false, statsEnabled: true, batchSize: 50, dailyCap: 200 };
+  var CONFIG = { endpoint: '/api/submit-words', scoreEndpoint: '/api/score', statsEndpoint: '/api/stats', staircaseWordEndpoint: '/api/staircase-word', staircasePopularityEndpoint: '/api/staircase-popularity', archivePost: false, statsEnabled: true, batchSize: 50, dailyCap: 200 };
   var DEVICE_KEY = 'entendre_device', SENT_KEY = 'entendre_logged';
 
   function isLoggable(word) { return /^[a-z]+$/.test(word) && word.length >= 2 && word.length <= 30; }
@@ -151,6 +151,32 @@
     return root.fetch((CONFIG.statsEndpoint || CONFIG.endpoint) + q)
       .then(function (r) { return r.json(); })
       .then(function (j) { return j && j.ok ? j : null; }, function () { return null; });
+  };
+
+  // Staircase: bump the day+category counter when a player accepts a word (once per device).
+  root.recordStaircaseWord = function (date, category, word) {
+    var target = CONFIG.staircaseWordEndpoint;
+    if (!target || !root.fetch || !root.ReviewQueue) return Promise.resolve(null);
+    var body = JSON.stringify({
+      date: date, category: category, word: word, device: root.ReviewQueue.deviceId(),
+    });
+    return root.fetch(target, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: body,
+      keepalive: true,
+    }).then(function (r) { return r.json(); }, function () { return null; })
+      .then(function (j) { return j && j.ok ? j : null; });
+  };
+
+  // Staircase: read popularity counts for finish scoring.
+  root.staircasePopularity = function (date, category) {
+    var target = CONFIG.staircasePopularityEndpoint;
+    if (!target || !root.fetch) return Promise.resolve(null);
+    var q = '?date=' + encodeURIComponent(date) + '&category=' + encodeURIComponent(category);
+    return root.fetch(target + q)
+      .then(function (r) { return r.json(); })
+      .then(function (j) { return j && j.ok ? j.counts || {} : null; }, function () { return null; });
   };
 
   root.ReviewQueue = createQueue({
