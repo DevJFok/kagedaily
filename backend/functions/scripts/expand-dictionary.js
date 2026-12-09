@@ -16,6 +16,9 @@ const {
   proposeExpansion,
   assertStagingOnly,
   writesForStaging,
+  writesForCategoryDocs,
+  phase2CategoryDocs,
+  sourceMapFor,
   DEFAULT_TARGET_PER_LEN,
 } = require('../lib/dictionaryExpand');
 
@@ -117,6 +120,9 @@ async function main() {
   const apply = hasFlag('--apply');
   const includeLowQuality = hasFlag('--include-low-quality');
   const fromFirestore = hasFlag('--from-firestore') || apply;
+  const mapName = argValue('--map', 'phase1');
+  const sourceMap = sourceMapFor(mapName);
+  const writeCategoryDocs = mapName === 'phase2';
 
   const token = process.env.SEED_TOKEN || '';
   if (fromFirestore && !token) throw new Error('SEED_TOKEN is required for --from-firestore / --apply');
@@ -131,6 +137,7 @@ async function main() {
     includeLowQuality,
     minQuality,
     capPerCategory,
+    sourceMap,
   });
 
   if (mode === 'all' && !capPerCategory && proposal.counts.total > 300) {
@@ -157,11 +164,13 @@ async function main() {
 
   console.log(JSON.stringify({
     mode: report.mode,
+    map: mapName,
     targetPerLen: report.targetPerLen,
     minQuality: report.minQuality,
     capPerCategory: report.capPerCategory,
     words_source: report.words_source,
     counts: report.counts,
+    category_docs: writeCategoryDocs ? phase2CategoryDocs().length : 0,
     per_category: report.summary.map((s) => ({
       target: s.target,
       source: s.source,
@@ -187,16 +196,21 @@ async function main() {
   }
 
   assertStagingOnly(STAGING_PROJECT);
-  if (!proposal.items.length) {
+  const now = new Date();
+  const catWrites = writeCategoryDocs ? writesForCategoryDocs(phase2CategoryDocs(), STAGING_PROJECT, now) : [];
+  const wordWrites = writesForStaging(proposal.items, STAGING_PROJECT, now);
+  const writes = [...catWrites, ...wordWrites];
+  if (!writes.length) {
     console.error('Nothing to write.');
     return;
   }
-  const writes = writesForStaging(proposal.items, STAGING_PROJECT, new Date());
   const n = await commitWrites(token, STAGING_PROJECT, writes);
   console.error(JSON.stringify({
     applied: true,
     project: STAGING_PROJECT,
+    map: mapName,
     writes: n,
+    category_docs: catWrites.length,
     create: proposal.counts.create,
     retag: proposal.counts.retag,
   }));

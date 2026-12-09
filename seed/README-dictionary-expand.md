@@ -1,20 +1,20 @@
 # Dictionary expansion (KH-7)
 
-Broad shared-DB fill from bundled `CATS_RAW` into **existing** live categories.
+## Trigger file `run-expand-dictionary.txt`
 
-## Apply on staging (approved path)
+| Value | Behavior |
+|---|---|
+| `idle` | No-op |
+| `run 1` | Copy prod→staging (wipes staging-only words), naming cleanup, phase1 expand |
+| `run 2 nocopy` | **No prod copy.** Naming/jaimie ensure + phase2 new-category import on current staging |
 
-GitHub Actions → **Expand staging dictionary** → Run workflow  
-(or `gh workflow run "Expand staging dictionary" --ref <branch-with-workflow>`)
+Push a non-idle value to `staging-platform` to run Actions → Expand staging dictionary.
 
-That job: copy prod→staging → naming cleanup → full quality-filtered `--mode all --force-large --apply`.
+## Phase 2 categories
 
-## Local dry-run
+- Food children (dual-tag `food`): bread, candy, dessert, cheese  
+- Animal children (dual-tag `animal`): dog, reptile, mammal  
+- `season` → existing `time of year` (no new `season` category)  
+- Remaining review-list bags as new top-level categories  
 
-```bash
-cd backend/functions
-node scripts/expand-dictionary.js --mode all --out ../../seed/dictionary-expand-proposal.json
-node scripts/cleanup-categories.js   # needs SEED_TOKEN; dry-run without --apply
-```
-
-Production is never written by these scripts. Ask before any prod promotion.
+Never writes production.

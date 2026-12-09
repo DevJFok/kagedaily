@@ -11,6 +11,10 @@ const {
   writesForStaging,
   STAGING_PROJECT,
   mergeCategoryList,
+  sourceMapFor,
+  phase2CategoryDocs,
+  PHASE2_FOOD_CHILDREN,
+  PHASE2_ANIMAL_CHILDREN,
 } = require('../lib/dictionaryExpand');
 
 test('parseCatsRaw reads object literal from words.js snippet', () => {
@@ -140,4 +144,22 @@ test('broad mode respects per-category cap and min quality', () => {
   assert.equal(proposal.items.length, 3);
   assert.equal(proposal.capPerCategory, 3);
   assert.equal(proposal.minQuality, 2);
+});
+
+test('phase2 map dual-tags food/animal children and maps season to time of year', () => {
+  const map = sourceMapFor('phase2');
+  const bread = map.find((e) => e.source === 'bread');
+  const dog = map.find((e) => e.source === 'dog');
+  const season = map.find((e) => e.source === 'season');
+  assert.deepEqual(bread.ancestors, ['food']);
+  assert.deepEqual(dog.ancestors, ['animal']);
+  assert.equal(season.target, 'time of year');
+  assert.equal(map.some((e) => e.target === 'season'), false);
+  const docs = phase2CategoryDocs();
+  assert.ok(docs.some((d) => d.name === 'bread' && d.parent === 'food' && d.level === 2));
+  assert.ok(docs.some((d) => d.name === 'dog' && d.parent === 'animal' && d.level === 2));
+  assert.ok(docs.some((d) => d.name === 'aircraft' && d.parent === null && d.level === 1));
+  assert.equal(docs.some((d) => d.name === 'season' || d.name === 'time of year'), false);
+  assert.equal(PHASE2_FOOD_CHILDREN.length, 4);
+  assert.equal(PHASE2_ANIMAL_CHILDREN.length, 3);
 });
