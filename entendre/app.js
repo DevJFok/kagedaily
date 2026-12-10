@@ -427,14 +427,56 @@
     return { a: p.categoryA.term, b: p.categoryB.term };
   };
 
-  // keep the input visible above the on-screen keyboard
-  if (root.visualViewport) {
-    var fit = function () {
-      $('game').style.height = root.visualViewport.height + 'px';
-      root.scrollTo(0, 0);
-    };
-    root.visualViewport.addEventListener('resize', fit);
-    root.visualViewport.addEventListener('scroll', fit);
+  // Pin document scroll so iOS Safari cannot scroll-into-view the focused input
+  // (that jump leaves a blank gap / fights the keyboard, especially with the staging banner + site chrome).
+  function pinScroll() {
+    if (root.scrollTo) root.scrollTo(0, 0);
+    if (document.documentElement) document.documentElement.scrollTop = 0;
+    if (document.body) document.body.scrollTop = 0;
   }
+
+  // Keep banner + chrome + #game inside the visualViewport shell (no flex-grow past the keyboard).
+  function syncViewport() {
+    var vv = root.visualViewport;
+    var h = vv && vv.height ? vv.height : (root.innerHeight || document.documentElement.clientHeight);
+    var top = vv && typeof vv.offsetTop === 'number' ? vv.offsetTop : 0;
+    var left = vv && typeof vv.offsetLeft === 'number' ? vv.offsetLeft : 0;
+    document.documentElement.style.setProperty('--vvh', Math.max(240, Math.round(h)) + 'px');
+    document.documentElement.style.setProperty('--vv-top', Math.round(top) + 'px');
+    document.documentElement.style.setProperty('--vv-left', Math.round(left) + 'px');
+    var keyboardLikely = vv && root.innerHeight && (root.innerHeight - vv.height) > 120;
+    document.body.classList.toggle('keyboard-open', !!keyboardLikely);
+    // Legacy fit() set an inline height on #game; clear it so flex can shrink with --vvh.
+    if ($('game') && $('game').style) $('game').style.height = '';
+    pinScroll();
+  }
+
+  function bindViewport() {
+    syncViewport();
+    var vv = root.visualViewport;
+    if (vv) {
+      vv.addEventListener('resize', syncViewport);
+      vv.addEventListener('scroll', syncViewport);
+    }
+    root.addEventListener('resize', syncViewport);
+    root.addEventListener('scroll', pinScroll, { passive: true });
+
+    // Stop Safari from scrolling the focused field to the top of the layout viewport.
+    input.scrollIntoView = function () { pinScroll(); };
+    input.addEventListener('focus', function () {
+      document.body.classList.add('input-focused');
+      pinScroll();
+      syncViewport();
+      root.requestAnimationFrame(function () { pinScroll(); syncViewport(); });
+      setTimeout(function () { pinScroll(); syncViewport(); }, 50);
+      setTimeout(function () { pinScroll(); syncViewport(); }, 300);
+    });
+    input.addEventListener('blur', function () {
+      document.body.classList.remove('input-focused');
+      setTimeout(function () { pinScroll(); syncViewport(); }, 50);
+    });
+  }
+
+  bindViewport();
   input.focus();
 })(typeof window !== 'undefined' ? window : globalThis);

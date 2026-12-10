@@ -1,12 +1,38 @@
-:root{--bg:#0b1430;--purple:#0b1430;--ink:#f6e7c1;--yellow:#e9a92a;--green:#7fd1a6;--red:#d9534f;--cream:#f6e7c1;}
+:root{--bg:#0b1430;--purple:#0b1430;--ink:#f6e7c1;--yellow:#e9a92a;--green:#7fd1a6;--red:#d9534f;--cream:#f6e7c1;--vvh:100dvh;--vv-top:0px;--vv-left:0px;}
 *{box-sizing:border-box}
 [hidden]{display:none!important} /* the hidden attribute must win over button and card display rules */
-html,body{margin:0;height:100%;overflow-x:hidden;background:var(--purple) url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cpolyline%20points%3D%2230%2C60%2075%2C40%20110%2C85%20150%2C55%20190%2C95%22%20fill%3D%22none%22%20stroke%3D%22%23f6e7c1%22%20stroke-width%3D%220.8%22%20opacity%3D%220.4%22%2F%3E%3Cpolyline%20points%3D%22150%2C55%20170%2C140%20120%2C170%2080%2C140%20110%2C85%22%20fill%3D%22none%22%20stroke%3D%22%23f6e7c1%22%20stroke-width%3D%220.8%22%20opacity%3D%220.4%22%2F%3E%3Cpolyline%20points%3D%22170%2C140%20225%2C175%20235%2C250%22%20fill%3D%22none%22%20stroke%3D%22%23f6e7c1%22%20stroke-width%3D%220.8%22%20opacity%3D%220.4%22%2F%3E%3Cpolyline%20points%3D%2240%2C260%2090%2C300%20140%2C280%20195%2C330%22%20fill%3D%22none%22%20stroke%3D%22%23f6e7c1%22%20stroke-width%3D%220.8%22%20opacity%3D%220.4%22%2F%3E%3Cpolyline%20points%3D%2270%2C560%20120%2C470%20240%2C610%22%20fill%3D%22none%22%20stroke%3D%22%23f6e7c1%22%20stroke-width%3D%220.8%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2260%22%20r%3D%222%22%20fill%3D%22%23e9a92a%22%2F%3E%3Ccircle%20cx%3D%2275%22%20cy%3D%2240%22%20r%3D%221.6%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%2285%22%20r%3D%222.4%22%20fill%3D%22%23e9a92a%22%2F%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%2255%22%20r%3D%221.6%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22190%22%20cy%3D%2295%22%20r%3D%222%22%20fill%3D%22%23f6e7c1%22%2F%3E%3Ccircle%20cx%3D%22170%22%20cy%3D%22140%22%20r%3D%222.2%22%20fill%3D%22%23e9a92a%22%2F%3E%3Ccircle%20cx%3D%22225%22%20cy%3D%22175%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22235%22%20cy%3D%22250%22%20r%3D%222%22%20fill%3D%22%23e9a92a%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%22260%22%20r%3D%221.6%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22195%22%20cy%3D%22330%22%20r%3D%222%22%20fill%3D%22%23f6e7c1%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2240%22%20r%3D%221.2%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%2230%22%20r%3D%221%22%20fill%3D%22%23f6e7c1%22%2F%3E%3Ccircle%20cx%3D%22215%22%20cy%3D%2245%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2225%22%20cy%3D%22170%22%20r%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22390%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22470%22%20r%3D%221.3%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22520%22%20r%3D%221.2%22%20fill%3D%22%23f6e7c1%22%2F%3E%3Ccircle%20cx%3D%22240%22%20cy%3D%22610%22%20r%3D%221.6%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%22560%22%20r%3D%222%22%20fill%3D%22%23e9a92a%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22400%22%20r%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22330%22%20r%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22330%22%20cy%3D%22120%22%20r%3D%221.4%22%20fill%3D%22%23f6e7c1%22%2F%3E%3C%2Fsvg%3E") center / cover no-repeat;color:var(--ink);font-family:Georgia,"Times New Roman",serif}
-body.has-site-chrome{display:flex;flex-direction:column;height:100vh;height:100dvh}
-body.has-site-chrome > .site-chrome{flex:0 0 auto;width:100%}
-body.has-site-chrome > .site-auth-error{flex:0 0 auto}
-#game{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:480px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
-body.has-site-chrome #game{flex:1 1 auto;min-height:0;height:auto;padding-top:8px}
+/* Fixed visualViewport shell: stops iOS Safari from scroll-jumping the focused word input,
+   and keeps staging banner + site chrome from pushing #game under the keyboard. */
+html{
+  height:100%;
+  width:100%;
+  overflow:hidden;
+  overscroll-behavior:none;
+  position:fixed;
+  inset:0;
+}
+body{
+  margin:0;
+  position:fixed;
+  top:var(--vv-top,0px);
+  left:var(--vv-left,0px);
+  width:100%;
+  height:var(--vvh,100dvh);
+  max-height:var(--vvh,100dvh);
+  overflow:hidden;
+  overscroll-behavior:none;
+  display:flex;
+  flex-direction:column;
+  touch-action:manipulation;
+  background:var(--purple) url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20360%20640%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cpolyline%20points%3D%2230%2C60%2075%2C40%20110%2C85%20150%2C55%20190%2C95%22%20fill%3D%22none%22%20stroke%3D%22%23f6e7c1%22%20stroke-width%3D%220.8%22%20opacity%3D%220.4%22%2F%3E%3Cpolyline%20points%3D%22150%2C55%20170%2C140%20120%2C170%2080%2C140%20110%2C85%22%20fill%3D%22none%22%20stroke%3D%22%23f6e7c1%22%20stroke-width%3D%220.8%22%20opacity%3D%220.4%22%2F%3E%3Cpolyline%20points%3D%22170%2C140%20225%2C175%20235%2C250%22%20fill%3D%22none%22%20stroke%3D%22%23f6e7c1%22%20stroke-width%3D%220.8%22%20opacity%3D%220.4%22%2F%3E%3Cpolyline%20points%3D%2240%2C260%2090%2C300%20140%2C280%20195%2C330%22%20fill%3D%22none%22%20stroke%3D%22%23f6e7c1%22%20stroke-width%3D%220.8%22%20opacity%3D%220.4%22%2F%3E%3Cpolyline%20points%3D%2270%2C560%20120%2C470%20240%2C610%22%20fill%3D%22none%22%20stroke%3D%22%23f6e7c1%22%20stroke-width%3D%220.8%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2260%22%20r%3D%222%22%20fill%3D%22%23e9a92a%22%2F%3E%3Ccircle%20cx%3D%2275%22%20cy%3D%2240%22%20r%3D%221.6%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%2285%22%20r%3D%222.4%22%20fill%3D%22%23e9a92a%22%2F%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%2255%22%20r%3D%221.6%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22190%22%20cy%3D%2295%22%20r%3D%222%22%20fill%3D%22%23f6e7c1%22%2F%3E%3Ccircle%20cx%3D%22170%22%20cy%3D%22140%22%20r%3D%222.2%22%20fill%3D%22%23e9a92a%22%2F%3E%3Ccircle%20cx%3D%22225%22%20cy%3D%22175%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22235%22%20cy%3D%22250%22%20r%3D%222%22%20fill%3D%22%23e9a92a%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%22260%22%20r%3D%221.6%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22195%22%20cy%3D%22330%22%20r%3D%222%22%20fill%3D%22%23f6e7c1%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2240%22%20r%3D%221.2%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%2230%22%20r%3D%221%22%20fill%3D%22%23f6e7c1%22%2F%3E%3Ccircle%20cx%3D%22215%22%20cy%3D%2245%22%20r%3D%221.5%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2225%22%20cy%3D%22170%22%20r%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22390%22%20r%3D%221.1%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%22470%22%20r%3D%221.3%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22520%22%20r%3D%221.2%22%20fill%3D%22%23f6e7c1%22%2F%3E%3Ccircle%20cx%3D%22240%22%20cy%3D%22610%22%20r%3D%221.6%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%22560%22%20r%3D%222%22%20fill%3D%22%23e9a92a%22%2F%3E%3Ccircle%20cx%3D%22320%22%20cy%3D%22400%22%20r%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22330%22%20r%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22330%22%20cy%3D%22120%22%20r%3D%221.4%22%20fill%3D%22%23f6e7c1%22%2F%3E%3C%2Fsvg%3E") center / cover no-repeat;color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+/* Staging banner (injected above chrome) and site chrome stay out of the flex grow. */
+body > .site-chrome,
+body > .site-auth-error{flex:0 0 auto;width:100%}
+#game{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;width:100%;max-width:480px;margin:0 auto;height:auto;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+body.has-site-chrome #game{padding-top:8px}
+/* While the keyboard is open, tuck Results so it does not shove the input. */
+body.keyboard-open #reopen,
+body.input-focused #reopen{display:none!important}
 .top{display:flex;justify-content:space-between;align-items:center}
 .score{font-size:clamp(1.4rem,6.5vw,2rem);font-weight:700;color:var(--yellow);min-width:4.5rem}
 .score.mult{color:var(--green);text-align:right}
