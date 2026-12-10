@@ -8,17 +8,18 @@ Daily guess-from-images game at `/portrait/`. Day boundary: **America/New_York**
 - **3 rounds × 6** associated items/locations = 3 subjects
 - Within a round: **niche → popular** association (judgment A)
 - Across rounds: **most popular subject → most niche subject**
-- One continuous run of **18** clues
+- **One set of six on screen at a time** — solve the person or give up, then the next set
 - Guess the **current round’s person** anytime in that round; guess the **theme** anytime
 - **No medium / type guessing**
-- Scoring: **fewer total guesses** (including wrongs; theme counts when tried) → higher score
+- Scoring: **fewer total guesses** (including wrongs; theme counts when tried) → higher score; give-up spends a guess penalty and misses that person
 
 ## Play loop
 
-1. Eighteen-cell gallery (3 rows × 6). Round 1 starts with one clear clue; wrong person guesses reveal the next clue in the current round.
-2. Correct person → that round’s remaining cards clear, then the next round begins.
-3. Theme can be guessed on any turn. Finish when all three people **and** the theme are solved.
-4. Perfect guess count is **4** (3 people + theme) → 1800 points; each extra guess −100 (floor 100).
+1. Gallery shows **only the current round’s six** cards (3×2). Round starts with one clear clue; wrong person guesses reveal the next clue in the set.
+2. Correct person → remaining cards in the set clear, then the next set of six begins.
+3. **Give up this person** closes the round (reveals who it was) and advances to the next set — same for round 2→3.
+4. Theme can be guessed on any turn. Finish when all three rounds are closed (solved or given up) **and** the theme is solved.
+5. Perfect guess count is **4** (3 people + theme) → 1800 points; each extra guess −100 (floor 100). Each given-up person also applies a 6-guess penalty and −500 solve ceiling.
 
 ## Current daily: President (`presidents-v1`)
 

@@ -1,5 +1,6 @@
 /* Portrait scoring: fewer total guesses (person + theme, including wrongs) → higher score.
- * Perfect run = 4 guesses (3 subjects + theme). No medium / type bonus. */
+ * Perfect run = 4 guesses (3 subjects + theme). Give-up adds a guess penalty and misses a person.
+ * No medium / type bonus. */
 (function (root) {
   'use strict';
 
@@ -10,21 +11,30 @@
   var BASE_SCORE = 1800;
   var STEP = 100;
   var MIN_SCORE = 100;
+  // Each given-up person costs this many guess-equivalents (applied in app on give-up)
+  // and also reduces the solve ceiling below.
+  var GIVE_UP_GUESS_PENALTY = CARDS_PER_SET;
+  var MISSING_PERSON_PENALTY = 500;
 
   // Backward-compatible alias used by older single-subject UI bits.
   var IMAGE_COUNT = CARDS_PER_SET;
 
-  function totalScore(totalGuesses) {
+  function totalScore(totalGuesses, personsSolved) {
     var n = Number(totalGuesses);
     if (!Number.isFinite(n) || n < 0) n = 0;
     n = Math.floor(n);
+    var solved = Number(personsSolved);
+    if (!Number.isFinite(solved)) solved = SETS_PER_PACK;
+    solved = Math.max(0, Math.min(SETS_PER_PACK, Math.floor(solved)));
     var delta = Math.max(0, n - PERFECT_GUESSES);
-    return Math.max(MIN_SCORE, BASE_SCORE - delta * STEP);
+    var missing = SETS_PER_PACK - solved;
+    return Math.max(MIN_SCORE, BASE_SCORE - delta * STEP - missing * MISSING_PERSON_PENALTY);
   }
 
-  // Live “if you solve next on this attempt” preview (counts the upcoming guess).
+  // Live “if next is right” preview: prices the upcoming guess on an optimistic
+  // full-solve path. Missing-person penalties apply only in totalScore at finish.
   function potentialScore(totalGuessesSoFar) {
-    return totalScore((Number(totalGuessesSoFar) || 0) + 1);
+    return totalScore((Number(totalGuessesSoFar) || 0) + 1, SETS_PER_PACK);
   }
 
   // Share marks: three groups of six ▣/□ for cards revealed in each set.
@@ -40,6 +50,18 @@
     return parts.join(' ');
   }
 
+  function personMarks(personSolved, personGivenUp) {
+    var solved = Array.isArray(personSolved) ? personSolved : [];
+    var given = Array.isArray(personGivenUp) ? personGivenUp : [];
+    var marks = [];
+    for (var i = 0; i < SETS_PER_PACK; i++) {
+      if (solved[i]) marks.push('✓');
+      else if (given[i]) marks.push('✗');
+      else marks.push('—');
+    }
+    return marks.join('');
+  }
+
   function buildShareText(opts) {
     opts = opts || {};
     var mode = opts.mode === 'unlimited' ? 'Unlimited' : 'Daily';
@@ -49,9 +71,10 @@
     var themeSolved = !!opts.themeSolved;
     var url = opts.url || 'https://staging.kagedaily.com/portrait/';
     var themeBit = themeSolved ? 'theme ✓' : 'theme —';
+    var peopleBit = 'people ' + personMarks(opts.personSolved, opts.personGivenUp);
     var lines = [
       'Portrait ' + mode + (date ? ' ' + date : ''),
-      shareMarks(opts.revealedPerSet) + ' · ' + guesses + ' guesses · ' + themeBit + ' · ' + score,
+      shareMarks(opts.revealedPerSet) + ' · ' + peopleBit + ' · ' + guesses + ' guesses · ' + themeBit + ' · ' + score,
       'Play: ' + url
     ];
     return lines.join('\n');
@@ -65,10 +88,13 @@
     BASE_SCORE: BASE_SCORE,
     STEP: STEP,
     MIN_SCORE: MIN_SCORE,
+    GIVE_UP_GUESS_PENALTY: GIVE_UP_GUESS_PENALTY,
+    MISSING_PERSON_PENALTY: MISSING_PERSON_PENALTY,
     IMAGE_COUNT: IMAGE_COUNT,
     totalScore: totalScore,
     potentialScore: potentialScore,
     shareMarks: shareMarks,
+    personMarks: personMarks,
     buildShareText: buildShareText,
   };
   root.PortraitScoring = api;

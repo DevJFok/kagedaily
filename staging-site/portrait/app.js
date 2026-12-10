@@ -1,4 +1,4 @@
-/* Portrait daily play — theme pack of 3×6 associated cards. Progress in localStorage. */
+/* Portrait daily play — theme pack of 3 rounds × 6 cards, one set visible at a time. */
 (function (root) {
   'use strict';
 
@@ -19,6 +19,7 @@
     setIndex: 0,
     shownInSet: [1, 0, 0],
     personSolved: [false, false, false],
+    personGivenUp: [false, false, false],
     themeSolved: false,
     totalGuesses: 0,
     finished: false,
@@ -53,17 +54,34 @@
     return state.pack.subjects[state.setIndex] || null;
   }
 
-  function allPersonsSolved() {
-    return state.personSolved.every(Boolean);
+  function roundDone(i) {
+    return !!(state.personSolved[i] || state.personGivenUp[i]);
+  }
+
+  function allRoundsDone() {
+    for (var i = 0; i < SETS; i++) {
+      if (!roundDone(i)) return false;
+    }
+    return true;
+  }
+
+  function personsSolvedCount() {
+    var n = 0;
+    for (var i = 0; i < SETS; i++) if (state.personSolved[i]) n += 1;
+    return n;
   }
 
   function runComplete() {
-    return allPersonsSolved() && state.themeSolved;
+    return allRoundsDone() && state.themeSolved;
+  }
+
+  function scoreNow() {
+    return root.PortraitScoring.totalScore(state.totalGuesses, personsSolvedCount());
   }
 
   function updateLiveScore() {
     if (state.finished) {
-      $('score-live').textContent = String(root.PortraitScoring.totalScore(state.totalGuesses));
+      $('score-live').textContent = String(scoreNow());
       return;
     }
     $('score-live').textContent =
@@ -79,12 +97,22 @@
   }
 
   function updateGuessPlaceholders() {
-    var subject = currentSubject();
     var personInput = $('guess-person');
     var themeInput = $('guess-theme');
+    var giveUpBtn = $('give-up-person');
+    var personLocked = roundDone(state.setIndex) || allRoundsDone();
+
     if (personInput) {
-      if (state.personSolved[state.setIndex]) {
-        personInput.placeholder = allPersonsSolved() ? 'All subjects solved' : 'Subject solved — next round…';
+      if (allRoundsDone()) {
+        personInput.placeholder = 'Rounds done — name the theme';
+        personInput.disabled = true;
+        $('submit-person').disabled = true;
+      } else if (state.personSolved[state.setIndex]) {
+        personInput.placeholder = 'Subject solved — next round…';
+        personInput.disabled = true;
+        $('submit-person').disabled = true;
+      } else if (state.personGivenUp[state.setIndex]) {
+        personInput.placeholder = 'Gave up — next round…';
         personInput.disabled = true;
         $('submit-person').disabled = true;
       } else {
@@ -104,56 +132,51 @@
         $('submit-theme').disabled = false;
       }
     }
+    if (giveUpBtn) {
+      giveUpBtn.hidden = personLocked || state.finished;
+      giveUpBtn.disabled = personLocked || state.finished;
+    }
   }
 
-  // 18-cell continuous gallery: 3 rows (sets) × 6 cards. Past sets clear; future veiled.
-  function renderGallery(pulseKey) {
+  // One set of six at a time (3×2). Past/future rounds are not shown.
+  function renderGallery(pulseCard) {
     var host = $('gallery');
     host.textContent = '';
-    host.classList.add('gallery-18');
+    host.classList.remove('gallery-18');
+    host.classList.add('gallery-set');
     if (!state.pack) return;
 
-    for (var s = 0; s < SETS; s++) {
-      for (var c = 1; c <= CARDS; c++) {
-        var subject = state.pack.subjects[s];
-        var entry = root.PortraitPuzzles.imageAt(subject, c);
-        var cell = document.createElement('div');
-        cell.className = 'gallery-cell';
-        var revealed;
-        if (s < state.setIndex || state.personSolved[s]) {
-          revealed = c <= (state.shownInSet[s] || CARDS);
-          if (state.personSolved[s]) revealed = true;
-        } else if (s === state.setIndex) {
-          revealed = c <= state.shownInSet[s];
-        } else {
-          revealed = false;
-        }
-        // Future sets stay fully hidden until reached.
-        if (s > state.setIndex && !state.personSolved[s]) revealed = false;
+    var s = state.setIndex;
+    var subject = state.pack.subjects[s];
+    var shown = state.shownInSet[s] || 1;
+    if (roundDone(s)) shown = CARDS;
 
-        cell.classList.toggle('revealed', revealed);
-        cell.classList.toggle('hidden-clue', !revealed);
-        cell.classList.toggle('set-done', !!state.personSolved[s]);
-        cell.classList.toggle('set-future', s > state.setIndex && !state.personSolved[s]);
-        var key = s + '-' + c;
-        if (pulseKey && pulseKey === key) cell.classList.add('just-revealed');
-        cell.setAttribute('aria-label',
-          'Round ' + (s + 1) + ', clue ' + c + (revealed ? ', revealed' : ', hidden'));
+    for (var c = 1; c <= CARDS; c++) {
+      var entry = root.PortraitPuzzles.imageAt(subject, c);
+      var cell = document.createElement('div');
+      cell.className = 'gallery-cell';
+      var revealed = c <= shown;
+      cell.classList.toggle('revealed', revealed);
+      cell.classList.toggle('hidden-clue', !revealed);
+      cell.classList.toggle('set-done', !!state.personSolved[s]);
+      cell.classList.toggle('set-given-up', !!state.personGivenUp[s]);
+      if (pulseCard && pulseCard === c) cell.classList.add('just-revealed');
+      cell.setAttribute('aria-label',
+        'Clue ' + c + (revealed ? ', revealed' : ', hidden'));
 
-        var img = document.createElement('img');
-        img.src = entry && entry.src ? entry.src : '';
-        img.alt = '';
-        img.draggable = false;
-        cell.appendChild(img);
+      var img = document.createElement('img');
+      img.src = entry && entry.src ? entry.src : '';
+      img.alt = '';
+      img.draggable = false;
+      cell.appendChild(img);
 
-        if (!revealed) {
-          var veil = document.createElement('span');
-          veil.className = 'veil';
-          veil.setAttribute('aria-hidden', 'true');
-          cell.appendChild(veil);
-        }
-        host.appendChild(cell);
+      if (!revealed) {
+        var veil = document.createElement('span');
+        veil.className = 'veil';
+        veil.setAttribute('aria-hidden', 'true');
+        cell.appendChild(veil);
       }
+      host.appendChild(cell);
     }
     updateLiveScore();
     updateModeTag();
@@ -168,6 +191,7 @@
       setIndex: state.setIndex,
       shownInSet: state.shownInSet.slice(),
       personSolved: state.personSolved.slice(),
+      personGivenUp: state.personGivenUp.slice(),
       themeSolved: state.themeSolved,
       totalGuesses: state.totalGuesses,
       finished: state.finished,
@@ -233,28 +257,28 @@
     if (shown >= CARDS) return false;
     state.shownInSet[state.setIndex] = shown + 1;
     persistProgress();
-    renderGallery(state.setIndex + '-' + state.shownInSet[state.setIndex]);
+    renderGallery(state.shownInSet[state.setIndex]);
     return true;
   }
 
-  function advanceAfterPerson() {
+  function advanceAfterRound() {
     if (state.setIndex < SETS - 1) {
       state.setIndex += 1;
       if (!state.shownInSet[state.setIndex]) state.shownInSet[state.setIndex] = 1;
       persistProgress();
-      renderGallery(state.setIndex + '-1');
-      say('Next round — new person.', true);
-      $('guess-person').focus();
+      renderGallery(1);
+      say('Next round — new set of six.', true);
+      if (!roundDone(state.setIndex)) $('guess-person').focus();
+      else if (!state.themeSolved) $('guess-theme').focus();
       return;
     }
-    // Last subject solved.
     if (state.themeSolved) {
       finishRun();
       return;
     }
     persistProgress();
     renderGallery();
-    say('All three people solved — name the theme to finish.', true);
+    say('Rounds done — name the theme to finish.', true);
     $('guess-theme').focus();
   }
 
@@ -264,8 +288,12 @@
 
   function submitPerson() {
     if (state.finished || !state.pack) return;
-    if (state.personSolved[state.setIndex]) {
-      say(allPersonsSolved() ? 'Subjects done — try the theme.' : 'Already solved this round.');
+    if (allRoundsDone()) {
+      say('Rounds done — try the theme.');
+      return;
+    }
+    if (roundDone(state.setIndex)) {
+      say('This round is already closed.');
       return;
     }
     var raw = $('guess-person').value;
@@ -277,24 +305,39 @@
     var subject = currentSubject();
     if (root.PortraitPuzzles.matchGuess(subject, raw)) {
       state.personSolved[state.setIndex] = true;
-      // Reveal remaining cards in the set once solved.
       state.shownInSet[state.setIndex] = CARDS;
       $('guess-person').value = '';
       persistProgress();
       updateLiveScore();
       say('Correct — ' + subject.name + '!', true);
-      setTimeout(function () { advanceAfterPerson(); maybeFinish(); }, 450);
+      setTimeout(function () { advanceAfterRound(); maybeFinish(); }, 450);
       return;
     }
     $('guess-person').value = '';
     persistProgress();
     updateLiveScore();
     if ((state.shownInSet[state.setIndex] || 1) >= CARDS) {
-      say('Not quite — all six clues are open. Keep guessing.');
+      say('Not quite — all six clues are open. Keep guessing, or give up this person.');
+      updateGuessPlaceholders();
       return;
     }
     say('Not yet — another clue opens.');
     revealNextInSet();
+  }
+
+  function giveUpPerson() {
+    if (state.finished || !state.pack) return;
+    if (allRoundsDone() || roundDone(state.setIndex)) return;
+    var subject = currentSubject();
+    state.personGivenUp[state.setIndex] = true;
+    state.shownInSet[state.setIndex] = CARDS;
+    // Give-up spends a guess-slot penalty so early bailouts cannot beat a full solve.
+    state.totalGuesses += root.PortraitScoring.GIVE_UP_GUESS_PENALTY;
+    $('guess-person').value = '';
+    persistProgress();
+    updateLiveScore();
+    say('Gave up — it was ' + subject.name + '.', false);
+    setTimeout(function () { advanceAfterRound(); maybeFinish(); }, 700);
   }
 
   function submitTheme() {
@@ -317,7 +360,7 @@
       updateGuessPlaceholders();
       updateModeTag();
       say('Theme locked — ' + state.pack.theme.name + '!', true);
-      if (allPersonsSolved()) {
+      if (allRoundsDone()) {
         setTimeout(finishRun, 450);
       }
       return;
@@ -330,11 +373,10 @@
 
   function finishRun() {
     state.finished = true;
-    // Ensure all cards count as revealed for share grid.
     for (var i = 0; i < SETS; i++) {
-      if (state.personSolved[i]) state.shownInSet[i] = CARDS;
+      if (roundDone(i)) state.shownInSet[i] = CARDS;
     }
-    var total = root.PortraitScoring.totalScore(state.totalGuesses);
+    var total = scoreNow();
     if (state.mode === 'daily') {
       markPlayed(total);
       clearProgress();
@@ -347,7 +389,11 @@
 
   function showResults(total) {
     showScreen('result');
-    var names = state.pack.subjects.map(function (s) { return s.name; }).join(' · ');
+    var names = state.pack.subjects.map(function (s, i) {
+      if (state.personSolved[i]) return s.name;
+      if (state.personGivenUp[i]) return s.name + ' (gave up)';
+      return s.name;
+    }).join(' · ');
     $('result-title').textContent = state.pack.theme.name + ' · ' + names;
     $('final-score').textContent = String(total);
     var notes = [];
@@ -362,6 +408,8 @@
       score: total,
       totalGuesses: state.totalGuesses,
       themeSolved: state.themeSolved,
+      personSolved: state.personSolved,
+      personGivenUp: state.personGivenUp,
       revealedPerSet: state.shownInSet,
       url: SITE_URL,
     });
@@ -406,6 +454,9 @@
     state.personSolved = resume && Array.isArray(resume.personSolved)
       ? resume.personSolved.slice()
       : [false, false, false];
+    state.personGivenUp = resume && Array.isArray(resume.personGivenUp)
+      ? resume.personGivenUp.slice()
+      : [false, false, false];
     state.themeSolved = !!(resume && resume.themeSolved);
     state.totalGuesses = resume && resume.totalGuesses ? resume.totalGuesses : 0;
     state.finished = !!(resume && resume.finished);
@@ -414,13 +465,13 @@
     $('loading').hidden = true;
 
     if (state.finished && state.mode === 'daily') {
-      showResults(root.PortraitScoring.totalScore(state.totalGuesses));
+      showResults(scoreNow());
       return;
     }
     showScreen('play');
     renderGallery();
     persistProgress();
-    if (!state.personSolved[state.setIndex]) $('guess-person').focus();
+    if (!roundDone(state.setIndex)) $('guess-person').focus();
     else if (!state.themeSolved) $('guess-theme').focus();
   }
 
@@ -457,6 +508,7 @@
   $('quit-play').onclick = goHome;
   $('submit-person').onclick = submitPerson;
   $('submit-theme').onclick = submitTheme;
+  $('give-up-person').onclick = giveUpPerson;
   $('guess-person').addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); submitPerson(); }
   });

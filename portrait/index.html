@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Portrait · Kage Daily</title>
-<meta name="description" content="One theme, three people, eighteen associated items and places. Guess each person and the theme — fewer guesses score higher.">
+<meta name="description" content="One theme, three rounds of six clues. Guess each person or give up and move on; guess the theme anytime — fewer guesses score higher.">
 <link rel="stylesheet" href="../assets/site-chrome.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -38,7 +38,7 @@
         <span class="stat">Best <strong id="best">0</strong></span>
       </div>
     </div>
-    <p class="lead">One overarching theme, three rounds of six associated items and places. Within a round, clues climb from niche to popular. Rounds go easiest person first, hardest last — eighteen clues in one continuous run. Guess the current person anytime in their round, and the theme anytime. Fewer total guesses score higher.</p>
+    <p class="lead">One overarching theme, three rounds of six associated items and places — only one set of six on screen at a time. Within a round, clues climb from niche to popular. Rounds go easiest person first, hardest last. Guess the person or give up to move to the next set; guess the theme anytime. Fewer total guesses score higher.</p>
     <div class="mode-actions">
       <button type="button" class="btn primary" id="play-daily">Play today</button>
       <button type="button" class="btn" id="play-unlimited">Unlimited</button>
@@ -51,7 +51,7 @@
       <span class="mode-tag" id="mode-tag">Daily</span>
       <span class="score-live" id="score-live" aria-live="polite">—</span>
     </div>
-    <div class="gallery gallery-18" id="gallery" aria-label="Portrait gallery of eighteen clues across three rounds"></div>
+    <div class="gallery gallery-set" id="gallery" aria-label="Portrait gallery — current round of six clues"></div>
     <div class="msg" id="msg" role="status"></div>
     <div class="dock">
       <div class="guess-stack">
@@ -65,6 +65,7 @@
         </div>
       </div>
       <div class="play-actions">
+        <button type="button" class="btn" id="give-up-person">Give up this person</button>
         <button type="button" class="btn ghost" id="quit-play">Quit to menu</button>
       </div>
     </div>
