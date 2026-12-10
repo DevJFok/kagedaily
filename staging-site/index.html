@@ -51,8 +51,9 @@
   .score { min-height: 18px; margin-top: 4px; font-size: 13px; font-weight: 500; color: var(--cream); font-variant-numeric: tabular-nums; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .section-title { font-size: 15px; font-weight: 500; margin: 24px 0 10px; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .tile { aspect-ratio: 1 / 1; border-radius: 12px; background: var(--panel); border: 1px dashed var(--line); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; color: var(--muted); padding: 8px; text-decoration: none; }
+  /* minmax(0,1fr) + tile min-width/min-height:0: aspect-ratio tiles otherwise keep ~content size as min track size and overflow the viewport on phones. */
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .tile { min-width: 0; min-height: 0; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 12px; background: var(--panel); border: 1px dashed var(--line); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; color: var(--muted); padding: 8px; text-decoration: none; }
   a.tile.live { border-style: solid; border-color: var(--line); color: var(--cream); background: #18352d; flex-direction: column; gap: 4px; }
   a.tile.live.theme-entendre { background: #0b1430; }
   a.tile.live.theme-staircase { background: #18352d; }
@@ -61,10 +62,18 @@
   a.tile.live:hover, a.tile.live:focus-visible { border-color: var(--accent-text); color: #fff; outline: none; }
   a.tile.live strong { display: block; font-size: 15px; font-weight: 500; margin-bottom: 0; }
   a.tile.live span { display: block; font-size: 12px; color: var(--muted); }
-  a.tile.live .tile-logo { display: block; width: 56px; height: 56px; margin: 0 auto 6px; border-radius: 12px; object-fit: cover; background: rgba(0, 0, 0, 0.18); }
+  a.tile.live .tile-logo { display: block; width: min(56px, 40%); aspect-ratio: 1 / 1; height: auto; margin: 0 auto 4px; border-radius: 12px; object-fit: cover; background: rgba(0, 0, 0, 0.18); }
+  a.tile.live strong, a.tile.live span, a.tile.live .tile-done { max-width: 100%; overflow-wrap: anywhere; }
   a.tile.live .tile-done { font-size: 11px; color: var(--done); }
   .foot { margin-top: 32px; font-size: 13px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
   .foot a:hover, .foot a:focus-visible { color: var(--cream); }
+
+  @media (max-width: 400px) {
+    .tile { padding: 6px; font-size: 12px; }
+    a.tile.live { gap: 2px; }
+    a.tile.live strong { font-size: 13px; }
+    a.tile.live span { font-size: 11px; }
+  }
 
   @media (min-width: 640px) {
     .wrap { padding: 12px 24px 40px; }
@@ -72,13 +81,13 @@
     .name { font-size: 44px; }
     .desc { font-size: 17px; }
     .play { min-height: 48px; line-height: 48px; padding: 0 28px; font-size: 16px; }
-    .grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
     .streak { padding: 18px 20px; }
     .dot { max-width: 44px; }
     .score { font-size: 14px; }
   }
   @media (min-width: 900px) {
-    .grid { grid-template-columns: repeat(6, 1fr); }
+    .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   }
 </style>
 </head>
