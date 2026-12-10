@@ -18,8 +18,58 @@
   var deadline = 0;
   var timerIv = null;
   var endedByTimer = false;
+  var lenFlashUntil = 0;
+  var lenFlashLen = 0;
+  var lenFlashTimer = null;
 
   function say(text) { $('msg').textContent = text || ''; }
+
+  // Live length badge inside the input (before Enter): accent when open, red when taken, green pop on accept.
+  function updateLenCounter(opts) {
+    opts = opts || {};
+    var el = $('lenCounter');
+    var num = $('lenCounterNum');
+    if (!el || !num) return;
+    var now = Date.now();
+    var flashing = now < lenFlashUntil && lenFlashLen > 0;
+    var len = flashing ? lenFlashLen : (typeof opts.len === 'number' ? opts.len : 0);
+    if (!flashing) {
+      var raw = $('input') ? String($('input').value || '') : '';
+      len = String(raw).trim().length;
+    }
+    if (!len) {
+      el.hidden = true;
+      el.className = 'len-counter';
+      num.textContent = '0';
+      return;
+    }
+    el.hidden = false;
+    num.textContent = String(len);
+    el.className = 'len-counter';
+    if (flashing || opts.success) {
+      el.classList.add('is-success');
+      return;
+    }
+    if (!state.daily || !state.daily.lengths || state.daily.lengths.indexOf(len) < 0) {
+      el.classList.add('is-miss');
+      return;
+    }
+    if (state.fills[len]) el.classList.add('is-taken');
+    else el.classList.add('is-open');
+  }
+
+  function flashLenSuccess(len) {
+    lenFlashLen = len;
+    lenFlashUntil = Date.now() + 500;
+    if (lenFlashTimer !== null) clearTimeout(lenFlashTimer);
+    updateLenCounter({ success: true, len: len });
+    lenFlashTimer = setTimeout(function () {
+      lenFlashTimer = null;
+      lenFlashUntil = 0;
+      lenFlashLen = 0;
+      updateLenCounter();
+    }, 500);
+  }
 
   function getJson(key, fallback) {
     try {
@@ -238,6 +288,7 @@
     updateScore();
     renderStairs({ flipLen: len });
     $('input').value = '';
+    flashLenSuccess(len);
     $('input').focus();
     try {
       if (root.recordStaircaseWord) {
@@ -378,6 +429,7 @@
     updateScore();
     renderStairs();
     say('');
+    updateLenCounter();
     startTimer();
     syncViewport();
     $('input').focus();
@@ -466,10 +518,12 @@
     }
     startTimer();
     syncViewport();
+    updateLenCounter();
     $('input').focus();
   }
 
   $('enter').onclick = function () { tryWord($('input').value); };
+  $('input').addEventListener('input', function () { updateLenCounter(); });
   $('input').addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); tryWord($('input').value); }
   });
