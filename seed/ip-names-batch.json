@@ -1,0 +1,3854 @@
+{
+  "note": "KH-25 IP names expand. New entertainment children + playable single-token names.",
+  "parent": "entertainment",
+  "new_categories": [
+    "harry potter",
+    "league of legends",
+    "mario",
+    "overwatch",
+    "pokemon",
+    "star wars"
+  ],
+  "category_docs": [
+    {
+      "name": "league of legends",
+      "path": [
+        "entertainment",
+        "league of legends",
+        ""
+      ],
+      "level": 2,
+      "parent": "entertainment",
+      "word_count": 0,
+      "status": "live"
+    },
+    {
+      "name": "pokemon",
+      "path": [
+        "entertainment",
+        "pokemon",
+        ""
+      ],
+      "level": 2,
+      "parent": "entertainment",
+      "word_count": 0,
+      "status": "live"
+    },
+    {
+      "name": "star wars",
+      "path": [
+        "entertainment",
+        "star wars",
+        ""
+      ],
+      "level": 2,
+      "parent": "entertainment",
+      "word_count": 0,
+      "status": "live"
+    },
+    {
+      "name": "harry potter",
+      "path": [
+        "entertainment",
+        "harry potter",
+        ""
+      ],
+      "level": 2,
+      "parent": "entertainment",
+      "word_count": 0,
+      "status": "live"
+    },
+    {
+      "name": "mario",
+      "path": [
+        "entertainment",
+        "mario",
+        ""
+      ],
+      "level": 2,
+      "parent": "entertainment",
+      "word_count": 0,
+      "status": "live"
+    },
+    {
+      "name": "overwatch",
+      "path": [
+        "entertainment",
+        "overwatch",
+        ""
+      ],
+      "level": 2,
+      "parent": "entertainment",
+      "word_count": 0,
+      "status": "live"
+    }
+  ],
+  "counts_planned": {
+    "create": 469,
+    "by_category": {
+      "league of legends": 132,
+      "pokemon": 172,
+      "star wars": 49,
+      "harry potter": 64,
+      "mario": 23,
+      "overwatch": 29
+    },
+    "skipped_existing": 48,
+    "skipped_invalid": 1,
+    "skipped_duplicate": 1
+  },
+  "words": [
+    {
+      "word": "aatrox",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "absol",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "ackbar",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "aggron",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "ahri",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "akali",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "akshan",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "alakazam",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "albus",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "alderaan",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "alistar",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "altaria",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "ambessa",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "amidala",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "ampharos",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "amumu",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "anakin",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "anivia",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "annihilape",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "aphelios",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "aragog",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "arcanine",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "arceus",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "azelf",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "azir",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "azkaban",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "azumarill",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "banette",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "baptiste",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "bard",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "bastion",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "baxcalibur",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "bellatrix",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "bellossom",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "belveth",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "bespin",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "birdo",
+      "categories": [
+        "entertainment",
+        "mario"
+      ],
+      "ip": "mario"
+    },
+    {
+      "word": "blaziken",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "blissey",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "blitzcrank",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "bludger",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "bobomb",
+      "categories": [
+        "entertainment",
+        "mario"
+      ],
+      "ip": "mario"
+    },
+    {
+      "word": "bowser",
+      "categories": [
+        "entertainment",
+        "mario"
+      ],
+      "ip": "mario"
+    },
+    {
+      "word": "bowserjr",
+      "categories": [
+        "entertainment",
+        "mario"
+      ],
+      "ip": "mario"
+    },
+    {
+      "word": "bowtruckle",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "braum",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "buckbeak",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "bulbasaur",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "caitlyn",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "calrissian",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "calyrex",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "cassian",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "cassidy",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "cassiopeia",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "celebi",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "centaur",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "chainchomp",
+      "categories": [
+        "entertainment",
+        "mario"
+      ],
+      "ip": "mario"
+    },
+    {
+      "word": "charizard",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "charmander",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "chewbacca",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "chewie",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "chikorita",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "chimchar",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "cho",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "cinderace",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "corki",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "corsola",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "coruscant",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "corviknight",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "crabbe",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "crait",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "cranky",
+      "categories": [
+        "entertainment",
+        "mario"
+      ],
+      "ip": "mario"
+    },
+    {
+      "word": "cresselia",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "crookshanks",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "crouch",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "cyndaquil",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "dagobah",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "darkrai",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "delibird",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "dementor",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "deoxys",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "dialga",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "diddy",
+      "categories": [
+        "entertainment",
+        "mario"
+      ],
+      "ip": "mario"
+    },
+    {
+      "word": "diggory",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "ditto",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "dobby",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "donkeykong",
+      "categories": [
+        "entertainment",
+        "mario"
+      ],
+      "ip": "mario"
+    },
+    {
+      "word": "donphan",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "dooku",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "doomfist",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "draco",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "dragapult",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "dragonite",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "drapion",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "draven",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "drybones",
+      "categories": [
+        "entertainment",
+        "mario"
+      ],
+      "ip": "mario"
+    },
+    {
+      "word": "dumbledore",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "dunsparce",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "dursley",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "dusknoir",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "eevee",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "ekko",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "electivire",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "elekid",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "empoleon",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "endor",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "entei",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "espeon",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "evelynn",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "ewok",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "exegol",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "ezreal",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "feraligatr",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "fiddlesticks",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "fiora",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "flareon",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "fleur",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "flitwick",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "flygon",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "forretress",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "freja",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "froslass",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "fuecoco",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "galio",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "gallade",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "gangplank",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "garchomp",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "gardevoir",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "garen",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "gengar",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "genji",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "geonosis",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "gholdengo",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "ginny",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "giratina",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "glaceon",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "gliscor",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "gnar",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "golem",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "goomba",
+      "categories": [
+        "entertainment",
+        "mario"
+      ],
+      "ip": "mario"
+    },
+    {
+      "word": "goyle",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "gragas",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "granbull",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "granger",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "greedo",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "greninja",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "grievous",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "grogu",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "groudon",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "gryffindor",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "gyarados",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "hagrid",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "hammerbro",
+      "categories": [
+        "entertainment",
+        "mario"
+      ],
+      "ip": "mario"
+    },
+    {
+      "word": "hanzo",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "heatran",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "hecarim",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "hedwig",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "heimerdinger",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "heracross",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "hermione",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "hippogriff",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "hippowdon",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "hitmontop",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "hogsmeade",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "hogwarts",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "horcrux",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "hoth",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "houndoom",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "hufflepuff",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "hwei",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "illaoi",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "illari",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "infernape",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "inteleon",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "irelia",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "ivern",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "jabba",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "jakku",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "jarvan",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "jax",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "jayce",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "jhin",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "jigglypuff",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "jirachi",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "jolteon",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "jumpluff",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "junkerqueen",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "junkrat",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "kaisa",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "kalista",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "kamek",
+      "categories": [
+        "entertainment",
+        "mario"
+      ],
+      "ip": "mario"
+    },
+    {
+      "word": "kanan",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "karma",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "karthus",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "kashyyyk",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "kassadin",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "katarina",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "kayle",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "kayn",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "kennen",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "kenobi",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "kessel",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "khazix",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "kindred",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "kingboo",
+      "categories": [
+        "entertainment",
+        "mario"
+      ],
+      "ip": "mario"
+    },
+    {
+      "word": "kingdra",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "kiriko",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "kled",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "kogmaw",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "koopa",
+      "categories": [
+        "entertainment",
+        "mario"
+      ],
+      "ip": "mario"
+    },
+    {
+      "word": "koraidon",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "kreacher",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "krennic",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "krum",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "ksante",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "kylo",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "kyogre",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "kyurem",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "lakitu",
+      "categories": [
+        "entertainment",
+        "mario"
+      ],
+      "ip": "mario"
+    },
+    {
+      "word": "lapras",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "larvitar",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "latias",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "latios",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "leafeon",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "leblanc",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "legilimency",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "leia",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "lestrange",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "lifeweaver",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "lightsaber",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "lillia",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "lissandra",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "lockhart",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "lovegood",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "lucario",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "lucian",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "lucius",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "luigi",
+      "categories": [
+        "entertainment",
+        "mario"
+      ],
+      "ip": "mario"
+    },
+    {
+      "word": "lulu",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "lux",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "luxray",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "machamp",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "magby",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "magcargo",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "magikoopa",
+      "categories": [
+        "entertainment",
+        "mario"
+      ],
+      "ip": "mario"
+    },
+    {
+      "word": "magmortar",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "magnezone",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "malfoy",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "malphite",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "malzahar",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "mamoswine",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "manaphy",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "mandalorian",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "mantine",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "maokai",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "mauga",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "mcgonagall",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "meowscarada",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "mesprit",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "metagross",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "mewtwo",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "milio",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "milotic",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "miltank",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "mimikyu",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "miraidon",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "moira",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "mordekaiser",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "morgana",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "mudkip",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "mustafar",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "naafiri",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "naboo",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "nami",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "narcissa",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "nasus",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "neeko",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "neville",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "nidalee",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "niffler",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "nilah",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "nunu",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "nymphadora",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "obiwan",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "occlumency",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "octillery",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "ogerpon",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "olaf",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "organa",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "orianna",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "orisa",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "ornn",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "padawan",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "padme",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "palkia",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "palpatine",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "pantheon",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "patronus",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "pettigrew",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "pharah",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "pikachu",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "piplup",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "porygonz",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "probopass",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "pupitar",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "pyke",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "qiyana",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "quagsire",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "quaquaval",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "quaxly",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "quidditch",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "quirrell",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "qwilfish",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "raikou",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "rakan",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "ramattra",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "rammus",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "ravenclaw",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "rayquaza",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "regigigas",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "reinhardt",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "reksai",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "rell",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "remus",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "renekton",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "rengar",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "reshiram",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "rhyperior",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "rillaboom",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "riven",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "roadhog",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "rosalina",
+      "categories": [
+        "entertainment",
+        "mario"
+      ],
+      "ip": "mario"
+    },
+    {
+      "word": "roserade",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "rotom",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "rumble",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "ryze",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "salamence",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "samira",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "scabbers",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "scarif",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "sceptile",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "scizor",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "scrimgeour",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "scyther",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "sejuani",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "seraphine",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "severus",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "shaco",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "shaymin",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "shen",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "shuckle",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "shyvana",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "sidious",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "singed",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "sirius",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "sivir",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "skarmory",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "skarner",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "skeeter",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "skeledirge",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "skywalker",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "slytherin",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "smeargle",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "smolder",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "smoochum",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "snape",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "sneasel",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "snorlax",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "snubbull",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "sojourn",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "sombra",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "sona",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "soraka",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "sprigatito",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "squirtle",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "stantler",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "staraptor",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "steelix",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "sudowoodo",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "suicune",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "sunflora",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "swain",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "swampert",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "sylas",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "sylveon",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "symmetra",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "syndra",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "takodana",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "taliyah",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "talonflame",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "tangrowth",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "taric",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "tarkin",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "tatooine",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "teemo",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "terapagos",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "thestral",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "thrawn",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "thresh",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "toadette",
+      "categories": [
+        "entertainment",
+        "mario"
+      ],
+      "ip": "mario"
+    },
+    {
+      "word": "toadsworth",
+      "categories": [
+        "entertainment",
+        "mario"
+      ],
+      "ip": "mario"
+    },
+    {
+      "word": "togekiss",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "togepi",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "tonks",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "torbjorn",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "torchic",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "torterra",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "totodile",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "toxicroak",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "tracer",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "treecko",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "tristana",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "tropius",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "tryndamere",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "turtwig",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "twitch",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "typhlosion",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "tyranitar",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "tyrogue",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "udyr",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "umbreon",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "umbridge",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "urgot",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "ursaring",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "urshifu",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "uxie",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "vader",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "vaporeon",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "varus",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "vayne",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "veigar",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "velkoz",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "venture",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "vex",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "viego",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "viktor",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "vladimir",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "voldemort",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "volibear",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "vulpix",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "waluigi",
+      "categories": [
+        "entertainment",
+        "mario"
+      ],
+      "ip": "mario"
+    },
+    {
+      "word": "wario",
+      "categories": [
+        "entertainment",
+        "mario"
+      ],
+      "ip": "mario"
+    },
+    {
+      "word": "weasley",
+      "categories": [
+        "entertainment",
+        "harry potter"
+      ],
+      "ip": "harry potter"
+    },
+    {
+      "word": "weavile",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "widowmaker",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "wobbuffet",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "wookiee",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "wreckingball",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "wukong",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "xayah",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "xerath",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "yanmega",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "yasuo",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "yoda",
+      "categories": [
+        "entertainment",
+        "star wars"
+      ],
+      "ip": "star wars"
+    },
+    {
+      "word": "yone",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "yorick",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "yoshi",
+      "categories": [
+        "entertainment",
+        "mario"
+      ],
+      "ip": "mario"
+    },
+    {
+      "word": "yuumi",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "zac",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "zacian",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "zamazenta",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "zarya",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "zed",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "zekrom",
+      "categories": [
+        "entertainment",
+        "pokemon"
+      ],
+      "ip": "pokemon"
+    },
+    {
+      "word": "zenyatta",
+      "categories": [
+        "entertainment",
+        "overwatch"
+      ],
+      "ip": "overwatch"
+    },
+    {
+      "word": "zeri",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "ziggs",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "zilean",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    },
+    {
+      "word": "zyra",
+      "categories": [
+        "entertainment",
+        "league of legends"
+      ],
+      "ip": "league of legends"
+    }
+  ]
+}

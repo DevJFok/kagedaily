@@ -1,0 +1,96 @@
+# KH-25: curated IP names + new entertainment child categories.
+# Staging by default. Production uses prod WIF on branch `production` only (ad hoc).
+# Trigger: seed/run-ip-names.txt on staging-platform or production.
+name: Expand IP names dictionary
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [staging-platform, production]
+    paths: [seed/run-ip-names.txt]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: expand-ip-names-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: See if this change asked for an IP-names expand
+        id: trigger
+        run: |
+          value=$(tr -d '[:space:]' < seed/run-ip-names.txt)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$value" != "idle" ]; then
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+            echo "Trigger value: $value"
+          else
+            echo "run=no" >> "$GITHUB_OUTPUT"
+            echo "Trigger file is idle. No IP-names expand ran."
+          fi
+          if [ "${{ github.ref_name }}" = "production" ]; then
+            echo "env=prod" >> "$GITHUB_OUTPUT"
+          else
+            echo "env=staging" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.trigger.outputs.run == 'yes'
+        with:
+          node-version: 22
+
+      - name: Authenticate to Google Cloud (staging)
+        if: steps.trigger.outputs.run == 'yes' && steps.trigger.outputs.env == 'staging'
+        id: auth_staging
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/datastore
+
+      - name: Authenticate to Google Cloud (production)
+        if: steps.trigger.outputs.run == 'yes' && steps.trigger.outputs.env == 'prod'
+        id: auth_prod
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_PROD_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_PROD_DEPLOY_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/datastore
+
+      - name: Install function deps
+        if: steps.trigger.outputs.run == 'yes'
+        working-directory: backend/functions
+        run: npm ci
+
+      - name: Apply IP names on staging
+        if: steps.trigger.outputs.run == 'yes' && steps.trigger.outputs.env == 'staging'
+        working-directory: backend/functions
+        env:
+          SEED_TOKEN: ${{ steps.auth_staging.outputs.access_token }}
+        run: >
+          node scripts/apply-ip-names.js
+          --apply
+          --force-large
+          --out ../../seed/ip-names-apply-report.json
+
+      - name: Apply IP names on production
+        if: steps.trigger.outputs.run == 'yes' && steps.trigger.outputs.env == 'prod'
+        working-directory: backend/functions
+        env:
+          SEED_TOKEN: ${{ steps.auth_prod.outputs.access_token }}
+        run: >
+          node scripts/apply-ip-names.js
+          --project kagedaily
+          --i-understand-production
+          --apply
+          --force-large
+          --out ../../seed/ip-names-apply-report.json
