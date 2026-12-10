@@ -33,6 +33,19 @@ test('all eighteen president pack images exist', () => {
   });
 });
 
+test('presidents-v1 supplies pack and subject fun facts for end popup', () => {
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname, 'puzzles.json'), 'utf8'));
+  puzzles.setStore(data);
+  const pack = puzzles.getPackById('presidents-v1');
+  assert.ok(pack.funFact && pack.funFact.length > 40);
+  assert.match(pack.funFact, /Trump/i);
+  assert.match(pack.funFact, /Obama/i);
+  assert.match(pack.funFact, /Roosevelt|teddy bear/i);
+  pack.subjects.forEach((s) => {
+    assert.ok(s.funFact && s.funFact.length > 10, s.id + ' funFact');
+  });
+});
+
 test('obama and roosevelt judgment A orders are niche → popular', () => {
   const data = JSON.parse(fs.readFileSync(path.join(__dirname, 'puzzles.json'), 'utf8'));
   puzzles.setStore(data);

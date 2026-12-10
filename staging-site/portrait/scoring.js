@@ -15,6 +15,9 @@
   // and also reduces the solve ceiling below.
   var GIVE_UP_GUESS_PENALTY = CARDS_PER_SET;
   var MISSING_PERSON_PENALTY = 500;
+  // After all 6 cards in a set are open, at most this many further person guesses
+  // before the round is force-closed and the next set begins.
+  var POST_REVEAL_MAX_GUESSES = 3;
 
   // Backward-compatible alias used by older single-subject UI bits.
   var IMAGE_COUNT = CARDS_PER_SET;
@@ -90,6 +93,7 @@
     MIN_SCORE: MIN_SCORE,
     GIVE_UP_GUESS_PENALTY: GIVE_UP_GUESS_PENALTY,
     MISSING_PERSON_PENALTY: MISSING_PERSON_PENALTY,
+    POST_REVEAL_MAX_GUESSES: POST_REVEAL_MAX_GUESSES,
     IMAGE_COUNT: IMAGE_COUNT,
     totalScore: totalScore,
     potentialScore: potentialScore,

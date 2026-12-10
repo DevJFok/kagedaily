@@ -307,14 +307,42 @@ body.has-site-chrome > .site-auth-error { flex: 0 0 auto; width: 100%; }
   font-size: 0.78rem;
   color: var(--muted);
 }
+.fun-fact {
+  margin: 0 0 12px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--accent);
+  background: rgba(0, 0, 0, 0.22);
+  color: var(--ink);
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+.fun-fact-subjects {
+  margin: 0 0 18px;
+  padding: 0 0 0 1.1em;
+  color: var(--muted);
+  line-height: 1.4;
+  font-size: 0.92rem;
+}
+.fun-fact-subjects li { margin: 0 0 8px; }
+.fun-fact-subjects li:last-child { margin-bottom: 0; }
+.result-score-block {
+  margin: 0 0 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
 .final {
-  font-size: clamp(2.2rem, 10vw, 2.8rem);
+  font-size: clamp(1.6rem, 7vw, 2.1rem);
   font-weight: 800;
   color: var(--good);
   line-height: 1;
   margin: 4px 0 6px;
 }
-.label { color: var(--muted); margin-bottom: 12px; }
+.label { color: var(--muted); margin-bottom: 4px; font-size: 0.85rem; }
+.result-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
 .reveal-note {
   margin: 8px 0 16px;
   padding: 12px 14px;
