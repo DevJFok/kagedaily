@@ -177,10 +177,54 @@ body.keyboard-open .category {
   min-height: 1.1rem; text-align: center; color: var(--bad);
   font-weight: 700; margin: 2px 0 4px; flex: 0 0 auto; font-size: 0.9rem;
 }
-.dock { flex: 0 0 auto; }
+.dock { flex: 0 0 auto; position: relative; }
 .entry {
   display: flex; border: 2px solid var(--accent); border-radius: 999px; overflow: hidden; background: #f7efe0;
 }
+
+/* Live word-length badge directly under the input bar. */
+.len-counter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 6px 0 0;
+  min-height: 1.6rem;
+  pointer-events: none;
+}
+.len-counter[hidden] { display: none !important; }
+.len-counter-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  background: rgba(0, 0, 0, 0.28);
+  color: var(--accent);
+  transition: color 0.12s ease, background-color 0.12s ease, transform 0.12s ease;
+}
+.len-counter.is-open .len-counter-num { color: var(--accent); }
+.len-counter.is-taken .len-counter-num { color: var(--bad); }
+.len-counter.is-miss .len-counter-num { color: var(--muted); }
+.len-counter.is-success .len-counter-num {
+  color: var(--good);
+  background: rgba(111, 191, 139, 0.22);
+  animation: len-counter-pop 0.5s ease;
+}
+@keyframes len-counter-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.28); }
+  70% { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .len-counter.is-success .len-counter-num { animation: none; }
+}
+body.keyboard-open .len-counter { margin: 4px 0 0; }
 .entry input {
   flex: 1; min-width: 0; border: 0; padding: 12px 16px; font: inherit; font-size: 17px;
   background: transparent; color: #16352c; outline: none;
