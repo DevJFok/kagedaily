@@ -28,3 +28,12 @@ Requires `--i-understand-production` in scripts / workflow. Default game flow re
 | `run 1` (or any non-idle) | Apply high-confidence DICT_STR placements into **existing** categories via corpora/ISO lists (`apply-dict-str-high.js`). On `staging-platform` → staging Firestore; on `production` → prod Firestore (WIF). |
 
 Low-confidence leftovers stay in the proposal doc for review after KH-8.
+
+## IP names trigger `run-ip-names.txt`
+
+| Value | Behavior |
+|---|---|
+| `idle` | No-op |
+| `run 1` (or any non-idle) | Create six entertainment child categories + curated IP name words from `seed/ip-names-batch.json` (`apply-ip-names.js`). On `staging-platform` → staging Firestore; on `production` → prod Firestore (WIF, ad hoc only). |
+
+Skips tokens already approved/banned. Does not bulk low-confidence DICT_STR leftovers.
