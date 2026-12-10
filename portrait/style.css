@@ -79,23 +79,6 @@ body.has-site-chrome > .site-auth-error { flex: 0 0 auto; width: 100%; }
   line-height: 1.35;
 }
 .mode-actions { display: grid; gap: 10px; margin-top: auto; }
-.bond-experiment {
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
-}
-.bond-experiment-note {
-  margin: 0 0 10px;
-  color: var(--muted);
-  font-size: 0.88rem;
-  line-height: 1.35;
-}
-.bond-experiment-note code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.85em;
-  color: var(--accent);
-}
-.bond-experiment .mode-actions { margin-top: 0; }
 .btn {
   width: 100%;
   border: 2px solid var(--accent);
@@ -139,6 +122,30 @@ body.has-site-chrome > .site-auth-error { flex: 0 0 auto; width: 100%; }
   grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: 8px;
   margin-bottom: 4px;
+}
+.gallery.gallery-18 {
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  min-height: 280px;
+}
+.gallery-cell.set-done {
+  border-color: rgba(111, 191, 139, 0.55);
+}
+.gallery-cell.set-future {
+  opacity: 0.55;
+}
+.guess-stack {
+  display: grid;
+  gap: 8px;
+}
+.entry.theme-entry {
+  border-color: rgba(212, 160, 74, 0.55);
+}
+.entry.theme-entry button {
+  background: transparent;
+  color: var(--accent-ink);
+  background: #e8d4a8;
 }
 .gallery-cell {
   position: relative;
@@ -364,4 +371,5 @@ body.has-site-chrome > .site-auth-error { flex: 0 0 auto; width: 100%; }
 @media (min-width: 640px) {
   .wrap { padding-top: 16px; }
   .gallery { min-height: 360px; gap: 10px; }
+  .gallery.gallery-18 { min-height: 420px; gap: 8px; }
 }

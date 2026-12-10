@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leaderboard · Kage Daily</title>
+<meta name="description" content="Today’s Kage Daily leaderboard across Entendre and Staircase.">
+<link rel="stylesheet" href="assets/site-chrome.css">
+<style>
+  :root {
+    --bg: #2b0a16;
+    --panel: #3a1222;
+    --accent: #ff3654;
+    --accent-text: #ff9f1c;
+    --done: #3ddc97;
+    --cream: #f8ecd8;
+    --plum: #2b0a16;
+    --muted: #d0aab5;
+    --line: #5a2236;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: #0b1430 url("assets/home-bg.svg") center top / cover no-repeat fixed; color: var(--cream); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 8px 16px 32px; }
+  .board { margin: 0; padding: 14px; border-radius: 12px; background: var(--panel); border: 0.5px solid var(--line); }
+  .board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+  .board-head h1 { font-size: 18px; font-weight: 500; margin: 0; }
+  .board-note { font-size: 13px; color: var(--muted); margin: 0; }
+  .board-tabs { display: flex; gap: 6px; margin: 0 0 12px; flex-wrap: wrap; }
+  .board-tab { min-height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
+  .board-tab[aria-selected="true"] { border-color: var(--accent-text); color: var(--cream); }
+  .board-tab:hover, .board-tab:focus-visible { border-color: var(--cream); color: var(--cream); outline: none; }
+  .board-handle { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+  .board-handle[hidden] { display: none !important; }
+  .board-handle label { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .board-handle input { min-height: 32px; min-width: 10ch; max-width: 16ch; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--cream); font: inherit; font-size: 13px; }
+  .board-handle button { min-height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--muted); background: transparent; color: var(--cream); font: inherit; font-size: 13px; cursor: pointer; }
+  .board-handle button:hover, .board-handle button:focus-visible { border-color: var(--cream); outline: none; }
+  .board-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .board-table th { font-weight: 500; color: var(--muted); text-align: right; padding: 0 0 8px; border-bottom: 0.5px solid var(--line); }
+  .board-table th:first-child, .board-table th:nth-child(2) { text-align: left; }
+  .board-table td { padding: 8px 0; border-bottom: 0.5px solid var(--line); text-align: right; color: var(--cream); }
+  .board-table td:first-child, .board-table td:nth-child(2) { text-align: left; }
+  .board-table tr:last-child td { border-bottom: 0; }
+  .board-rank { color: var(--accent-text); width: 2ch; }
+  .board-empty { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .board-frame { display: flex; flex-direction: column; max-height: min(70vh, 520px); border: 0.5px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg); }
+  .board-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .board-scroll .board-table { margin: 0; }
+  .board-scroll .board-table thead th { position: sticky; top: 0; background: var(--bg); z-index: 1; padding-top: 8px; padding-left: 10px; padding-right: 10px; }
+  .board-scroll .board-table td { padding-left: 10px; padding-right: 10px; }
+  .board-you { flex: 0 0 auto; border-top: 1px solid var(--accent-text); background: var(--panel); }
+  .board-you .board-table { margin: 0; }
+  .board-you .board-table td { padding: 10px; border-bottom: 0; font-weight: 500; }
+  .board-you .board-you-label { color: var(--accent-text); font-size: 12px; font-weight: 500; }
+  .board-you-empty td { color: var(--muted); font-weight: 400; text-align: left; }
+  .foot { margin-top: 32px; font-size: 13px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
+  .foot a:hover, .foot a:focus-visible { color: var(--cream); }
+
+  @media (min-width: 640px) {
+    .wrap { padding: 12px 24px 40px; }
+    .board { padding: 18px 20px; }
+    .board-head h1 { font-size: 22px; }
+    .board-table { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+<div style="background:#b00020;color:#fff;text-align:center;font:600 13px system-ui;padding:6px">STAGING: not the live site. Test data only.</div>
+<div class="wrap">
+  <header class="site-chrome" data-chrome>
+    <div class="site-chrome-left">
+      <button type="button" class="site-menu-btn" id="site-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-menu" id="site-menu" hidden aria-label="Site">
+        <a href="index.html">Home</a>
+        <a href="leaderboard.html" aria-current="page">Leaderboard</a>
+      </nav>
+    </div>
+    <a class="site-chrome-brand" href="index.html">Kage Daily</a>
+    <div class="site-chrome-right">
+      <span class="site-auth-status" id="auth-status" hidden></span>
+      <button type="button" class="site-auth-btn" id="auth-btn" hidden>Sign in with Google</button>
+    </div>
+  </header>
+  <p class="site-auth-error" id="auth-error" role="status" hidden></p>
+
+  <main>
+    <section class="board" aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Today’s leaderboard</h1>
+        <p class="board-note" id="board-note">Equal-weight Overall · NY day</p>
+      </div>
+      <div class="board-tabs" role="tablist" aria-label="Leaderboard views">
+        <button type="button" class="board-tab" role="tab" id="tab-overall" data-view="overall" aria-selected="true">Overall</button>
+        <button type="button" class="board-tab" role="tab" id="tab-entendre" data-view="entendre" aria-selected="false">Entendre</button>
+        <button type="button" class="board-tab" role="tab" id="tab-staircase" data-view="staircase" aria-selected="false">Staircase</button>
+      </div>
+      <div class="board-handle" id="handle-row" hidden>
+        <label>Leaderboard name
+          <input id="handle-input" maxlength="16" autocomplete="nickname" spellcheck="false" placeholder="YourHandle">
+        </label>
+        <button type="button" id="handle-save">Save name</button>
+        <span id="handle-status" role="status"></span>
+      </div>
+      <div id="board-body">
+        <p class="board-empty" id="board-empty">Loading today’s scores…</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a href="about.html">About</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="mailto:hello@kagedaily.com">Contact</a>
+  </footer>
+</div>
+<script src="entendre/firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="entendre/account.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
+<script src="entendre/appcheck.js"></script>
+<script src="assets/site-chrome.js"></script>
+<script>
+  (function () {
+    var TZ = 'America/New_York';
+    var acct = window.EntendreAccount;
+    var boardView = 'overall';
+
+    function nyDateString(d) {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+    }
+
+    function signedIn() { return !!(acct && acct.current()); }
+
+    function fmtScore(v) {
+      return typeof v === 'number' ? String(v) : '—';
+    }
+
+    function th(label) {
+      var el = document.createElement('th');
+      el.scope = 'col';
+      el.textContent = label;
+      return el;
+    }
+
+    function td(text, className) {
+      var el = document.createElement('td');
+      if (className) el.className = className;
+      el.textContent = text;
+      return el;
+    }
+
+    function setBoardTabs() {
+      document.querySelectorAll('.board-tab').forEach(function (btn) {
+        btn.setAttribute('aria-selected', btn.getAttribute('data-view') === boardView ? 'true' : 'false');
+      });
+    }
+
+    function boardColumns(view) {
+      return view === 'overall'
+        ? ['#', 'Player', 'Ent', 'Str', 'Overall']
+        : ['#', 'Player', 'Score'];
+    }
+
+    function fillScoreCells(row, e, view) {
+      if (view === 'overall') {
+        row.appendChild(td(fmtScore(e.entendre)));
+        row.appendChild(td(fmtScore(e.staircase)));
+        row.appendChild(td(fmtScore(e.overall)));
+      } else {
+        row.appendChild(td(fmtScore(typeof e.score === 'number' ? e.score : e[view])));
+      }
+    }
+
+    function buildBoardTable(view, entries, opts) {
+      opts = opts || {};
+      var table = document.createElement('table');
+      table.className = 'board-table';
+      if (opts.withHead) {
+        var head = document.createElement('thead');
+        var headRow = document.createElement('tr');
+        boardColumns(view).forEach(function (label) { headRow.appendChild(th(label)); });
+        head.appendChild(headRow);
+        table.appendChild(head);
+      }
+      var tbody = document.createElement('tbody');
+      if (opts.emptyMessage) {
+        var emptyRow = document.createElement('tr');
+        emptyRow.className = 'board-you-empty';
+        var emptyCell = document.createElement('td');
+        emptyCell.colSpan = boardColumns(view).length;
+        emptyCell.textContent = opts.emptyMessage;
+        emptyRow.appendChild(emptyCell);
+        tbody.appendChild(emptyRow);
+      } else {
+        (entries || []).forEach(function (e) {
+          var row = document.createElement('tr');
+          if (opts.you) row.className = 'board-you-row';
+          row.appendChild(td(e.rank != null ? String(e.rank) : '—', 'board-rank'));
+          var nameCell = td(e.name || 'Player');
+          if (opts.you) {
+            var you = document.createElement('span');
+            you.className = 'board-you-label';
+            you.textContent = ' · you';
+            nameCell.appendChild(you);
+          }
+          row.appendChild(nameCell);
+          fillScoreCells(row, e, view);
+          tbody.appendChild(row);
+        });
+      }
+      table.appendChild(tbody);
+      return table;
+    }
+
+    function renderLeaderboard(payload) {
+      var body = document.getElementById('board-body');
+      var note = document.getElementById('board-note');
+      var view = (payload && payload.view) || boardView;
+      var entries = payload && Array.isArray(payload.entries) ? payload.entries : [];
+      var me = payload && payload.me ? payload.me : null;
+      var dateLabel = payload && payload.date ? payload.date + ' (NY)' : 'today (NY)';
+      if (view === 'entendre') note.textContent = 'Entendre only · ' + dateLabel;
+      else if (view === 'staircase') note.textContent = 'Staircase only · ' + dateLabel;
+      else note.textContent = 'Equal-weight Overall · ' + dateLabel;
+      body.textContent = '';
+
+      var frame = document.createElement('div');
+      frame.className = 'board-frame';
+
+      var scroll = document.createElement('div');
+      scroll.className = 'board-scroll';
+      if (!entries.length) {
+        var empty = document.createElement('p');
+        empty.className = 'board-empty';
+        empty.style.padding = '10px';
+        empty.textContent = 'No scores yet today. Finish a daily game to appear here (anonymous players get a random name).';
+        scroll.appendChild(empty);
+      } else {
+        scroll.appendChild(buildBoardTable(view, entries, { withHead: true }));
+      }
+      frame.appendChild(scroll);
+
+      var youWrap = document.createElement('div');
+      youWrap.className = 'board-you';
+      youWrap.setAttribute('aria-label', 'Your rank');
+      if (me) {
+        youWrap.appendChild(buildBoardTable(view, [me], { you: true }));
+      } else {
+        youWrap.appendChild(buildBoardTable(view, [], {
+          emptyMessage: 'Your rank shows here after you finish today’s game.',
+        }));
+      }
+      frame.appendChild(youWrap);
+      body.appendChild(frame);
+    }
+
+    function loadLeaderboard() {
+      var today = nyDateString(new Date());
+      var url = '/api/leaderboard?date=' + encodeURIComponent(today)
+        + '&view=' + encodeURIComponent(boardView) + '&limit=20';
+      if (!window.fetch) {
+        renderLeaderboard({ date: today, view: boardView, entries: [], me: null });
+        return;
+      }
+
+      var sessionReady = Promise.resolve(null);
+      try {
+        if (acct && acct.ensurePlayer) sessionReady = acct.ensurePlayer().catch(function () { return acct.session ? acct.session() : null; });
+        else if (acct && acct.session) sessionReady = Promise.resolve(acct.session());
+      } catch (e) { sessionReady = Promise.resolve(null); }
+
+      sessionReady.then(function (user) {
+        var headers = {};
+        var tokenReady = (user && user.getIdToken) ? user.getIdToken().catch(function () { return ''; }) : Promise.resolve('');
+        return tokenReady.then(function (token) {
+          if (token) headers.Authorization = 'Bearer ' + token;
+          return window.fetch(url, { headers: headers });
+        });
+      }).then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j && j.ok) renderLeaderboard(j);
+          else renderLeaderboard({ date: today, view: boardView, entries: [], me: null });
+        }, function () {
+          var body = document.getElementById('board-body');
+          body.textContent = '';
+          var err = document.createElement('p');
+          err.className = 'board-empty';
+          err.textContent = 'Couldn’t load the leaderboard right now.';
+          body.appendChild(err);
+        });
+    }
+
+    function renderHandleRow() {
+      var row = document.getElementById('handle-row');
+      var input = document.getElementById('handle-input');
+      var status = document.getElementById('handle-status');
+      if (!signedIn() || !acct) {
+        row.hidden = true;
+        return;
+      }
+      row.hidden = false;
+      status.textContent = '';
+      if (acct.loadHandle) {
+        acct.loadHandle().then(function (h) { if (h) input.value = h; });
+      } else if (acct.localHandle) {
+        input.value = acct.localHandle();
+      }
+    }
+
+    function refresh() {
+      renderHandleRow();
+      loadLeaderboard();
+    }
+
+    document.querySelectorAll('.board-tab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        boardView = btn.getAttribute('data-view') || 'overall';
+        setBoardTabs();
+        loadLeaderboard();
+      });
+    });
+
+    document.getElementById('handle-save').addEventListener('click', function () {
+      var input = document.getElementById('handle-input');
+      var status = document.getElementById('handle-status');
+      status.textContent = 'Saving…';
+      if (!(acct && acct.saveHandle)) { status.textContent = 'Couldn’t save.'; return; }
+      acct.saveHandle(input.value).then(function (h) {
+        input.value = h;
+        status.textContent = 'Saved.';
+        loadLeaderboard();
+      }, function () {
+        status.textContent = 'Use 3–16 letters/numbers (start with a letter).';
+      });
+    });
+
+    if (window.SiteChrome) window.SiteChrome.init({ onAuthChange: refresh });
+    renderHandleRow();
+    setBoardTabs();
+    loadLeaderboard();
+  })();
+</script>
+</body>
+</html>

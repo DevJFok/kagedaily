@@ -1,80 +1,76 @@
-/* Portrait puzzle store. Loads portrait/puzzles.json (or embedded fallback) and
- * exposes subject lookup + guess matching as global PortraitPuzzles. */
+/* Portrait puzzle store. Loads portrait/puzzles.json (or embedded fallback).
+ * Daily content is a theme pack: 3 subjects × 6 associated item/location cards. */
 (function (root) {
   'use strict';
 
   var FALLBACK = {
-    subjects: [
+    packs: [
       {
-        id: 'monkey-king',
-        name: 'Monkey King',
-        aliases: [
-          'sun wukong', '孫悟空', '孙悟空', 'the monkey king', 'wukong',
-          '孫行者', '孙行者', '齊天大聖', '齐天大圣', 'mei hou wang', '美猴王',
-          'son goku', 'journey to the west monkey'
-        ],
-        reveal: 'Sun Wukong (孫悟空), the Monkey King — six depictions climbing from niche to widely known: opera face album, Ming woodblock, ukiyo-e, temple mural, sculpture, and the Havoc in Heaven film poster.',
-        images: [
+        id: 'presidents-v1',
+        theme: {
+          name: 'President',
+          aliases: [
+            'presidents', 'us president', 'u.s. president', 'american president',
+            'the president', 'potus', 'us presidents', 'american presidents'
+          ]
+        },
+        reveal: 'Theme: President. Three subjects, easiest first: Donald Trump → Barack Obama → Theodore Roosevelt.',
+        subjects: [
           {
-            src: 'images/monkey-king-1.jpg',
-            medium: 'Opera face painting',
-            mediumAnswers: [
-              'opera face painting', 'opera face', 'face painting', 'opera makeup',
-              'makeup chart', 'face chart', 'jingju face', 'peking opera face',
-              'beijing opera face', 'opera album'
+            id: 'donald-trump',
+            name: 'Donald Trump',
+            aliases: ['trump', 'donald j trump', 'donald j. trump', 'president trump', 'djt'],
+            reveal: 'Donald Trump — golf → Trump Tower → White House → Mar-a-Lago → border wall → MAGA hat.',
+            images: [
+              { src: 'images/trump-items/trump-golf.jpg', label: 'Trump National Golf Club' },
+              { src: 'images/trump-items/trump-tower.jpg', label: 'Trump Tower' },
+              { src: 'images/trump-items/trump-white-house.jpg', label: 'White House' },
+              { src: 'images/trump-items/trump-mar-a-lago.jpg', label: 'Mar-a-Lago' },
+              { src: 'images/trump-items/trump-border-wall.jpg', label: 'Border wall' },
+              { src: 'images/trump-items/trump-maga-hat.jpg', label: 'MAGA hat' }
             ]
           },
           {
-            src: 'images/monkey-king-2.jpg',
-            medium: 'Woodblock print',
-            mediumAnswers: [
-              'woodblock', 'woodblock print', 'wood block', 'wood cut', 'woodcut',
-              'woodcut print', 'ming woodblock', 'print', 'block print', 'comic print'
+            id: 'barack-obama',
+            name: 'Barack Obama',
+            aliases: ['obama', 'barack hussein obama', 'president obama', 'barack h obama'],
+            reveal: 'Barack Obama — UChicago Law → Harvard Law → basketball → Chicago → Nobel Peace Prize → campaign merch.',
+            images: [
+              { src: 'images/obama-items/obama-uchicago-law.jpg', label: 'UChicago Law' },
+              { src: 'images/obama-items/obama-harvard-law.jpg', label: 'Harvard Law' },
+              { src: 'images/obama-items/obama-basketball.jpg', label: 'Basketball' },
+              { src: 'images/obama-items/obama-chicago.jpg', label: 'Chicago' },
+              { src: 'images/obama-items/obama-nobel.jpg', label: 'Nobel Peace Prize' },
+              { src: 'images/obama-items/obama-campaign.jpg', label: 'Campaign merch' }
             ]
           },
           {
-            src: 'images/monkey-king-3.jpg',
-            medium: 'Ukiyo-e print',
-            mediumAnswers: [
-              'ukiyo-e', 'ukiyo e', 'ukiyoe', 'ukiyo-e print', 'japanese woodblock',
-              'japanese print', 'yoshitoshi', 'color woodcut'
-            ]
-          },
-          {
-            src: 'images/monkey-king-4.jpg',
-            medium: 'Temple mural',
-            mediumAnswers: [
-              'temple mural', 'mural', 'wall painting', 'fresco', 'corridor mural',
-              'long corridor', 'painted mural', 'architecture mural'
-            ]
-          },
-          {
-            src: 'images/monkey-king-5.jpg',
-            medium: 'Sculpture',
-            mediumAnswers: [
-              'sculpture', 'statue', 'bronze sculpture', 'bronze statue',
-              'statue photo', 'figurine', '3d sculpture'
-            ]
-          },
-          {
-            src: 'images/monkey-king-6.jpg',
-            medium: 'Film poster',
-            mediumAnswers: [
-              'film poster', 'movie poster', 'poster', 'animation poster',
-              'animated film poster', 'havoc in heaven poster', 'cinema poster',
-              'movie still', 'film still'
+            id: 'theodore-roosevelt',
+            name: 'Theodore Roosevelt',
+            aliases: [
+              'teddy roosevelt', 'teddy', 't roosevelt', 't. roosevelt', 'tr',
+              'president roosevelt', 'theo roosevelt', 'colonel roosevelt'
+            ],
+            reveal: 'Theodore Roosevelt — Panama Canal → NPS → Rough Riders → Bull Moose → pince-nez → teddy bear.',
+            images: [
+              { src: 'images/roosevelt-items/roosevelt-panama.jpg', label: 'Panama Canal' },
+              { src: 'images/roosevelt-items/roosevelt-nps.jpg', label: 'National Park Service' },
+              { src: 'images/roosevelt-items/roosevelt-rough-riders.jpg', label: 'Rough Riders' },
+              { src: 'images/roosevelt-items/roosevelt-bull-moose.jpg', label: 'Bull Moose' },
+              { src: 'images/roosevelt-items/roosevelt-pince-nez.jpg', label: 'Pince-nez' },
+              { src: 'images/roosevelt-items/roosevelt-teddy-bear.jpg', label: 'Teddy bear' }
             ]
           }
         ]
       }
     ],
-    schedule: { '2026-12-09': 'monkey-king' }
+    schedule: { '2026-12-09': 'presidents-v1' }
   };
 
   var store = FALLBACK;
-  var byId = Object.create(null);
+  var packById = Object.create(null);
+  var subjectById = Object.create(null);
 
-  // Normalize for matching: case-fold Latin, strip diacritics, keep CJK / letters / digits.
   function norm(s) {
     return String(s || '')
       .toLowerCase()
@@ -87,15 +83,12 @@
 
   function normalizeImageEntry(entry) {
     if (typeof entry === 'string') {
-      return { src: entry, medium: '', mediumAnswers: [] };
+      return { src: entry, label: '' };
     }
     if (!entry || typeof entry !== 'object' || !entry.src) return null;
     return {
       src: String(entry.src),
-      medium: String(entry.medium || ''),
-      mediumAnswers: Array.isArray(entry.mediumAnswers)
-        ? entry.mediumAnswers.map(function (a) { return String(a); })
-        : []
+      label: String(entry.label || entry.medium || '')
     };
   }
 
@@ -108,39 +101,68 @@
       if (!img) return null;
       images.push(img);
     }
-    var out = {
+    return {
       id: s.id,
       name: s.name,
       aliases: Array.isArray(s.aliases) ? s.aliases.slice() : [],
       reveal: s.reveal || '',
       images: images
     };
-    if (s.ladderPack) out.ladderPack = String(s.ladderPack);
-    if (s.ladderMethod) out.ladderMethod = String(s.ladderMethod);
-    return out;
   }
 
-  function indexSubjects(subjects) {
-    byId = Object.create(null);
-    (subjects || []).forEach(function (s) {
-      if (s && s.id) byId[s.id] = s;
+  function normalizeTheme(theme) {
+    if (!theme || !theme.name) return null;
+    return {
+      name: String(theme.name),
+      aliases: Array.isArray(theme.aliases) ? theme.aliases.map(String) : []
+    };
+  }
+
+  function normalizePack(raw) {
+    if (!raw || !raw.id) return null;
+    var theme = normalizeTheme(raw.theme);
+    if (!theme) return null;
+    if (!Array.isArray(raw.subjects) || raw.subjects.length !== 3) return null;
+    var subjects = [];
+    for (var i = 0; i < raw.subjects.length; i++) {
+      var s = normalizeSubject(raw.subjects[i]);
+      if (!s) return null;
+      subjects.push(s);
+    }
+    return {
+      id: String(raw.id),
+      theme: theme,
+      reveal: raw.reveal || '',
+      subjects: subjects
+    };
+  }
+
+  function indexStore(packs) {
+    packById = Object.create(null);
+    subjectById = Object.create(null);
+    (packs || []).forEach(function (pack) {
+      if (!pack || !pack.id) return;
+      packById[pack.id] = pack;
+      (pack.subjects || []).forEach(function (s) {
+        if (s && s.id) subjectById[s.id] = s;
+      });
     });
   }
 
   function setStore(data) {
-    var subjects = [];
-    (data && data.subjects || []).forEach(function (raw) {
-      var s = normalizeSubject(raw);
-      if (s) subjects.push(s);
+    var packs = [];
+    (data && data.packs || []).forEach(function (raw) {
+      var p = normalizePack(raw);
+      if (p) packs.push(p);
     });
-    if (!subjects.length) {
-      subjects = FALLBACK.subjects.map(function (s) { return normalizeSubject(s); }).filter(Boolean);
+    if (!packs.length) {
+      packs = FALLBACK.packs.map(normalizePack).filter(Boolean);
     }
     store = {
-      subjects: subjects,
+      packs: packs,
       schedule: (data && data.schedule && typeof data.schedule === 'object') ? data.schedule : {}
     };
-    indexSubjects(store.subjects);
+    indexStore(store.packs);
     return store;
   }
 
@@ -158,22 +180,27 @@
       .catch(function () { return setStore(FALLBACK); });
   }
 
-  function subjects() { return store.subjects.slice(); }
+  function packs() { return store.packs.slice(); }
 
-  function subjectNames() {
-    return store.subjects.map(function (s) { return s.name; });
-  }
+  function getPackById(id) { return packById[id] || null; }
 
-  function getById(id) { return byId[id] || null; }
+  function getById(id) { return subjectById[id] || getPackById(id); }
 
   function schedule() { return store.schedule || {}; }
+
+  function subjects() {
+    var out = [];
+    store.packs.forEach(function (p) {
+      (p.subjects || []).forEach(function (s) { out.push(s); });
+    });
+    return out;
+  }
 
   function imageAt(subject, index1) {
     if (!subject || !Array.isArray(subject.images)) return null;
     return subject.images[index1 - 1] || null;
   }
 
-  // Exact match against name or aliases (normalized). Free-text only — no autocomplete.
   function matchGuess(subject, guess) {
     if (!subject) return false;
     var g = norm(guess);
@@ -186,15 +213,14 @@
     return false;
   }
 
-  // Match a free-text medium guess for one gallery card.
-  function matchMedium(imageEntry, guess) {
-    if (!imageEntry) return false;
+  function matchTheme(pack, guess) {
+    if (!pack || !pack.theme) return false;
     var g = norm(guess);
     if (!g) return false;
-    if (imageEntry.medium && g === norm(imageEntry.medium)) return true;
-    var answers = imageEntry.mediumAnswers || [];
-    for (var i = 0; i < answers.length; i++) {
-      if (g === norm(answers[i])) return true;
+    if (g === norm(pack.theme.name)) return true;
+    var aliases = pack.theme.aliases || [];
+    for (var i = 0; i < aliases.length; i++) {
+      if (g === norm(aliases[i])) return true;
     }
     return false;
   }
@@ -202,14 +228,16 @@
   var api = {
     load: load,
     setStore: setStore,
+    packs: packs,
     subjects: subjects,
-    subjectNames: subjectNames,
+    getPackById: getPackById,
     getById: getById,
     schedule: schedule,
     imageAt: imageAt,
     matchGuess: matchGuess,
-    matchMedium: matchMedium,
+    matchTheme: matchTheme,
     norm: norm,
+    normalizePack: normalizePack,
     FALLBACK: FALLBACK,
   };
   root.PortraitPuzzles = api;

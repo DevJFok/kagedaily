@@ -1,0 +1,158 @@
+{
+  "packs": [
+    {
+      "id": "presidents-v1",
+      "theme": {
+        "name": "President",
+        "aliases": [
+          "presidents",
+          "us president",
+          "u.s. president",
+          "american president",
+          "the president",
+          "potus",
+          "us presidents",
+          "american presidents",
+          "presidential"
+        ]
+      },
+      "reveal": "Theme: President. Three rounds, easiest subject first: Donald Trump \u2192 Barack Obama \u2192 Theodore Roosevelt (more niche). Within each round, cards climb niche \u2192 popular association.",
+      "subjects": [
+        {
+          "id": "donald-trump",
+          "name": "Donald Trump",
+          "aliases": [
+            "trump",
+            "donald j trump",
+            "donald j. trump",
+            "president trump",
+            "djt",
+            "the donald"
+          ],
+          "reveal": "Donald Trump \u2014 golf \u2192 Trump Tower \u2192 White House \u2192 Mar-a-Lago \u2192 border wall \u2192 MAGA hat (judgment A).",
+          "images": [
+            {
+              "src": "images/trump-items/trump-golf.jpg",
+              "label": "Trump National Golf Club"
+            },
+            {
+              "src": "images/trump-items/trump-tower.jpg",
+              "label": "Trump Tower"
+            },
+            {
+              "src": "images/trump-items/trump-white-house.jpg",
+              "label": "White House"
+            },
+            {
+              "src": "images/trump-items/trump-mar-a-lago.jpg",
+              "label": "Mar-a-Lago"
+            },
+            {
+              "src": "images/trump-items/trump-border-wall.jpg",
+              "label": "Border wall"
+            },
+            {
+              "src": "images/trump-items/trump-maga-hat.jpg",
+              "label": "MAGA hat"
+            }
+          ]
+        },
+        {
+          "id": "barack-obama",
+          "name": "Barack Obama",
+          "aliases": [
+            "obama",
+            "barack hussein obama",
+            "president obama",
+            "barack h obama",
+            "barack h. obama"
+          ],
+          "reveal": "Barack Obama \u2014 UChicago Law \u2192 Harvard Law \u2192 basketball \u2192 Chicago \u2192 Nobel Peace Prize \u2192 campaign merch (judgment A).",
+          "images": [
+            {
+              "src": "images/obama-items/obama-uchicago-law.jpg",
+              "label": "University of Chicago Law"
+            },
+            {
+              "src": "images/obama-items/obama-harvard-law.jpg",
+              "label": "Harvard Law School"
+            },
+            {
+              "src": "images/obama-items/obama-basketball.jpg",
+              "label": "Basketball"
+            },
+            {
+              "src": "images/obama-items/obama-chicago.jpg",
+              "label": "Chicago"
+            },
+            {
+              "src": "images/obama-items/obama-nobel.jpg",
+              "label": "Nobel Peace Prize"
+            },
+            {
+              "src": "images/obama-items/obama-campaign.jpg",
+              "label": "Campaign merchandise"
+            }
+          ]
+        },
+        {
+          "id": "theodore-roosevelt",
+          "name": "Theodore Roosevelt",
+          "aliases": [
+            "teddy roosevelt",
+            "teddy",
+            "t roosevelt",
+            "t. roosevelt",
+            "tr",
+            "president roosevelt",
+            "theo roosevelt",
+            "colonel roosevelt"
+          ],
+          "reveal": "Theodore Roosevelt \u2014 Panama Canal \u2192 National Park Service \u2192 Rough Riders \u2192 Bull Moose \u2192 pince-nez \u2192 teddy bear (judgment A).",
+          "images": [
+            {
+              "src": "images/roosevelt-items/roosevelt-panama.jpg",
+              "label": "Panama Canal"
+            },
+            {
+              "src": "images/roosevelt-items/roosevelt-nps.jpg",
+              "label": "National Park Service"
+            },
+            {
+              "src": "images/roosevelt-items/roosevelt-rough-riders.jpg",
+              "label": "Rough Riders"
+            },
+            {
+              "src": "images/roosevelt-items/roosevelt-bull-moose.jpg",
+              "label": "Bull Moose button"
+            },
+            {
+              "src": "images/roosevelt-items/roosevelt-pince-nez.jpg",
+              "label": "Pince-nez"
+            },
+            {
+              "src": "images/roosevelt-items/roosevelt-teddy-bear.jpg",
+              "label": "Teddy bear"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "schedule": {
+    "2026-12-09": "presidents-v1",
+    "2026-12-10": "presidents-v1",
+    "2026-12-11": "presidents-v1",
+    "2026-12-12": "presidents-v1",
+    "2026-12-13": "presidents-v1",
+    "2026-12-14": "presidents-v1",
+    "2026-12-15": "presidents-v1",
+    "2026-12-16": "presidents-v1",
+    "2026-12-17": "presidents-v1",
+    "2026-12-18": "presidents-v1",
+    "2026-12-19": "presidents-v1",
+    "2026-12-20": "presidents-v1",
+    "2026-12-21": "presidents-v1",
+    "2026-12-22": "presidents-v1"
+  }
+}

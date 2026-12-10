@@ -1,4 +1,4 @@
-/* Portrait daily subject. Day boundary is America/New_York (same as other Kage Daily games). */
+/* Portrait daily pack. Day boundary is America/New_York (same as other Kage Daily games). */
 (function (root) {
   'use strict';
 
@@ -18,37 +18,39 @@
     return Math.abs(h);
   }
 
-  function pickByHash(subjects, dateStr) {
-    var list = subjects || [];
+  function pickByHash(packs, dateStr) {
+    var list = packs || [];
     if (!list.length) return null;
     return list[hashDate(dateStr) % list.length];
   }
 
   // Admin/manual schedule wins when that day is set in puzzles.json schedule.
-  // Returns { subject, date, scheduled, missing }.
+  // Returns { pack, date, scheduled, missing }.
   function resolveDaily(puzzlesApi, dateStr) {
     var date = dateStr || gameDate(new Date());
-    var subjects = puzzlesApi && puzzlesApi.subjects ? puzzlesApi.subjects() : [];
+    var packs = puzzlesApi && puzzlesApi.packs ? puzzlesApi.packs() : [];
     var schedule = puzzlesApi && puzzlesApi.schedule ? puzzlesApi.schedule() : {};
     var scheduledId = schedule && schedule[date] ? String(schedule[date]) : '';
     if (scheduledId) {
-      var pinned = puzzlesApi.getById(scheduledId);
-      if (pinned) return { subject: pinned, date: date, scheduled: scheduledId, missing: false };
-      return { subject: null, date: date, scheduled: scheduledId, missing: true };
+      var pinned = puzzlesApi.getPackById
+        ? puzzlesApi.getPackById(scheduledId)
+        : null;
+      if (pinned) return { pack: pinned, date: date, scheduled: scheduledId, missing: false };
+      return { pack: null, date: date, scheduled: scheduledId, missing: true };
     }
     return {
-      subject: pickByHash(subjects, date),
+      pack: pickByHash(packs, date),
       date: date,
       scheduled: '',
       missing: false,
     };
   }
 
-  // Unlimited: random subject, optionally excluding today's daily id.
+  // Unlimited: random pack, optionally excluding today's daily id.
   function pickUnlimited(puzzlesApi, excludeId) {
-    var subjects = puzzlesApi && puzzlesApi.subjects ? puzzlesApi.subjects() : [];
-    var pool = subjects.filter(function (s) { return !excludeId || s.id !== excludeId; });
-    if (!pool.length) pool = subjects;
+    var packs = puzzlesApi && puzzlesApi.packs ? puzzlesApi.packs() : [];
+    var pool = packs.filter(function (p) { return !excludeId || p.id !== excludeId; });
+    if (!pool.length) pool = packs;
     if (!pool.length) return null;
     var i = Math.floor(Math.random() * pool.length);
     return pool[i];

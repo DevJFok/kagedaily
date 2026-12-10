@@ -6,18 +6,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Staircase · Kage Daily</title>
 <meta name="description" content="Climb a category by filling words of increasing length.">
+<link rel="stylesheet" href="../assets/site-chrome.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="has-site-chrome">
 <div style="background:#b00020;color:#fff;text-align:center;font:600 13px system-ui;padding:6px">STAGING: not the live site. Test data only.</div>
+<header class="site-chrome" data-chrome>
+  <div class="site-chrome-left">
+    <button type="button" class="site-menu-btn" id="site-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-menu" id="site-menu" hidden aria-label="Site">
+      <a href="../index.html">Home</a>
+      <a href="../leaderboard.html">Leaderboard</a>
+    </nav>
+  </div>
+  <a class="site-chrome-brand" href="../index.html">Kage Daily</a>
+  <div class="site-chrome-right">
+    <span class="site-auth-status" id="auth-status" hidden></span>
+    <button type="button" class="site-auth-btn" id="auth-btn" hidden>Sign in with Google</button>
+  </div>
+</header>
+<p class="site-auth-error" id="auth-error" role="status" hidden></p>
 <div class="wrap" id="app">
   <header class="top">
-    <a class="home" href="../" aria-label="Back to Kage Daily" title="Back to Kage Daily">
-      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
-        <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </a>
-    <div class="brand" aria-label="Kage Daily">Kage Daily</div>
     <div class="hud">
       <div class="timer" id="timer" aria-live="off">1:00</div>
       <div class="score" id="score" aria-label="Score">
@@ -77,9 +89,13 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="../entendre/account.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
+<script src="../assets/site-chrome.js"></script>
 <script src="../entendre/scoring.js"></script>
 <script src="daily.js"></script>
 <script src="scoring.js"></script>
 <script src="app.js"></script>
+<script>
+  if (window.SiteChrome) window.SiteChrome.init();
+</script>
 </body>
 </html>

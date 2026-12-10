@@ -1,0 +1,78 @@
+{
+  "topic": "Donald Trump",
+  "experiment": "KH-22 item/location association ranking A/B/C (judgment A preferred; revised after user feedback)",
+  "concept": "Subject is a character; each of six images is an item or location associated with that subject, ordered least→most associated.",
+  "revisionNotes": "2026-12-10: removed atlantic-city (too unconnected) and trump-force-one (redundant with White House). Replacements: golf (lifestyle brand) and border-wall (signature policy object). Keeper relative order per user: trump-tower → white-house → mar-a-lago → maga-hat. Trump Tower photo swapped for gold-lettering street view.",
+  "cards": {
+    "golf": {
+      "src": "images/trump-items/trump-golf.jpg",
+      "medium": "Golf course",
+      "mediumAnswers": [
+        "golf course", "golf", "golf club", "country club golf", "links",
+        "golf course fairway", "coastal golf course", "trump national"
+      ],
+      "label": "Trump National Golf Club (Los Angeles)"
+    },
+    "trump-tower": {
+      "src": "images/trump-items/trump-tower.jpg",
+      "medium": "Skyscraper",
+      "mediumAnswers": [
+        "skyscraper", "tower", "office tower", "high-rise", "skyscraper building",
+        "trump tower", "glass tower", "manhattan tower"
+      ],
+      "label": "Trump Tower (New York)"
+    },
+    "white-house": {
+      "src": "images/trump-items/trump-white-house.jpg",
+      "medium": "Residence",
+      "mediumAnswers": [
+        "residence", "presidential residence", "executive residence", "white house",
+        "government residence", "official residence", "mansion"
+      ],
+      "label": "White House (Washington, D.C.)"
+    },
+    "mar-a-lago": {
+      "src": "images/trump-items/trump-mar-a-lago.jpg",
+      "medium": "Club",
+      "mediumAnswers": [
+        "club", "private club", "country club", "resort club", "members club",
+        "mar-a-lago", "mar a lago", "florida club", "estate club"
+      ],
+      "label": "Mar-a-Lago (Palm Beach)"
+    },
+    "border-wall": {
+      "src": "images/trump-items/trump-border-wall.jpg",
+      "medium": "Barrier",
+      "mediumAnswers": [
+        "barrier", "wall", "border wall", "border barrier", "fence",
+        "border fence", "security barrier", "prototype wall", "the wall"
+      ],
+      "label": "Border wall prototypes (Otay Mesa)"
+    },
+    "maga-hat": {
+      "src": "images/trump-items/trump-maga-hat.jpg",
+      "medium": "Cap",
+      "mediumAnswers": [
+        "cap", "hat", "baseball cap", "red cap", "red hat", "campaign hat",
+        "maga hat", "make america great again hat", "campaign cap"
+      ],
+      "label": "Make America Great Again hat"
+    }
+  },
+  "orders": {
+    "A": {
+      "method": "Judgment call of association strength with Donald Trump (user-revised keepers + replacements)",
+      "order": ["golf", "trump-tower", "white-house", "mar-a-lago", "border-wall", "maga-hat"]
+    },
+    "B": {
+      "method": "Google Trends Trump-tethered search interest (US, today 5-y, ascending mean)",
+      "order": ["maga-hat", "border-wall", "mar-a-lago", "trump-tower", "golf", "white-house"],
+      "notes": "White House / golf / Tower inflate as news phrases; MAGA hat and border wall co-queries sit near the Trends floor — so B disagrees with judgment on the strongest items."
+    },
+    "C": {
+      "method": "Wikimedia Commons file pageviews (365d user views ending 2026-12-08, ascending)",
+      "order": ["border-wall", "golf", "white-house", "maga-hat", "trump-tower", "mar-a-lago"],
+      "notes": "Measures Commons attention on the chosen file, not association strength. Mar-a-Lago file is heavily trafficked; Otay Mesa prototype upload is near the floor."
+    }
+  }
+}
