@@ -194,28 +194,32 @@ body.keyboard-open .category {
   background: transparent; color: #16352c; outline: none;
 }
 
-/* Length sits in the cream field, flush to its right edge (left of Enter). Plain digit — no chrome strip. */
+/* Length sits in the cream field, flush against the Enter divide. Plain digit — no chrome strip. */
 .len-counter {
   flex: 0 0 auto;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   align-self: stretch;
-  padding: 0 10px 0 2px;
+  padding: 0 8px 0 2px;
+  margin: 0;
   background: #f7efe0;
   pointer-events: none;
 }
 .len-counter[hidden] { display: none !important; }
 .len-counter-num {
   display: inline-block;
-  min-width: 1.15em;
-  text-align: center;
-  font-size: 0.95rem;
-  font-weight: 800;
+  min-width: 1ch;
+  text-align: right;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1;
   color: var(--accent);
   background: transparent;
+  border: 0;
+  box-shadow: none;
   transition: color 0.12s ease, transform 0.12s ease;
 }
 .len-counter.is-open .len-counter-num { color: var(--accent); }
