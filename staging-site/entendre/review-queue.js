@@ -117,26 +117,43 @@
 
   // Records a finished round in Historical_Scores: date, the two categories, the score, the mode, and room_number
   // (00001 for daily, the 5-digit code for a private room, blank otherwise).
-  // uid is the signed-in Google account (blank for guests). request_id is made once per call; if this post is ever retried,
-  // the same id must be reused so the sheet skips the duplicate.
+  // Daily mode uses a Firebase uid (Google or anonymous) so the homepage leaderboard can include the score.
+  // request_id is made once per call; if this post is ever retried, the same id must be reused so duplicates are skipped.
   // gameId defaults to entendre. Pass 'staircase' for Staircase daily scores.
   root.postScore = function (date, a, b, score, mode, room, gameId) {
     var target = CONFIG.scoreEndpoint || CONFIG.endpoint;
     if (!target || !root.fetch) return;
-    var user = null;
-    try { user = root.EntendreAccount && root.EntendreAccount.current ? root.EntendreAccount.current() : null; } catch (e) { user = null; }
-    var uid = user ? user.uid : '';
-    var body = JSON.stringify({
-      action: 'score', game_id: gameId || 'entendre', date: date, category_a: a, category_b: b,
-      score: score, mode: mode, room_number: room || '', uid: uid, request_id: newRequestId(),
-    });
-    // Staging score API: a signed-in player sends their ID token; the server checks it. Production (Apps Script) is unchanged.
-    var tokenReady = (CONFIG.scoreEndpoint && user && user.getIdToken) ? user.getIdToken().catch(function () { return ''; }) : Promise.resolve('');
-    tokenReady.then(function (token) {
-      var headers = { 'Content-Type': 'text/plain;charset=utf-8' };
-      if (token) headers.Authorization = 'Bearer ' + token;
-      return root.fetch(target, { method: 'POST', headers: headers, body: body, keepalive: true });
-    }).catch(function () {});
+    var acct = root.EntendreAccount;
+    var requestId = newRequestId();
+    var isDaily = mode === 'daily';
+
+    function sendWithUser(user) {
+      var uid = user ? user.uid : '';
+      var handle = '';
+      try { handle = (acct && acct.localHandle) ? acct.localHandle() : ''; } catch (e) { handle = ''; }
+      var body = JSON.stringify({
+        action: 'score', game_id: gameId || 'entendre', date: date, category_a: a, category_b: b,
+        score: score, mode: mode, room_number: room || '', uid: uid, request_id: requestId,
+        display_name: handle,
+      });
+      var tokenReady = (CONFIG.scoreEndpoint && user && user.getIdToken)
+        ? user.getIdToken().catch(function () { return ''; })
+        : Promise.resolve('');
+      return tokenReady.then(function (token) {
+        var headers = { 'Content-Type': 'text/plain;charset=utf-8' };
+        if (token) headers.Authorization = 'Bearer ' + token;
+        return root.fetch(target, { method: 'POST', headers: headers, body: body, keepalive: true });
+      });
+    }
+
+    // Daily: ensure a Google or anonymous session so the score lands on the board.
+    // Other modes: keep prior behavior (Google uid if present, else guest round).
+    var ready = Promise.resolve(null);
+    try {
+      if (isDaily && acct && acct.ensurePlayer) ready = acct.ensurePlayer();
+      else if (acct && acct.current) ready = Promise.resolve(acct.current());
+    } catch (e) { ready = Promise.resolve(null); }
+    ready.then(sendWithUser, function () { return sendWithUser(null); }).catch(function () {});
   };
 
   function newRequestId() {

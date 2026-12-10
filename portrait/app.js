@@ -1,4 +1,4 @@
-/* Portrait daily play. Progress lives in localStorage for the prototype. */
+/* Portrait daily play — theme pack of 3 rounds × 6 cards, one set visible at a time. */
 (function (root) {
   'use strict';
 
@@ -8,17 +8,20 @@
   var STREAK_KEY = 'portrait_streak';
   var PROGRESS_KEY = 'portrait_progress';
   var SITE_URL = 'https://kagedaily.com/portrait/';
+  var SETS = root.PortraitScoring.SETS_PER_PACK;
+  var CARDS = root.PortraitScoring.CARDS_PER_SET;
 
   var $ = function (id) { return document.getElementById(id); };
   var state = {
-    mode: 'daily', // daily | unlimited
-    subject: null,
+    mode: 'daily',
+    pack: null,
     date: '',
-    shown: 1, // 1..6 count of gallery cells revealed (clear)
-    solved: false,
-    wrongGuesses: 0,
-    guessScore: 0,
-    mediumCorrect: 0,
+    setIndex: 0,
+    shownInSet: [1, 0, 0],
+    personSolved: [false, false, false],
+    personGivenUp: [false, false, false],
+    themeSolved: false,
+    totalGuesses: 0,
     finished: false,
   };
 
@@ -40,50 +43,129 @@
   }
 
   function showScreen(id) {
-    ['home', 'play', 'bonus', 'result'].forEach(function (name) {
+    ['home', 'play', 'result'].forEach(function (name) {
       var el = $(name);
       if (el) el.hidden = name !== id;
     });
   }
 
-  function potentialScore() {
-    return root.PortraitScoring.guessScore(state.shown);
+  function currentSubject() {
+    if (!state.pack) return null;
+    return state.pack.subjects[state.setIndex] || null;
+  }
+
+  function roundDone(i) {
+    return !!(state.personSolved[i] || state.personGivenUp[i]);
+  }
+
+  function allRoundsDone() {
+    for (var i = 0; i < SETS; i++) {
+      if (!roundDone(i)) return false;
+    }
+    return true;
+  }
+
+  function personsSolvedCount() {
+    var n = 0;
+    for (var i = 0; i < SETS; i++) if (state.personSolved[i]) n += 1;
+    return n;
+  }
+
+  function runComplete() {
+    return allRoundsDone() && state.themeSolved;
+  }
+
+  function scoreNow() {
+    return root.PortraitScoring.totalScore(state.totalGuesses, personsSolvedCount());
   }
 
   function updateLiveScore() {
-    if (state.solved) {
-      $('score-live').textContent = String(state.guessScore);
+    if (state.finished) {
+      $('score-live').textContent = String(scoreNow());
       return;
     }
-    $('score-live').textContent = potentialScore() + ' if correct';
+    $('score-live').textContent =
+      state.totalGuesses + ' guesses · ' +
+      root.PortraitScoring.potentialScore(state.totalGuesses) + ' if next is right';
   }
 
-  function imageEntry(index1) {
-    return root.PortraitPuzzles.imageAt(state.subject, index1);
+  function updateModeTag() {
+    var base = state.mode === 'unlimited' ? 'Unlimited' : ('Daily · ' + state.date);
+    var setBit = ' · Round ' + (state.setIndex + 1) + '/' + SETS;
+    var themeBit = state.themeSolved ? ' · Theme ✓' : '';
+    $('mode-tag').textContent = base + setBit + themeBit;
   }
 
-  function imageSrc(index1) {
-    var entry = imageEntry(index1);
-    return entry && entry.src ? entry.src : '';
+  function updateGuessPlaceholders() {
+    var personInput = $('guess-person');
+    var themeInput = $('guess-theme');
+    var giveUpBtn = $('give-up-person');
+    var personLocked = roundDone(state.setIndex) || allRoundsDone();
+
+    if (personInput) {
+      if (allRoundsDone()) {
+        personInput.placeholder = 'Rounds done — name the theme';
+        personInput.disabled = true;
+        $('submit-person').disabled = true;
+      } else if (state.personSolved[state.setIndex]) {
+        personInput.placeholder = 'Subject solved — next round…';
+        personInput.disabled = true;
+        $('submit-person').disabled = true;
+      } else if (state.personGivenUp[state.setIndex]) {
+        personInput.placeholder = 'Gave up — next round…';
+        personInput.disabled = true;
+        $('submit-person').disabled = true;
+      } else {
+        personInput.placeholder = 'Who is this round’s person?';
+        personInput.disabled = false;
+        $('submit-person').disabled = false;
+      }
+    }
+    if (themeInput) {
+      if (state.themeSolved) {
+        themeInput.placeholder = 'Theme solved';
+        themeInput.disabled = true;
+        $('submit-theme').disabled = true;
+      } else {
+        themeInput.placeholder = 'Theme? (anytime)';
+        themeInput.disabled = false;
+        $('submit-theme').disabled = false;
+      }
+    }
+    if (giveUpBtn) {
+      giveUpBtn.hidden = personLocked || state.finished;
+      giveUpBtn.disabled = personLocked || state.finished;
+    }
   }
 
-  // All six cells stay in the grid. Unrevealed cells stay blurred/hidden; wrong guesses clear the next.
-  function renderGallery(pulseIndex) {
+  // One set of six at a time (3×2). Past/future rounds are not shown.
+  function renderGallery(pulseCard) {
     var host = $('gallery');
     host.textContent = '';
-    for (var i = 1; i <= root.PortraitScoring.IMAGE_COUNT; i++) {
+    host.classList.remove('gallery-18');
+    host.classList.add('gallery-set');
+    if (!state.pack) return;
+
+    var s = state.setIndex;
+    var subject = state.pack.subjects[s];
+    var shown = state.shownInSet[s] || 1;
+    if (roundDone(s)) shown = CARDS;
+
+    for (var c = 1; c <= CARDS; c++) {
+      var entry = root.PortraitPuzzles.imageAt(subject, c);
       var cell = document.createElement('div');
       cell.className = 'gallery-cell';
-      var revealed = i <= state.shown;
+      var revealed = c <= shown;
       cell.classList.toggle('revealed', revealed);
       cell.classList.toggle('hidden-clue', !revealed);
-      if (pulseIndex && i === pulseIndex) cell.classList.add('just-revealed');
-      cell.setAttribute('aria-label', revealed
-        ? ('Clue ' + i + ' of 6, revealed')
-        : ('Clue ' + i + ' of 6, still hidden'));
+      cell.classList.toggle('set-done', !!state.personSolved[s]);
+      cell.classList.toggle('set-given-up', !!state.personGivenUp[s]);
+      if (pulseCard && pulseCard === c) cell.classList.add('just-revealed');
+      cell.setAttribute('aria-label',
+        'Clue ' + c + (revealed ? ', revealed' : ', hidden'));
 
       var img = document.createElement('img');
-      img.src = imageSrc(i);
+      img.src = entry && entry.src ? entry.src : '';
       img.alt = '';
       img.draggable = false;
       cell.appendChild(img);
@@ -97,19 +179,22 @@
       host.appendChild(cell);
     }
     updateLiveScore();
+    updateModeTag();
+    updateGuessPlaceholders();
   }
 
   function persistProgress() {
     if (state.mode !== 'daily' || !state.date) return;
     setJson(PROGRESS_KEY, {
       date: state.date,
-      subjectId: state.subject && state.subject.id,
-      shown: state.shown,
-      wrongGuesses: state.wrongGuesses,
-      solved: state.solved,
+      packId: state.pack && state.pack.id,
+      setIndex: state.setIndex,
+      shownInSet: state.shownInSet.slice(),
+      personSolved: state.personSolved.slice(),
+      personGivenUp: state.personGivenUp.slice(),
+      themeSolved: state.themeSolved,
+      totalGuesses: state.totalGuesses,
       finished: state.finished,
-      guessScore: state.guessScore,
-      mediumCorrect: state.mediumCorrect,
     });
   }
 
@@ -131,7 +216,6 @@
 
     var best = Number(localStorage.getItem(BEST_KEY) || 0);
     if (score > best) localStorage.setItem(BEST_KEY, String(score));
-
     updateStreak();
   }
 
@@ -143,7 +227,6 @@
     }
     var today = root.PortraitDaily.gameDate(new Date());
     var cursor = today;
-    // If today not finished yet, streak counts through yesterday.
     if (played.indexOf(today) < 0) {
       var y = new Date(today + 'T12:00:00Z');
       y.setUTCDate(y.getUTCDate() - 1);
@@ -169,131 +252,131 @@
     $('play-daily').textContent = played.indexOf(today) >= 0 ? 'Replay today' : 'Play today';
   }
 
-  function revealNext() {
-    if (state.shown >= root.PortraitScoring.IMAGE_COUNT) return false;
-    state.shown += 1;
+  function revealNextInSet() {
+    var shown = state.shownInSet[state.setIndex] || 1;
+    if (shown >= CARDS) return false;
+    state.shownInSet[state.setIndex] = shown + 1;
     persistProgress();
-    renderGallery(state.shown);
+    renderGallery(state.shownInSet[state.setIndex]);
     return true;
   }
 
-  function submitGuess() {
-    if (state.finished || state.solved || !state.subject) return;
-    var raw = $('guess').value;
+  function advanceAfterRound() {
+    if (state.setIndex < SETS - 1) {
+      state.setIndex += 1;
+      if (!state.shownInSet[state.setIndex]) state.shownInSet[state.setIndex] = 1;
+      persistProgress();
+      renderGallery(1);
+      say('Next round — new set of six.', true);
+      if (!roundDone(state.setIndex)) $('guess-person').focus();
+      else if (!state.themeSolved) $('guess-theme').focus();
+      return;
+    }
+    if (state.themeSolved) {
+      finishRun();
+      return;
+    }
+    persistProgress();
+    renderGallery();
+    say('Rounds done — name the theme to finish.', true);
+    $('guess-theme').focus();
+  }
+
+  function maybeFinish() {
+    if (runComplete()) finishRun();
+  }
+
+  function submitPerson() {
+    if (state.finished || !state.pack) return;
+    if (allRoundsDone()) {
+      say('Rounds done — try the theme.');
+      return;
+    }
+    if (roundDone(state.setIndex)) {
+      say('This round is already closed.');
+      return;
+    }
+    var raw = $('guess-person').value;
     if (!String(raw || '').trim()) {
-      say('Type a guess.');
+      say('Type a person guess.');
       return;
     }
-    if (root.PortraitPuzzles.matchGuess(state.subject, raw)) {
-      state.solved = true;
-      state.guessScore = root.PortraitScoring.guessScore(state.shown);
+    state.totalGuesses += 1;
+    var subject = currentSubject();
+    if (root.PortraitPuzzles.matchGuess(subject, raw)) {
+      state.personSolved[state.setIndex] = true;
+      state.shownInSet[state.setIndex] = CARDS;
+      $('guess-person').value = '';
       persistProgress();
-      say('Correct!', true);
-      $('guess').value = '';
-      $('guess').disabled = true;
-      $('submit-guess').disabled = true;
       updateLiveScore();
-      setTimeout(function () { openMediumBonus(); }, 450);
+      say('Correct — ' + subject.name + '!', true);
+      setTimeout(function () { advanceAfterRound(); maybeFinish(); }, 450);
       return;
     }
-    state.wrongGuesses += 1;
-    $('guess').value = '';
-    if (state.shown >= root.PortraitScoring.IMAGE_COUNT) {
-      say('Not quite — all six images are open. Keep guessing.');
+    $('guess-person').value = '';
+    persistProgress();
+    updateLiveScore();
+    if ((state.shownInSet[state.setIndex] || 1) >= CARDS) {
+      say('Not quite — all six clues are open. Keep guessing, or give up this person.');
+      updateGuessPlaceholders();
+      return;
+    }
+    say('Not yet — another clue opens.');
+    revealNextInSet();
+  }
+
+  function giveUpPerson() {
+    if (state.finished || !state.pack) return;
+    if (allRoundsDone() || roundDone(state.setIndex)) return;
+    var subject = currentSubject();
+    state.personGivenUp[state.setIndex] = true;
+    state.shownInSet[state.setIndex] = CARDS;
+    // Give-up spends a guess-slot penalty so early bailouts cannot beat a full solve.
+    state.totalGuesses += root.PortraitScoring.GIVE_UP_GUESS_PENALTY;
+    $('guess-person').value = '';
+    persistProgress();
+    updateLiveScore();
+    say('Gave up — it was ' + subject.name + '.', false);
+    setTimeout(function () { advanceAfterRound(); maybeFinish(); }, 700);
+  }
+
+  function submitTheme() {
+    if (state.finished || !state.pack) return;
+    if (state.themeSolved) {
+      say('Theme already solved.', true);
+      return;
+    }
+    var raw = $('guess-theme').value;
+    if (!String(raw || '').trim()) {
+      say('Type a theme guess.');
+      return;
+    }
+    state.totalGuesses += 1;
+    if (root.PortraitPuzzles.matchTheme(state.pack, raw)) {
+      state.themeSolved = true;
+      $('guess-theme').value = '';
       persistProgress();
-      return;
-    }
-    say('Not yet — another image opens.');
-    revealNext();
-  }
-
-  function openMediumBonus() {
-    var count = state.shown;
-    var host = $('medium-list');
-    host.textContent = '';
-    $('bonus-prompt').textContent = count === 1
-      ? 'What type is this revealed card — item or place category? (+10 if correct)'
-      : ('Name the type of each of the ' + count + ' revealed cards — item or place category (+10 each).');
-    $('bonus-msg').textContent = '';
-
-    for (var i = 1; i <= count; i++) {
-      var entry = imageEntry(i);
-      var row = document.createElement('div');
-      row.className = 'medium-row';
-      row.dataset.index = String(i);
-
-      var thumb = document.createElement('img');
-      thumb.className = 'medium-thumb';
-      thumb.src = entry && entry.src ? entry.src : '';
-      thumb.alt = 'Revealed card ' + i;
-      thumb.draggable = false;
-      row.appendChild(thumb);
-
-      var fields = document.createElement('div');
-      var label = document.createElement('label');
-      label.setAttribute('for', 'medium-input-' + i);
-      label.textContent = 'Card ' + i + ' · type';
-      var input = document.createElement('input');
-      input.id = 'medium-input-' + i;
-      input.type = 'text';
-      input.inputMode = 'text';
-      input.autocomplete = 'off';
-      input.autocapitalize = 'sentences';
-      input.spellcheck = false;
-      input.placeholder = 'e.g. casino, sports car…';
-      input.setAttribute('aria-label', 'Type for card ' + i);
-      fields.appendChild(label);
-      fields.appendChild(input);
-      row.appendChild(fields);
-      host.appendChild(row);
-    }
-
-    showScreen('bonus');
-    var first = $('medium-input-1');
-    if (first) first.focus();
-  }
-
-  function submitMediumBonus(skip) {
-    if (state.finished) return;
-    var correct = 0;
-    var asked = state.shown;
-
-    if (!skip) {
-      for (var i = 1; i <= asked; i++) {
-        var input = $('medium-input-' + i);
-        var row = input && input.closest ? input.closest('.medium-row') : null;
-        var entry = imageEntry(i);
-        var ok = root.PortraitPuzzles.matchMedium(entry, input ? input.value : '');
-        if (ok) correct += 1;
-        if (row) {
-          row.classList.toggle('ok', ok);
-          row.classList.toggle('bad', !ok);
-          var note = row.querySelector('.medium-answer');
-          if (!note) {
-            note = document.createElement('div');
-            note.className = 'medium-answer';
-            var fields = row.children[1];
-            if (fields) fields.appendChild(note);
-          }
-          note.textContent = ok
-            ? ('Yes — ' + (entry && entry.medium ? entry.medium : 'correct'))
-            : ('Answer: ' + (entry && entry.medium ? entry.medium : '—'));
-        }
+      updateLiveScore();
+      updateGuessPlaceholders();
+      updateModeTag();
+      say('Theme locked — ' + state.pack.theme.name + '!', true);
+      if (allRoundsDone()) {
+        setTimeout(finishRun, 450);
       }
-      $('bonus-msg').textContent = correct + ' of ' + asked + ' types correct (+'
-        + root.PortraitScoring.mediumBonus(correct) + ').';
-      $('bonus-msg').classList.toggle('ok', correct > 0);
-      setTimeout(function () { finishRound(correct); }, 700);
       return;
     }
-
-    finishRound(0);
+    $('guess-theme').value = '';
+    persistProgress();
+    updateLiveScore();
+    say('Theme not quite — keep playing.');
   }
 
-  function finishRound(mediumCorrect) {
-    state.mediumCorrect = Number(mediumCorrect) || 0;
+  function finishRun() {
     state.finished = true;
-    var total = root.PortraitScoring.totalScore(state.shown, state.mediumCorrect);
+    for (var i = 0; i < SETS; i++) {
+      if (roundDone(i)) state.shownInSet[i] = CARDS;
+    }
+    var total = scoreNow();
     if (state.mode === 'daily') {
       markPlayed(total);
       clearProgress();
@@ -304,83 +387,34 @@
     showResults(total);
   }
 
-  function hideResultMediums() {
-    var panel = $('result-mediums');
-    var btn = $('show-mediums');
-    if (panel) {
-      panel.hidden = true;
-      panel.textContent = '';
-    }
-    if (btn) {
-      btn.setAttribute('aria-expanded', 'false');
-      btn.textContent = 'Show type answers';
-    }
-  }
-
-  function renderResultMediums() {
-    var host = $('result-mediums');
-    if (!host || !state.subject) return;
-    host.textContent = '';
-    var count = Math.max(1, Math.min(state.shown || 1, root.PortraitScoring.IMAGE_COUNT));
-    for (var i = 1; i <= count; i++) {
-      var entry = imageEntry(i);
-      var row = document.createElement('div');
-      row.className = 'result-medium-row';
-
-      var thumb = document.createElement('img');
-      thumb.className = 'medium-thumb';
-      thumb.src = entry && entry.src ? entry.src : '';
-      thumb.alt = 'Revealed card ' + i;
-      thumb.draggable = false;
-      row.appendChild(thumb);
-
-      var meta = document.createElement('div');
-      meta.className = 'result-medium-meta';
-      var card = document.createElement('span');
-      card.className = 'result-medium-card';
-      card.textContent = 'Card ' + i;
-      var label = document.createElement('span');
-      label.className = 'result-medium-label';
-      label.textContent = entry && entry.medium ? entry.medium : '—';
-      meta.appendChild(card);
-      meta.appendChild(label);
-      row.appendChild(meta);
-      host.appendChild(row);
-    }
-  }
-
-  function toggleResultMediums() {
-    var panel = $('result-mediums');
-    var btn = $('show-mediums');
-    if (!panel || !btn) return;
-    if (!panel.hidden) {
-      hideResultMediums();
-      return;
-    }
-    renderResultMediums();
-    panel.hidden = false;
-    btn.setAttribute('aria-expanded', 'true');
-    btn.textContent = 'Hide type answers';
-  }
-
   function showResults(total) {
     showScreen('result');
-    hideResultMediums();
-    $('result-title').textContent = state.subject.name;
+    var names = state.pack.subjects.map(function (s, i) {
+      if (state.personSolved[i]) return s.name;
+      if (state.personGivenUp[i]) return s.name + ' (gave up)';
+      return s.name;
+    }).join(' · ');
+    $('result-title').textContent = state.pack.theme.name + ' · ' + names;
     $('final-score').textContent = String(total);
-    $('reveal-note').textContent = state.subject.reveal || '';
+    var notes = [];
+    if (state.pack.reveal) notes.push(state.pack.reveal);
+    state.pack.subjects.forEach(function (s) {
+      if (s.reveal) notes.push(s.reveal);
+    });
+    $('reveal-note').textContent = notes.join(' ');
     var text = root.PortraitScoring.buildShareText({
       mode: state.mode,
       date: state.mode === 'daily' ? state.date : '',
       score: total,
-      imagesShown: state.shown,
-      mediumCorrect: state.mediumCorrect,
-      mediumAsked: state.shown,
+      totalGuesses: state.totalGuesses,
+      themeSolved: state.themeSolved,
+      personSolved: state.personSolved,
+      personGivenUp: state.personGivenUp,
+      revealedPerSet: state.shownInSet,
       url: SITE_URL,
     });
     $('share-preview').textContent = text;
     $('again-unlimited').hidden = state.mode !== 'unlimited';
-    $('show-mediums').hidden = !(state.shown >= 1 && state.subject);
   }
 
   function share() {
@@ -398,92 +432,69 @@
   }
 
   function resetPlayUi() {
-    $('guess').disabled = false;
-    $('submit-guess').disabled = false;
-    $('guess').value = '';
+    $('guess-person').value = '';
+    $('guess-theme').value = '';
     say('');
   }
 
-  function beginRound(mode, subject, date, resume) {
-    if (!subject) {
+  function beginPack(mode, pack, date, resume) {
+    if (!pack) {
       $('loading').hidden = false;
-      $('loading').textContent = 'No subjects available yet.';
+      $('loading').textContent = 'No packs available yet.';
       return;
     }
     state.mode = mode;
-    state.subject = subject;
+    state.pack = pack;
     state.date = date || '';
-    state.shown = resume && resume.shown ? resume.shown : 1;
-    state.solved = !!(resume && resume.solved);
-    state.wrongGuesses = resume && resume.wrongGuesses ? resume.wrongGuesses : 0;
-    state.guessScore = resume && resume.guessScore ? resume.guessScore : 0;
-    state.mediumCorrect = resume && resume.mediumCorrect ? resume.mediumCorrect : 0;
+    state.setIndex = resume && typeof resume.setIndex === 'number' ? resume.setIndex : 0;
+    state.shownInSet = resume && Array.isArray(resume.shownInSet)
+      ? resume.shownInSet.slice()
+      : [1, 0, 0];
+    if (!state.shownInSet[state.setIndex]) state.shownInSet[state.setIndex] = 1;
+    state.personSolved = resume && Array.isArray(resume.personSolved)
+      ? resume.personSolved.slice()
+      : [false, false, false];
+    state.personGivenUp = resume && Array.isArray(resume.personGivenUp)
+      ? resume.personGivenUp.slice()
+      : [false, false, false];
+    state.themeSolved = !!(resume && resume.themeSolved);
+    state.totalGuesses = resume && resume.totalGuesses ? resume.totalGuesses : 0;
     state.finished = !!(resume && resume.finished);
 
-    $('mode-tag').textContent = mode === 'unlimited' ? 'Unlimited' : 'Daily · ' + state.date;
     resetPlayUi();
     $('loading').hidden = true;
 
     if (state.finished && state.mode === 'daily') {
-      showResults(root.PortraitScoring.totalScore(state.shown, state.mediumCorrect));
-      return;
-    }
-    if (state.solved) {
-      $('guess').disabled = true;
-      $('submit-guess').disabled = true;
-      openMediumBonus();
+      showResults(scoreNow());
       return;
     }
     showScreen('play');
     renderGallery();
     persistProgress();
-    $('guess').focus();
+    if (!roundDone(state.setIndex)) $('guess-person').focus();
+    else if (!state.themeSolved) $('guess-theme').focus();
   }
 
   function startDaily() {
     var resolved = root.PortraitDaily.resolveDaily(root.PortraitPuzzles);
     if (resolved.missing) {
       $('loading').hidden = false;
-      $('loading').textContent = 'Today’s scheduled subject is missing from the puzzle store.';
+      $('loading').textContent = 'Today’s scheduled pack is missing from the puzzle store.';
       showScreen('home');
       return;
     }
     var progress = getJson(PROGRESS_KEY, null);
     var resume = null;
-    if (progress && progress.date === resolved.date && progress.subjectId === resolved.subject.id && !progress.finished) {
+    if (progress && progress.date === resolved.date && progress.packId === resolved.pack.id && !progress.finished) {
       resume = progress;
     }
-    // If already finished today, still allow replay (staging-friendly), starting fresh.
-    beginRound('daily', resolved.subject, resolved.date, resume);
+    beginPack('daily', resolved.pack, resolved.date, resume);
   }
 
   function startUnlimited() {
     var daily = root.PortraitDaily.resolveDaily(root.PortraitPuzzles);
-    var subject = root.PortraitDaily.pickUnlimited(root.PortraitPuzzles, daily.subject && daily.subject.id);
-    beginRound('unlimited', subject, '', null);
-  }
-
-  // Bond association order comparisons: ?pack=a|b|c (A is also the staged daily).
-  function bondPackFromQuery() {
-    try {
-      var params = new URLSearchParams(root.location.search || '');
-      var pack = String(params.get('pack') || '').toLowerCase();
-      if (pack === 'a' || pack === 'b' || pack === 'c') return pack;
-    } catch (e) { /* ignore */ }
-    return '';
-  }
-
-  function startBondPack(pack) {
-    var id = 'james-bond-' + String(pack || '').toLowerCase();
-    var subject = root.PortraitPuzzles.getById(id);
-    if (!subject) {
-      say('Bond items ' + String(pack).toUpperCase() + ' is not in the puzzle store.');
-      return;
-    }
-    clearProgress();
-    beginRound('unlimited', subject, '', null);
-    var method = subject.ladderMethod || ('pack ' + String(pack).toUpperCase());
-    $('mode-tag').textContent = 'Bond items ' + String(pack).toUpperCase() + ' · ' + method;
+    var pack = root.PortraitDaily.pickUnlimited(root.PortraitPuzzles, daily.pack && daily.pack.id);
+    beginPack('unlimited', pack, '', null);
   }
 
   function goHome() {
@@ -495,38 +506,22 @@
   $('play-unlimited').onclick = startUnlimited;
   $('home-link').onclick = function () { root.location.href = '../'; };
   $('quit-play').onclick = goHome;
-  $('submit-guess').onclick = submitGuess;
-  $('guess').addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') { e.preventDefault(); submitGuess(); }
+  $('submit-person').onclick = submitPerson;
+  $('submit-theme').onclick = submitTheme;
+  $('give-up-person').onclick = giveUpPerson;
+  $('guess-person').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); submitPerson(); }
   });
-  $('bonus-submit').onclick = function () { submitMediumBonus(false); };
-  $('bonus-skip').onclick = function () { submitMediumBonus(true); };
-  $('medium-list').addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT') {
-      e.preventDefault();
-      submitMediumBonus(false);
-    }
+  $('guess-theme').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); submitTheme(); }
   });
   $('share').onclick = share;
-  $('show-mediums').onclick = toggleResultMediums;
   $('result-home').onclick = goHome;
   $('again-unlimited').onclick = startUnlimited;
-
-  var bondA = $('play-bond-a');
-  var bondB = $('play-bond-b');
-  var bondC = $('play-bond-c');
-  if (bondA) bondA.onclick = function () { startBondPack('a'); };
-  if (bondB) bondB.onclick = function () { startBondPack('b'); };
-  if (bondC) bondC.onclick = function () { startBondPack('c'); };
 
   root.PortraitPuzzles.load().then(function () {
     $('loading').hidden = true;
     refreshHomeStats();
-    var forced = bondPackFromQuery();
-    if (forced) {
-      startBondPack(forced);
-      return;
-    }
     showScreen('home');
   });
 })(typeof window !== 'undefined' ? window : globalThis);

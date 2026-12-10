@@ -4,43 +4,42 @@ Daily guess-from-images game at `/portrait/`. Day boundary: **America/New_York**
 
 ## Concept (KH-22)
 
-**Subject** = a character / figure. Each of six gallery cards is an **item or location associated with that subject**, ordered **least → most associated** (judgment call preferred for v1). Wrong guesses reveal the next card. After a correct name, guess each revealed card’s **type** (item/place category) for +10 each.
+- Overarching **theme** (first pack: **President**)
+- **3 rounds × 6** associated items/locations = 3 subjects
+- Within a round: **niche → popular** association (judgment A)
+- Across rounds: **most popular subject → most niche subject**
+- **One set of six on screen at a time** — solve the person or give up, then the next set
+- Guess the **current round’s person** anytime in that round; guess the **theme** anytime
+- **No medium / type guessing**
+- Scoring: **fewer total guesses** (including wrongs; theme counts when tried) → higher score; give-up spends a guess penalty and misses that person
 
 ## Play loop
 
-1. Six-up gallery: cell 1 clear, 2–6 blurred. Wrong guesses reveal the next cell.
-2. Guess the **character name** with plain text (no autocomplete).
-3. After a correct name, guess the **type of each revealed card** (+10 each).
+1. Gallery shows **only the current round’s six** cards (3×2). Round starts with one clear clue; wrong person guesses reveal the next clue in the set.
+2. Correct person → remaining cards in the set clear, then the next set of six begins.
+3. **Give up this person** closes the round (reveals who it was) and advances to the next set — same for round 2→3.
+4. Theme can be guessed on any turn. Finish when all three rounds are closed (solved or given up) **and** the theme is solved.
+5. Perfect guess count is **4** (3 people + theme) → 1800 points; each extra guess −100 (floor 100). Each given-up person also applies a 6-guess penalty and −500 solve ceiling.
 
-## Content pack workflow (swap / re-run)
+## Current daily: President (`presidents-v1`)
 
-1. **Images** — put six files under `portrait/images/` (or a subfolder). Prefer royalty-free / Commons with licenses in `SOURCES.md`.
-2. **Ladder** — order **least → most associated** with the subject (judgment A preferred). Cell 1 weakest exclusive link; cell 6 strongest cultural shorthand.
-3. **Distinct types** — each card should have a clearly different item/place category so the post-solve type bonus is fair (e.g. casino ≠ handgun ≠ sports car).
-4. **Puzzle row** — edit `portrait/puzzles.json`:
-   - `id`, `name`, `aliases[]`
-   - `reveal` blurb for the results card
-   - `images`: six objects in reveal order:
-     ```json
-     { "src": "images/….jpg", "medium": "Sports car", "mediumAnswers": ["sports car", "car"] }
-     ```
-     (`medium` = display type label; field name kept for code compatibility.)
-5. **Pin a day** — in `schedule`, set `"YYYY-MM-DD": "subject-id"` (NY calendar). Unscheduled days hash-pick from `subjects`.
-6. **Offline fallback** — keep embedded `FALLBACK` in `portrait/puzzles.js` aligned if you care about offline play.
-7. **Rebuild / ship** — from repo root: `node scripts/build-staging-site.js`, then PR into `staging-platform`. Clear `portrait_*` localStorage if an old round sticks.
+Subject order (popular → niche): **Donald Trump → Barack Obama → Theodore Roosevelt**.
 
-### Current daily: James Bond (judgment A)
+| Subject | Within-round order (niche → popular) |
+|---|---|
+| Trump | golf → Trump Tower → White House → Mar-a-Lago → border wall → MAGA hat |
+| Obama | UChicago Law → Harvard Law → basketball → Chicago → Nobel Peace Prize → campaign merch |
+| Theodore Roosevelt | Panama Canal → NPS → Rough Riders → Bull Moose → pince-nez → teddy bear |
 
-Subject id `james-bond-a`. Order: monte-carlo → sis → goldeneye → walther-ppk → martini → db5.
+Third subject pick: **Theodore Roosevelt** — more niche than Trump/Obama for contemporary players, but with a clean exclusive association ladder (canal → conservation logo → Rough Riders → Bull Moose pin → glasses → teddy bear). Lincoln would collapse the “easiest first” ladder; a thinner modern niche (e.g. Carter) has weaker item shorthand.
 
-Catalog: `portrait/bond-item-ladders.json`. Licenses: `portrait/images/bond-items/SOURCES.md`. Comparison write-up: project store `docs/portrait-bond-item-association.md`.
+## Content pack workflow
 
-Optional comparisons (same photos): `/portrait/?pack=b` (Trends), `?pack=c` (Commons views). **Staging only — do not merge to production unless asked.**
+1. Images under `portrait/images/<pack>/` with `SOURCES.md`.
+2. Order cards niche → popular (judgment A); order subjects popular → niche.
+3. Edit `portrait/puzzles.json` `packs[]`: theme + exactly 3 subjects × 6 `{ src, label }` images.
+4. Pin days in `schedule` to the pack id (NY calendar).
+5. Keep `FALLBACK` in `puzzles.js` aligned.
+6. `node scripts/build-staging-site.js`, PR into `staging-platform`. Clear `portrait_*` localStorage if an old round sticks.
 
-### Legacy: Monkey King depiction pack
-
-Still in `subjects` as `monkey-king` (depiction / medium ladder). Useful for Unlimited variety; not the staged daily.
-
-## Scoring
-
-Correct on 1…6 images revealed → 600…100 points. Each correct type guess → +10 (only for cards that were revealed). Share text includes `types k/n`.
+**Staging only — do not merge to production unless asked.**

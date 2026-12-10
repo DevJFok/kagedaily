@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Portrait · Kage Daily</title>
-<meta name="description" content="Guess today’s character from six associated items and places, ordered least to most tied to them. Wrong guesses reveal another clue. One daily Portrait for everyone.">
+<meta name="description" content="One theme, three rounds of six clues. Guess each person or give up and move on; guess the theme anytime — fewer guesses score higher.">
 <link rel="stylesheet" href="../assets/site-chrome.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -38,19 +38,11 @@
         <span class="stat">Best <strong id="best">0</strong></span>
       </div>
     </div>
-    <p class="lead">Six items and places associated with one character — least associated first, most associated last. Wrong guesses reveal the next clue. Guess who sooner for a higher score, then name each revealed card’s type for bonus points.</p>
+    <p class="lead">One overarching theme, three rounds of six associated items and places — only one set of six on screen at a time. Within a round, clues climb from niche to popular. Rounds go easiest person first, hardest last. Guess the person or give up to move to the next set; guess the theme anytime. Fewer total guesses score higher.</p>
     <div class="mode-actions">
       <button type="button" class="btn primary" id="play-daily">Play today</button>
       <button type="button" class="btn" id="play-unlimited">Unlimited</button>
       <button type="button" class="btn ghost" id="home-link">Back home</button>
-    </div>
-    <div class="bond-experiment" id="bond-experiment" aria-label="Bond association order comparisons">
-      <p class="bond-experiment-note">Daily uses Bond judgment order <strong>A</strong>. Optional comparisons (same six photos): Trends <code>?pack=b</code>, Commons views <code>?pack=c</code>.</p>
-      <div class="mode-actions">
-        <button type="button" class="btn" id="play-bond-a">Bond A · judgment (daily)</button>
-        <button type="button" class="btn" id="play-bond-b">Bond B · Trends</button>
-        <button type="button" class="btn" id="play-bond-c">Bond C · Commons views</button>
-      </div>
     </div>
   </section>
 
@@ -59,30 +51,22 @@
       <span class="mode-tag" id="mode-tag">Daily</span>
       <span class="score-live" id="score-live" aria-live="polite">—</span>
     </div>
-    <div class="gallery" id="gallery" aria-label="Portrait gallery of six clues"></div>
+    <div class="gallery gallery-set" id="gallery" aria-label="Portrait gallery — current round of six clues"></div>
     <div class="msg" id="msg" role="status"></div>
     <div class="dock">
-      <div class="guess-wrap">
+      <div class="guess-stack">
         <div class="entry">
-          <input id="guess" type="text" inputmode="text" autocomplete="off" placeholder="Who or what is it?" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Guess the subject">
-          <button type="button" id="submit-guess">Guess</button>
+          <input id="guess-person" type="text" inputmode="text" autocomplete="off" placeholder="Who is this round’s person?" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Guess the current person">
+          <button type="button" id="submit-person">Person</button>
+        </div>
+        <div class="entry theme-entry">
+          <input id="guess-theme" type="text" inputmode="text" autocomplete="off" placeholder="Theme? (anytime)" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Guess the theme">
+          <button type="button" id="submit-theme">Theme</button>
         </div>
       </div>
       <div class="play-actions">
+        <button type="button" class="btn" id="give-up-person">Give up this person</button>
         <button type="button" class="btn ghost" id="quit-play">Quit to menu</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="screen" id="bonus" hidden>
-    <div class="bonus-card">
-      <h2>Type bonus</h2>
-      <p id="bonus-prompt">Name the type of each revealed card — item or place category (+10 each).</p>
-      <div class="medium-list" id="medium-list" aria-label="Guess the type of each revealed card"></div>
-      <div class="msg" id="bonus-msg" role="status"></div>
-      <div class="mode-actions" style="margin-top:12px">
-        <button type="button" class="btn primary" id="bonus-submit">Check types</button>
-        <button type="button" class="btn ghost" id="bonus-skip">Skip types</button>
       </div>
     </div>
   </section>
@@ -96,8 +80,6 @@
       <pre class="share-preview" id="share-preview" aria-label="Share text"></pre>
       <div class="mode-actions result-actions">
         <button type="button" class="btn primary" id="share">Share results</button>
-        <button type="button" class="btn" id="show-mediums" aria-expanded="false" aria-controls="result-mediums">Show type answers</button>
-        <div class="result-mediums" id="result-mediums" hidden aria-label="Correct types for revealed cards"></div>
         <button type="button" class="btn" id="again-unlimited" hidden>Another Unlimited</button>
         <button type="button" class="btn ghost" id="result-home">Back to menu</button>
       </div>

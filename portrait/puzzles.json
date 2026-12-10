@@ -1,445 +1,158 @@
 {
-  "subjects": [
+  "packs": [
     {
-      "id": "monkey-king",
-      "name": "Monkey King",
-      "aliases": [
-        "sun wukong",
-        "孫悟空",
-        "孙悟空",
-        "the monkey king",
-        "wukong",
-        "孫行者",
-        "孙行者",
-        "齊天大聖",
-        "齐天大圣",
-        "mei hou wang",
-        "美猴王",
-        "son goku",
-        "journey to the west monkey"
-      ],
-      "reveal": "Sun Wukong (孫悟空), the Monkey King — six depictions climbing from niche to widely known: opera face album, Ming woodblock, ukiyo-e, temple mural, sculpture, and the Havoc in Heaven film poster.",
-      "images": [
+      "id": "presidents-v1",
+      "theme": {
+        "name": "President",
+        "aliases": [
+          "presidents",
+          "us president",
+          "u.s. president",
+          "american president",
+          "the president",
+          "potus",
+          "us presidents",
+          "american presidents",
+          "presidential"
+        ]
+      },
+      "reveal": "Theme: President. Three rounds, easiest subject first: Donald Trump \u2192 Barack Obama \u2192 Theodore Roosevelt (more niche). Within each round, cards climb niche \u2192 popular association.",
+      "subjects": [
         {
-          "src": "images/monkey-king-1.jpg",
-          "medium": "Opera face painting",
-          "mediumAnswers": [
-            "opera face painting",
-            "opera face",
-            "face painting",
-            "opera makeup",
-            "makeup chart",
-            "face chart",
-            "jingju face",
-            "peking opera face",
-            "beijing opera face",
-            "opera album"
+          "id": "donald-trump",
+          "name": "Donald Trump",
+          "aliases": [
+            "trump",
+            "donald j trump",
+            "donald j. trump",
+            "president trump",
+            "djt",
+            "the donald"
+          ],
+          "reveal": "Donald Trump \u2014 golf \u2192 Trump Tower \u2192 White House \u2192 Mar-a-Lago \u2192 border wall \u2192 MAGA hat (judgment A).",
+          "images": [
+            {
+              "src": "images/trump-items/trump-golf.jpg",
+              "label": "Trump National Golf Club"
+            },
+            {
+              "src": "images/trump-items/trump-tower.jpg",
+              "label": "Trump Tower"
+            },
+            {
+              "src": "images/trump-items/trump-white-house.jpg",
+              "label": "White House"
+            },
+            {
+              "src": "images/trump-items/trump-mar-a-lago.jpg",
+              "label": "Mar-a-Lago"
+            },
+            {
+              "src": "images/trump-items/trump-border-wall.jpg",
+              "label": "Border wall"
+            },
+            {
+              "src": "images/trump-items/trump-maga-hat.jpg",
+              "label": "MAGA hat"
+            }
           ]
         },
         {
-          "src": "images/monkey-king-2.jpg",
-          "medium": "Woodblock print",
-          "mediumAnswers": [
-            "woodblock",
-            "woodblock print",
-            "wood block",
-            "wood cut",
-            "woodcut",
-            "woodcut print",
-            "ming woodblock",
-            "print",
-            "block print",
-            "comic print"
+          "id": "barack-obama",
+          "name": "Barack Obama",
+          "aliases": [
+            "obama",
+            "barack hussein obama",
+            "president obama",
+            "barack h obama",
+            "barack h. obama"
+          ],
+          "reveal": "Barack Obama \u2014 UChicago Law \u2192 Harvard Law \u2192 basketball \u2192 Chicago \u2192 Nobel Peace Prize \u2192 campaign merch (judgment A).",
+          "images": [
+            {
+              "src": "images/obama-items/obama-uchicago-law.jpg",
+              "label": "University of Chicago Law"
+            },
+            {
+              "src": "images/obama-items/obama-harvard-law.jpg",
+              "label": "Harvard Law School"
+            },
+            {
+              "src": "images/obama-items/obama-basketball.jpg",
+              "label": "Basketball"
+            },
+            {
+              "src": "images/obama-items/obama-chicago.jpg",
+              "label": "Chicago"
+            },
+            {
+              "src": "images/obama-items/obama-nobel.jpg",
+              "label": "Nobel Peace Prize"
+            },
+            {
+              "src": "images/obama-items/obama-campaign.jpg",
+              "label": "Campaign merchandise"
+            }
           ]
         },
         {
-          "src": "images/monkey-king-3.jpg",
-          "medium": "Ukiyo-e print",
-          "mediumAnswers": [
-            "ukiyo-e",
-            "ukiyo e",
-            "ukiyoe",
-            "ukiyo-e print",
-            "japanese woodblock",
-            "japanese print",
-            "yoshitoshi",
-            "color woodcut"
-          ]
-        },
-        {
-          "src": "images/monkey-king-4.jpg",
-          "medium": "Temple mural",
-          "mediumAnswers": [
-            "temple mural",
-            "mural",
-            "wall painting",
-            "fresco",
-            "corridor mural",
-            "long corridor",
-            "painted mural",
-            "architecture mural"
-          ]
-        },
-        {
-          "src": "images/monkey-king-5.jpg",
-          "medium": "Sculpture",
-          "mediumAnswers": [
-            "sculpture",
-            "statue",
-            "bronze sculpture",
-            "bronze statue",
-            "statue photo",
-            "figurine",
-            "3d sculpture"
-          ]
-        },
-        {
-          "src": "images/monkey-king-6.jpg",
-          "medium": "Film poster",
-          "mediumAnswers": [
-            "film poster",
-            "movie poster",
-            "poster",
-            "animation poster",
-            "animated film poster",
-            "havoc in heaven poster",
-            "cinema poster",
-            "movie still",
-            "film still"
+          "id": "theodore-roosevelt",
+          "name": "Theodore Roosevelt",
+          "aliases": [
+            "teddy roosevelt",
+            "teddy",
+            "t roosevelt",
+            "t. roosevelt",
+            "tr",
+            "president roosevelt",
+            "theo roosevelt",
+            "colonel roosevelt"
+          ],
+          "reveal": "Theodore Roosevelt \u2014 Panama Canal \u2192 National Park Service \u2192 Rough Riders \u2192 Bull Moose \u2192 pince-nez \u2192 teddy bear (judgment A).",
+          "images": [
+            {
+              "src": "images/roosevelt-items/roosevelt-panama.jpg",
+              "label": "Panama Canal"
+            },
+            {
+              "src": "images/roosevelt-items/roosevelt-nps.jpg",
+              "label": "National Park Service"
+            },
+            {
+              "src": "images/roosevelt-items/roosevelt-rough-riders.jpg",
+              "label": "Rough Riders"
+            },
+            {
+              "src": "images/roosevelt-items/roosevelt-bull-moose.jpg",
+              "label": "Bull Moose button"
+            },
+            {
+              "src": "images/roosevelt-items/roosevelt-pince-nez.jpg",
+              "label": "Pince-nez"
+            },
+            {
+              "src": "images/roosevelt-items/roosevelt-teddy-bear.jpg",
+              "label": "Teddy bear"
+            }
           ]
         }
       ]
-    },
-    {
-      "id": "james-bond-a",
-      "name": "James Bond",
-      "aliases": [
-        "james bond",
-        "007",
-        "agent 007",
-        "bond",
-        "james bond 007",
-        "ian fleming bond",
-        "secret agent bond",
-        "bond james bond"
-      ],
-      "reveal": "James Bond — six associated items and places, least to most tied to 007: Casino de Monte-Carlo, SIS Building (Vauxhall Cross), Goldeneye estate, Walther PPK, vodka martini, Aston Martin DB5.",
-      "images": [
-        {
-          "src": "images/bond-items/bond-monte-carlo.jpg",
-          "medium": "Casino",
-          "mediumAnswers": [
-            "casino",
-            "monte carlo casino",
-            "monte-carlo casino",
-            "casino de monte-carlo",
-            "casino building",
-            "gambling house",
-            "casino exterior"
-          ]
-        },
-        {
-          "src": "images/bond-items/bond-sis.jpg",
-          "medium": "Headquarters",
-          "mediumAnswers": [
-            "headquarters",
-            "hq",
-            "intelligence headquarters",
-            "government building",
-            "office building",
-            "mi6 building",
-            "sis building",
-            "spy headquarters",
-            "secret intelligence service building",
-            "vauxhall cross"
-          ]
-        },
-        {
-          "src": "images/bond-items/bond-goldeneye.jpg",
-          "medium": "Estate",
-          "mediumAnswers": [
-            "estate",
-            "villa",
-            "writer's estate",
-            "writers estate",
-            "house",
-            "jamaica estate",
-            "goldeneye estate",
-            "fleming estate",
-            "beach house"
-          ]
-        },
-        {
-          "src": "images/bond-items/bond-walther-ppk.jpg",
-          "medium": "Handgun",
-          "mediumAnswers": [
-            "handgun",
-            "pistol",
-            "gun",
-            "firearm",
-            "semi-automatic pistol",
-            "walther ppk",
-            "ppk",
-            "sidearm"
-          ]
-        },
-        {
-          "src": "images/bond-items/bond-martini.jpg",
-          "medium": "Cocktail",
-          "mediumAnswers": [
-            "cocktail",
-            "drink",
-            "martini",
-            "vodka martini",
-            "mixed drink",
-            "cocktail glass",
-            "beverage"
-          ]
-        },
-        {
-          "src": "images/bond-items/bond-db5.jpg",
-          "medium": "Sports car",
-          "mediumAnswers": [
-            "sports car",
-            "car",
-            "automobile",
-            "grand tourer",
-            "aston martin",
-            "aston martin db5",
-            "db5",
-            "classic car",
-            "coupe"
-          ]
-        }
-      ],
-      "ladderPack": "A",
-      "ladderMethod": "Judgment call of association strength with James Bond"
-    },
-    {
-      "id": "james-bond-b",
-      "name": "James Bond",
-      "aliases": [
-        "james bond",
-        "007",
-        "agent 007",
-        "bond",
-        "james bond 007",
-        "ian fleming bond",
-        "secret agent bond",
-        "bond james bond"
-      ],
-      "reveal": "James Bond — item/location association pack B (Google Trends Bond-tethered search interest (US, today 5-y, ascending mean)). Least→most associated: Casino → Headquarters → Handgun → Cocktail → Estate → Sports car (Casino de Monte-Carlo (Monaco); SIS / MI6 Building, Vauxhall Cross; Walther PPK; Vodka martini; Goldeneye estate (Oracabessa, Jamaica); Aston Martin DB5 (Skyfall film car)).",
-      "images": [
-        {
-          "src": "images/bond-items/bond-monte-carlo.jpg",
-          "medium": "Casino",
-          "mediumAnswers": [
-            "casino",
-            "monte carlo casino",
-            "monte-carlo casino",
-            "casino de monte-carlo",
-            "casino building",
-            "gambling house",
-            "casino exterior"
-          ]
-        },
-        {
-          "src": "images/bond-items/bond-sis.jpg",
-          "medium": "Headquarters",
-          "mediumAnswers": [
-            "headquarters",
-            "hq",
-            "intelligence headquarters",
-            "government building",
-            "office building",
-            "mi6 building",
-            "sis building",
-            "spy headquarters",
-            "secret intelligence service building",
-            "vauxhall cross"
-          ]
-        },
-        {
-          "src": "images/bond-items/bond-walther-ppk.jpg",
-          "medium": "Handgun",
-          "mediumAnswers": [
-            "handgun",
-            "pistol",
-            "gun",
-            "firearm",
-            "semi-automatic pistol",
-            "walther ppk",
-            "ppk",
-            "sidearm"
-          ]
-        },
-        {
-          "src": "images/bond-items/bond-martini.jpg",
-          "medium": "Cocktail",
-          "mediumAnswers": [
-            "cocktail",
-            "drink",
-            "martini",
-            "vodka martini",
-            "mixed drink",
-            "cocktail glass",
-            "beverage"
-          ]
-        },
-        {
-          "src": "images/bond-items/bond-goldeneye.jpg",
-          "medium": "Estate",
-          "mediumAnswers": [
-            "estate",
-            "villa",
-            "writer's estate",
-            "writers estate",
-            "house",
-            "jamaica estate",
-            "goldeneye estate",
-            "fleming estate",
-            "beach house"
-          ]
-        },
-        {
-          "src": "images/bond-items/bond-db5.jpg",
-          "medium": "Sports car",
-          "mediumAnswers": [
-            "sports car",
-            "car",
-            "automobile",
-            "grand tourer",
-            "aston martin",
-            "aston martin db5",
-            "db5",
-            "classic car",
-            "coupe"
-          ]
-        }
-      ],
-      "ladderPack": "B",
-      "ladderMethod": "Google Trends Bond-tethered search interest (US, today 5-y, ascending mean)"
-    },
-    {
-      "id": "james-bond-c",
-      "name": "James Bond",
-      "aliases": [
-        "james bond",
-        "007",
-        "agent 007",
-        "bond",
-        "james bond 007",
-        "ian fleming bond",
-        "secret agent bond",
-        "bond james bond"
-      ],
-      "reveal": "James Bond — item/location association pack C (Wikimedia Commons file pageviews (365d user views, ascending)). Least→most associated: Cocktail → Headquarters → Casino → Estate → Sports car → Handgun (Vodka martini; SIS / MI6 Building, Vauxhall Cross; Casino de Monte-Carlo (Monaco); Goldeneye estate (Oracabessa, Jamaica); Aston Martin DB5 (Skyfall film car); Walther PPK).",
-      "images": [
-        {
-          "src": "images/bond-items/bond-martini.jpg",
-          "medium": "Cocktail",
-          "mediumAnswers": [
-            "cocktail",
-            "drink",
-            "martini",
-            "vodka martini",
-            "mixed drink",
-            "cocktail glass",
-            "beverage"
-          ]
-        },
-        {
-          "src": "images/bond-items/bond-sis.jpg",
-          "medium": "Headquarters",
-          "mediumAnswers": [
-            "headquarters",
-            "hq",
-            "intelligence headquarters",
-            "government building",
-            "office building",
-            "mi6 building",
-            "sis building",
-            "spy headquarters",
-            "secret intelligence service building",
-            "vauxhall cross"
-          ]
-        },
-        {
-          "src": "images/bond-items/bond-monte-carlo.jpg",
-          "medium": "Casino",
-          "mediumAnswers": [
-            "casino",
-            "monte carlo casino",
-            "monte-carlo casino",
-            "casino de monte-carlo",
-            "casino building",
-            "gambling house",
-            "casino exterior"
-          ]
-        },
-        {
-          "src": "images/bond-items/bond-goldeneye.jpg",
-          "medium": "Estate",
-          "mediumAnswers": [
-            "estate",
-            "villa",
-            "writer's estate",
-            "writers estate",
-            "house",
-            "jamaica estate",
-            "goldeneye estate",
-            "fleming estate",
-            "beach house"
-          ]
-        },
-        {
-          "src": "images/bond-items/bond-db5.jpg",
-          "medium": "Sports car",
-          "mediumAnswers": [
-            "sports car",
-            "car",
-            "automobile",
-            "grand tourer",
-            "aston martin",
-            "aston martin db5",
-            "db5",
-            "classic car",
-            "coupe"
-          ]
-        },
-        {
-          "src": "images/bond-items/bond-walther-ppk.jpg",
-          "medium": "Handgun",
-          "mediumAnswers": [
-            "handgun",
-            "pistol",
-            "gun",
-            "firearm",
-            "semi-automatic pistol",
-            "walther ppk",
-            "ppk",
-            "sidearm"
-          ]
-        }
-      ],
-      "ladderPack": "C",
-      "ladderMethod": "Wikimedia Commons file pageviews (365d user views, ascending)"
     }
   ],
   "schedule": {
-    "2026-12-09": "james-bond-a",
-    "2026-12-10": "james-bond-a",
-    "2026-12-11": "james-bond-a",
-    "2026-12-12": "james-bond-a",
-    "2026-12-13": "james-bond-a",
-    "2026-12-14": "james-bond-a",
-    "2026-12-15": "james-bond-a",
-    "2026-12-16": "james-bond-a",
-    "2026-12-17": "james-bond-a",
-    "2026-12-18": "james-bond-a",
-    "2026-12-19": "james-bond-a",
-    "2026-12-20": "james-bond-a",
-    "2026-12-21": "james-bond-a",
-    "2026-12-22": "james-bond-a"
+    "2026-12-09": "presidents-v1",
+    "2026-12-10": "presidents-v1",
+    "2026-12-11": "presidents-v1",
+    "2026-12-12": "presidents-v1",
+    "2026-12-13": "presidents-v1",
+    "2026-12-14": "presidents-v1",
+    "2026-12-15": "presidents-v1",
+    "2026-12-16": "presidents-v1",
+    "2026-12-17": "presidents-v1",
+    "2026-12-18": "presidents-v1",
+    "2026-12-19": "presidents-v1",
+    "2026-12-20": "presidents-v1",
+    "2026-12-21": "presidents-v1",
+    "2026-12-22": "presidents-v1"
   }
 }
