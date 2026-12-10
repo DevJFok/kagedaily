@@ -15,12 +15,14 @@
           ]
         },
         reveal: 'Theme: President. Three subjects, easiest first: Donald Trump → Barack Obama → Theodore Roosevelt.',
+        funFact: 'One office, three wildly different souvenir trails. Trump’s ladder ends at a red hat; Obama’s at Hope-era campaign merch; Theodore Roosevelt’s at the teddy bear that still wears his nickname — with a Bull Moose detour in between. Same job title; the objects tell you which desk.',
         subjects: [
           {
             id: 'donald-trump',
             name: 'Donald Trump',
             aliases: ['trump', 'donald j trump', 'donald j. trump', 'president trump', 'djt'],
             reveal: 'Donald Trump — golf → Trump Tower → White House → Mar-a-Lago → border wall → MAGA hat.',
+            funFact: 'From fairway to MAGA — a brand that treats the presidency like the flagship property.',
             images: [
               { src: 'images/trump-items/trump-golf.jpg', label: 'Trump National Golf Club' },
               { src: 'images/trump-items/trump-tower.jpg', label: 'Trump Tower' },
@@ -35,6 +37,7 @@
             name: 'Barack Obama',
             aliases: ['obama', 'barack hussein obama', 'president obama', 'barack h obama'],
             reveal: 'Barack Obama — UChicago Law → Harvard Law → basketball → Chicago → Nobel Peace Prize → campaign merch.',
+            funFact: 'Law school → pickup ball → Chicago → Nobel → the O logo. A climb from seminar rooms to slogan merch.',
             images: [
               { src: 'images/obama-items/obama-uchicago-law.jpg', label: 'UChicago Law' },
               { src: 'images/obama-items/obama-harvard-law.jpg', label: 'Harvard Law' },
@@ -52,6 +55,7 @@
               'president roosevelt', 'theo roosevelt', 'colonel roosevelt'
             ],
             reveal: 'Theodore Roosevelt — Panama Canal → NPS → Rough Riders → Bull Moose → pince-nez → teddy bear.',
+            funFact: 'Canal digger, park champion, Rough Rider, Bull Moose — and the only president with a plush animal named after him.',
             images: [
               { src: 'images/roosevelt-items/roosevelt-panama.jpg', label: 'Panama Canal' },
               { src: 'images/roosevelt-items/roosevelt-nps.jpg', label: 'National Park Service' },
@@ -106,6 +110,7 @@
       name: s.name,
       aliases: Array.isArray(s.aliases) ? s.aliases.slice() : [],
       reveal: s.reveal || '',
+      funFact: s.funFact || '',
       images: images
     };
   }
@@ -133,6 +138,7 @@
       id: String(raw.id),
       theme: theme,
       reveal: raw.reveal || '',
+      funFact: raw.funFact || '',
       subjects: subjects
     };
   }

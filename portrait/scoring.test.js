@@ -59,5 +59,6 @@ test('share text includes people marks, guesses and theme, not types', () => {
 
 test('give-up penalty constant is six guess-equivalents', () => {
   assert.equal(scoring.GIVE_UP_GUESS_PENALTY, 6);
+  assert.equal(scoring.POST_REVEAL_MAX_GUESSES, 3);
   assert.equal(scoring.MISSING_PERSON_PENALTY, 500);
 });

@@ -10,6 +10,7 @@
   var SITE_URL = 'https://staging.kagedaily.com/portrait/';
   var SETS = root.PortraitScoring.SETS_PER_PACK;
   var CARDS = root.PortraitScoring.CARDS_PER_SET;
+  var POST_REVEAL_MAX = root.PortraitScoring.POST_REVEAL_MAX_GUESSES;
 
   var $ = function (id) { return document.getElementById(id); };
   var state = {
@@ -18,6 +19,8 @@
     date: '',
     setIndex: 0,
     shownInSet: [1, 0, 0],
+    // Person guesses made after all 6 cards in that set are already open.
+    postRevealGuesses: [0, 0, 0],
     personSolved: [false, false, false],
     personGivenUp: [false, false, false],
     themeSolved: false,
@@ -69,6 +72,15 @@
     var n = 0;
     for (var i = 0; i < SETS; i++) if (state.personSolved[i]) n += 1;
     return n;
+  }
+
+  function setFullyRevealed(i) {
+    return (state.shownInSet[i] || 0) >= CARDS || roundDone(i);
+  }
+
+  function postRevealLeft(i) {
+    var used = state.postRevealGuesses[i] || 0;
+    return Math.max(0, POST_REVEAL_MAX - used);
   }
 
   function runComplete() {
@@ -190,6 +202,7 @@
       packId: state.pack && state.pack.id,
       setIndex: state.setIndex,
       shownInSet: state.shownInSet.slice(),
+      postRevealGuesses: state.postRevealGuesses.slice(),
       personSolved: state.personSolved.slice(),
       personGivenUp: state.personGivenUp.slice(),
       themeSolved: state.themeSolved,
@@ -317,27 +330,63 @@
     persistProgress();
     updateLiveScore();
     if ((state.shownInSet[state.setIndex] || 1) >= CARDS) {
-      say('Not quite — all six clues are open. Keep guessing, or give up this person.');
+      state.postRevealGuesses[state.setIndex] =
+        (state.postRevealGuesses[state.setIndex] || 0) + 1;
+      persistProgress();
+      var left = postRevealLeft(state.setIndex);
+      if (left <= 0) {
+        say('Out of post-reveal guesses — moving on.');
+        setTimeout(function () {
+          forceCloseRound('exhausted');
+        }, 450);
+        return;
+      }
+      say(
+        'Not quite — all six clues are open. ' +
+          left + (left === 1 ? ' guess' : ' guesses') +
+          ' left, or give up this person.'
+      );
       updateGuessPlaceholders();
       return;
     }
-    say('Not yet — another clue opens.');
     revealNextInSet();
+    if (setFullyRevealed(state.setIndex)) {
+      say(
+        'All six clues are open — ' + POST_REVEAL_MAX +
+          ' more person guesses, then we move on. Or give up.'
+      );
+    } else {
+      say('Not yet — another clue opens.');
+    }
   }
 
-  function giveUpPerson() {
+  // Close the current person round without a solve.
+  // reason: 'give-up' applies the early-bailout guess penalty; 'exhausted'
+  // (3 wrongs after full reveal) does not — those guesses already counted.
+  function forceCloseRound(reason) {
     if (state.finished || !state.pack) return;
     if (allRoundsDone() || roundDone(state.setIndex)) return;
     var subject = currentSubject();
     state.personGivenUp[state.setIndex] = true;
     state.shownInSet[state.setIndex] = CARDS;
-    // Give-up spends a guess-slot penalty so early bailouts cannot beat a full solve.
-    state.totalGuesses += root.PortraitScoring.GIVE_UP_GUESS_PENALTY;
+    if (reason === 'give-up') {
+      state.totalGuesses += root.PortraitScoring.GIVE_UP_GUESS_PENALTY;
+    }
     $('guess-person').value = '';
     persistProgress();
     updateLiveScore();
-    say('Gave up — it was ' + subject.name + '.', false);
+    if (reason === 'exhausted') {
+      say('Time’s up — it was ' + subject.name + '.', false);
+    } else {
+      say('Gave up — it was ' + subject.name + '.', false);
+    }
     setTimeout(function () { advanceAfterRound(); maybeFinish(); }, 700);
+  }
+
+  function giveUpPerson() {
+    if (state.finished || !state.pack) return;
+    if (allRoundsDone() || roundDone(state.setIndex)) return;
+    forceCloseRound('give-up');
   }
 
   function submitTheme() {
@@ -389,19 +438,38 @@
 
   function showResults(total) {
     showScreen('result');
-    var names = state.pack.subjects.map(function (s, i) {
-      if (state.personSolved[i]) return s.name;
-      if (state.personGivenUp[i]) return s.name + ' (gave up)';
-      return s.name;
-    }).join(' · ');
-    $('result-title').textContent = state.pack.theme.name + ' · ' + names;
+    var themeName = state.pack.theme.name;
+    $('result-title').textContent = 'Fun fact · ' + themeName;
+
+    var funEl = $('fun-fact');
+    var packFact = state.pack.funFact || '';
+    if (funEl) {
+      funEl.textContent = packFact ||
+        (state.pack.reveal || ('Theme: ' + themeName + '.'));
+    }
+
+    var subjectsEl = $('fun-fact-subjects');
+    if (subjectsEl) {
+      subjectsEl.textContent = '';
+      state.pack.subjects.forEach(function (s, i) {
+        var li = document.createElement('li');
+        var status = state.personSolved[i]
+          ? ''
+          : (state.personGivenUp[i] ? ' (moved on)' : '');
+        var bit = s.funFact || s.reveal || '';
+        li.textContent = s.name + status + (bit ? ' — ' + bit : '');
+        subjectsEl.appendChild(li);
+      });
+    }
+
     $('final-score').textContent = String(total);
-    var notes = [];
-    if (state.pack.reveal) notes.push(state.pack.reveal);
-    state.pack.subjects.forEach(function (s) {
-      if (s.reveal) notes.push(s.reveal);
-    });
-    $('reveal-note').textContent = notes.join(' ');
+    var meta = $('result-meta');
+    if (meta) {
+      meta.textContent =
+        state.totalGuesses + ' guesses · ' +
+        personsSolvedCount() + '/' + SETS + ' people · ' +
+        (state.themeSolved ? 'theme ✓' : 'theme —');
+    }
     var text = root.PortraitScoring.buildShareText({
       mode: state.mode,
       date: state.mode === 'daily' ? state.date : '',
@@ -451,6 +519,10 @@
       ? resume.shownInSet.slice()
       : [1, 0, 0];
     if (!state.shownInSet[state.setIndex]) state.shownInSet[state.setIndex] = 1;
+    state.postRevealGuesses = resume && Array.isArray(resume.postRevealGuesses)
+      ? resume.postRevealGuesses.slice()
+      : [0, 0, 0];
+    while (state.postRevealGuesses.length < SETS) state.postRevealGuesses.push(0);
     state.personSolved = resume && Array.isArray(resume.personSolved)
       ? resume.personSolved.slice()
       : [false, false, false];

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Portrait · Kage Daily</title>
-<meta name="description" content="One theme, three rounds of six clues. Guess each person or give up and move on; guess the theme anytime — fewer guesses score higher.">
+<meta name="description" content="One theme, three rounds of six clues. Guess each person or give up and move on; after all six cards are open you get three more tries. Guess the theme anytime — fewer guesses score higher.">
 <link rel="stylesheet" href="../assets/site-chrome.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -38,7 +38,7 @@
         <span class="stat">Best <strong id="best">0</strong></span>
       </div>
     </div>
-    <p class="lead">One overarching theme, three rounds of six associated items and places — only one set of six on screen at a time. Within a round, clues climb from niche to popular. Rounds go easiest person first, hardest last. Guess the person or give up to move to the next set; guess the theme anytime. Fewer total guesses score higher.</p>
+    <p class="lead">One overarching theme, three rounds of six associated items and places — only one set of six on screen at a time. Within a round, clues climb from niche to popular. Rounds go easiest person first, hardest last. Guess the person or give up to move on; once all six cards are open you get three more person guesses, then the next set. Guess the theme anytime. Fewer total guesses score higher.</p>
     <div class="mode-actions">
       <button type="button" class="btn primary" id="play-daily">Play today</button>
       <button type="button" class="btn" id="play-unlimited">Unlimited</button>
@@ -73,10 +73,14 @@
 
   <section class="screen" id="result" hidden>
     <div class="result-card">
-      <h2 id="result-title">Portrait solved</h2>
-      <div class="final" id="final-score">0</div>
-      <div class="label">final score</div>
-      <p class="reveal-note" id="reveal-note"></p>
+      <h2 id="result-title">Fun fact</h2>
+      <p class="fun-fact" id="fun-fact"></p>
+      <ul class="fun-fact-subjects" id="fun-fact-subjects" aria-label="Subject fun facts"></ul>
+      <div class="result-score-block">
+        <div class="final" id="final-score">0</div>
+        <div class="label">final score</div>
+        <p class="result-meta" id="result-meta"></p>
+      </div>
       <pre class="share-preview" id="share-preview" aria-label="Share text"></pre>
       <div class="mode-actions result-actions">
         <button type="button" class="btn primary" id="share">Share results</button>

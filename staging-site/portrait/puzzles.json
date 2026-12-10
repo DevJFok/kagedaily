@@ -17,6 +17,7 @@
         ]
       },
       "reveal": "Theme: President. Three rounds, easiest subject first: Donald Trump \u2192 Barack Obama \u2192 Theodore Roosevelt (more niche). Within each round, cards climb niche \u2192 popular association.",
+      "funFact": "One office, three wildly different souvenir trails. Trump\u2019s ladder ends at a red hat; Obama\u2019s at Hope-era campaign merch; Theodore Roosevelt\u2019s at the teddy bear that still wears his nickname \u2014 with a Bull Moose detour in between. Same job title; the objects tell you which desk.",
       "subjects": [
         {
           "id": "donald-trump",
@@ -30,6 +31,7 @@
             "the donald"
           ],
           "reveal": "Donald Trump \u2014 golf \u2192 Trump Tower \u2192 White House \u2192 Mar-a-Lago \u2192 border wall \u2192 MAGA hat (judgment A).",
+          "funFact": "From fairway to MAGA \u2014 a brand that treats the presidency like the flagship property.",
           "images": [
             {
               "src": "images/trump-items/trump-golf.jpg",
@@ -68,6 +70,7 @@
             "barack h. obama"
           ],
           "reveal": "Barack Obama \u2014 UChicago Law \u2192 Harvard Law \u2192 basketball \u2192 Chicago \u2192 Nobel Peace Prize \u2192 campaign merch (judgment A).",
+          "funFact": "Law school \u2192 pickup ball \u2192 Chicago \u2192 Nobel \u2192 the O logo. A climb from seminar rooms to slogan merch.",
           "images": [
             {
               "src": "images/obama-items/obama-uchicago-law.jpg",
@@ -109,6 +112,7 @@
             "colonel roosevelt"
           ],
           "reveal": "Theodore Roosevelt \u2014 Panama Canal \u2192 National Park Service \u2192 Rough Riders \u2192 Bull Moose \u2192 pince-nez \u2192 teddy bear (judgment A).",
+          "funFact": "Canal digger, park champion, Rough Rider, Bull Moose \u2014 and the only president with a plush animal named after him.",
           "images": [
             {
               "src": "images/roosevelt-items/roosevelt-panama.jpg",
