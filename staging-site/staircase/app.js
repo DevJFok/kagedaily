@@ -24,7 +24,7 @@
 
   function say(text) { $('msg').textContent = text || ''; }
 
-  // Live length badge under the input: accent when open, red when taken, green pop on accept.
+  // Live length badge inside the input (before Enter): accent when open, red when taken, green pop on accept.
   function updateLenCounter(opts) {
     opts = opts || {};
     var el = $('lenCounter');

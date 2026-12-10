@@ -49,10 +49,10 @@
     <div class="dock">
       <div class="entry">
         <input id="input" type="text" inputmode="text" autocomplete="off" placeholder="Type a word" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Type a word" aria-describedby="lenCounter">
+        <div class="len-counter" id="lenCounter" hidden aria-live="polite">
+          <span class="len-counter-num" id="lenCounterNum">0</span>
+        </div>
         <button type="button" id="enter">Enter</button>
-      </div>
-      <div class="len-counter" id="lenCounter" hidden aria-live="polite">
-        <span class="len-counter-num" id="lenCounterNum">0</span>
       </div>
       <div class="actions">
         <button type="button" class="btn primary" id="finish">Finish</button>
