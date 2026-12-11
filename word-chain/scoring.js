@@ -10,13 +10,52 @@
     return /^[a-z]+$/.test(word);
   }
 
-  // Dictionary = approved Set from /api/words (EntendreRemote.approved), optionally
-  // with Words.isDictionaryWord already wrapped by remote.js.
+  // Dictionary for play = shared /api/words approved Set, minus bans, intersected with
+  // Words.isDictionaryWord (WordNet lemmas + simple inflections). That keeps Word Chain
+  // on the shared DB while rejecting brands / names / IP tokens that are not English words.
   function isKnownWord(word, approved) {
     var w = norm(word);
     if (!isAlphaWord(w)) return false;
     if (approved && typeof approved.has === 'function' && approved.has(w)) return true;
     return false;
+  }
+
+  // Build the play allowlist once after /api/words loads.
+  // isDictionaryWord(w) may return a boolean or a Promise<boolean> (Words.isDictionaryWord).
+  function buildPlayDictionary(approved, blocked, isDictionaryWord) {
+    var words = [];
+    if (approved && typeof approved.forEach === 'function') {
+      approved.forEach(function (w) { words.push(norm(w)); });
+    } else if (Array.isArray(approved)) {
+      for (var i = 0; i < approved.length; i++) words.push(norm(approved[i]));
+    }
+
+    function keep(w) {
+      if (!isAlphaWord(w)) return false;
+      if (blocked && typeof blocked.has === 'function' && blocked.has(w)) return false;
+      return true;
+    }
+
+    if (typeof isDictionaryWord !== 'function') {
+      var syncSet = new Set();
+      for (var s = 0; s < words.length; s++) {
+        if (keep(words[s])) syncSet.add(words[s]);
+      }
+      return Promise.resolve(syncSet);
+    }
+
+    return Promise.all(words.map(function (w) {
+      if (!keep(w)) return null;
+      return Promise.resolve(isDictionaryWord(w)).then(function (ok) {
+        return ok ? w : null;
+      });
+    })).then(function (list) {
+      var out = new Set();
+      for (var j = 0; j < list.length; j++) {
+        if (list[j]) out.add(list[j]);
+      }
+      return out;
+    });
   }
 
   // requiredStart: daily letter for the first word, else last letter of previous accepted word.
@@ -87,6 +126,7 @@
     norm: norm,
     isAlphaWord: isAlphaWord,
     isKnownWord: isKnownWord,
+    buildPlayDictionary: buildPlayDictionary,
     validateCandidate: validateCandidate,
     nextRequiredLetter: nextRequiredLetter,
     averageWordLength: averageWordLength,

@@ -1,7 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
-  categoryWords, sharedCount, validateArchiveChange, isHiddenTag,
+  categoryWords, sharedCount, sharedWords, wordsInCategory, partitionPair,
+  validateArchiveChange, isHiddenTag,
   staircaseCategories, validateStaircaseArchiveChange, lengthsForWords,
   missingLadderLengths, STAIR_LADDER_RUNGS,
 } = require('../lib/archiveAdmin');
@@ -94,4 +95,21 @@ test('partial length coverage (old 3-rung rule) is not enough to schedule', () =
   assert.ok(missing.length > 0);
   assert.equal(staircaseCategories(partial).length, 0);
   assert.equal(validateStaircaseArchiveChange({ date: '2026-12-10', category: 'color' }, partial).ok, false);
+});
+
+test('wordsInCategory and sharedWords return sorted lists', () => {
+  const map = categoryWords(words);
+  assert.deepEqual(wordsInCategory(map, 'Fruit'), ['lime', 'orange']);
+  assert.deepEqual(sharedWords(map, 'color', 'food'), ['lime', 'orange']);
+  assert.deepEqual(wordsInCategory(map, 'nothing'), []);
+});
+
+test('partitionPair matches Entendre AB / A-only / B-only', () => {
+  const map = categoryWords(words);
+  const part = partitionPair(map, 'Color', 'Food');
+  assert.deepEqual(part.both, ['lime', 'orange']);
+  assert.deepEqual(part.aOnly, ['red']);
+  assert.deepEqual(part.bOnly, ['bread']);
+  assert.deepEqual(part.counts, { both: 2, aOnly: 1, bOnly: 1 });
+  assert.equal(part.counts.both, sharedCount(map, 'color', 'food'));
 });
