@@ -64,13 +64,13 @@ for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html',
 copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
 copyDir(path.join(ROOT, 'entendre'), path.join(OUT, 'entendre'));
 copyDir(path.join(ROOT, 'staircase'), path.join(OUT, 'staircase'));
-copyDir(path.join(ROOT, 'portrait'), path.join(OUT, 'portrait'));
+copyDir(path.join(ROOT, 'gallery'), path.join(OUT, 'gallery'));
 // Staging-only review page for admins. It is not part of production and is marked noindex in its own source.
 fs.mkdirSync(path.join(OUT, 'admin'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'staging-admin', 'index.html'), path.join(OUT, 'admin', 'index.html'));
 fs.rmSync(path.join(OUT, 'CNAME'), { force: true }); // staging is not a custom domain build
 
-for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html', 'entendre/index.html', 'staircase/index.html', 'portrait/index.html']) edit(f, htmlStaging);
+for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html', 'entendre/index.html', 'staircase/index.html', 'gallery/index.html']) edit(f, htmlStaging);
 fs.rmSync(path.join(OUT, 'entendre', 'ads.js'), { force: true });
 
 // App Check, game page: the token wrapper loads before review-queue.js; the App Check library loads after account.js.
@@ -90,9 +90,9 @@ const staircaseAppCheckAdded = edit('staircase/index.html', (s) => {
   return s.replace(queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag)
     .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
 });
-const portraitAppCheckAdded = edit('portrait/index.html', (s) => {
+const galleryAppCheckAdded = edit('gallery/index.html', (s) => {
   const accountTag = '<script src="../entendre/account.js"></script>';
-  if (!s.includes(accountTag)) throw new Error('staging build could not place App Check in portrait/index.html');
+  if (!s.includes(accountTag)) throw new Error('staging build could not place App Check in gallery/index.html');
   return s.replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>\n<script src="../entendre/appcheck.js"></script>');
 });
 // App Check, homepage + leaderboard: the library and appcheck.js load after account.js, so /api/my-scores and /api/profile carry the token.
@@ -148,4 +148,4 @@ if (leftovers.length) throw new Error('Production identifier left in: ' + leftov
 
 console.log(JSON.stringify({ built: OUT, reviewEndpointSet: reviewChanged, firebaseConfigRemoved: firebaseChanged,
   sheetsRepointed: remoteChanged, roomDatabase: STAGING_DB_URL, prodLinksRepointed: linksRepointed, appCheckAdded,
-  homeAppCheckAdded, leaderboardAppCheckAdded, staircaseAppCheckAdded, portraitAppCheckAdded }));
+  homeAppCheckAdded, leaderboardAppCheckAdded, staircaseAppCheckAdded, galleryAppCheckAdded }));
