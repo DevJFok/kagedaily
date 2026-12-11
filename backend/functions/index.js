@@ -534,9 +534,11 @@ exports.adminBanned = onRequest({ region: 'us-central1', cors: false, maxInstanc
 // Firestore kagedaily_archive is the source of truth; the game reads it through /api/archive.
 // ?game=staircase (GET) / body.game=staircase (POST) uses kagedaily_staircase_archive with a single category per day.
 const {
-  categoryWords, sharedCount, validateArchiveChange,
-  staircaseCategories, validateStaircaseArchiveChange, lengthsForWords,
+  categoryWords, sharedCount, wordsInCategory, partitionPair, validateArchiveChange,
+  staircaseCategories, validateStaircaseArchiveChange, lengthsForWords, normCat,
 } = require('./lib/archiveAdmin');
+const { prepareManualWord } = require('./lib/adminWord');
+const { normalizeCategories } = require('./lib/categories');
 
 async function playableMap() {
   const snap = await admin.firestore().collection('kagedaily_words').get();
@@ -624,6 +626,106 @@ exports.adminArchiveSet = onRequest({ region: 'us-central1', cors: false, maxIns
     return res.json({ ok: true, game: 'entendre', date: v.date, shared: sharedCount(map, v.category_a, v.category_b) });
   } catch (err) {
     console.error('admin archive set failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+function categorySummaries(map) {
+  return [...map.entries()].map(([name, set]) => ({ name, words: set.size }))
+    .sort((x, y) => (x.name < y.name ? -1 : 1));
+}
+
+// Full word list for one playable category (shared DB). Also returns every category summary for the admin picker.
+exports.adminCategoryWords = onRequest({ region: 'us-central1', cors: false, maxInstances: 2 }, async (req, res) => {
+  if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  if (!(await adminUid(req))) return res.status(403).json({ ok: false, error: 'admin only' });
+  try {
+    const map = await playableMap();
+    const categories = categorySummaries(map);
+    const category = normCat(req.query.category);
+    res.set('Cache-Control', 'no-store');
+    if (!category) return res.json({ ok: true, categories });
+    if (!map.has(category)) {
+      return res.status(404).json({ ok: false, error: 'no words in category: ' + category, categories });
+    }
+    const words = wordsInCategory(map, category);
+    return res.json({ ok: true, category, words, count: words.length, categories });
+  } catch (err) {
+    console.error('admin category words failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// Entendre answer sheet for a category pair: both (AB), A-only, B-only.
+exports.adminEntendreAnswers = onRequest({ region: 'us-central1', cors: false, maxInstances: 2 }, async (req, res) => {
+  if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  if (!(await adminUid(req))) return res.status(403).json({ ok: false, error: 'admin only' });
+  try {
+    const a = normCat(req.query.a);
+    const b = normCat(req.query.b);
+    if (!a || !b) return res.status(400).json({ ok: false, error: 'pick both categories' });
+    if (a === b) return res.status(400).json({ ok: false, error: 'pick two different categories' });
+    const map = await playableMap();
+    if (!map.has(a)) return res.status(404).json({ ok: false, error: 'no words in category: ' + a });
+    if (!map.has(b)) return res.status(404).json({ ok: false, error: 'no words in category: ' + b });
+    const part = partitionPair(map, a, b);
+    res.set('Cache-Control', 'no-store');
+    return res.json({ ok: true, ...part });
+  } catch (err) {
+    console.error('admin entendre answers failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// Manual add/merge a custom word into the shared word DB (used by Entendre and Staircase).
+exports.adminWord = onRequest({ region: 'us-central1', cors: false, maxInstances: 2 }, async (req, res) => {
+  if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  const uid = await adminUid(req);
+  if (!uid) return res.status(403).json({ ok: false, error: 'admin only' });
+  try {
+    const body = bodyOf(req);
+    const store = createDecisionStore();
+    const tree = await store.loadTree();
+    const { word, plural, singular } = (() => {
+      const w = String(body.word || '').trim().toLowerCase();
+      const p = String(body.plural || '').trim().toLowerCase();
+      const s = String(body.singular || '').trim().toLowerCase();
+      return { word: w, plural: p, singular: s };
+    })();
+    const forms = [...new Set([word, plural, singular].filter(Boolean))];
+    const existingWords = forms.length ? await store.getWords(forms) : {};
+    const prepared = prepareManualWord(body, { tree, existingWords });
+    if (!prepared.ok) return res.status(400).json(prepared);
+    const v = prepared.value;
+    for (const write of v.writes) {
+      const data = { categories: write.categories, type: write.type };
+      if (write.plural) data.plural = write.plural;
+      if (write.singular) data.singular = write.singular;
+      // Persist plural/singular fields on the primary doc when present.
+      await admin.firestore().doc(`kagedaily_words/${write.word}`).set({
+        word: write.word,
+        categories: normalizeCategories(data.categories),
+        type: data.type,
+        approved_at: new Date(),
+        ...(write.plural ? { plural: write.plural } : {}),
+        ...(write.singular ? { singular: write.singular } : {}),
+        updated_by: uid,
+      }, { merge: true });
+    }
+    // Manual add means the word should be playable — drop any ban.
+    const banRef = admin.firestore().doc(`kagedaily_banned/${v.word}`);
+    if ((await banRef.get()).exists) await banRef.delete();
+    return res.json({
+      ok: true,
+      word: v.word,
+      categories: v.categories,
+      type: v.type,
+      created: v.created,
+      merged: v.merged,
+      forms: v.writes.map((w) => w.word),
+    });
+  } catch (err) {
+    console.error('admin word write failed', err && err.message);
     return res.status(500).json({ ok: false, error: 'server error' });
   }
 });

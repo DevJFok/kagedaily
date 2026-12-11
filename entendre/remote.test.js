@@ -60,4 +60,12 @@ buildLists([
 ], [['word']]);
 assert.ok(remote.curated.flower.has('rose') && remote.curated.plants.has('rose'), 'array categories load');
 assert.ok(remote.curated['4 letters'], 'length tags from array cells are curated');
+// Length tags are playable; starts-with stay hidden. Approved allowlist still includes the word.
+buildLists([
+  ['word', 'category', 'type', 'status'],
+  ['quokka', '6 letters,starts with q,starts with letter,word length', 'dictionary', 'approved'],
+], [['word']]);
+assert.ok(remote.approved.has('quokka'), 'approved word with objective tags still in approved');
+assert.ok(remote.curated['6 letters'], 'length tags are curated for daily play');
+assert.ok(!remote.curated['starts with q'] && !remote.curated['word length'], 'starts-with tags stay hidden');
 console.log('all remote tests passed');

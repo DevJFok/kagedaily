@@ -78,13 +78,16 @@
     wordRows.slice(1).forEach(function (r) {
       var cats = parseCategoryCell(r[ci]).filter(function (c) { return c && !isHiddenTag(c); });
       var word = norm(r[wi]), status = norm(r[si]);
-      if (!cats.length || !word || status !== 'approved') return;
-      // One row per word; membership is multi-value (array preferred; comma string still accepted).
-      cats.forEach(function (cat) { (remote.curated[cat] = remote.curated[cat] || new Set()).add(word); });
+      if (!word || status !== 'approved') return;
+      // Approved membership is the shared dictionary allowlist (Word Chain and wrapWords).
+      // Curated category Sets still require at least one playable (non-hidden) category.
       remote.approved.add(word);
       var plural = pi >= 0 ? norm(r[pi]) : '', singular = sgi >= 0 ? norm(r[sgi]) : '';
       if (singular) remote.singular[word] = singular;
       if (plural) remote.singular[plural] = word;
+      if (!cats.length) return;
+      // One row per word; membership is multi-value (array preferred; comma string still accepted).
+      cats.forEach(function (cat) { (remote.curated[cat] = remote.curated[cat] || new Set()).add(word); });
     });
     var bh = blockRows[0].map(function (h) { return h.trim().toLowerCase(); });
     var bi = bh.indexOf('word');

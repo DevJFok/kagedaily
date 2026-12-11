@@ -31,6 +31,17 @@
   .picker button:hover { border-color: #222; }
   .back { margin: 0 0 16px; }
   .auth { margin-bottom: 8px; }
+  .tools-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin: 0 0 12px; }
+  .tools-row label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #555; min-width: 160px; }
+  .tools-row input, .tools-row select { min-width: 180px; }
+  .word-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 8px; }
+  .word-list { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 10px; max-height: 420px; overflow: auto; }
+  .word-list h3 { margin: 0 0 8px; font-size: 15px; }
+  .word-list ul { margin: 0; padding-left: 18px; }
+  .word-list .count { color: #555; font-weight: normal; font-size: 13px; }
+  .add-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; max-width: 720px; margin: 0 0 8px; }
+  .add-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #555; }
+  .filter { max-width: 280px; margin: 0 0 8px; }
   .ban-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 12px; }
   .ban-row input { width: auto; min-width: 180px; flex: 1; }
 </style>
@@ -58,11 +69,12 @@
 <div class="msg" id="msg"></div>
 
 <section id="gamePicker" hidden>
-  <h1>Choose a game</h1>
-  <p class="note">Admin tools for Entendre and Staircase. Each game’s pending reviews are listed separately; approve/reject still updates the shared word database.</p>
+  <h1>Choose a tool</h1>
+  <p class="note">Entendre and Staircase each have pending reviews and daily schedules. Word DB tools browse and edit the shared word database used by both games.</p>
   <div class="picker">
     <button id="pickEntendre" type="button">Entendre</button>
     <button id="pickStaircase" type="button">Staircase</button>
+    <button id="pickWords" type="button">Word DB</button>
   </div>
 
   <section id="bannedSection">
@@ -79,6 +91,71 @@
       <tbody id="bannedRows"></tbody>
     </table>
   </section>
+</section>
+
+<section id="wordsAdmin" hidden>
+  <button id="backWords" class="back" type="button">← Tools</button>
+  <h1>Shared word database</h1>
+  <p class="note">Categories and words feed both Entendre and Staircase. Changes show up in play after the word-list cache refreshes (up to about an hour).</p>
+  <div class="msg" id="wordsMsg"></div>
+
+  <h2>Category word list</h2>
+  <p class="note">Pick any playable category to see every approved word in it.</p>
+  <div class="tools-row">
+    <label>Category
+      <select id="catListSelect"></select>
+    </label>
+    <button id="catListLoad" type="button">Show words</button>
+  </div>
+  <input class="filter" id="catListFilter" type="search" placeholder="Filter words…" hidden>
+  <div class="word-list" id="catListBox" hidden>
+    <h3 id="catListTitle"></h3>
+    <ul id="catListWords"></ul>
+  </div>
+
+  <h2>Entendre answers sheet</h2>
+  <p class="note">Select two categories to see the three answer lists for that combo: both (double entendre), A only, and B only.</p>
+  <div class="tools-row">
+    <label>Category A
+      <select id="ansSelectA"></select>
+    </label>
+    <label>Category B
+      <select id="ansSelectB"></select>
+    </label>
+    <button id="ansLoad" type="button">Show answers</button>
+  </div>
+  <div class="word-lists" id="ansLists" hidden>
+    <div class="word-list">
+      <h3>Both <span class="count" id="ansBothCount"></span></h3>
+      <ul id="ansBoth"></ul>
+    </div>
+    <div class="word-list">
+      <h3>A only <span class="count" id="ansACount"></span></h3>
+      <ul id="ansAOnly"></ul>
+    </div>
+    <div class="word-list">
+      <h3>B only <span class="count" id="ansBCount"></span></h3>
+      <ul id="ansBOnly"></ul>
+    </div>
+  </div>
+
+  <h2>Add custom word</h2>
+  <p class="note">Writes straight into the shared word DB (same store approve uses). Use known category names; ancestors are added automatically. Optional plural/singular forms are stored as separate words with the same categories.</p>
+  <div class="add-form">
+    <label>Word
+      <input id="addWord" type="text" autocomplete="off" spellcheck="false">
+    </label>
+    <label>Categories (comma-separated)
+      <input id="addCats" type="text" placeholder="fruit, color" autocomplete="off">
+    </label>
+    <label>Plural (optional)
+      <input id="addPlural" type="text" autocomplete="off" spellcheck="false">
+    </label>
+    <label>Singular (optional)
+      <input id="addSingular" type="text" autocomplete="off" spellcheck="false">
+    </label>
+  </div>
+  <button id="addSubmit" type="button">Add / merge word</button>
 </section>
 
 <section id="entendreAdmin" hidden>
@@ -150,10 +227,12 @@
   var auth = app.auth();
   var $ = function (id) { return document.getElementById(id); };
   var DAYS_AHEAD = 45;
-  var view = 'picker'; // picker | entendre | staircase
+  var view = 'picker'; // picker | entendre | staircase | words
+  var wordCategories = []; // [{ name, words }]
 
   function say(text) { $('msg').textContent = text || ''; }
   function sayArchive(id, text) { $(id).textContent = text || ''; }
+  function sayWords(text) { $('wordsMsg').textContent = text || ''; }
   function sayBanned(text) { $('bannedMsg').textContent = text || ''; }
 
   function token() { return auth.currentUser ? auth.currentUser.getIdToken() : Promise.reject(new Error('Sign in first.')); }
@@ -179,6 +258,111 @@
     $('gamePicker').hidden = next !== 'picker' || !auth.currentUser;
     $('entendreAdmin').hidden = next !== 'entendre';
     $('staircaseAdmin').hidden = next !== 'staircase';
+    $('wordsAdmin').hidden = next !== 'words';
+  }
+
+  function fillCategorySelect(select, categories, value) {
+    select.textContent = '';
+    var blank = document.createElement('option');
+    blank.value = '';
+    blank.textContent = '(choose)';
+    select.appendChild(blank);
+    categories.forEach(function (c) {
+      var o = document.createElement('option');
+      o.value = c.name;
+      o.textContent = c.name + ' (' + c.words + ')';
+      if (c.name === value) o.selected = true;
+      select.appendChild(o);
+    });
+  }
+
+  function renderWordUl(ul, words, filter) {
+    ul.textContent = '';
+    var q = (filter || '').trim().toLowerCase();
+    words.forEach(function (w) {
+      if (q && w.indexOf(q) < 0) return;
+      var li = document.createElement('li');
+      li.textContent = w;
+      ul.appendChild(li);
+    });
+  }
+
+  // ----- Shared Word DB tools -----
+
+  function loadWordCategories() {
+    sayWords('Loading categories…');
+    return api('/api/admin/category-words').then(function (j) {
+      wordCategories = j.categories || [];
+      fillCategorySelect($('catListSelect'), wordCategories);
+      fillCategorySelect($('ansSelectA'), wordCategories);
+      fillCategorySelect($('ansSelectB'), wordCategories);
+      sayWords(wordCategories.length + ' playable categories.');
+      return wordCategories;
+    }).catch(function (e) {
+      sayWords(e.message === 'admin only'
+        ? 'This account is not an admin on the staging project.'
+        : 'Could not load categories: ' + e.message);
+      throw e;
+    });
+  }
+
+  function loadCategoryWords() {
+    var category = $('catListSelect').value;
+    if (!category) { sayWords('Pick a category.'); return; }
+    sayWords('Loading “' + category + '”…');
+    api('/api/admin/category-words?category=' + encodeURIComponent(category)).then(function (j) {
+      if (j.categories) {
+        wordCategories = j.categories;
+        fillCategorySelect($('catListSelect'), wordCategories, category);
+        fillCategorySelect($('ansSelectA'), wordCategories, $('ansSelectA').value);
+        fillCategorySelect($('ansSelectB'), wordCategories, $('ansSelectB').value);
+      }
+      $('catListTitle').textContent = j.category + ' (' + j.count + ')';
+      $('catListBox').hidden = false;
+      $('catListFilter').hidden = false;
+      $('catListFilter').value = '';
+      $('catListWords').dataset.words = JSON.stringify(j.words || []);
+      renderWordUl($('catListWords'), j.words || [], '');
+      sayWords(j.count + ' words in “' + j.category + '”.');
+    }).catch(function (e) { sayWords('Could not load words: ' + e.message); });
+  }
+
+  function loadEntendreAnswers() {
+    var a = $('ansSelectA').value, b = $('ansSelectB').value;
+    if (!a || !b) { sayWords('Pick two categories.'); return; }
+    sayWords('Loading answers for “' + a + '” + “' + b + '”…');
+    api('/api/admin/entendre-answers?a=' + encodeURIComponent(a) + '&b=' + encodeURIComponent(b)).then(function (j) {
+      $('ansLists').hidden = false;
+      $('ansBothCount').textContent = '(' + j.counts.both + ')';
+      $('ansACount').textContent = '(' + j.counts.aOnly + ')';
+      $('ansBCount').textContent = '(' + j.counts.bOnly + ')';
+      renderWordUl($('ansBoth'), j.both || []);
+      renderWordUl($('ansAOnly'), j.aOnly || []);
+      renderWordUl($('ansBOnly'), j.bOnly || []);
+      sayWords('Answers: ' + j.counts.both + ' both, ' + j.counts.aOnly + ' A-only, ' + j.counts.bOnly + ' B-only.');
+    }).catch(function (e) { sayWords('Could not load answers: ' + e.message); });
+  }
+
+  function addCustomWord() {
+    var body = {
+      word: $('addWord').value,
+      categories: $('addCats').value,
+      plural: $('addPlural').value,
+      singular: $('addSingular').value,
+    };
+    sayWords('Saving…');
+    api('/api/admin/word', { method: 'POST', body: JSON.stringify(body) })
+      .then(function (j) {
+        var action = j.created && j.merged ? 'Created and merged forms' : (j.created ? 'Created' : 'Merged');
+        sayWords(action + ' “' + j.word + '” → ' + (j.categories || []).join(', ')
+          + (j.forms && j.forms.length > 1 ? ' (forms: ' + j.forms.join(', ') + ')' : '')
+          + '. Play may take up to ~1 hour to see it (word-list cache).');
+        $('addWord').value = '';
+        $('addPlural').value = '';
+        $('addSingular').value = '';
+        return loadWordCategories();
+      })
+      .catch(function (e) { sayWords('Could not save word: ' + e.message); });
   }
 
   // ----- Word reviews (filtered by game; approve/reject still hits the shared word DB) -----
@@ -361,6 +545,12 @@
         var save = document.createElement('button'); save.type = 'button'; save.textContent = 'Save';
         save.onclick = function () { setEntendreDay({ date: date, category_a: a.value, category_b: b.value }); };
         actions.appendChild(save);
+        var answers = document.createElement('button'); answers.type = 'button'; answers.textContent = 'Answers';
+        answers.onclick = function () {
+          if (!a.value || !b.value) { sayArchive('entendreArchiveMsg', 'Pick both categories first.'); return; }
+          openWordsForPair(a.value, b.value);
+        };
+        actions.appendChild(answers);
         if (day) {
           var clear = document.createElement('button'); clear.type = 'button'; clear.textContent = 'Clear';
           clear.onclick = function () { if (confirm('Clear ' + date + '? That day will get a random pair.')) setEntendreDay({ date: date, clear: true }); };
@@ -485,9 +675,26 @@
     loadStaircaseArchive();
   }
 
+  function openWords() {
+    showView('words');
+    say('');
+    loadWordCategories();
+  }
+
+  function openWordsForPair(a, b) {
+    showView('words');
+    say('');
+    loadWordCategories().then(function () {
+      fillCategorySelect($('ansSelectA'), wordCategories, a);
+      fillCategorySelect($('ansSelectB'), wordCategories, b);
+      loadEntendreAnswers();
+    }).catch(function () {});
+  }
+
   function backToPicker() {
     showView('picker');
     say('');
+    sayWords('');
     $('entendreList').hidden = true;
     $('entendreArchive').hidden = true;
     $('staircaseList').hidden = true;
@@ -500,17 +707,20 @@
     $('signout').hidden = !u;
     $('who').textContent = u ? 'Signed in as ' + (u.email || u.uid) : '';
     if (u) {
-      showView(view === 'entendre' || view === 'staircase' ? view : 'picker');
+      var keep = view === 'entendre' || view === 'staircase' || view === 'words';
+      showView(keep ? view : 'picker');
       if (view === 'entendre') openEntendre();
       else if (view === 'staircase') openStaircase();
+      else if (view === 'words') openWords();
       else {
-        say('Pick a game to continue.');
+        say('Pick a tool to continue.');
         loadBanned();
       }
     } else {
       $('gamePicker').hidden = true;
       $('entendreAdmin').hidden = true;
       $('staircaseAdmin').hidden = true;
+      $('wordsAdmin').hidden = true;
       view = 'picker';
       say('Sign in with the admin account.');
     }
@@ -519,13 +729,30 @@
   $('signout').onclick = function () { auth.signOut(); };
   $('pickEntendre').onclick = openEntendre;
   $('pickStaircase').onclick = openStaircase;
+  $('pickWords').onclick = openWords;
   $('backEntendre').onclick = backToPicker;
   $('backStaircase').onclick = backToPicker;
+  $('backWords').onclick = backToPicker;
+  $('catListLoad').onclick = loadCategoryWords;
+  $('ansLoad').onclick = loadEntendreAnswers;
+  $('addSubmit').onclick = addCustomWord;
   $('banAdd').onclick = banWord;
   $('banReload').onclick = loadBanned;
   $('banWord').addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); banWord(); }
   });
+  $('catListFilter').oninput = function () {
+    var raw = $('catListWords').dataset.words || '[]';
+    var words = [];
+    try { words = JSON.parse(raw); } catch (e) { words = []; }
+    renderWordUl($('catListWords'), words, $('catListFilter').value);
+  };
+  // Live answer sheet when both categories are chosen.
+  function maybeAutoAnswers() {
+    if ($('ansSelectA').value && $('ansSelectB').value) loadEntendreAnswers();
+  }
+  $('ansSelectA').onchange = maybeAutoAnswers;
+  $('ansSelectB').onchange = maybeAutoAnswers;
 })();
 </script>
 </body>

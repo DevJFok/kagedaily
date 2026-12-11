@@ -1,4 +1,6 @@
-/* Word Chain daily play. Dictionary = staging /api/words approved set (EntendreRemote). */
+/* Word Chain daily play.
+ * Allowlist = shared /api/words approved ∩ WordNet dictionary (Words), minus bans.
+ * Prefer the shared DB with other games; WordNet only filters non-dictionary tokens. */
 (function (root) {
   'use strict';
 
@@ -21,7 +23,7 @@
   var deadline = 0;
   var timerIv = null;
   var endedByTimer = false;
-  var dict = null;
+  var playDict = null;
 
   function say(text, kind) {
     var el = $('msg');
@@ -199,9 +201,7 @@
   }
 
   function dictionarySet() {
-    var remote = root.EntendreRemote;
-    if (remote && remote.approved && remote.approved.size) return remote.approved;
-    return dict;
+    return playDict;
   }
 
   function tryWord(raw) {
@@ -353,35 +353,21 @@
     $('input').focus();
   }
 
-  function buildFallbackDict() {
-    // If /api/words failed, use the bundled WordNet string via Words when present.
-    var set = new Set();
-    if (root.Words && typeof root.Words.isDictionaryWord === 'function') {
-      // Words API is async; we only trust EntendreRemote.approved for sync play.
-      // Leave empty — start() surfaces an error if approved is missing.
-    }
-    return set;
-  }
-
-  function start() {
-    var daily = root.WordChainDaily.resolveDaily();
-    state.daily = daily;
-    state.used = new Set();
-    state.chain = [];
-    dict = buildFallbackDict();
-
-    var approved = dictionarySet();
-    if (!approved || !approved.size) {
+  function beginAfterDict(daily) {
+    if (!playDict || !playDict.size) {
       $('loading').textContent = 'Could not load the word list.';
       return;
     }
 
+    // Drop any previously saved chain words that are no longer in the play dictionary
+    // (e.g. brand/IP tokens accepted before the dictionary filter).
     var saved = getJson(CHAIN_KEY, {});
     if (Array.isArray(saved[daily.date]) && saved[daily.date].length) {
       state.chain = saved[daily.date].map(function (w) {
         return root.WordChainScoring.norm(w);
-      }).filter(Boolean);
+      }).filter(function (w) { return w && playDict.has(w); });
       state.chain.forEach(function (w) { state.used.add(w); });
+      persistChain();
     }
 
     $('loading').hidden = true;
@@ -408,6 +394,37 @@
       $('startGate').hidden = false;
       $('playArea').hidden = true;
     }
+  }
+
+  function start() {
+    var daily = root.WordChainDaily.resolveDaily();
+    state.daily = daily;
+    state.used = new Set();
+    state.chain = [];
+
+    var remote = root.EntendreRemote;
+    var approved = remote && remote.approved;
+    if (!approved || !approved.size) {
+      $('loading').textContent = 'Could not load the word list.';
+      return;
+    }
+    if (!root.Words || typeof root.Words.isDictionaryWord !== 'function') {
+      $('loading').textContent = 'Could not load the word list.';
+      return;
+    }
+
+    // Load words.js after remote.js so wrapWords does not short-circuit WordNet for
+    // every approved token (brands / names / IP). Intersection stays shared-DB gated.
+    root.WordChainScoring.buildPlayDictionary(
+      approved,
+      remote.blocked,
+      root.Words.isDictionaryWord
+    ).then(function (set) {
+      playDict = set;
+      beginAfterDict(daily);
+    }, function () {
+      $('loading').textContent = 'Could not load the word list.';
+    });
   }
 
   $('enter').onclick = function () { tryWord($('input').value); };

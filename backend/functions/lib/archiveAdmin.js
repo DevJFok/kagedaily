@@ -36,6 +36,47 @@ function sharedCount(map, a, b) {
   return n;
 }
 
+function sortedWords(set) {
+  return [...(set || [])].sort();
+}
+
+// Words in one playable category (sorted). Empty when the category is missing.
+function wordsInCategory(map, category) {
+  return sortedWords(map && map.get(normCat(category)));
+}
+
+// Intersection of two playable categories (sorted) — Entendre “both” / AB answers.
+function sharedWords(map, a, b) {
+  const x = map.get(normCat(a)), y = map.get(normCat(b));
+  if (!x || !y) return [];
+  const out = [];
+  for (const w of x) if (y.has(w)) out.push(w);
+  return out.sort();
+}
+
+// Entendre answer sheet for a pair: both (AB), A-only, B-only — same partition as scoring types.
+function partitionPair(map, a, b) {
+  const na = normCat(a), nb = normCat(b);
+  const x = (map && map.get(na)) || new Set();
+  const y = (map && map.get(nb)) || new Set();
+  const both = [];
+  const aOnly = [];
+  const bOnly = [];
+  for (const w of x) (y.has(w) ? both : aOnly).push(w);
+  for (const w of y) if (!x.has(w)) bOnly.push(w);
+  both.sort();
+  aOnly.sort();
+  bOnly.sort();
+  return {
+    a: na,
+    b: nb,
+    both,
+    aOnly,
+    bOnly,
+    counts: { both: both.length, aOnly: aOnly.length, bOnly: bOnly.length },
+  };
+}
+
 // Checks one schedule change from the admin page. body: { date, category_a, category_b } or { date, clear: true }.
 function validateArchiveChange(body, playable) {
   body = body || {};
@@ -99,7 +140,8 @@ function validateStaircaseArchiveChange(body, playable) {
 }
 
 module.exports = {
-  isHiddenTag, categoryWords, sharedCount, validateArchiveChange, normCat,
+  isHiddenTag, categoryWords, sharedCount, sharedWords, wordsInCategory, partitionPair,
+  validateArchiveChange, normCat,
   lengthsForWords, staircaseCategories, validateStaircaseArchiveChange,
   STAIR_MIN_RUNGS,
 };
