@@ -75,7 +75,7 @@ Leaderboard display handle for a Firebase Auth uid (Google or anonymous).
 Admin allow-list, mirrored into the custom claim `admin: true`. Admin page checks the claim, and the backend enforces it.
 
 ### `gallery_images/{variance}`
-Shared Gallery picture library (seeded offline like the word list). Document ID is the cue slug (`golf`, `white-house`, …). Binaries live in Firebase Storage at `gallery/images/{variance}.jpg`.
+Shared Gallery picture library (seeded offline like the word list). Document ID is the cue slug (`golf`, `white-house`, …). Binaries live in GCS bucket `swift-implement-516522-s8-gallery` at `gallery/images/{variance}.jpg` (Firebase Storage API is not enabled on staging yet; seed creates this bucket).
 | Field | Type | Notes |
 |---|---|---|
 | `variance` | string | Same as document ID |
@@ -89,8 +89,9 @@ Shared Gallery picture library (seeded offline like the word list). Document ID 
 | `credit` | string | Photographer / uploader |
 | `set` | string | Pack id, e.g. `presidents-v1` |
 | `localPath` | string | Repo hosting fallback path |
-| `storagePath` | string | Storage object path |
-| `storageUrl` | string | Public `alt=media` download URL |
+| `storagePath` | string | Object path in the gallery bucket |
+| `storageBucket` | string | e.g. `swift-implement-516522-s8-gallery` |
+| `storageUrl` | string | Public HTTPS object URL |
 | `notes` | string | Optional |
 | `updated_at` | timestamp | Seed time |
 

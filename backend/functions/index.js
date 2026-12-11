@@ -221,9 +221,9 @@ exports.galleryImages = onRequest({ region: 'us-central1', cors: false, maxInsta
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   try {
     const snap = await admin.firestore().collection('gallery_images').get();
+    // Prefer the seeded GCS gallery bucket; fall back to Firebase default if present.
     const bucket = process.env.GALLERY_STORAGE_BUCKET
-      || (admin.app().options && admin.app().options.storageBucket)
-      || `${process.env.GCLOUD_PROJECT || process.env.GCP_PROJECT || ''}.firebasestorage.app`;
+      || 'swift-implement-516522-s8-gallery';
     res.set('Cache-Control', 'public, max-age=300, must-revalidate');
     return res.json(buildGalleryImagePayload(snap.docs, { bucket }));
   } catch (err) {

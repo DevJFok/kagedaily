@@ -39,7 +39,7 @@ Shared cards (`golf`, `white-house`) use **person-neutral** visuals. Golf is a g
 
 ## Shared image library
 
-Offline seed (like the word list): `seed/gallery-image-catalog.json` → Storage `gallery/images/{variance}.jpg` + Firestore `gallery_images/{variance}`. Trigger: `seed/run-gallery-images.txt`. Play loads `GET /api/gallery-images` and remaps card `src` by `variance`; local hosting paths remain fallback.
+Offline seed (like the word list): `seed/gallery-image-catalog.json` → GCS `swift-implement-516522-s8-gallery/gallery/images/{variance}.jpg` + Firestore `gallery_images/{variance}`. Trigger: `seed/run-gallery-images.txt`. Play loads `GET /api/gallery-images` and remaps card `src` by `variance`; local hosting paths remain fallback.
 
 ## Content pack workflow
 

@@ -60,7 +60,7 @@ jobs:
         env:
           SEED_TOKEN: ${{ steps.auth.outputs.access_token }}
           SEED_PROJECT: swift-implement-516522-s8
-          SEED_STORAGE_BUCKET: swift-implement-516522-s8.firebasestorage.app
+          SEED_STORAGE_BUCKET: swift-implement-516522-s8-gallery
         run: |
           npm ci
           node scripts/seed-gallery-images.js

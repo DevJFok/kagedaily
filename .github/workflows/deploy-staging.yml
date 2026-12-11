@@ -48,5 +48,8 @@ jobs:
           workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
           service_account: ${{ vars.GCP_DEPLOY_SA }}
 
-      - name: Deploy functions, hosting, Firestore rules, Storage rules and Realtime Database rules
-        run: npx --yes firebase-tools@latest deploy --only functions,hosting,firestore:rules,storage,database --project "$FIREBASE_PROJECT" --non-interactive --force
+      # Storage rules omitted until Firebase Storage API is enabled on staging
+      # (firebasestorage.googleapis.com). Gallery images seed into GCS bucket
+      # swift-implement-516522-s8-gallery via Seed gallery images instead.
+      - name: Deploy functions, hosting, Firestore rules and Realtime Database rules
+        run: npx --yes firebase-tools@latest deploy --only functions,hosting,firestore:rules,database --project "$FIREBASE_PROJECT" --non-interactive --force
