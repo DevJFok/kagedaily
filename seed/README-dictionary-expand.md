@@ -53,3 +53,12 @@ Does **not** bulk-import the ~56k unmapped DICT_STR-only leftovers.
 | `run 1` (or any non-idle) | Create six entertainment child categories + curated IP name words from `seed/ip-names-batch.json` (`apply-ip-names.js`). On `staging-platform` → staging Firestore; on `production` → prod Firestore (WIF, ad hoc only). |
 
 Skips tokens already approved/banned. Does not bulk low-confidence DICT_STR leftovers.
+
+## Word content trigger `run-word-content.txt` (KH-41)
+
+| Value | Behavior |
+|---|---|
+| `idle` | No-op |
+| `run 1` (or any non-idle) | Create `things in space` category doc + curated creates/retags from `seed/word-content-batch.json` (`apply-word-content.js`): street names, type of athlete, occupation/mayor. Idempotent merge of playable cats + objective autoTags. On `staging-platform` → staging Firestore; on `production` → prod Firestore (WIF, ad hoc only). |
+
+Does **not** invent parts-of-speech categories.
