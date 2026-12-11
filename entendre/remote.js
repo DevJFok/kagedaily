@@ -65,15 +65,21 @@
     return c === 'starts with letter' || c === 'word length' || /^starts with [a-z]$/.test(c) || /^(\d+ letters|11 or more letters)$/.test(c);
   }
 
+  // Category cell is preferably a string[] of ids; legacy Sheets/API cells remain comma-separated strings.
+  function parseCategoryCell(cell) {
+    if (Array.isArray(cell)) return cell.map(norm).filter(Boolean);
+    return String(cell || '').split(',').map(norm).filter(Boolean);
+  }
+
   function buildLists(wordRows, blockRows) {
     var header = wordRows[0].map(function (h) { return h.trim().toLowerCase(); });
     var ci = header.indexOf('category'), wi = header.indexOf('word'), si = header.indexOf('status');
     var pi = header.indexOf('plural form'), sgi = header.indexOf('singular form');
     wordRows.slice(1).forEach(function (r) {
-      var cats = String(r[ci] || '').split(',').map(norm).filter(function (c) { return c && !isHiddenTag(c); });
+      var cats = parseCategoryCell(r[ci]).filter(function (c) { return c && !isHiddenTag(c); });
       var word = norm(r[wi]), status = norm(r[si]);
       if (!cats.length || !word || status !== 'approved') return;
-      // One row per word; its category cell can list several categories, separated by commas.
+      // One row per word; membership is multi-value (array preferred; comma string still accepted).
       cats.forEach(function (cat) { (remote.curated[cat] = remote.curated[cat] || new Set()).add(word); });
       remote.approved.add(word);
       var plural = pi >= 0 ? norm(r[pi]) : '', singular = sgi >= 0 ? norm(r[sgi]) : '';

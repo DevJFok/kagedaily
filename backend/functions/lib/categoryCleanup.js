@@ -3,27 +3,21 @@
 // 2) first name → name (retag words; remap Entendre archive days)
 // street names / nyc street names are intentionally left as parent/child — no merge.
 
+const { norm, parseCategoriesField, normalizeCategories, categoriesEqual } = require('./categories');
+
 const STAGING_PROJECT = 'swift-implement-516522-s8';
 const PROD_PROJECT = 'kagedaily';
 
-function norm(v) {
-  return String(v == null ? '' : v).trim().toLowerCase();
-}
-
-function parseCategoriesField(raw) {
-  return String(raw || '').split(',').map(norm).filter(Boolean);
-}
-
 function joinCategories(list) {
-  return [...new Set(list.map(norm).filter(Boolean))].sort().join(',');
+  return normalizeCategories(list).join(',');
 }
 
 function planWordRetags(wordDocs) {
-  // wordDocs: [{ id, categories: string, ... }]
+  // wordDocs: [{ id, categories: string|string[], ... }]
   const changes = [];
   for (const doc of wordDocs) {
     const word = norm(doc.id || doc.word);
-    const before = parseCategoriesField(doc.categories);
+    const before = normalizeCategories(doc.categories);
     let after = before.slice();
     let reason = [];
 
@@ -43,13 +37,13 @@ function planWordRetags(wordDocs) {
       if (!after.includes('name')) { after.push('name'); reason.push('ensure name'); }
     }
 
-    after = [...new Set(after)].sort();
-    if (after.join(',') === before.slice().sort().join(',')) continue;
+    after = normalizeCategories(after);
+    if (categoriesEqual(after, before)) continue;
     changes.push({
       word,
       action: 'retag',
       reason: reason.join(','),
-      previous: before.slice().sort(),
+      previous: before,
       categories: after,
     });
   }
@@ -116,7 +110,7 @@ function writesForWordRetags(changes, projectId = STAGING_PROJECT, now = new Dat
     update: {
       name: `${db}/kagedaily_words/${c.word}`,
       fields: {
-        categories: encodeValue(c.categories.join(',')),
+        categories: encodeValue(normalizeCategories(c.categories)),
         approved_at: encodeValue(now),
       },
     },

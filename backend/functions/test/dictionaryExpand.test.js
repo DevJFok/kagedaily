@@ -120,7 +120,10 @@ test('prod word writes require allowProd', () => {
 test('retag writes only patch categories', () => {
   const writes = writesForStaging([{ word: 'blue', action: 'retag', categories: ['color', 'food'] }]);
   assert.deepEqual(writes[0].updateMask.fieldPaths, ['categories', 'approved_at']);
-  assert.equal(writes[0].update.fields.categories.stringValue, 'color,food');
+  assert.deepEqual(
+    writes[0].update.fields.categories,
+    { arrayValue: { values: [{ stringValue: 'color' }, { stringValue: 'food' }] } }
+  );
   assert.equal(writes[0].update.fields.word, undefined);
 });
 
@@ -141,6 +144,17 @@ test('parseWordsPayload builds category sets and bans', () => {
   assert.equal(parsed.byWord.has('zzzz'), false);
   assert.equal(parsed.byCat.get('animal').has('tiger'), true);
   assert.equal(parsed.banned.has('nope'), true);
+});
+
+test('parseWordsPayload accepts array category cells', () => {
+  const parsed = parseWordsPayload({
+    wordRows: [
+      ['category', 'word', 'status'],
+      [['animal', '5 letters'], 'tiger', 'approved'],
+    ],
+    blockRows: [['word']],
+  });
+  assert.deepEqual(parsed.byWord.get('tiger').categories, ['5 letters', 'animal']);
 });
 
 test('broad mode respects per-category cap and min quality', () => {

@@ -55,6 +55,10 @@ test('archive remaps first name to name on either side', () => {
 test('staging writes stay on staging project', () => {
   const w = writesForWordRetags([{ word: 'sage', categories: ['plants'] }]);
   assert.match(w[0].update.name, new RegExp(STAGING_PROJECT));
+  assert.deepEqual(
+    w[0].update.fields.categories,
+    { arrayValue: { values: [{ stringValue: 'plants' }] } }
+  );
   const a = writesForArchiveRemaps([{ date: '2026-12-05', category_a: 'name', category_b: 'bird' }]);
   assert.match(a[0].update.name, /kagedaily_archive\/2026-12-05$/);
   const d = deletesForOrphanCategories(['plant', 'first name']);

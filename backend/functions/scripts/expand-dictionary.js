@@ -27,6 +27,8 @@ function hasFlag(name) {
   return process.argv.includes(name);
 }
 
+const { fieldCategories } = require('../lib/categories');
+
 function fieldString(fields, key) {
   const f = fields && fields[key];
   if (!f) return '';
@@ -67,7 +69,7 @@ async function loadPayloadFromFirestore(token, projectId, allowProd) {
   ]);
   const words = wordDocs.map((d) => ({
     word: fieldString(d.fields, 'word') || d.id,
-    categories: fieldString(d.fields, 'categories'),
+    categories: fieldCategories(d.fields),
     plural: fieldString(d.fields, 'plural') || null,
     singular: fieldString(d.fields, 'singular') || null,
   }));

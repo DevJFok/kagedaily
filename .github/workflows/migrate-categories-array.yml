@@ -1,0 +1,66 @@
+# KH-32: rewrite staging word categories from comma strings to string arrays.
+# Staging project only by default. Trigger: push that changes seed/run-migrate-categories-array.txt
+# away from "idle", or Actions → Migrate categories to arrays → Run workflow.
+name: Migrate categories to arrays
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [staging-platform]
+    paths: [seed/run-migrate-categories-array.txt]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: migrate-categories-array
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: See if this change asked for a migration
+        id: trigger
+        run: |
+          raw=$(tr '\n' ' ' < seed/run-migrate-categories-array.txt | tr -s '[:space:]' ' ' | sed 's/^ *//;s/ *$//')
+          value=$(echo "$raw" | tr -d '[:space:]')
+          echo "raw=$raw" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$value" != "idle" ]; then
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+            echo "Trigger: $raw"
+          else
+            echo "run=no" >> "$GITHUB_OUTPUT"
+            echo "Trigger file is idle. No migration ran."
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.trigger.outputs.run == 'yes'
+        with:
+          node-version: 22
+
+      - name: Authenticate to Google Cloud
+        if: steps.trigger.outputs.run == 'yes'
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/datastore
+
+      - name: Install function deps
+        if: steps.trigger.outputs.run == 'yes'
+        working-directory: backend/functions
+        run: npm ci
+
+      - name: Migrate staging word categories to arrays
+        if: steps.trigger.outputs.run == 'yes'
+        working-directory: backend/functions
+        env:
+          SEED_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: node scripts/migrate-categories-array.js --apply

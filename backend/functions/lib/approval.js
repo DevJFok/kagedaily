@@ -2,9 +2,8 @@
 // in apps-script/Code.gs. The caller supplies the category tree and current words, and gets back
 // what to keep, ban, and add.
 
-function norm(v) {
-  return String(v == null ? '' : v).trim().toLowerCase();
-}
+const { norm, parseCategoriesField, normalizeCategories } = require('./categories');
+
 
 // Maps each category to its ancestors. `tree` is a list of rows: [level1, level2, level3].
 function buildAncestors(tree) {
@@ -52,11 +51,9 @@ function typeOf(cats) {
   return 'dictionary';
 }
 
-// Merges categories into an existing word's list, sorted and de-duplicated.
+// Merges categories into an existing word's list, sorted and de-duplicated (string[]).
 function mergeCategories(existing, cats) {
-  const merged = {};
-  existing.split(',').concat(cats).forEach((x) => { const c = norm(x); if (c) merged[c] = true; });
-  return Object.keys(merged).sort().join(',');
+  return normalizeCategories([].concat(parseCategoriesField(existing), cats || []));
 }
 
 // Review row fields, in order: word, _, status, category_to_add, plural, singular.
@@ -96,8 +93,9 @@ function processReviewRows(rows, { tree, words, banned }) {
         if (words[form] !== undefined) {
           words[form] = { categories: mergeCategories(words[form].categories, cats), type: words[form].type };
         } else {
-          words[form] = { categories: cats.join(','), type };
-          add.push({ word: form, categories: cats.join(','), type });
+          const categories = normalizeCategories(cats);
+          words[form] = { categories, type };
+          add.push({ word: form, categories, type });
         }
       });
       return;

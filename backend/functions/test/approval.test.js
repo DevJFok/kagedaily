@@ -20,7 +20,7 @@ test('approve adds the word with its ancestors and a type', () => {
   assert.equal(out.add.length, 1);
   assert.equal(out.add[0].word, 'acura');
   assert.equal(out.add[0].type, 'brand');
-  assert.ok(out.add[0].categories.split(',').includes('brand'));
+  assert.ok(out.add[0].categories.includes('brand'));
 });
 
 test('a typo in the category keeps the row in review', () => {
@@ -58,8 +58,8 @@ test('an existing word has its categories merged, not duplicated', () => {
   s.words = { acura: { categories: 'car', type: 'brand' } };
   const out = processReviewRows([['acura', '', 'approve', 'food', '', '']], s);
   assert.equal(out.add.length, 0);
-  assert.ok(s.words.acura.categories.split(',').includes('food'));
-  assert.ok(s.words.acura.categories.split(',').includes('car'));
+  assert.ok(s.words.acura.categories.includes('food'));
+  assert.ok(s.words.acura.categories.includes('car'));
 });
 
 test('typeOf follows the Sheets order', () => {
@@ -70,7 +70,7 @@ test('typeOf follows the Sheets order', () => {
 });
 
 test('mergeCategories sorts and removes duplicates', () => {
-  assert.equal(mergeCategories('b,a', ['a', 'c']), 'a,b,c');
+  assert.deepEqual(mergeCategories('b,a', ['a', 'c']), ['a', 'b', 'c']);
 });
 
 test('expandCategories adds ancestors from the tree', () => {
