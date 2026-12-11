@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Which First · Kage Daily</title>
-<meta name="description" content="Two images each round. Did B happen before A, or after? Three rounds, one daily pack.">
+<meta name="description" content="Two images each round. Did B happen before A, or after? Five rounds, one daily pack.">
 <link rel="stylesheet" href="../assets/site-chrome.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -39,7 +39,7 @@
         <span class="stat">Score <strong id="home-best">—</strong></span>
       </div>
     </div>
-    <p class="lead">Each round shows two moments. Decide whether image <strong>B</strong> happened <em>before</em> or <em>after</em> image <strong>A</strong>. Three rounds, six images — fewer wrong answers score higher.</p>
+    <p class="lead">Each round shows two moments. Decide whether image <strong>B</strong> happened <em>before</em> or <em>after</em> image <strong>A</strong>. Five rounds, ten images — easy to hard — fewer wrong answers score higher.</p>
     <div class="mode-actions">
       <button type="button" class="btn primary" id="play-daily">Play today</button>
       <button type="button" class="btn ghost" id="how-btn">How to play</button>
@@ -49,7 +49,7 @@
 
   <section class="screen" id="play" hidden>
     <div class="play-top">
-      <span class="mode-tag" id="round-tag">Round 1 / 3</span>
+      <span class="mode-tag" id="round-tag">Round 1 / 5</span>
       <span class="score-live" id="score-live" aria-live="polite">0</span>
     </div>
     <div class="pair" id="pair" aria-label="Image pair">
@@ -81,8 +81,8 @@
   <div class="card">
     <button type="button" class="close" id="closeHow" aria-label="Close">&times;</button>
     <h2>How to play</h2>
-    <p>You get three rounds. Each round shows image A (reference) and image B side by side, with a short caption under each.</p>
-    <p>Choose <strong>Before</strong> if B happened earlier than A, or <strong>After</strong> if B happened later. Each correct answer adds 100 points (max 300).</p>
+    <p>You get five rounds. Each round shows image A (reference) and image B side by side, with a short caption under each. Early rounds have wide year gaps; later rounds get closer in time.</p>
+    <p>Choose <strong>Before</strong> if B happened earlier than A, or <strong>After</strong> if B happened later. Each correct answer adds 100 points (max 500).</p>
     <button type="button" class="btn primary" id="closeHowBtn">Got it</button>
   </div>
 </div>

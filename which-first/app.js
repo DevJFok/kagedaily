@@ -1,4 +1,4 @@
-/* Which First daily play — 3 rounds of Before/After on image pairs. */
+/* Which First daily play — 5 rounds of Before/After on image pairs. */
 (function (root) {
   'use strict';
 
@@ -183,7 +183,7 @@
     if (state.finished || state.locked) return;
     var pair = currentPair();
     if (!pair) return;
-    var expected = pair.answer;
+    var expected = root.WhichFirstScoring.expectedAnswer(pair);
     var ok = root.WhichFirstScoring.isCorrect(choice, expected);
     state.locked = true;
     setChoiceEnabled(false);

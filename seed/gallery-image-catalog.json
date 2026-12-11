@@ -1,12 +1,20 @@
 [
   {
     "id": {
-      "trump": { "nicheLevel": 1 },
+      "trump": {
+        "nicheLevel": 1
+      },
       "obama": {}
     },
     "variance": "golf",
     "theme": "President",
-    "tags": ["golf", "fairway", "lifestyle", "location", "shared-generic"],
+    "tags": [
+      "golf",
+      "fairway",
+      "lifestyle",
+      "location",
+      "shared-generic"
+    ],
     "kind": "location",
     "label": "Golf course",
     "set": "presidents-v1",
@@ -15,15 +23,25 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fairway_(golf).jpg",
     "license": "CC BY 2.0",
     "credit": "Dan Perry",
-    "notes": "Multi-subject (trump + obama): must stay person-neutral. Replaced Trump National Golf Club visual with a generic fairway."
+    "notes": "Multi-subject (trump + obama): must stay person-neutral. Replaced Trump National Golf Club visual with a generic fairway.",
+    "date": "1860-01-01",
+    "datePrecision": "year"
   },
   {
     "id": {
-      "trump": { "nicheLevel": 2 }
+      "trump": {
+        "nicheLevel": 2
+      }
     },
     "variance": "trump-tower",
     "theme": "President",
-    "tags": ["trump-tower", "nyc", "skyscraper", "real-estate", "location"],
+    "tags": [
+      "trump-tower",
+      "nyc",
+      "skyscraper",
+      "real-estate",
+      "location"
+    ],
     "kind": "location",
     "label": "Trump Tower",
     "set": "presidents-v1",
@@ -31,17 +49,29 @@
     "storagePath": "gallery/images/trump-tower.jpg",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trump_Tower_(7181836700).jpg",
     "license": "CC BY 2.0",
-    "credit": "Jorge Láscar (Flickr)"
+    "credit": "Jorge L\u00e1scar (Flickr)",
+    "date": "1983-11-30",
+    "datePrecision": "day",
+    "notes": "Trump Tower opened November 1983."
   },
   {
     "id": {
-      "trump": { "nicheLevel": 3 },
+      "trump": {
+        "nicheLevel": 3
+      },
       "obama": {},
       "theodore-roosevelt": {}
     },
     "variance": "white-house",
     "theme": "President",
-    "tags": ["white-house", "washington-dc", "residence", "location", "shared-presidential", "shared-generic"],
+    "tags": [
+      "white-house",
+      "washington-dc",
+      "residence",
+      "location",
+      "shared-presidential",
+      "shared-generic"
+    ],
     "kind": "location",
     "label": "White House",
     "set": "presidents-v1",
@@ -50,15 +80,25 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:White_House_front_view_(2024).jpg",
     "license": "CC BY 4.0",
     "credit": "AramilFeraxa",
-    "notes": "Shared across all three subjects; visual is already institution-generic."
+    "notes": "Shared across all three subjects; visual is already institution-generic.",
+    "date": "1800-11-01",
+    "datePrecision": "month"
   },
   {
     "id": {
-      "trump": { "nicheLevel": 4 }
+      "trump": {
+        "nicheLevel": 4
+      }
     },
     "variance": "mar-a-lago",
     "theme": "President",
-    "tags": ["mar-a-lago", "palm-beach", "club", "residence", "location"],
+    "tags": [
+      "mar-a-lago",
+      "palm-beach",
+      "club",
+      "residence",
+      "location"
+    ],
     "kind": "location",
     "label": "Mar-a-Lago",
     "set": "presidents-v1",
@@ -66,15 +106,26 @@
     "storagePath": "gallery/images/mar-a-lago.jpg",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mar-a-Lago,_Palm_Beach._FL,_US.jpg",
     "license": "CC BY-SA 4.0",
-    "credit": "Jud McCranie (Bubba73)"
+    "credit": "Jud McCranie (Bubba73)",
+    "date": "1927-01-01",
+    "datePrecision": "year",
+    "notes": "Mar-a-Lago completed 1927."
   },
   {
     "id": {
-      "trump": { "nicheLevel": 5 }
+      "trump": {
+        "nicheLevel": 5
+      }
     },
     "variance": "border-wall",
     "theme": "President",
-    "tags": ["border-wall", "policy", "otay-mesa", "structure", "location"],
+    "tags": [
+      "border-wall",
+      "policy",
+      "otay-mesa",
+      "structure",
+      "location"
+    ],
     "kind": "location",
     "label": "Border wall",
     "set": "presidents-v1",
@@ -82,15 +133,26 @@
     "storagePath": "gallery/images/border-wall.jpg",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Border_Wall_Prototype_Construction_Near_Otay_Mesa_Port_of_Entry_(October_21,_2017).png",
     "license": "Public domain",
-    "credit": "Mani Albrecht / DVIDS"
+    "credit": "Mani Albrecht / DVIDS",
+    "date": "2017-10-21",
+    "datePrecision": "day",
+    "notes": "Otay Mesa border-wall prototype construction photo date."
   },
   {
     "id": {
-      "trump": { "nicheLevel": 6 }
+      "trump": {
+        "nicheLevel": 6
+      }
     },
     "variance": "maga-hat",
     "theme": "President",
-    "tags": ["maga", "hat", "merchandise", "campaign", "item"],
+    "tags": [
+      "maga",
+      "hat",
+      "merchandise",
+      "campaign",
+      "item"
+    ],
     "kind": "item",
     "label": "MAGA hat",
     "set": "presidents-v1",
@@ -98,15 +160,25 @@
     "storagePath": "gallery/images/maga-hat.jpg",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Make_America_Great_Again_hat_(27149010964)_(cropped).jpg",
     "license": "CC BY-SA 2.0",
-    "credit": "Fibonacci Blue (Flickr)"
+    "credit": "Fibonacci Blue (Flickr)",
+    "date": "2016-06-16",
+    "datePrecision": "day",
+    "notes": "MAGA campaign era; Trump announced 2016 candidacy June 16."
   },
   {
     "id": {
-      "obama": { "nicheLevel": 1 }
+      "obama": {
+        "nicheLevel": 1
+      }
     },
     "variance": "uchicago-law",
     "theme": "President",
-    "tags": ["uchicago", "law-school", "education", "location"],
+    "tags": [
+      "uchicago",
+      "law-school",
+      "education",
+      "location"
+    ],
     "kind": "location",
     "label": "University of Chicago Law",
     "set": "presidents-v1",
@@ -114,15 +186,26 @@
     "storagePath": "gallery/images/uchicago-law.jpg",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:University_of_Chicago_-_Law_School.jpg",
     "license": "CC BY 2.0",
-    "credit": "Flickr / Commons transfer"
+    "credit": "Flickr / Commons transfer",
+    "date": "1902-01-01",
+    "datePrecision": "year",
+    "notes": "University of Chicago Law School founded 1902."
   },
   {
     "id": {
-      "obama": { "nicheLevel": 2 }
+      "obama": {
+        "nicheLevel": 2
+      }
     },
     "variance": "harvard-law",
     "theme": "President",
-    "tags": ["harvard", "law-school", "langdell-hall", "education", "location"],
+    "tags": [
+      "harvard",
+      "law-school",
+      "langdell-hall",
+      "education",
+      "location"
+    ],
     "kind": "location",
     "label": "Harvard Law School",
     "set": "presidents-v1",
@@ -130,15 +213,26 @@
     "storagePath": "gallery/images/harvard-law.jpg",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Langdell_Hall,_Harvard_Law_School.jpg",
     "license": "CC BY 4.0",
-    "credit": "Commons photographer"
+    "credit": "Commons photographer",
+    "date": "1817-01-01",
+    "datePrecision": "year",
+    "notes": "Harvard Law School founded 1817."
   },
   {
     "id": {
-      "obama": { "nicheLevel": 3 }
+      "obama": {
+        "nicheLevel": 3
+      }
     },
     "variance": "basketball",
     "theme": "President",
-    "tags": ["basketball", "sport", "hoop", "item", "generic-visual"],
+    "tags": [
+      "basketball",
+      "sport",
+      "hoop",
+      "item",
+      "generic-visual"
+    ],
     "kind": "item",
     "label": "Basketball",
     "set": "presidents-v1",
@@ -146,15 +240,25 @@
     "storagePath": "gallery/images/basketball.jpg",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_basketball_hoop_positioned_against_a_clear_blue_sky,_revealing_white_clouds.jpg",
     "license": "CC BY 2.0",
-    "credit": "Shixart1985"
+    "credit": "Shixart1985",
+    "date": "1891-12-21",
+    "datePrecision": "day",
+    "notes": "James Naismith invents basketball, December 1891."
   },
   {
     "id": {
-      "obama": { "nicheLevel": 4 }
+      "obama": {
+        "nicheLevel": 4
+      }
     },
     "variance": "chicago",
     "theme": "President",
-    "tags": ["chicago", "skyline", "city", "location"],
+    "tags": [
+      "chicago",
+      "skyline",
+      "city",
+      "location"
+    ],
     "kind": "location",
     "label": "Chicago",
     "set": "presidents-v1",
@@ -162,15 +266,27 @@
     "storagePath": "gallery/images/chicago.jpg",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skyline_de_Chicago_desde_el_centro,_Illinois,_Estados_Unidos,_2012-10-20,_DD_06.jpg",
     "license": "CC BY-SA 3.0",
-    "credit": "Diego Delso"
+    "credit": "Diego Delso",
+    "date": "1833-08-12",
+    "datePrecision": "day",
+    "notes": "Chicago incorporated as a town, August 1833."
   },
   {
     "id": {
-      "obama": { "nicheLevel": 5 }
+      "obama": {
+        "nicheLevel": 5
+      }
     },
     "variance": "nobel-peace-prize",
     "theme": "President",
-    "tags": ["nobel", "peace-prize", "medal", "award", "item", "ceremony"],
+    "tags": [
+      "nobel",
+      "peace-prize",
+      "medal",
+      "award",
+      "item",
+      "ceremony"
+    ],
     "kind": "item",
     "label": "Nobel Peace Prize",
     "set": "presidents-v1",
@@ -179,15 +295,25 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:President_Barack_Obama_with_the_Nobel_Prize_medal_and_diploma.jpg",
     "license": "Public domain",
     "credit": "Pete Souza / White House",
-    "notes": "Local JPG refreshed from Pete Souza Commons file (Obama with 2009 medal + diploma). Replaces Jimmy Carter medal stand-in."
+    "notes": "Local JPG refreshed from Pete Souza Commons file (Obama with 2009 medal + diploma). Replaces Jimmy Carter medal stand-in.",
+    "date": "2009-12-10",
+    "datePrecision": "day"
   },
   {
     "id": {
-      "obama": { "nicheLevel": 6 }
+      "obama": {
+        "nicheLevel": 6
+      }
     },
     "variance": "campaign-merch",
     "theme": "President",
-    "tags": ["campaign", "merchandise", "organizing-for-america", "hope", "item"],
+    "tags": [
+      "campaign",
+      "merchandise",
+      "organizing-for-america",
+      "hope",
+      "item"
+    ],
     "kind": "item",
     "label": "Campaign merchandise",
     "set": "presidents-v1",
@@ -195,15 +321,25 @@
     "storagePath": "gallery/images/campaign-merch.jpg",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Organizing_for_America_Obama_2012_Cleveland_(9378909261).jpg",
     "license": "CC BY 2.0",
-    "credit": "Flickr / Commons transfer"
+    "credit": "Flickr / Commons transfer",
+    "date": "2012-07-01",
+    "datePrecision": "month",
+    "notes": "Organizing for America / 2012 campaign merch era."
   },
   {
     "id": {
-      "theodore-roosevelt": { "nicheLevel": 1 }
+      "theodore-roosevelt": {
+        "nicheLevel": 1
+      }
     },
     "variance": "panama-canal",
     "theme": "President",
-    "tags": ["panama-canal", "infrastructure", "locks", "location"],
+    "tags": [
+      "panama-canal",
+      "infrastructure",
+      "locks",
+      "location"
+    ],
     "kind": "location",
     "label": "Panama Canal",
     "set": "presidents-v1",
@@ -211,15 +347,25 @@
     "storagePath": "gallery/images/panama-canal.jpg",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panama_Canal,_Agua_Clara_locks.jpg",
     "license": "CC BY-SA 4.0",
-    "credit": "Dr. Thomas Liptak"
+    "credit": "Dr. Thomas Liptak",
+    "date": "1914-08-15",
+    "datePrecision": "day",
+    "notes": "Panama Canal officially opened August 15, 1914."
   },
   {
     "id": {
-      "theodore-roosevelt": { "nicheLevel": 2 }
+      "theodore-roosevelt": {
+        "nicheLevel": 2
+      }
     },
     "variance": "nps",
     "theme": "President",
-    "tags": ["national-park-service", "arrowhead", "conservation", "item"],
+    "tags": [
+      "national-park-service",
+      "arrowhead",
+      "conservation",
+      "item"
+    ],
     "kind": "item",
     "label": "National Park Service",
     "set": "presidents-v1",
@@ -227,15 +373,25 @@
     "storagePath": "gallery/images/nps.jpg",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Park_Ranger_uniform_and_NPS_Arrowhead_(50658008318).jpg",
     "license": "Public domain",
-    "credit": "NPS / Flickr"
+    "credit": "NPS / Flickr",
+    "date": "1916-08-25",
+    "datePrecision": "day",
+    "notes": "National Park Service Organic Act, August 25, 1916."
   },
   {
     "id": {
-      "theodore-roosevelt": { "nicheLevel": 3 }
+      "theodore-roosevelt": {
+        "nicheLevel": 3
+      }
     },
     "variance": "rough-riders",
     "theme": "President",
-    "tags": ["rough-riders", "spanish-american-war", "cavalry", "military"],
+    "tags": [
+      "rough-riders",
+      "spanish-american-war",
+      "cavalry",
+      "military"
+    ],
     "kind": "item",
     "label": "Rough Riders",
     "set": "presidents-v1",
@@ -243,15 +399,25 @@
     "storagePath": "gallery/images/rough-riders.jpg",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:RoughRiders.jpeg",
     "license": "Public domain",
-    "credit": "William Dinwiddie"
+    "credit": "William Dinwiddie",
+    "date": "1898-07-01",
+    "datePrecision": "day",
+    "notes": "Rough Riders / San Juan Hill, July 1, 1898."
   },
   {
     "id": {
-      "theodore-roosevelt": { "nicheLevel": 4 }
+      "theodore-roosevelt": {
+        "nicheLevel": 4
+      }
     },
     "variance": "bull-moose",
     "theme": "President",
-    "tags": ["bull-moose", "progressive-party", "campaign-button", "item"],
+    "tags": [
+      "bull-moose",
+      "progressive-party",
+      "campaign-button",
+      "item"
+    ],
     "kind": "item",
     "label": "Bull Moose button",
     "set": "presidents-v1",
@@ -259,15 +425,25 @@
     "storagePath": "gallery/images/bull-moose.jpg",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Theodore_Roosevelt_1912_Progressive_Party_bull_moose_campaign_button.jpg",
     "license": "Public domain",
-    "credit": "Anonymous period pin"
+    "credit": "Anonymous period pin",
+    "date": "1912-08-07",
+    "datePrecision": "day",
+    "notes": "Progressive (Bull Moose) Party convention, August 1912."
   },
   {
     "id": {
-      "theodore-roosevelt": { "nicheLevel": 5 }
+      "theodore-roosevelt": {
+        "nicheLevel": 5
+      }
     },
     "variance": "pince-nez",
     "theme": "President",
-    "tags": ["pince-nez", "spectacles", "glasses", "item"],
+    "tags": [
+      "pince-nez",
+      "spectacles",
+      "glasses",
+      "item"
+    ],
     "kind": "item",
     "label": "Pince-nez",
     "set": "presidents-v1",
@@ -275,15 +451,25 @@
     "storagePath": "gallery/images/pince-nez.jpg",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pince-nez_(AM_607550-3).jpg",
     "license": "CC BY 4.0",
-    "credit": "Auckland Museum"
+    "credit": "Auckland Museum",
+    "date": "1901-09-14",
+    "datePrecision": "day",
+    "notes": "Theodore Roosevelt becomes president; signature pince-nez era."
   },
   {
     "id": {
-      "theodore-roosevelt": { "nicheLevel": 6 }
+      "theodore-roosevelt": {
+        "nicheLevel": 6
+      }
     },
     "variance": "teddy-bear",
     "theme": "President",
-    "tags": ["teddy-bear", "plush", "nickname", "item"],
+    "tags": [
+      "teddy-bear",
+      "plush",
+      "nickname",
+      "item"
+    ],
     "kind": "item",
     "label": "Teddy bear",
     "set": "presidents-v1",
@@ -291,6 +477,229 @@
     "storagePath": "gallery/images/teddy-bear.jpg",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:BoydsB.JPG",
     "license": "Public domain",
-    "credit": "Commons upload"
+    "credit": "Commons upload",
+    "date": "1902-11-16",
+    "datePrecision": "day",
+    "notes": "Berryman cartoon / teddy bear naming after TR, November 1902."
+  },
+  {
+    "id": {},
+    "variance": "gutenberg-bible",
+    "theme": "Milestone",
+    "tags": [
+      "gutenberg",
+      "printing",
+      "bible",
+      "milestone"
+    ],
+    "kind": "item",
+    "label": "Gutenberg Bible (Lenox Copy)",
+    "set": "milestones-v1",
+    "localPath": "gallery/images/milestones/gutenberg-bible.jpg",
+    "storagePath": "gallery/images/gutenberg-bible.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gutenberg_Bible,_Lenox_Copy,_New_York_Public_Library,_2009._Pic_01.jpg",
+    "license": "Public domain",
+    "credit": "NYPL / Commons",
+    "date": "1455-01-01",
+    "datePrecision": "year",
+    "notes": "Which First milestones-v1 shared library image."
+  },
+  {
+    "id": {},
+    "variance": "bell-telephone",
+    "theme": "Milestone",
+    "tags": [
+      "telephone",
+      "bell",
+      "invention",
+      "milestone"
+    ],
+    "kind": "item",
+    "label": "Early Bell telephone",
+    "set": "milestones-v1",
+    "localPath": "gallery/images/milestones/bell-telephone.jpg",
+    "storagePath": "gallery/images/bell-telephone.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ordinary_Bell_telephone_(1880).jpg",
+    "license": "Public domain",
+    "credit": "Period engraving / Commons",
+    "date": "1880-01-01",
+    "datePrecision": "year",
+    "notes": "Which First milestones-v1 shared library image."
+  },
+  {
+    "id": {},
+    "variance": "berlin-wall-fall",
+    "theme": "Milestone",
+    "tags": [
+      "berlin-wall",
+      "1989",
+      "germany",
+      "milestone"
+    ],
+    "kind": "location",
+    "label": "Berlin Wall, Brandenburg Gate",
+    "set": "milestones-v1",
+    "localPath": "gallery/images/milestones/berlin-wall-fall.jpg",
+    "storagePath": "gallery/images/berlin-wall-fall.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:West_and_East_Germans_at_the_Brandenburg_Gate_in_1989.jpg",
+    "license": "Public domain",
+    "credit": "Unknown / Commons",
+    "date": "1989-11-09",
+    "datePrecision": "day",
+    "notes": "Which First milestones-v1 shared library image."
+  },
+  {
+    "id": {},
+    "variance": "titanic",
+    "theme": "Milestone",
+    "tags": [
+      "titanic",
+      "ship",
+      "1912",
+      "milestone"
+    ],
+    "kind": "item",
+    "label": "RMS Titanic",
+    "set": "milestones-v1",
+    "localPath": "gallery/images/milestones/titanic.jpg",
+    "storagePath": "gallery/images/titanic.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:RMS_Titanic_3.jpg",
+    "license": "Public domain",
+    "credit": "Period photo / Commons",
+    "date": "1912-04-15",
+    "datePrecision": "day",
+    "notes": "Which First milestones-v1 shared library image."
+  },
+  {
+    "id": {},
+    "variance": "wright-flyer",
+    "theme": "Milestone",
+    "tags": [
+      "wright",
+      "flight",
+      "1903",
+      "milestone"
+    ],
+    "kind": "item",
+    "label": "Wright Flyer first flight, Kitty Hawk",
+    "set": "milestones-v1",
+    "localPath": "gallery/images/milestones/wright-flyer.jpg",
+    "storagePath": "gallery/images/wright-flyer.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:First_flight2.jpg",
+    "license": "Public domain",
+    "credit": "John T. Daniels",
+    "date": "1903-12-17",
+    "datePrecision": "day",
+    "notes": "Which First milestones-v1 shared library image."
+  },
+  {
+    "id": {},
+    "variance": "apollo11-moon",
+    "theme": "Milestone",
+    "tags": [
+      "apollo",
+      "moon",
+      "1969",
+      "milestone"
+    ],
+    "kind": "location",
+    "label": "Apollo 11 on the Moon",
+    "set": "milestones-v1",
+    "localPath": "gallery/images/milestones/apollo11-moon.jpg",
+    "storagePath": "gallery/images/apollo11-moon.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11_original.jpg",
+    "license": "Public domain",
+    "credit": "NASA",
+    "date": "1969-07-20",
+    "datePrecision": "day",
+    "notes": "Which First milestones-v1 shared library image."
+  },
+  {
+    "id": {},
+    "variance": "pearl-harbor",
+    "theme": "Milestone",
+    "tags": [
+      "pearl-harbor",
+      "1941",
+      "wwii",
+      "milestone"
+    ],
+    "kind": "location",
+    "label": "Attack on Pearl Harbor",
+    "set": "milestones-v1",
+    "localPath": "gallery/images/milestones/pearl-harbor.jpg",
+    "storagePath": "gallery/images/pearl-harbor.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Attack_on_Pearl_Harbor_Japanese_planes_view.jpg",
+    "license": "Public domain",
+    "credit": "US Navy / Japanese wartime photo",
+    "date": "1941-12-07",
+    "datePrecision": "day",
+    "notes": "Which First milestones-v1 shared library image."
+  },
+  {
+    "id": {},
+    "variance": "sputnik",
+    "theme": "Milestone",
+    "tags": [
+      "sputnik",
+      "space",
+      "1957",
+      "milestone"
+    ],
+    "kind": "item",
+    "label": "Sputnik 1",
+    "set": "milestones-v1",
+    "localPath": "gallery/images/milestones/sputnik.jpg",
+    "storagePath": "gallery/images/sputnik.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sputnik_asm.jpg",
+    "license": "Public domain",
+    "credit": "NASA / Commons assembly photo",
+    "date": "1957-10-04",
+    "datePrecision": "day",
+    "notes": "Which First milestones-v1 shared library image."
+  },
+  {
+    "id": {},
+    "variance": "challenger",
+    "theme": "Milestone",
+    "tags": [
+      "challenger",
+      "shuttle",
+      "1986",
+      "milestone"
+    ],
+    "kind": "item",
+    "label": "Space Shuttle Challenger disaster",
+    "set": "milestones-v1",
+    "localPath": "gallery/images/milestones/challenger.jpg",
+    "storagePath": "gallery/images/challenger.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Challenger_explosion.jpg",
+    "license": "Public domain",
+    "credit": "NASA",
+    "date": "1986-01-28",
+    "datePrecision": "day",
+    "notes": "Which First milestones-v1 shared library image."
+  },
+  {
+    "id": {},
+    "variance": "chernobyl",
+    "theme": "Milestone",
+    "tags": [
+      "chernobyl",
+      "nuclear",
+      "1986",
+      "milestone"
+    ],
+    "kind": "location",
+    "label": "Chernobyl Reactor 4 after the disaster",
+    "set": "milestones-v1",
+    "localPath": "gallery/images/milestones/chernobyl.jpg",
+    "storagePath": "gallery/images/chernobyl.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:IAEA_02790015_(5613115146).jpg",
+    "license": "CC BY-SA 2.0",
+    "credit": "IAEA / Flickr",
+    "date": "1986-04-26",
+    "datePrecision": "day",
+    "notes": "Which First milestones-v1 shared library image."
   }
 ]

@@ -44,12 +44,16 @@ test('shared golf card is person-neutral labeled Golf course', () => {
   assert.doesNotMatch(golf.label, /Trump National/i);
 });
 
-test('seed catalog covers 18 variances with storagePath', () => {
+test('seed catalog covers 18 president variances plus dated milestones', () => {
   const catalog = JSON.parse(fs.readFileSync(
     path.join(__dirname, '..', 'seed', 'gallery-image-catalog.json'),
     'utf8'
   ));
-  assert.equal(catalog.length, 18);
+  const presidents = catalog.filter((e) => e.set === 'presidents-v1');
+  const milestones = catalog.filter((e) => e.set === 'milestones-v1');
+  assert.equal(presidents.length, 18);
+  assert.equal(milestones.length, 10);
+  assert.ok(catalog.length >= 28);
   const golf = catalog.find((e) => e.variance === 'golf');
   assert.ok(golf);
   assert.equal(golf.label, 'Golf course');
@@ -58,6 +62,9 @@ test('seed catalog covers 18 variances with storagePath', () => {
   assert.doesNotMatch(golf.sourceUrl, /Trump_National/);
   catalog.forEach((e) => {
     assert.ok(e.storagePath, e.variance);
+    assert.ok(e.date, 'missing date on ' + e.variance);
+    assert.match(String(e.date), /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(['day', 'month', 'year', 'circa'].includes(e.datePrecision), e.variance);
     assert.ok(fs.existsSync(path.join(__dirname, '..', e.localPath)), e.localPath);
   });
 });

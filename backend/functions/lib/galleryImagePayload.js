@@ -25,6 +25,8 @@ function normalizeEntry(raw, docId) {
   const storagePath = String(raw.storagePath || ('gallery/images/' + variance + '.jpg')).trim();
   const id = (raw.id && typeof raw.id === 'object' && !Array.isArray(raw.id)) ? raw.id : {};
   const tags = Array.isArray(raw.tags) ? raw.tags.map(String) : [];
+  const date = String(raw.date || '').trim();
+  const datePrecision = String(raw.datePrecision || '').trim();
   return {
     variance,
     theme: String(raw.theme || ''),
@@ -39,6 +41,8 @@ function normalizeEntry(raw, docId) {
     localPath: String(raw.localPath || ''),
     storagePath,
     storageUrl: String(raw.storageUrl || ''),
+    date,
+    datePrecision,
   };
 }
 

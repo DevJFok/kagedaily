@@ -3,7 +3,7 @@
 <head>
   <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Entendre</title>
 <link rel="stylesheet" href="../assets/site-chrome.css">
 <link rel="stylesheet" href="style.css">
@@ -43,7 +43,7 @@
   <div class="msg" id="msg" role="status"></div>
   <!-- A div, not a form: iOS shows its up/down/check accessory bar above the keyboard for inputs inside a form. -->
   <div class="entry" id="form">
-    <input id="input" type="text" placeholder="Type here" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Type a word">
+    <input id="input" type="text" inputmode="text" autocomplete="off" placeholder="Type here" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Type a word">
     <button type="button" id="enter">Enter</button>
   </div>
   <button type="button" id="reopen" class="reopen" hidden>Results</button>

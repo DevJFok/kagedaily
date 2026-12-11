@@ -3,7 +3,7 @@
   'use strict';
 
   var GAME_TZ = 'America/New_York';
-  var ROUNDS = 3;
+  var ROUNDS = 5;
 
   function gameDate(d) {
     return new Intl.DateTimeFormat('en-CA', {
