@@ -74,7 +74,7 @@ if (!/^(google\.com, pub-\d+, DIRECT, f08c47fec0942fa0\n)+$/.test(adsTxt)) {
 copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
 copyDir(path.join(ROOT, 'entendre'), path.join(OUT, 'entendre'));
 copyDir(path.join(ROOT, 'staircase'), path.join(OUT, 'staircase'));
-copyDir(path.join(ROOT, 'portrait'), path.join(OUT, 'portrait'));
+copyDir(path.join(ROOT, 'gallery'), path.join(OUT, 'gallery'));
 // Admin review page (replaces the Apps Script review path). Only accounts with the admin claim can use it.
 // The source page is labelled for staging; production gets its own labels. It stays noindex.
 fs.mkdirSync(path.join(OUT, 'admin'), { recursive: true });
@@ -102,9 +102,9 @@ const staircaseAppCheckAdded = edit('staircase/index.html', (s) => {
   return s.replace(queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag)
     .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
 });
-const portraitAppCheckAdded = edit('portrait/index.html', (s) => {
+const galleryAppCheckAdded = edit('gallery/index.html', (s) => {
   const accountTag = '<script src="../entendre/account.js"></script>';
-  if (!s.includes(accountTag)) throw new Error('could not place App Check in portrait/index.html');
+  if (!s.includes(accountTag)) throw new Error('could not place App Check in gallery/index.html');
   return s.replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>\n<script src="../entendre/appcheck.js"></script>');
 });
 function addHomeAppCheck(file) {
@@ -143,4 +143,4 @@ if (leftovers.length) throw new Error('Staging or old identifier left in: ' + le
 
 console.log(JSON.stringify({ built: OUT, project: PROD_PROJECT, roomDatabase: prodFirebase.databaseURL,
   reviewEndpointSet: reviewChanged, firebaseConfigSet: firebaseChanged, apisSet: remoteChanged, appCheckAdded,
-  homeAppCheckAdded, leaderboardAppCheckAdded, staircaseAppCheckAdded, portraitAppCheckAdded, adminRelabelled }));
+  homeAppCheckAdded, leaderboardAppCheckAdded, staircaseAppCheckAdded, galleryAppCheckAdded, adminRelabelled }));

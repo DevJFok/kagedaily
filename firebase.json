@@ -23,8 +23,20 @@
         "headers": [{ "key": "Cache-Control", "value": "public, max-age=60, must-revalidate" }]
       },
       {
-        "source": "/portrait/**/*.@(js|css|json)",
+        "source": "/gallery/**/*.@(js|css|json)",
         "headers": [{ "key": "Cache-Control", "value": "public, max-age=60, must-revalidate" }]
+      }
+    ],
+    "redirects": [
+      {
+        "source": "/portrait",
+        "destination": "/gallery",
+        "type": 301
+      },
+      {
+        "source": "/portrait/:path*",
+        "destination": "/gallery/:path",
+        "type": 301
       }
     ],
     "rewrites": [
