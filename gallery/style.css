@@ -242,6 +242,27 @@ body.has-site-chrome > .site-auth-error { flex: 0 0 auto; width: 100%; }
 }
 .play-actions { display: grid; gap: 8px; margin-top: 8px; }
 
+.overlay {
+  position: fixed; inset: 0; background: rgba(12, 8, 5, 0.82);
+  display: flex; align-items: center; justify-content: center;
+  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+  z-index: 30;
+}
+.overlay[hidden] { display: none !important; }
+.overlay .card {
+  width: 100%; max-width: 400px; max-height: calc(var(--vvh) - 24px); overflow-y: auto;
+  background: var(--panel); border-radius: 16px; padding: 22px 18px; text-align: center;
+  position: relative; border: 1px solid var(--line);
+}
+.overlay .card h2 { margin: 0 0 8px; }
+.overlay .label { color: var(--muted); margin-bottom: 12px; }
+.overlay .beat { min-height: 1.3rem; margin: 8px 0 14px; font-weight: 700; }
+.overlay .card .close {
+  position: absolute; top: 6px; right: 10px; width: auto; border: 0; background: transparent;
+  color: var(--ink); font-size: 1.8rem; line-height: 1; padding: 4px 8px; cursor: pointer;
+}
+.overlay .card .btn { margin-top: 10px; width: 100%; }
+
 .bonus-card, .result-card {
   background: var(--panel);
   border-radius: 16px;
