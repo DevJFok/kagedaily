@@ -16,8 +16,8 @@
           "presidential"
         ]
       },
-      "reveal": "Theme: President. Three rounds, easiest subject first: Donald Trump \u2192 Barack Obama \u2192 Theodore Roosevelt (more niche). Within each round, cards climb niche \u2192 popular association.",
-      "funFact": "One office, three wildly different souvenir trails. Trump\u2019s ladder ends at a red hat; Obama\u2019s at Hope-era campaign merch; Theodore Roosevelt\u2019s at the teddy bear that still wears his nickname \u2014 with a Bull Moose detour in between. Same job title; the objects tell you which desk.",
+      "reveal": "Theme: President. Three rounds, easiest subject first: Donald Trump → Barack Obama → Theodore Roosevelt (more niche). Within each round, cards climb niche → popular association.",
+      "funFact": "One office, three wildly different souvenir trails. Trump’s ladder ends at a red hat; Obama’s at Hope-era campaign merch; Theodore Roosevelt’s at the teddy bear that still wears his nickname — with a Bull Moose detour in between. Same job title; the objects tell you which desk.",
       "subjects": [
         {
           "id": "donald-trump",
@@ -30,32 +30,38 @@
             "djt",
             "the donald"
           ],
-          "reveal": "Donald Trump \u2014 golf \u2192 Trump Tower \u2192 White House \u2192 Mar-a-Lago \u2192 border wall \u2192 MAGA hat (judgment A).",
-          "funFact": "From fairway to MAGA \u2014 a brand that treats the presidency like the flagship property.",
+          "reveal": "Donald Trump — golf → Trump Tower → White House → Mar-a-Lago → border wall → MAGA hat (judgment A).",
+          "funFact": "From fairway to MAGA — a brand that treats the presidency like the flagship property.",
           "images": [
             {
               "src": "images/trump-items/trump-golf.jpg",
-              "label": "Trump National Golf Club"
+              "label": "Golf course",
+              "variance": "golf"
             },
             {
               "src": "images/trump-items/trump-tower.jpg",
-              "label": "Trump Tower"
+              "label": "Trump Tower",
+              "variance": "trump-tower"
             },
             {
               "src": "images/trump-items/trump-white-house.jpg",
-              "label": "White House"
+              "label": "White House",
+              "variance": "white-house"
             },
             {
               "src": "images/trump-items/trump-mar-a-lago.jpg",
-              "label": "Mar-a-Lago"
+              "label": "Mar-a-Lago",
+              "variance": "mar-a-lago"
             },
             {
               "src": "images/trump-items/trump-border-wall.jpg",
-              "label": "Border wall"
+              "label": "Border wall",
+              "variance": "border-wall"
             },
             {
               "src": "images/trump-items/trump-maga-hat.jpg",
-              "label": "MAGA hat"
+              "label": "MAGA hat",
+              "variance": "maga-hat"
             }
           ]
         },
@@ -69,32 +75,38 @@
             "barack h obama",
             "barack h. obama"
           ],
-          "reveal": "Barack Obama \u2014 UChicago Law \u2192 Harvard Law \u2192 basketball \u2192 Chicago \u2192 Nobel Peace Prize \u2192 campaign merch (judgment A).",
-          "funFact": "Law school \u2192 pickup ball \u2192 Chicago \u2192 Nobel \u2192 the O logo. A climb from seminar rooms to slogan merch.",
+          "reveal": "Barack Obama — UChicago Law → Harvard Law → basketball → Chicago → Nobel Peace Prize → campaign merch (judgment A).",
+          "funFact": "Law school → pickup ball → Chicago → Nobel → the O logo. A climb from seminar rooms to slogan merch.",
           "images": [
             {
               "src": "images/obama-items/obama-uchicago-law.jpg",
-              "label": "University of Chicago Law"
+              "label": "University of Chicago Law",
+              "variance": "uchicago-law"
             },
             {
               "src": "images/obama-items/obama-harvard-law.jpg",
-              "label": "Harvard Law School"
+              "label": "Harvard Law School",
+              "variance": "harvard-law"
             },
             {
               "src": "images/obama-items/obama-basketball.jpg",
-              "label": "Basketball"
+              "label": "Basketball",
+              "variance": "basketball"
             },
             {
               "src": "images/obama-items/obama-chicago.jpg",
-              "label": "Chicago"
+              "label": "Chicago",
+              "variance": "chicago"
             },
             {
               "src": "images/obama-items/obama-nobel.jpg",
-              "label": "Nobel Peace Prize"
+              "label": "Nobel Peace Prize",
+              "variance": "nobel-peace-prize"
             },
             {
               "src": "images/obama-items/obama-campaign.jpg",
-              "label": "Campaign merchandise"
+              "label": "Campaign merchandise",
+              "variance": "campaign-merch"
             }
           ]
         },
@@ -111,32 +123,38 @@
             "theo roosevelt",
             "colonel roosevelt"
           ],
-          "reveal": "Theodore Roosevelt \u2014 Panama Canal \u2192 National Park Service \u2192 Rough Riders \u2192 Bull Moose \u2192 pince-nez \u2192 teddy bear (judgment A).",
-          "funFact": "Canal digger, park champion, Rough Rider, Bull Moose \u2014 and the only president with a plush animal named after him.",
+          "reveal": "Theodore Roosevelt — Panama Canal → National Park Service → Rough Riders → Bull Moose → pince-nez → teddy bear (judgment A).",
+          "funFact": "Canal digger, park champion, Rough Rider, Bull Moose — and the only president with a plush animal named after him.",
           "images": [
             {
               "src": "images/roosevelt-items/roosevelt-panama.jpg",
-              "label": "Panama Canal"
+              "label": "Panama Canal",
+              "variance": "panama-canal"
             },
             {
               "src": "images/roosevelt-items/roosevelt-nps.jpg",
-              "label": "National Park Service"
+              "label": "National Park Service",
+              "variance": "nps"
             },
             {
               "src": "images/roosevelt-items/roosevelt-rough-riders.jpg",
-              "label": "Rough Riders"
+              "label": "Rough Riders",
+              "variance": "rough-riders"
             },
             {
               "src": "images/roosevelt-items/roosevelt-bull-moose.jpg",
-              "label": "Bull Moose button"
+              "label": "Bull Moose button",
+              "variance": "bull-moose"
             },
             {
               "src": "images/roosevelt-items/roosevelt-pince-nez.jpg",
-              "label": "Pince-nez"
+              "label": "Pince-nez",
+              "variance": "pince-nez"
             },
             {
               "src": "images/roosevelt-items/roosevelt-teddy-bear.jpg",
-              "label": "Teddy bear"
+              "label": "Teddy bear",
+              "variance": "teddy-bear"
             }
           ]
         }

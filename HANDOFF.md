@@ -139,6 +139,7 @@ Hosting rewrites `/api/*` to these functions; the rewrites are in `firebase.json
 | Path | Function | What it does |
 |---|---|---|
 | `/api/words` | `words` | Approved words and bans, cached for 1 hour |
+| `/api/gallery-images` | `galleryImages` | Gallery shared image library metadata + Storage URLs, cached 5 minutes |
 | `/api/archive` | `archive` | Daily schedule, cached for 5 minutes |
 | `/api/score` | `score` | Saves a score. One daily score per account per day. Updates the daily curve stats or the endless curve stats. |
 | `/api/my-scores` | `myScores` | A signed-in player's last 60 daily scores |

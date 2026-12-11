@@ -35,13 +35,20 @@ Subject order (popular → niche): **Donald Trump → Barack Obama → Theodore 
 
 Third subject pick: **Theodore Roosevelt** — more niche than Trump/Obama for contemporary players, but with a clean exclusive association ladder (canal → conservation logo → Rough Riders → Bull Moose pin → glasses → teddy bear). Lincoln would collapse the “easiest first” ladder; a thinner modern niche (e.g. Carter) has weaker item shorthand.
 
+Shared cards (`golf`, `white-house`) use **person-neutral** visuals. Golf is a generic fairway (not Trump National).
+
+## Shared image library
+
+Offline seed (like the word list): `seed/gallery-image-catalog.json` → Storage `gallery/images/{variance}.jpg` + Firestore `gallery_images/{variance}`. Trigger: `seed/run-gallery-images.txt`. Play loads `GET /api/gallery-images` and remaps card `src` by `variance`; local hosting paths remain fallback.
+
 ## Content pack workflow
 
 1. Images under `gallery/images/<pack>/` with `SOURCES.md`.
 2. Order cards niche → popular (judgment A); order subjects popular → niche.
-3. Edit `gallery/puzzles.json` `packs[]`: theme + exactly 3 subjects × 6 `{ src, label }` images. Add pack `funFact` (and optional per-subject `funFact`) for the end popup.
-4. Pin days in `schedule` to the pack id (NY calendar).
-5. Keep `FALLBACK` in `puzzles.js` aligned.
-6. `node scripts/build-staging-site.js`, PR into `staging-platform`. Clear `portrait_*` localStorage if an old round sticks (keys kept under the legacy `portrait_*` names so progress is not wiped by the rename).
+3. Edit `gallery/puzzles.json` `packs[]`: theme + exactly 3 subjects × 6 `{ src, label, variance }` images. Add pack `funFact` (and optional per-subject `funFact`) for the end popup.
+4. Keep `seed/gallery-image-catalog.json` in sync (metadata + `storagePath`); re-seed when binaries change.
+5. Pin days in `schedule` to the pack id (NY calendar).
+6. Keep `FALLBACK` in `puzzles.js` aligned.
+7. `node scripts/build-staging-site.js`, PR into `staging-platform`. Clear `portrait_*` localStorage if an old round sticks (keys kept under the legacy `portrait_*` names so progress is not wiped by the rename).
 
 **Staging only — do not merge to production unless asked.**

@@ -136,6 +136,7 @@ const { intake } = require('./lib/intake');
 const { createIntakeStore, createDecisionStore } = require('./lib/reviewStore');
 const { decideReview } = require('./lib/reviewService');
 const { buildWordPayload } = require('./lib/wordPayload');
+const { buildGalleryImagePayload } = require('./lib/galleryImagePayload');
 const { buildArchivePayload } = require('./lib/archivePayload');
 const { summarize, statsPathFor, endlessStatsPathFor } = require('./lib/statsService');
 const { normCategory, CATEGORY } = require('./lib/validateScore');
@@ -210,6 +211,23 @@ exports.words = onRequest({ region: 'us-central1', cors: false, maxInstances: 3 
     return res.json(buildWordPayload(wordsSnap.docs.map((d) => d.data()), bannedSnap.docs.map((d) => d.data())));
   } catch (err) {
     console.error('words read failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// Gallery shared image library metadata. Served at /api/gallery-images.
+// Binaries live in Storage (gallery/images/{variance}.jpg); this returns metadata + public URLs.
+exports.galleryImages = onRequest({ region: 'us-central1', cors: false, maxInstances: 3 }, async (req, res) => {
+  if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  try {
+    const snap = await admin.firestore().collection('gallery_images').get();
+    const bucket = process.env.GALLERY_STORAGE_BUCKET
+      || (admin.app().options && admin.app().options.storageBucket)
+      || `${process.env.GCLOUD_PROJECT || process.env.GCP_PROJECT || ''}.firebasestorage.app`;
+    res.set('Cache-Control', 'public, max-age=300, must-revalidate');
+    return res.json(buildGalleryImagePayload(snap.docs, { bucket }));
+  } catch (err) {
+    console.error('gallery images read failed', err && err.message);
     return res.status(500).json({ ok: false, error: 'server error' });
   }
 });

@@ -29,7 +29,36 @@ test('all eighteen president pack images exist', () => {
     subject.images.forEach((img) => {
       const file = path.join(__dirname, img.src);
       assert.ok(fs.existsSync(file), file);
+      assert.ok(img.variance, 'missing variance on ' + img.src);
     });
+  });
+});
+
+test('shared golf card is person-neutral labeled Golf course', () => {
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname, 'puzzles.json'), 'utf8'));
+  puzzles.setStore(data);
+  const pack = puzzles.getPackById('presidents-v1');
+  const golf = pack.subjects[0].images[0];
+  assert.equal(golf.variance, 'golf');
+  assert.equal(golf.label, 'Golf course');
+  assert.doesNotMatch(golf.label, /Trump National/i);
+});
+
+test('seed catalog covers 18 variances with storagePath', () => {
+  const catalog = JSON.parse(fs.readFileSync(
+    path.join(__dirname, '..', 'seed', 'gallery-image-catalog.json'),
+    'utf8'
+  ));
+  assert.equal(catalog.length, 18);
+  const golf = catalog.find((e) => e.variance === 'golf');
+  assert.ok(golf);
+  assert.equal(golf.label, 'Golf course');
+  assert.ok(golf.id.trump && golf.id.obama);
+  assert.match(golf.sourceUrl, /Fairway_\(golf\)/);
+  assert.doesNotMatch(golf.sourceUrl, /Trump_National/);
+  catalog.forEach((e) => {
+    assert.ok(e.storagePath, e.variance);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', e.localPath)), e.localPath);
   });
 });
 
