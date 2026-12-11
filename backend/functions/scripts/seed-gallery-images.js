@@ -1,5 +1,7 @@
-// Seeds Gallery shared images into Firebase Storage + Firestore metadata (staging by default).
+// Seeds Gallery shared images into GCS + Firestore metadata (staging by default).
 // Reads seed/gallery-image-catalog.json and uploads each localPath binary to storagePath.
+// Uses a project GCS bucket the deployer can create (Firebase Storage API is not enabled yet
+// on staging; .firebasestorage.app buckets need that API + console init).
 // Mirrors seed-cloud.js: WIF access token in SEED_TOKEN, REST only, safe to re-run.
 // Usage (from backend/functions, after WIF auth in CI):
 //   SEED_TOKEN=... node scripts/seed-gallery-images.js
@@ -7,7 +9,8 @@ const fs = require('fs');
 const path = require('path');
 
 const PROJECT_ID = process.env.SEED_PROJECT || 'swift-implement-516522-s8';
-const BUCKET = process.env.SEED_STORAGE_BUCKET || 'swift-implement-516522-s8.firebasestorage.app';
+// Plain GCS bucket (creatable with roles/storage.admin). Not the Firebase default bucket.
+const BUCKET = process.env.SEED_STORAGE_BUCKET || 'swift-implement-516522-s8-gallery';
 const DB = `projects/${PROJECT_ID}/databases/(default)/documents`;
 const REPO_ROOT = path.resolve(__dirname, '../../..');
 const CATALOG_PATH = process.env.GALLERY_CATALOG
@@ -42,6 +45,67 @@ async function commit(token, writes) {
   return writes.length;
 }
 
+async function gcsJson(token, method, url, body) {
+  const res = await fetch(url, {
+    method,
+    headers: {
+      Authorization: `Bearer ${token}`,
+      ...(body ? { 'Content-Type': 'application/json' } : {}),
+    },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const text = await res.text();
+  let json = null;
+  try { json = text ? JSON.parse(text) : null; } catch (e) { json = { raw: text }; }
+  return { ok: res.ok, status: res.status, json, text };
+}
+
+async function ensureBucket(token) {
+  const get = await gcsJson(token, 'GET',
+    'https://storage.googleapis.com/storage/v1/b/' + encodeURIComponent(BUCKET));
+  if (get.ok) return { created: false };
+  if (get.status !== 404) {
+    throw new Error(`bucket get failed: ${get.status} ${get.text}`);
+  }
+  const create = await gcsJson(
+    token,
+    'POST',
+    'https://storage.googleapis.com/storage/v1/b?project=' + encodeURIComponent(PROJECT_ID),
+    {
+      name: BUCKET,
+      location: 'US',
+      storageClass: 'STANDARD',
+      iamConfiguration: { uniformBucketLevelAccess: { enabled: true } },
+    }
+  );
+  if (!create.ok) throw new Error(`bucket create failed: ${create.status} ${create.text}`);
+  return { created: true };
+}
+
+async function ensurePublicRead(token) {
+  const url = 'https://storage.googleapis.com/storage/v1/b/'
+    + encodeURIComponent(BUCKET) + '/iam';
+  const current = await gcsJson(token, 'GET', url);
+  if (!current.ok) throw new Error(`bucket iam get failed: ${current.status} ${current.text}`);
+  const policy = current.json || {};
+  const bindings = Array.isArray(policy.bindings) ? policy.bindings.slice() : [];
+  const role = 'roles/storage.objectViewer';
+  const member = 'allUsers';
+  let binding = bindings.find((b) => b.role === role);
+  if (!binding) {
+    binding = { role, members: [] };
+    bindings.push(binding);
+  }
+  const members = new Set(binding.members || []);
+  if (members.has(member)) return { updated: false };
+  members.add(member);
+  binding.members = [...members];
+  const next = { ...policy, bindings };
+  const set = await gcsJson(token, 'PUT', url, next);
+  if (!set.ok) throw new Error(`bucket iam set failed: ${set.status} ${set.text}`);
+  return { updated: true };
+}
+
 async function uploadObject(token, storagePath, bytes, contentType) {
   const url = 'https://storage.googleapis.com/upload/storage/v1/b/'
     + encodeURIComponent(BUCKET)
@@ -52,6 +116,7 @@ async function uploadObject(token, storagePath, bytes, contentType) {
     headers: {
       Authorization: `Bearer ${token}`,
       'Content-Type': contentType || 'image/jpeg',
+      'Cache-Control': 'public, max-age=86400',
     },
     body: bytes,
   });
@@ -60,11 +125,11 @@ async function uploadObject(token, storagePath, bytes, contentType) {
 }
 
 function storageUrlFor(storagePath) {
-  return 'https://firebasestorage.googleapis.com/v0/b/'
+  // Public GCS object URL (works for the staging gallery bucket).
+  return 'https://storage.googleapis.com/'
     + BUCKET
-    + '/o/'
-    + encodeURIComponent(storagePath)
-    + '?alt=media';
+    + '/'
+    + storagePath.split('/').map(encodeURIComponent).join('/');
 }
 
 function loadCatalog() {
@@ -86,6 +151,9 @@ async function main() {
   if (!/swift-implement|kagedaily-staging/.test(PROJECT_ID)) {
     throw new Error('unexpected project: ' + PROJECT_ID);
   }
+
+  const bucketState = await ensureBucket(token);
+  const iamState = await ensurePublicRead(token);
 
   const catalog = loadCatalog();
   const uploaded = [];
@@ -112,6 +180,7 @@ async function main() {
       set: entry.set || '',
       localPath: entry.localPath || '',
       storagePath: entry.storagePath,
+      storageBucket: BUCKET,
       storageUrl: storageUrlFor(entry.storagePath),
       notes: entry.notes || '',
       updated_at: now,
@@ -128,6 +197,8 @@ async function main() {
   console.log(JSON.stringify({
     project: PROJECT_ID,
     bucket: BUCKET,
+    bucketCreated: bucketState.created,
+    publicReadUpdated: iamState.updated,
     catalog: CATALOG_PATH,
     images: catalog.length,
     uploaded,

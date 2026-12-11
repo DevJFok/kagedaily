@@ -6,11 +6,19 @@ const {
   normalizeEntry,
 } = require('../lib/galleryImagePayload');
 
-test('publicStorageUrl encodes object path', () => {
+test('publicStorageUrl encodes Firebase bucket download path', () => {
   const url = publicStorageUrl('demo.appspot.com', 'gallery/images/golf.jpg');
   assert.equal(
     url,
     'https://firebasestorage.googleapis.com/v0/b/demo.appspot.com/o/gallery%2Fimages%2Fgolf.jpg?alt=media'
+  );
+});
+
+test('publicStorageUrl builds plain GCS public URL', () => {
+  const url = publicStorageUrl('swift-implement-516522-s8-gallery', 'gallery/images/golf.jpg');
+  assert.equal(
+    url,
+    'https://storage.googleapis.com/swift-implement-516522-s8-gallery/gallery/images/golf.jpg'
   );
 });
 

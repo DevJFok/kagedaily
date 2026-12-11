@@ -3,11 +3,19 @@
 
 function publicStorageUrl(bucket, storagePath) {
   if (!bucket || !storagePath) return '';
-  return 'https://firebasestorage.googleapis.com/v0/b/'
+  // Firebase default buckets use the firebasestorage download URL.
+  if (/\.firebasestorage\.app$|\.appspot\.com$/.test(bucket)) {
+    return 'https://firebasestorage.googleapis.com/v0/b/'
+      + bucket
+      + '/o/'
+      + encodeURIComponent(storagePath)
+      + '?alt=media';
+  }
+  // Plain GCS public object URL (staging gallery seed bucket).
+  return 'https://storage.googleapis.com/'
     + bucket
-    + '/o/'
-    + encodeURIComponent(storagePath)
-    + '?alt=media';
+    + '/'
+    + String(storagePath).split('/').map(encodeURIComponent).join('/');
 }
 
 function normalizeEntry(raw, docId) {

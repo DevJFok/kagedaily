@@ -8,7 +8,7 @@ Seeds the 18 President-pack pictures into staging Firebase Storage + Firestore m
 |---|---|
 | Catalog | `seed/gallery-image-catalog.json` (also mirrored in Project docs) |
 | Local binaries | paths in each entry’s `localPath` under `gallery/images/` |
-| Storage objects | `{storagePath}` = `gallery/images/{variance}.jpg` |
+| Storage objects | GCS bucket `swift-implement-516522-s8-gallery` / `{storagePath}` = `gallery/images/{variance}.jpg` |
 | Firestore | `gallery_images/{variance}` |
 | Trigger | `seed/run-gallery-images.txt` (`idle` = no-op; anything else runs) |
 | Workflow | Actions → **Seed gallery images** |
