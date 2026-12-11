@@ -1,14 +1,20 @@
-/* Which First scoring: +POINTS per correct Before/After guess. Fewer wrong → higher score. */
+/* Which First scoring: +POINTS per correct “which came first” pick. Fewer wrong → higher score. */
 (function (root) {
   'use strict';
 
   var ROUNDS = 5;
   var POINTS_PER_CORRECT = 100;
+  var MONTHS = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December',
+  ];
 
+  // Normalize to which side came first: 'a' or 'b'.
+  // Legacy before/after = B relative to A (before → B first, after → A first).
   function normalizeAnswer(raw) {
     var s = String(raw || '').trim().toLowerCase();
-    if (s === 'before' || s === 'b_first' || s === 'earlier') return 'before';
-    if (s === 'after' || s === 'a_first' || s === 'later') return 'after';
+    if (s === 'a' || s === 'a_first' || s === 'after' || s === 'later') return 'a';
+    if (s === 'b' || s === 'b_first' || s === 'before' || s === 'earlier') return 'b';
     return '';
   }
 
@@ -36,13 +42,31 @@
     return null;
   }
 
-  // B before A iff B's library date is earlier than A's.
+  function formatDisplayDate(img) {
+    var key = dateSortKey(img);
+    if (!key) return '';
+    var y = Number(key.slice(0, 4));
+    var m = Number(key.slice(5, 7));
+    var d = Number(key.slice(8, 10));
+    var precision = String((img && img.datePrecision) || 'year').toLowerCase();
+    var prefix = precision === 'circa' ? 'c. ' : '';
+    if (precision === 'year' || precision === 'circa' || !m) {
+      return prefix + String(y);
+    }
+    var monthName = MONTHS[m - 1] || String(m);
+    if (precision === 'month' || !d) {
+      return prefix + monthName + ' ' + y;
+    }
+    return prefix + monthName + ' ' + d + ', ' + y;
+  }
+
+  // Which side came first from library dates: A first → 'a', B first → 'b'.
   function answerFromDates(a, b) {
     var da = dateSortKey(a);
     var db = dateSortKey(b);
     if (!da || !db) return '';
-    if (db < da) return 'before';
-    if (db > da) return 'after';
+    if (db < da) return 'b';
+    if (db > da) return 'a';
     return '';
   }
 
@@ -75,13 +99,13 @@
 
   function revealLine(pair) {
     if (!pair || !pair.a || !pair.b) return '';
-    var aY = yearFromImage(pair.a);
-    var bY = yearFromImage(pair.b);
-    if (aY == null || bY == null) return '';
-    var order = Number(bY) < Number(aY)
-      ? ('B (' + bY + ') → A (' + aY + ')')
-      : ('A (' + aY + ') → B (' + bY + ')');
-    return order;
+    var aLabel = formatDisplayDate(pair.a) || String(yearFromImage(pair.a) || '');
+    var bLabel = formatDisplayDate(pair.b) || String(yearFromImage(pair.b) || '');
+    if (!aLabel || !bLabel) return '';
+    var first = expectedAnswer(pair);
+    if (first === 'b') return 'B (' + bLabel + ') → A (' + aLabel + ')';
+    if (first === 'a') return 'A (' + aLabel + ') → B (' + bLabel + ')';
+    return '';
   }
 
   var api = {
@@ -90,6 +114,7 @@
     normalizeAnswer: normalizeAnswer,
     dateSortKey: dateSortKey,
     yearFromImage: yearFromImage,
+    formatDisplayDate: formatDisplayDate,
     answerFromDates: answerFromDates,
     expectedAnswer: expectedAnswer,
     isCorrect: isCorrect,

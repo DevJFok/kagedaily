@@ -1,4 +1,4 @@
-/* Which First daily play — 5 rounds of Before/After on image pairs. */
+/* Which First daily play — 5 rounds; tap which image came first. */
 (function (root) {
   'use strict';
 
@@ -17,15 +17,8 @@
     results: [],
     finished: false,
     locked: false,
+    pendingAdvance: false,
   };
-
-  function say(text, kind) {
-    var el = $('msg');
-    el.textContent = text || '';
-    el.classList.remove('ok', 'bad');
-    if (kind === 'ok') el.classList.add('ok');
-    if (kind === 'bad') el.classList.add('bad');
-  }
 
   function getJson(key, fallback) {
     try {
@@ -115,13 +108,13 @@
   }
 
   function setChoiceEnabled(on) {
-    $('pick-before').disabled = !on;
-    $('pick-after').disabled = !on;
+    $('shot-a').disabled = !on;
+    $('shot-b').disabled = !on;
   }
 
   function clearChoiceMarks() {
-    ['pick-before', 'pick-after'].forEach(function (id) {
-      $(id).classList.remove('is-correct', 'is-wrong');
+    ['shot-a', 'shot-b'].forEach(function (id) {
+      $(id).classList.remove('is-selected', 'is-correct', 'is-wrong');
     });
   }
 
@@ -139,7 +132,7 @@
     clearChoiceMarks();
     setChoiceEnabled(true);
     state.locked = false;
-    say('');
+    state.pendingAdvance = false;
     updateLiveScore();
     showScreen('play');
   }
@@ -179,36 +172,75 @@
     $('end').hidden = false;
   }
 
-  function answer(choice) {
+  function showRoundResult(pair, ok, expected) {
+    var title = $('roundResultTitle');
+    title.textContent = ok ? 'Correct' : 'Not quite';
+    title.classList.remove('ok', 'bad');
+    title.classList.add(ok ? 'ok' : 'bad');
+    $('roundResultStatus').textContent = ok
+      ? 'You picked the earlier moment.'
+      : ('The earlier image was ' + (expected === 'a' ? 'A' : 'B') + '.');
+
+    var list = $('dateReveal');
+    list.innerHTML = '';
+    [
+      { side: 'a', img: pair.a },
+      { side: 'b', img: pair.b },
+    ].forEach(function (entry) {
+      var li = document.createElement('li');
+      if (entry.side === expected) li.classList.add('is-first');
+      var dateText = root.WhichFirstScoring.formatDisplayDate(entry.img) || '—';
+      var cap = entry.img.caption || ('Image ' + entry.side.toUpperCase());
+      li.innerHTML =
+        '<strong>' + entry.side.toUpperCase() + ' — ' + cap + '</strong>' +
+        '<span class="date-value">' + dateText + '</span>';
+      list.appendChild(li);
+    });
+
+    var lastRound = state.round + 1 >= root.WhichFirstScoring.ROUNDS;
+    $('continueRound').textContent = lastRound ? 'See results' : 'Next round';
+    state.pendingAdvance = true;
+    $('roundResult').hidden = false;
+  }
+
+  function dismissRoundResult() {
+    if ($('roundResult').hidden) return;
+    $('roundResult').hidden = true;
+    if (!state.pendingAdvance) return;
+    state.pendingAdvance = false;
+    if (state.round + 1 >= root.WhichFirstScoring.ROUNDS) {
+      finish();
+      return;
+    }
+    state.round += 1;
+    renderRound();
+  }
+
+  function answer(side) {
     if (state.finished || state.locked) return;
     var pair = currentPair();
     if (!pair) return;
+    var guess = root.WhichFirstScoring.normalizeAnswer(side);
+    if (!guess) return;
     var expected = root.WhichFirstScoring.expectedAnswer(pair);
-    var ok = root.WhichFirstScoring.isCorrect(choice, expected);
+    var ok = root.WhichFirstScoring.isCorrect(guess, expected);
     state.locked = true;
     setChoiceEnabled(false);
     clearChoiceMarks();
-    var pickId = choice === 'before' ? 'pick-before' : 'pick-after';
-    var rightId = expected === 'before' ? 'pick-before' : 'pick-after';
+    var pickId = guess === 'a' ? 'shot-a' : 'shot-b';
+    var rightId = expected === 'a' ? 'shot-a' : 'shot-b';
+    $(pickId).classList.add('is-selected');
     $(pickId).classList.add(ok ? 'is-correct' : 'is-wrong');
-    if (!ok) $(rightId).classList.add('is-correct');
-    say(ok ? 'Correct' : ('B was ' + expected + ' A'), ok ? 'ok' : 'bad');
+    if (!ok && rightId) $(rightId).classList.add('is-correct');
     state.results.push({
       pairId: pair.id,
-      guess: choice,
+      guess: guess,
       expected: expected,
       correct: ok,
     });
     updateLiveScore();
     saveProgress();
-    setTimeout(function () {
-      if (state.round + 1 >= root.WhichFirstScoring.ROUNDS) {
-        finish();
-        return;
-      }
-      state.round += 1;
-      renderRound();
-    }, 750);
+    showRoundResult(pair, ok, expected);
   }
 
   function startDaily(opts) {
@@ -227,6 +259,8 @@
     state.results = [];
     state.finished = false;
     state.locked = false;
+    state.pendingAdvance = false;
+    $('roundResult').hidden = true;
 
     if (!opts.forceNew) {
       var saved = getJson(PROGRESS_KEY, {})[state.date];
@@ -246,6 +280,10 @@
           finish();
           return;
         }
+        // Resume after the last answered round.
+        if (state.results.length > state.round) {
+          state.round = Math.min(state.results.length, root.WhichFirstScoring.ROUNDS - 1);
+        }
       }
     }
 
@@ -259,8 +297,10 @@
     $('how-btn').addEventListener('click', function () { $('how').hidden = false; });
     $('closeHow').addEventListener('click', function () { $('how').hidden = true; });
     $('closeHowBtn').addEventListener('click', function () { $('how').hidden = true; });
-    $('pick-before').addEventListener('click', function () { answer('before'); });
-    $('pick-after').addEventListener('click', function () { answer('after'); });
+    $('shot-a').addEventListener('click', function () { answer('a'); });
+    $('shot-b').addEventListener('click', function () { answer('b'); });
+    $('closeRoundResult').addEventListener('click', dismissRoundResult);
+    $('continueRound').addEventListener('click', dismissRoundResult);
     $('closeEnd').addEventListener('click', function () { $('end').hidden = true; });
     $('homeEnd').addEventListener('click', function () { location.href = '../index.html'; });
     $('againEnd').addEventListener('click', function () {

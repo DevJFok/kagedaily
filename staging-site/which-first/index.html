@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Which First · Kage Daily</title>
-<meta name="description" content="Two images each round. Did B happen before A, or after? Five rounds, one daily pack.">
+<meta name="description" content="Two images each round. Tap which moment came first. Five rounds, one daily pack.">
 <link rel="stylesheet" href="../assets/site-chrome.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -39,7 +39,7 @@
         <span class="stat">Score <strong id="home-best">—</strong></span>
       </div>
     </div>
-    <p class="lead">Each round shows two moments. Decide whether image <strong>B</strong> happened <em>before</em> or <em>after</em> image <strong>A</strong>. Five rounds, ten images — easy to hard — fewer wrong answers score higher.</p>
+    <p class="lead">Each round shows two moments side by side. Tap the one that came <em>first</em>. Five rounds, ten images — easy to hard — fewer wrong answers score higher.</p>
     <div class="mode-actions">
       <button type="button" class="btn primary" id="play-daily">Play today</button>
       <button type="button" class="btn ghost" id="how-btn">How to play</button>
@@ -52,27 +52,22 @@
       <span class="mode-tag" id="round-tag">Round 1 / 5</span>
       <span class="score-live" id="score-live" aria-live="polite">0</span>
     </div>
-    <div class="pair" id="pair" aria-label="Image pair">
-      <figure class="shot" id="shot-a">
+    <p class="prompt" id="prompt">Which came first?</p>
+    <div class="pair" id="pair" role="group" aria-label="Tap which image came first">
+      <button type="button" class="shot" id="shot-a" data-side="a" aria-label="Select image A as earlier">
         <img id="img-a" alt="" width="960" height="640" decoding="async">
-        <figcaption>
+        <span class="shot-meta">
           <span class="shot-label">A</span>
           <span class="shot-cap" id="cap-a"></span>
-        </figcaption>
-      </figure>
-      <figure class="shot" id="shot-b">
+        </span>
+      </button>
+      <button type="button" class="shot" id="shot-b" data-side="b" aria-label="Select image B as earlier">
         <img id="img-b" alt="" width="960" height="640" decoding="async">
-        <figcaption>
+        <span class="shot-meta">
           <span class="shot-label">B</span>
           <span class="shot-cap" id="cap-b"></span>
-        </figcaption>
-      </figure>
-    </div>
-    <p class="prompt" id="prompt">Did <strong>B</strong> happen before or after <strong>A</strong>?</p>
-    <div class="msg" id="msg" role="status"></div>
-    <div class="choice-row" role="group" aria-label="Before or after">
-      <button type="button" class="btn choice" id="pick-before" data-answer="before">Before</button>
-      <button type="button" class="btn choice" id="pick-after" data-answer="after">After</button>
+        </span>
+      </button>
     </div>
   </section>
 </div>
@@ -81,9 +76,19 @@
   <div class="card">
     <button type="button" class="close" id="closeHow" aria-label="Close">&times;</button>
     <h2>How to play</h2>
-    <p>You get five rounds. Each round shows image A (reference) and image B side by side, with a short caption under each. Early rounds have wide year gaps; later rounds get closer in time.</p>
-    <p>Choose <strong>Before</strong> if B happened earlier than A, or <strong>After</strong> if B happened later. Each correct answer adds 100 points (max 500).</p>
+    <p>You get five rounds. Each round shows two images side by side, with a short caption under each. Early rounds have wide year gaps; later rounds get closer in time.</p>
+    <p>Tap the image that happened <strong>first</strong>. After each pick, a popup shows both dates and whether you were right — dismiss it to continue. Each correct answer adds 100 points (max 500).</p>
     <button type="button" class="btn primary" id="closeHowBtn">Got it</button>
+  </div>
+</div>
+
+<div class="overlay" id="roundResult" hidden>
+  <div class="card round-result-card">
+    <button type="button" class="close" id="closeRoundResult" aria-label="Close">&times;</button>
+    <h2 id="roundResultTitle">Correct</h2>
+    <p class="round-result-status" id="roundResultStatus"></p>
+    <ul class="date-reveal" id="dateReveal" aria-label="Dates for this round"></ul>
+    <button type="button" class="btn primary" id="continueRound">Continue</button>
   </div>
 </div>
 
