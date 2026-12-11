@@ -101,6 +101,8 @@ Players can sign in with Google. Daily scores are saved per account and shown on
 | `copy-prod-data.yml` | Copy production data | push to `production` that changes `seed/run-copy-prod.txt` | One-time cutover copy (last run "copy 4"). **Do not run again**: it would overwrite production words with the old sheet. |
 | `copy-to-staging.yml` | Copy production to staging | push to `staging-platform` that changes `seed/run-copy-to-staging.txt` to something other than `idle`, or Actions → Run workflow | Reads production Firestore and writes staging. See task 11. |
 | `grant-staging-admin.yml` | Grant staging admin | manual | Gives an account the `admin` claim on staging |
+| `expand-dict-str-low.yml` | Expand DICT_STR low-confidence | push changing `seed/run-dict-str-low.txt` away from `idle`, or Actions → Run workflow | KH-17 curated 97-word ambiguous batch (`seed/dict-str-low-batch.json`). Staging by default; prod ad hoc on `production`. |
+| `migrate-objective-categories.yml` | Migrate objective categories | push changing `seed/run-migrate-objective-categories.txt` away from `idle`, or Actions → Run workflow | KH-33 backfill length / starts-with tags on all approved words. Staging by default; prod ad hoc. |
 
 Repository variables: `GCP_WIF_PROVIDER`, `GCP_DEPLOY_SA`, `GCP_PROD_WIF_PROVIDER`, `GCP_PROD_DEPLOY_SA`. These are keyless and hold no secrets.
 
