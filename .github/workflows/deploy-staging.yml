@@ -23,7 +23,8 @@ env:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Batched function deploys + quota retries need more wall time than a single bulk deploy.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -51,5 +52,15 @@ jobs:
       # Storage rules omitted until Firebase Storage API is enabled on staging
       # (firebasestorage.googleapis.com). Gallery images seed into GCS bucket
       # swift-implement-516522-s8-gallery via Seed gallery images instead.
-      - name: Deploy functions, hosting, Firestore rules and Realtime Database rules
-        run: npx --yes firebase-tools@latest deploy --only functions,hosting,firestore:rules,database --project "$FIREBASE_PROJECT" --non-interactive --force
+      #
+      # Hosting/rules first, then Gen2 functions in small batches. A single
+      # bulk `deploy --only functions` releases ~20 Cloud Run revisions at once
+      # and trips "Quota exceeded for total allowable CPU per project per region"
+      # in us-central1 (Firebase recommends groups of 10 or fewer).
+      - name: Deploy hosting, Firestore rules and Realtime Database rules
+        run: npx --yes firebase-tools@latest deploy --only hosting,firestore:rules,database --project "$FIREBASE_PROJECT" --non-interactive --force
+
+      - name: Deploy Cloud Functions in CPU-safe batches
+        run: |
+          chmod +x scripts/deploy-functions-batched.sh
+          scripts/deploy-functions-batched.sh "$FIREBASE_PROJECT"
