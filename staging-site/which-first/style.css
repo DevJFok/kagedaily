@@ -199,7 +199,7 @@ body.has-site-chrome > .site-auth-error { flex: 0 0 auto; width: 100%; }
   width: 100%;
   flex: 0 0 auto;
   min-height: 0;
-  height: min(42svh, 320px); /* was min(36svh, 240px) */
+  height: min(50svh, 380px); /* was min(36svh, 240px); keep captions on-screen */
   object-fit: cover;
   object-position: center;
   background: #0d1220;
