@@ -64,6 +64,7 @@
       { "source": "/api/staircase-popularity", "function": { "functionId": "staircasePopularity", "region": "us-central1" } },
       { "source": "/api/admin/reviews", "function": { "functionId": "adminReviews", "region": "us-central1" } },
       { "source": "/api/admin/decide", "function": { "functionId": "adminDecide", "region": "us-central1" } },
+      { "source": "/api/admin/banned", "function": { "functionId": "adminBanned", "region": "us-central1" } },
       { "source": "/api/admin/archive", "function": { "functionId": "adminArchive", "region": "us-central1" } },
       { "source": "/api/admin/archive-set", "function": { "functionId": "adminArchiveSet", "region": "us-central1" } },
       { "source": "/api/admin/category-words", "function": { "functionId": "adminCategoryWords", "region": "us-central1" } },

@@ -3,9 +3,10 @@
 
 const { parseCategoriesField } = require('./categories');
 
-// Tags kept on words for future modes, never used as daily categories. Same rule as isHiddenTag in entendre/remote.js.
+// Starts-with tags stay hidden from daily pickers. Length tags ("9 letters", "11 or more letters") are playable
+// Entendre daily categories. Same rule as isHiddenTag in entendre/remote.js.
 function isHiddenTag(c) {
-  return c === 'starts with letter' || c === 'word length' || /^starts with [a-z]$/.test(c) || /^(\d+ letters|11 or more letters)$/.test(c);
+  return c === 'starts with letter' || c === 'word length' || /^starts with [a-z]$/.test(c);
 }
 
 function normCat(v) {

@@ -43,12 +43,14 @@ const stairWordsFull = Object.values(colorByLen).map((word) => ({ word, categori
     { word: 'fox', categories: 'animal' },
   ]);
 
-test('playable categories come from approved words and skip hidden tags', () => {
+test('playable categories come from approved words; length tags are included, starts-with stay hidden', () => {
   const map = categoryWords(words);
-  assert.deepEqual([...map.keys()].sort(), ['color', 'food', 'fruit']);
+  assert.deepEqual([...map.keys()].sort(), ['6 letters', 'color', 'food', 'fruit']);
   assert.equal(sharedCount(map, 'color', 'food'), 2);
   assert.equal(sharedCount(map, 'color', 'nothing'), 0);
   assert.equal(isHiddenTag('starts with o'), true);
+  assert.equal(isHiddenTag('6 letters'), false);
+  assert.equal(isHiddenTag('11 or more letters'), false);
   assert.equal(isHiddenTag('pizza topping'), false);
 });
 

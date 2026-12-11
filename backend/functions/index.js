@@ -134,7 +134,7 @@ const crypto = require('crypto');
 const { onDocumentUpdated } = require('firebase-functions/v2/firestore');
 const { intake } = require('./lib/intake');
 const { createIntakeStore, createDecisionStore } = require('./lib/reviewStore');
-const { decideReview } = require('./lib/reviewService');
+const { decideReview, undoReview } = require('./lib/reviewService');
 const { buildWordPayload } = require('./lib/wordPayload');
 const { buildGalleryImagePayload } = require('./lib/galleryImagePayload');
 const { buildArchivePayload } = require('./lib/archivePayload');
@@ -449,7 +449,9 @@ exports.adminReviews = onRequest({ region: 'us-central1', cors: false, maxInstan
   }
 });
 
-// Approve or reject one review. The onReviewDecided trigger applies the decision.
+// Approve, reject, or undo one review. Applied inline so the admin UI gets a real result immediately
+// (avoids the old pattern where approve looked saved, then bounced back to pending ~1 min later when
+// onReviewDecided found a bad/empty category). The trigger remains as a backup and is idempotent.
 exports.adminDecide = onRequest({ region: 'us-central1', cors: false, maxInstances: 2 }, async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
   const uid = await adminUid(req);
@@ -457,23 +459,72 @@ exports.adminDecide = onRequest({ region: 'us-central1', cors: false, maxInstanc
   const body = bodyOf(req);
   const id = String(body.id || '').trim();
   const status = String(body.status || '').trim();
-  if (!/^[A-Za-z0-9_-]{1,128}$/.test(id) || !['approve', 'reject'].includes(status)) {
+  if (!/^[A-Za-z0-9_-]{1,128}$/.test(id) || !['approve', 'reject', 'undo'].includes(status)) {
     return res.status(400).json({ ok: false, error: 'bad decision' });
   }
   const ref = admin.firestore().doc(`kagedaily_reviews/${id}`);
   try {
     const snap = await ref.get();
     if (!snap.exists) return res.status(404).json({ ok: false, error: 'no such review' });
-    const update = { status, decided_by: uid, decided_at: new Date() };
+    const store = createDecisionStore();
+    if (status === 'undo') {
+      const undone = await undoReview(store, id);
+      if (!undone.ok) return res.status(400).json({ ok: false, error: undone.error || 'nothing to undo' });
+      return res.json({ ok: true, result: 'undone' });
+    }
+    const update = { status, decided_by: uid, decided_at: new Date(), decision: status };
     if (status === 'approve') {
       update.category_to_add = String(body.category_to_add || '').trim().toLowerCase();
       update.plural = String(body.plural || '').trim().toLowerCase();
       update.singular = String(body.singular || '').trim().toLowerCase();
     }
     await ref.set(update, { merge: true });
-    return res.json({ ok: true });
+    const result = await decideReview(store, id, new Date());
+    if (result.result === 'returned') {
+      return res.status(400).json({
+        ok: false,
+        error: result.reason || 'needs fix — check categories',
+        needs_fix: true,
+      });
+    }
+    return res.json({ ok: true, result: result.result || status });
   } catch (err) {
     console.error('admin decide failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// Banned-word list for authorized reviewers (same admin claim as the rest of /admin/).
+exports.adminBanned = onRequest({ region: 'us-central1', cors: false, maxInstances: 2 }, async (req, res) => {
+  const uid = await adminUid(req);
+  if (!uid) return res.status(403).json({ ok: false, error: 'admin only' });
+  const db = admin.firestore();
+  try {
+    if (req.method === 'GET') {
+      const snap = await db.collection('kagedaily_banned').limit(2000).get();
+      const words = snap.docs.map((d) => {
+        const r = d.data() || {};
+        return { word: r.word || d.id, banned_at: millis(r.banned_at) };
+      }).sort((a, b) => (a.word < b.word ? -1 : 1));
+      res.set('Cache-Control', 'no-store');
+      return res.json({ ok: true, words });
+    }
+    if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+    const body = bodyOf(req);
+    const word = String(body.word || '').trim().toLowerCase();
+    const action = String(body.action || 'ban').trim().toLowerCase();
+    if (!/^[a-z]+$/.test(word) || word.length < 2 || word.length > 30) {
+      return res.status(400).json({ ok: false, error: 'bad word' });
+    }
+    if (action === 'unban') {
+      await db.doc(`kagedaily_banned/${word}`).delete();
+      return res.json({ ok: true, word, action: 'unban' });
+    }
+    if (action !== 'ban') return res.status(400).json({ ok: false, error: 'bad action' });
+    await db.doc(`kagedaily_banned/${word}`).set({ word, banned_at: new Date(), banned_by: uid }, { merge: true });
+    return res.json({ ok: true, word, action: 'ban' });
+  } catch (err) {
+    console.error('admin banned failed', err && err.message);
     return res.status(500).json({ ok: false, error: 'server error' });
   }
 });

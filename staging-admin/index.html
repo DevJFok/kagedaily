@@ -17,6 +17,7 @@
   button { margin-right: 6px; padding: 6px 12px; }
   .msg { margin: 12px 0; min-height: 1.2em; }
   .flag { color: #b00020; font-size: 13px; }
+  .done-label { color: #2e7d32; font-size: 13px; margin-right: 8px; }
   .today td { background: #fff8e1; }
   .empty { color: #888; }
   .low { color: #b00020; font-weight: 600; }
@@ -41,6 +42,8 @@
   .add-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; max-width: 720px; margin: 0 0 8px; }
   .add-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #555; }
   .filter { max-width: 280px; margin: 0 0 8px; }
+  .ban-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 12px; }
+  .ban-row input { width: auto; min-width: 180px; flex: 1; }
 </style>
 </head>
 <body data-site-chrome-auth="off">
@@ -73,6 +76,21 @@
     <button id="pickStaircase" type="button">Staircase</button>
     <button id="pickWords" type="button">Word DB</button>
   </div>
+
+  <section id="bannedSection">
+    <h2>Banned words</h2>
+    <p class="note">Shared across games. Banned words cannot be played or re-submitted for review. Same admin access as approve/reject.</p>
+    <div class="msg" id="bannedMsg"></div>
+    <div class="ban-row">
+      <input id="banWord" type="text" placeholder="word to ban" autocomplete="off" spellcheck="false">
+      <button id="banAdd" type="button">Ban</button>
+      <button id="banReload" type="button">Refresh</button>
+    </div>
+    <table id="bannedTable" hidden>
+      <thead><tr><th>Word</th><th></th></tr></thead>
+      <tbody id="bannedRows"></tbody>
+    </table>
+  </section>
 </section>
 
 <section id="wordsAdmin" hidden>
@@ -143,7 +161,7 @@
 <section id="entendreAdmin" hidden>
   <button id="backEntendre" class="back" type="button">← Games</button>
   <h1>Entendre — pending word reviews</h1>
-  <p class="note">Entendre-sourced pending only. Approve/reject updates the shared word database.</p>
+  <p class="note">Entendre-sourced pending only. Approve/reject updates the shared word database. Undo appears after a decision so you can reverse a mistake.</p>
   <table id="entendreList" hidden>
     <thead><tr><th>Word</th><th>Player's categories</th><th>Categories to approve</th><th>Plural</th><th>Singular</th><th></th></tr></thead>
     <tbody id="entendreRows"></tbody>
@@ -152,7 +170,8 @@
   <section id="entendreArchive" hidden>
     <h2>Daily puzzles</h2>
     <p class="note">Each day's two categories. Changes reach the game within 5 minutes. A day left empty gets a random pair.
-      "Both" is how many words fit both categories; under 3 is marked red.</p>
+      "Both" is how many words fit both categories; under 3 is marked red.
+      Objective length categories such as "9 letters" are included in the picker.</p>
     <div class="msg" id="entendreArchiveMsg"></div>
     <table>
       <thead><tr><th>Date</th><th>Category A</th><th>Category B</th><th>Both</th><th></th></tr></thead>
@@ -214,6 +233,7 @@
   function say(text) { $('msg').textContent = text || ''; }
   function sayArchive(id, text) { $(id).textContent = text || ''; }
   function sayWords(text) { $('wordsMsg').textContent = text || ''; }
+  function sayBanned(text) { $('bannedMsg').textContent = text || ''; }
 
   function token() { return auth.currentUser ? auth.currentUser.getIdToken() : Promise.reject(new Error('Sign in first.')); }
 
@@ -347,6 +367,25 @@
 
   // ----- Word reviews (filtered by game; approve/reject still hits the shared word DB) -----
 
+  function showUndo(actions, id, label, reload) {
+    actions.textContent = '';
+    var done = document.createElement('span');
+    done.className = 'done-label';
+    done.textContent = label;
+    var undo = document.createElement('button');
+    undo.type = 'button';
+    undo.textContent = 'Undo';
+    undo.onclick = function () {
+      undo.disabled = true;
+      say('Undoing…');
+      api('/api/admin/decide', { method: 'POST', body: JSON.stringify({ id: id, status: 'undo' }) })
+        .then(function () { say('Undone.'); reload(); })
+        .catch(function (e) { say('Could not undo: ' + e.message); undo.disabled = false; });
+    };
+    actions.appendChild(done);
+    actions.appendChild(undo);
+  }
+
   function renderReviews(game, targetRowsId, targetListId, reload) {
     say('Loading…');
     api('/api/admin/reviews?game=' + encodeURIComponent(game)).then(function (j) {
@@ -355,16 +394,27 @@
         var tr = document.createElement('tr');
         var word = cell(r.word); if (r.needs_fix) { var f = document.createElement('div'); f.className = 'flag'; f.textContent = 'needs fix'; word.appendChild(f); }
         tr.appendChild(word);
-        tr.appendChild(cell(r.categories));
-        var cat = input(r.category_to_add || r.categories), plural = input(r.plural), singular = input(r.singular);
+        tr.appendChild(cell(Array.isArray(r.categories) ? r.categories.join(', ') : r.categories));
+        var catPrefill = r.category_to_add || (Array.isArray(r.categories) ? r.categories.join(', ') : r.categories);
+        var cat = input(catPrefill), plural = input(r.plural), singular = input(r.singular);
         var td1 = document.createElement('td'); td1.appendChild(cat); tr.appendChild(td1);
         var td2 = document.createElement('td'); td2.appendChild(plural); tr.appendChild(td2);
         var td3 = document.createElement('td'); td3.appendChild(singular); tr.appendChild(td3);
         var actions = document.createElement('td');
         var approve = document.createElement('button'); approve.type = 'button'; approve.textContent = 'Approve';
         var reject = document.createElement('button'); reject.type = 'button'; reject.textContent = 'Reject';
-        approve.onclick = function () { decide(r.id, 'approve', { category_to_add: cat.value, plural: plural.value, singular: singular.value }, reload); };
-        reject.onclick = function () { decide(r.id, 'reject', {}, reload); };
+        approve.onclick = function () {
+          decide(r.id, 'approve', { category_to_add: cat.value, plural: plural.value, singular: singular.value }, function (ok) {
+            if (ok) showUndo(actions, r.id, 'Approved', reload);
+            else reload();
+          });
+        };
+        reject.onclick = function () {
+          decide(r.id, 'reject', {}, function (ok) {
+            if (ok) showUndo(actions, r.id, 'Rejected', reload);
+            else reload();
+          });
+        };
         actions.appendChild(approve); actions.appendChild(reject); tr.appendChild(actions);
         rows.appendChild(tr);
       });
@@ -376,16 +426,63 @@
     });
   }
 
-  function decide(id, status, extra, reload) {
+  // Applies approve/reject inline on the server. onDone(true) when the decision stuck; onDone(false) on needs_fix / error.
+  function decide(id, status, extra, onDone) {
     var body = Object.assign({ id: id, status: status }, extra);
     say('Saving…');
     api('/api/admin/decide', { method: 'POST', body: JSON.stringify(body) })
-      .then(function () { say('Saved. The review is applied in a moment.'); setTimeout(reload, 1500); })
-      .catch(function (e) { say('Could not save: ' + e.message); });
+      .then(function (j) {
+        say(status === 'approve' ? 'Approved.' : 'Rejected.');
+        if (onDone) onDone(true, j);
+      })
+      .catch(function (e) {
+        say('Could not save: ' + e.message);
+        if (onDone) onDone(false, e);
+      });
   }
 
   function loadEntendreReviews() { renderReviews('entendre', 'entendreRows', 'entendreList', loadEntendreReviews); }
   function loadStaircaseReviews() { renderReviews('staircase', 'staircaseRows', 'staircaseList', loadStaircaseReviews); }
+
+  // ----- Banned words (shared; same admin claim) -----
+
+  function loadBanned() {
+    sayBanned('Loading…');
+    api('/api/admin/banned').then(function (j) {
+      var rows = $('bannedRows'); rows.textContent = '';
+      (j.words || []).forEach(function (b) {
+        var tr = document.createElement('tr');
+        tr.appendChild(cell(b.word));
+        var actions = document.createElement('td');
+        var unban = document.createElement('button');
+        unban.type = 'button';
+        unban.textContent = 'Unban';
+        unban.onclick = function () {
+          unban.disabled = true;
+          api('/api/admin/banned', { method: 'POST', body: JSON.stringify({ word: b.word, action: 'unban' }) })
+            .then(function () { sayBanned('Unbanned ' + b.word + '.'); loadBanned(); })
+            .catch(function (e) { sayBanned('Could not unban: ' + e.message); unban.disabled = false; });
+        };
+        actions.appendChild(unban);
+        tr.appendChild(actions);
+        rows.appendChild(tr);
+      });
+      $('bannedTable').hidden = !(j.words && j.words.length);
+      sayBanned(j.words && j.words.length ? j.words.length + ' banned' : 'No banned words.');
+    }).catch(function (e) {
+      $('bannedTable').hidden = true;
+      sayBanned(e.message === 'admin only' ? 'This account is not an admin on the staging project.' : 'Could not load banned words: ' + e.message);
+    });
+  }
+
+  function banWord() {
+    var word = ($('banWord').value || '').trim().toLowerCase();
+    if (!word) { sayBanned('Enter a word to ban.'); return; }
+    sayBanned('Banning…');
+    api('/api/admin/banned', { method: 'POST', body: JSON.stringify({ word: word, action: 'ban' }) })
+      .then(function () { $('banWord').value = ''; sayBanned('Banned ' + word + '.'); loadBanned(); })
+      .catch(function (e) { sayBanned('Could not ban: ' + e.message); });
+  }
 
   // ----- Shared schedule helpers -----
 
@@ -602,6 +699,7 @@
     $('entendreArchive').hidden = true;
     $('staircaseList').hidden = true;
     $('staircaseArchive').hidden = true;
+    loadBanned();
   }
 
   auth.onAuthStateChanged(function (u) {
@@ -614,7 +712,10 @@
       if (view === 'entendre') openEntendre();
       else if (view === 'staircase') openStaircase();
       else if (view === 'words') openWords();
-      else say('Pick a tool to continue.');
+      else {
+        say('Pick a tool to continue.');
+        loadBanned();
+      }
     } else {
       $('gamePicker').hidden = true;
       $('entendreAdmin').hidden = true;
@@ -635,6 +736,11 @@
   $('catListLoad').onclick = loadCategoryWords;
   $('ansLoad').onclick = loadEntendreAnswers;
   $('addSubmit').onclick = addCustomWord;
+  $('banAdd').onclick = banWord;
+  $('banReload').onclick = loadBanned;
+  $('banWord').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); banWord(); }
+  });
   $('catListFilter').oninput = function () {
     var raw = $('catListWords').dataset.words || '[]';
     var words = [];

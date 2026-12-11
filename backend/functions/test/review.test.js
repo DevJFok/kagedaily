@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { intake, DAILY_CAP } = require('../lib/intake');
-const { decideReview } = require('../lib/reviewService');
+const { decideReview, undoReview } = require('../lib/reviewService');
 
 const now = new Date('2026-12-02T12:00:00Z');
 
@@ -84,6 +84,8 @@ function memDecision({ review, tree = [], words = {}, banned = {} }) {
     async getBanned(w) { return !!state.banned[w]; },
     async setWord(w, d) { state.words[w] = d; },
     async setBanned(w) { state.banned[w] = true; },
+    async clearBanned(w) { delete state.banned[w]; },
+    async deleteWord(w) { delete state.words[w]; },
     async updateReview(id, d) { Object.assign(state.review, d); },
   };
 }
@@ -118,4 +120,38 @@ test('a review still pending is ignored', async () => {
   const store = memDecision({ review: { word: 'pear', status: 'pending' }, tree });
   const r = await decideReview(store, 'r4', now);
   assert.equal(r.handled, false);
+});
+
+test('decideReview is idempotent once the review is done', async () => {
+  const store = memDecision({ review: { word: 'acura', status: 'done', decision: 'approve' }, tree });
+  const r = await decideReview(store, 'r5', now);
+  assert.equal(r.result, 'already_done');
+});
+
+test('unknown category return includes a reason for the admin UI', async () => {
+  const store = memDecision({ review: { word: 'apple', status: 'approve', category_to_add: 'frutt' }, tree });
+  const r = await decideReview(store, 'r6', now);
+  assert.equal(r.result, 'returned');
+  assert.match(r.reason, /unknown category: frutt/);
+});
+
+test('undo reverses an approve so the review is pending again', async () => {
+  const store = memDecision({ review: { word: 'acura', status: 'approve', category_to_add: 'brand' }, tree });
+  const r = await decideReview(store, 'r7', now);
+  assert.equal(r.result, 'approved');
+  assert.ok(store.state.words.acura);
+  const u = await undoReview(store, 'r7');
+  assert.equal(u.ok, true);
+  assert.equal(store.state.review.status, 'pending');
+  assert.equal(store.state.words.acura, undefined);
+});
+
+test('undo reverses a reject ban', async () => {
+  const store = memDecision({ review: { word: 'spam', status: 'reject' }, tree });
+  await decideReview(store, 'r8', now);
+  assert.equal(store.state.banned.spam, true);
+  const u = await undoReview(store, 'r8');
+  assert.equal(u.ok, true);
+  assert.equal(store.state.banned.spam, undefined);
+  assert.equal(store.state.review.status, 'pending');
 });
