@@ -6,6 +6,7 @@
 <title>Word Chain · Kage Daily</title>
 <meta name="description" content="One minute. Chain words from today’s letter — each word starts where the last one ended.">
 <link rel="stylesheet" href="../assets/site-chrome.css">
+<link rel="stylesheet" href="../assets/private-rooms.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="has-site-chrome">
@@ -48,6 +49,7 @@
     <div class="start-gate" id="startGate" hidden>
       <p class="gate-copy">One minute. First word must start with today’s letter. Each next word starts with the last letter of the one before.</p>
       <button type="button" class="btn primary" id="startBtn">Play</button>
+      <button type="button" class="btn" id="privateRoom">Private room</button>
     </div>
 
     <div id="playArea" hidden>
@@ -116,8 +118,54 @@
     <p class="end-formula" id="endFormula">0 × 0.00 × 0</p>
     <div class="beat" id="saveNote" role="status"></div>
     <button type="button" class="btn primary" id="share">Share results</button>
+    <button type="button" class="btn" id="privateRoomEnd">Private room</button>
     <button type="button" class="btn" id="againEnd">Play again</button>
     <button type="button" class="btn" id="homeEnd">Back home</button>
+  </div>
+</div>
+
+<div class="overlay" id="roomChoice" hidden>
+  <div class="card">
+    <button type="button" class="close" id="roomChoiceClose" aria-label="Close">&times;</button>
+    <h2>Private room</h2>
+    <div class="label">play with up to 4 friends</div>
+    <div class="beat" id="roomNote"></div>
+    <button type="button" class="btn primary" id="roomCreate">Create room</button>
+    <button type="button" class="btn" id="roomJoin">Join room</button>
+  </div>
+</div>
+<div class="overlay" id="roomForm" hidden>
+  <div class="card">
+    <button type="button" class="close" id="roomFormClose" aria-label="Back">&times;</button>
+    <h2 id="roomFormTitle">Create room</h2>
+    <input type="text" id="roomName" class="room-input" maxlength="16" placeholder="your nickname" autocomplete="off" aria-label="Your nickname">
+    <input type="text" id="roomCodeInput" class="room-input" inputmode="numeric" maxlength="5" placeholder="5-digit room number" autocomplete="off" aria-label="Room number" hidden>
+    <button type="button" class="btn primary" id="roomFormGo">Create</button>
+    <div class="msg room-form-err" id="roomFormErr" role="status"></div>
+  </div>
+</div>
+<div class="overlay" id="lobby" hidden>
+  <div class="card">
+    <h2>Room</h2>
+    <div class="label">room number</div>
+    <div class="room-code" id="lobbyCode">-----</div>
+    <div class="beat" id="lobbyShareNote">Share this room number with friends.</div>
+    <button type="button" class="btn" id="lobbyCopy">Copy room number</button>
+    <div class="beat" id="lobbyStatus"></div>
+    <ul class="room-players" id="lobbyPlayers"></ul>
+    <button type="button" class="btn primary" id="lobbyStart" hidden>Start game</button>
+    <button type="button" class="btn" id="lobbyLeave">Leave room</button>
+  </div>
+</div>
+<div class="overlay" id="roomResults" hidden>
+  <div class="card">
+    <button type="button" class="close" id="roomResultsClose" aria-label="Close">&times;</button>
+    <h2>Room results</h2>
+    <div id="roomMain">
+      <div class="label" id="roomWait"></div>
+      <ol class="room-rank" id="roomRank"></ol>
+      <button type="button" class="btn" id="roomResultsLeave">Leave room</button>
+    </div>
   </div>
 </div>
 
@@ -126,10 +174,13 @@
 <script src="../entendre/firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="../entendre/account.js"></script>
 <script src="../assets/site-chrome.js"></script>
 <!-- words.js after remote.js so wrapWords does not treat every approved token as a dictionary word. -->
 <script src="../entendre/words.js"></script>
+<script src="../entendre/rooms-logic.js"></script>
+<script src="../assets/private-rooms.js"></script>
 <script src="daily.js"></script>
 <script src="scoring.js"></script>
 <script src="app.js"></script>

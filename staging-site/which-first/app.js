@@ -8,8 +8,10 @@
   var SITE_URL = 'https://staging.kagedaily.com/which-first/';
   // Staging testing: allow unlimited replays of the same day.
   var ALLOW_REPLAY = true;
+  var ROOM_ROUND_MS = 30 * 60 * 1000;
 
   var $ = function (id) { return document.getElementById(id); };
+  var roomCode = null;
   var state = {
     pack: null,
     date: '',
@@ -79,7 +81,7 @@
   }
 
   function saveProgress() {
-    if (!state.date) return;
+    if (roomCode || !state.date) return;
     var progress = getJson(PROGRESS_KEY, {});
     progress[state.date] = {
       packId: state.pack && state.pack.id,
@@ -176,8 +178,10 @@
       var li = document.createElement('li');
       var result = state.results[i];
       var mark = result && result.correct ? '✓' : '✗';
+      var pts = root.WhichFirstScoring.pointsForRound(i);
+      var ptsNote = result && result.correct ? ('+' + pts) : ('0/' + pts);
       var line = root.WhichFirstScoring.revealLine(pair);
-      li.innerHTML = '<strong>R' + (i + 1) + ' ' + mark + '</strong> — ' + line;
+      li.innerHTML = '<strong>R' + (i + 1) + ' ' + mark + ' ' + ptsNote + '</strong> — ' + line;
       list.appendChild(li);
     });
   }
@@ -193,14 +197,25 @@
     setChoiceEnabled(false);
     var summary = scoreNow();
     updateLiveScore();
-    markPlayed(summary.score);
-    saveProgress();
+    if (!roomCode) {
+      markPlayed(summary.score);
+      saveProgress();
+    }
     $('endTitle').textContent = summary.correct === summary.total ? 'Perfect!' : 'Results';
     $('finalTotal').textContent = String(summary.score);
     $('endMeta').textContent = summary.correct + ' of ' + summary.total + ' correct';
     buildReveal();
+    if (roomCode) {
+      $('saveNote').textContent = 'Private room round — score shared with the room.';
+      $('againEnd').hidden = true;
+      if ($('privateRoomEnd')) $('privateRoomEnd').hidden = true;
+      $('end').hidden = false;
+      if (root.WhichFirstRooms) root.WhichFirstRooms.finished(summary.score, {});
+      return;
+    }
     $('saveNote').textContent = 'Score kept on this device.';
     $('againEnd').hidden = !ALLOW_REPLAY;
+    if ($('privateRoomEnd')) $('privateRoomEnd').hidden = false;
     $('end').hidden = false;
   }
 
@@ -209,9 +224,10 @@
     title.textContent = ok ? 'Correct' : 'Not quite';
     title.classList.remove('ok', 'bad');
     title.classList.add(ok ? 'ok' : 'bad');
+    var pts = root.WhichFirstScoring.pointsForRound(state.round);
     $('roundResultStatus').textContent = ok
-      ? 'You picked the earlier moment.'
-      : ('The earlier image was ' + (expected === 'a' ? 'A' : 'B') + '.');
+      ? ('You picked the earlier moment. +' + pts)
+      : ('The earlier image was ' + (expected === 'a' ? 'A' : 'B') + '. +0');
 
     var list = $('dateReveal');
     list.innerHTML = '';
@@ -277,7 +293,16 @@
 
   function startDaily(opts) {
     opts = opts || {};
-    var resolved = root.WhichFirstDaily.resolveDaily(root.WhichFirstPuzzles);
+    var resolved = root.WhichFirstDaily.resolveDaily(root.WhichFirstPuzzles, opts.date);
+    if (opts.packId && root.WhichFirstPuzzles.getPackById) {
+      var pinned = root.WhichFirstPuzzles.getPackById(opts.packId);
+      if (pinned) resolved = {
+        pack: pinned,
+        date: opts.date || resolved.date,
+        scheduled: opts.packId,
+        missing: false
+      };
+    }
     if (!resolved.pack || !resolved.pack.pairs || resolved.pack.pairs.length < root.WhichFirstScoring.ROUNDS) {
       $('loading').hidden = false;
       $('loading').textContent = resolved.missing
@@ -292,9 +317,10 @@
     state.finished = false;
     state.locked = false;
     state.pendingAdvance = false;
+    roomCode = opts.roomCode || null;
     $('roundResult').hidden = true;
 
-    if (!opts.forceNew) {
+    if (!opts.forceNew && !roomCode) {
       var saved = getJson(PROGRESS_KEY, {})[state.date];
       if (saved && saved.packId === state.pack.id && saved.finished) {
         state.round = root.WhichFirstScoring.ROUNDS;
@@ -321,6 +347,15 @@
 
     $('loading').hidden = true;
     renderRound();
+  }
+
+  function startRoom(code, puzzle) {
+    startDaily({
+      forceNew: true,
+      roomCode: code,
+      packId: puzzle && puzzle.packId,
+      date: puzzle && puzzle.date
+    });
   }
 
   function bind() {
@@ -370,6 +405,35 @@
       if (played.indexOf(today) >= 0) {
         // Stay on home; Play today reopens results via saved progress.
       }
+      if (!root.PrivateRooms) return;
+      root.PrivateRooms.mount({
+        gameId: 'which-first',
+        apiName: 'WhichFirstRooms',
+        nickKey: 'which_first_nick',
+        roundMs: ROOM_ROUND_MS,
+        untimed: true,
+        gameDate: function () { return root.WhichFirstDaily.gameDate(new Date()); },
+        getPuzzle: function () {
+          var resolved = root.WhichFirstDaily.resolveDaily(root.WhichFirstPuzzles);
+          if (!resolved.pack) throw new Error('Today’s Which First pack is not ready yet.');
+          return { packId: resolved.pack.id, date: resolved.date };
+        },
+        startRound: function (code, puzzle) {
+          startRoom(code, puzzle);
+        },
+        hideOverlays: function () {
+          if ($('end')) $('end').hidden = true;
+          if ($('how')) $('how').hidden = true;
+          if ($('roundResult')) $('roundResult').hidden = true;
+        },
+        onCloseToStart: function () {
+          if (state.finished) {
+            if ($('end')) $('end').hidden = false;
+          } else {
+            showScreen('home');
+          }
+        }
+      });
     });
   }
 

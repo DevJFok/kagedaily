@@ -18,6 +18,7 @@
   var deadline = 0;
   var timerIv = null;
   var endedByTimer = false;
+  var roomCode = null;
   var lenFlashUntil = 0;
   var lenFlashLen = 0;
   var lenFlashTimer = null;
@@ -82,9 +83,9 @@
     try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* private mode */ }
   }
 
-  // Live HUD stays flat (10/word). Finish recomputes with popularity counts when available.
-  function scoreNow(counts) {
-    return root.StaircaseScoring.scoreForFills(state.fills, counts);
+  // Each filled rung scores 10 + word length (same live and at finish).
+  function scoreNow() {
+    return root.StaircaseScoring.scoreForFills(state.fills);
   }
 
   function updateScore() {
@@ -115,9 +116,9 @@
     }
   }
 
-  function startTimer() {
+  function startTimer(absoluteDeadline) {
     stopTimer();
-    deadline = Date.now() + DURATION_MS;
+    deadline = absoluteDeadline || (Date.now() + DURATION_MS);
     timerIv = setInterval(tick, 250);
     tick();
   }
@@ -343,6 +344,13 @@
     box.hidden = false;
     $('beatLine').textContent = 'checking today’s scores…';
     var date = state.daily.date, a = state.daily.category, b = state.daily.scoreB;
+    if (roomCode) {
+      box.hidden = true;
+      $('beatLine').textContent = '';
+      $('saveNote').textContent = 'Private room round — score shared with the room.';
+      if (root.StaircaseRooms) root.StaircaseRooms.finished(total, {});
+      return Promise.resolve();
+    }
     var read = root.scoreStats
       ? root.scoreStats(date, a, b, total, 'daily', 'staircase')
       : Promise.resolve(null);
@@ -363,7 +371,9 @@
     $('enter').disabled = true;
     $('finish').hidden = true;
     $('reopen').hidden = false;
-    if (ALLOW_REPLAY) $('again').hidden = false;
+    if (ALLOW_REPLAY && !roomCode) $('again').hidden = false;
+    if ($('privateRoomEnd')) $('privateRoomEnd').hidden = !!roomCode;
+    if ($('againEnd')) $('againEnd').hidden = !!roomCode || !ALLOW_REPLAY;
   }
 
   function unlockPlay() {
@@ -374,6 +384,8 @@
     $('finish').hidden = false;
     $('reopen').hidden = true;
     $('again').hidden = true;
+    if ($('privateRoomEnd')) $('privateRoomEnd').hidden = false;
+    if ($('againEnd')) $('againEnd').hidden = !ALLOW_REPLAY;
   }
 
   function finish() {
@@ -381,25 +393,15 @@
     state.finished = true;
     lockPlay();
     $('endTitle').textContent = endedByTimer ? "Time's up!" : 'Staircase complete';
-    $('finalTotal').textContent = '…';
-    $('saveNote').textContent = 'Scoring…';
+    var total = scoreNow();
+    $('finalTotal').textContent = String(total);
+    var num = document.querySelector('#score .score-num');
+    if (num) num.textContent = String(total);
+    $('saveNote').textContent = '';
     $('curveBox').hidden = true;
     $('beatLine').textContent = '';
     $('end').hidden = false;
-    var pop = root.staircasePopularity
-      ? root.staircasePopularity(state.daily.date, state.daily.category)
-      : Promise.resolve(null);
-    pop.then(function (counts) {
-      var total = scoreNow(counts || undefined);
-      $('finalTotal').textContent = String(total);
-      var num = document.querySelector('#score .score-num');
-      if (num) num.textContent = String(total);
-      showCurve(total);
-    }, function () {
-      var total = scoreNow();
-      $('finalTotal').textContent = String(total);
-      showCurve(total);
-    });
+    showCurve(total);
   }
 
   function reopenResults() {
@@ -478,6 +480,39 @@
     });
   }
 
+  function applyDaily(daily, opts) {
+    opts = opts || {};
+    state.daily = daily;
+    state.daily.lengths = root.StaircaseDaily.lengthsFor(state.daily.words);
+    if (!state.daily.lengths.length) return false;
+    roomCode = opts.roomCode || null;
+    if (opts.resetFills) state.fills = {};
+    else {
+      var saved = getJson(FILLS_KEY, {});
+      state.fills = saved[daily.date] && typeof saved[daily.date] === 'object' ? saved[daily.date] : {};
+      Object.keys(state.fills).forEach(function (k) {
+        if (state.daily.lengths.indexOf(Number(k)) < 0) delete state.fills[k];
+      });
+    }
+    $('loading').hidden = true;
+    $('game').hidden = false;
+    $('category').textContent = root.StaircaseDaily.label(daily.category) + ':';
+    updateScore();
+    renderStairs();
+    unlockPlay();
+    if (!roomCode && Object.keys(state.fills).length) {
+      say('Resumed fills from this device. Finish or Play again.');
+      $('again').hidden = false;
+    } else {
+      say(roomCode ? 'Private room — same category for everyone.' : '');
+    }
+    startTimer(opts.deadline || null);
+    syncViewport();
+    updateLenCounter();
+    $('input').focus();
+    return true;
+  }
+
   function start(schedule) {
     var date = root.StaircaseDaily.gameDate(new Date());
     var resolved = root.StaircaseDaily.resolveDaily(
@@ -492,34 +527,25 @@
       $('loading').textContent = 'No category has enough word lengths yet.';
       return;
     }
-    state.daily = daily;
-    // Recompute from the live category set so rungs never include lengths with no words.
-    state.daily.lengths = root.StaircaseDaily.lengthsFor(state.daily.words);
-    if (!state.daily.lengths.length) {
+    if (!applyDaily(daily, { resetFills: false })) {
       $('loading').textContent = 'No category has enough word lengths yet.';
+    }
+  }
+
+  function todayPuzzlePayload() {
+    if (!state.daily) return null;
+    return { category: state.daily.category, date: state.daily.date };
+  }
+
+  function startRoom(code, puzzle, deadlineMs) {
+    var curated = root.EntendreRemote && root.EntendreRemote.curated;
+    var date = (puzzle && puzzle.date) || root.StaircaseDaily.gameDate(new Date());
+    var daily = root.StaircaseDaily.forCategory(curated, date, puzzle && puzzle.category);
+    if (!daily) {
+      say('Could not load the room’s category.');
       return;
     }
-    var saved = getJson(FILLS_KEY, {});
-    state.fills = saved[date] && typeof saved[date] === 'object' ? saved[date] : {};
-    // Drop any saved fill whose length is not a rung today.
-    Object.keys(state.fills).forEach(function (k) {
-      if (state.daily.lengths.indexOf(Number(k)) < 0) delete state.fills[k];
-    });
-    $('loading').hidden = true;
-    $('game').hidden = false;
-    $('category').textContent = root.StaircaseDaily.label(daily.category) + ':';
-    updateScore();
-    renderStairs();
-    // Staging: always allow a fresh timed round (replay). Prior fills stay until Play again.
-    unlockPlay();
-    if (Object.keys(state.fills).length) {
-      say('Resumed fills from this device. Finish or Play again.');
-      $('again').hidden = false;
-    }
-    startTimer();
-    syncViewport();
-    updateLenCounter();
-    $('input').focus();
+    applyDaily(daily, { roomCode: code, deadline: deadlineMs, resetFills: true });
   }
 
   $('enter').onclick = function () { tryWord($('input').value); };
@@ -542,5 +568,38 @@
     return loadSchedule().then(start);
   }, function () {
     $('loading').textContent = 'Could not load the word list.';
+  }).then(function () {
+    if (!root.PrivateRooms) return;
+    root.PrivateRooms.mount({
+      gameId: 'staircase',
+      apiName: 'StaircaseRooms',
+      nickKey: 'staircase_nick',
+      roundMs: DURATION_MS,
+      gameDate: function () { return root.StaircaseDaily.gameDate(new Date()); },
+      getPuzzle: function () {
+        return ready.then(function () {
+          var p = todayPuzzlePayload();
+          if (p) return p;
+          return loadSchedule().then(function (schedule) {
+            var date = root.StaircaseDaily.gameDate(new Date());
+            var resolved = root.StaircaseDaily.resolveDaily(
+              root.EntendreRemote.curated, date, schedule, entendreExclude(date)
+            );
+            if (!resolved.daily) throw new Error('Today’s staircase is not ready yet.');
+            state.daily = resolved.daily;
+            return todayPuzzlePayload();
+          });
+        });
+      },
+      startRound: function (code, puzzle, deadlineMs) {
+        startRoom(code, puzzle, deadlineMs);
+      },
+      hideOverlays: function () {
+        if ($('end')) $('end').hidden = true;
+      },
+      onCloseToStart: function () {
+        /* stay on the game board */
+      }
+    });
   });
 })(typeof window !== 'undefined' ? window : globalThis);

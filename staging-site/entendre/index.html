@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Entendre</title>
 <link rel="stylesheet" href="../assets/site-chrome.css">
+<link rel="stylesheet" href="../assets/private-rooms.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="has-site-chrome">
@@ -108,6 +109,8 @@
     <h2>Room</h2>
     <div class="label">room number</div>
     <div class="room-code" id="lobbyCode">-----</div>
+    <div class="beat" id="lobbyShareNote">Share this room number with friends.</div>
+    <button type="button" id="lobbyCopy" class="btn green">Copy room number</button>
     <div class="beat" id="lobbyStatus"></div>
     <ul class="room-players" id="lobbyPlayers"></ul>
     <button type="button" id="lobbyStart" class="btn yellow" hidden>Start game</button>
@@ -178,6 +181,7 @@
 <script src="account.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
 <script src="../assets/site-chrome.js"></script>
+<script src="../assets/private-rooms.js"></script>
 <script src="rooms.js"></script>
 <script>
   if (window.SiteChrome) window.SiteChrome.init();
