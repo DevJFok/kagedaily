@@ -59,10 +59,10 @@
 
   function labelFor(term) { return term.charAt(0).toUpperCase() + term.slice(1); }
 
-  // Starts-with-letter and word-length tags stay in the sheet but are not playable yet. Hiding them here keeps them
-  // out of daily, endless and random pairs until the new mode is ready.
+  // Starts-with tags stay out of curated play. Length tags ("9 letters", "11 or more letters") are playable
+  // daily categories (admin can schedule them under Entendre).
   function isHiddenTag(c) {
-    return c === 'starts with letter' || c === 'word length' || /^starts with [a-z]$/.test(c) || /^(\d+ letters|11 or more letters)$/.test(c);
+    return c === 'starts with letter' || c === 'word length' || /^starts with [a-z]$/.test(c);
   }
 
   // Category cell is preferably a string[] of ids; legacy Sheets/API cells remain comma-separated strings.

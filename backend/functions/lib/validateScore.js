@@ -3,7 +3,9 @@
 
 const MODES = ['daily', 'archive', 'endless', 'room'];
 // Category names are lowercase words, separated by single spaces (for example "pizza topping").
+// Objective length tags ("9 letters", "11 or more letters") are also valid daily categories.
 const CATEGORY = /^[a-z]+( [a-z]+)*$/;
+const LENGTH_CATEGORY = /^(\d+ letters|11 or more letters)$/;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 function norm(v) {
@@ -13,6 +15,10 @@ function norm(v) {
 // Lowercase, trimmed, with runs of spaces collapsed to one.
 function normCategory(v) {
   return norm(v).replace(/\s+/g, ' ');
+}
+
+function isValidCategoryName(c) {
+  return LENGTH_CATEGORY.test(c) || CATEGORY.test(c);
 }
 
 // Returns { ok: true, value } or { ok: false, error }.
@@ -29,8 +35,8 @@ function validateScore(body) {
 
   const bad =
     !ISO_DATE.test(date) ||
-    !CATEGORY.test(a) ||
-    !CATEGORY.test(b) ||
+    !isValidCategoryName(a) ||
+    !isValidCategoryName(b) ||
     !Number.isFinite(score) ||
     score < 0 ||
     score > 100000 ||
@@ -49,4 +55,4 @@ function validateScore(body) {
   };
 }
 
-module.exports = { validateScore, MODES, normCategory, CATEGORY };
+module.exports = { validateScore, MODES, normCategory, CATEGORY, isValidCategoryName, LENGTH_CATEGORY };

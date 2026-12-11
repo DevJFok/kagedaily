@@ -82,6 +82,12 @@ function createDecisionStore() {
     async setBanned(word) {
       await firestore.doc(`kagedaily_banned/${word}`).set({ word, banned_at: new Date() }, { merge: true });
     },
+    async clearBanned(word) {
+      await firestore.doc(`kagedaily_banned/${word}`).delete();
+    },
+    async deleteWord(word) {
+      await firestore.doc(`kagedaily_words/${word}`).delete();
+    },
     async updateReview(id, data) {
       await firestore.doc(`kagedaily_reviews/${id}`).set(data, { merge: true });
     },
