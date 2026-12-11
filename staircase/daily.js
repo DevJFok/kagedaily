@@ -5,9 +5,10 @@
   'use strict';
 
   var GAME_TZ = 'America/New_York';
-  var MIN_RUNGS = 3;
   var MAX_LEN = 12;
   var MIN_LEN = 3;
+  // Full ladder = one answerable rung for every length from MIN_LEN through MAX_LEN.
+  var LADDER_RUNGS = MAX_LEN - MIN_LEN + 1;
   // Stored as category_b on score docs so Staircase stats paths stay distinct from Entendre.
   var SCORE_B = 'staircase';
 
@@ -37,13 +38,30 @@
     return Object.keys(have).map(Number).sort(function (a, b) { return a - b; });
   }
 
+  // Lengths on the 3–12 ladder that have no valid word yet.
+  function missingLadderLengths(words) {
+    var have = {};
+    lengthsFor(words).forEach(function (n) { have[n] = true; });
+    var missing = [];
+    for (var n = MIN_LEN; n <= MAX_LEN; n++) {
+      if (!have[n]) missing.push(n);
+    }
+    return missing;
+  }
+
+  function hasFullLadder(words) {
+    return missingLadderLengths(words).length === 0;
+  }
+
+  // Only categories with a valid answer for every rung length (3–12) are playable.
   function playableCategories(curated) {
     var out = [];
     Object.keys(curated || {}).forEach(function (cat) {
       var set = curated[cat];
       if (!set || !set.size) return;
       var lengths = lengthsFor(set);
-      if (lengths.length >= MIN_RUNGS) out.push({ name: cat, lengths: lengths, words: set });
+      if (lengths.length < LADDER_RUNGS || !hasFullLadder(set)) return;
+      out.push({ name: cat, lengths: lengths, words: set });
     });
     out.sort(function (a, b) { return a.name < b.name ? -1 : 1; });
     return out;
@@ -128,7 +146,9 @@
   }
 
   var api = {
-    SCORE_B: SCORE_B, gameDate: gameDate, hashDate: hashDate, lengthsFor: lengthsFor,
+    SCORE_B: SCORE_B, MIN_LEN: MIN_LEN, MAX_LEN: MAX_LEN, LADDER_RUNGS: LADDER_RUNGS,
+    gameDate: gameDate, hashDate: hashDate, lengthsFor: lengthsFor,
+    missingLadderLengths: missingLadderLengths, hasFullLadder: hasFullLadder,
     playableCategories: playableCategories, forCategory: forCategory, pickDaily: pickDaily,
     parseSchedule: parseSchedule, resolveDaily: resolveDaily, label: label,
   };
