@@ -141,6 +141,8 @@ function loadCatalog() {
     if (!entry.localPath) throw new Error(`catalog[${i}] missing localPath`);
     if (!entry.theme) throw new Error(`catalog[${i}] missing theme`);
     if (!entry.id || typeof entry.id !== 'object') throw new Error(`catalog[${i}] missing id map`);
+    if (!entry.date) throw new Error(`catalog[${i}] missing date`);
+    if (!entry.datePrecision) throw new Error(`catalog[${i}] missing datePrecision`);
     return entry;
   });
 }
@@ -182,6 +184,8 @@ async function main() {
       storagePath: entry.storagePath,
       storageBucket: BUCKET,
       storageUrl: storageUrlFor(entry.storagePath),
+      date: entry.date || '',
+      datePrecision: entry.datePrecision || '',
       notes: entry.notes || '',
       updated_at: now,
     };

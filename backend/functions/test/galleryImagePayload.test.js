@@ -22,7 +22,7 @@ test('publicStorageUrl builds plain GCS public URL', () => {
   );
 });
 
-test('normalizeEntry keeps subject id map and storagePath', () => {
+test('normalizeEntry keeps subject id map, storagePath, and date', () => {
   const entry = normalizeEntry({
     variance: 'golf',
     theme: 'President',
@@ -33,12 +33,16 @@ test('normalizeEntry keeps subject id map and storagePath', () => {
     storagePath: 'gallery/images/golf.jpg',
     license: 'CC BY 2.0',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Fairway_(golf).jpg',
+    date: '1860-01-01',
+    datePrecision: 'year',
   });
   assert.equal(entry.variance, 'golf');
   assert.equal(entry.label, 'Golf course');
   assert.deepEqual(entry.id.trump, { nicheLevel: 1 });
   assert.ok(entry.id.obama);
   assert.equal(entry.storagePath, 'gallery/images/golf.jpg');
+  assert.equal(entry.date, '1860-01-01');
+  assert.equal(entry.datePrecision, 'year');
 });
 
 test('buildGalleryImagePayload sorts and fills storageUrl', () => {

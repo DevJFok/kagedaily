@@ -92,10 +92,12 @@ Shared Gallery picture library (seeded offline like the word list). Document ID 
 | `storagePath` | string | Object path in the gallery bucket |
 | `storageBucket` | string | e.g. `swift-implement-516522-s8-gallery` |
 | `storageUrl` | string | Public HTTPS object URL |
+| `date` | string | ISO calendar date `YYYY-MM-DD` used for chronological ordering (Which First and future games). When only a year/month is known, store the first day of that precision (`YYYY-01-01` or `YYYY-MM-01`) and set `datePrecision`. |
+| `datePrecision` | string | `day` \| `month` \| `year` \| `circa` — how precise `date` is for display; ordering always uses `date`. |
 | `notes` | string | Optional |
 | `updated_at` | timestamp | Seed time |
 
-Play reads via `GET /api/gallery-images` (not direct client Firestore). Multi-subject cards must use person-neutral visuals.
+Play reads via `GET /api/gallery-images` (not direct client Firestore). Multi-subject cards must use person-neutral visuals. Every library image must have `date` + `datePrecision`.
 
 ## Rules
 - Clients: read only `kagedaily_words`, `kagedaily_categories`, and their own `scores/...` documents. No client writes.
