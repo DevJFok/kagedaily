@@ -28,6 +28,7 @@
   .banner.theme-entendre { background: #0b1430 url("assets/entendre-bg.svg") center / cover no-repeat; }
   .banner.theme-staircase { background: #1a3a2f; }
   .banner.theme-gallery { background: #241c16; }
+  .banner.theme-which-first { background: #1c2438; }
   .banner.done { opacity: 0.92; }
   .kicker { font-size: 12px; color: var(--cream); opacity: 0.85; margin: 0 0 4px; }
   .name { font-size: 30px; font-weight: 500; margin: 0 0 4px; color: #ffffff; }
@@ -58,6 +59,7 @@
   a.tile.live.theme-entendre { background: #0b1430; }
   a.tile.live.theme-staircase { background: #18352d; }
   a.tile.live.theme-gallery { background: #2a2118; }
+  a.tile.live.theme-which-first { background: #243049; }
   a.tile.live.done { border-color: var(--done); }
   a.tile.live:hover, a.tile.live:focus-visible { border-color: var(--accent-text); color: #fff; outline: none; }
   a.tile.live strong { display: block; font-size: 15px; font-weight: 500; margin-bottom: 0; }
@@ -159,8 +161,9 @@
     var STAIRCASE_PLAYED_KEY = 'staircase_played';
     // Legacy key name (portrait_played): keep so unfinished-bubble / streak state survives the Gallery rename.
     var GALLERY_PLAYED_KEY = 'portrait_played';
+    var WHICH_FIRST_PLAYED_KEY = 'which_first_played';
     var COMING_SOON_SLOTS = 5;
-    // Canonical order: Entendre → Staircase → Gallery → future games. Unfinished bubble to the top box.
+    // Canonical order: Entendre → Staircase → Gallery → Which First → future. Unfinished bubble to the top box.
     var GAMES = [
       {
         id: 'entendre',
@@ -191,6 +194,16 @@
         theme: 'theme-gallery',
         logo: 'assets/gallery-logo.svg',
         playedKey: GALLERY_PLAYED_KEY
+      },
+      {
+        id: 'which-first',
+        name: 'Which First',
+        blurb: 'Two images each round. Did B happen before A, or after? Three rounds.',
+        tileBlurb: 'Before or after',
+        href: 'which-first/',
+        theme: 'theme-which-first',
+        logo: 'assets/which-first-logo.svg',
+        playedKey: WHICH_FIRST_PLAYED_KEY
       }
     ];
     var remote = null; // scores from the signed-in account; null until loaded, when signed out, or when the account has no list

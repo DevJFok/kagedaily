@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Which First · Kage Daily</title>
+<meta name="description" content="Two images each round. Did B happen before A, or after? Three rounds, one daily pack.">
+<link rel="stylesheet" href="../assets/site-chrome.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="has-site-chrome">
+<header class="site-chrome" data-chrome>
+  <div class="site-chrome-left">
+    <button type="button" class="site-menu-btn" id="site-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-menu" id="site-menu" hidden aria-label="Site">
+      <a href="../index.html">Home</a>
+      <a href="../leaderboard.html">Leaderboard</a>
+    </nav>
+  </div>
+  <a class="site-chrome-brand" href="../index.html">Kage Daily</a>
+  <div class="site-chrome-right">
+    <span class="site-auth-status" id="auth-status" hidden></span>
+    <button type="button" class="site-auth-btn" id="auth-btn" hidden>Sign in with Google</button>
+  </div>
+</header>
+<p class="site-auth-error" id="auth-error" role="status" hidden></p>
+
+<div class="wrap" id="app">
+  <div class="loading" id="loading">Loading today’s Which First…</div>
+
+  <section class="screen" id="home" hidden>
+    <div class="hud">
+      <h1 class="brand-mark">Which First</h1>
+      <div class="stats" aria-label="Your stats">
+        <span class="stat">Score <strong id="home-best">—</strong></span>
+      </div>
+    </div>
+    <p class="lead">Each round shows two moments. Decide whether image <strong>B</strong> happened <em>before</em> or <em>after</em> image <strong>A</strong>. Three rounds, six images — fewer wrong answers score higher.</p>
+    <div class="mode-actions">
+      <button type="button" class="btn primary" id="play-daily">Play today</button>
+      <button type="button" class="btn ghost" id="how-btn">How to play</button>
+      <button type="button" class="btn ghost" id="home-link">Back home</button>
+    </div>
+  </section>
+
+  <section class="screen" id="play" hidden>
+    <div class="play-top">
+      <span class="mode-tag" id="round-tag">Round 1 / 3</span>
+      <span class="score-live" id="score-live" aria-live="polite">0</span>
+    </div>
+    <div class="pair" id="pair" aria-label="Image pair">
+      <figure class="shot" id="shot-a">
+        <img id="img-a" alt="" width="960" height="640" decoding="async">
+        <figcaption>
+          <span class="shot-label">A</span>
+          <span class="shot-cap" id="cap-a"></span>
+        </figcaption>
+      </figure>
+      <figure class="shot" id="shot-b">
+        <img id="img-b" alt="" width="960" height="640" decoding="async">
+        <figcaption>
+          <span class="shot-label">B</span>
+          <span class="shot-cap" id="cap-b"></span>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="prompt" id="prompt">Did <strong>B</strong> happen before or after <strong>A</strong>?</p>
+    <div class="msg" id="msg" role="status"></div>
+    <div class="choice-row" role="group" aria-label="Before or after">
+      <button type="button" class="btn choice" id="pick-before" data-answer="before">Before</button>
+      <button type="button" class="btn choice" id="pick-after" data-answer="after">After</button>
+    </div>
+  </section>
+</div>
+
+<div class="overlay" id="how" hidden>
+  <div class="card">
+    <button type="button" class="close" id="closeHow" aria-label="Close">&times;</button>
+    <h2>How to play</h2>
+    <p>You get three rounds. Each round shows image A (reference) and image B side by side, with a short caption under each.</p>
+    <p>Choose <strong>Before</strong> if B happened earlier than A, or <strong>After</strong> if B happened later. Each correct answer adds 100 points (max 300).</p>
+    <button type="button" class="btn primary" id="closeHowBtn">Got it</button>
+  </div>
+</div>
+
+<div class="overlay" id="end" hidden>
+  <div class="card">
+    <button type="button" class="close" id="closeEnd" aria-label="Close">&times;</button>
+    <h2 id="endTitle">Results</h2>
+    <div class="end-top">
+      <div class="end-left">
+        <div class="final" id="finalTotal">0</div>
+        <div class="label">final score</div>
+      </div>
+      <div class="end-meta" id="endMeta"></div>
+    </div>
+    <ul class="reveal-list" id="revealList" aria-label="Correct order"></ul>
+    <div class="beat" id="saveNote" role="status"></div>
+    <button type="button" class="btn primary" id="share">Share results</button>
+    <button type="button" class="btn" id="againEnd" hidden>Play again</button>
+    <button type="button" class="btn" id="homeEnd">Back home</button>
+  </div>
+</div>
+
+<script src="../entendre/firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="../entendre/account.js"></script>
+<script src="../assets/site-chrome.js"></script>
+<script src="puzzles.js"></script>
+<script src="daily.js"></script>
+<script src="scoring.js"></script>
+<script src="app.js"></script>
+<script>
+  if (window.SiteChrome) window.SiteChrome.init();
+</script>
+</body>
+</html>
