@@ -27,6 +27,8 @@ function argValue(name, fallback) {
   return process.argv[i + 1];
 }
 
+const { fieldCategories } = require('../lib/categories');
+
 function fieldString(fields, key) {
   const f = fields && fields[key];
   if (!f) return '';
@@ -104,7 +106,7 @@ async function main() {
 
   const words = wordDocs.map((d) => ({
     id: d.id,
-    categories: fieldString(d.fields, 'categories'),
+    categories: fieldCategories(d.fields),
   }));
   const archive = archiveDocs.map((d) => ({
     date: fieldString(d.fields, 'date') || d.id,

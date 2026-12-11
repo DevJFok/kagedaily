@@ -52,4 +52,11 @@ buildLists([
 ], [['word'], ['zzz']]);
 assert.ok(remote.curated.food.has('jam'), 'ordinary category kept');
 assert.ok(!remote.curated['3 letters'] && !remote.curated['starts with j'] && !remote.curated['word length'], 'hidden tags not curated');
+// Array category cells (preferred /api/words shape) load the same way.
+buildLists([
+  ['word', 'category', 'type', 'status'],
+  ['rose', ['flower', 'plants', '4 letters'], 'dictionary', 'approved'],
+], [['word']]);
+assert.ok(remote.curated.flower.has('rose') && remote.curated.plants.has('rose'), 'array categories load');
+assert.ok(!remote.curated['4 letters'], 'hidden length tag still filtered from array cell');
 console.log('all remote tests passed');

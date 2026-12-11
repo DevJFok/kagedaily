@@ -3,6 +3,8 @@
 // Preferred path: mode "all" with quality filter + optional per-category cap (broad shared-DB fill).
 // mode "thin" remains for Staircase length-bucket top-ups only.
 
+const { normalizeCategories, categoriesEqual } = require('./categories');
+
 const STAGING_PROJECT = 'swift-implement-516522-s8';
 const PROD_PROJECT = 'kagedaily';
 
@@ -165,7 +167,7 @@ function parseWordsPayload(payload) {
   const byWord = new Map();
   const byCat = new Map();
   for (const row of wordRows.slice(1)) {
-    const cats = String(row[ci] || '').split(',').map(norm).filter(Boolean);
+    const cats = normalizeCategories(row[ci]);
     const word = norm(row[wi]);
     const status = norm(row[si]);
     if (!word || status !== 'approved' || !/^[a-z]+$/.test(word)) continue;
@@ -264,14 +266,14 @@ function proposeExpansion({
       const existing = byWord.get(word);
       if (existing) {
         const merged = mergeCategoryList(existing.categories, tags);
-        if (merged.join(',') === existing.categories.slice().sort().join(',')) continue;
+        if (categoriesEqual(merged, existing.categories)) continue;
         additions.push({
           word,
           target: entry.target,
           source: entry.source,
           action: 'retag',
           categories: merged,
-          previous: existing.categories.slice().sort(),
+          previous: normalizeCategories(existing.categories),
         });
       } else {
         additions.push({
@@ -367,7 +369,7 @@ function encodeValue(v) {
 function wordDocFields(item, now = new Date()) {
   return {
     word: item.word,
-    categories: item.categories.join(','),
+    categories: normalizeCategories(item.categories),
     type: 'dictionary',
     plural: null,
     singular: null,
@@ -382,12 +384,13 @@ function writesForWords(items, projectId = STAGING_PROJECT, now = new Date(), { 
   const db = `projects/${projectId}/databases/(default)/documents`;
   return items.map((item) => {
     const name = `${db}/kagedaily_words/${item.word}`;
+    const categories = normalizeCategories(item.categories);
     if (item.action === 'retag') {
       return {
         update: {
           name,
           fields: {
-            categories: encodeValue(item.categories.join(',')),
+            categories: encodeValue(categories),
             approved_at: encodeValue(now),
           },
         },

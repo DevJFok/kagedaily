@@ -1,6 +1,8 @@
 // Daily puzzle schedule, managed on the admin page and stored in Firestore kagedaily_archive (one document per date).
 // Pure helpers here; the endpoints in index.js do the reads and writes.
 
+const { parseCategoriesField } = require('./categories');
+
 // Tags kept on words for future modes, never used as daily categories. Same rule as isHiddenTag in entendre/remote.js.
 function isHiddenTag(c) {
   return c === 'starts with letter' || c === 'word length' || /^starts with [a-z]$/.test(c) || /^(\d+ letters|11 or more letters)$/.test(c);
@@ -10,13 +12,14 @@ function normCat(v) {
   return String(v == null ? '' : v).trim().toLowerCase().replace(/\s+/g, ' ');
 }
 
-// Word documents ({ categories: 'a,b,c' }) -> Map of playable category -> Set of words.
+// Word documents ({ categories: string[] | 'a,b,c' }) -> Map of playable category -> Set of words.
 function categoryWords(wordDocs) {
   const out = new Map();
   for (const w of wordDocs) {
     if (!w || !w.word) continue;
-    for (const c of String(w.categories || '').split(',').map(normCat).filter(Boolean)) {
-      if (isHiddenTag(c)) continue;
+    for (const raw of parseCategoriesField(w.categories)) {
+      const c = normCat(raw);
+      if (!c || isHiddenTag(c)) continue;
       if (!out.has(c)) out.set(c, new Set());
       out.get(c).add(w.word);
     }

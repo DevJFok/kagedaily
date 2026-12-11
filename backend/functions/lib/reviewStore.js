@@ -1,5 +1,6 @@
 // Firestore adapters for intake and decisions. Uses the function's own identity.
 const admin = require('firebase-admin');
+const { parseCategoriesField, normalizeCategories } = require('./categories');
 
 if (!admin.apps.length) admin.initializeApp();
 
@@ -23,8 +24,8 @@ function createIntakeStore() {
     async knownWithCategories(word, cats) {
       const snap = await firestore.doc(`kagedaily_words/${word}`).get();
       if (!snap.exists) return false;
-      const have = String(snap.data().categories || '').split(',').map((c) => c.trim().toLowerCase());
-      return cats.split(',').map((c) => c.trim()).filter(Boolean).every((c) => have.includes(c));
+      const have = parseCategoriesField(snap.data().categories);
+      return parseCategoriesField(cats).every((c) => have.includes(c));
     },
     async isBanned(word) {
       return (await firestore.doc(`kagedaily_banned/${word}`).get()).exists;
@@ -60,7 +61,12 @@ function createDecisionStore() {
       const out = {};
       await Promise.all(forms.map(async (w) => {
         const snap = await firestore.doc(`kagedaily_words/${w}`).get();
-        if (snap.exists) out[w] = { categories: snap.data().categories || '', type: snap.data().type || 'dictionary' };
+        if (snap.exists) {
+          out[w] = {
+            categories: normalizeCategories(snap.data().categories),
+            type: snap.data().type || 'dictionary',
+          };
+        }
       }));
       return out;
     },
@@ -69,7 +75,7 @@ function createDecisionStore() {
     },
     async setWord(word, data) {
       await firestore.doc(`kagedaily_words/${word}`).set(
-        { word, categories: data.categories, type: data.type, approved_at: new Date() },
+        { word, categories: normalizeCategories(data.categories), type: data.type, approved_at: new Date() },
         { merge: true }
       );
     },

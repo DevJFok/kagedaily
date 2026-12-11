@@ -8,7 +8,15 @@ test('word rows use the sheet header and mark every stored word approved', () =>
     []
   );
   assert.deepStrictEqual(out.wordRows[0], ['category', 'word', 'status', 'plural form', 'singular form']);
-  assert.deepStrictEqual(out.wordRows[1], ['6 letters,plants', 'acacia', 'approved', 'acacias', '']);
+  assert.deepStrictEqual(out.wordRows[1], [['6 letters', 'plants'], 'acacia', 'approved', 'acacias', '']);
+});
+
+test('array categories pass through normalized', () => {
+  const out = buildWordPayload(
+    [{ word: 'orange', categories: ['fruit', 'color', 'fruit'], plural: null, singular: null }],
+    []
+  );
+  assert.deepStrictEqual(out.wordRows[1][0], ['color', 'fruit']);
 });
 
 test('ban rows follow the word header and skip empty entries', () => {

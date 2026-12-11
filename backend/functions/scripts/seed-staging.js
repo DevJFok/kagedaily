@@ -58,7 +58,7 @@ async function main() {
   const approved = all.filter((r) => r.status === 'approved' && /^[a-z]+$/.test(r.word.toLowerCase()));
   const words = approved.map((r) => ({
     word: r.word.toLowerCase(),
-    categories: r.category.toLowerCase().split(',').map((x) => x.trim()).filter(Boolean).sort().join(','),
+    categories: [...new Set(r.category.toLowerCase().split(',').map((x) => x.trim()).filter(Boolean))].sort(),
     type: r.type || 'dictionary',
     plural: r['Plural form'] || null,
     singular: r['Singular form'] || null,
