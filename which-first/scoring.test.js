@@ -8,22 +8,38 @@ var path = require('path');
 assert.strictEqual(scoring.ROUNDS, 5);
 assert.strictEqual(scoring.POINTS_PER_CORRECT, 100);
 
-assert.strictEqual(scoring.normalizeAnswer('Before'), 'before');
-assert.strictEqual(scoring.normalizeAnswer('AFTER'), 'after');
-assert.strictEqual(scoring.isCorrect('before', 'before'), true);
-assert.strictEqual(scoring.isCorrect('after', 'before'), false);
+assert.strictEqual(scoring.normalizeAnswer('a'), 'a');
+assert.strictEqual(scoring.normalizeAnswer('B'), 'b');
+assert.strictEqual(scoring.normalizeAnswer('Before'), 'b');
+assert.strictEqual(scoring.normalizeAnswer('AFTER'), 'a');
+assert.strictEqual(scoring.isCorrect('a', 'a'), true);
+assert.strictEqual(scoring.isCorrect('b', 'a'), false);
+assert.strictEqual(scoring.isCorrect('before', 'b'), true);
 
 assert.strictEqual(
   scoring.answerFromDates({ date: '1969-07-20' }, { date: '1903-12-17' }),
-  'before'
+  'b'
 );
 assert.strictEqual(
   scoring.answerFromDates({ date: '1903-12-17' }, { date: '1969-07-20' }),
-  'after'
+  'a'
 );
 assert.strictEqual(
   scoring.answerFromDates({ year: 1989 }, { year: 1912 }),
-  'before'
+  'b'
+);
+
+assert.strictEqual(
+  scoring.formatDisplayDate({ date: '1455-01-01', datePrecision: 'year' }),
+  '1455'
+);
+assert.strictEqual(
+  scoring.formatDisplayDate({ date: '1989-11-09', datePrecision: 'day' }),
+  'November 9, 1989'
+);
+assert.strictEqual(
+  scoring.formatDisplayDate({ date: '1880-01-01', datePrecision: 'circa' }),
+  'c. 1880'
 );
 
 var perfect = scoring.scoreFromResults([
@@ -43,11 +59,12 @@ assert.strictEqual(mixed.score, 300);
 assert.strictEqual(mixed.wrong, 2);
 
 var line = scoring.revealLine({
-  a: { date: '1969-07-20' },
-  b: { date: '1903-12-17' },
+  a: { date: '1969-07-20', datePrecision: 'day' },
+  b: { date: '1903-12-17', datePrecision: 'day' },
 });
 assert.ok(line.indexOf('1903') >= 0);
 assert.ok(line.indexOf('1969') >= 0);
+assert.ok(line.indexOf('B (') === 0);
 
 var puzzles = JSON.parse(fs.readFileSync(path.join(__dirname, 'puzzles.json'), 'utf8'));
 var pack = puzzles.packs[0];

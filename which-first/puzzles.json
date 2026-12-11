@@ -3,7 +3,7 @@
     {
       "id": "milestones-v1",
       "title": "Milestones",
-      "blurb": "Five pairs of well-known moments, easy to hard. For each pair, decide whether image B came before or after image A.",
+      "blurb": "Five pairs of well-known moments, easy to hard. For each pair, tap which image came first.",
       "pairs": [
         {
           "id": "print-and-phone",
