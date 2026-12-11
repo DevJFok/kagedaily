@@ -1,0 +1,96 @@
+# KH-33: backfill objective category tags (length / starts-with) on all approved words.
+# Staging by default. Production uses prod WIF on branch `production` only (ad hoc).
+# Trigger: seed/run-migrate-objective-categories.txt on staging-platform or production.
+name: Migrate objective categories
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [staging-platform, production]
+    paths: [seed/run-migrate-objective-categories.txt]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: migrate-objective-categories-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: See if this change asked for an objective-category migration
+        id: trigger
+        run: |
+          value=$(tr -d '[:space:]' < seed/run-migrate-objective-categories.txt)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$value" != "idle" ]; then
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+            echo "Trigger value: $value"
+          else
+            echo "run=no" >> "$GITHUB_OUTPUT"
+            echo "Trigger file is idle. No objective-category migration ran."
+          fi
+          if [ "${{ github.ref_name }}" = "production" ]; then
+            echo "env=prod" >> "$GITHUB_OUTPUT"
+          else
+            echo "env=staging" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.trigger.outputs.run == 'yes'
+        with:
+          node-version: 22
+
+      - name: Authenticate to Google Cloud (staging)
+        if: steps.trigger.outputs.run == 'yes' && steps.trigger.outputs.env == 'staging'
+        id: auth_staging
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/datastore
+
+      - name: Authenticate to Google Cloud (production)
+        if: steps.trigger.outputs.run == 'yes' && steps.trigger.outputs.env == 'prod'
+        id: auth_prod
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_PROD_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_PROD_DEPLOY_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/datastore
+
+      - name: Install function deps
+        if: steps.trigger.outputs.run == 'yes'
+        working-directory: backend/functions
+        run: npm ci
+
+      - name: Backfill objective categories on staging
+        if: steps.trigger.outputs.run == 'yes' && steps.trigger.outputs.env == 'staging'
+        working-directory: backend/functions
+        env:
+          SEED_TOKEN: ${{ steps.auth_staging.outputs.access_token }}
+        run: >
+          node scripts/apply-objective-categories.js
+          --apply
+          --force-large
+          --out ../../seed/objective-categories-proposal.json
+
+      - name: Backfill objective categories on production
+        if: steps.trigger.outputs.run == 'yes' && steps.trigger.outputs.env == 'prod'
+        working-directory: backend/functions
+        env:
+          SEED_TOKEN: ${{ steps.auth_prod.outputs.access_token }}
+        run: >
+          node scripts/apply-objective-categories.js
+          --project kagedaily
+          --i-understand-production
+          --apply
+          --force-large
+          --out ../../seed/objective-categories-proposal.json

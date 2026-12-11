@@ -29,6 +29,22 @@ Requires `--i-understand-production` in scripts / workflow. Default game flow re
 
 Low-confidence leftovers stay in the proposal doc for review after KH-8.
 
+## DICT_STR low-confidence trigger `run-dict-str-low.txt`
+
+| Value | Behavior |
+|---|---|
+| `idle` | No-op |
+| `run 1` (or any non-idle) | Apply the curated low-confidence ambiguous batch (`seed/dict-str-low-batch.json`, 97 words) via `apply-dict-str-low.js`. Idempotent create/retag with proposal cats + objective autoTags. On `staging-platform` → staging Firestore; on `production` → prod Firestore (WIF, ad hoc). |
+
+Does **not** bulk-import the ~56k unmapped DICT_STR-only leftovers.
+
+## Objective categories trigger `run-migrate-objective-categories.txt`
+
+| Value | Behavior |
+|---|---|
+| `idle` | No-op |
+| `run 1` (or any non-idle) | Backfill deterministic objective tags (`N letters` / `11 or more letters`, `starts with x`, `starts with letter`, `word length`) on every approved word via `apply-objective-categories.js`. Prefer filling gaps; no subjective renames. Staging by default; prod only on `production` with WIF. |
+
 ## IP names trigger `run-ip-names.txt`
 
 | Value | Behavior |
