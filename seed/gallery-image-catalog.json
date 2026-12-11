@@ -1,0 +1,296 @@
+[
+  {
+    "id": {
+      "trump": { "nicheLevel": 1 },
+      "obama": {}
+    },
+    "variance": "golf",
+    "theme": "President",
+    "tags": ["golf", "fairway", "lifestyle", "location", "shared-generic"],
+    "kind": "location",
+    "label": "Golf course",
+    "set": "presidents-v1",
+    "localPath": "gallery/images/trump-items/trump-golf.jpg",
+    "storagePath": "gallery/images/golf.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fairway_(golf).jpg",
+    "license": "CC BY 2.0",
+    "credit": "Dan Perry",
+    "notes": "Multi-subject (trump + obama): must stay person-neutral. Replaced Trump National Golf Club visual with a generic fairway."
+  },
+  {
+    "id": {
+      "trump": { "nicheLevel": 2 }
+    },
+    "variance": "trump-tower",
+    "theme": "President",
+    "tags": ["trump-tower", "nyc", "skyscraper", "real-estate", "location"],
+    "kind": "location",
+    "label": "Trump Tower",
+    "set": "presidents-v1",
+    "localPath": "gallery/images/trump-items/trump-tower.jpg",
+    "storagePath": "gallery/images/trump-tower.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Trump_Tower_(7181836700).jpg",
+    "license": "CC BY 2.0",
+    "credit": "Jorge Láscar (Flickr)"
+  },
+  {
+    "id": {
+      "trump": { "nicheLevel": 3 },
+      "obama": {},
+      "theodore-roosevelt": {}
+    },
+    "variance": "white-house",
+    "theme": "President",
+    "tags": ["white-house", "washington-dc", "residence", "location", "shared-presidential", "shared-generic"],
+    "kind": "location",
+    "label": "White House",
+    "set": "presidents-v1",
+    "localPath": "gallery/images/trump-items/trump-white-house.jpg",
+    "storagePath": "gallery/images/white-house.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:White_House_front_view_(2024).jpg",
+    "license": "CC BY 4.0",
+    "credit": "AramilFeraxa",
+    "notes": "Shared across all three subjects; visual is already institution-generic."
+  },
+  {
+    "id": {
+      "trump": { "nicheLevel": 4 }
+    },
+    "variance": "mar-a-lago",
+    "theme": "President",
+    "tags": ["mar-a-lago", "palm-beach", "club", "residence", "location"],
+    "kind": "location",
+    "label": "Mar-a-Lago",
+    "set": "presidents-v1",
+    "localPath": "gallery/images/trump-items/trump-mar-a-lago.jpg",
+    "storagePath": "gallery/images/mar-a-lago.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mar-a-Lago,_Palm_Beach._FL,_US.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Jud McCranie (Bubba73)"
+  },
+  {
+    "id": {
+      "trump": { "nicheLevel": 5 }
+    },
+    "variance": "border-wall",
+    "theme": "President",
+    "tags": ["border-wall", "policy", "otay-mesa", "structure", "location"],
+    "kind": "location",
+    "label": "Border wall",
+    "set": "presidents-v1",
+    "localPath": "gallery/images/trump-items/trump-border-wall.jpg",
+    "storagePath": "gallery/images/border-wall.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Border_Wall_Prototype_Construction_Near_Otay_Mesa_Port_of_Entry_(October_21,_2017).png",
+    "license": "Public domain",
+    "credit": "Mani Albrecht / DVIDS"
+  },
+  {
+    "id": {
+      "trump": { "nicheLevel": 6 }
+    },
+    "variance": "maga-hat",
+    "theme": "President",
+    "tags": ["maga", "hat", "merchandise", "campaign", "item"],
+    "kind": "item",
+    "label": "MAGA hat",
+    "set": "presidents-v1",
+    "localPath": "gallery/images/trump-items/trump-maga-hat.jpg",
+    "storagePath": "gallery/images/maga-hat.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Make_America_Great_Again_hat_(27149010964)_(cropped).jpg",
+    "license": "CC BY-SA 2.0",
+    "credit": "Fibonacci Blue (Flickr)"
+  },
+  {
+    "id": {
+      "obama": { "nicheLevel": 1 }
+    },
+    "variance": "uchicago-law",
+    "theme": "President",
+    "tags": ["uchicago", "law-school", "education", "location"],
+    "kind": "location",
+    "label": "University of Chicago Law",
+    "set": "presidents-v1",
+    "localPath": "gallery/images/obama-items/obama-uchicago-law.jpg",
+    "storagePath": "gallery/images/uchicago-law.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:University_of_Chicago_-_Law_School.jpg",
+    "license": "CC BY 2.0",
+    "credit": "Flickr / Commons transfer"
+  },
+  {
+    "id": {
+      "obama": { "nicheLevel": 2 }
+    },
+    "variance": "harvard-law",
+    "theme": "President",
+    "tags": ["harvard", "law-school", "langdell-hall", "education", "location"],
+    "kind": "location",
+    "label": "Harvard Law School",
+    "set": "presidents-v1",
+    "localPath": "gallery/images/obama-items/obama-harvard-law.jpg",
+    "storagePath": "gallery/images/harvard-law.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Langdell_Hall,_Harvard_Law_School.jpg",
+    "license": "CC BY 4.0",
+    "credit": "Commons photographer"
+  },
+  {
+    "id": {
+      "obama": { "nicheLevel": 3 }
+    },
+    "variance": "basketball",
+    "theme": "President",
+    "tags": ["basketball", "sport", "hoop", "item", "generic-visual"],
+    "kind": "item",
+    "label": "Basketball",
+    "set": "presidents-v1",
+    "localPath": "gallery/images/obama-items/obama-basketball.jpg",
+    "storagePath": "gallery/images/basketball.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_basketball_hoop_positioned_against_a_clear_blue_sky,_revealing_white_clouds.jpg",
+    "license": "CC BY 2.0",
+    "credit": "Shixart1985"
+  },
+  {
+    "id": {
+      "obama": { "nicheLevel": 4 }
+    },
+    "variance": "chicago",
+    "theme": "President",
+    "tags": ["chicago", "skyline", "city", "location"],
+    "kind": "location",
+    "label": "Chicago",
+    "set": "presidents-v1",
+    "localPath": "gallery/images/obama-items/obama-chicago.jpg",
+    "storagePath": "gallery/images/chicago.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skyline_de_Chicago_desde_el_centro,_Illinois,_Estados_Unidos,_2012-10-20,_DD_06.jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "Diego Delso"
+  },
+  {
+    "id": {
+      "obama": { "nicheLevel": 5 }
+    },
+    "variance": "nobel-peace-prize",
+    "theme": "President",
+    "tags": ["nobel", "peace-prize", "medal", "award", "item", "ceremony"],
+    "kind": "item",
+    "label": "Nobel Peace Prize",
+    "set": "presidents-v1",
+    "localPath": "gallery/images/obama-items/obama-nobel.jpg",
+    "storagePath": "gallery/images/nobel-peace-prize.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:President_Barack_Obama_with_the_Nobel_Prize_medal_and_diploma.jpg",
+    "license": "Public domain",
+    "credit": "Pete Souza / White House",
+    "notes": "Local JPG refreshed from Pete Souza Commons file (Obama with 2009 medal + diploma). Replaces Jimmy Carter medal stand-in."
+  },
+  {
+    "id": {
+      "obama": { "nicheLevel": 6 }
+    },
+    "variance": "campaign-merch",
+    "theme": "President",
+    "tags": ["campaign", "merchandise", "organizing-for-america", "hope", "item"],
+    "kind": "item",
+    "label": "Campaign merchandise",
+    "set": "presidents-v1",
+    "localPath": "gallery/images/obama-items/obama-campaign.jpg",
+    "storagePath": "gallery/images/campaign-merch.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Organizing_for_America_Obama_2012_Cleveland_(9378909261).jpg",
+    "license": "CC BY 2.0",
+    "credit": "Flickr / Commons transfer"
+  },
+  {
+    "id": {
+      "theodore-roosevelt": { "nicheLevel": 1 }
+    },
+    "variance": "panama-canal",
+    "theme": "President",
+    "tags": ["panama-canal", "infrastructure", "locks", "location"],
+    "kind": "location",
+    "label": "Panama Canal",
+    "set": "presidents-v1",
+    "localPath": "gallery/images/roosevelt-items/roosevelt-panama.jpg",
+    "storagePath": "gallery/images/panama-canal.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panama_Canal,_Agua_Clara_locks.jpg",
+    "license": "CC BY-SA 4.0",
+    "credit": "Dr. Thomas Liptak"
+  },
+  {
+    "id": {
+      "theodore-roosevelt": { "nicheLevel": 2 }
+    },
+    "variance": "nps",
+    "theme": "President",
+    "tags": ["national-park-service", "arrowhead", "conservation", "item"],
+    "kind": "item",
+    "label": "National Park Service",
+    "set": "presidents-v1",
+    "localPath": "gallery/images/roosevelt-items/roosevelt-nps.jpg",
+    "storagePath": "gallery/images/nps.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Park_Ranger_uniform_and_NPS_Arrowhead_(50658008318).jpg",
+    "license": "Public domain",
+    "credit": "NPS / Flickr"
+  },
+  {
+    "id": {
+      "theodore-roosevelt": { "nicheLevel": 3 }
+    },
+    "variance": "rough-riders",
+    "theme": "President",
+    "tags": ["rough-riders", "spanish-american-war", "cavalry", "military"],
+    "kind": "item",
+    "label": "Rough Riders",
+    "set": "presidents-v1",
+    "localPath": "gallery/images/roosevelt-items/roosevelt-rough-riders.jpg",
+    "storagePath": "gallery/images/rough-riders.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:RoughRiders.jpeg",
+    "license": "Public domain",
+    "credit": "William Dinwiddie"
+  },
+  {
+    "id": {
+      "theodore-roosevelt": { "nicheLevel": 4 }
+    },
+    "variance": "bull-moose",
+    "theme": "President",
+    "tags": ["bull-moose", "progressive-party", "campaign-button", "item"],
+    "kind": "item",
+    "label": "Bull Moose button",
+    "set": "presidents-v1",
+    "localPath": "gallery/images/roosevelt-items/roosevelt-bull-moose.jpg",
+    "storagePath": "gallery/images/bull-moose.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Theodore_Roosevelt_1912_Progressive_Party_bull_moose_campaign_button.jpg",
+    "license": "Public domain",
+    "credit": "Anonymous period pin"
+  },
+  {
+    "id": {
+      "theodore-roosevelt": { "nicheLevel": 5 }
+    },
+    "variance": "pince-nez",
+    "theme": "President",
+    "tags": ["pince-nez", "spectacles", "glasses", "item"],
+    "kind": "item",
+    "label": "Pince-nez",
+    "set": "presidents-v1",
+    "localPath": "gallery/images/roosevelt-items/roosevelt-pince-nez.jpg",
+    "storagePath": "gallery/images/pince-nez.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pince-nez_(AM_607550-3).jpg",
+    "license": "CC BY 4.0",
+    "credit": "Auckland Museum"
+  },
+  {
+    "id": {
+      "theodore-roosevelt": { "nicheLevel": 6 }
+    },
+    "variance": "teddy-bear",
+    "theme": "President",
+    "tags": ["teddy-bear", "plush", "nickname", "item"],
+    "kind": "item",
+    "label": "Teddy bear",
+    "set": "presidents-v1",
+    "localPath": "gallery/images/roosevelt-items/roosevelt-teddy-bear.jpg",
+    "storagePath": "gallery/images/teddy-bear.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:BoydsB.JPG",
+    "license": "Public domain",
+    "credit": "Commons upload"
+  }
+]

@@ -6,6 +6,9 @@
   "firestore": {
     "rules": "firestore.rules"
   },
+  "storage": {
+    "rules": "storage.rules"
+  },
   "database": {
     "rules": "database.rules.json"
   },
@@ -41,6 +44,7 @@
     ],
     "rewrites": [
       { "source": "/api/words", "function": { "functionId": "words", "region": "us-central1" } },
+      { "source": "/api/gallery-images", "function": { "functionId": "galleryImages", "region": "us-central1" } },
       { "source": "/api/archive", "function": { "functionId": "archive", "region": "us-central1" } },
       { "source": "/api/score", "function": { "functionId": "score", "region": "us-central1" } },
       { "source": "/api/my-scores", "function": { "functionId": "myScores", "region": "us-central1" } },

@@ -74,10 +74,33 @@ Leaderboard display handle for a Firebase Auth uid (Google or anonymous).
 ### `admins/{uid}`
 Admin allow-list, mirrored into the custom claim `admin: true`. Admin page checks the claim, and the backend enforces it.
 
+### `gallery_images/{variance}`
+Shared Gallery picture library (seeded offline like the word list). Document ID is the cue slug (`golf`, `white-house`, …). Binaries live in Firebase Storage at `gallery/images/{variance}.jpg`.
+| Field | Type | Notes |
+|---|---|---|
+| `variance` | string | Same as document ID |
+| `theme` | string | e.g. `President` |
+| `id` | map | Subject keys → `{}` or `{ nicheLevel: 1–6 }` |
+| `tags` | array<string> | Search / pack hints |
+| `kind` | string | `location` or `item` |
+| `label` | string | Player-facing label |
+| `license` | string | Short license |
+| `sourceUrl` | string | Commons file page |
+| `credit` | string | Photographer / uploader |
+| `set` | string | Pack id, e.g. `presidents-v1` |
+| `localPath` | string | Repo hosting fallback path |
+| `storagePath` | string | Storage object path |
+| `storageUrl` | string | Public `alt=media` download URL |
+| `notes` | string | Optional |
+| `updated_at` | timestamp | Seed time |
+
+Play reads via `GET /api/gallery-images` (not direct client Firestore). Multi-subject cards must use person-neutral visuals.
+
 ## Rules
 - Clients: read only `kagedaily_words`, `kagedaily_categories`, and their own `scores/...` documents. No client writes.
 - The backend is the only writer, using the Admin SDK with a service account stored in Secret Manager.
 - Deny everything else by default.
+- Storage: public read on `gallery/images/**`; no client writes.
 
 ## Mapping from Sheets (Phase 4)
 - `word_list` rows -> `kagedaily_words` (one document per word, categories merged).

@@ -178,9 +178,13 @@
         'Clue ' + c + (revealed ? ', revealed' : ', hidden'));
 
       var img = document.createElement('img');
-      img.src = entry && entry.src ? entry.src : '';
       img.alt = '';
       img.draggable = false;
+      if (root.GalleryImageLibrary && entry) {
+        root.GalleryImageLibrary.applyToImg(img, entry);
+      } else {
+        img.src = entry && entry.src ? entry.src : '';
+      }
       cell.appendChild(img);
 
       if (!revealed) {
@@ -592,7 +596,11 @@
   $('result-home').onclick = goHome;
   $('again-unlimited').onclick = startUnlimited;
 
-  root.GalleryPuzzles.load().then(function () {
+  var puzzlesReady = root.GalleryPuzzles.load();
+  var libraryReady = root.GalleryImageLibrary
+    ? root.GalleryImageLibrary.load({ endpoint: '/api/gallery-images' })
+    : Promise.resolve(null);
+  Promise.all([puzzlesReady, libraryReady]).then(function () {
     $('loading').hidden = true;
     refreshHomeStats();
     showScreen('home');

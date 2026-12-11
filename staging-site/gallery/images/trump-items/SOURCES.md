@@ -4,9 +4,11 @@ All files from Wikimedia Commons. Cropped/resized for Gallery cards.
 
 Revised 2026-12-10 (Asia/Hong Kong): dropped Atlantic City + Force One; added golf + border wall; replaced Trump Tower crop so gold **TRUMP TOWER** lettering is visible.
 
+Revised 2026-12-11 (Asia/Taipei): `trump-golf.jpg` swapped to a **generic fairway** (Dan Perry) so the multi-subject `golf` library card (`trump` + `obama`) is person-neutral — not Trump National.
+
 | File | Depicts | Commons file | License | Credit |
 |---|---|---|---|---|
-| `trump-golf.jpg` | Trump National Golf Club (Los Angeles) | [Trump National Golf Club (Los Angeles).jpg](https://commons.wikimedia.org/wiki/File:Trump_National_Golf_Club_(Los_Angeles).jpg) | Public domain | Cardinalngold (Wikipedia transfer) |
+| `trump-golf.jpg` | Generic golf course fairway | [Fairway (golf).jpg](https://commons.wikimedia.org/wiki/File:Fairway_(golf).jpg) | CC BY 2.0 | Dan Perry |
 | `trump-tower.jpg` | Trump Tower, New York (gold signage) | [Trump Tower (7181836700).jpg](https://commons.wikimedia.org/wiki/File:Trump_Tower_(7181836700).jpg) | CC BY 2.0 | Jorge Láscar (Flickr) |
 | `trump-white-house.jpg` | White House front view | [White House front view (2024).jpg](https://commons.wikimedia.org/wiki/File:White_House_front_view_(2024).jpg) | CC BY 4.0 | AramilFeraxa |
 | `trump-mar-a-lago.jpg` | Mar-a-Lago, Palm Beach | [Mar-a-Lago, Palm Beach. FL, US.jpg](https://commons.wikimedia.org/wiki/File:Mar-a-Lago,_Palm_Beach._FL,_US.jpg) | CC BY-SA 4.0 | Jud McCranie (Bubba73) |

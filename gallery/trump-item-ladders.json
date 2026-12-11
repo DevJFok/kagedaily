@@ -9,9 +9,9 @@
       "medium": "Golf course",
       "mediumAnswers": [
         "golf course", "golf", "golf club", "country club golf", "links",
-        "golf course fairway", "coastal golf course", "trump national"
+        "golf course fairway", "fairway", "generic golf course"
       ],
-      "label": "Trump National Golf Club (Los Angeles)"
+      "label": "Golf course"
     },
     "trump-tower": {
       "src": "images/trump-items/trump-tower.jpg",

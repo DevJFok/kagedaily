@@ -1,0 +1,66 @@
+# Seeds Gallery shared images into staging Firebase Storage + Firestore metadata.
+# Trigger: push to staging-platform that changes seed/run-gallery-images.txt to something
+# other than "idle", or Actions → Seed gallery images → Run workflow.
+# Staging project only. Never writes production.
+name: Seed gallery images
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [staging-platform]
+    paths: [seed/run-gallery-images.txt, seed/gallery-image-catalog.json]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: seed-gallery-images
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: See if this change asked for a seed
+        id: trigger
+        run: |
+          raw=$(tr '\n' ' ' < seed/run-gallery-images.txt | tr -s '[:space:]' ' ' | sed 's/^ *//;s/ *$//')
+          value=$(echo "$raw" | tr -d '[:space:]')
+          echo "raw=$raw" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$value" != "idle" ]; then
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+            echo "Trigger: $raw"
+          else
+            echo "run=no" >> "$GITHUB_OUTPUT"
+            echo "Trigger file is idle. No gallery image seed ran."
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.trigger.outputs.run == 'yes'
+        with:
+          node-version: 22
+
+      - name: Authenticate to Google Cloud
+        if: steps.trigger.outputs.run == 'yes'
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/datastore,https://www.googleapis.com/auth/devstorage.full_control
+
+      - name: Seed Storage + Firestore from catalog
+        if: steps.trigger.outputs.run == 'yes'
+        working-directory: backend/functions
+        env:
+          SEED_TOKEN: ${{ steps.auth.outputs.access_token }}
+          SEED_PROJECT: swift-implement-516522-s8
+          SEED_STORAGE_BUCKET: swift-implement-516522-s8.firebasestorage.app
+        run: |
+          npm ci
+          node scripts/seed-gallery-images.js

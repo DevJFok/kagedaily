@@ -48,5 +48,5 @@ jobs:
           workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
           service_account: ${{ vars.GCP_DEPLOY_SA }}
 
-      - name: Deploy functions, hosting, Firestore rules and Realtime Database rules
-        run: npx --yes firebase-tools@latest deploy --only functions,hosting,firestore:rules,database --project "$FIREBASE_PROJECT" --non-interactive --force
+      - name: Deploy functions, hosting, Firestore rules, Storage rules and Realtime Database rules
+        run: npx --yes firebase-tools@latest deploy --only functions,hosting,firestore:rules,storage,database --project "$FIREBASE_PROJECT" --non-interactive --force
