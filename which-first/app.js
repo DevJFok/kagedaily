@@ -176,8 +176,10 @@
       var li = document.createElement('li');
       var result = state.results[i];
       var mark = result && result.correct ? '✓' : '✗';
+      var pts = root.WhichFirstScoring.pointsForRound(i);
+      var ptsNote = result && result.correct ? ('+' + pts) : ('0/' + pts);
       var line = root.WhichFirstScoring.revealLine(pair);
-      li.innerHTML = '<strong>R' + (i + 1) + ' ' + mark + '</strong> — ' + line;
+      li.innerHTML = '<strong>R' + (i + 1) + ' ' + mark + ' ' + ptsNote + '</strong> — ' + line;
       list.appendChild(li);
     });
   }
@@ -209,9 +211,10 @@
     title.textContent = ok ? 'Correct' : 'Not quite';
     title.classList.remove('ok', 'bad');
     title.classList.add(ok ? 'ok' : 'bad');
+    var pts = root.WhichFirstScoring.pointsForRound(state.round);
     $('roundResultStatus').textContent = ok
-      ? 'You picked the earlier moment.'
-      : ('The earlier image was ' + (expected === 'a' ? 'A' : 'B') + '.');
+      ? ('You picked the earlier moment. +' + pts)
+      : ('The earlier image was ' + (expected === 'a' ? 'A' : 'B') + '. +0');
 
     var list = $('dateReveal');
     list.innerHTML = '';
