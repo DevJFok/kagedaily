@@ -51,10 +51,13 @@ function validateArchiveChange(body, playable) {
   return { ok: true, value: { date, category_a: a, category_b: b } };
 }
 
-// Staircase needs enough distinct lengths (3–12) for a playable board. Same idea as staircase/daily.js.
+// Staircase ladder is lengths 3–12; a schedulable category needs a valid answer for each rung.
+// Same rule as staircase/daily.js hasFullLadder / missingLadderLengths.
 const STAIR_MIN_LEN = 3;
 const STAIR_MAX_LEN = 12;
-const STAIR_MIN_RUNGS = 3;
+const STAIR_LADDER_RUNGS = STAIR_MAX_LEN - STAIR_MIN_LEN + 1;
+// Legacy alias: full ladder size (was "at least 3 lengths").
+const STAIR_MIN_RUNGS = STAIR_LADDER_RUNGS;
 
 function lengthsForWords(words) {
   const have = {};
@@ -67,12 +70,22 @@ function lengthsForWords(words) {
   return Object.keys(have).map(Number).sort((a, b) => a - b);
 }
 
+function missingLadderLengths(words) {
+  const have = {};
+  for (const n of lengthsForWords(words)) have[n] = true;
+  const missing = [];
+  for (let n = STAIR_MIN_LEN; n <= STAIR_MAX_LEN; n++) {
+    if (!have[n]) missing.push(n);
+  }
+  return missing;
+}
+
 // playable: Map category -> Set of words (from categoryWords).
 function staircaseCategories(playable) {
   const out = [];
   for (const [name, set] of playable || []) {
     const lengths = lengthsForWords(set);
-    if (lengths.length < STAIR_MIN_RUNGS) continue;
+    if (missingLadderLengths(set).length) continue;
     out.push({ name, words: set.size, lengths: lengths.length, length_list: lengths });
   }
   out.sort((a, b) => (a.name < b.name ? -1 : 1));
@@ -90,15 +103,20 @@ function validateStaircaseArchiveChange(body, playable) {
   const category = normCat(body.category);
   if (!category) return { ok: false, error: 'pick a category' };
   if (!playable || !playable.has(category)) return { ok: false, error: 'no words in category: ' + category };
-  const lengths = lengthsForWords(playable.get(category));
-  if (lengths.length < STAIR_MIN_RUNGS) {
-    return { ok: false, error: 'category needs at least ' + STAIR_MIN_RUNGS + ' word lengths: ' + category };
+  const set = playable.get(category);
+  const missing = missingLadderLengths(set);
+  if (missing.length) {
+    return {
+      ok: false,
+      error: 'category missing rung lengths ' + missing.join(',') + ': ' + category,
+    };
   }
+  const lengths = lengthsForWords(set);
   return { ok: true, value: { date, category, lengths: lengths.length } };
 }
 
 module.exports = {
   isHiddenTag, categoryWords, sharedCount, validateArchiveChange, normCat,
-  lengthsForWords, staircaseCategories, validateStaircaseArchiveChange,
-  STAIR_MIN_RUNGS,
+  lengthsForWords, missingLadderLengths, staircaseCategories, validateStaircaseArchiveChange,
+  STAIR_MIN_RUNGS, STAIR_LADDER_RUNGS, STAIR_MIN_LEN, STAIR_MAX_LEN,
 };

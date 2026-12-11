@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const {
   categoryWords, sharedCount, validateArchiveChange, isHiddenTag,
   staircaseCategories, validateStaircaseArchiveChange, lengthsForWords,
+  missingLadderLengths, STAIR_LADDER_RUNGS,
 } = require('../lib/archiveAdmin');
 
 const words = [
@@ -12,15 +13,34 @@ const words = [
   { word: 'bread', categories: 'food' },
 ];
 
+// Full 3–12 ladder for "color"; "animal" only has 3-letter words.
 const stairWords = [
   { word: 'red', categories: 'color' },
   { word: 'blue', categories: 'color' },
   { word: 'green', categories: 'color' },
   { word: 'yellow', categories: 'color' },
   { word: 'scarlet', categories: 'color' },
+  { word: 'turquoise', categories: 'color' },
+  { word: 'chartreuse', categories: 'color' },
+  { word: 'aquamarine', categories: 'color' },
+  { word: 'ultramarine', categories: 'color' },
+  { word: 'international', categories: 'color' }, // 13 — ignored for ladder
   { word: 'cat', categories: 'animal' },
   { word: 'dog', categories: 'animal' },
 ];
+
+// Ensure color covers every rung 3–12 (international is 13).
+const colorLens = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const colorByLen = {
+  3: 'red', 4: 'blue', 5: 'green', 6: 'yellow', 7: 'scarlet',
+  8: 'cerulean', 9: 'turquoise', 10: 'chartreuse', 11: 'ultramarine', 12: 'multicolored',
+};
+const stairWordsFull = Object.values(colorByLen).map((word) => ({ word, categories: 'color' }))
+  .concat([
+    { word: 'cat', categories: 'animal' },
+    { word: 'dog', categories: 'animal' },
+    { word: 'fox', categories: 'animal' },
+  ]);
 
 test('playable categories come from approved words and skip hidden tags', () => {
   const map = categoryWords(words);
@@ -43,21 +63,35 @@ test('a schedule change needs a real date and two different playable categories'
     { ok: true, value: { date: '2026-12-10', clear: true } });
 });
 
-test('staircase categories need at least three lengths', () => {
-  const map = categoryWords(stairWords);
+test('staircase categories need a valid answer for every rung 3–12', () => {
+  const map = categoryWords(stairWordsFull);
   const cats = staircaseCategories(map);
   assert.deepEqual(cats.map((c) => c.name), ['color']);
-  // red(3) blue(4) green(5) yellow(6) scarlet(7)
-  assert.equal(cats[0].lengths, 5);
+  assert.equal(cats[0].lengths, STAIR_LADDER_RUNGS);
+  assert.deepEqual(cats[0].length_list, colorLens);
   assert.deepEqual(lengthsForWords(map.get('animal')), [3]);
+  assert.deepEqual(missingLadderLengths(map.get('animal')), [4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  assert.deepEqual(missingLadderLengths(map.get('color')), []);
 });
 
-test('staircase schedule change needs one playable category', () => {
-  const playable = categoryWords(stairWords);
+test('staircase schedule change rejects incomplete ladders', () => {
+  const playable = categoryWords(stairWordsFull);
   assert.deepEqual(validateStaircaseArchiveChange({ date: '2026-12-10', category: ' Color ' }, playable),
-    { ok: true, value: { date: '2026-12-10', category: 'color', lengths: 5 } });
+    { ok: true, value: { date: '2026-12-10', category: 'color', lengths: STAIR_LADDER_RUNGS } });
   assert.equal(validateStaircaseArchiveChange({ date: '2026-12-10', category: 'animal' }, playable).ok, false);
+  assert.match(
+    validateStaircaseArchiveChange({ date: '2026-12-10', category: 'animal' }, playable).error,
+    /missing rung lengths/
+  );
   assert.equal(validateStaircaseArchiveChange({ date: '2026-12-10', category: '' }, playable).error, 'pick a category');
   assert.deepEqual(validateStaircaseArchiveChange({ date: '2026-12-10', clear: true }, playable),
     { ok: true, value: { date: '2026-12-10', clear: true } });
+});
+
+test('partial length coverage (old 3-rung rule) is not enough to schedule', () => {
+  const partial = categoryWords(stairWords); // color missing some lengths vs full set
+  const missing = missingLadderLengths(partial.get('color'));
+  assert.ok(missing.length > 0);
+  assert.equal(staircaseCategories(partial).length, 0);
+  assert.equal(validateStaircaseArchiveChange({ date: '2026-12-10', category: 'color' }, partial).ok, false);
 });

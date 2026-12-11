@@ -82,9 +82,9 @@
     try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* private mode */ }
   }
 
-  // Live HUD stays flat (10/word). Finish recomputes with popularity counts when available.
-  function scoreNow(counts) {
-    return root.StaircaseScoring.scoreForFills(state.fills, counts);
+  // Each filled rung scores 10 + word length (same live and at finish).
+  function scoreNow() {
+    return root.StaircaseScoring.scoreForFills(state.fills);
   }
 
   function updateScore() {
@@ -381,25 +381,15 @@
     state.finished = true;
     lockPlay();
     $('endTitle').textContent = endedByTimer ? "Time's up!" : 'Staircase complete';
-    $('finalTotal').textContent = '…';
-    $('saveNote').textContent = 'Scoring…';
+    var total = scoreNow();
+    $('finalTotal').textContent = String(total);
+    var num = document.querySelector('#score .score-num');
+    if (num) num.textContent = String(total);
+    $('saveNote').textContent = '';
     $('curveBox').hidden = true;
     $('beatLine').textContent = '';
     $('end').hidden = false;
-    var pop = root.staircasePopularity
-      ? root.staircasePopularity(state.daily.date, state.daily.category)
-      : Promise.resolve(null);
-    pop.then(function (counts) {
-      var total = scoreNow(counts || undefined);
-      $('finalTotal').textContent = String(total);
-      var num = document.querySelector('#score .score-num');
-      if (num) num.textContent = String(total);
-      showCurve(total);
-    }, function () {
-      var total = scoreNow();
-      $('finalTotal').textContent = String(total);
-      showCurve(total);
-    });
+    showCurve(total);
   }
 
   function reopenResults() {
