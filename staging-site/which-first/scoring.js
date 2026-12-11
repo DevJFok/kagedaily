@@ -1,9 +1,11 @@
-/* Which First scoring: +POINTS per correct “which came first” pick. Fewer wrong → higher score. */
+/* Which First scoring: base POINTS × round multiplier. Successive rounds +0.2×. */
 (function (root) {
   'use strict';
 
   var ROUNDS = 5;
   var POINTS_PER_CORRECT = 100;
+  // Round 1 = 1.0×, round 2 = 1.2×, … round 5 = 1.8× (keep base for leaderboard scale).
+  var ROUND_MULTIPLIER_STEP = 0.2;
   var MONTHS = [
     'January', 'February', 'March', 'April', 'May', 'June',
     'July', 'August', 'September', 'October', 'November', 'December',
@@ -83,17 +85,41 @@
     return !!(g && e && g === e);
   }
 
+  // 0-based round index → multiplier (1.0, 1.2, 1.4, 1.6, 1.8).
+  function roundMultiplier(roundIndex) {
+    var i = Number(roundIndex);
+    if (!isFinite(i) || i < 0) i = 0;
+    return 1 + i * ROUND_MULTIPLIER_STEP;
+  }
+
+  function pointsForRound(roundIndex) {
+    return Math.round(POINTS_PER_CORRECT * roundMultiplier(roundIndex));
+  }
+
+  function maxScoreForRounds(rounds) {
+    var n = rounds == null ? ROUNDS : Number(rounds);
+    if (!isFinite(n) || n < 0) n = 0;
+    var total = 0;
+    for (var i = 0; i < n; i += 1) total += pointsForRound(i);
+    return total;
+  }
+
   function scoreFromResults(results) {
+    var list = results || [];
     var correct = 0;
-    (results || []).forEach(function (r) {
-      if (r && r.correct) correct += 1;
+    var score = 0;
+    list.forEach(function (r, i) {
+      if (r && r.correct) {
+        correct += 1;
+        score += pointsForRound(i);
+      }
     });
     return {
       correct: correct,
-      wrong: Math.max(0, (results || []).length - correct),
-      total: (results || []).length,
-      score: correct * POINTS_PER_CORRECT,
-      maxScore: ROUNDS * POINTS_PER_CORRECT,
+      wrong: Math.max(0, list.length - correct),
+      total: list.length,
+      score: score,
+      maxScore: maxScoreForRounds(ROUNDS),
     };
   }
 
@@ -111,6 +137,7 @@
   var api = {
     ROUNDS: ROUNDS,
     POINTS_PER_CORRECT: POINTS_PER_CORRECT,
+    ROUND_MULTIPLIER_STEP: ROUND_MULTIPLIER_STEP,
     normalizeAnswer: normalizeAnswer,
     dateSortKey: dateSortKey,
     yearFromImage: yearFromImage,
@@ -118,6 +145,9 @@
     answerFromDates: answerFromDates,
     expectedAnswer: expectedAnswer,
     isCorrect: isCorrect,
+    roundMultiplier: roundMultiplier,
+    pointsForRound: pointsForRound,
+    maxScoreForRounds: maxScoreForRounds,
     scoreFromResults: scoreFromResults,
     revealLine: revealLine,
   };
