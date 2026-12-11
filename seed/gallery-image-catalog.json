@@ -701,5 +701,138 @@
     "date": "1986-04-26",
     "datePrecision": "day",
     "notes": "Which First milestones-v1 shared library image."
+  },
+  {
+    "id": {},
+    "variance": "stephenson-rocket",
+    "theme": "Inventors",
+    "tags": [
+      "stephenson",
+      "rocket",
+      "locomotive",
+      "steam",
+      "invention"
+    ],
+    "kind": "item",
+    "label": "Stephenson’s Rocket locomotive",
+    "set": "inventors-v1",
+    "localPath": "gallery/images/inventors/stephenson-rocket.jpg",
+    "storagePath": "gallery/images/stephenson-rocket.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stephenson%27s_Rocket_drawing.jpg",
+    "license": "Public domain",
+    "credit": "Mechanics Magazine, 1829",
+    "date": "1829-10-01",
+    "datePrecision": "month",
+    "notes": "Which First inventors-v1 shared library image. Rainhill Trials, October 1829."
+  },
+  {
+    "id": {},
+    "variance": "edison-bulb",
+    "theme": "Inventors",
+    "tags": [
+      "edison",
+      "light-bulb",
+      "electricity",
+      "invention"
+    ],
+    "kind": "item",
+    "label": "Edison carbon-filament light bulb",
+    "set": "inventors-v1",
+    "localPath": "gallery/images/inventors/edison-bulb.jpg",
+    "storagePath": "gallery/images/edison-bulb.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edison_Carbon_Bulb.jpg",
+    "license": "CC BY 2.0",
+    "credit": "Commons / CC BY 2.0",
+    "date": "1879-10-21",
+    "datePrecision": "day",
+    "notes": "Which First inventors-v1 shared library image. First successful carbon-filament test."
+  },
+  {
+    "id": {},
+    "variance": "baird-television",
+    "theme": "Inventors",
+    "tags": [
+      "baird",
+      "television",
+      "invention"
+    ],
+    "kind": "item",
+    "label": "Baird television receiver",
+    "set": "inventors-v1",
+    "localPath": "gallery/images/inventors/baird-television.jpg",
+    "storagePath": "gallery/images/baird-television.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baird_Television_Receiver,_1928.jpg",
+    "license": "Public domain",
+    "credit": "Science Museum / Commons",
+    "date": "1928-01-01",
+    "datePrecision": "year",
+    "notes": "Which First inventors-v1 shared library image."
+  },
+  {
+    "id": {},
+    "variance": "first-transistor",
+    "theme": "Inventors",
+    "tags": [
+      "transistor",
+      "bell-labs",
+      "electronics",
+      "invention"
+    ],
+    "kind": "item",
+    "label": "First point-contact transistor (Bell Labs)",
+    "set": "inventors-v1",
+    "localPath": "gallery/images/inventors/first-transistor.jpg",
+    "storagePath": "gallery/images/first-transistor.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:1st-Transistor.jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "Commons / CC BY-SA 3.0",
+    "date": "1947-12-23",
+    "datePrecision": "day",
+    "notes": "Which First inventors-v1 shared library image."
+  },
+  {
+    "id": {},
+    "variance": "hubble-telescope",
+    "theme": "Inventors",
+    "tags": [
+      "hubble",
+      "telescope",
+      "space",
+      "invention"
+    ],
+    "kind": "item",
+    "label": "Hubble Space Telescope in orbit",
+    "set": "inventors-v1",
+    "localPath": "gallery/images/inventors/hubble-telescope.jpg",
+    "storagePath": "gallery/images/hubble-telescope.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hubble_01.jpg",
+    "license": "Public domain",
+    "credit": "NASA",
+    "date": "1990-04-25",
+    "datePrecision": "day",
+    "notes": "Which First inventors-v1 shared library image. STS-31 deployment date."
+  },
+  {
+    "id": {},
+    "variance": "first-web-server",
+    "theme": "Inventors",
+    "tags": [
+      "www",
+      "web",
+      "cern",
+      "berners-lee",
+      "invention"
+    ],
+    "kind": "item",
+    "label": "First World Wide Web server (CERN)",
+    "set": "inventors-v1",
+    "localPath": "gallery/images/inventors/first-web-server.jpg",
+    "storagePath": "gallery/images/first-web-server.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg",
+    "license": "CC BY-SA 3.0",
+    "credit": "CERN / Commons",
+    "date": "1990-12-20",
+    "datePrecision": "day",
+    "notes": "Which First inventors-v1 shared library image. First website went live December 1990."
   }
 ]

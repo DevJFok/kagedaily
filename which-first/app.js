@@ -101,9 +101,40 @@
     return best;
   }
 
+  function packTheme(pack) {
+    if (!pack) return '';
+    return String(pack.theme || pack.title || '').trim();
+  }
+
+  function setThemeLabels(pack) {
+    var theme = packTheme(pack);
+    var playEl = $('theme-label');
+    var homeEl = $('home-theme');
+    if (playEl) {
+      if (theme) {
+        playEl.textContent = theme;
+        playEl.hidden = false;
+      } else {
+        playEl.textContent = '';
+        playEl.hidden = true;
+      }
+    }
+    if (homeEl) {
+      if (theme) {
+        homeEl.textContent = 'Today’s theme: ' + theme;
+        homeEl.hidden = false;
+      } else {
+        homeEl.textContent = '';
+        homeEl.hidden = true;
+      }
+    }
+  }
+
   function renderHome() {
     var best = bestScore();
     $('home-best').textContent = best === null ? '—' : String(best);
+    var resolved = root.WhichFirstDaily.resolveDaily(root.WhichFirstPuzzles);
+    setThemeLabels(resolved && resolved.pack);
     showScreen('home');
   }
 
@@ -122,6 +153,7 @@
     var pair = currentPair();
     var total = root.WhichFirstScoring.ROUNDS;
     if (!pair) return;
+    setThemeLabels(state.pack);
     $('round-tag').textContent = 'Round ' + (state.round + 1) + ' / ' + total;
     $('img-a').src = pair.a.src;
     $('img-a').alt = pair.a.caption || 'Image A';

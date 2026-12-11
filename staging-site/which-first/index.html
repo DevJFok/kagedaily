@@ -40,6 +40,7 @@
       </div>
     </div>
     <p class="lead">Each round shows two moments side by side. Tap the one that came <em>first</em>. Five rounds, ten images — easy to hard — fewer wrong answers score higher.</p>
+    <p class="home-theme" id="home-theme" hidden></p>
     <div class="mode-actions">
       <button type="button" class="btn primary" id="play-daily">Play today</button>
       <button type="button" class="btn ghost" id="how-btn">How to play</button>
@@ -53,6 +54,7 @@
       <span class="score-live" id="score-live" aria-live="polite">0</span>
     </div>
     <p class="prompt" id="prompt">Which came first?</p>
+    <p class="theme-label" id="theme-label" hidden></p>
     <div class="pair" id="pair" role="group" aria-label="Tap which image came first">
       <button type="button" class="shot" id="shot-a" data-side="a" aria-label="Select image A as earlier">
         <img id="img-a" alt="" width="960" height="640" decoding="async">
@@ -76,7 +78,7 @@
   <div class="card">
     <button type="button" class="close" id="closeHow" aria-label="Close">&times;</button>
     <h2>How to play</h2>
-    <p>You get five rounds. Each round shows two images side by side, with a short caption under each. Early rounds have wide year gaps; later rounds get closer in time.</p>
+    <p>You get five rounds under one daily theme (shown near “Which came first?”). Each round shows two images side by side, with a short caption under each. Early rounds have wide year gaps; later rounds get closer in time. Every image that day fits that theme only.</p>
     <p>Tap the image that happened <strong>first</strong>. After each pick, a popup shows both dates and whether you were right — dismiss it to continue. Each correct answer adds 100 points (max 500).</p>
     <button type="button" class="btn primary" id="closeHowBtn">Got it</button>
   </div>

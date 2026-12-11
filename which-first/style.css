@@ -117,14 +117,30 @@ body.has-site-chrome > .site-auth-error { flex: 0 0 auto; width: 100%; }
 }
 
 .prompt {
-  margin: 0 0 8px;
+  margin: 0 0 4px;
   text-align: center;
   font-size: 1rem;
   flex: 0 0 auto;
 }
+.theme-label {
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.theme-label[hidden] { display: none !important; }
+.home-theme {
+  margin: -8px 0 14px;
+  color: var(--accent);
+  font-size: 0.95rem;
+}
 
 /* Always side-by-side so both cards stay on one phone screen.
-   Cap image height so captions stay visible in the first viewport. */
+   Images taller than the caption-fix 36svh/240px boxes, but not
+   full-bleed portrait crops — leave room so both captions stay on-screen. */
 .pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -183,27 +199,26 @@ body.has-site-chrome > .site-auth-error { flex: 0 0 auto; width: 100%; }
   width: 100%;
   flex: 0 0 auto;
   min-height: 0;
-  height: auto;
-  aspect-ratio: 3 / 4;
-  max-height: min(36svh, 240px);
+  height: min(50svh, 380px); /* was min(36svh, 240px); keep captions on-screen */
   object-fit: cover;
   object-position: center;
   background: #0d1220;
 }
 @media (min-width: 640px) {
   .shot img {
-    max-height: min(52vh, 380px);
+    height: min(52vh, 380px);
   }
 }
 .shot-meta {
   display: flex;
   align-items: flex-start;
   gap: 6px;
-  padding: 6px 8px 8px;
+  padding: 5px 8px 7px;
   font-size: 0.78rem;
   line-height: 1.2;
   color: var(--ink);
   flex: 0 0 auto;
+  min-height: 2.6em; /* keep A/B caption rows even when one wraps */
 }
 @media (min-width: 640px) {
   .shot-meta {

@@ -1,6 +1,6 @@
 # Gallery image library seed
 
-Seeds shared Gallery pictures (President pack + Which First milestones) into staging Firebase Storage + Firestore metadata, offline-style like the word list. Play time never fetches Commons. Every catalog entry includes `date` (`YYYY-MM-DD`) and `datePrecision` (`day` \| `month` \| `year` \| `circa`) for chronological games.
+Seeds shared Gallery pictures (President pack + Which First milestones / inventors) into staging Firebase Storage + Firestore metadata, offline-style like the word list. Play time never fetches Commons. Every catalog entry includes `date` (`YYYY-MM-DD`) and `datePrecision` (`day` \| `month` \| `year` \| `circa`) for chronological games.
 
 ## Layout
 
