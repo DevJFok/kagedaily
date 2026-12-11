@@ -15,6 +15,29 @@ test('validateCandidate enforces chain start, dictionary, and duplicates', () =>
   assert.equal(scoring.validateCandidate('apple', 'e', used, dict).reason, 'duplicate');
 });
 
+test('buildPlayDictionary keeps shared approved ∩ dictionary, drops bans and non-dict', async () => {
+  const approved = new Set(['apple', 'aatrox', 'adidas', 'accents', 'spam']);
+  const blocked = new Set(['spam']);
+  const wordnetish = new Set(['apple', 'accent']); // accents passes via caller mock
+  const isDict = (w) => w === 'accents' || wordnetish.has(w);
+  const play = await scoring.buildPlayDictionary(approved, blocked, isDict);
+  assert.equal(play.has('apple'), true);
+  assert.equal(play.has('accents'), true);
+  assert.equal(play.has('aatrox'), false, 'IP token not in dictionary filter');
+  assert.equal(play.has('adidas'), false, 'brand not in dictionary filter');
+  assert.equal(play.has('spam'), false, 'banned word excluded');
+});
+
+test('buildPlayDictionary without dictionary checker keeps approved minus bans', async () => {
+  const play = await scoring.buildPlayDictionary(
+    new Set(['oak', 'banned']),
+    new Set(['banned']),
+    null
+  );
+  assert.equal(play.has('oak'), true);
+  assert.equal(play.has('banned'), false);
+});
+
 test('nextRequiredLetter uses daily letter then last letter of chain', () => {
   assert.equal(scoring.nextRequiredLetter([], 'q'), 'q');
   assert.equal(scoring.nextRequiredLetter(['apple'], 'a'), 'e');
