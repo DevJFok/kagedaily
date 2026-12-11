@@ -21,6 +21,7 @@
   var deadline = 0;
   var timerIv = null;
   var endedByTimer = false;
+  var roomCode = null;
   var dict = null;
 
   function say(text, kind) {
@@ -92,9 +93,9 @@
     }
   }
 
-  function startTimer() {
+  function startTimer(absoluteDeadline) {
     stopTimer();
-    deadline = Date.now() + DURATION_MS;
+    deadline = absoluteDeadline || (Date.now() + DURATION_MS);
     timerIv = setInterval(tick, 250);
     tick();
   }
@@ -249,7 +250,10 @@
     $('enter').disabled = true;
     $('finish').hidden = true;
     $('reopen').hidden = false;
-    if (ALLOW_REPLAY) $('again').hidden = false;
+    if (ALLOW_REPLAY && !roomCode) $('again').hidden = false;
+    if ($('privateRoom')) $('privateRoom').hidden = !!roomCode;
+    if ($('privateRoomEnd')) $('privateRoomEnd').hidden = !!roomCode;
+    if ($('againEnd')) $('againEnd').hidden = !!roomCode || !ALLOW_REPLAY;
   }
 
   function unlockPlay() {
@@ -260,6 +264,9 @@
     $('finish').hidden = false;
     $('reopen').hidden = true;
     $('again').hidden = true;
+    if ($('privateRoom')) $('privateRoom').hidden = false;
+    if ($('privateRoomEnd')) $('privateRoomEnd').hidden = false;
+    if ($('againEnd')) $('againEnd').hidden = !ALLOW_REPLAY;
   }
 
   function fillEndCard(s) {
@@ -279,8 +286,13 @@
     var s = statsNow();
     $('endTitle').textContent = endedByTimer ? "Time's up!" : 'Chain complete';
     fillEndCard(s);
-    markPlayed(s.score);
-    $('saveNote').textContent = 'Score kept on this device.';
+    if (roomCode) {
+      $('saveNote').textContent = 'Private room round — score shared with the room.';
+      if (root.WordChainRooms) root.WordChainRooms.finished(s.score, {});
+    } else {
+      markPlayed(s.score);
+      $('saveNote').textContent = 'Score kept on this device.';
+    }
     $('end').hidden = false;
   }
 
@@ -339,7 +351,7 @@
     }
   }
 
-  function beginPlay() {
+  function beginPlay(absoluteDeadline) {
     if (!state.daily || state.finished) return;
     state.started = true;
     $('startGate').hidden = true;
@@ -348,9 +360,24 @@
     updateLiveStats();
     updateRequired();
     renderChain();
-    startTimer();
+    startTimer(absoluteDeadline || null);
     syncViewport();
     $('input').focus();
+  }
+
+  function startRoom(code, puzzle, deadlineMs) {
+    var date = (puzzle && puzzle.date) || root.WordChainDaily.gameDate(new Date());
+    var letter = (puzzle && puzzle.letter) || root.WordChainDaily.letterForDate(date);
+    state.daily = { date: date, letter: letter };
+    state.chain = [];
+    state.used = new Set();
+    state.finished = false;
+    roomCode = code;
+    $('loading').hidden = true;
+    $('game').hidden = false;
+    $('dailyLetter').textContent = letter.toUpperCase();
+    say('Private room — same letter for everyone.');
+    beginPlay(deadlineMs);
   }
 
   function buildFallbackDict() {
@@ -368,6 +395,7 @@
     state.daily = daily;
     state.used = new Set();
     state.chain = [];
+    roomCode = null;
     dict = buildFallbackDict();
 
     var approved = dictionarySet();
@@ -431,5 +459,27 @@
     start();
   }, function () {
     $('loading').textContent = 'Could not load the word list.';
+  }).then(function () {
+    if (!root.PrivateRooms) return;
+    root.PrivateRooms.mount({
+      gameId: 'word-chain',
+      apiName: 'WordChainRooms',
+      nickKey: 'word_chain_nick',
+      roundMs: DURATION_MS,
+      gameDate: function () { return root.WordChainDaily.gameDate(new Date()); },
+      getPuzzle: function () {
+        var daily = state.daily || root.WordChainDaily.resolveDaily();
+        return { date: daily.date, letter: daily.letter };
+      },
+      startRound: function (code, puzzle, deadlineMs) {
+        startRoom(code, puzzle, deadlineMs);
+      },
+      hideOverlays: function () {
+        if ($('end')) $('end').hidden = true;
+      },
+      onCloseToStart: function () {
+        if (!state.started && $('startGate')) $('startGate').hidden = false;
+      }
+    });
   });
 })(typeof window !== 'undefined' ? window : globalThis);
