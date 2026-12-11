@@ -59,4 +59,11 @@ buildLists([
 ], [['word']]);
 assert.ok(remote.curated.flower.has('rose') && remote.curated.plants.has('rose'), 'array categories load');
 assert.ok(!remote.curated['4 letters'], 'hidden length tag still filtered from array cell');
+// Objective-only rows still join the shared approved allowlist (Word Chain / wrapWords).
+buildLists([
+  ['word', 'category', 'type', 'status'],
+  ['quokka', '6 letters,starts with q,starts with letter,word length', 'dictionary', 'approved'],
+], [['word']]);
+assert.ok(remote.approved.has('quokka'), 'hidden-tag-only approved word still in approved');
+assert.ok(!remote.curated['6 letters'] && !remote.curated['starts with q'], 'hidden-only row not curated');
 console.log('all remote tests passed');
