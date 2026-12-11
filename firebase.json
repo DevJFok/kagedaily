@@ -32,6 +32,10 @@
       {
         "source": "/which-first/**/*.@(js|css|json)",
         "headers": [{ "key": "Cache-Control", "value": "public, max-age=60, must-revalidate" }]
+      },
+      {
+        "source": "/word-chain/**/*.@(js|css)",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=60, must-revalidate" }]
       }
     ],
     "redirects": [

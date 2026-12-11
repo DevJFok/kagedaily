@@ -76,6 +76,7 @@ copyDir(path.join(ROOT, 'entendre'), path.join(OUT, 'entendre'));
 copyDir(path.join(ROOT, 'staircase'), path.join(OUT, 'staircase'));
 copyDir(path.join(ROOT, 'gallery'), path.join(OUT, 'gallery'));
 copyDir(path.join(ROOT, 'which-first'), path.join(OUT, 'which-first'));
+copyDir(path.join(ROOT, 'word-chain'), path.join(OUT, 'word-chain'));
 // Admin review page (replaces the Apps Script review path). Only accounts with the admin claim can use it.
 // The source page is labelled for staging; production gets its own labels. It stays noindex.
 fs.mkdirSync(path.join(OUT, 'admin'), { recursive: true });
@@ -113,6 +114,13 @@ const whichFirstAppCheckAdded = edit('which-first/index.html', (s) => {
   if (!s.includes(accountTag)) throw new Error('could not place App Check in which-first/index.html');
   return s.replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>\n<script src="../entendre/appcheck.js"></script>');
 });
+const wordChainAppCheckAdded = edit('word-chain/index.html', (s) => {
+  const queueTag = '<script src="../entendre/review-queue.js"></script>';
+  const accountTag = '<script src="../entendre/account.js"></script>';
+  if (!s.includes(queueTag) || !s.includes(accountTag)) throw new Error('could not place App Check in word-chain/index.html');
+  return s.replace(queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag)
+    .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
+});
 function addHomeAppCheck(file) {
   return edit(file, (s) => {
     const accountTag = '<script src="entendre/account.js"></script>';
@@ -149,4 +157,5 @@ if (leftovers.length) throw new Error('Staging or old identifier left in: ' + le
 
 console.log(JSON.stringify({ built: OUT, project: PROD_PROJECT, roomDatabase: prodFirebase.databaseURL,
   reviewEndpointSet: reviewChanged, firebaseConfigSet: firebaseChanged, apisSet: remoteChanged, appCheckAdded,
-  homeAppCheckAdded, leaderboardAppCheckAdded, staircaseAppCheckAdded, galleryAppCheckAdded, whichFirstAppCheckAdded, adminRelabelled }));
+  homeAppCheckAdded, leaderboardAppCheckAdded, staircaseAppCheckAdded, galleryAppCheckAdded, whichFirstAppCheckAdded,
+  wordChainAppCheckAdded, adminRelabelled }));
