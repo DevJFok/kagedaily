@@ -573,12 +573,25 @@ const {
   staircaseCategories, validateStaircaseArchiveChange, lengthsForWords, normCat,
   validatePackArchiveChange, validateLetterArchiveChange, LETTERS,
 } = require('./lib/archiveAdmin');
-const { prepareManualWord } = require('./lib/adminWord');
+const { prepareManualWord, prepareWordEdit } = require('./lib/adminWord');
 const { normalizeCategories } = require('./lib/categories');
+const {
+  buildCategoryBrowser, categoryDetail, wordMembershipRows, docsInCategory,
+} = require('./lib/adminCategoryBrowser');
 
 async function playableMap() {
   const snap = await admin.firestore().collection('kagedaily_words').get();
   return categoryWords(snap.docs.map((d) => d.data()));
+}
+
+async function loadWordDocs() {
+  const snap = await admin.firestore().collection('kagedaily_words').get();
+  return snap.docs.map((d) => ({ id: d.id, word: d.id, ...d.data() }));
+}
+
+async function loadCategoryDocs() {
+  const snap = await admin.firestore().collection('kagedaily_categories').get();
+  return snap.docs.map((d) => ({ id: d.id, name: d.id, ...d.data() }));
 }
 
 function gameOf(req, body) {
@@ -716,21 +729,80 @@ function categorySummaries(map) {
     .sort((x, y) => (x.name < y.name ? -1 : 1));
 }
 
-// Full word list for one playable category (shared DB). Also returns every category summary for the admin picker.
+function liveCountMap(map) {
+  const out = new Map();
+  for (const [name, set] of map.entries()) out.set(name, set.size);
+  return out;
+}
+
+// Category browser + full membership list for one category (shared DB).
+// GET with no category → tree-aware picker rows (level/parent/children + live word counts).
+// GET ?category= → selected node detail + rich word rows for the editor.
 exports.adminCategoryWords = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(2) }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   if (!(await adminUid(req))) return res.status(403).json({ ok: false, error: 'admin only' });
   try {
-    const map = await playableMap();
-    const categories = categorySummaries(map);
     const category = normCat(req.query.category);
+    const [catDocs, wordDocs] = await Promise.all([loadCategoryDocs(), loadWordDocs()]);
+    const map = categoryWords(wordDocs);
+    const categories = buildCategoryBrowser(catDocs, liveCountMap(map));
+    // Playable tags not present in the tree (length / starts-with leftovers already filtered) still
+    // appear as flat picker rows so older Word DB links keep working.
+    const known = new Set(categories.map((c) => c.name));
+    for (const row of categorySummaries(map)) {
+      if (known.has(row.name)) continue;
+      categories.push({
+        name: row.name,
+        level: null,
+        parent: null,
+        path: [],
+        words: row.words,
+        children: [],
+      });
+      known.add(row.name);
+    }
+    categories.sort((a, b) => {
+      const la = a.level == null ? 99 : a.level;
+      const lb = b.level == null ? 99 : b.level;
+      if (la !== lb) return la - lb;
+      return a.name < b.name ? -1 : 1;
+    });
     res.set('Cache-Control', 'no-store');
     if (!category) return res.json({ ok: true, categories });
-    if (!map.has(category)) {
-      return res.status(404).json({ ok: false, error: 'no words in category: ' + category, categories });
+
+    const detail = categoryDetail(categories, category);
+    let inCat = docsInCategory(wordDocs, category);
+    if (!inCat.length && map.has(category)) {
+      const want = map.get(category);
+      inCat = wordDocs.filter((w) => w && want.has(String(w.word || w.id || '').toLowerCase()));
     }
-    const words = wordsInCategory(map, category);
-    return res.json({ ok: true, category, words, count: words.length, categories });
+    if (!inCat.length && !map.has(category)) {
+      return res.status(404).json({
+        ok: false,
+        error: 'no words in category: ' + category,
+        categories,
+        category: detail.name,
+        level: detail.level,
+        parent: detail.parent,
+        path: detail.path,
+        children: detail.children,
+      });
+    }
+    const membership = wordMembershipRows(inCat);
+    // Keep legacy `words: string[]` for older clients; `entries` is the editor payload.
+    return res.json({
+      ok: true,
+      category: detail.name,
+      level: detail.level,
+      parent: detail.parent,
+      path: detail.path,
+      children: detail.children,
+      known: detail.known,
+      words: membership.map((w) => w.word),
+      entries: membership,
+      count: membership.length,
+      categories,
+    });
   } catch (err) {
     console.error('admin category words failed', err && err.message);
     return res.status(500).json({ ok: false, error: 'server error' });
@@ -758,7 +830,9 @@ exports.adminEntendreAnswers = onRequest({ region: 'us-central1', cors: false, m
   }
 });
 
-// Manual add/merge a custom word into the shared word DB (used by Entendre and Staircase).
+// Manual add/merge or edit membership for a word in the shared word DB.
+// body.action === 'edit' → add/remove categories + plural/singular on an existing word.
+// otherwise → create/merge (legacy Word DB “Add custom word” form).
 exports.adminWord = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(2) }, async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
   const uid = await adminUid(req);
@@ -767,43 +841,68 @@ exports.adminWord = onRequest({ region: 'us-central1', cors: false, maxInstances
     const body = bodyOf(req);
     const store = createDecisionStore();
     const tree = await store.loadTree();
-    const { word, plural, singular } = (() => {
-      const w = String(body.word || '').trim().toLowerCase();
-      const p = String(body.plural || '').trim().toLowerCase();
-      const s = String(body.singular || '').trim().toLowerCase();
-      return { word: w, plural: p, singular: s };
-    })();
-    const forms = [...new Set([word, plural, singular].filter(Boolean))];
-    const existingWords = forms.length ? await store.getWords(forms) : {};
-    const prepared = prepareManualWord(body, { tree, existingWords });
+    const action = String(body.action || '').trim().toLowerCase();
+    const isEdit = action === 'edit';
+
+    const word = String(body.word || '').trim().toLowerCase();
+    const plural = String(body.plural || '').trim().toLowerCase();
+    const singular = String(body.singular || '').trim().toLowerCase();
+    const formNames = new Set([word, plural, singular].filter(Boolean));
+    let existingWords = formNames.size ? await store.getWords([...formNames]) : {};
+    // Reload primary for edit so plural/singular fields and linked forms are available.
+    if (isEdit && word) {
+      const snap = await admin.firestore().doc(`kagedaily_words/${word}`).get();
+      if (snap.exists) {
+        const data = snap.data() || {};
+        existingWords[word] = {
+          categories: normalizeCategories(data.categories),
+          type: data.type || 'dictionary',
+          plural: data.plural || '',
+          singular: data.singular || '',
+        };
+        const linked = [data.plural, data.singular].map((v) => String(v || '').trim().toLowerCase()).filter(Boolean);
+        if (linked.length) {
+          const more = await store.getWords(linked);
+          existingWords = Object.assign(existingWords, more);
+        }
+      }
+    }
+
+    const prepared = isEdit
+      ? prepareWordEdit(body, { tree, existingWords })
+      : prepareManualWord(body, { tree, existingWords });
     if (!prepared.ok) return res.status(400).json(prepared);
     const v = prepared.value;
     for (const write of v.writes) {
-      const data = { categories: write.categories, type: write.type };
-      if (write.plural) data.plural = write.plural;
-      if (write.singular) data.singular = write.singular;
-      // Persist plural/singular fields on the primary doc when present.
-      await admin.firestore().doc(`kagedaily_words/${write.word}`).set({
+      const payload = {
         word: write.word,
-        categories: normalizeCategories(data.categories),
-        type: data.type,
+        categories: normalizeCategories(write.categories),
+        type: write.type,
         approved_at: new Date(),
-        ...(write.plural ? { plural: write.plural } : {}),
-        ...(write.singular ? { singular: write.singular } : {}),
         updated_by: uid,
-      }, { merge: true });
+      };
+      if (Object.prototype.hasOwnProperty.call(write, 'plural')) {
+        payload.plural = write.plural || null;
+      }
+      if (Object.prototype.hasOwnProperty.call(write, 'singular')) {
+        payload.singular = write.singular || null;
+      }
+      await admin.firestore().doc(`kagedaily_words/${write.word}`).set(payload, { merge: true });
     }
-    // Manual add means the word should be playable — drop any ban.
+    // Manual add/edit means the word should be playable — drop any ban on the primary form.
     const banRef = admin.firestore().doc(`kagedaily_banned/${v.word}`);
     if ((await banRef.get()).exists) await banRef.delete();
     return res.json({
       ok: true,
+      action: isEdit ? 'edit' : 'add',
       word: v.word,
       categories: v.categories,
       type: v.type,
       created: v.created,
       merged: v.merged,
       forms: v.writes.map((w) => w.word),
+      plural: v.plural || '',
+      singular: v.singular || '',
     });
   } catch (err) {
     console.error('admin word write failed', err && err.message);
