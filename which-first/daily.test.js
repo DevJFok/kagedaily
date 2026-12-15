@@ -28,4 +28,12 @@ var hashed = daily.resolveDaily({
 assert.ok(hashed.pack);
 assert.strictEqual(hashed.scheduled, '');
 
+var parsed = daily.parseSchedule([['date', 'pack_id'], ['2026-12-15', 'a'], ['x', 'b']]);
+assert.strictEqual(parsed['2026-12-15'], 'a');
+assert.strictEqual(parsed.x, undefined);
+
+var remoteWins = daily.resolveDaily(api, '2026-12-11', { '2026-12-11': 'a' });
+assert.strictEqual(remoteWins.pack.id, 'a');
+assert.strictEqual(remoteWins.scheduled, 'a');
+
 console.log('which-first/daily.test.js ok');

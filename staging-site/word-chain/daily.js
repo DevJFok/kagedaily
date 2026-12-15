@@ -24,9 +24,31 @@
     return LETTERS.charAt(hashDate(dateStr) % LETTERS.length);
   }
 
-  function resolveDaily(dateStr) {
+  // Rows from /api/archive?game=word-chain → { 'YYYY-MM-DD': 'letter', ... }.
+  function parseSchedule(archiveRows) {
+    var out = Object.create(null);
+    if (!archiveRows || !archiveRows.length) return out;
+    var start = 0;
+    var header = archiveRows[0];
+    if (header && String(header[0]).toLowerCase() === 'date') start = 1;
+    for (var i = start; i < archiveRows.length; i++) {
+      var row = archiveRows[i];
+      if (!row || row.length < 2) continue;
+      var d = String(row[0] || '').trim();
+      var letter = String(row[1] || '').trim().toLowerCase();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(d) && /^[a-z]$/.test(letter)) out[d] = letter;
+    }
+    return out;
+  }
+
+  // Admin-scheduled letter wins when set; otherwise hash pick.
+  function resolveDaily(dateStr, remoteSchedule) {
     var date = dateStr || gameDate(new Date());
-    return { date: date, letter: letterForDate(date) };
+    var scheduled = remoteSchedule && remoteSchedule[date] ? String(remoteSchedule[date]).toLowerCase() : '';
+    if (/^[a-z]$/.test(scheduled)) {
+      return { date: date, letter: scheduled, scheduled: scheduled };
+    }
+    return { date: date, letter: letterForDate(date), scheduled: '' };
   }
 
   var api = {
@@ -35,6 +57,7 @@
     gameDate: gameDate,
     hashDate: hashDate,
     letterForDate: letterForDate,
+    parseSchedule: parseSchedule,
     resolveDaily: resolveDaily,
   };
   root.WordChainDaily = api;

@@ -70,10 +70,13 @@
 
 <section id="gamePicker" hidden>
   <h1>Choose a tool</h1>
-  <p class="note">Entendre and Staircase each have pending reviews and daily schedules. Word DB tools browse and edit the shared word database used by both games.</p>
+  <p class="note">Each game has a daily schedule (categories, theme packs, or letter). Entendre, Staircase, and Word Chain also have pending word reviews. Word DB tools browse the shared word database.</p>
   <div class="picker">
     <button id="pickEntendre" type="button">Entendre</button>
     <button id="pickStaircase" type="button">Staircase</button>
+    <button id="pickGallery" type="button">Gallery</button>
+    <button id="pickWhichFirst" type="button">Which First</button>
+    <button id="pickWordChain" type="button">Word Chain</button>
     <button id="pickWords" type="button">Word DB</button>
   </div>
 
@@ -215,6 +218,95 @@
   </section>
 </section>
 
+<section id="galleryAdmin" hidden>
+  <button id="backGallery" class="back" type="button">← Games</button>
+  <h1>Gallery — theme packs</h1>
+  <p class="note">Pick which theme pack plays each day. Empty days fall back to the static puzzles.json schedule, then a hash pick.
+    Pack authoring / image submissions are a follow-up; this page schedules and browses existing packs.</p>
+  <div class="msg" id="galleryMsg"></div>
+
+  <h2>Pack catalog</h2>
+  <p class="note">Loaded from <code>/gallery/puzzles.json</code>.</p>
+  <table id="galleryPacks" hidden>
+    <thead><tr><th>Pack id</th><th>Theme</th><th>Subjects</th></tr></thead>
+    <tbody id="galleryPackRows"></tbody>
+  </table>
+
+  <section id="galleryArchive" hidden>
+    <h2>Daily packs</h2>
+    <div class="msg" id="galleryArchiveMsg"></div>
+    <table>
+      <thead><tr><th>Date</th><th>Pack</th><th></th></tr></thead>
+      <tbody id="galleryArchiveRows"></tbody>
+    </table>
+    <details>
+      <summary>Past days</summary>
+      <table>
+        <thead><tr><th>Date</th><th>Pack</th></tr></thead>
+        <tbody id="galleryPastRows"></tbody>
+      </table>
+    </details>
+  </section>
+</section>
+
+<section id="whichFirstAdmin" hidden>
+  <button id="backWhichFirst" class="back" type="button">← Games</button>
+  <h1>Which First — theme packs</h1>
+  <p class="note">Pick which theme pack plays each day. Empty days fall back to puzzles.json, then a hash pick.
+    Pack / image authoring is a follow-up.</p>
+  <div class="msg" id="whichFirstMsg"></div>
+
+  <h2>Pack catalog</h2>
+  <p class="note">Loaded from <code>/which-first/puzzles.json</code>.</p>
+  <table id="whichFirstPacks" hidden>
+    <thead><tr><th>Pack id</th><th>Theme</th><th>Pairs</th></tr></thead>
+    <tbody id="whichFirstPackRows"></tbody>
+  </table>
+
+  <section id="whichFirstArchive" hidden>
+    <h2>Daily packs</h2>
+    <div class="msg" id="whichFirstArchiveMsg"></div>
+    <table>
+      <thead><tr><th>Date</th><th>Pack</th><th></th></tr></thead>
+      <tbody id="whichFirstArchiveRows"></tbody>
+    </table>
+    <details>
+      <summary>Past days</summary>
+      <table>
+        <thead><tr><th>Date</th><th>Pack</th></tr></thead>
+        <tbody id="whichFirstPastRows"></tbody>
+      </table>
+    </details>
+  </section>
+</section>
+
+<section id="wordChainAdmin" hidden>
+  <button id="backWordChain" class="back" type="button">← Games</button>
+  <h1>Word Chain — pending word reviews</h1>
+  <p class="note">Unknown dictionary words from Word Chain. Categories field is usually <code>word-chain:x</code> (required starting letter). Approve into the shared word DB like other games. Word Chain has no theme categories — the daily knob is the starting letter.</p>
+  <table id="wordChainList" hidden>
+    <thead><tr><th>Word</th><th>Player's categories</th><th>Categories to approve</th><th>Plural</th><th>Singular</th><th></th></tr></thead>
+    <tbody id="wordChainRows"></tbody>
+  </table>
+
+  <section id="wordChainArchive" hidden>
+    <h2>Daily starting letter</h2>
+    <p class="note">Override today’s letter (a–z). Empty days use the automatic hash pick. Changes reach play within about a minute.</p>
+    <div class="msg" id="wordChainArchiveMsg"></div>
+    <table>
+      <thead><tr><th>Date</th><th>Letter</th><th></th></tr></thead>
+      <tbody id="wordChainArchiveRows"></tbody>
+    </table>
+    <details>
+      <summary>Past days</summary>
+      <table>
+        <thead><tr><th>Date</th><th>Letter</th></tr></thead>
+        <tbody id="wordChainPastRows"></tbody>
+      </table>
+    </details>
+  </section>
+</section>
+
 <script src="../entendre/firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -227,13 +319,17 @@
   var auth = app.auth();
   var $ = function (id) { return document.getElementById(id); };
   var DAYS_AHEAD = 45;
-  var view = 'picker'; // picker | entendre | staircase | words
+  var view = 'picker'; // picker | entendre | staircase | gallery | which-first | word-chain | words
   var wordCategories = []; // [{ name, words }]
+  var galleryPacks = []; // [{ id, theme, subjects }]
+  var whichFirstPacks = []; // [{ id, theme, pairs }]
+  var ADMIN_VIEWS = ['picker', 'entendre', 'staircase', 'gallery', 'which-first', 'word-chain', 'words'];
 
   function say(text) { $('msg').textContent = text || ''; }
   function sayArchive(id, text) { $(id).textContent = text || ''; }
   function sayWords(text) { $('wordsMsg').textContent = text || ''; }
   function sayBanned(text) { $('bannedMsg').textContent = text || ''; }
+  function sayGame(id, text) { $(id).textContent = text || ''; }
 
   function token() { return auth.currentUser ? auth.currentUser.getIdToken() : Promise.reject(new Error('Sign in first.')); }
 
@@ -258,6 +354,9 @@
     $('gamePicker').hidden = next !== 'picker' || !auth.currentUser;
     $('entendreAdmin').hidden = next !== 'entendre';
     $('staircaseAdmin').hidden = next !== 'staircase';
+    $('galleryAdmin').hidden = next !== 'gallery';
+    $('whichFirstAdmin').hidden = next !== 'which-first';
+    $('wordChainAdmin').hidden = next !== 'word-chain';
     $('wordsAdmin').hidden = next !== 'words';
   }
 
@@ -443,6 +542,135 @@
 
   function loadEntendreReviews() { renderReviews('entendre', 'entendreRows', 'entendreList', loadEntendreReviews); }
   function loadStaircaseReviews() { renderReviews('staircase', 'staircaseRows', 'staircaseList', loadStaircaseReviews); }
+  function loadWordChainReviews() { renderReviews('word-chain', 'wordChainRows', 'wordChainList', loadWordChainReviews); }
+
+  function packSelect(packs, value) {
+    var s = document.createElement('select');
+    var blank = document.createElement('option'); blank.value = ''; blank.textContent = '(none)'; s.appendChild(blank);
+    var found = false;
+    packs.forEach(function (p) {
+      var o = document.createElement('option');
+      o.value = p.id;
+      o.textContent = p.id + (p.theme ? ' — ' + p.theme : '');
+      if (p.id === value) { o.selected = true; found = true; }
+      s.appendChild(o);
+    });
+    if (value && !found) {
+      var o = document.createElement('option'); o.value = value; o.textContent = value + ' (missing from catalog)'; o.selected = true;
+      s.appendChild(o);
+    }
+    return s;
+  }
+
+  function letterSelect(value) {
+    var s = document.createElement('select');
+    var blank = document.createElement('option'); blank.value = ''; blank.textContent = '(auto)'; s.appendChild(blank);
+    for (var i = 0; i < 26; i++) {
+      var L = String.fromCharCode(97 + i);
+      var o = document.createElement('option');
+      o.value = L;
+      o.textContent = L.toUpperCase();
+      if (L === value) o.selected = true;
+      s.appendChild(o);
+    }
+    return s;
+  }
+
+  function fetchPackCatalog(path) {
+    return fetch(path, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('catalog ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      return (j.packs || []).map(function (p) {
+        var theme = '';
+        if (p.theme && typeof p.theme === 'object') theme = p.theme.name || '';
+        else if (p.theme) theme = String(p.theme);
+        else if (p.title) theme = String(p.title);
+        return {
+          id: p.id,
+          theme: theme,
+          subjects: p.subjects ? p.subjects.length : 0,
+          pairs: p.pairs ? p.pairs.length : 0,
+        };
+      });
+    });
+  }
+
+  function renderPackCatalog(packs, rowsId, listId, kind) {
+    var rows = $(rowsId); rows.textContent = '';
+    packs.forEach(function (p) {
+      var tr = document.createElement('tr');
+      tr.appendChild(cell(p.id));
+      tr.appendChild(cell(p.theme || '—'));
+      tr.appendChild(cell(kind === 'gallery' ? String(p.subjects) : String(p.pairs)));
+      rows.appendChild(tr);
+    });
+    $(listId).hidden = !packs.length;
+  }
+
+  function loadPackSchedule(opts) {
+    sayArchive(opts.msgId, 'Loading…');
+    return Promise.all([
+      opts.loadPacks(),
+      api('/api/admin/archive?game=' + encodeURIComponent(opts.game)),
+    ]).then(function (parts) {
+      var packs = parts[0];
+      var j = parts[1];
+      renderPackCatalog(packs, opts.packRowsId, opts.packListId, opts.kind);
+      var byDate = {};
+      (j.days || []).forEach(function (d) { byDate[d.date] = d; });
+      var dates = [];
+      for (var i = 0; i < DAYS_AHEAD; i++) dates.push(addDays(j.today, i));
+      (j.days || []).forEach(function (d) { if (d.date > dates[dates.length - 1]) dates.push(d.date); });
+
+      var rows = $(opts.archiveRowsId); rows.textContent = '';
+      dates.forEach(function (date) {
+        var day = byDate[date];
+        var tr = document.createElement('tr');
+        if (date === j.today) tr.className = 'today';
+        tr.appendChild(cell(dayLabel(date) + (date === j.today ? ' (today)' : '')));
+        var sel = packSelect(packs, day && day.pack_id);
+        var td = document.createElement('td'); td.appendChild(sel); tr.appendChild(td);
+        var actions = document.createElement('td');
+        var save = document.createElement('button'); save.type = 'button'; save.textContent = 'Save';
+        save.onclick = function () {
+          if (!sel.value) opts.setDay({ date: date, clear: true, game: opts.game });
+          else opts.setDay({ date: date, pack_id: sel.value, game: opts.game });
+        };
+        actions.appendChild(save);
+        if (day) {
+          var clear = document.createElement('button'); clear.type = 'button'; clear.textContent = 'Clear';
+          clear.onclick = function () {
+            if (confirm('Clear ' + date + '? That day will use the automatic / static pick.')) {
+              opts.setDay({ date: date, clear: true, game: opts.game });
+            }
+          };
+          actions.appendChild(clear);
+        }
+        tr.appendChild(actions);
+        rows.appendChild(tr);
+      });
+
+      var past = $(opts.pastRowsId); past.textContent = '';
+      (j.days || []).filter(function (d) { return d.date < j.today; }).reverse().forEach(function (d) {
+        var tr = document.createElement('tr');
+        tr.appendChild(cell(dayLabel(d.date)));
+        tr.appendChild(cell(d.pack_id || ''));
+        past.appendChild(tr);
+      });
+
+      $(opts.archiveId).hidden = false;
+      var empty = dates.filter(function (d) { return !byDate[d]; }).length;
+      sayArchive(opts.msgId, empty
+        ? empty + ' of the next ' + DAYS_AHEAD + ' days are empty.'
+        : 'The next ' + DAYS_AHEAD + ' days are all set.');
+      sayGame(opts.gameMsgId, packs.length + ' pack' + (packs.length === 1 ? '' : 's') + ' in catalog.');
+    }).catch(function (e) {
+      $(opts.archiveId).hidden = e.message === 'admin only';
+      sayArchive(opts.msgId, 'Could not load the schedule: ' + e.message);
+      sayGame(opts.gameMsgId, 'Could not load packs: ' + e.message);
+    });
+  }
 
   // ----- Banned words (shared; same admin claim) -----
 
@@ -675,6 +903,151 @@
     loadStaircaseArchive();
   }
 
+  function setGalleryDay(body) {
+    sayArchive('galleryArchiveMsg', 'Saving ' + body.date + '…');
+    api('/api/admin/archive-set', { method: 'POST', body: JSON.stringify(body) })
+      .then(function (j) {
+        sayArchive('galleryArchiveMsg', j.cleared
+          ? 'Cleared ' + j.cleared + '.'
+          : 'Saved ' + j.date + ' → ' + j.pack_id + '.');
+        openGallery();
+      })
+      .catch(function (e) { sayArchive('galleryArchiveMsg', 'Could not save ' + body.date + ': ' + e.message); });
+  }
+
+  function setWhichFirstDay(body) {
+    sayArchive('whichFirstArchiveMsg', 'Saving ' + body.date + '…');
+    api('/api/admin/archive-set', { method: 'POST', body: JSON.stringify(body) })
+      .then(function (j) {
+        sayArchive('whichFirstArchiveMsg', j.cleared
+          ? 'Cleared ' + j.cleared + '.'
+          : 'Saved ' + j.date + ' → ' + j.pack_id + '.');
+        openWhichFirst();
+      })
+      .catch(function (e) { sayArchive('whichFirstArchiveMsg', 'Could not save ' + body.date + ': ' + e.message); });
+  }
+
+  function openGallery() {
+    showView('gallery');
+    say('');
+    loadPackSchedule({
+      game: 'gallery',
+      kind: 'gallery',
+      msgId: 'galleryArchiveMsg',
+      gameMsgId: 'galleryMsg',
+      packRowsId: 'galleryPackRows',
+      packListId: 'galleryPacks',
+      archiveId: 'galleryArchive',
+      archiveRowsId: 'galleryArchiveRows',
+      pastRowsId: 'galleryPastRows',
+      loadPacks: function () {
+        return fetchPackCatalog('/gallery/puzzles.json').then(function (packs) {
+          galleryPacks = packs;
+          return packs;
+        });
+      },
+      setDay: setGalleryDay,
+    });
+  }
+
+  function openWhichFirst() {
+    showView('which-first');
+    say('');
+    loadPackSchedule({
+      game: 'which-first',
+      kind: 'which-first',
+      msgId: 'whichFirstArchiveMsg',
+      gameMsgId: 'whichFirstMsg',
+      packRowsId: 'whichFirstPackRows',
+      packListId: 'whichFirstPacks',
+      archiveId: 'whichFirstArchive',
+      archiveRowsId: 'whichFirstArchiveRows',
+      pastRowsId: 'whichFirstPastRows',
+      loadPacks: function () {
+        return fetchPackCatalog('/which-first/puzzles.json').then(function (packs) {
+          whichFirstPacks = packs;
+          return packs;
+        });
+      },
+      setDay: setWhichFirstDay,
+    });
+  }
+
+  function loadWordChainArchive() {
+    sayArchive('wordChainArchiveMsg', 'Loading…');
+    api('/api/admin/archive?game=word-chain').then(function (j) {
+      var byDate = {};
+      (j.days || []).forEach(function (d) { byDate[d.date] = d; });
+      var dates = [];
+      for (var i = 0; i < DAYS_AHEAD; i++) dates.push(addDays(j.today, i));
+      (j.days || []).forEach(function (d) { if (d.date > dates[dates.length - 1]) dates.push(d.date); });
+
+      var rows = $('wordChainArchiveRows'); rows.textContent = '';
+      dates.forEach(function (date) {
+        var day = byDate[date];
+        var tr = document.createElement('tr');
+        if (date === j.today) tr.className = 'today';
+        tr.appendChild(cell(dayLabel(date) + (date === j.today ? ' (today)' : '')));
+        var sel = letterSelect(day && day.letter);
+        var td = document.createElement('td'); td.appendChild(sel); tr.appendChild(td);
+        var actions = document.createElement('td');
+        var save = document.createElement('button'); save.type = 'button'; save.textContent = 'Save';
+        save.onclick = function () {
+          if (!sel.value) setWordChainDay({ date: date, clear: true, game: 'word-chain' });
+          else setWordChainDay({ date: date, letter: sel.value, game: 'word-chain' });
+        };
+        actions.appendChild(save);
+        if (day) {
+          var clear = document.createElement('button'); clear.type = 'button'; clear.textContent = 'Clear';
+          clear.onclick = function () {
+            if (confirm('Clear ' + date + '? That day will use the automatic letter pick.')) {
+              setWordChainDay({ date: date, clear: true, game: 'word-chain' });
+            }
+          };
+          actions.appendChild(clear);
+        }
+        tr.appendChild(actions);
+        rows.appendChild(tr);
+      });
+
+      var past = $('wordChainPastRows'); past.textContent = '';
+      (j.days || []).filter(function (d) { return d.date < j.today; }).reverse().forEach(function (d) {
+        var tr = document.createElement('tr');
+        tr.appendChild(cell(dayLabel(d.date)));
+        tr.appendChild(cell((d.letter || '').toUpperCase()));
+        past.appendChild(tr);
+      });
+
+      $('wordChainArchive').hidden = false;
+      var empty = dates.filter(function (d) { return !byDate[d]; }).length;
+      sayArchive('wordChainArchiveMsg', empty
+        ? empty + ' of the next ' + DAYS_AHEAD + ' days are empty (auto letter).'
+        : 'The next ' + DAYS_AHEAD + ' days are all set.');
+    }).catch(function (e) {
+      $('wordChainArchive').hidden = e.message === 'admin only';
+      sayArchive('wordChainArchiveMsg', 'Could not load the schedule: ' + e.message);
+    });
+  }
+
+  function setWordChainDay(body) {
+    sayArchive('wordChainArchiveMsg', 'Saving ' + body.date + '…');
+    api('/api/admin/archive-set', { method: 'POST', body: JSON.stringify(body) })
+      .then(function (j) {
+        sayArchive('wordChainArchiveMsg', j.cleared
+          ? 'Cleared ' + j.cleared + '.'
+          : 'Saved ' + j.date + ' → ' + String(j.letter || '').toUpperCase() + '.');
+        loadWordChainArchive();
+      })
+      .catch(function (e) { sayArchive('wordChainArchiveMsg', 'Could not save ' + body.date + ': ' + e.message); });
+  }
+
+  function openWordChain() {
+    showView('word-chain');
+    say('');
+    loadWordChainReviews();
+    loadWordChainArchive();
+  }
+
   function openWords() {
     showView('words');
     say('');
@@ -699,6 +1072,12 @@
     $('entendreArchive').hidden = true;
     $('staircaseList').hidden = true;
     $('staircaseArchive').hidden = true;
+    $('galleryPacks').hidden = true;
+    $('galleryArchive').hidden = true;
+    $('whichFirstPacks').hidden = true;
+    $('whichFirstArchive').hidden = true;
+    $('wordChainList').hidden = true;
+    $('wordChainArchive').hidden = true;
     loadBanned();
   }
 
@@ -707,10 +1086,13 @@
     $('signout').hidden = !u;
     $('who').textContent = u ? 'Signed in as ' + (u.email || u.uid) : '';
     if (u) {
-      var keep = view === 'entendre' || view === 'staircase' || view === 'words';
+      var keep = ADMIN_VIEWS.indexOf(view) >= 0 && view !== 'picker';
       showView(keep ? view : 'picker');
       if (view === 'entendre') openEntendre();
       else if (view === 'staircase') openStaircase();
+      else if (view === 'gallery') openGallery();
+      else if (view === 'which-first') openWhichFirst();
+      else if (view === 'word-chain') openWordChain();
       else if (view === 'words') openWords();
       else {
         say('Pick a tool to continue.');
@@ -720,6 +1102,9 @@
       $('gamePicker').hidden = true;
       $('entendreAdmin').hidden = true;
       $('staircaseAdmin').hidden = true;
+      $('galleryAdmin').hidden = true;
+      $('whichFirstAdmin').hidden = true;
+      $('wordChainAdmin').hidden = true;
       $('wordsAdmin').hidden = true;
       view = 'picker';
       say('Sign in with the admin account.');
@@ -729,9 +1114,15 @@
   $('signout').onclick = function () { auth.signOut(); };
   $('pickEntendre').onclick = openEntendre;
   $('pickStaircase').onclick = openStaircase;
+  $('pickGallery').onclick = openGallery;
+  $('pickWhichFirst').onclick = openWhichFirst;
+  $('pickWordChain').onclick = openWordChain;
   $('pickWords').onclick = openWords;
   $('backEntendre').onclick = backToPicker;
   $('backStaircase').onclick = backToPicker;
+  $('backGallery').onclick = backToPicker;
+  $('backWhichFirst').onclick = backToPicker;
+  $('backWordChain').onclick = backToPicker;
   $('backWords').onclick = backToPicker;
   $('catListLoad').onclick = loadCategoryWords;
   $('ansLoad').onclick = loadEntendreAnswers;

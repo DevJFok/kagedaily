@@ -34,6 +34,27 @@ test('resolveDaily marks missing scheduled pack ids', () => {
   assert.equal(resolved.missing, true);
 });
 
+test('parseSchedule reads gallery archive rows', () => {
+  const schedule = daily.parseSchedule([
+    ['date', 'pack_id'],
+    ['2026-12-15', 'presidents-v1'],
+    ['bad', 'x'],
+  ]);
+  assert.equal(schedule['2026-12-15'], 'presidents-v1');
+  assert.equal(Object.keys(schedule).length, 1);
+});
+
+test('resolveDaily prefers remote admin schedule over puzzles.json', () => {
+  puzzles.setStore({
+    packs: puzzles.FALLBACK.packs,
+    schedule: { '2026-12-15': 'does-not-exist' },
+  });
+  const resolved = daily.resolveDaily(puzzles, '2026-12-15', { '2026-12-15': 'presidents-v1' });
+  assert.equal(resolved.pack.id, 'presidents-v1');
+  assert.equal(resolved.scheduled, 'presidents-v1');
+  assert.equal(resolved.missing, false);
+});
+
 test('pickByHash is deterministic for a date', () => {
   const packs = puzzles.FALLBACK.packs;
   const a = daily.pickByHash(packs, '2026-12-09');

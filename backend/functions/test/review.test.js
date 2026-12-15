@@ -49,14 +49,16 @@ test('intake tags reviews by game so admin queues can split', async () => {
       { word: 'acura', categories: 'brand' },
       { word: 'daisy', categories: 'flower', game_id: 'staircase' },
       { word: 'other', categories: 'food', game: 'unknown' },
+      { word: 'zebra', categories: 'word-chain:z', game: 'word-chain' },
     ],
   });
-  assert.equal(r.body.added, 4);
+  assert.equal(r.body.added, 5);
   assert.deepEqual(store.reviews.map((x) => [x.word, x.game]), [
     ['rose', 'staircase'],
     ['acura', 'entendre'],
     ['daisy', 'staircase'],
     ['other', 'entendre'],
+    ['zebra', 'word-chain'],
   ]);
 });
 
