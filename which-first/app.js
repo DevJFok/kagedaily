@@ -210,6 +210,13 @@
     return 'Which First ' + state.date + '\n' + glyphs + '\n' + summary.score + '/' + summary.maxScore + '\n' + SITE_URL;
   }
 
+  // Score API categories: lowercase words only (same rules as Entendre/Staircase).
+  function scoreCategory(raw, fallback) {
+    var s = String(raw || '').toLowerCase().replace(/[^a-z]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (/^[a-z]+( [a-z]+)*$/.test(s)) return s;
+    return fallback;
+  }
+
   function finish() {
     state.finished = true;
     state.locked = true;
@@ -232,7 +239,14 @@
       if (root.WhichFirstRooms) root.WhichFirstRooms.finished(summary.score, {});
       return;
     }
-    $('saveNote').textContent = 'Score kept on this device.';
+    try {
+      // Posts the multiplied total (base × round multipliers) for leaderboard compatibility.
+      var theme = scoreCategory(state.pack && state.pack.theme, 'which first');
+      if (root.postScore) {
+        root.postScore(state.date, theme, 'which first', summary.score, 'daily', '00001', 'which-first');
+      }
+    } catch (e) { /* never stops the results card */ }
+    $('saveNote').textContent = root.postScore ? 'Score saved.' : 'Score kept on this device.';
     $('againEnd').hidden = !ALLOW_REPLAY;
     if ($('privateRoomEnd')) $('privateRoomEnd').hidden = false;
     $('end').hidden = false;

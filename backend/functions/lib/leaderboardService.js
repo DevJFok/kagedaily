@@ -1,7 +1,8 @@
 // Cross-game daily leaderboard. One entry per auth uid (Google or anonymous) per game day.
 // Updated when a daily score is saved with a verified uid.
-const GAMES = ['entendre', 'staircase'];
-const VIEWS = ['overall', 'entendre', 'staircase'];
+// Homepage games: Entendre, Staircase, Gallery, Which First, Word Chain.
+const GAMES = ['entendre', 'staircase', 'gallery', 'which-first', 'word-chain'];
+const VIEWS = ['overall'].concat(GAMES);
 const DEFAULT_LIMIT = 20;
 const MAX_LIMIT = 50;
 const HANDLE_RE = /^[A-Za-z][A-Za-z0-9_-]{2,15}$/;
@@ -27,12 +28,26 @@ function profilePath(uid) {
   return `profiles/${uid}`;
 }
 
+function gameScorePath(gameId, uid, date) {
+  return `scores/${gameId}/${uid}/${date}`;
+}
+
+function otherGames(gameId) {
+  return GAMES.filter((g) => g !== gameId);
+}
+
+// Paths for every other homepage game’s daily score for this uid/date.
+function otherGameScorePaths(gameId, uid, date) {
+  return otherGames(gameId).map((g) => ({ gameId: g, path: gameScorePath(g, uid, date) }));
+}
+
+// Back-compat: first other game (older two-game helpers/tests).
 function otherGame(gameId) {
-  return gameId === 'staircase' ? 'entendre' : 'staircase';
+  return otherGames(gameId)[0] || 'entendre';
 }
 
 function otherGameScorePath(gameId, uid, date) {
-  return `scores/${otherGame(gameId)}/${uid}/${date}`;
+  return gameScorePath(otherGame(gameId), uid, date);
 }
 
 // Chosen / random handles: 3–16 chars, letter start, then letters/digits/_/-.
@@ -65,19 +80,38 @@ function resolveName({ name, previous, profile }) {
     || '';
 }
 
+function emptyScores() {
+  const scores = {};
+  GAMES.forEach((g) => { scores[g] = null; });
+  return scores;
+}
+
 // Builds the entry written under leaderboards/{date}/players/{uid}.
-function buildEntry({ uid, name, gameId, score, otherScore, previous, profile, now }) {
-  const entendre = gameId === 'entendre' ? score : otherScore;
-  const staircase = gameId === 'staircase' ? score : otherScore;
-  const e = typeof entendre === 'number' ? entendre : null;
-  const s = typeof staircase === 'number' ? staircase : null;
+// otherScores: { [gameId]: number|null } for every game except the one being saved.
+function buildEntry({ uid, name, gameId, score, otherScores, otherScore, previous, profile, now }) {
+  const scores = emptyScores();
+  let total = 0;
+  GAMES.forEach((g) => {
+    let v = null;
+    if (g === gameId) {
+      v = typeof score === 'number' ? score : null;
+    } else if (otherScores && typeof otherScores[g] === 'number') {
+      v = otherScores[g];
+    } else if (typeof otherScore === 'number' && (g === otherGame(gameId) || GAMES.length === 2)) {
+      // Legacy single-otherScore path (two-game era / older tests).
+      v = otherScore;
+    } else if (previous && typeof previous[g] === 'number') {
+      v = previous[g];
+    }
+    scores[g] = v;
+    if (typeof v === 'number') total += v;
+  });
   const handle = resolveName({ name, previous, profile }) || randomHandle();
   return {
     uid,
     name: handle,
-    entendre: e,
-    staircase: s,
-    total: (e || 0) + (s || 0),
+    ...scores,
+    total,
     updated_at: now,
   };
 }
@@ -91,23 +125,30 @@ function dayMax(docs, field) {
   return max;
 }
 
+function dayMaxes(docs) {
+  const maxes = {};
+  GAMES.forEach((g) => { maxes[g] = dayMax(docs, g); });
+  return maxes;
+}
+
 function normScore(score, max) {
   if (typeof score !== 'number' || !(max > 0)) return 0;
   return score / max;
 }
 
-// Equal-weight overall: each game is scaled 0–1 by that day's max on the board, then summed (missing = 0).
-function overallScore(row, maxE, maxS) {
-  return normScore(row.entendre, maxE) + normScore(row.staircase, maxS);
+// Equal-weight overall: each game scaled 0–1 by that day's max on the board, then summed (missing = 0).
+function overallScore(row, maxes) {
+  const m = maxes && typeof maxes === 'object' ? maxes : {};
+  return GAMES.reduce((sum, g) => sum + normScore(row[g], m[g]), 0);
 }
 
 function gamesPlayed(row) {
-  return (row.entendre != null ? 1 : 0) + (row.staircase != null ? 1 : 0);
+  return GAMES.reduce((n, g) => n + (row[g] != null ? 1 : 0), 0);
 }
 
-function compareOverall(a, b, maxE, maxS) {
-  const oa = overallScore(a, maxE, maxS);
-  const ob = overallScore(b, maxE, maxS);
+function compareOverall(a, b, maxes) {
+  const oa = overallScore(a, maxes);
+  const ob = overallScore(b, maxes);
   if (ob !== oa) return ob - oa;
   if (gamesPlayed(b) !== gamesPlayed(a)) return gamesPlayed(b) - gamesPlayed(a);
   return String(a.name || '').localeCompare(String(b.name || ''));
@@ -137,19 +178,20 @@ function roundOverall(n) {
   return Math.round(n * 1000) / 1000;
 }
 
-function publicRow(row, view, rank, maxE, maxS) {
+function publicRow(row, view, rank, maxes) {
   const base = {
     rank,
     name: publicHandle(row.name) || 'Player',
-    entendre: typeof row.entendre === 'number' ? row.entendre : null,
-    staircase: typeof row.staircase === 'number' ? row.staircase : null,
   };
-  if (view === 'entendre' || view === 'staircase') {
+  GAMES.forEach((g) => {
+    base[g] = typeof row[g] === 'number' ? row[g] : null;
+  });
+  if (GAMES.includes(view)) {
     return { ...base, score: row[view] };
   }
   return {
     ...base,
-    overall: roundOverall(overallScore(row, maxE, maxS)),
+    overall: roundOverall(overallScore(row, maxes)),
     total: typeof row.total === 'number' ? row.total : 0,
   };
 }
@@ -157,18 +199,17 @@ function publicRow(row, view, rank, maxE, maxS) {
 // Full ranking for a view (keeps uid for the sticky “you” lookup).
 function rankAll(docs, view) {
   const v = normalizeView(view);
-  if (v === 'entendre' || v === 'staircase') {
+  if (GAMES.includes(v)) {
     const field = v;
     return docs.filter((d) => typeof d[field] === 'number')
       .slice()
       .sort(compareGame(field))
       .map((row, i) => ({ ...publicRow(row, v, i + 1), uid: row.uid || null }));
   }
-  const maxE = dayMax(docs, 'entendre');
-  const maxS = dayMax(docs, 'staircase');
+  const maxes = dayMaxes(docs);
   return docs.slice()
-    .sort((a, b) => compareOverall(a, b, maxE, maxS))
-    .map((row, i) => ({ ...publicRow(row, 'overall', i + 1, maxE, maxS), uid: row.uid || null }));
+    .sort((a, b) => compareOverall(a, b, maxes))
+    .map((row, i) => ({ ...publicRow(row, 'overall', i + 1, maxes), uid: row.uid || null }));
 }
 
 function stripUid(row) {
@@ -202,16 +243,22 @@ module.exports = {
   leaderboardPlayersPath,
   leaderboardEntryPath,
   profilePath,
+  gameScorePath,
+  otherGames,
+  otherGameScorePaths,
   otherGame,
   otherGameScorePath,
   publicHandle,
   randomHandle,
   scoreOf,
   resolveName,
+  emptyScores,
   buildEntry,
   dayMax,
+  dayMaxes,
   normScore,
   overallScore,
+  gamesPlayed,
   compareOverall,
   compareGame,
   normalizeLimit,

@@ -4,10 +4,8 @@
 const { validateScore } = require('./validateScore');
 const { statsPathFor, endlessStatsPathFor } = require('./statsService');
 const {
-  leaderboardEntryPath, otherGameScorePath, profilePath, buildEntry, publicHandle,
+  GAMES, leaderboardEntryPath, otherGameScorePaths, profilePath, buildEntry, publicHandle,
 } = require('./leaderboardService');
-
-const GAMES = ['entendre', 'staircase'];
 
 function paths(gameId, value) {
   const base = `scores/${gameId}`;
@@ -53,15 +51,15 @@ async function submitScore(store, body, now) {
     const handle = publicHandle(body.display_name);
     leaderboard = {
       entryPath: leaderboardEntryPath(value.date, value.uid),
-      otherScorePath: otherGameScorePath(gameId, value.uid, value.date),
+      otherScorePaths: otherGameScorePaths(gameId, value.uid, value.date),
       profilePath: profilePath(value.uid),
-      build(previous, otherScore, profile) {
+      build(previous, otherScores, profile) {
         return buildEntry({
           uid: value.uid,
           name: handle,
           gameId,
           score: value.score,
-          otherScore,
+          otherScores,
           previous,
           profile,
           now,

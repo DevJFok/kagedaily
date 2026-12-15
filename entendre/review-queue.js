@@ -122,7 +122,7 @@
   // (00001 for daily, the 5-digit code for a private room, blank otherwise).
   // Daily mode uses a Firebase uid (Google or anonymous) so the homepage leaderboard can include the score.
   // request_id is made once per call; if this post is ever retried, the same id must be reused so duplicates are skipped.
-  // gameId defaults to entendre. Pass 'staircase' for Staircase daily scores.
+  // gameId defaults to entendre. Pass staircase|gallery|which-first|word-chain for other homepage games.
   root.postScore = function (date, a, b, score, mode, room, gameId) {
     var target = CONFIG.scoreEndpoint || CONFIG.endpoint;
     if (!target || !root.fetch) return;
@@ -167,7 +167,7 @@
 
   // Reads the stats for the results curve. Resolves with {n, mean, sd, beat}, or null if the read fails.
   // mode 'endless' reads the all-time endless curve for the pair; anything else reads today's daily curve.
-  // gameId defaults to entendre. Pass 'staircase' for the Staircase daily curve.
+  // gameId defaults to entendre. Pass another homepage game id for that game’s daily curve.
   root.scoreStats = function (date, a, b, score, mode, gameId) {
     if (!CONFIG.statsEnabled || !(CONFIG.statsEndpoint || CONFIG.endpoint) || !root.fetch) return Promise.resolve(null);
     if (mode === 'endless' && !CONFIG.statsEndpoint) return Promise.resolve(null); // the old sheet endpoint has no endless stats

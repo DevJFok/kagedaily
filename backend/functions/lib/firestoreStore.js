@@ -22,13 +22,20 @@ function createFirestoreStore() {
 
         let lbRef = null;
         let lbSnap = null;
-        let otherSnap = null;
+        let otherSnaps = [];
         let profileRef = null;
         let profileSnap = null;
         if (leaderboard) {
           lbRef = firestore.doc(leaderboard.entryPath);
           lbSnap = await tx.get(lbRef);
-          otherSnap = await tx.get(firestore.doc(leaderboard.otherScorePath));
+          const paths = Array.isArray(leaderboard.otherScorePaths) ? leaderboard.otherScorePaths : [];
+          for (let i = 0; i < paths.length; i++) {
+            const item = paths[i];
+            otherSnaps.push({
+              gameId: item.gameId,
+              snap: await tx.get(firestore.doc(item.path)),
+            });
+          }
           if (leaderboard.profilePath) {
             profileRef = firestore.doc(leaderboard.profilePath);
             profileSnap = await tx.get(profileRef);
@@ -39,9 +46,13 @@ function createFirestoreStore() {
         tx.set(firestore.doc(dailyPath || scorePath), scoreDoc);
         if (statsRef) tx.set(statsRef, applyScore(statsSnap.exists ? statsSnap.data() : null, score));
         if (lbRef) {
+          const otherScores = {};
+          otherSnaps.forEach((o) => {
+            otherScores[o.gameId] = scoreOf(o.snap.exists ? o.snap.data() : null);
+          });
           const entry = leaderboard.build(
             lbSnap.exists ? lbSnap.data() : null,
-            scoreOf(otherSnap.exists ? otherSnap.data() : null),
+            otherScores,
             profileSnap && profileSnap.exists ? profileSnap.data() : null,
           );
           tx.set(lbRef, entry);

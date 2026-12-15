@@ -14,9 +14,17 @@ function createMemoryStore() {
       if (statsPath) docs.set(statsPath, applyScore(docs.get(statsPath), score));
       if (leaderboard) {
         const previous = docs.get(leaderboard.entryPath) || null;
-        const other = docs.get(leaderboard.otherScorePath) || null;
         const profile = leaderboard.profilePath ? (docs.get(leaderboard.profilePath) || null) : null;
-        const entry = leaderboard.build(previous, scoreOf(other), profile);
+        const paths = Array.isArray(leaderboard.otherScorePaths) ? leaderboard.otherScorePaths : [];
+        const otherScores = {};
+        paths.forEach((item) => {
+          otherScores[item.gameId] = scoreOf(docs.get(item.path) || null);
+        });
+        let arg = otherScores;
+        if (!paths.length && leaderboard.otherScorePath) {
+          arg = scoreOf(docs.get(leaderboard.otherScorePath) || null);
+        }
+        const entry = leaderboard.build(previous, arg, profile);
         docs.set(leaderboard.entryPath, entry);
         if (leaderboard.profilePath && leaderboard.profileDoc) {
           docs.set(leaderboard.profilePath, { ...(profile || {}), ...leaderboard.profileDoc(entry) });
