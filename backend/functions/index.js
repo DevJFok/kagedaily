@@ -5,6 +5,7 @@ const { submitScore } = require('./lib/scoreService');
 const { createFirestoreStore } = require('./lib/firestoreStore');
 const { withinLimit } = require('./lib/rateLimit');
 const { createRateLimitStore } = require('./lib/rateLimitStore');
+const { maxInstancesFor } = require('./lib/instanceLimits');
 const {
   leaderboardPlayersPath, leaderboardEntryPath, profilePath,
   formatBoard, normalizeLimit, normalizeView, publicHandle,
@@ -70,7 +71,7 @@ async function verifiedUser(req) {
   }
 }
 
-exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: 10 }, async (req, res) => {
+exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(10) }, async (req, res) => {
   cors(req, res);
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
@@ -99,7 +100,7 @@ exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: 10
 // Served at /api/my-scores. Reads scores/{game}/{uid}/{date}, written by the score API. Never cached.
 // ?game=staircase reads Staircase; anything else (or omitted) reads Entendre.
 // The documents are read unsorted and sorted here, so Firestore needs no extra index. One player has few documents.
-exports.myScores = onRequest({ region: 'us-central1', cors: false, maxInstances: 10 }, async (req, res) => {
+exports.myScores = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(10) }, async (req, res) => {
   cors(req, res);
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
@@ -162,7 +163,7 @@ function createPopularityStore() {
   };
 }
 
-exports.submitWord = onRequest({ region: 'us-central1', cors: false, maxInstances: 10 }, async (req, res) => {
+exports.submitWord = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(10) }, async (req, res) => {
   cors(req, res);
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
@@ -189,7 +190,7 @@ exports.submitWord = onRequest({ region: 'us-central1', cors: false, maxInstance
 
 // Runs when a reviewer sets a review to approve or reject. Writes words and bans, or returns the review.
 // maxInstances is set so it does not reserve Google's default of 100 copies, which pushes deploys over the CPU quota.
-exports.onReviewDecided = onDocumentUpdated({ document: 'kagedaily_reviews/{reviewId}', region: 'us-central1', maxInstances: 3 }, async (event) => {
+exports.onReviewDecided = onDocumentUpdated({ document: 'kagedaily_reviews/{reviewId}', region: 'us-central1', maxInstances: maxInstancesFor(3) }, async (event) => {
   const after = event.data && event.data.after && event.data.after.data();
   if (!after) return;
   const status = String(after.status || '').toLowerCase();
@@ -199,7 +200,7 @@ exports.onReviewDecided = onDocumentUpdated({ document: 'kagedaily_reviews/{revi
 
 // Word list for the game. Served through Hosting at /api/words, so browsers get one cached response
 // instead of reading every word from Firestore. Cache lifetime is one hour: approvals show up within that.
-exports.words = onRequest({ region: 'us-central1', cors: false, maxInstances: 3 }, async (req, res) => {
+exports.words = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(3) }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   try {
     const db = admin.firestore();
@@ -217,7 +218,7 @@ exports.words = onRequest({ region: 'us-central1', cors: false, maxInstances: 3 
 
 // Gallery shared image library metadata. Served at /api/gallery-images.
 // Binaries live in Storage (gallery/images/{variance}.jpg); this returns metadata + public URLs.
-exports.galleryImages = onRequest({ region: 'us-central1', cors: false, maxInstances: 3 }, async (req, res) => {
+exports.galleryImages = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(3) }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   try {
     const snap = await admin.firestore().collection('gallery_images').get();
@@ -234,7 +235,7 @@ exports.galleryImages = onRequest({ region: 'us-central1', cors: false, maxInsta
 
 // Daily category pairs by date. Served at /api/archive through Hosting, cached for five minutes.
 // ?game=staircase returns Staircase's single-category schedule (kagedaily_staircase_archive).
-exports.archive = onRequest({ region: 'us-central1', cors: false, maxInstances: 3 }, async (req, res) => {
+exports.archive = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(3) }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   try {
     const game = String(req.query.game || 'entendre').trim().toLowerCase();
@@ -261,7 +262,7 @@ exports.archive = onRequest({ region: 'us-central1', cors: false, maxInstances: 
 
 // Staircase: record an accepted word toward that day's category popularity counters.
 // One increment per device+word+day+category. Served at /api/staircase-word.
-exports.staircaseWord = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+exports.staircaseWord = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(5) }, async (req, res) => {
   cors(req, res);
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
@@ -289,7 +290,7 @@ exports.staircaseWord = onRequest({ region: 'us-central1', cors: false, maxInsta
 });
 
 // Staircase: word counts for a day+category. Used at finish for relative scoring. /api/staircase-popularity
-exports.staircasePopularity = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+exports.staircasePopularity = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(5) }, async (req, res) => {
   cors(req, res);
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
@@ -313,7 +314,7 @@ exports.staircasePopularity = onRequest({ region: 'us-central1', cors: false, ma
 // Cross-game daily board for the homepage. Served at /api/leaderboard.
 // Defaults to today's New York game day. ?view=overall|entendre|staircase.
 // Optional Bearer token: response includes `me` (that player's full-board rank for the sticky row).
-exports.leaderboard = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+exports.leaderboard = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(5) }, async (req, res) => {
   cors(req, res);
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
@@ -348,7 +349,7 @@ exports.leaderboard = onRequest({ region: 'us-central1', cors: false, maxInstanc
 
 // Chosen leaderboard handle for the signed-in (or anonymous) player. Served at /api/profile.
 // GET returns { ok, handle }. POST { handle } saves it and renames today's board row when present.
-exports.profile = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+exports.profile = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(5) }, async (req, res) => {
   cors(req, res);
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'GET' && req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
@@ -386,7 +387,7 @@ exports.profile = onRequest({ region: 'us-central1', cors: false, maxInstances: 
 
 // Results-curve numbers, from scores already stored. Served at /api/stats. Never cached.
 // mode=endless reads the all-time endless curve for the pair (no date needed); otherwise the daily curve for the date.
-exports.stats = onRequest({ region: 'us-central1', cors: false, maxInstances: 5 }, async (req, res) => {
+exports.stats = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(5) }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   const endless = req.query.mode === 'endless';
   const date = String(req.query.date || '');
@@ -425,7 +426,7 @@ function millis(ts) {
   return ts && typeof ts.toMillis === 'function' ? ts.toMillis() : null;
 }
 
-exports.adminReviews = onRequest({ region: 'us-central1', cors: false, maxInstances: 2 }, async (req, res) => {
+exports.adminReviews = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(2) }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   if (!(await adminUid(req))) return res.status(403).json({ ok: false, error: 'admin only' });
   const game = String(req.query.game || 'entendre').trim().toLowerCase();
@@ -452,7 +453,7 @@ exports.adminReviews = onRequest({ region: 'us-central1', cors: false, maxInstan
 // Approve, reject, or undo one review. Applied inline so the admin UI gets a real result immediately
 // (avoids the old pattern where approve looked saved, then bounced back to pending ~1 min later when
 // onReviewDecided found a bad/empty category). The trigger remains as a backup and is idempotent.
-exports.adminDecide = onRequest({ region: 'us-central1', cors: false, maxInstances: 2 }, async (req, res) => {
+exports.adminDecide = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(2) }, async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
   const uid = await adminUid(req);
   if (!uid) return res.status(403).json({ ok: false, error: 'admin only' });
@@ -495,7 +496,7 @@ exports.adminDecide = onRequest({ region: 'us-central1', cors: false, maxInstanc
 });
 
 // Banned-word list for authorized reviewers (same admin claim as the rest of /admin/).
-exports.adminBanned = onRequest({ region: 'us-central1', cors: false, maxInstances: 2 }, async (req, res) => {
+exports.adminBanned = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(2) }, async (req, res) => {
   const uid = await adminUid(req);
   if (!uid) return res.status(403).json({ ok: false, error: 'admin only' });
   const db = admin.firestore();
@@ -551,7 +552,7 @@ function gameOf(req, body) {
   return fromQuery || fromBody || 'entendre';
 }
 
-exports.adminArchive = onRequest({ region: 'us-central1', cors: false, maxInstances: 2 }, async (req, res) => {
+exports.adminArchive = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(2) }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   if (!(await adminUid(req))) return res.status(403).json({ ok: false, error: 'admin only' });
   try {
@@ -593,7 +594,7 @@ exports.adminArchive = onRequest({ region: 'us-central1', cors: false, maxInstan
   }
 });
 
-exports.adminArchiveSet = onRequest({ region: 'us-central1', cors: false, maxInstances: 2 }, async (req, res) => {
+exports.adminArchiveSet = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(2) }, async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
   const uid = await adminUid(req);
   if (!uid) return res.status(403).json({ ok: false, error: 'admin only' });
@@ -636,7 +637,7 @@ function categorySummaries(map) {
 }
 
 // Full word list for one playable category (shared DB). Also returns every category summary for the admin picker.
-exports.adminCategoryWords = onRequest({ region: 'us-central1', cors: false, maxInstances: 2 }, async (req, res) => {
+exports.adminCategoryWords = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(2) }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   if (!(await adminUid(req))) return res.status(403).json({ ok: false, error: 'admin only' });
   try {
@@ -657,7 +658,7 @@ exports.adminCategoryWords = onRequest({ region: 'us-central1', cors: false, max
 });
 
 // Entendre answer sheet for a category pair: both (AB), A-only, B-only.
-exports.adminEntendreAnswers = onRequest({ region: 'us-central1', cors: false, maxInstances: 2 }, async (req, res) => {
+exports.adminEntendreAnswers = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(2) }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   if (!(await adminUid(req))) return res.status(403).json({ ok: false, error: 'admin only' });
   try {
@@ -678,7 +679,7 @@ exports.adminEntendreAnswers = onRequest({ region: 'us-central1', cors: false, m
 });
 
 // Manual add/merge a custom word into the shared word DB (used by Entendre and Staircase).
-exports.adminWord = onRequest({ region: 'us-central1', cors: false, maxInstances: 2 }, async (req, res) => {
+exports.adminWord = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(2) }, async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
   const uid = await adminUid(req);
   if (!uid) return res.status(403).json({ ok: false, error: 'admin only' });
