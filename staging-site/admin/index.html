@@ -44,6 +44,48 @@
   .filter { max-width: 280px; margin: 0 0 8px; }
   .ban-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 12px; }
   .ban-row input { width: auto; min-width: 180px; flex: 1; }
+  .cat-meta { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 10px 12px; margin: 0 0 12px; }
+  .cat-meta[hidden] { display: none !important; }
+  .cat-meta dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; }
+  .cat-meta dt { color: #555; font-size: 13px; }
+  .cat-meta dd { margin: 0; }
+  .cat-children { margin: 8px 0 0; padding-left: 18px; }
+  .cat-children li { margin: 2px 0; }
+  .cat-children button.linkish {
+    background: none; border: none; padding: 0; margin: 0; color: #0b57d0;
+    cursor: pointer; font: inherit; text-decoration: underline;
+  }
+  .tools-row select#catListSelect { width: min(100%, 420px); max-width: 100%; }
+  .word-editor { list-style: none; margin: 0; padding: 0; }
+  .word-editor > li {
+    border-top: 1px solid #eee; padding: 10px 0;
+  }
+  .word-editor > li:first-child { border-top: none; }
+  .word-editor .word-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; margin: 0 0 6px; }
+  .word-editor .word-name { font-weight: 600; font-size: 15px; }
+  .word-editor .cats { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+  .word-editor .chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: #f3f3f3; border: 1px solid #ddd; border-radius: 4px;
+    padding: 2px 6px; font-size: 13px;
+  }
+  .word-editor .chip.current { border-color: #222; background: #fff8e1; }
+  .word-editor .chip button {
+    margin: 0; padding: 0 4px; border: none; background: transparent;
+    cursor: pointer; color: #b00020; font-size: 14px; line-height: 1;
+  }
+  .word-editor .edit-row {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-top: 6px;
+  }
+  .word-editor .edit-row label {
+    display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: #555; min-width: 120px;
+  }
+  .word-editor .edit-row input, .word-editor .edit-row select { width: auto; min-width: 120px; }
+  .secondary-block {
+    margin-top: 36px; padding-top: 12px; border-top: 1px dashed #ccc; color: #555;
+  }
+  .secondary-block h2 { font-size: 16px; color: #555; margin-top: 0; }
+  .secondary-block summary { cursor: pointer; font-weight: 600; }
 </style>
 </head>
 <body data-site-chrome-auth="off">
@@ -102,44 +144,34 @@
   <p class="note">Categories and words feed both Entendre and Staircase. Changes show up in play after the word-list cache refreshes (up to about an hour).</p>
   <div class="msg" id="wordsMsg"></div>
 
-  <h2>Category word list</h2>
-  <p class="note">Pick any playable category to see every approved word in it.</p>
+  <h2>Browse category</h2>
+  <p class="note">Pick a category to see its level and the categories inside it, then list every approved word with edit controls.</p>
   <div class="tools-row">
-    <label>Category
-      <select id="catListSelect"></select>
+    <label>Filter categories
+      <input id="catListFilterCats" type="search" placeholder="Type to narrow the list…" autocomplete="off">
     </label>
-    <button id="catListLoad" type="button">Show words</button>
+    <label>Category
+      <select id="catListSelect" size="1"></select>
+    </label>
+    <button id="catListLoad" type="button">Show words contained</button>
+  </div>
+  <div class="cat-meta" id="catMeta" hidden>
+    <dl>
+      <dt>Selected</dt><dd id="catMetaName">—</dd>
+      <dt>Level</dt><dd id="catMetaLevel">—</dd>
+      <dt>Parent</dt><dd id="catMetaParent">—</dd>
+      <dt>Path</dt><dd id="catMetaPath">—</dd>
+      <dt>Words</dt><dd id="catMetaWords">—</dd>
+    </dl>
+    <div id="catMetaChildrenWrap" hidden>
+      <p class="note" style="margin-top:10px">Categories within this one:</p>
+      <ul class="cat-children" id="catMetaChildren"></ul>
+    </div>
   </div>
   <input class="filter" id="catListFilter" type="search" placeholder="Filter words…" hidden>
   <div class="word-list" id="catListBox" hidden>
     <h3 id="catListTitle"></h3>
-    <ul id="catListWords"></ul>
-  </div>
-
-  <h2>Entendre answers sheet</h2>
-  <p class="note">Select two categories to see the three answer lists for that combo: both (double entendre), A only, and B only.</p>
-  <div class="tools-row">
-    <label>Category A
-      <select id="ansSelectA"></select>
-    </label>
-    <label>Category B
-      <select id="ansSelectB"></select>
-    </label>
-    <button id="ansLoad" type="button">Show answers</button>
-  </div>
-  <div class="word-lists" id="ansLists" hidden>
-    <div class="word-list">
-      <h3>Both <span class="count" id="ansBothCount"></span></h3>
-      <ul id="ansBoth"></ul>
-    </div>
-    <div class="word-list">
-      <h3>A only <span class="count" id="ansACount"></span></h3>
-      <ul id="ansAOnly"></ul>
-    </div>
-    <div class="word-list">
-      <h3>B only <span class="count" id="ansBCount"></span></h3>
-      <ul id="ansBOnly"></ul>
-    </div>
+    <ul class="word-editor" id="catListWords"></ul>
   </div>
 
   <h2>Add custom word</h2>
@@ -159,6 +191,34 @@
     </label>
   </div>
   <button id="addSubmit" type="button">Add / merge word</button>
+
+  <details class="secondary-block" id="entendreSheetBlock">
+    <summary>Entendre answers sheet (optional)</summary>
+    <p class="note">Not required for browsing or editing the word DB. Select two categories to see both / A-only / B-only lists for a combo.</p>
+    <div class="tools-row">
+      <label>Category A
+        <select id="ansSelectA"></select>
+      </label>
+      <label>Category B
+        <select id="ansSelectB"></select>
+      </label>
+      <button id="ansLoad" type="button">Show answers</button>
+    </div>
+    <div class="word-lists" id="ansLists" hidden>
+      <div class="word-list">
+        <h3>Both <span class="count" id="ansBothCount"></span></h3>
+        <ul id="ansBoth"></ul>
+      </div>
+      <div class="word-list">
+        <h3>A only <span class="count" id="ansACount"></span></h3>
+        <ul id="ansAOnly"></ul>
+      </div>
+      <div class="word-list">
+        <h3>B only <span class="count" id="ansBCount"></span></h3>
+        <ul id="ansBOnly"></ul>
+      </div>
+    </div>
+  </details>
 </section>
 
 <section id="entendreAdmin" hidden>
@@ -320,7 +380,9 @@
   var $ = function (id) { return document.getElementById(id); };
   var DAYS_AHEAD = 45;
   var view = 'picker'; // picker | entendre | staircase | gallery | which-first | word-chain | words
-  var wordCategories = []; // [{ name, words }]
+  var wordCategories = []; // [{ name, words, level, parent, path, children }]
+  var wordEntries = []; // rich rows for the open category
+  var openCategory = '';
   var galleryPacks = []; // [{ id, theme, subjects }]
   var whichFirstPacks = []; // [{ id, theme, pairs }]
   var ADMIN_VIEWS = ['picker', 'entendre', 'staircase', 'gallery', 'which-first', 'word-chain', 'words'];
@@ -360,19 +422,42 @@
     $('wordsAdmin').hidden = next !== 'words';
   }
 
-  function fillCategorySelect(select, categories, value) {
-    select.textContent = '';
+  function clearSelect(select) {
+    while (select.firstChild) select.removeChild(select.firstChild);
+  }
+
+  function fillCategorySelect(select, categories, value, filterText) {
+    clearSelect(select);
     var blank = document.createElement('option');
     blank.value = '';
     blank.textContent = '(choose)';
     select.appendChild(blank);
-    categories.forEach(function (c) {
+    var q = (filterText || '').trim().toLowerCase();
+    var selectedStillPresent = false;
+    (categories || []).forEach(function (c) {
+      if (!c || !c.name) return;
+      if (q && String(c.name).indexOf(q) < 0) return;
       var o = document.createElement('option');
       o.value = c.name;
-      o.textContent = c.name + ' (' + c.words + ')';
-      if (c.name === value) o.selected = true;
+      var levelBit = c.level != null ? ('L' + c.level + ' · ') : '';
+      o.textContent = levelBit + c.name + ' (' + (c.words || 0) + ')';
+      if (c.name === value) {
+        o.selected = true;
+        selectedStillPresent = true;
+      }
       select.appendChild(o);
     });
+    // Keep the current value visible even when the filter would hide it.
+    if (value && !selectedStillPresent) {
+      var keep = (categories || []).find(function (c) { return c && c.name === value; });
+      if (keep) {
+        var oKeep = document.createElement('option');
+        oKeep.value = keep.name;
+        oKeep.textContent = (keep.level != null ? ('L' + keep.level + ' · ') : '') + keep.name + ' (' + (keep.words || 0) + ')';
+        oKeep.selected = true;
+        select.appendChild(oKeep);
+      }
+    }
   }
 
   function renderWordUl(ul, words, filter) {
@@ -386,16 +471,222 @@
     });
   }
 
+  function categoryByName(name) {
+    return (wordCategories || []).find(function (c) { return c && c.name === name; }) || null;
+  }
+
+  function showCategoryMeta(name, detail) {
+    var node = detail || categoryByName(name);
+    var wrap = $('catMeta');
+    if (!name) {
+      wrap.hidden = true;
+      return;
+    }
+    wrap.hidden = false;
+    $('catMetaName').textContent = name;
+    $('catMetaLevel').textContent = node && node.level != null ? String(node.level) : '— (tag / not in tree)';
+    $('catMetaParent').textContent = node && node.parent ? node.parent : '—';
+    var path = node && Array.isArray(node.path) ? node.path.filter(Boolean) : [];
+    $('catMetaPath').textContent = path.length ? path.join(' → ') : '—';
+    $('catMetaWords').textContent = node && node.words != null ? String(node.words) : '—';
+    var kids = (node && node.children) || [];
+    var kidsWrap = $('catMetaChildrenWrap');
+    var kidsUl = $('catMetaChildren');
+    kidsUl.textContent = '';
+    if (!kids.length) {
+      kidsWrap.hidden = true;
+      return;
+    }
+    kidsWrap.hidden = false;
+    kids.forEach(function (child) {
+      var li = document.createElement('li');
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'linkish';
+      btn.textContent = child.name + (child.words != null ? ' (' + child.words + ')' : '');
+      btn.onclick = function () {
+        $('catListFilterCats').value = '';
+        fillCategorySelect($('catListSelect'), wordCategories, child.name, '');
+        showCategoryMeta(child.name);
+        sayWords('Selected “' + child.name + '”. Click “Show words contained” to list them.');
+      };
+      li.appendChild(btn);
+      if (child.level != null) {
+        var tip = document.createElement('span');
+        tip.textContent = ' · level ' + child.level;
+        tip.style.color = '#777';
+        tip.style.fontSize = '12px';
+        li.appendChild(tip);
+      }
+      kidsUl.appendChild(li);
+    });
+  }
+
+  function onCategoryPicked() {
+    var category = $('catListSelect').value;
+    openCategory = category || '';
+    $('catListBox').hidden = true;
+    $('catListFilter').hidden = true;
+    wordEntries = [];
+    showCategoryMeta(category);
+    if (category) sayWords('Selected “' + category + '”. Click “Show words contained” to list them.');
+  }
+
+  function categoryOptionsForAdd(currentCats) {
+    var have = {};
+    (currentCats || []).forEach(function (c) { have[c] = true; });
+    return (wordCategories || []).filter(function (c) { return c && c.name && !have[c.name]; });
+  }
+
+  function saveWordEdit(word, body, li) {
+    sayWords('Saving “' + word + '”…');
+    var payload = Object.assign({ action: 'edit', word: word }, body || {});
+    return api('/api/admin/word', { method: 'POST', body: JSON.stringify(payload) })
+      .then(function (j) {
+        sayWords('Updated “' + j.word + '” → ' + (j.categories || []).join(', ')
+          + (j.plural ? ' (plural: ' + j.plural + ')' : '')
+          + (j.singular ? ' (singular: ' + j.singular + ')' : '')
+          + '.');
+        return loadCategoryWords(openCategory || $('catListSelect').value);
+      })
+      .catch(function (e) {
+        sayWords('Could not update “' + word + '”: ' + e.message);
+        if (li) {
+          var btns = li.querySelectorAll('button');
+          btns.forEach(function (b) { b.disabled = false; });
+        }
+      });
+  }
+
+  function renderWordEditor(ul, entries, filter, currentCategory) {
+    ul.textContent = '';
+    var q = (filter || '').trim().toLowerCase();
+    (entries || []).forEach(function (entry) {
+      if (!entry || !entry.word) return;
+      if (q && entry.word.indexOf(q) < 0 && !(entry.categories || []).some(function (c) { return c.indexOf(q) >= 0; })) return;
+
+      var li = document.createElement('li');
+      li.dataset.word = entry.word;
+
+      var head = document.createElement('div');
+      head.className = 'word-head';
+      var name = document.createElement('span');
+      name.className = 'word-name';
+      name.textContent = entry.word;
+      head.appendChild(name);
+      if (entry.type && entry.type !== 'dictionary') {
+        var typ = document.createElement('span');
+        typ.className = 'note';
+        typ.textContent = entry.type;
+        head.appendChild(typ);
+      }
+      li.appendChild(head);
+
+      var cats = document.createElement('div');
+      cats.className = 'cats';
+      (entry.categories || []).forEach(function (cat) {
+        var chip = document.createElement('span');
+        chip.className = 'chip' + (cat === currentCategory ? ' current' : '');
+        chip.appendChild(document.createTextNode(cat));
+        var rm = document.createElement('button');
+        rm.type = 'button';
+        rm.title = 'Remove from ' + cat;
+        rm.setAttribute('aria-label', 'Remove from ' + cat);
+        rm.textContent = '×';
+        rm.onclick = function () {
+          rm.disabled = true;
+          saveWordEdit(entry.word, { removeCategories: [cat] }, li);
+        };
+        chip.appendChild(rm);
+        cats.appendChild(chip);
+      });
+      li.appendChild(cats);
+
+      var edit = document.createElement('div');
+      edit.className = 'edit-row';
+
+      var addLabel = document.createElement('label');
+      addLabel.textContent = 'Add to category';
+      var addSelect = document.createElement('select');
+      var blank = document.createElement('option');
+      blank.value = '';
+      blank.textContent = '(choose)';
+      addSelect.appendChild(blank);
+      categoryOptionsForAdd(entry.categories).forEach(function (c) {
+        var o = document.createElement('option');
+        o.value = c.name;
+        o.textContent = (c.level != null ? ('L' + c.level + ' · ') : '') + c.name;
+        addSelect.appendChild(o);
+      });
+      addLabel.appendChild(addSelect);
+      edit.appendChild(addLabel);
+
+      var addBtn = document.createElement('button');
+      addBtn.type = 'button';
+      addBtn.textContent = 'Add category';
+      addBtn.onclick = function () {
+        var cat = addSelect.value;
+        if (!cat) { sayWords('Pick a category to add.'); return; }
+        addBtn.disabled = true;
+        saveWordEdit(entry.word, { addCategories: [cat] }, li);
+      };
+      edit.appendChild(addBtn);
+
+      var pluralLabel = document.createElement('label');
+      pluralLabel.textContent = 'Plural';
+      var pluralInput = document.createElement('input');
+      pluralInput.type = 'text';
+      pluralInput.autocomplete = 'off';
+      pluralInput.spellcheck = false;
+      pluralInput.value = entry.plural || '';
+      pluralLabel.appendChild(pluralInput);
+      edit.appendChild(pluralLabel);
+
+      var singularLabel = document.createElement('label');
+      singularLabel.textContent = 'Singular';
+      var singularInput = document.createElement('input');
+      singularInput.type = 'text';
+      singularInput.autocomplete = 'off';
+      singularInput.spellcheck = false;
+      singularInput.value = entry.singular || '';
+      singularLabel.appendChild(singularInput);
+      edit.appendChild(singularLabel);
+
+      var formsBtn = document.createElement('button');
+      formsBtn.type = 'button';
+      formsBtn.textContent = 'Save forms';
+      formsBtn.onclick = function () {
+        formsBtn.disabled = true;
+        saveWordEdit(entry.word, {
+          plural: pluralInput.value,
+          singular: singularInput.value,
+        }, li);
+      };
+      edit.appendChild(formsBtn);
+
+      li.appendChild(edit);
+      ul.appendChild(li);
+    });
+  }
+
   // ----- Shared Word DB tools -----
+
+  function refreshCategorySelects(selected) {
+    var filter = $('catListFilterCats') ? $('catListFilterCats').value : '';
+    fillCategorySelect($('catListSelect'), wordCategories, selected || $('catListSelect').value, filter);
+    fillCategorySelect($('ansSelectA'), wordCategories, $('ansSelectA').value);
+    fillCategorySelect($('ansSelectB'), wordCategories, $('ansSelectB').value);
+  }
 
   function loadWordCategories() {
     sayWords('Loading categories…');
     return api('/api/admin/category-words').then(function (j) {
       wordCategories = j.categories || [];
-      fillCategorySelect($('catListSelect'), wordCategories);
-      fillCategorySelect($('ansSelectA'), wordCategories);
-      fillCategorySelect($('ansSelectB'), wordCategories);
-      sayWords(wordCategories.length + ' playable categories.');
+      refreshCategorySelects($('catListSelect').value);
+      var selected = $('catListSelect').value;
+      if (selected) showCategoryMeta(selected);
+      else $('catMeta').hidden = true;
+      sayWords(wordCategories.length + ' categories loaded. Pick one to see its level and children.');
       return wordCategories;
     }).catch(function (e) {
       sayWords(e.message === 'admin only'
@@ -405,23 +696,34 @@
     });
   }
 
-  function loadCategoryWords() {
-    var category = $('catListSelect').value;
-    if (!category) { sayWords('Pick a category.'); return; }
-    sayWords('Loading “' + category + '”…');
-    api('/api/admin/category-words?category=' + encodeURIComponent(category)).then(function (j) {
+  function loadCategoryWords(forcedCategory) {
+    var category = forcedCategory || $('catListSelect').value;
+    if (!category) { sayWords('Pick a category.'); return Promise.resolve(); }
+    openCategory = category;
+    sayWords('Loading words in “' + category + '”…');
+    return api('/api/admin/category-words?category=' + encodeURIComponent(category)).then(function (j) {
       if (j.categories) {
         wordCategories = j.categories;
-        fillCategorySelect($('catListSelect'), wordCategories, category);
-        fillCategorySelect($('ansSelectA'), wordCategories, $('ansSelectA').value);
-        fillCategorySelect($('ansSelectB'), wordCategories, $('ansSelectB').value);
+        refreshCategorySelects(category);
+      } else {
+        fillCategorySelect($('catListSelect'), wordCategories, category, $('catListFilterCats').value);
       }
-      $('catListTitle').textContent = j.category + ' (' + j.count + ')';
+      showCategoryMeta(category, {
+        name: j.category,
+        level: j.level,
+        parent: j.parent,
+        path: j.path,
+        words: j.count,
+        children: j.children || [],
+      });
+      wordEntries = j.entries || (j.words || []).map(function (w) {
+        return { word: w, categories: [j.category], plural: '', singular: '', type: 'dictionary' };
+      });
+      $('catListTitle').textContent = j.category + ' (' + j.count + ' words)';
       $('catListBox').hidden = false;
       $('catListFilter').hidden = false;
       $('catListFilter').value = '';
-      $('catListWords').dataset.words = JSON.stringify(j.words || []);
-      renderWordUl($('catListWords'), j.words || [], '');
+      renderWordEditor($('catListWords'), wordEntries, '', j.category);
       sayWords(j.count + ' words in “' + j.category + '”.');
     }).catch(function (e) { sayWords('Could not load words: ' + e.message); });
   }
@@ -1058,6 +1360,8 @@
     showView('words');
     say('');
     loadWordCategories().then(function () {
+      var sheet = $('entendreSheetBlock');
+      if (sheet) sheet.open = true;
       fillCategorySelect($('ansSelectA'), wordCategories, a);
       fillCategorySelect($('ansSelectB'), wordCategories, b);
       loadEntendreAnswers();
@@ -1124,7 +1428,11 @@
   $('backWhichFirst').onclick = backToPicker;
   $('backWordChain').onclick = backToPicker;
   $('backWords').onclick = backToPicker;
-  $('catListLoad').onclick = loadCategoryWords;
+  $('catListLoad').onclick = function () { loadCategoryWords(); };
+  $('catListSelect').onchange = onCategoryPicked;
+  $('catListFilterCats').oninput = function () {
+    refreshCategorySelects($('catListSelect').value);
+  };
   $('ansLoad').onclick = loadEntendreAnswers;
   $('addSubmit').onclick = addCustomWord;
   $('banAdd').onclick = banWord;
@@ -1133,13 +1441,12 @@
     if (e.key === 'Enter') { e.preventDefault(); banWord(); }
   });
   $('catListFilter').oninput = function () {
-    var raw = $('catListWords').dataset.words || '[]';
-    var words = [];
-    try { words = JSON.parse(raw); } catch (e) { words = []; }
-    renderWordUl($('catListWords'), words, $('catListFilter').value);
+    renderWordEditor($('catListWords'), wordEntries, $('catListFilter').value, openCategory);
   };
-  // Live answer sheet when both categories are chosen.
+  // Live answer sheet when both categories are chosen (only if the optional block is open).
   function maybeAutoAnswers() {
+    var sheet = $('entendreSheetBlock');
+    if (sheet && !sheet.open) return;
     if ($('ansSelectA').value && $('ansSelectB').value) loadEntendreAnswers();
   }
   $('ansSelectA').onchange = maybeAutoAnswers;
