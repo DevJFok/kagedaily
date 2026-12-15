@@ -300,7 +300,14 @@
       if (root.WordChainRooms) root.WordChainRooms.finished(s.score, {});
     } else {
       markPlayed(s.score);
-      $('saveNote').textContent = 'Score kept on this device.';
+      try {
+        var letter = String((state.daily && state.daily.letter) || 'a').toLowerCase();
+        if (!/^[a-z]$/.test(letter)) letter = 'a';
+        if (root.postScore) {
+          root.postScore(state.daily.date, letter, 'word chain', s.score, 'daily', '00001', 'word-chain');
+        }
+      } catch (e) { /* never stops the results card */ }
+      $('saveNote').textContent = root.postScore ? 'Score saved.' : 'Score kept on this device.';
     }
     $('end').hidden = false;
   }

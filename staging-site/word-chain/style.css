@@ -110,21 +110,26 @@ body.keyboard-open .daily-letter {
   font-size: clamp(1.5rem, 7vw, 2rem);
 }
 body.keyboard-open .letter-block { margin: 0 0 6px; }
+body.keyboard-open .need-stats-row { margin: 0 0 4px; gap: 6px; }
+body.keyboard-open .need-letter { font-size: 1.15rem; min-width: 2.2rem; padding: 0 8px; }
+body.keyboard-open .stat { padding: 5px 3px; }
+body.keyboard-open .stat-num { font-size: 1rem; }
+body.keyboard-open .need-hint { margin: 0 0 6px; font-size: 0.72rem; }
 
-.need-row {
+.need-stats-row {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  margin: 0 0 10px;
+  align-items: stretch;
+  gap: 8px;
+  margin: 0 0 6px;
   flex: 0 0 auto;
 }
 .need-letter {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 2.4rem;
-  height: 2.4rem;
+  flex: 0 0 auto;
+  align-self: stretch;
+  min-width: 2.6rem;
   padding: 0 10px;
   border-radius: 10px;
   background: rgba(126, 200, 212, 0.16);
@@ -135,24 +140,29 @@ body.keyboard-open .letter-block { margin: 0 0 6px; }
   text-transform: uppercase;
 }
 .need-hint {
-  margin: 0;
+  margin: 0 0 10px;
   font-size: 0.78rem;
   color: var(--muted);
   text-align: center;
+  flex: 0 0 auto;
 }
 
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
-  margin: 0 0 10px;
-  flex: 0 0 auto;
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 .stat {
   text-align: center;
   padding: 8px 4px;
   border-radius: 10px;
   background: rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 .stat-num {
   display: block;

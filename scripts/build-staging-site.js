@@ -93,14 +93,18 @@ const staircaseAppCheckAdded = edit('staircase/index.html', (s) => {
     .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
 });
 const galleryAppCheckAdded = edit('gallery/index.html', (s) => {
+  const queueTag = '<script src="../entendre/review-queue.js"></script>';
   const accountTag = '<script src="../entendre/account.js"></script>';
-  if (!s.includes(accountTag)) throw new Error('staging build could not place App Check in gallery/index.html');
-  return s.replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>\n<script src="../entendre/appcheck.js"></script>');
+  if (!s.includes(queueTag) || !s.includes(accountTag)) throw new Error('staging build could not place App Check in gallery/index.html');
+  return s.replace(queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag)
+    .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
 });
 const whichFirstAppCheckAdded = edit('which-first/index.html', (s) => {
+  const queueTag = '<script src="../entendre/review-queue.js"></script>';
   const accountTag = '<script src="../entendre/account.js"></script>';
-  if (!s.includes(accountTag)) throw new Error('staging build could not place App Check in which-first/index.html');
-  return s.replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>\n<script src="../entendre/appcheck.js"></script>');
+  if (!s.includes(queueTag) || !s.includes(accountTag)) throw new Error('staging build could not place App Check in which-first/index.html');
+  return s.replace(queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag)
+    .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
 });
 const wordChainAppCheckAdded = edit('word-chain/index.html', (s) => {
   const queueTag = '<script src="../entendre/review-queue.js"></script>';

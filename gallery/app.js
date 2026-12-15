@@ -428,6 +428,24 @@
     say('Theme not quite — keep playing.');
   }
 
+  // Score API categories: lowercase words only (same rules as Entendre/Staircase).
+  function scoreCategory(raw, fallback) {
+    var s = String(raw || '').toLowerCase().replace(/[^a-z]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (/^[a-z]+( [a-z]+)*$/.test(s)) return s;
+    return fallback;
+  }
+
+  function postDailyScore(total) {
+    if (state.mode !== 'daily' || roomCode || !state.date) return;
+    try {
+      var theme = scoreCategory(state.pack && state.pack.theme && state.pack.theme.name, 'gallery');
+      if (root.postScore) root.postScore(state.date, theme, 'gallery', total, 'daily', '00001', 'gallery');
+    } catch (e) { /* never stops the results card */ }
+    if ($('saveNote')) {
+      $('saveNote').textContent = root.postScore ? 'Score saved.' : 'Score kept on this device.';
+    }
+  }
+
   function finishRun() {
     state.finished = true;
     for (var i = 0; i < SETS; i++) {
@@ -442,10 +460,12 @@
     if (state.mode === 'daily') {
       markPlayed(total);
       clearProgress();
-    } else {
-      var best = Number(localStorage.getItem(BEST_KEY) || 0);
-      if (total > best) localStorage.setItem(BEST_KEY, String(total));
+      showResults(total);
+      postDailyScore(total);
+      return;
     }
+    var best = Number(localStorage.getItem(BEST_KEY) || 0);
+    if (total > best) localStorage.setItem(BEST_KEY, String(total));
     showResults(total);
   }
 

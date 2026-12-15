@@ -7,7 +7,7 @@ const { withinLimit } = require('./lib/rateLimit');
 const { createRateLimitStore } = require('./lib/rateLimitStore');
 const { maxInstancesFor } = require('./lib/instanceLimits');
 const {
-  leaderboardPlayersPath, leaderboardEntryPath, profilePath,
+  GAMES, leaderboardPlayersPath, leaderboardEntryPath, profilePath,
   formatBoard, normalizeLimit, normalizeView, publicHandle,
 } = require('./lib/leaderboardService');
 
@@ -112,7 +112,7 @@ exports.myScores = onRequest({ region: 'us-central1', cors: false, maxInstances:
   const uid = await verifiedUid(req);
   if (!uid) return res.status(401).json({ ok: false, error: 'sign-in token required' });
   const gameId = String(req.query.game || 'entendre').trim().toLowerCase();
-  if (gameId !== 'entendre' && gameId !== 'staircase') return res.status(400).json({ ok: false, error: 'unknown game' });
+  if (!GAMES.includes(gameId)) return res.status(400).json({ ok: false, error: 'unknown game' });
   try {
     const snap = await admin.firestore().collection(`scores/${gameId}/${uid}`).get();
     const docs = snap.docs.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d.id))
@@ -337,7 +337,7 @@ exports.staircasePopularity = onRequest({ region: 'us-central1', cors: false, ma
 });
 
 // Cross-game daily board for the homepage. Served at /api/leaderboard.
-// Defaults to today's New York game day. ?view=overall|entendre|staircase.
+// Defaults to today's New York game day. ?view=overall|entendre|staircase|gallery|which-first|word-chain.
 // Optional Bearer token: response includes `me` (that player's full-board rank for the sticky row).
 exports.leaderboard = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(5) }, async (req, res) => {
   cors(req, res);
@@ -361,7 +361,7 @@ exports.leaderboard = onRequest({ region: 'us-central1', cors: false, maxInstanc
       date,
       period: 'daily',
       view,
-      games: ['entendre', 'staircase'],
+      games: GAMES.slice(),
       metric: view === 'overall' ? 'equal_weight_normalized' : view,
       entries: board.entries,
       me: board.me,
@@ -423,7 +423,7 @@ exports.stats = onRequest({ region: 'us-central1', cors: false, maxInstances: ma
     return res.status(400).json({ ok: false, error: 'bad stats request' });
   }
   const gameId = String(req.query.game || 'entendre').trim().toLowerCase();
-  if (gameId !== 'entendre' && gameId !== 'staircase') return res.status(400).json({ ok: false, error: 'unknown game' });
+  if (!GAMES.includes(gameId)) return res.status(400).json({ ok: false, error: 'unknown game' });
   try {
     const path = endless ? endlessStatsPathFor(gameId, a, b) : statsPathFor(gameId, date, a, b);
     const snap = await admin.firestore().doc(path).get();

@@ -1,13 +1,18 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
-  publicHandle, randomHandle, buildEntry, formatEntries, formatBoard, overallScore, dayMax,
-  normalizeLimit, normalizeView, leaderboardEntryPath, otherGameScorePath, profilePath,
+  GAMES, publicHandle, randomHandle, buildEntry, formatEntries, formatBoard, overallScore, dayMax,
+  dayMaxes, normalizeLimit, normalizeView, leaderboardEntryPath, otherGameScorePath, profilePath,
+  gameScorePath,
 } = require('../lib/leaderboardService');
 const { submitScore } = require('../lib/scoreService');
 const { createMemoryStore } = require('../lib/memoryStore');
 
 const now = new Date('2026-12-09T12:00:00Z');
+
+test('GAMES lists every homepage daily game', () => {
+  assert.deepEqual(GAMES, ['entendre', 'staircase', 'gallery', 'which-first', 'word-chain']);
+});
 
 test('publicHandle accepts chosen handles and rejects junk', () => {
   assert.equal(publicHandle('SwiftOtter12'), 'SwiftOtter12');
@@ -22,24 +27,43 @@ test('randomHandle returns a valid handle', () => {
   assert.ok(publicHandle(randomHandle()));
 });
 
-test('buildEntry merges the other game and keeps a chosen handle', () => {
+test('buildEntry merges other games and keeps a chosen handle', () => {
   const row = buildEntry({
-    uid: 'u1', name: 'SamLee', gameId: 'entendre', score: 4200, otherScore: 55, previous: null, now,
+    uid: 'u1', name: 'SamLee', gameId: 'entendre', score: 4200,
+    otherScores: { staircase: 55, gallery: 900, 'which-first': null, 'word-chain': 12 },
+    previous: null, now,
   });
   assert.equal(row.name, 'SamLee');
   assert.equal(row.entendre, 4200);
   assert.equal(row.staircase, 55);
-  assert.equal(row.total, 4255);
+  assert.equal(row.gallery, 900);
+  assert.equal(row['which-first'], null);
+  assert.equal(row['word-chain'], 12);
+  assert.equal(row.total, 4200 + 55 + 900 + 12);
 });
 
 test('buildEntry prefers previous/profile handle when none is supplied', () => {
   const row = buildEntry({
-    uid: 'u1', name: '', gameId: 'staircase', score: 40, otherScore: 1000,
+    uid: 'u1', name: '', gameId: 'staircase', score: 40,
+    otherScores: { entendre: 1000 },
     previous: null, profile: { handle: 'PatQuest' }, now,
   });
   assert.equal(row.name, 'PatQuest');
   assert.equal(row.entendre, 1000);
   assert.equal(row.staircase, 40);
+});
+
+test('buildEntry keeps previous scores when other score docs are missing', () => {
+  const row = buildEntry({
+    uid: 'u1', name: 'KeepMe', gameId: 'gallery', score: 1500,
+    otherScores: { entendre: null, staircase: null },
+    previous: { entendre: 200, staircase: 30, gallery: 100, 'which-first': 400, 'word-chain': null },
+    now,
+  });
+  assert.equal(row.gallery, 1500);
+  assert.equal(row.entendre, 200);
+  assert.equal(row.staircase, 30);
+  assert.equal(row['which-first'], 400);
 });
 
 test('overall equal-weight ranking ignores raw Entendre scale', () => {
@@ -48,12 +72,11 @@ test('overall equal-weight ranking ignores raw Entendre scale', () => {
     { name: 'Balanced', entendre: 4500, staircase: 50, total: 4550 },
     { name: 'HiStr', entendre: 1000, staircase: 100, total: 1100 },
   ];
-  const maxE = dayMax(docs, 'entendre');
-  const maxS = dayMax(docs, 'staircase');
-  assert.equal(maxE, 9000);
-  assert.equal(maxS, 100);
+  const maxes = dayMaxes(docs);
+  assert.equal(maxes.entendre, 9000);
+  assert.equal(maxes.staircase, 100);
   // Balanced: 0.5 + 0.5 = 1.0; HiEnt: 1 + 0.1 = 1.1; HiStr: ~0.11 + 1 = 1.11
-  assert.ok(overallScore(docs[2], maxE, maxS) > overallScore(docs[1], maxE, maxS));
+  assert.ok(overallScore(docs[2], maxes) > overallScore(docs[1], maxes));
   const ranked = formatEntries(docs, 10, 'overall');
   assert.equal(ranked[0].name, 'HiStr');
   assert.equal(ranked[1].name, 'HiEnt');
@@ -61,11 +84,11 @@ test('overall equal-weight ranking ignores raw Entendre scale', () => {
   assert.equal(ranked[0].uid, undefined);
 });
 
-test('entendre and staircase views rank that game only', () => {
+test('per-game views rank that game only', () => {
   const docs = [
-    { name: 'AlphaOne', entendre: 100, staircase: 90 },
-    { name: 'BetaTwo', entendre: 200, staircase: 10 },
-    { name: 'ChiThree', entendre: null, staircase: 50 },
+    { name: 'AlphaOne', entendre: 100, staircase: 90, gallery: 50 },
+    { name: 'BetaTwo', entendre: 200, staircase: 10, gallery: null },
+    { name: 'ChiThree', entendre: null, staircase: 50, gallery: 800 },
   ];
   const ent = formatEntries(docs, 10, 'entendre');
   assert.equal(ent.length, 2);
@@ -74,23 +97,30 @@ test('entendre and staircase views rank that game only', () => {
   const str = formatEntries(docs, 10, 'staircase');
   assert.equal(str[0].name, 'AlphaOne');
   assert.equal(str[0].score, 90);
+  const gal = formatEntries(docs, 10, 'gallery');
+  assert.equal(gal[0].name, 'ChiThree');
+  assert.equal(gal[0].score, 800);
 });
 
 test('normalizeLimit and normalizeView', () => {
   assert.equal(normalizeLimit(undefined), 20);
   assert.equal(normalizeLimit(999), 50);
   assert.equal(normalizeView('Staircase'), 'staircase');
+  assert.equal(normalizeView('which-first'), 'which-first');
+  assert.equal(normalizeView('word-chain'), 'word-chain');
   assert.equal(normalizeView('nope'), 'overall');
 });
 
-test('signed-in daily scores write a leaderboard entry, profile, and merge both games', async () => {
+test('signed-in daily scores write a leaderboard entry, profile, and merge games', async () => {
   const store = createMemoryStore();
   await submitScore(store, {
     game_id: 'entendre', date: '2026-12-09', category_a: 'food', category_b: 'animal',
     score: 4200, mode: 'daily', uid: 'acct-1', request_id: 'e-1', display_name: 'AlexKim',
   }, now);
   assert.deepEqual(store.docs.get(leaderboardEntryPath('2026-12-09', 'acct-1')), {
-    uid: 'acct-1', name: 'AlexKim', entendre: 4200, staircase: null, total: 4200, updated_at: now,
+    uid: 'acct-1', name: 'AlexKim',
+    entendre: 4200, staircase: null, gallery: null, 'which-first': null, 'word-chain': null,
+    total: 4200, updated_at: now,
   });
   assert.equal(store.docs.get(profilePath('acct-1')).handle, 'AlexKim');
 
@@ -100,7 +130,28 @@ test('signed-in daily scores write a leaderboard entry, profile, and merge both 
   }, now);
   assert.equal(store.docs.get(otherGameScorePath('staircase', 'acct-1', '2026-12-09')).score, 4200);
   assert.deepEqual(store.docs.get(leaderboardEntryPath('2026-12-09', 'acct-1')), {
-    uid: 'acct-1', name: 'AlexKim', entendre: 4200, staircase: 70, total: 4270, updated_at: now,
+    uid: 'acct-1', name: 'AlexKim',
+    entendre: 4200, staircase: 70, gallery: null, 'which-first': null, 'word-chain': null,
+    total: 4270, updated_at: now,
+  });
+
+  await submitScore(store, {
+    game_id: 'gallery', date: '2026-12-09', category_a: 'president', category_b: 'gallery',
+    score: 1600, mode: 'daily', uid: 'acct-1', request_id: 'g-1', display_name: 'AlexKim',
+  }, now);
+  await submitScore(store, {
+    game_id: 'which-first', date: '2026-12-09', category_a: 'inventors', category_b: 'which first',
+    score: 700, mode: 'daily', uid: 'acct-1', request_id: 'w-1', display_name: 'AlexKim',
+  }, now);
+  await submitScore(store, {
+    game_id: 'word-chain', date: '2026-12-09', category_a: 'q', category_b: 'word chain',
+    score: 42, mode: 'daily', uid: 'acct-1', request_id: 'c-1', display_name: 'AlexKim',
+  }, now);
+  assert.equal(store.docs.get(gameScorePath('gallery', 'acct-1', '2026-12-09')).score, 1600);
+  assert.deepEqual(store.docs.get(leaderboardEntryPath('2026-12-09', 'acct-1')), {
+    uid: 'acct-1', name: 'AlexKim',
+    entendre: 4200, staircase: 70, gallery: 1600, 'which-first': 700, 'word-chain': 42,
+    total: 4200 + 70 + 1600 + 700 + 42, updated_at: now,
   });
 });
 
@@ -143,4 +194,8 @@ test('formatBoard me is null when uid has no row for that view', () => {
   const board = formatBoard(docs, 10, 'staircase', 'u1');
   assert.equal(board.me, null);
   assert.equal(board.entries.length, 0);
+});
+
+test('dayMax still works for a single field', () => {
+  assert.equal(dayMax([{ entendre: 3 }, { entendre: 9 }], 'entendre'), 9);
 });

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-adsense-account" content="ca-pub-5667804921944524">
 <title>Leaderboard · Kage Daily</title>
-<meta name="description" content="Today’s Kage Daily leaderboard across Entendre and Staircase.">
+<meta name="description" content="Today’s Kage Daily leaderboard across all daily games.">
 <link rel="stylesheet" href="assets/site-chrome.css">
 <style>
   :root {
@@ -46,11 +46,12 @@
   .board-rank { color: var(--accent-text); width: 2ch; }
   .board-empty { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
   .board-frame { display: flex; flex-direction: column; max-height: min(70vh, 520px); border: 0.5px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg); }
-  .board-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-  .board-scroll .board-table { margin: 0; }
+  .board-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; -webkit-overflow-scrolling: touch; }
+  .board-scroll .board-table { margin: 0; min-width: 100%; }
+  .board-scroll .board-table.board-overall { min-width: 36rem; }
   .board-scroll .board-table thead th { position: sticky; top: 0; background: var(--bg); z-index: 1; padding-top: 8px; padding-left: 10px; padding-right: 10px; }
   .board-scroll .board-table td { padding-left: 10px; padding-right: 10px; }
-  .board-you { flex: 0 0 auto; border-top: 1px solid var(--accent-text); background: var(--panel); }
+  .board-you { flex: 0 0 auto; border-top: 1px solid var(--accent-text); background: var(--panel); overflow-x: auto; }
   .board-you .board-table { margin: 0; }
   .board-you .board-table td { padding: 10px; border-bottom: 0; font-weight: 500; }
   .board-you .board-you-label { color: var(--accent-text); font-size: 12px; font-weight: 500; }
@@ -96,6 +97,9 @@
         <button type="button" class="board-tab" role="tab" id="tab-overall" data-view="overall" aria-selected="true">Overall</button>
         <button type="button" class="board-tab" role="tab" id="tab-entendre" data-view="entendre" aria-selected="false">Entendre</button>
         <button type="button" class="board-tab" role="tab" id="tab-staircase" data-view="staircase" aria-selected="false">Staircase</button>
+        <button type="button" class="board-tab" role="tab" id="tab-gallery" data-view="gallery" aria-selected="false">Gallery</button>
+        <button type="button" class="board-tab" role="tab" id="tab-which-first" data-view="which-first" aria-selected="false">Which First</button>
+        <button type="button" class="board-tab" role="tab" id="tab-word-chain" data-view="word-chain" aria-selected="false">Word Chain</button>
       </div>
       <div class="board-handle" id="handle-row" hidden>
         <label>Leaderboard name
@@ -127,6 +131,15 @@
     var TZ = 'America/New_York';
     var acct = window.EntendreAccount;
     var boardView = 'overall';
+    // Same order as the homepage tiles.
+    var GAMES = [
+      { id: 'entendre', label: 'Entendre', short: 'Ent' },
+      { id: 'staircase', label: 'Staircase', short: 'Str' },
+      { id: 'gallery', label: 'Gallery', short: 'Gal' },
+      { id: 'which-first', label: 'Which First', short: '1st' },
+      { id: 'word-chain', label: 'Word Chain', short: 'Chain' },
+    ];
+    var GAME_IDS = GAMES.map(function (g) { return g.id; });
 
     function nyDateString(d) {
       return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
@@ -136,6 +149,13 @@
 
     function fmtScore(v) {
       return typeof v === 'number' ? String(v) : '—';
+    }
+
+    function gameLabel(view) {
+      for (var i = 0; i < GAMES.length; i++) {
+        if (GAMES[i].id === view) return GAMES[i].label;
+      }
+      return 'Overall';
     }
 
     function th(label) {
@@ -159,15 +179,16 @@
     }
 
     function boardColumns(view) {
-      return view === 'overall'
-        ? ['#', 'Player', 'Ent', 'Str', 'Overall']
-        : ['#', 'Player', 'Score'];
+      if (view !== 'overall') return ['#', 'Player', 'Score'];
+      var cols = ['#', 'Player'];
+      GAMES.forEach(function (g) { cols.push(g.short); });
+      cols.push('Overall');
+      return cols;
     }
 
     function fillScoreCells(row, e, view) {
       if (view === 'overall') {
-        row.appendChild(td(fmtScore(e.entendre)));
-        row.appendChild(td(fmtScore(e.staircase)));
+        GAMES.forEach(function (g) { row.appendChild(td(fmtScore(e[g.id]))); });
         row.appendChild(td(fmtScore(e.overall)));
       } else {
         row.appendChild(td(fmtScore(typeof e.score === 'number' ? e.score : e[view])));
@@ -177,7 +198,7 @@
     function buildBoardTable(view, entries, opts) {
       opts = opts || {};
       var table = document.createElement('table');
-      table.className = 'board-table';
+      table.className = 'board-table' + (view === 'overall' ? ' board-overall' : '');
       if (opts.withHead) {
         var head = document.createElement('thead');
         var headRow = document.createElement('tr');
@@ -222,8 +243,7 @@
       var entries = payload && Array.isArray(payload.entries) ? payload.entries : [];
       var me = payload && payload.me ? payload.me : null;
       var dateLabel = payload && payload.date ? payload.date + ' (NY)' : 'today (NY)';
-      if (view === 'entendre') note.textContent = 'Entendre only · ' + dateLabel;
-      else if (view === 'staircase') note.textContent = 'Staircase only · ' + dateLabel;
+      if (GAME_IDS.indexOf(view) >= 0) note.textContent = gameLabel(view) + ' only · ' + dateLabel;
       else note.textContent = 'Equal-weight Overall · ' + dateLabel;
       body.textContent = '';
 
