@@ -13,4 +13,4 @@ function maxInstancesFor(n, env = process.env) {
   return projectId(env) === STAGING_PROJECT ? Math.max(1, Math.ceil(n / 5)) : n;
 }
 
-module.exports = { maxInstancesFor, STAGING_PROJECT };
+module.exports = { maxInstancesFor, projectId, STAGING_PROJECT };

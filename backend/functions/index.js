@@ -1,17 +1,25 @@
 // Cloud Function: POST /score. Runs under the project's own service account, so no key is needed.
+const { setGlobalOptions } = require('firebase-functions/v2');
 const { onRequest } = require('firebase-functions/v2/https');
 const admin = require('firebase-admin');
 const { submitScore } = require('./lib/scoreService');
 const { createFirestoreStore } = require('./lib/firestoreStore');
 const { withinLimit } = require('./lib/rateLimit');
 const { createRateLimitStore } = require('./lib/rateLimitStore');
-const { maxInstancesFor } = require('./lib/instanceLimits');
+const { maxInstancesFor, projectId, STAGING_PROJECT } = require('./lib/instanceLimits');
 const {
   GAMES, leaderboardPlayersPath, leaderboardEntryPath, profilePath,
   formatBoard, normalizeLimit, normalizeView, publicHandle,
 } = require('./lib/leaderboardService');
 
 if (!admin.apps.length) admin.initializeApp();
+
+// Staging's regional Cloud Run CPU quota is tight. Fractional CPU (forces concurrency 1)
+// keeps each revision healthcheck cheaper so one-at-a-time deploys stay under quota.
+// Production keeps the Gen2 defaults (1 CPU, concurrency 80).
+if (projectId(process.env) === STAGING_PROJECT) {
+  setGlobalOptions({ region: 'us-central1', cpu: 0.5, concurrency: 1 });
+}
 
 const ALLOWED_ORIGINS = ['https://kagedaily.com', 'https://staging.kagedaily.com'];
 
