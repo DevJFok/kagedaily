@@ -53,25 +53,24 @@
     </div>
 
     <div id="playArea" hidden>
-      <div class="need-row">
+      <div class="need-stats-row">
         <div class="need-letter" id="needLetter" aria-live="polite">—</div>
-        <p class="need-hint" id="needHint">First word starts with today’s letter</p>
-      </div>
-
-      <div class="stats" aria-label="Running score">
-        <div class="stat">
-          <span class="stat-num" id="statWords">0</span>
-          <span class="stat-label">Words</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num" id="statAvg">—</span>
-          <span class="stat-label">Avg len</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num" id="statLong">—</span>
-          <span class="stat-label">Longest</span>
+        <div class="stats" aria-label="Running score">
+          <div class="stat">
+            <span class="stat-num" id="statWords">0</span>
+            <span class="stat-label">Words</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="statAvg">—</span>
+            <span class="stat-label">Avg len</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="statLong">—</span>
+            <span class="stat-label">Longest</span>
+          </div>
         </div>
       </div>
+      <p class="need-hint" id="needHint">First word starts with today’s letter</p>
 
       <section class="chain" id="chain" aria-label="Accepted word chain"></section>
       <div class="msg" id="msg" role="status"></div>
