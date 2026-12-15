@@ -5,6 +5,7 @@ const {
   validateArchiveChange, isHiddenTag,
   staircaseCategories, validateStaircaseArchiveChange, lengthsForWords,
   missingLadderLengths, STAIR_LADDER_RUNGS,
+  validatePackArchiveChange, validateLetterArchiveChange,
 } = require('../lib/archiveAdmin');
 
 const words = [
@@ -114,4 +115,34 @@ test('partitionPair matches Entendre AB / A-only / B-only', () => {
   assert.deepEqual(part.bOnly, ['bread']);
   assert.deepEqual(part.counts, { both: 2, aOnly: 1, bOnly: 1 });
   assert.equal(part.counts.both, sharedCount(map, 'color', 'food'));
+});
+
+test('pack archive change accepts pack_id or clear', () => {
+  assert.deepEqual(
+    validatePackArchiveChange({ date: '2026-12-15', pack_id: 'presidents-v1' }),
+    { ok: true, value: { date: '2026-12-15', pack_id: 'presidents-v1' } },
+  );
+  assert.deepEqual(
+    validatePackArchiveChange({ date: '2026-12-15', clear: true }),
+    { ok: true, value: { date: '2026-12-15', clear: true } },
+  );
+  assert.equal(validatePackArchiveChange({ date: 'bad', pack_id: 'x' }).ok, false);
+  assert.equal(validatePackArchiveChange({ date: '2026-12-15', pack_id: '' }).ok, false);
+  assert.equal(
+    validatePackArchiveChange({ date: '2026-12-15', pack_id: 'missing' }, new Set(['presidents-v1'])).error,
+    'unknown pack: missing',
+  );
+});
+
+test('letter archive change accepts a–z or clear', () => {
+  assert.deepEqual(
+    validateLetterArchiveChange({ date: '2026-12-15', letter: 'Q' }),
+    { ok: true, value: { date: '2026-12-15', letter: 'q' } },
+  );
+  assert.deepEqual(
+    validateLetterArchiveChange({ date: '2026-12-15', clear: true }),
+    { ok: true, value: { date: '2026-12-15', clear: true } },
+  );
+  assert.equal(validateLetterArchiveChange({ date: '2026-12-15', letter: 'qq' }).ok, false);
+  assert.equal(validateLetterArchiveChange({ date: '2026-12-15', letter: '' }).ok, false);
 });

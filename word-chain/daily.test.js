@@ -21,3 +21,21 @@ test('resolveDaily returns date + letter', () => {
   assert.equal(d.date, '2026-03-01');
   assert.match(d.letter, /^[a-z]$/);
 });
+
+test('parseSchedule reads word-chain archive rows', () => {
+  const schedule = daily.parseSchedule([
+    ['date', 'letter'],
+    ['2026-12-15', 'Q'],
+    ['2026-12-16', 'zz'],
+  ]);
+  assert.equal(schedule['2026-12-15'], 'q');
+  assert.equal(schedule['2026-12-16'], undefined);
+});
+
+test('resolveDaily prefers admin letter over hash pick', () => {
+  const hashed = daily.letterForDate('2026-12-15');
+  const resolved = daily.resolveDaily('2026-12-15', { '2026-12-15': 'z' });
+  assert.equal(resolved.letter, 'z');
+  assert.equal(resolved.scheduled, 'z');
+  assert.notEqual(resolved.letter, hashed);
+});

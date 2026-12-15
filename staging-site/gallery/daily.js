@@ -24,12 +24,30 @@
     return list[hashDate(dateStr) % list.length];
   }
 
-  // Admin/manual schedule wins when that day is set in puzzles.json schedule.
+  // Rows from /api/archive?game=gallery → { 'YYYY-MM-DD': 'pack_id', ... }.
+  function parseSchedule(archiveRows) {
+    var out = Object.create(null);
+    if (!archiveRows || !archiveRows.length) return out;
+    var start = 0;
+    var header = archiveRows[0];
+    if (header && String(header[0]).toLowerCase() === 'date') start = 1;
+    for (var i = start; i < archiveRows.length; i++) {
+      var row = archiveRows[i];
+      if (!row || row.length < 2) continue;
+      var d = String(row[0] || '').trim();
+      var packId = String(row[1] || '').trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(d) && packId) out[d] = packId;
+    }
+    return out;
+  }
+
+  // Admin Firestore schedule (remote) wins over puzzles.json, which wins over hash pick.
   // Returns { pack, date, scheduled, missing }.
-  function resolveDaily(puzzlesApi, dateStr) {
+  function resolveDaily(puzzlesApi, dateStr, remoteSchedule) {
     var date = dateStr || gameDate(new Date());
     var packs = puzzlesApi && puzzlesApi.packs ? puzzlesApi.packs() : [];
-    var schedule = puzzlesApi && puzzlesApi.schedule ? puzzlesApi.schedule() : {};
+    var local = puzzlesApi && puzzlesApi.schedule ? puzzlesApi.schedule() : {};
+    var schedule = Object.assign({}, local || {}, remoteSchedule || {});
     var scheduledId = schedule && schedule[date] ? String(schedule[date]) : '';
     if (scheduledId) {
       var pinned = puzzlesApi.getPackById
@@ -61,6 +79,7 @@
     gameDate: gameDate,
     hashDate: hashDate,
     pickByHash: pickByHash,
+    parseSchedule: parseSchedule,
     resolveDaily: resolveDaily,
     pickUnlimited: pickUnlimited,
   };

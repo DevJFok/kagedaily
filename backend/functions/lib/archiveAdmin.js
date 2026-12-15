@@ -157,9 +157,46 @@ function validateStaircaseArchiveChange(body, playable) {
   return { ok: true, value: { date, category, lengths: lengths.length } };
 }
 
+function isValidDate(date) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(date) && !Number.isNaN(Date.parse(date + 'T00:00:00Z'));
+}
+
+// Gallery / Which First: schedule a theme pack id per day.
+// body: { date, pack_id } or { date, clear: true }.
+// knownPackIds: optional Set/array of allowed ids; when omitted any non-empty pack_id is accepted
+// (admin UI loads pack lists from static puzzles.json; backend does not re-parse those files).
+function validatePackArchiveChange(body, knownPackIds) {
+  body = body || {};
+  const date = String(body.date || '').trim();
+  if (!isValidDate(date)) return { ok: false, error: 'date must be YYYY-MM-DD' };
+  if (body.clear === true) return { ok: true, value: { date, clear: true } };
+  const packId = String(body.pack_id || body.packId || '').trim();
+  if (!packId) return { ok: false, error: 'pick a pack' };
+  if (knownPackIds) {
+    const set = knownPackIds instanceof Set ? knownPackIds : new Set(knownPackIds);
+    if (set.size && !set.has(packId)) return { ok: false, error: 'unknown pack: ' + packId };
+  }
+  return { ok: true, value: { date, pack_id: packId } };
+}
+
+// Word Chain: schedule today's starting letter (a–z). No word categories.
+// body: { date, letter } or { date, clear: true }.
+function validateLetterArchiveChange(body) {
+  body = body || {};
+  const date = String(body.date || '').trim();
+  if (!isValidDate(date)) return { ok: false, error: 'date must be YYYY-MM-DD' };
+  if (body.clear === true) return { ok: true, value: { date, clear: true } };
+  const letter = String(body.letter || '').trim().toLowerCase();
+  if (!/^[a-z]$/.test(letter)) return { ok: false, error: 'letter must be a–z' };
+  return { ok: true, value: { date, letter } };
+}
+
+const LETTERS = 'abcdefghijklmnopqrstuvwxyz'.split('');
+
 module.exports = {
   isHiddenTag, categoryWords, sharedCount, sharedWords, wordsInCategory, partitionPair,
   validateArchiveChange, normCat,
   lengthsForWords, missingLadderLengths, staircaseCategories, validateStaircaseArchiveChange,
+  validatePackArchiveChange, validateLetterArchiveChange, LETTERS, isValidDate,
   STAIR_MIN_RUNGS, STAIR_LADDER_RUNGS, STAIR_MIN_LEN, STAIR_MAX_LEN,
 };

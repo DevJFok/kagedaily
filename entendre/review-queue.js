@@ -18,7 +18,10 @@
   function todayUtc(now) { return new Date(now()).toISOString().slice(0, 10); }
 
   function normalizeGame(game) {
-    return String(game == null ? '' : game).trim().toLowerCase() === 'staircase' ? 'staircase' : 'entendre';
+    var g = String(game == null ? '' : game).trim().toLowerCase();
+    if (g === 'staircase') return 'staircase';
+    if (g === 'word-chain' || g === 'wordchain') return 'word-chain';
+    return 'entendre';
   }
 
   // Builds a queue. Options are injectable so the logic can be tested without a browser.

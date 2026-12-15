@@ -212,7 +212,7 @@
     if (!res.ok) {
       say(res.message, 'bad');
       if (res.reason === 'unknown' && root.ReviewQueue) {
-        root.ReviewQueue.add(root.WordChainScoring.norm(raw), 'word-chain:' + need);
+        root.ReviewQueue.add(root.WordChainScoring.norm(raw), 'word-chain:' + need, 'word-chain');
       }
       return;
     }
@@ -423,9 +423,21 @@
     }
   }
 
+  function loadSchedule() {
+    var day = root.WordChainDaily.gameDate(new Date());
+    var url = '/api/archive?game=word-chain&day=' + encodeURIComponent(day);
+    return fetch(url, { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('schedule ' + r.status);
+        return r.json();
+      })
+      .then(function (j) {
+        return root.WordChainDaily.parseSchedule(j.archiveRows || []);
+      })
+      .catch(function () { return Object.create(null); });
+  }
+
   function start() {
-    var daily = root.WordChainDaily.resolveDaily();
-    state.daily = daily;
     state.used = new Set();
     state.chain = [];
     roomCode = null;
@@ -443,12 +455,18 @@
 
     // Load words.js after remote.js so wrapWords does not short-circuit WordNet for
     // every approved token (brands / names / IP). Intersection stays shared-DB gated.
-    root.WordChainScoring.buildPlayDictionary(
-      approved,
-      remote.blocked,
-      root.Words.isDictionaryWord
-    ).then(function (set) {
-      playDict = set;
+    Promise.all([
+      loadSchedule(),
+      root.WordChainScoring.buildPlayDictionary(
+        approved,
+        remote.blocked,
+        root.Words.isDictionaryWord
+      ),
+    ]).then(function (parts) {
+      var schedule = parts[0] || Object.create(null);
+      playDict = parts[1];
+      var daily = root.WordChainDaily.resolveDaily(null, schedule);
+      state.daily = daily;
       beginAfterDict(daily);
     }, function () {
       $('loading').textContent = 'Could not load the word list.';

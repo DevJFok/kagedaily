@@ -12,6 +12,7 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var roomCode = null;
+  var remoteSchedule = Object.create(null);
   var state = {
     pack: null,
     date: '',
@@ -21,6 +22,24 @@
     locked: false,
     pendingAdvance: false,
   };
+
+  function loadSchedule() {
+    var day = root.WhichFirstDaily.gameDate(new Date());
+    var url = '/api/archive?game=which-first&day=' + encodeURIComponent(day);
+    return fetch(url, { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('schedule ' + r.status);
+        return r.json();
+      })
+      .then(function (j) {
+        remoteSchedule = root.WhichFirstDaily.parseSchedule(j.archiveRows || []);
+        return remoteSchedule;
+      })
+      .catch(function () {
+        remoteSchedule = remoteSchedule || Object.create(null);
+        return remoteSchedule;
+      });
+  }
 
   function getJson(key, fallback) {
     try {
@@ -135,7 +154,7 @@
   function renderHome() {
     var best = bestScore();
     $('home-best').textContent = best === null ? '—' : String(best);
-    var resolved = root.WhichFirstDaily.resolveDaily(root.WhichFirstPuzzles);
+    var resolved = root.WhichFirstDaily.resolveDaily(root.WhichFirstPuzzles, null, remoteSchedule);
     setThemeLabels(resolved && resolved.pack);
     showScreen('home');
   }
@@ -293,7 +312,7 @@
 
   function startDaily(opts) {
     opts = opts || {};
-    var resolved = root.WhichFirstDaily.resolveDaily(root.WhichFirstPuzzles, opts.date);
+    var resolved = root.WhichFirstDaily.resolveDaily(root.WhichFirstPuzzles, opts.date, remoteSchedule);
     if (opts.packId && root.WhichFirstPuzzles.getPackById) {
       var pinned = root.WhichFirstPuzzles.getPackById(opts.packId);
       if (pinned) resolved = {
@@ -397,7 +416,10 @@
 
   function boot() {
     bind();
-    root.WhichFirstPuzzles.load().then(function () {
+    Promise.all([
+      root.WhichFirstPuzzles.load(),
+      loadSchedule(),
+    ]).then(function () {
       $('loading').hidden = true;
       renderHome();
       var played = getJson(PLAYED_KEY, []);
@@ -414,7 +436,7 @@
         untimed: true,
         gameDate: function () { return root.WhichFirstDaily.gameDate(new Date()); },
         getPuzzle: function () {
-          var resolved = root.WhichFirstDaily.resolveDaily(root.WhichFirstPuzzles);
+          var resolved = root.WhichFirstDaily.resolveDaily(root.WhichFirstPuzzles, null, remoteSchedule);
           if (!resolved.pack) throw new Error('Today’s Which First pack is not ready yet.');
           return { packId: resolved.pack.id, date: resolved.date };
         },

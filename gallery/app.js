@@ -16,6 +16,7 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var roomCode = null;
+  var remoteSchedule = Object.create(null);
   var state = {
     mode: 'daily',
     pack: null,
@@ -562,13 +563,31 @@
     else if (!state.themeSolved) $('guess-theme').focus();
   }
 
+  function loadSchedule() {
+    var day = root.GalleryDaily.gameDate(new Date());
+    var url = '/api/archive?game=gallery&day=' + encodeURIComponent(day);
+    return fetch(url, { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('schedule ' + r.status);
+        return r.json();
+      })
+      .then(function (j) {
+        remoteSchedule = root.GalleryDaily.parseSchedule(j.archiveRows || []);
+        return remoteSchedule;
+      })
+      .catch(function () {
+        remoteSchedule = remoteSchedule || Object.create(null);
+        return remoteSchedule;
+      });
+  }
+
   function startRoom(code, puzzle) {
     var packId = puzzle && puzzle.packId;
     var pack = packId && root.GalleryPuzzles.getPackById
       ? root.GalleryPuzzles.getPackById(packId)
       : null;
     if (!pack) {
-      var resolved = root.GalleryDaily.resolveDaily(root.GalleryPuzzles, puzzle && puzzle.date);
+      var resolved = root.GalleryDaily.resolveDaily(root.GalleryPuzzles, puzzle && puzzle.date, remoteSchedule);
       pack = resolved.pack;
     }
     beginPack('daily', pack, (puzzle && puzzle.date) || root.GalleryDaily.gameDate(new Date()), null, {
@@ -577,7 +596,7 @@
   }
 
   function startDaily() {
-    var resolved = root.GalleryDaily.resolveDaily(root.GalleryPuzzles);
+    var resolved = root.GalleryDaily.resolveDaily(root.GalleryPuzzles, null, remoteSchedule);
     if (resolved.missing) {
       $('loading').hidden = false;
       $('loading').textContent = 'Today’s scheduled pack is missing from the puzzle store.';
@@ -593,7 +612,7 @@
   }
 
   function startUnlimited() {
-    var daily = root.GalleryDaily.resolveDaily(root.GalleryPuzzles);
+    var daily = root.GalleryDaily.resolveDaily(root.GalleryPuzzles, null, remoteSchedule);
     var pack = root.GalleryDaily.pickUnlimited(root.GalleryPuzzles, daily.pack && daily.pack.id);
     beginPack('unlimited', pack, '', null);
   }
@@ -624,7 +643,8 @@
   var libraryReady = root.GalleryImageLibrary
     ? root.GalleryImageLibrary.load({ endpoint: '/api/gallery-images' })
     : Promise.resolve(null);
-  Promise.all([puzzlesReady, libraryReady]).then(function () {
+  var scheduleReady = loadSchedule();
+  Promise.all([puzzlesReady, libraryReady, scheduleReady]).then(function () {
     $('loading').hidden = true;
     refreshHomeStats();
     showScreen('home');
@@ -637,7 +657,7 @@
       untimed: true,
       gameDate: function () { return root.GalleryDaily.gameDate(new Date()); },
       getPuzzle: function () {
-        var resolved = root.GalleryDaily.resolveDaily(root.GalleryPuzzles);
+        var resolved = root.GalleryDaily.resolveDaily(root.GalleryPuzzles, null, remoteSchedule);
         if (!resolved.pack) throw new Error('Today’s Gallery pack is not ready yet.');
         return { packId: resolved.pack.id, date: resolved.date };
       },
