@@ -95,9 +95,18 @@
     }
   }
 
+  // absoluteDeadline must be a finite epoch ms (private rooms). Click handlers pass an Event —
+  // treat non-numbers as “no deadline” so solo Play does not become NaN:NaN.
+  function coerceDeadline(absoluteDeadline) {
+    return typeof absoluteDeadline === 'number' && isFinite(absoluteDeadline)
+      ? absoluteDeadline
+      : null;
+  }
+
   function startTimer(absoluteDeadline) {
     stopTimer();
-    deadline = absoluteDeadline || (Date.now() + DURATION_MS);
+    var fixed = coerceDeadline(absoluteDeadline);
+    deadline = fixed != null ? fixed : (Date.now() + DURATION_MS);
     timerIv = setInterval(tick, 250);
     tick();
   }
@@ -360,7 +369,7 @@
     updateLiveStats();
     updateRequired();
     renderChain();
-    startTimer(absoluteDeadline || null);
+    startTimer(coerceDeadline(absoluteDeadline));
     syncViewport();
     $('input').focus();
   }
@@ -467,7 +476,7 @@
   $('closeEnd').onclick = function () { $('end').hidden = true; };
   $('homeEnd').onclick = function () { root.location.href = '../'; };
   $('share').onclick = share;
-  $('startBtn').onclick = beginPlay;
+  $('startBtn').onclick = function () { beginPlay(); };
 
   bindViewport();
 
