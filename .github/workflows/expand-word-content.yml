@@ -1,5 +1,5 @@
 # Curated / dictionary word-content expand (KH-41 style).
-# Default batch: seed/dict-expand-batch-2.json (KH-56 batch 2). Override with --batch.
+# Default batch: seed/dict-expand-batch-broad.json (KH-56 ~50k broaden). Override with --batch.
 # Staging by default. Production uses prod WIF on branch `production` only (ad hoc).
 # Trigger: seed/run-word-content.txt on staging-platform or production.
 name: Expand word content
@@ -21,7 +21,7 @@ concurrency:
 jobs:
   apply:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
@@ -79,7 +79,7 @@ jobs:
           SEED_TOKEN: ${{ steps.auth_staging.outputs.access_token }}
         run: >
           node scripts/apply-word-content.js
-          --batch ../../seed/dict-expand-batch-2.json
+          --batch ../../seed/dict-expand-batch-broad.json
           --apply
           --force-large
           --out ../../seed/word-content-apply-report.json
@@ -93,7 +93,7 @@ jobs:
           node scripts/apply-word-content.js
           --project kagedaily
           --i-understand-production
-          --batch ../../seed/dict-expand-batch-2.json
+          --batch ../../seed/dict-expand-batch-broad.json
           --apply
           --force-large
           --out ../../seed/word-content-apply-report.json

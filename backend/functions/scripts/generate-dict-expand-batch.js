@@ -6,6 +6,7 @@ const path = require('path');
 const {
   loadWordnet,
   assignCategories,
+  assignCategoriesBroad,
   norm,
   isPlayableWord,
   isLowQuality,
@@ -50,11 +51,13 @@ function proposeBatch({
   commonWords = new Set(),
   batchLabel = 'KH-56 dict expand batch 1',
   corporaAdditions = [],
+  mode = 'strict',
 }) {
   const { byWord, banned } = parseWordsPayload(payload);
   const creates = [];
   const retags = [];
   const seenCreate = new Set();
+  const assignFn = mode === 'broad' ? assignCategoriesBroad : assignCategories;
 
   const NATURE_ONLY = new Set([
     'animal', 'plants', 'bird', 'fish', 'insect', 'mammal', 'reptile', 'dog',
@@ -76,14 +79,17 @@ function proposeBatch({
   for (const lemma of dictLemmas) {
     const w = norm(lemma);
     if (!isPlayableWord(w) || banned.has(w) || isLowQuality(w)) continue;
-    const assigned = assignCategories(wn, w, { liveCategories });
+    const assigned = assignFn(wn, w, { liveCategories });
     if (!assigned) continue;
 
     const existing = byWord.get(w);
     if (!existing) {
       const common = commonWords.has(w) ? 1 : 0;
-      // Deprioritize obscure taxonomic plant/animal genera (fine-tune later).
-      const obscureTaxon = !common && natureOnly(assigned.categories) && taxonomicPrimary(w);
+      // Deprioritize obscure taxonomic plant/animal genera in strict mode only.
+      const obscureTaxon = mode === 'strict'
+        && !common
+        && natureOnly(assigned.categories)
+        && taxonomicPrimary(w);
       creates.push({
         word: w,
         categories: assigned.categories,
@@ -159,11 +165,14 @@ function proposeBatch({
   }
 
   return {
-    note: `${batchLabel}. Source: Princeton WordNet 3.1 lemmas (in-repo DICT_STR) + wordnet-db lex/hypernym judgment; corpora/ISO fill when needed. Existing category ids only. Multi-category when clear. Staging apply via run-word-content.txt.`,
+    note: mode === 'broad'
+      ? `${batchLabel}. LOW-CONFIDENCE broaden pass: WordNet lex defaults into existing cats (person→occupation, artifact→tool, communication/abstract/verb/adj→talking, etc.). Fine-tune later. Staging only.`
+      : `${batchLabel}. Source: Princeton WordNet 3.1 lemmas (in-repo DICT_STR) + wordnet-db lex/hypernym judgment; corpora/ISO fill when needed. Existing category ids only. Multi-category when clear. Staging apply via run-word-content.txt.`,
     new_categories: [],
     category_docs: [],
     words: picked.map(({ word, categories, why }) => ({ word, categories, why })),
     meta: {
+      mode,
       limit,
       create_candidates: creates.length,
       retag_candidates: retags.length,
@@ -193,9 +202,17 @@ async function main() {
   const wordsUrl = argValue('--words-url', 'https://staging.kagedaily.com/api/words');
   const payloadPath = argValue('--payload', '');
   const commonPath = argValue('--common', '');
-  const outPath = argValue('--out', path.join(repoRoot, 'seed/dict-expand-batch-1.json'));
-  const limit = Number(argValue('--limit', '5000'));
-  const batchLabel = argValue('--label', 'KH-56 dict expand batch 1');
+  const mode = argValue('--mode', 'strict'); // strict | broad
+  if (mode !== 'strict' && mode !== 'broad') throw new Error('--mode must be strict or broad');
+  const outPath = argValue(
+    '--out',
+    path.join(repoRoot, mode === 'broad' ? 'seed/dict-expand-batch-broad.json' : 'seed/dict-expand-batch-1.json')
+  );
+  const limit = Number(argValue('--limit', mode === 'broad' ? '50000' : '5000'));
+  const batchLabel = argValue(
+    '--label',
+    mode === 'broad' ? 'KH-56 dict expand broad ~50k' : 'KH-56 dict expand batch 1'
+  );
 
   if (!fs.existsSync(path.join(wordnetDir, 'index.noun'))) {
     throw new Error(`wordnet dict not found at ${wordnetDir} (npm install wordnet-db)`);
@@ -214,11 +231,13 @@ async function main() {
   const commonWords = loadWordSet(commonPath);
 
   let corporaAdditions = [];
-  try {
-    const hc = await proposeDictStrHighConfidence({ wordsJsText, payload });
-    corporaAdditions = hc.additions || [];
-  } catch (err) {
-    console.error(`corpora high-confidence fill skipped: ${err.message}`);
+  if (mode === 'strict') {
+    try {
+      const hc = await proposeDictStrHighConfidence({ wordsJsText, payload });
+      corporaAdditions = hc.additions || [];
+    } catch (err) {
+      console.error(`corpora high-confidence fill skipped: ${err.message}`);
+    }
   }
 
   const batch = proposeBatch({
@@ -230,6 +249,7 @@ async function main() {
     commonWords,
     batchLabel,
     corporaAdditions,
+    mode,
   });
 
   fs.writeFileSync(path.resolve(outPath), JSON.stringify(batch, null, 2) + '\n');
