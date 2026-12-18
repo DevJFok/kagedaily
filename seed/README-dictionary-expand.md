@@ -67,11 +67,20 @@ Does **not** invent parts-of-speech categories or new category docs.
 
 ```bash
 npm install wordnet-db@3.1.14 --no-save
+# Strict / clear-judgment
 node backend/functions/scripts/generate-dict-expand-batch.js \
+  --mode strict \
   --wordnet-dir node_modules/wordnet-db/dict \
   --common /path/to/google-10000-english-no-swears.txt \
   --out seed/dict-expand-batch-1.json \
   --limit 5000
+
+# Low-confidence broaden (~50k)
+node backend/functions/scripts/generate-dict-expand-batch.js \
+  --mode broad \
+  --wordnet-dir node_modules/wordnet-db/dict \
+  --out seed/dict-expand-batch-broad.json \
+  --limit 50000
 ```
 
-Source lemmas: in-repo `DICT_STR` (Princeton WordNet). Categories: existing live ids only, via WordNet lex/hypernym judgment (+ corpora/ISO fill).
+Source lemmas: in-repo `DICT_STR` (Princeton WordNet). Categories: existing live ids only. Broad mode uses looser WordNet lex defaults (fine-tune later).

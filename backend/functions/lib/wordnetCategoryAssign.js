@@ -187,6 +187,7 @@ function loadWordnet(dictDir) {
   const dir = path.resolve(dictDir);
   const indexNoun = parseIndex(path.join(dir, 'index.noun'));
   const indexAdj = parseIndex(path.join(dir, 'index.adj'));
+  const indexVerb = parseIndex(path.join(dir, 'index.verb'));
   const dataNoun = parseData(path.join(dir, 'data.noun'));
   const dataAdj = parseData(path.join(dir, 'data.adj'));
 
@@ -195,6 +196,11 @@ function loadWordnet(dictDir) {
   for (const [lemma, cat] of Object.entries(PROTO_LEMMAS)) {
     const o = primaryNoun(lemma);
     if (o) protoOffsets.set(o, cat);
+  }
+  // Broad-pass talking prototypes (speech-related hypernyms).
+  for (const lemma of ['speech', 'utterance', 'saying', 'language']) {
+    const o = primaryNoun(lemma);
+    if (o) protoOffsets.set(o, 'talking');
   }
 
   const occRoots = new Set([
@@ -213,6 +219,7 @@ function loadWordnet(dictDir) {
     dictDir: dir,
     indexNoun,
     indexAdj,
+    indexVerb,
     dataNoun,
     dataAdj,
     protoOffsets,
@@ -325,12 +332,123 @@ function assignCategories(wn, lemma, { liveCategories } = {}) {
   };
 }
 
+// Lower-confidence broaden pass (KH-56): map remaining DICT_STR lemmas into
+// existing playable cats with looser WordNet lex defaults. Fine-tune later.
+function assignCategoriesBroad(wn, lemma, { liveCategories } = {}) {
+  const w = norm(lemma);
+  if (!isPlayableWord(w) || isLowQuality(w)) return null;
+
+  const cats = new Set();
+  const whys = [];
+  const live = liveCategories ? new Set([...liveCategories].map(norm)) : null;
+  const add = (list, why) => {
+    for (const c of list) cats.add(c);
+    whys.push(why);
+  };
+
+  const nounOffs = wn.indexNoun.get(w) || [];
+  for (let si = 0; si < Math.min(5, nounOffs.length); si++) {
+    const o = nounOffs[si];
+    const s = wn.dataNoun.get(o);
+    if (!s) continue;
+    if (s.lex === NOUN_LEX.PERSON && BIO_GLOSS.test(s.gloss)) continue;
+
+    const hit = protoHits(wn, o);
+
+    if (s.lex === NOUN_LEX.ANIMAL) {
+      add(['animal', ...hit.filter((h) => ANIMAL_SUB.has(h))], 'broad.animal');
+    } else if (s.lex === NOUN_LEX.BODY) {
+      add(['body part'], 'broad.body');
+    } else if (s.lex === NOUN_LEX.FOOD) {
+      add(['food', ...hit.filter((h) => FOOD_SUB.has(h))], 'broad.food');
+    } else if (s.lex === NOUN_LEX.PLANT) {
+      add(['plants', ...hit.filter((h) => PLANT_SUB.has(h))], 'broad.plant');
+    } else if (s.lex === NOUN_LEX.SHAPE) {
+      add(['shape'], 'broad.shape');
+    } else if (s.lex === NOUN_LEX.ARTIFACT) {
+      const art = hit.filter((h) => ARTIFACT_CATS.has(h));
+      if (art.length) add(art, 'broad.artifact');
+      else add(['tool'], 'broad.artifact/default');
+    } else if (s.lex === NOUN_LEX.LOCATION) {
+      const loc = hit.filter((h) => LOCATION_CATS.has(h));
+      if (loc.length) add(loc, 'broad.location');
+      else add(['city'], 'broad.location/default');
+    } else if (s.lex === NOUN_LEX.SUBSTANCE) {
+      const sub = hit.filter((h) => SUBSTANCE_CATS.has(h));
+      if (sub.length) add(sub, 'broad.substance');
+    } else if (s.lex === NOUN_LEX.PERSON) {
+      add(['occupation'], 'broad.person');
+    } else if (s.lex === NOUN_LEX.PHENOMENON) {
+      if (hit.includes('weather') || /weather|storm|wind|rain|cloud|climate|atmosphere/i.test(s.gloss)) {
+        add(['weather'], 'broad.weather');
+      }
+    } else if (s.lex === NOUN_LEX.TIME) {
+      add(['time of year'], 'broad.time');
+    } else if (s.lex === NOUN_LEX.ACT) {
+      const act = hit.filter((h) => ACT_CATS.has(h));
+      if (act.length) add(act, 'broad.act');
+      else add(['entertainment'], 'broad.act/default');
+    } else if (s.lex === 10) { // communication
+      add(['talking'], 'broad.communication');
+    } else if (s.lex === 23) { // quantity
+      add(['shape'], 'broad.quantity');
+    } else if (s.lex === 21) { // possession
+      add(['luxury'], 'broad.possession');
+    } else if (s.lex === 17) { // object
+      add(['tool'], 'broad.object');
+    } else if ([3, 7, 9, 11, 12, 14, 16, 22, 24, 26].includes(s.lex)) {
+      // Tops/attribute/cognition/event/feeling/group/motive/process/relation/state
+      add(['talking'], 'broad.abstract');
+    }
+  }
+
+  const adjOffs = wn.indexAdj.get(w) || [];
+  for (const o of adjOffs.slice(0, 2)) {
+    const s = wn.dataAdj.get(o);
+    const anc = ancestors(wn.dataAdj, o);
+    if (anc.some((a) => wn.colorSeeds.has(a)) || (s && /\b(color|colour|hue|shade|tint)\b/i.test(s.gloss))) {
+      add(['color'], 'broad.adj.color');
+      break;
+    }
+  }
+
+  if (!cats.size && (wn.indexVerb.get(w) || []).length) {
+    add(['talking'], 'broad.verb');
+  }
+  if (!cats.size && adjOffs.length) {
+    add(['talking'], 'broad.adj');
+  }
+
+  if (!cats.size) return null;
+
+  if ((cats.has('city') || cats.has('country')) && cats.has('plants') && !cats.has('tree') && !cats.has('flower')) {
+    cats.delete('plants');
+  }
+  for (const c of [...cats]) {
+    for (const p of DUAL_TAGS[c] || []) cats.add(p);
+  }
+  if (cats.has('fruit') || cats.has('vegetable')) cats.add('food');
+
+  let categories = [...cats].map(norm).sort();
+  if (live) categories = categories.filter((c) => live.has(c));
+  if (!categories.length) return null;
+
+  return {
+    word: w,
+    categories,
+    why: [...new Set(whys)].join('; '),
+    quality: qualityScore(w),
+    confidence: 'low',
+  };
+}
+
 module.exports = {
   NOUN_LEX,
   PROTO_LEMMAS,
   DUAL_TAGS,
   loadWordnet,
   assignCategories,
+  assignCategoriesBroad,
   parseIndex,
   parseData,
   ancestors,

@@ -5,6 +5,7 @@ const fs = require('fs');
 const {
   loadWordnet,
   assignCategories,
+  assignCategoriesBroad,
 } = require('../lib/wordnetCategoryAssign');
 
 function wordnetDir() {
@@ -56,4 +57,15 @@ describeWn('wordnetCategoryAssign maps clear lemmas into live cats', () => {
 
   const bio = assignCategories(wn, 'bunyan', { liveCategories: live });
   assert.equal(bio, null, 'biographical proper nouns should not become occupations');
+});
+
+describeWn('assignCategoriesBroad maps communication/person leftovers', () => {
+  const wn = loadWordnet(dir);
+  const live = new Set([
+    'talking', 'occupation', 'tool', 'entertainment', 'animal', 'plants', 'city',
+  ]);
+  const speechy = assignCategoriesBroad(wn, 'allegation', { liveCategories: live });
+  assert.ok(speechy, 'broad should assign allegation');
+  assert.ok(speechy.categories.includes('talking') || speechy.categories.includes('occupation')
+    || speechy.categories.includes('entertainment') || speechy.categories.includes('tool'));
 });
