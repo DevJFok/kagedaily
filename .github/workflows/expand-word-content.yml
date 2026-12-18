@@ -1,4 +1,5 @@
-# KH-41: curated word-content expand (things in space / streets / athletes / mayor).
+# Curated / dictionary word-content expand (KH-41 style).
+# Default batch: seed/dict-expand-batch-1.json (KH-56 WordNet expand). Override with --batch.
 # Staging by default. Production uses prod WIF on branch `production` only (ad hoc).
 # Trigger: seed/run-word-content.txt on staging-platform or production.
 name: Expand word content
@@ -78,6 +79,7 @@ jobs:
           SEED_TOKEN: ${{ steps.auth_staging.outputs.access_token }}
         run: >
           node scripts/apply-word-content.js
+          --batch ../../seed/dict-expand-batch-1.json
           --apply
           --force-large
           --out ../../seed/word-content-apply-report.json
@@ -91,6 +93,7 @@ jobs:
           node scripts/apply-word-content.js
           --project kagedaily
           --i-understand-production
+          --batch ../../seed/dict-expand-batch-1.json
           --apply
           --force-large
           --out ../../seed/word-content-apply-report.json

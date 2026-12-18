@@ -54,11 +54,24 @@ Does **not** bulk-import the ~56k unmapped DICT_STR-only leftovers.
 
 Skips tokens already approved/banned. Does not bulk low-confidence DICT_STR leftovers.
 
-## Word content trigger `run-word-content.txt` (KH-41)
+## Word content trigger `run-word-content.txt` (KH-41 / KH-56)
 
 | Value | Behavior |
 |---|---|
 | `idle` | No-op |
-| `run 1` (or any non-idle) | Create `things in space` category doc + curated creates/retags from `seed/word-content-batch.json` (`apply-word-content.js`): street names, type of athlete, occupation/mayor. Idempotent merge of playable cats + objective autoTags. On `staging-platform` → staging Firestore; on `production` → prod Firestore (WIF, ad hoc only). |
+| `run 1` (or any non-idle) | Apply `seed/dict-expand-batch-1.json` via `apply-word-content.js` (KH-56 WordNet lemma → existing category expand). Idempotent create/retag with playable cats + objective autoTags. On `staging-platform` → staging Firestore; on `production` → prod Firestore (WIF, ad hoc only). Historical KH-41 batch remains at `seed/word-content-batch.json`. |
 
-Does **not** invent parts-of-speech categories.
+Does **not** invent parts-of-speech categories or new category docs.
+
+### Regenerating a dictionary expand batch
+
+```bash
+npm install wordnet-db@3.1.14 --no-save
+node backend/functions/scripts/generate-dict-expand-batch.js \
+  --wordnet-dir node_modules/wordnet-db/dict \
+  --common /path/to/google-10000-english-no-swears.txt \
+  --out seed/dict-expand-batch-1.json \
+  --limit 5000
+```
+
+Source lemmas: in-repo `DICT_STR` (Princeton WordNet). Categories: existing live ids only, via WordNet lex/hypernym judgment (+ corpora/ISO fill).
