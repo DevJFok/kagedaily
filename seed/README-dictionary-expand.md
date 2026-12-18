@@ -59,7 +59,7 @@ Skips tokens already approved/banned. Does not bulk low-confidence DICT_STR left
 | Value | Behavior |
 |---|---|
 | `idle` | No-op |
-| `run 1` (or any non-idle) | Apply `seed/dict-expand-batch-1.json` via `apply-word-content.js` (KH-56 WordNet lemma → existing category expand). Idempotent create/retag with playable cats + objective autoTags. On `staging-platform` → staging Firestore; on `production` → prod Firestore (WIF, ad hoc only). Historical KH-41 batch remains at `seed/word-content-batch.json`. |
+| `run 1` / `run kh-56-N` (any non-idle) | Apply the active `seed/dict-expand-batch-*.json` via `apply-word-content.js` (KH-56 WordNet/corpora → existing category expand). Idempotent create/retag with playable cats + objective autoTags. On `staging-platform` → staging Firestore; on `production` → prod Firestore (WIF, ad hoc only). Historical KH-41 batch remains at `seed/word-content-batch.json`. |
 
 Does **not** invent parts-of-speech categories or new category docs.
 
