@@ -79,6 +79,12 @@ async function buildHighConfidenceRules() {
     periodicMetals,
     layMetals,
     dogs,
+    cats,
+    horses,
+    donkeys,
+    ponies,
+    rabbits,
+    dinosaurs,
     colors,
     fruits,
     vegetables,
@@ -88,17 +94,31 @@ async function buildHighConfidenceRules() {
     instruments,
     rivers,
     usCities,
+    englishTowns,
+    oceans,
     fish,
     shellfish,
     breadsPastries,
     pizzaToppings,
+    condiments,
+    sandwiches,
+    tea,
+    beerStyles,
     birdsNa,
     sports,
+    occupations,
+    musicGenres,
   ] = await Promise.all([
     loadIsoCountries(),
     loadPeriodicMetals(),
     loadJson(`${CORPORA_BASE}/materials/layperson-metals.json`),
     loadJson(`${CORPORA_BASE}/animals/dogs.json`),
+    loadJson(`${CORPORA_BASE}/animals/cats.json`),
+    loadJson(`${CORPORA_BASE}/animals/horses.json`),
+    loadJson(`${CORPORA_BASE}/animals/donkeys.json`),
+    loadJson(`${CORPORA_BASE}/animals/ponies.json`),
+    loadJson(`${CORPORA_BASE}/animals/rabbits.json`),
+    loadJson(`${CORPORA_BASE}/animals/dinosaurs.json`),
     loadJson(`${CORPORA_BASE}/colors/crayola.json`),
     loadJson(`${CORPORA_BASE}/foods/fruits.json`),
     loadJson(`${CORPORA_BASE}/foods/vegetables.json`),
@@ -108,12 +128,20 @@ async function buildHighConfidenceRules() {
     loadJson(`${CORPORA_BASE}/music/instruments.json`),
     loadJson(`${CORPORA_BASE}/geography/rivers.json`),
     loadJson(`${CORPORA_BASE}/geography/us_cities.json`),
+    loadJson(`${CORPORA_BASE}/geography/english_towns_cities.json`),
+    loadJson(`${CORPORA_BASE}/geography/oceans.json`),
     loadJson(`${CORPORA_BASE}/foods/fish.json`),
     loadJson(`${CORPORA_BASE}/foods/shellfish.json`),
     loadJson(`${CORPORA_BASE}/foods/breads_and_pastries.json`),
     loadJson(`${CORPORA_BASE}/foods/pizzaToppings.json`),
+    loadJson(`${CORPORA_BASE}/foods/condiments.json`),
+    loadJson(`${CORPORA_BASE}/foods/sandwiches.json`),
+    loadJson(`${CORPORA_BASE}/foods/tea.json`),
+    loadJson(`${CORPORA_BASE}/foods/beer_styles.json`),
     loadJson(`${CORPORA_BASE}/animals/birds_north_america.json`),
     loadJson(`${CORPORA_BASE}/sports/sports.json`),
+    loadJson(`${CORPORA_BASE}/humans/occupations.json`),
+    loadJson(`${CORPORA_BASE}/music/genres.json`),
   ]);
 
   const metals = new Set(periodicMetals);
@@ -121,6 +149,16 @@ async function buildHighConfidenceRules() {
 
   const dogSet = new Set();
   addTokens(dogSet, dogs.dogs);
+
+  const mammalSet = new Set();
+  addTokens(mammalSet, cats.cats || cats);
+  addTokens(mammalSet, horses.horses || horses);
+  addTokens(mammalSet, donkeys.donkeys || donkeys);
+  addTokens(mammalSet, ponies.ponies || ponies);
+  addTokens(mammalSet, rabbits.rabbits || rabbits);
+
+  const dinoSet = new Set();
+  addTokens(dinoSet, dinosaurs.dinosaurs || dinosaurs);
 
   const colorSet = new Set();
   addTokens(colorSet, (colors.colors || []).map((c) => c.color || c));
@@ -148,6 +186,10 @@ async function buildHighConfidenceRules() {
 
   const citySet = new Set();
   for (const c of usCities.cities || []) addTokens(citySet, [c.city || c]);
+  addTokens(citySet, englishTowns.cities || englishTowns.towns || englishTowns);
+
+  const waterSet = new Set();
+  addTokens(waterSet, oceans.oceans || oceans.seas || oceans);
 
   const fishSet = new Set();
   addTokens(fishSet, fish.fish);
@@ -160,6 +202,14 @@ async function buildHighConfidenceRules() {
 
   const pizzaSet = new Set();
   addTokens(pizzaSet, pizzaToppings.pizzaToppings || pizzaToppings.toppings);
+
+  const foodExtra = new Set();
+  addTokens(foodExtra, condiments.condiments || condiments);
+  addTokens(foodExtra, sandwiches.sandwiches || sandwiches);
+
+  const drinkSet = new Set();
+  addTokens(drinkSet, tea.teas || tea.tea || tea);
+  addTokens(drinkSet, beerStyles.beers || beerStyles.styles || beerStyles);
 
   const birdSet = new Set();
   addTokens(birdSet, birdsNa.birds);
@@ -175,6 +225,12 @@ async function buildHighConfidenceRules() {
     if (isPlayableWord(t) && t.length >= 6 && !sportDeny.has(t)) sportSet.add(t);
   }
 
+  const occupationSet = new Set();
+  addTokens(occupationSet, occupations.occupations || occupations.jobs || occupations);
+
+  const entertainmentSet = new Set();
+  addTokens(entertainmentSet, musicGenres.genres || musicGenres);
+
   const planets = new Set(['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto']);
 
   return [
@@ -182,6 +238,8 @@ async function buildHighConfidenceRules() {
     { why: 'metal name', cats: ['metal'], set: metals },
     { why: 'solar system body', cats: ['planet'], set: planets },
     { why: 'dog breed', cats: ['animal', 'dog', 'mammal'], set: dogSet },
+    { why: 'mammal (corpora)', cats: ['animal', 'mammal'], set: mammalSet },
+    { why: 'dinosaur', cats: ['animal', 'reptile'], set: dinoSet },
     { why: 'color name', cats: ['color'], set: colorSet },
     { why: 'fruit', cats: ['food', 'fruit'], set: fruitSet },
     { why: 'vegetable', cats: ['food', 'vegetable'], set: vegSet },
@@ -191,13 +249,18 @@ async function buildHighConfidenceRules() {
     { why: 'fabric', cats: ['fabric'], set: fabricSet },
     { why: 'musical instrument', cats: ['entertainment', 'instrument'], set: instrumentSet },
     { why: 'river', cats: ['river'], set: riverSet },
-    { why: 'US city', cats: ['city'], set: citySet },
+    { why: 'city / town', cats: ['city'], set: citySet },
+    { why: 'ocean / sea', cats: ['water'], set: waterSet },
     { why: 'bird', cats: ['animal', 'bird'], set: birdSet },
     { why: 'fish / shellfish', cats: ['animal', 'fish'], set: fishSet },
     { why: 'bread', cats: ['food', 'bread'], set: breadSet },
     { why: 'pastry / dessert', cats: ['food', 'dessert'], set: dessertSet },
     { why: 'pizza topping', cats: ['food', 'pizza topping'], set: pizzaSet },
+    { why: 'condiment / sandwich', cats: ['food'], set: foodExtra },
+    { why: 'drink (tea / beer)', cats: ['drink'], set: drinkSet },
     { why: 'sport', cats: ['sport'], set: sportSet },
+    { why: 'occupation', cats: ['occupation'], set: occupationSet },
+    { why: 'music genre', cats: ['entertainment'], set: entertainmentSet },
   ];
 }
 
