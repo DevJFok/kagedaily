@@ -206,8 +206,9 @@ exports.onReviewDecided = onDocumentUpdated({ document: 'kagedaily_reviews/{revi
   await decideReview(createDecisionStore(), event.params.reviewId, new Date());
 });
 
-// Word list for the game. Served through Hosting at /api/words, so browsers get one cached response
-// instead of reading every word from Firestore. Cache lifetime is one hour: approvals show up within that.
+// Word list for the game. Production Hosting still rewrites /api/words here.
+// Staging Hosting serves a prebuilt /dict/words.json snapshot at /api/words so the
+// ~68k dictionary is not built inside this request. Cache lifetime is one hour: approvals show up within that.
 exports.words = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(3) }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   try {

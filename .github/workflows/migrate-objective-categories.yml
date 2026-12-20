@@ -94,3 +94,11 @@ jobs:
           --apply
           --force-large
           --out ../../seed/objective-categories-proposal.json
+
+      - name: Publish staging words snapshot
+        if: steps.trigger.outputs.run == 'yes' && steps.trigger.outputs.env == 'staging'
+        env:
+          SEED_TOKEN: ${{ steps.auth_staging.outputs.access_token }}
+        run: |
+          chmod +x scripts/publish-staging-words-snapshot.sh
+          scripts/publish-staging-words-snapshot.sh

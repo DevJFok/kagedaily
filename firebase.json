@@ -36,6 +36,14 @@
       {
         "source": "/word-chain/**/*.@(js|css)",
         "headers": [{ "key": "Cache-Control", "value": "public, max-age=60, must-revalidate" }]
+      },
+      {
+        "source": "/api/words",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=300, must-revalidate" }]
+      },
+      {
+        "source": "/dict/**",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=300, must-revalidate" }]
       }
     ],
     "redirects": [
@@ -51,7 +59,7 @@
       }
     ],
     "rewrites": [
-      { "source": "/api/words", "function": { "functionId": "words", "region": "us-central1" } },
+      { "source": "/api/words", "destination": "/dict/words.json" },
       { "source": "/api/gallery-images", "function": { "functionId": "galleryImages", "region": "us-central1" } },
       { "source": "/api/archive", "function": { "functionId": "archive", "region": "us-central1" } },
       { "source": "/api/score", "function": { "functionId": "score", "region": "us-central1" } },

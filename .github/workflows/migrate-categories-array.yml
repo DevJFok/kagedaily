@@ -64,3 +64,11 @@ jobs:
         env:
           SEED_TOKEN: ${{ steps.auth.outputs.access_token }}
         run: node scripts/migrate-categories-array.js --apply
+
+      - name: Publish staging words snapshot
+        if: steps.trigger.outputs.run == 'yes'
+        env:
+          SEED_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          chmod +x scripts/publish-staging-words-snapshot.sh
+          scripts/publish-staging-words-snapshot.sh
