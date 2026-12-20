@@ -44,3 +44,10 @@ jobs:
         run: |
           npm ci
           node scripts/seed-cloud.js
+
+      - name: Publish staging words snapshot
+        env:
+          SEED_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          chmod +x scripts/publish-staging-words-snapshot.sh
+          scripts/publish-staging-words-snapshot.sh

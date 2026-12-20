@@ -63,6 +63,18 @@ Skips tokens already approved/banned. Does not bulk low-confidence DICT_STR left
 
 Does **not** invent parts-of-speech categories or new category docs.
 
+## Staging words snapshot (KH-57)
+
+Staging games load `/api/words` from a prebuilt Hosting file (`/dict/words.json`), not the Cloud Function. After a staging expand, copy, or admin word change, refresh the snapshot:
+
+| Value | Behavior |
+|---|---|
+| `idle` | No-op (`seed/run-publish-words-snapshot.txt`) |
+| `run 1` (or any non-idle) | Dump staging Firestore words + bans and redeploy Hosting |
+| Actions → Publish staging words snapshot | Same, by hand |
+
+Staging expand/copy/seed workflows republish automatically. Production `/api/words` is unchanged until a later cutover.
+
 ### Regenerating a dictionary expand batch
 
 ```bash

@@ -60,3 +60,11 @@ jobs:
         run: |
           npm ci
           node scripts/copy-to-staging.js
+
+      - name: Publish staging words snapshot
+        if: steps.trigger.outputs.run == 'yes'
+        env:
+          SEED_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          chmod +x scripts/publish-staging-words-snapshot.sh
+          scripts/publish-staging-words-snapshot.sh

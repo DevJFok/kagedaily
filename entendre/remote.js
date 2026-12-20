@@ -134,7 +134,9 @@
   async function load() {
     try {
       if (CONFIG.wordsApi) {
-        var payload = await (await fetch(CONFIG.wordsApi)).json();
+        var wordsRes = await fetch(CONFIG.wordsApi);
+        if (!wordsRes.ok) throw new Error('words api http ' + wordsRes.status);
+        var payload = await wordsRes.json();
         if (!payload || !payload.wordRows || !payload.blockRows) throw new Error('words api returned no lists');
         buildLists(payload.wordRows, payload.blockRows);
       } else {
