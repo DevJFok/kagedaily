@@ -5,11 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Gallery · Kage Daily</title>
 <meta name="description" content="One theme, three rounds of six clues. Guess each person or give up and move on; after all six cards are open you get three more tries. Guess the theme anytime — fewer guesses score higher.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Manrope:wght@400;600;700&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site-chrome.css">
 <link rel="stylesheet" href="../assets/private-rooms.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body class="has-site-chrome">
+<body class="has-site-chrome ui-arcade">
 <header class="site-chrome" data-chrome>
   <div class="site-chrome-left">
     <button type="button" class="site-menu-btn" id="site-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
@@ -39,7 +42,7 @@
         <span class="stat">Best <strong id="best">0</strong></span>
       </div>
     </div>
-    <p class="lead">One overarching theme, three rounds of six associated items and places — only one set of six on screen at a time. Within a round, clues climb from niche to popular. Rounds go easiest person first, hardest last. Guess the person or give up to move on; once all six cards are open you get three more person guesses, then the next set. Guess the theme anytime. Fewer total guesses score higher.</p>
+    <p class="lead">One theme, three rounds of six. Guess the person or give up; guess the theme anytime. Fewer guesses score higher.</p>
     <div class="mode-actions">
       <button type="button" class="btn primary" id="play-daily">Play today</button>
       <button type="button" class="btn" id="play-unlimited">Unlimited</button>
@@ -50,8 +53,14 @@
 
   <section class="screen" id="play" hidden>
     <div class="play-top">
-      <span class="mode-tag" id="mode-tag">Daily</span>
-      <span class="score-live" id="score-live" aria-live="polite">—</span>
+      <div class="play-top-copy">
+        <span class="mode-tag" id="mode-tag">Daily</span>
+        <span class="score-live" id="score-live" aria-live="polite">—</span>
+      </div>
+      <button type="button" class="hud-more" id="hud-more" aria-label="More play options" aria-expanded="false" aria-controls="hud-menu">⋯</button>
+    </div>
+    <div class="hud-menu" id="hud-menu" hidden>
+      <button type="button" class="btn ghost" id="quit-play-hud">Quit to menu</button>
     </div>
     <div class="gallery gallery-set" id="gallery" aria-label="Gallery — current round of six clues"></div>
     <div class="msg" id="msg" role="status"></div>
@@ -157,6 +166,19 @@
 <script src="app.js"></script>
 <script>
   if (window.SiteChrome) window.SiteChrome.init();
+  (function () {
+    var more = document.getElementById('hud-more');
+    var menu = document.getElementById('hud-menu');
+    var hudQuit = document.getElementById('quit-play-hud');
+    var quit = document.getElementById('quit-play');
+    if (!more || !menu) return;
+    more.addEventListener('click', function () {
+      var open = menu.hidden;
+      menu.hidden = !open;
+      more.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    if (hudQuit && quit) hudQuit.addEventListener('click', function () { quit.click(); });
+  })();
 </script>
 </body>
 </html>

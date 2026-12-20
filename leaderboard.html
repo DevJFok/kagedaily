@@ -6,21 +6,34 @@
 <meta name="google-adsense-account" content="ca-pub-5667804921944524">
 <title>Leaderboard · Kage Daily</title>
 <meta name="description" content="Today’s Kage Daily leaderboard across all daily games.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site-chrome.css">
 <style>
   :root {
-    --bg: #2b0a16;
-    --panel: #3a1222;
-    --accent: #ff3654;
-    --accent-text: #ff9f1c;
-    --done: #3ddc97;
-    --cream: #f8ecd8;
-    --plum: #2b0a16;
-    --muted: #d0aab5;
-    --line: #5a2236;
+    --bg: #161412;
+    --panel: #1d1b19;
+    --accent: #f0c56a;
+    --accent-text: #f0c56a;
+    --done: #7dbe96;
+    --cream: #f4efe6;
+    --plum: #161412;
+    --muted: #b7b1a6;
+    --line: rgba(244, 239, 230, 0.14);
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; min-height: 100%; background: #0b1430 url("assets/home-bg.svg") center top / cover no-repeat fixed; color: var(--cream); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  html, body {
+    margin: 0; min-height: 100%; color: var(--cream);
+    font-family: Outfit, system-ui, -apple-system, "Segoe UI", sans-serif;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(120% 70% at 50% -10%, rgba(240, 197, 106, 0.07), transparent 52%),
+      linear-gradient(rgba(244, 239, 230, 0.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(244, 239, 230, 0.028) 1px, transparent 1px);
+    background-size: auto, 32px 32px, 32px 32px;
+    background-attachment: fixed;
+  }
   a { color: inherit; }
   .wrap { max-width: 960px; margin: 0 auto; padding: 8px 16px 32px; }
   .board { margin: 0; padding: 14px; border-radius: 12px; background: var(--panel); border: 0.5px solid var(--line); }
@@ -67,7 +80,7 @@
   }
 </style>
 </head>
-<body>
+<body class="ui-arcade">
 <div class="wrap">
   <header class="site-chrome" data-chrome>
     <div class="site-chrome-left">

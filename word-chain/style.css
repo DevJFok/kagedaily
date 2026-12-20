@@ -1,12 +1,12 @@
 :root {
-  --bg: #123038;
-  --panel: #1a414c;
+  --bg: #10282e;
+  --panel: #17363e;
   --ink: #f3f0e8;
   --muted: #9bb4b8;
-  --accent: #e8a35a;
+  --accent: #d4a05a;
   --good: #6fbf8b;
   --bad: #d96b5c;
-  --link: #7ec8d4;
+  --link: #c9a15a;
   --vvh: 100dvh;
 }
 * { box-sizing: border-box; }
@@ -28,10 +28,10 @@ body {
   height: var(--vvh, 100dvh);
   max-height: var(--vvh, 100dvh);
   background:
-    radial-gradient(ellipse 90% 55% at 50% -10%, rgba(232, 163, 90, 0.18), transparent 55%),
-    linear-gradient(165deg, #0c242c 0%, var(--bg) 45%, #0e2e36 100%);
+    radial-gradient(ellipse 90% 55% at 50% -10%, rgba(212, 160, 90, 0.12), transparent 55%),
+    linear-gradient(180deg, #0d2228 0%, var(--bg) 48%, #0c242a 100%);
   color: var(--ink);
-  font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-family: Newsreader, "Palatino Linotype", Palatino, Georgia, serif;
   overflow: hidden;
   overscroll-behavior: none;
   display: flex;
@@ -65,7 +65,9 @@ body > .site-auth-error { flex: 0 0 auto; width: 100%; }
   flex: 1 1 auto; min-height: 0;
   display: flex; flex-direction: column;
 }
+#game:has(#playArea:not([hidden])) .letter-block { display: none; }
 .timer {
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
   font-size: 0.85rem; font-weight: 700; color: #fff;
   background: rgba(0, 0, 0, 0.22);
   border-radius: 999px; padding: 4px 9px; font-variant-numeric: tabular-nums;
@@ -76,6 +78,7 @@ body > .site-auth-error { flex: 0 0 auto; width: 100%; }
   min-width: 3.5rem; justify-content: center;
   background: rgba(0, 0, 0, 0.28);
   border-radius: 10px; padding: 5px 10px;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
   font-size: 1rem; font-weight: 700; color: #fff;
   font-variant-numeric: tabular-nums;
 }
@@ -93,6 +96,7 @@ body > .site-auth-error { flex: 0 0 auto; width: 100%; }
 }
 .letter-kicker {
   margin: 0 0 4px;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
   font-size: 0.8rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -131,16 +135,17 @@ body.keyboard-open .need-hint { margin: 0 0 6px; font-size: 0.72rem; }
   align-self: stretch;
   min-width: 2.6rem;
   padding: 0 10px;
-  border-radius: 10px;
-  background: rgba(126, 200, 212, 0.16);
-  border: 1.5px solid var(--link);
-  color: #fff;
+  border-radius: 8px;
+  background: rgba(212, 160, 90, 0.1);
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
   font-size: 1.35rem;
   font-weight: 700;
   text-transform: uppercase;
 }
 .need-hint {
   margin: 0 0 10px;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
   font-size: 0.78rem;
   color: var(--muted);
   text-align: center;
@@ -166,6 +171,7 @@ body.keyboard-open .need-hint { margin: 0 0 6px; font-size: 0.72rem; }
 }
 .stat-num {
   display: block;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
   font-size: 1.15rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -174,6 +180,7 @@ body.keyboard-open .need-hint { margin: 0 0 6px; font-size: 0.72rem; }
 .stat-label {
   display: block;
   margin-top: 2px;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
   font-size: 0.68rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -187,9 +194,9 @@ body.keyboard-open .need-hint { margin: 0 0 6px; font-size: 0.72rem; }
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-content: flex-start;
-  gap: 8px;
+  gap: 0;
   padding: 4px 2px 8px;
 }
 .chain-empty {
@@ -200,25 +207,27 @@ body.keyboard-open .need-hint { margin: 0 0 6px; font-size: 0.72rem; }
   width: 100%;
 }
 .chain-word {
-  display: inline-block;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--panel);
-  border: 1px solid rgba(232, 163, 90, 0.35);
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  width: 100%;
+  padding: 8px 2px;
+  border-bottom: 1px solid rgba(243, 240, 232, 0.1);
+  font-weight: 600;
+  letter-spacing: 0.01em;
   text-transform: lowercase;
-  animation: chain-in 0.28s ease;
+  animation: chain-in 0.16s ease;
 }
-.chain-arrow {
-  align-self: center;
+.chain-last {
   color: var(--accent);
   font-weight: 700;
-  opacity: 0.85;
+  text-transform: uppercase;
+  font-size: 0.95rem;
 }
+.chain-arrow { display: none; }
 @keyframes chain-in {
-  from { opacity: 0; transform: translateY(6px) scale(0.96); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .chain-word { animation: none; }
@@ -252,7 +261,7 @@ body.keyboard-open .need-hint { margin: 0 0 6px; font-size: 0.72rem; }
 
 .dock { flex: 0 0 auto; }
 .entry {
-  display: flex; align-items: stretch; border: 2px solid var(--accent); border-radius: 999px; overflow: hidden; background: #f7efe0;
+  display: flex; align-items: stretch; border: 0; border-radius: 999px; overflow: hidden; background: #f7efe0;
 }
 .entry-field {
   flex: 1 1 auto;
@@ -291,17 +300,18 @@ body.keyboard-open .need-hint { margin: 0 0 6px; font-size: 0.72rem; }
 .len-counter.is-open .len-counter-num { color: var(--accent); }
 .entry > button {
   flex: 0 0 auto;
-  border: 0; border-left: 2px solid var(--accent); background: var(--accent); color: #123038;
-  font: inherit; font-weight: 700; padding: 0 14px; cursor: pointer;
+  border: 0; background: var(--accent); color: #1a1408;
+  font-family: "IBM Plex Sans", system-ui, sans-serif; font-weight: 700; padding: 0 14px; cursor: pointer;
 }
 .actions { display: grid; gap: 8px; margin-top: 8px; }
 body.keyboard-open .actions { display: none; }
 body.input-focused #again { display: none !important; }
 .btn {
-  width: 100%; border: 2px solid var(--accent); border-radius: 999px; background: transparent;
-  color: var(--ink); font: inherit; font-weight: 700; font-size: 1.05rem; padding: 12px; cursor: pointer;
+  width: 100%; border: 0; border-radius: 999px; background: #d4894a;
+  color: #1a1408; font-family: "IBM Plex Sans", system-ui, sans-serif; font-weight: 700; font-size: 1.05rem; padding: 12px; cursor: pointer;
 }
-.btn.primary { background: var(--accent); color: #123038; }
+.btn.primary { background: #d4894a; color: #1a1408; }
+#reopen, #again, #privateRoom, #privateRoomEnd, #againEnd, #homeEnd { background: transparent; border: 1.5px solid rgba(243, 240, 232, 0.28); color: var(--ink); }
 .btn:disabled { opacity: 0.45; cursor: default; }
 
 .overlay {
@@ -335,3 +345,8 @@ body.input-focused #again { display: none !important; }
   color: var(--ink); font-size: 1.8rem; line-height: 1; padding: 4px 8px; cursor: pointer;
 }
 .loading { text-align: center; color: var(--muted); padding: 40px 12px; }
+
+@media (min-width: 860px) {
+  .wrap { max-width: 560px; }
+  .stat-num { font-size: 1.3rem; }
+}

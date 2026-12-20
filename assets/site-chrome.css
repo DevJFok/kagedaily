@@ -150,3 +150,43 @@
   .site-auth-btn { min-height: 32px; padding: 0 10px; font-size: 12px; }
   .site-auth-status { display: none; }
 }
+
+/* Homepage B / arcade chrome. Which First and admin keep the default bar above. */
+body.ui-arcade .site-chrome {
+  --sc-fg: #f4efe6;
+  --sc-muted: #b7b1a6;
+  --sc-line: rgba(244, 239, 230, 0.16);
+  --sc-panel: #1a1816;
+  background: rgba(18, 16, 15, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  font-family: Outfit, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+body.ui-arcade .site-chrome-brand {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+body.ui-arcade .site-menu-btn {
+  border-color: transparent;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+}
+body.ui-arcade .site-menu-btn:hover,
+body.ui-arcade .site-menu-btn:focus-visible {
+  border-color: rgba(244, 239, 230, 0.28);
+}
+body.ui-arcade .site-auth-btn {
+  min-height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #f0c56a;
+  color: #1a1408;
+  font-weight: 600;
+}
+body.ui-arcade .site-auth-btn:hover,
+body.ui-arcade .site-auth-btn:focus-visible {
+  background: #f6d489;
+  outline: 2px solid #f0c56a;
+  outline-offset: 2px;
+}
+body.ui-arcade .site-auth-error { color: #f0c56a; }

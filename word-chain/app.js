@@ -166,17 +166,16 @@
       host.appendChild(empty);
       return;
     }
-    state.chain.forEach(function (word, i) {
-      if (i > 0) {
-        var arrow = document.createElement('span');
-        arrow.className = 'chain-arrow';
-        arrow.setAttribute('aria-hidden', 'true');
-        arrow.textContent = '→';
-        host.appendChild(arrow);
-      }
-      var pill = document.createElement('span');
+    state.chain.forEach(function (word) {
+      var pill = document.createElement('div');
       pill.className = 'chain-word';
-      pill.textContent = word;
+      var label = document.createElement('span');
+      label.textContent = word;
+      var last = document.createElement('span');
+      last.className = 'chain-last';
+      last.textContent = word.slice(-1);
+      pill.appendChild(label);
+      pill.appendChild(last);
       host.appendChild(pill);
     });
     host.scrollTop = host.scrollHeight;
