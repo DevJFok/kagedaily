@@ -585,17 +585,24 @@ const {
 const { prepareManualWord, prepareWordEdit } = require('./lib/adminWord');
 const { normalizeCategories } = require('./lib/categories');
 const {
-  buildCategoryBrowser, categoryDetail, wordMembershipRows, docsInCategory,
+  buildCategoryBrowser, categoryDetail, wordMembershipRows,
 } = require('./lib/adminCategoryBrowser');
+const { loadWordRows, loadWordsInCategory, EDITOR_FIELDS } = require('./lib/wordLoad');
+
+function wordLoadOptions(fields) {
+  return {
+    fields,
+    documentId: admin.firestore.FieldPath.documentId(),
+  };
+}
 
 async function playableMap() {
-  const snap = await admin.firestore().collection('kagedaily_words').get();
-  return categoryWords(snap.docs.map((d) => d.data()));
+  const rows = await loadWordRows(admin.firestore(), wordLoadOptions(['word', 'categories']));
+  return categoryWords(rows);
 }
 
 async function loadWordDocs() {
-  const snap = await admin.firestore().collection('kagedaily_words').get();
-  return snap.docs.map((d) => ({ id: d.id, word: d.id, ...d.data() }));
+  return loadWordRows(admin.firestore(), wordLoadOptions(EDITOR_FIELDS));
 }
 
 async function loadCategoryDocs() {
@@ -752,8 +759,7 @@ exports.adminCategoryWords = onRequest({ region: 'us-central1', cors: false, max
   if (!(await adminUid(req))) return res.status(403).json({ ok: false, error: 'admin only' });
   try {
     const category = normCat(req.query.category);
-    const [catDocs, wordDocs] = await Promise.all([loadCategoryDocs(), loadWordDocs()]);
-    const map = categoryWords(wordDocs);
+    const [catDocs, map] = await Promise.all([loadCategoryDocs(), playableMap()]);
     const categories = buildCategoryBrowser(catDocs, liveCountMap(map));
     // Playable tags not present in the tree (length / starts-with leftovers already filtered) still
     // appear as flat picker rows so older Word DB links keep working.
@@ -780,9 +786,10 @@ exports.adminCategoryWords = onRequest({ region: 'us-central1', cors: false, max
     if (!category) return res.json({ ok: true, categories });
 
     const detail = categoryDetail(categories, category);
-    let inCat = docsInCategory(wordDocs, category);
+    let inCat = await loadWordsInCategory(admin.firestore(), category, wordLoadOptions());
     if (!inCat.length && map.has(category)) {
       const want = map.get(category);
+      const wordDocs = await loadWordDocs();
       inCat = wordDocs.filter((w) => w && want.has(String(w.word || w.id || '').toLowerCase()));
     }
     if (!inCat.length && !map.has(category)) {
