@@ -46,6 +46,157 @@ function eachSiteFile(dir, fn) {
   }
 }
 
+function mustReplace(s, from, to, label) {
+  if (!s.includes(from)) throw new Error('staging build could not ' + label);
+  return s.replace(from, to);
+}
+
+// Staging homepage: Entendre leaves the current game list and lives on /archive.
+// Source index.html still includes Entendre so a production build does not change production.
+function archiveEntendreOnStagingHome(s) {
+  s = mustReplace(s,
+    'Play today\'s Entendre, keep your streak, and share your score.',
+    'Play today\'s puzzle, keep your streak, and share your score.',
+    'update the staging homepage description');
+  s = mustReplace(s,
+    'Entendre → Staircase → Gallery → Which First → Word Chain → future',
+    'Staircase → Gallery → Which First → Word Chain → future',
+    'update the staging homepage game order comment');
+  s = mustReplace(s,
+    '<a href="leaderboard.html">Leaderboard</a>',
+    '<a href="leaderboard.html">Leaderboard</a>\n      <a href="archive/">Archive</a>',
+    'add the staging homepage Archive menu link');
+  s = mustReplace(s,
+    '<section class="banner theme-entendre" id="today-box" aria-labelledby="today-title">',
+    '<section class="banner theme-staircase" id="today-box" aria-labelledby="today-title">',
+    'switch the staging homepage featured banner off Entendre');
+  s = mustReplace(s,
+    '<img class="banner-logo" id="today-logo" src="assets/entendre-logo.png" width="72" height="72" alt="">',
+    '<img class="banner-logo" id="today-logo" src="assets/staircase-logo.png" width="72" height="72" alt="">',
+    'switch the staging homepage featured logo');
+  s = mustReplace(s, '<h1 class="name" id="today-title">Entendre</h1>',
+    '<h1 class="name" id="today-title">Staircase</h1>',
+    'switch the staging homepage featured title');
+  s = mustReplace(s,
+    '<p class="desc" id="today-desc">Two categories. Two minutes. Words that fit both score the most.</p>',
+    '<p class="desc" id="today-desc">Climb a category by filling words of increasing length.</p>',
+    'switch the staging homepage featured blurb');
+  s = mustReplace(s, '<a class="play" id="today-play" href="entendre/">Play today</a>',
+    '<a class="play" id="today-play" href="staircase/">Play today</a>',
+    'switch the staging homepage featured play link');
+  s = mustReplace(s,
+    '<a href="privacy.html">Privacy</a>',
+    '<a href="privacy.html">Privacy</a>\n    <a href="archive/">Archive</a>',
+    'add the staging homepage Archive footer link');
+  s = mustReplace(s,
+    `      {
+        id: 'entendre',
+        name: 'Entendre',
+        blurb: 'Two categories. Two minutes. Words that fit both score the most.',
+        tileBlurb: 'Double meanings',
+        href: 'entendre/',
+        theme: 'theme-entendre',
+        logo: 'assets/entendre-logo.png',
+        playedKey: PLAYED_KEY
+      },
+`,
+    '',
+    'remove Entendre from the staging homepage game list');
+  s = mustReplace(s,
+    `        playedKey: STAIRCASE_PLAYED_KEY
+      },`,
+    `        playedKey: STAIRCASE_PLAYED_KEY,
+        scoresKey: 'staircase_scores'
+      },`,
+    'add Staircase scores on the staging homepage');
+  s = mustReplace(s,
+    `        playedKey: GALLERY_PLAYED_KEY
+      },`,
+    `        playedKey: GALLERY_PLAYED_KEY,
+        scoresKey: 'portrait_scores'
+      },`,
+    'add Gallery scores on the staging homepage');
+  s = mustReplace(s,
+    `        playedKey: WHICH_FIRST_PLAYED_KEY
+      },`,
+    `        playedKey: WHICH_FIRST_PLAYED_KEY,
+        scoresKey: 'which_first_scores'
+      },`,
+    'add Which First scores on the staging homepage');
+  s = mustReplace(s,
+    `        playedKey: WORD_CHAIN_PLAYED_KEY
+      }`,
+    `        playedKey: WORD_CHAIN_PLAYED_KEY,
+        scoresKey: 'word_chain_scores'
+      }`,
+    'add Word Chain scores on the staging homepage');
+  s = mustReplace(s,
+    `    function scoresForView() {
+      var local = readJson(SCORES_KEY, {});
+      if (!signedIn() || !remote) return local;
+      var merged = {};
+      Object.keys(local).forEach(function (d) { merged[d] = local[d]; });
+      Object.keys(remote).forEach(function (d) { merged[d] = remote[d]; });
+      return merged;
+    }
+
+    function playedDates() {
+      var list = readJson(PLAYED_KEY, []);
+      if (signedIn() && remote) Object.keys(remote).forEach(function (d) { if (list.indexOf(d) < 0) list.push(d); });
+      return list;
+    }
+
+    function gameFinishedToday(game, today) {
+      if (game.id === 'entendre') return playedDates().indexOf(today) >= 0;
+      return readJson(game.playedKey, []).indexOf(today) >= 0;
+    }`,
+    `    function featuredGame(today) {
+      return orderedGames(today)[0] || GAMES[0];
+    }
+
+    function scoresForView(game) {
+      return readJson(game.scoresKey, {});
+    }
+
+    function playedDates(game) {
+      return readJson(game.playedKey, []);
+    }
+
+    function gameFinishedToday(game, today) {
+      return playedDates(game).indexOf(today) >= 0;
+    }`,
+    'retarget staging homepage week and finished state off Entendre');
+  s = mustReplace(s,
+    `      var featured = ordered[0] || GAMES[0];`,
+    `      var featured = featuredGame(today);`,
+    'use featuredGame on the staging homepage');
+  s = mustReplace(s,
+    `      var today = nyDateString(new Date());
+      var played = playedDates();
+      var scores = scoresForView();`,
+    `      var today = nyDateString(new Date());
+      var featured = featuredGame(today);
+      var played = playedDates(featured);
+      var scores = scoresForView(featured);`,
+    'retarget staging homepage Your week to the featured current game');
+  s = mustReplace(s,
+    `    function refreshScores() {
+      remote = null;
+      renderWeek();
+      renderGameBoxes();
+      if (signedIn()) acct.loadScores().then(function (s) { remote = s; renderWeek(); renderGameBoxes(); });
+    }`,
+    `    function refreshScores() {
+      renderWeek();
+      renderGameBoxes();
+    }`,
+    'stop loading Entendre account scores onto the staging homepage');
+  if (s.includes("id: 'entendre'") || s.includes('href="entendre/"') || s.includes('href="entendre/"')) {
+    throw new Error('staging homepage still presents Entendre as a current game');
+  }
+  return s;
+}
+
 function htmlStaging(s) {
   s = s.replace(/<head>/i, '<head>\n  <meta name="robots" content="noindex,nofollow">');
   s = s.replace(/<body([^>]*)>/i, (m) => m + '\n' + BANNER);
@@ -63,6 +214,7 @@ for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html',
 }
 copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
 copyDir(path.join(ROOT, 'entendre'), path.join(OUT, 'entendre'));
+copyDir(path.join(ROOT, 'archive'), path.join(OUT, 'archive'));
 copyDir(path.join(ROOT, 'staircase'), path.join(OUT, 'staircase'));
 copyDir(path.join(ROOT, 'gallery'), path.join(OUT, 'gallery'));
 copyDir(path.join(ROOT, 'which-first'), path.join(OUT, 'which-first'));
@@ -72,7 +224,16 @@ fs.mkdirSync(path.join(OUT, 'admin'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'staging-admin', 'index.html'), path.join(OUT, 'admin', 'index.html'));
 fs.rmSync(path.join(OUT, 'CNAME'), { force: true }); // staging is not a custom domain build
 
-for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html', 'entendre/index.html', 'staircase/index.html', 'gallery/index.html', 'which-first/index.html', 'word-chain/index.html']) edit(f, htmlStaging);
+for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html', 'archive/index.html', 'entendre/index.html', 'staircase/index.html', 'gallery/index.html', 'which-first/index.html', 'word-chain/index.html']) edit(f, htmlStaging);
+edit('index.html', archiveEntendreOnStagingHome);
+edit('leaderboard.html', (s) => mustReplace(s,
+  '<a href="leaderboard.html" aria-current="page">Leaderboard</a>',
+  '<a href="leaderboard.html" aria-current="page">Leaderboard</a>\n        <a href="archive/">Archive</a>',
+  'add the staging leaderboard Archive menu link'));
+edit('entendre/index.html', (s) => mustReplace(s,
+  '<a href="/leaderboard.html">Leaderboard</a>',
+  '<a href="/leaderboard.html">Leaderboard</a>\n      <a href="/archive/">Archive</a>',
+  'add the staging Entendre Archive menu link'));
 fs.rmSync(path.join(OUT, 'entendre', 'ads.js'), { force: true });
 
 // App Check, game page: the token wrapper loads before review-queue.js; the App Check library loads after account.js.
@@ -123,6 +284,11 @@ function addHomeAppCheck(file) {
 }
 const homeAppCheckAdded = addHomeAppCheck('index.html');
 const leaderboardAppCheckAdded = addHomeAppCheck('leaderboard.html');
+const archiveAppCheckAdded = edit('archive/index.html', (s) => {
+  const accountTag = '<script src="/entendre/account.js"></script>';
+  if (!s.includes(accountTag)) throw new Error('staging build could not find /entendre/account.js in archive/index.html');
+  return s.replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>\n<script src="/entendre/appcheck.js"></script>');
+});
 
 const reviewChanged = edit('entendre/review-queue.js', (s) =>
   s.replace(/var CONFIG = \{[^}]*\};/, "var CONFIG = { endpoint: '/api/submit-words', scoreEndpoint: '/api/score', statsEndpoint: '/api/stats', staircaseWordEndpoint: '/api/staircase-word', staircasePopularityEndpoint: '/api/staircase-popularity', archivePost: false, statsEnabled: true, batchSize: 50, dailyCap: 200 };"));
@@ -153,6 +319,7 @@ eachSiteFile(OUT, (p) => {
   const before = fs.readFileSync(p, 'utf8');
   let after = before;
   for (const origin of PROD_ORIGINS) after = after.split(origin).join(STAGING_ORIGIN);
+  after = after.split(STAGING_ORIGIN + '/entendre/').join(STAGING_ORIGIN + '/archive/entendre/');
   if (after !== before) { fs.writeFileSync(p, after); linksRepointed++; }
 });
 
@@ -168,5 +335,5 @@ if (leftovers.length) throw new Error('Production identifier left in: ' + leftov
 
 console.log(JSON.stringify({ built: OUT, reviewEndpointSet: reviewChanged, firebaseConfigRemoved: firebaseChanged,
   sheetsRepointed: remoteChanged, roomDatabase: STAGING_DB_URL, prodLinksRepointed: linksRepointed, appCheckAdded,
-  homeAppCheckAdded, leaderboardAppCheckAdded, staircaseAppCheckAdded, galleryAppCheckAdded, whichFirstAppCheckAdded,
+  homeAppCheckAdded, leaderboardAppCheckAdded, archiveAppCheckAdded, staircaseAppCheckAdded, galleryAppCheckAdded, whichFirstAppCheckAdded,
   wordChainAppCheckAdded }));
