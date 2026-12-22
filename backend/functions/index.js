@@ -207,8 +207,9 @@ exports.onReviewDecided = onDocumentUpdated({ document: 'kagedaily_reviews/{revi
 });
 
 // Word list for the game. Production Hosting still rewrites /api/words here.
-// Staging Hosting serves a prebuilt /dict/words.json snapshot at /api/words so the
-// ~68k dictionary is not built inside this request. Cache lifetime is one hour: approvals show up within that.
+// Staging Hosting serves a versioned gzip snapshot. Games read /dict/words.meta.json,
+// then fetch /dict/words.<hash>.json.gz. /api/words still rewrites to the full JSON
+// fallback. The ~68k dictionary is not built inside this request.
 exports.words = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(3) }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   try {

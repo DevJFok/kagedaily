@@ -9,6 +9,8 @@ const {
   bansFromDocs,
   snapshotCounts,
   assertSnapshot,
+  sha256Hex,
+  writePublishedSnapshot,
   writeSnapshot,
 } = require('../lib/wordSnapshot');
 const { buildWordPayload } = require('../lib/wordPayload');
@@ -54,4 +56,31 @@ test('writeSnapshot writes compact JSON the games can parse', () => {
   const withGz = writeSnapshot(out, payload, { gzipFile: true });
   const unzipped = zlib.gunzipSync(fs.readFileSync(withGz.gzipPath));
   assert.deepStrictEqual(JSON.parse(unzipped.toString('utf8')), payload);
+});
+
+test('writePublishedSnapshot writes a hashed gzip file and a tiny pointer', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'words-pub-'));
+  const out = path.join(dir, 'dict', 'words.json');
+  const payload = buildWordPayload(
+    [{ word: 'oak', categories: ['tree', '3 letters'], plural: 'oaks', singular: null }],
+    [{ word: 'nope' }]
+  );
+  const first = writePublishedSnapshot(out, payload);
+  const json = fs.readFileSync(out);
+  assert.strictEqual(first.hash, sha256Hex(json));
+  assert.strictEqual(first.pointer.hash, first.hash);
+  assert.strictEqual(first.pointer.words, 1);
+  assert.strictEqual(first.pointer.bans, 1);
+  assert.strictEqual(first.pointer.bytes, first.gzipBytes);
+  assert.strictEqual(first.pointer.file, '/dict/words.' + first.hash + '.json.gz');
+  const pointer = JSON.parse(fs.readFileSync(first.pointerPath, 'utf8'));
+  assert.deepStrictEqual(pointer, first.pointer);
+  assert.ok(first.pointerBytes < 400);
+  const unzipped = zlib.gunzipSync(fs.readFileSync(first.gzipPath));
+  assert.deepStrictEqual(JSON.parse(unzipped.toString('utf8')), payload);
+  fs.writeFileSync(path.join(dir, 'dict', 'words.' + 'a'.repeat(64) + '.json.gz'), 'old');
+  const second = writePublishedSnapshot(out, payload);
+  assert.strictEqual(second.hash, first.hash);
+  assert.ok(!fs.existsSync(path.join(dir, 'dict', 'words.' + 'a'.repeat(64) + '.json.gz')));
+  assert.ok(fs.existsSync(second.gzipPath));
 });

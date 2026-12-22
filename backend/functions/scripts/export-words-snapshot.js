@@ -1,4 +1,5 @@
 // Dump staging Firestore words + bans to a static JSON snapshot for Hosting.
+// Also writes words.meta.json and words.<hash>.json.gz next to --out.
 // Staging by default. Production requires --project kagedaily --i-understand-production.
 //   SEED_TOKEN=... node scripts/export-words-snapshot.js --out ../../staging-site/dict/words.json
 const {
@@ -7,7 +8,7 @@ const {
   PROD_PROJECT,
   assertSnapshot,
   loadPayloadFromFirestore,
-  writeSnapshot,
+  writePublishedSnapshot,
 } = require('../lib/wordSnapshot');
 
 function argValue(name, fallback) {
@@ -43,7 +44,7 @@ async function main() {
     publicWords,
   });
   const counts = assertSnapshot(payload, { minWords });
-  const written = writeSnapshot(outPath, payload, { gzipFile: hasFlag('--gzip-file') });
+  const written = writePublishedSnapshot(outPath, payload);
   console.log(JSON.stringify({
     ok: true,
     project: projectId,
@@ -52,6 +53,9 @@ async function main() {
     path: written.path,
     bytes: written.bytes,
     gzipBytes: written.gzipBytes || 0,
+    hash: written.hash || '',
+    gzipPath: written.gzipPath || '',
+    pointerPath: written.pointerPath || '',
     publicWords: Boolean(publicWords && !token),
   }));
 }

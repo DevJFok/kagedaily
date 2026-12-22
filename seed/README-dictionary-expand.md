@@ -65,7 +65,7 @@ Does **not** invent parts-of-speech categories or new category docs.
 
 ## Staging words snapshot (KH-57)
 
-Staging games load `/api/words` from a prebuilt Hosting file (`/dict/words.json`), not the Cloud Function. After a staging expand, copy, or admin word change, refresh the snapshot:
+Staging games load a hashed gzip snapshot named by `/dict/words.meta.json`, not the Cloud Function. `/api/words` still serves the uncompressed Hosting JSON as a fallback. After a staging expand, copy, or admin word change, refresh the snapshot:
 
 | Value | Behavior |
 |---|---|

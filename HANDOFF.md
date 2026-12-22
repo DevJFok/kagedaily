@@ -140,7 +140,7 @@ Hosting rewrites `/api/*` to these functions; the rewrites are in `firebase.json
 
 | Path | Function | What it does |
 |---|---|---|
-| `/api/words` | staging: static `/dict/words.json`; production: `words` | Approved words and bans. Staging serves a Hosting snapshot; production still uses the Cloud Function (1 hour cache). |
+| `/api/words` | staging: static `/dict/words.json`; production: `words` | Approved words and bans. Staging games read `/dict/words.meta.json` then the hashed gzip file; `/api/words` remains the full JSON fallback. Production still uses the Cloud Function (1 hour cache). |
 | `/api/gallery-images` | `galleryImages` | Gallery shared image library metadata + Storage URLs, cached 5 minutes |
 | `/api/archive` | `archive` | Daily schedule, cached for 5 minutes |
 | `/api/score` | `score` | Saves a score. One daily score per account per day. Updates the daily curve stats or the endless curve stats. |
@@ -243,6 +243,6 @@ The Google Sheets (word list and archive) are now **historical copies only**. Pr
 20. **Staircase on staging: mockup in PR #37.** Daily-only at `/staircase/`, homepage tile, score + stats `game_id=staircase`. Separate daily category via date hash (avoids Entendre's A/B when possible). Do **not** merge to `production` until the owner says release.
 
 ### Known small issues
-- Staging `/api/words` is a Hosting snapshot (`staging-site/dict/words.json`). It refreshes on Deploy staging, after staging word expands/copies, or via Actions → Publish staging words snapshot. Production `/api/words` is still cached for 1 hour.
+- Staging games load a versioned gzip word list (`staging-site/dict/words.<hash>.json.gz`) named by `/dict/words.meta.json`. The uncompressed `/dict/words.json` fallback is still published. Snapshots refresh on Deploy staging, after staging word expands/copies, or via Actions → Publish staging words snapshot. Production `/api/words` is still cached for 1 hour.
 - Ad blockers can block reCAPTCHA. Once enforcement is on, those players can't submit scores.
 - Deploys print a Node 20 warning on GitHub Actions; it is only informational.
