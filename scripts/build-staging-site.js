@@ -375,6 +375,25 @@ eachSiteFile(OUT, (p) => {
 });
 if (leftovers.length) throw new Error('Production identifier left in: ' + leftovers.join(', '));
 
+// Hosting rewrites cannot copy a captured path onto another folder, so /archive/entendre/style.css
+// does not become /entendre/style.css. Publish the finished Entendre files at the archive path.
+// Relative CSS and JS on /archive/entendre/ then resolve as real static files.
+const archiveEntendreDir = path.join(OUT, 'archive', 'entendre');
+copyDir(path.join(OUT, 'entendre'), archiveEntendreDir);
+for (const file of ['index.html', 'style.css', 'app.js', 'scoring.js', 'words.js', 'puzzles.js', 'remote.js',
+  'review-queue.js', 'appcheck.js', 'share.js', 'rooms-logic.js', 'firebase-config.js', 'account.js', 'rooms.js']) {
+  if (!fs.existsSync(path.join(archiveEntendreDir, file))) {
+    throw new Error('staging build did not publish archive Entendre file ' + file);
+  }
+}
+{
+  const archiveGame = fs.readFileSync(path.join(archiveEntendreDir, 'index.html'), 'utf8');
+  if (!archiveGame.includes('href="style.css"') || !archiveGame.includes('src="app.js"')
+    || !archiveGame.includes('src="appcheck.js"') || !archiveGame.includes('Play today')) {
+    throw new Error('staging archive Entendre page is missing relative assets or Play today');
+  }
+}
+
 console.log(JSON.stringify({ built: OUT, reviewEndpointSet: reviewChanged, firebaseConfigRemoved: firebaseChanged,
   sheetsRepointed: remoteChanged, roomDatabase: STAGING_DB_URL, prodLinksRepointed: linksRepointed, appCheckAdded,
   homeAppCheckAdded, leaderboardAppCheckAdded, archiveAppCheckAdded, staircaseAppCheckAdded, galleryAppCheckAdded, whichFirstAppCheckAdded,
