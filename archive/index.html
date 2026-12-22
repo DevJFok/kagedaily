@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Archive · Kage Daily</title>
+<meta name="description" content="Play archived Kage Daily games, including Entendre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site-chrome.css">
+<style>
+  :root {
+    --bg: #161412;
+    --panel: #1d1b19;
+    --accent: #f0c56a;
+    --cream: #f4efe6;
+    --muted: #b7b1a6;
+    --line: rgba(244, 239, 230, 0.12);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    color: var(--cream);
+    font-family: Outfit, system-ui, -apple-system, "Segoe UI", sans-serif;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(120% 70% at 50% -10%, rgba(240, 197, 106, 0.07), transparent 52%),
+      linear-gradient(rgba(244, 239, 230, 0.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(244, 239, 230, 0.028) 1px, transparent 1px);
+    background-size: auto, 32px 32px, 32px 32px;
+    background-attachment: fixed;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 16px 16px 40px; }
+  h1 { font-size: 32px; margin: 8px 0 8px; letter-spacing: -0.03em; }
+  .lead { margin: 0 0 22px; color: var(--muted); line-height: 1.45; }
+  .game {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    text-decoration: none;
+    padding: 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(240, 197, 106, 0.28);
+    background: linear-gradient(165deg, #1c2c4e, #121a30);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  .game:hover, .game:focus-visible { border-color: var(--accent); outline: none; }
+  .game img { width: 72px; height: 72px; border-radius: 16px; object-fit: cover; background: rgba(0,0,0,0.22); }
+  .game strong { display: block; font-size: 22px; margin-bottom: 4px; }
+  .game span { display: block; color: #d7d0c4; font-size: 14px; line-height: 1.4; }
+  .play {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #1a1408;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .foot { margin-top: 32px; font-size: 13px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
+  .foot a:hover, .foot a:focus-visible { color: var(--cream); }
+</style>
+</head>
+<body class="ui-arcade">
+<header class="site-chrome" data-chrome>
+  <div class="site-chrome-left">
+    <button type="button" class="site-menu-btn" id="site-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-menu" id="site-menu" hidden aria-label="Site">
+      <a href="/index.html">Home</a>
+      <a href="/leaderboard.html">Leaderboard</a>
+      <a href="/archive/" aria-current="page">Archive</a>
+    </nav>
+  </div>
+  <a class="site-chrome-brand" href="/index.html">Kage Daily</a>
+  <div class="site-chrome-right">
+    <span class="site-auth-status" id="auth-status" hidden></span>
+    <button type="button" class="site-auth-btn" id="auth-btn" hidden>Sign in with Google</button>
+  </div>
+</header>
+<div class="wrap">
+  <p class="site-auth-error" id="auth-error" role="status" hidden></p>
+  <main>
+    <h1>Archive</h1>
+    <p class="lead">Games that left the current homepage stay playable here, including daily puzzles, rooms, and past daily history.</p>
+    <a class="game" href="/archive/entendre/">
+      <img src="/assets/entendre-logo.png" width="72" height="72" alt="">
+      <div>
+        <strong>Entendre</strong>
+        <span>Two categories. Two minutes. Words that fit both score the most.</span>
+        <span class="play">Play Entendre</span>
+      </div>
+    </a>
+  </main>
+  <footer class="foot">
+    <a href="/index.html">Home</a>
+    <a href="/about.html">About</a>
+    <a href="/privacy.html">Privacy</a>
+  </footer>
+</div>
+<script src="/entendre/firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="/entendre/account.js"></script>
+<script src="/assets/site-chrome.js"></script>
+<script>
+  if (window.SiteChrome) window.SiteChrome.init();
+</script>
+</body>
+</html>
