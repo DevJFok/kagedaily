@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
-  GAMES, publicHandle, randomHandle, buildEntry, formatEntries, formatBoard, overallScore, dayMax,
+  GAMES, gamesFor, publicHandle, randomHandle, buildEntry, formatEntries, formatBoard, overallScore, dayMax,
   dayMaxes, normalizeLimit, normalizeView, leaderboardEntryPath, otherGameScorePath, profilePath,
   gameScorePath,
 } = require('../lib/leaderboardService');
@@ -12,6 +12,16 @@ const now = new Date('2026-12-09T12:00:00Z');
 
 test('GAMES lists every homepage daily game', () => {
   assert.deepEqual(GAMES, ['entendre', 'staircase', 'gallery', 'which-first', 'word-chain']);
+});
+
+test('MadeHere joins the leaderboard only on the staging project', () => {
+  assert.deepEqual(gamesFor({ GCLOUD_PROJECT: 'kagedaily' }), GAMES);
+  assert.deepEqual(gamesFor({}), GAMES);
+  assert.deepEqual(
+    gamesFor({ GCLOUD_PROJECT: 'swift-implement-516522-s8' }),
+    GAMES.concat(['madehere']),
+  );
+  assert.equal(gamesFor({ GCLOUD_PROJECT: 'kagedaily' }).includes('madehere'), false);
 });
 
 test('publicHandle accepts chosen handles and rejects junk', () => {

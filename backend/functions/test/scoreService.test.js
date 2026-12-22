@@ -85,6 +85,29 @@ test('gallery which-first and word-chain daily scores are accepted', async () =>
   assert.equal(board['word-chain'], 42);
 });
 
+test('MadeHere daily scores are accepted only in the staging project', async () => {
+  const store = createMemoryStore();
+  const body = daily({
+    game_id: 'madehere', category_a: 'madehere', category_b: 'daily',
+    request_id: 'mh-1', score: 16494, uid: 'acct-m',
+  });
+  const denied = await submitScore(store, body, now);
+  assert.equal(denied.status, 400);
+  assert.equal(store.docs.size, 0);
+
+  const previous = process.env.GCLOUD_PROJECT;
+  process.env.GCLOUD_PROJECT = 'swift-implement-516522-s8';
+  try {
+    const accepted = await submitScore(store, body, now);
+    assert.equal(accepted.status, 200);
+    assert.equal(store.docs.get('scores/madehere/acct-m/2026-12-02').score, 16494);
+    assert.equal(store.docs.get('leaderboards/2026-12-02/players/acct-m').madehere, 16494);
+  } finally {
+    if (previous === undefined) delete process.env.GCLOUD_PROJECT;
+    else process.env.GCLOUD_PROJECT = previous;
+  }
+});
+
 test('rejects invalid scores before touching the store', async () => {
   const store = createMemoryStore();
   const r = await submitScore(store, daily({ score: -5 }), now);

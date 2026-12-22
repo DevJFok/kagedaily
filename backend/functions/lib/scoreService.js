@@ -4,7 +4,7 @@
 const { validateScore } = require('./validateScore');
 const { statsPathFor, endlessStatsPathFor } = require('./statsService');
 const {
-  GAMES, leaderboardEntryPath, otherGameScorePaths, profilePath, buildEntry, publicHandle,
+  gamesFor, leaderboardEntryPath, otherGameScorePaths, profilePath, buildEntry, publicHandle,
 } = require('./leaderboardService');
 
 function paths(gameId, value) {
@@ -18,7 +18,7 @@ function paths(gameId, value) {
 async function submitScore(store, body, now) {
   body = body || {};
   const gameId = String(body.game_id || 'entendre').trim().toLowerCase();
-  if (!GAMES.includes(gameId)) return { status: 400, body: { ok: false, error: 'unknown game' } };
+  if (!gamesFor().includes(gameId)) return { status: 400, body: { ok: false, error: 'unknown game' } };
 
   const checked = validateScore(body);
   if (!checked.ok) return { status: 400, body: checked };
@@ -78,4 +78,4 @@ async function submitScore(store, body, now) {
   return { status: 200, body: { ok: true, added: 1 } };
 }
 
-module.exports = { submitScore, GAMES };
+module.exports = { submitScore, gamesFor };
