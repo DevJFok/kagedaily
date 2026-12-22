@@ -219,12 +219,13 @@ copyDir(path.join(ROOT, 'staircase'), path.join(OUT, 'staircase'));
 copyDir(path.join(ROOT, 'gallery'), path.join(OUT, 'gallery'));
 copyDir(path.join(ROOT, 'which-first'), path.join(OUT, 'which-first'));
 copyDir(path.join(ROOT, 'word-chain'), path.join(OUT, 'word-chain'));
+copyDir(path.join(ROOT, 'madehere'), path.join(OUT, 'madehere'));
 // Staging-only review page for admins. It is not part of production and is marked noindex in its own source.
 fs.mkdirSync(path.join(OUT, 'admin'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'staging-admin', 'index.html'), path.join(OUT, 'admin', 'index.html'));
 fs.rmSync(path.join(OUT, 'CNAME'), { force: true }); // staging is not a custom domain build
 
-for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html', 'archive/index.html', 'entendre/index.html', 'staircase/index.html', 'gallery/index.html', 'which-first/index.html', 'word-chain/index.html']) edit(f, htmlStaging);
+for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html', 'archive/index.html', 'entendre/index.html', 'staircase/index.html', 'gallery/index.html', 'which-first/index.html', 'word-chain/index.html', 'madehere/index.html']) edit(f, htmlStaging);
 edit('index.html', archiveEntendreOnStagingHome);
 edit('leaderboard.html', (s) => mustReplace(s,
   '<a href="leaderboard.html" aria-current="page">Leaderboard</a>',
@@ -273,6 +274,47 @@ const wordChainAppCheckAdded = edit('word-chain/index.html', (s) => {
   if (!s.includes(queueTag) || !s.includes(accountTag)) throw new Error('staging build could not place App Check in word-chain/index.html');
   return s.replace(queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag)
     .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
+});
+// MadeHere is staging-only for now: homepage tile, not main nav, not copied by the production build.
+const madeHereHomeAdded = edit('index.html', (s) => {
+  if (s.includes("id: 'madehere'")) return s;
+  let out = s.replace(
+    '  a.tile.live.theme-word-chain { background: linear-gradient(165deg, #1d4a56, #123038); border-color: rgba(126, 200, 212, 0.28); }',
+    '  a.tile.live.theme-word-chain { background: linear-gradient(165deg, #1d4a56, #123038); border-color: rgba(126, 200, 212, 0.28); }\n  a.tile.live.theme-madehere { background: linear-gradient(165deg, #1a3358, #102038); border-color: rgba(126, 184, 218, 0.32); }'
+  );
+  out = out.replace(
+    '  .banner.theme-word-chain {\n    border-color: rgba(126, 200, 212, 0.28);\n    background:\n      radial-gradient(90% 80% at 12% 0%, rgba(126, 200, 212, 0.16), transparent 46%),\n      linear-gradient(160deg, #1a4450 0%, #123038 60%, #0e242c 100%);\n  }',
+    '  .banner.theme-word-chain {\n    border-color: rgba(126, 200, 212, 0.28);\n    background:\n      radial-gradient(90% 80% at 12% 0%, rgba(126, 200, 212, 0.16), transparent 46%),\n      linear-gradient(160deg, #1a4450 0%, #123038 60%, #0e242c 100%);\n  }\n  .banner.theme-madehere {\n    border-color: rgba(126, 184, 218, 0.32);\n    background:\n      radial-gradient(90% 80% at 12% 0%, rgba(126, 184, 218, 0.16), transparent 46%),\n      linear-gradient(160deg, #1a3358 0%, #102038 60%, #0c1828 100%);\n  }'
+  );
+  out = out.replace(
+    "    var WORD_CHAIN_PLAYED_KEY = 'word_chain_played';",
+    "    var WORD_CHAIN_PLAYED_KEY = 'word_chain_played';\n    var MADEHERE_PLAYED_KEY = 'madehere_played';"
+  );
+  out = out.replace(
+    `        logo: 'assets/word-chain-logo.svg',
+        playedKey: WORD_CHAIN_PLAYED_KEY,
+        scoresKey: 'word_chain_scores'
+      }
+    ];`,
+    `        logo: 'assets/word-chain-logo.svg',
+        playedKey: WORD_CHAIN_PLAYED_KEY,
+        scoresKey: 'word_chain_scores'
+      },
+      {
+        id: 'madehere',
+        name: 'MadeHere',
+        blurb: 'A product appears. Pin where it is made on the globe. Five products a day.',
+        tileBlurb: 'Pin the factory',
+        href: 'madehere/',
+        theme: 'theme-madehere',
+        logo: 'assets/madehere-logo.svg',
+        playedKey: MADEHERE_PLAYED_KEY,
+        scoresKey: 'madehere_scores'
+      }
+    ];`
+  );
+  if (!out.includes("id: 'madehere'")) throw new Error('staging build could not add the MadeHere homepage tile');
+  return out;
 });
 // App Check, homepage + leaderboard: the library and appcheck.js load after account.js, so /api/my-scores and /api/profile carry the token.
 function addHomeAppCheck(file) {
@@ -336,4 +378,4 @@ if (leftovers.length) throw new Error('Production identifier left in: ' + leftov
 console.log(JSON.stringify({ built: OUT, reviewEndpointSet: reviewChanged, firebaseConfigRemoved: firebaseChanged,
   sheetsRepointed: remoteChanged, roomDatabase: STAGING_DB_URL, prodLinksRepointed: linksRepointed, appCheckAdded,
   homeAppCheckAdded, leaderboardAppCheckAdded, archiveAppCheckAdded, staircaseAppCheckAdded, galleryAppCheckAdded, whichFirstAppCheckAdded,
-  wordChainAppCheckAdded }));
+  wordChainAppCheckAdded, madeHereHomeAdded }));

@@ -1,0 +1,111 @@
+/* MadeHere scoring: great-circle km to the nearest valid manufacturing site. */
+(function (root) {
+  'use strict';
+
+  var EARTH_KM = 6371;
+  var FULL_KM = 25;
+  var ZERO_KM = 15000;
+  var MAX_ROUND = 5000;
+  var CONTINENT_BONUS = 80;
+  var COUNTRY_BONUS = 160;
+
+  function toRad(d) { return d * Math.PI / 180; }
+
+  function haversineKm(a, b) {
+    var lat1 = toRad(a.lat);
+    var lat2 = toRad(b.lat);
+    var dLat = lat2 - lat1;
+    var dLon = toRad(b.lon - a.lon);
+    var s = Math.sin(dLat / 2) * Math.sin(dLat / 2)
+      + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * EARTH_KM * Math.asin(Math.min(1, Math.sqrt(s)));
+  }
+
+  function nearestSite(pin, locations) {
+    var best = null;
+    var bestKm = Infinity;
+    (locations || []).forEach(function (loc) {
+      var km = haversineKm(pin, loc);
+      if (km < bestKm) {
+        bestKm = km;
+        best = loc;
+      }
+    });
+    return { site: best, km: bestKm };
+  }
+
+  function distanceScore(km) {
+    if (!(km >= 0)) return 0;
+    if (km <= FULL_KM) return MAX_ROUND;
+    if (km >= ZERO_KM) return 0;
+    var t = (km - FULL_KM) / (ZERO_KM - FULL_KM);
+    return Math.round(MAX_ROUND * (1 - t));
+  }
+
+  function continentOf(lat, lon) {
+    if (lat < -60) return 'Antarctica';
+    if (lon >= 110 && lon <= 180 && lat < -8) return 'Oceania';
+    if (lon >= 110 && lon <= 180 && lat >= -50 && lat < -8) return 'Oceania';
+    if (lon >= -170 && lon <= -30 && lat >= 7) return 'North America';
+    if (lon >= -92 && lon <= -30 && lat < 13 && lat >= -56) return 'South America';
+    if (lon >= -25 && lon <= 45 && lat >= 35 && lat <= 72) return 'Europe';
+    if (lon >= -20 && lon <= 55 && lat < 36 && lat >= -35) return 'Africa';
+    if (lon >= 25 && lon <= 180 && lat >= -12) return 'Asia';
+    if (lon >= -20 && lon < 25 && lat >= 35) return 'Europe';
+    return 'Asia';
+  }
+
+  function scorePin(pin, product) {
+    var near = nearestSite(pin, product.locations);
+    var base = distanceScore(near.km);
+    var bonus = 0;
+    var bonusWhy = '';
+    if (near.site) {
+      var pinContinent = pin.continent || continentOf(pin.lat, pin.lon);
+      if (pinContinent && near.site.continent && pinContinent === near.site.continent) {
+        bonus += CONTINENT_BONUS;
+        bonusWhy = 'continent';
+      }
+      if (near.km <= 400 && pin.country && near.site.country
+        && String(pin.country) === String(near.site.country)) {
+        bonus += COUNTRY_BONUS;
+        bonusWhy = bonusWhy ? 'country+continent' : 'country';
+      } else if (near.km <= 400) {
+        bonus += COUNTRY_BONUS;
+        bonusWhy = bonusWhy ? 'near-site+continent' : 'near-site';
+      }
+    }
+    var total = Math.min(MAX_ROUND + CONTINENT_BONUS + COUNTRY_BONUS, base + bonus);
+    return {
+      km: near.km,
+      site: near.site,
+      base: base,
+      bonus: bonus,
+      bonusWhy: bonusWhy,
+      score: total,
+    };
+  }
+
+  function formatKm(km) {
+    if (!(km >= 0) || !isFinite(km)) return '—';
+    if (km < 10) return km.toFixed(1);
+    return String(Math.round(km));
+  }
+
+  var api = {
+    EARTH_KM: EARTH_KM,
+    FULL_KM: FULL_KM,
+    ZERO_KM: ZERO_KM,
+    MAX_ROUND: MAX_ROUND,
+    CONTINENT_BONUS: CONTINENT_BONUS,
+    COUNTRY_BONUS: COUNTRY_BONUS,
+    haversineKm: haversineKm,
+    nearestSite: nearestSite,
+    distanceScore: distanceScore,
+    continentOf: continentOf,
+    scorePin: scorePin,
+    formatKm: formatKm,
+  };
+  root.MadeHereScoring = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);

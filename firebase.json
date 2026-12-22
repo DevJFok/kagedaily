@@ -38,6 +38,10 @@
         "headers": [{ "key": "Cache-Control", "value": "public, max-age=60, must-revalidate" }]
       },
       {
+        "source": "/madehere/**/*.@(js|css|json|jpg)",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=60, must-revalidate" }]
+      },
+      {
         "source": "/api/words",
         "headers": [{ "key": "Cache-Control", "value": "public, max-age=300, must-revalidate" }]
       },
