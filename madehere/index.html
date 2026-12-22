@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>MadeHere · Kage Daily</title>
+<meta name="description" content="Pin where a finished product is made. Five products a day on a 3D globe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site-chrome.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="has-site-chrome">
+<header class="site-chrome" data-chrome>
+  <div class="site-chrome-left">
+    <button type="button" class="site-menu-btn" id="site-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-menu" id="site-menu" hidden aria-label="Site">
+      <a href="../index.html">Home</a>
+      <a href="../leaderboard.html">Leaderboard</a>
+    </nav>
+  </div>
+  <a class="site-chrome-brand" href="../index.html">Kage Daily</a>
+  <div class="site-chrome-right">
+    <span class="site-auth-status" id="auth-status" hidden></span>
+    <button type="button" class="site-auth-btn" id="auth-btn" hidden>Sign in with Google</button>
+  </div>
+</header>
+<p class="site-auth-error" id="auth-error" role="status" hidden></p>
+
+<div class="stage" id="app">
+  <div class="hud">
+    <div class="hud-left">
+      <p class="kicker" id="modeLabel">Daily</p>
+      <h1 class="product" id="productName">MadeHere</h1>
+      <p class="prompt" id="prompt">Pin the main place this finished product is made.</p>
+    </div>
+    <div class="hud-right">
+      <div class="round" id="roundLabel">1 / 5</div>
+      <div class="score" id="scoreLabel">0</div>
+    </div>
+  </div>
+
+  <div class="globe-wrap" id="globeWrap">
+    <canvas id="globe" aria-label="Interactive Earth globe"></canvas>
+    <canvas id="overlay" aria-hidden="true"></canvas>
+    <p class="hint" id="hint">Drag to rotate · pinch or scroll to zoom · tap to pin</p>
+  </div>
+
+  <div class="dock" id="dock">
+    <button type="button" class="btn" id="clearPin" hidden>Move pin</button>
+    <button type="button" class="btn primary" id="lockBtn" disabled>Lock in</button>
+    <button type="button" class="btn primary" id="nextBtn" hidden>Next</button>
+  </div>
+</div>
+
+<div class="overlay-card" id="start" >
+  <div class="card">
+    <p class="emoji" id="startEmoji">🌍</p>
+    <h2>MadeHere</h2>
+    <p class="lead">A product appears. Pin where it is manufactured or assembled. Closest valid site scores more.</p>
+    <p class="meta" id="startMeta">Daily · 5 products · New York day</p>
+    <button type="button" class="btn primary" id="playDaily">Play today</button>
+    <button type="button" class="btn" id="playPractice">Practice</button>
+    <a class="btn ghost" href="../index.html">Back home</a>
+  </div>
+</div>
+
+<div class="overlay-card" id="reveal" hidden>
+  <div class="card slim">
+    <p class="kicker" id="revealKicker">Round result</p>
+    <h2 id="revealTitle">—</h2>
+    <p class="distance" id="revealDistance">—</p>
+    <p class="round-score" id="revealScore">0</p>
+    <p class="fact" id="revealFact"></p>
+    <ul class="sites" id="revealSites"></ul>
+  </div>
+</div>
+
+<div class="overlay-card" id="end" hidden>
+  <div class="card">
+    <h2 id="endTitle">Today’s MadeHere</h2>
+    <div class="final" id="endScore">0</div>
+    <p class="label">total score</p>
+    <p class="meta" id="endStreak">Streak 0</p>
+    <p class="meta" id="endHigh">High score 0</p>
+    <canvas id="shareCard" width="720" height="900" hidden></canvas>
+    <button type="button" class="btn primary" id="shareBtn">Share result</button>
+    <button type="button" class="btn" id="practiceAgain">Practice again</button>
+    <a class="btn ghost" href="../index.html">Back home</a>
+  </div>
+</div>
+
+<script src="../entendre/firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="../entendre/account.js"></script>
+<script src="../assets/site-chrome.js"></script>
+<script src="daily.js"></script>
+<script src="scoring.js"></script>
+<script src="globe.js"></script>
+<script src="app.js"></script>
+<script>
+  if (window.SiteChrome) window.SiteChrome.init();
+</script>
+</body>
+</html>
