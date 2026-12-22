@@ -71,11 +71,6 @@
         "source": "/portrait/:path*",
         "destination": "/gallery/:path",
         "type": 301
-      },
-      {
-        "source": "/archive/entendre",
-        "destination": "/archive/entendre/",
-        "type": 301
       }
     ],
     "rewrites": [

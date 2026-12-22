@@ -386,11 +386,21 @@ for (const file of ['index.html', 'style.css', 'app.js', 'scoring.js', 'words.js
     throw new Error('staging build did not publish archive Entendre file ' + file);
   }
 }
+// cleanUrls can serve the game at /archive/entendre without a trailing slash.
+// Root-absolute asset URLs still load in that case. /entendre/ keeps its relative tags.
+edit('archive/entendre/index.html', (s) => {
+  s = mustReplace(s, 'href="style.css"', 'href="/archive/entendre/style.css"',
+    'point the archive Entendre stylesheet at the archive path');
+  return s.replace(/\bsrc="(?!https?:|\/)([^"]+)"/g, 'src="/archive/entendre/$1"');
+});
 {
   const archiveGame = fs.readFileSync(path.join(archiveEntendreDir, 'index.html'), 'utf8');
-  if (!archiveGame.includes('href="style.css"') || !archiveGame.includes('src="app.js"')
-    || !archiveGame.includes('src="appcheck.js"') || !archiveGame.includes('Play today')) {
-    throw new Error('staging archive Entendre page is missing relative assets or Play today');
+  if (!archiveGame.includes('href="/archive/entendre/style.css"') || !archiveGame.includes('src="/archive/entendre/app.js"')
+    || !archiveGame.includes('src="/archive/entendre/appcheck.js"') || !archiveGame.includes('Play today')) {
+    throw new Error('staging archive Entendre page is missing archive asset paths or Play today');
+  }
+  if (archiveGame.includes('src="app.js"') || archiveGame.includes('href="style.css"')) {
+    throw new Error('staging archive Entendre page still has relative asset paths');
   }
 }
 
