@@ -275,6 +275,11 @@ const wordChainAppCheckAdded = edit('word-chain/index.html', (s) => {
   return s.replace(queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag)
     .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
 });
+const madeHereAppCheckAdded = edit('madehere/index.html', (s) => {
+  const accountTag = '<script src="../entendre/account.js"></script>';
+  if (!s.includes(accountTag)) throw new Error('staging build could not place App Check in madehere/index.html');
+  return s.replace(accountTag, '<script src="../entendre/appcheck.js"></script>\n' + accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
+});
 // MadeHere is staging-only for now: homepage tile, not main nav, not copied by the production build.
 const madeHereHomeAdded = edit('index.html', (s) => {
   if (s.includes("id: 'madehere'")) return s;
@@ -407,4 +412,4 @@ edit('archive/entendre/index.html', (s) => {
 console.log(JSON.stringify({ built: OUT, reviewEndpointSet: reviewChanged, firebaseConfigRemoved: firebaseChanged,
   sheetsRepointed: remoteChanged, roomDatabase: STAGING_DB_URL, prodLinksRepointed: linksRepointed, appCheckAdded,
   homeAppCheckAdded, leaderboardAppCheckAdded, archiveAppCheckAdded, staircaseAppCheckAdded, galleryAppCheckAdded, whichFirstAppCheckAdded,
-  wordChainAppCheckAdded, madeHereHomeAdded }));
+  wordChainAppCheckAdded, madeHereAppCheckAdded, madeHereHomeAdded }));

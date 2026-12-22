@@ -1,7 +1,6 @@
 (function (root) {
   'use strict';
 
-  var SITE_URL = 'https://kagedaily.com/madehere/';
   var PLAYED_KEY = 'madehere_played';
   var SCORES_KEY = 'madehere_scores';
   var STREAK_KEY = 'madehere_streak';
@@ -23,8 +22,22 @@
   var globe = null;
   var catalog = [];
   var state = null;
+  var roomCode = null;
 
   function today() { return dailyApi.gameDate(new Date()); }
+
+  function siteUrl() {
+    return location.origin + '/madehere/';
+  }
+
+  function productsFromIds(ids) {
+    if (!ids || !ids.length || !catalog.length) return null;
+    var byId = {};
+    catalog.forEach(function (p) { byId[p.id] = p; });
+    var out = [];
+    ids.forEach(function (id) { if (byId[id]) out.push(byId[id]); });
+    return out.length ? out : null;
+  }
 
   function show(id, on) { $(id).hidden = !on; }
 
@@ -39,7 +52,7 @@
   }
 
   function persist() {
-    if (!state || state.mode !== 'daily') return;
+    if (!state || state.mode !== 'daily' || roomCode) return;
     writeJson(STATE_KEY, {
       date: state.date,
       round: state.round,
@@ -49,12 +62,14 @@
     });
   }
 
-  function startMode(mode) {
-    var date = today();
-    var products = mode === 'practice'
+  function startMode(mode, opts) {
+    opts = opts || {};
+    if (!opts.room) roomCode = null;
+    var date = opts.date || today();
+    var products = opts.products || (mode === 'practice'
       ? dailyApi.pickPractice(catalog, dailyApi.ROUNDS, Date.now())
-      : dailyApi.pickDaily(catalog, date);
-    var saved = mode === 'daily' ? readJson(STATE_KEY, null) : null;
+      : dailyApi.pickDaily(catalog, date));
+    var saved = mode === 'daily' && !roomCode ? readJson(STATE_KEY, null) : null;
     state = {
       mode: mode,
       date: date,
@@ -159,7 +174,7 @@
     var high = Math.max(readJson(HIGH_KEY, 0) || 0, state.total);
     writeJson(HIGH_KEY, high);
     var streak = readJson(STREAK_KEY, { count: 0, lastDate: '' });
-    if (state.mode === 'daily') {
+    if (state.mode === 'daily' && !roomCode) {
       var played = readJson(PLAYED_KEY, []);
       if (played.indexOf(state.date) < 0) played.push(state.date);
       writeJson(PLAYED_KEY, played);
@@ -170,11 +185,18 @@
       writeJson(STREAK_KEY, streak);
       persist();
     }
-    $('endTitle').textContent = state.mode === 'practice' ? 'Practice complete' : 'Today’s MadeHere';
+    $('endTitle').textContent = roomCode
+      ? 'Room round'
+      : (state.mode === 'practice' ? 'Practice complete' : 'Today’s MadeHere');
     $('endScore').textContent = String(state.total);
     $('endStreak').textContent = 'Streak ' + (streak.count || 0);
     $('endHigh').textContent = 'High score ' + high;
+    $('saveNote').hidden = !roomCode;
+    $('saveNote').textContent = roomCode ? 'Private room round — score shared with the room.' : '';
+    $('privateRoomEnd').hidden = !!roomCode;
+    $('practiceAgain').hidden = !!roomCode;
     show('end', true);
+    if (roomCode && root.MadeHereRooms) root.MadeHereRooms.finished(state.total, {});
   }
 
   function drawShareCard() {
@@ -209,7 +231,7 @@
       var blocks = Math.max(0, Math.min(5, Math.round(r.score / 1000)));
       lines.push('█'.repeat(blocks) + '░'.repeat(5 - blocks) + ' ' + r.name);
     });
-    lines.push(SITE_URL);
+    lines.push(siteUrl());
     return lines.join('\n');
   }
 
@@ -275,8 +297,45 @@
       $('startMeta').textContent = played.indexOf(date) >= 0
         ? ('Already played · ' + (scores[date] || 0) + ' pts · streak ' + (streak.count || 0))
         : ('Daily · 5 products · New York day · streak ' + (streak.count || 0));
+      mountRooms();
     }).catch(function () {
       $('startMeta').textContent = 'Could not load products.';
+    });
+  }
+
+  function startRoom(code, puzzle) {
+    roomCode = code;
+    var date = (puzzle && puzzle.date) || today();
+    var products = productsFromIds(puzzle && puzzle.ids) || dailyApi.pickDaily(catalog, date);
+    startMode('daily', { room: true, date: date, products: products });
+  }
+
+  function mountRooms() {
+    if (!root.PrivateRooms) return;
+    root.PrivateRooms.mount({
+      gameId: 'madehere',
+      apiName: 'MadeHereRooms',
+      nickKey: 'madehere_nick',
+      untimed: true,
+      gameDate: function () { return today(); },
+      getPuzzle: function () {
+        if (!catalog.length) throw new Error('Today’s MadeHere products are not ready yet.');
+        var date = today();
+        return { date: date, ids: dailyApi.pickDaily(catalog, date).map(function (p) { return p.id; }) };
+      },
+      startRound: function (code, puzzle) {
+        startRoom(code, puzzle);
+      },
+      hideOverlays: function () {
+        show('end', false);
+        show('start', false);
+        show('reveal', false);
+      },
+      onCloseToStart: function () {
+        roomCode = null;
+        if (state && state.done) show('end', true);
+        else show('start', true);
+      }
     });
   }
 
