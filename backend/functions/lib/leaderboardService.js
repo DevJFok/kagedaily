@@ -1,7 +1,18 @@
 // Cross-game daily leaderboard. One entry per auth uid (Google or anonymous) per game day.
 // Updated when a daily score is saved with a verified uid.
-// Homepage games: Entendre, Staircase, Gallery, Which First, Word Chain.
+// Production homepage games: Entendre, Staircase, Gallery, Which First, Word Chain.
+// MadeHere is staging-only and is added only when this process runs in the staging project.
+const { projectId, STAGING_PROJECT } = require('./instanceLimits');
 const GAMES = ['entendre', 'staircase', 'gallery', 'which-first', 'word-chain'];
+
+function gamesFor(env = process.env) {
+  return projectId(env) === STAGING_PROJECT ? GAMES.concat(['madehere']) : GAMES.slice();
+}
+
+function viewsFor(env = process.env) {
+  return ['overall'].concat(gamesFor(env));
+}
+
 const VIEWS = ['overall'].concat(GAMES);
 const DEFAULT_LIMIT = 20;
 const MAX_LIMIT = 50;
@@ -32,8 +43,8 @@ function gameScorePath(gameId, uid, date) {
   return `scores/${gameId}/${uid}/${date}`;
 }
 
-function otherGames(gameId) {
-  return GAMES.filter((g) => g !== gameId);
+function otherGames(gameId, env = process.env) {
+  return gamesFor(env).filter((g) => g !== gameId);
 }
 
 // Paths for every other homepage game’s daily score for this uid/date.
@@ -80,24 +91,25 @@ function resolveName({ name, previous, profile }) {
     || '';
 }
 
-function emptyScores() {
+function emptyScores(env = process.env) {
   const scores = {};
-  GAMES.forEach((g) => { scores[g] = null; });
+  gamesFor(env).forEach((g) => { scores[g] = null; });
   return scores;
 }
 
 // Builds the entry written under leaderboards/{date}/players/{uid}.
 // otherScores: { [gameId]: number|null } for every game except the one being saved.
 function buildEntry({ uid, name, gameId, score, otherScores, otherScore, previous, profile, now }) {
+  const games = gamesFor();
   const scores = emptyScores();
   let total = 0;
-  GAMES.forEach((g) => {
+  games.forEach((g) => {
     let v = null;
     if (g === gameId) {
       v = typeof score === 'number' ? score : null;
     } else if (otherScores && typeof otherScores[g] === 'number') {
       v = otherScores[g];
-    } else if (typeof otherScore === 'number' && (g === otherGame(gameId) || GAMES.length === 2)) {
+    } else if (typeof otherScore === 'number' && (g === otherGame(gameId) || games.length === 2)) {
       // Legacy single-otherScore path (two-game era / older tests).
       v = otherScore;
     } else if (previous && typeof previous[g] === 'number') {
@@ -127,7 +139,7 @@ function dayMax(docs, field) {
 
 function dayMaxes(docs) {
   const maxes = {};
-  GAMES.forEach((g) => { maxes[g] = dayMax(docs, g); });
+  gamesFor().forEach((g) => { maxes[g] = dayMax(docs, g); });
   return maxes;
 }
 
@@ -139,11 +151,11 @@ function normScore(score, max) {
 // Equal-weight overall: each game scaled 0–1 by that day's max on the board, then summed (missing = 0).
 function overallScore(row, maxes) {
   const m = maxes && typeof maxes === 'object' ? maxes : {};
-  return GAMES.reduce((sum, g) => sum + normScore(row[g], m[g]), 0);
+  return gamesFor().reduce((sum, g) => sum + normScore(row[g], m[g]), 0);
 }
 
 function gamesPlayed(row) {
-  return GAMES.reduce((n, g) => n + (row[g] != null ? 1 : 0), 0);
+  return gamesFor().reduce((n, g) => n + (row[g] != null ? 1 : 0), 0);
 }
 
 function compareOverall(a, b, maxes) {
@@ -171,7 +183,7 @@ function normalizeLimit(raw) {
 
 function normalizeView(raw) {
   const v = String(raw == null ? 'overall' : raw).trim().toLowerCase();
-  return VIEWS.includes(v) ? v : 'overall';
+  return viewsFor().includes(v) ? v : 'overall';
 }
 
 function roundOverall(n) {
@@ -183,10 +195,11 @@ function publicRow(row, view, rank, maxes) {
     rank,
     name: publicHandle(row.name) || 'Player',
   };
-  GAMES.forEach((g) => {
+  const games = gamesFor();
+  games.forEach((g) => {
     base[g] = typeof row[g] === 'number' ? row[g] : null;
   });
-  if (GAMES.includes(view)) {
+  if (games.includes(view)) {
     return { ...base, score: row[view] };
   }
   return {
@@ -199,7 +212,7 @@ function publicRow(row, view, rank, maxes) {
 // Full ranking for a view (keeps uid for the sticky “you” lookup).
 function rankAll(docs, view) {
   const v = normalizeView(view);
-  if (GAMES.includes(v)) {
+  if (gamesFor().includes(v)) {
     const field = v;
     return docs.filter((d) => typeof d[field] === 'number')
       .slice()
@@ -237,6 +250,8 @@ function formatEntries(docs, limit, view) {
 module.exports = {
   GAMES,
   VIEWS,
+  gamesFor,
+  viewsFor,
   DEFAULT_LIMIT,
   MAX_LIMIT,
   HANDLE_RE,

@@ -191,8 +191,15 @@
     $('endScore').textContent = String(state.total);
     $('endStreak').textContent = 'Streak ' + (streak.count || 0);
     $('endHigh').textContent = 'High score ' + high;
-    $('saveNote').hidden = !roomCode;
-    $('saveNote').textContent = roomCode ? 'Private room round — score shared with the room.' : '';
+    if (state.mode === 'daily' && !roomCode) {
+      try {
+        if (root.postScore) root.postScore(state.date, 'madehere', 'daily', state.total, 'daily', '00001', 'madehere');
+      } catch (e) { /* never stops the results card */ }
+    }
+    $('saveNote').hidden = !(roomCode || (state.mode === 'daily' && root.postScore));
+    $('saveNote').textContent = roomCode
+      ? 'Private room round — score shared with the room.'
+      : (state.mode === 'daily' && root.postScore ? 'Score saved.' : '');
     $('privateRoomEnd').hidden = !!roomCode;
     $('practiceAgain').hidden = !!roomCode;
     show('end', true);

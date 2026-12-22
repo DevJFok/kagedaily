@@ -231,6 +231,26 @@ edit('leaderboard.html', (s) => mustReplace(s,
   '<a href="leaderboard.html" aria-current="page">Leaderboard</a>',
   '<a href="leaderboard.html" aria-current="page">Leaderboard</a>\n        <a href="archive/">Archive</a>',
   'add the staging leaderboard Archive menu link'));
+// MadeHere is staging-only, so its leaderboard tab is added here and never copied by the production build.
+const madeHereBoardAdded = edit('leaderboard.html', (s) => {
+  if (s.includes('data-view="madehere"')) return s;
+  let out = mustReplace(s,
+    '<button type="button" class="board-tab" role="tab" id="tab-word-chain" data-view="word-chain" aria-selected="false">Word Chain</button>',
+    '<button type="button" class="board-tab" role="tab" id="tab-word-chain" data-view="word-chain" aria-selected="false">Word Chain</button>\n        <button type="button" class="board-tab" role="tab" id="tab-madehere" data-view="madehere" aria-selected="false">MadeHere</button>',
+    'add the staging MadeHere leaderboard tab');
+  out = mustReplace(out,
+    "      { id: 'word-chain', label: 'Word Chain', short: 'Chain' },",
+    "      { id: 'word-chain', label: 'Word Chain', short: 'Chain' },\n      { id: 'madehere', label: 'MadeHere', short: 'Here' },",
+    'add MadeHere to the staging leaderboard games');
+  out = mustReplace(out,
+    '.board-scroll .board-table.board-overall { min-width: 36rem; }',
+    '.board-scroll .board-table.board-overall { min-width: 42rem; }',
+    'widen the staging overall leaderboard for MadeHere');
+  if (!out.includes('data-view="madehere"') || !out.includes("id: 'madehere'")) {
+    throw new Error('staging build could not add MadeHere to the leaderboard');
+  }
+  return out;
+});
 edit('entendre/index.html', (s) => mustReplace(s,
   '<a href="/leaderboard.html">Leaderboard</a>',
   '<a href="/leaderboard.html">Leaderboard</a>\n      <a href="/archive/">Archive</a>',
@@ -412,4 +432,4 @@ edit('archive/entendre/index.html', (s) => {
 console.log(JSON.stringify({ built: OUT, reviewEndpointSet: reviewChanged, firebaseConfigRemoved: firebaseChanged,
   sheetsRepointed: remoteChanged, roomDatabase: STAGING_DB_URL, prodLinksRepointed: linksRepointed, appCheckAdded,
   homeAppCheckAdded, leaderboardAppCheckAdded, archiveAppCheckAdded, staircaseAppCheckAdded, galleryAppCheckAdded, whichFirstAppCheckAdded,
-  wordChainAppCheckAdded, madeHereAppCheckAdded, madeHereHomeAdded }));
+  wordChainAppCheckAdded, madeHereAppCheckAdded, madeHereHomeAdded, madeHereBoardAdded }));
