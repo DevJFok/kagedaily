@@ -596,10 +596,32 @@ function wordLoadOptions(fields) {
   };
 }
 
-async function playableMap() {
-  const rows = await loadWordRows(admin.firestore(), wordLoadOptions(['word', 'categories']));
-  return categoryWords(rows);
+// Category pickers rebuild this map from every approved word. Cache briefly so
+// opening Entendre then Staircase does not rescan the 68k dictionary twice.
+const PLAYABLE_TTL_MS = 60 * 1000;
+let playableCache = null;
+let playableCacheAt = 0;
+
+function invalidatePlayableMap() {
+  playableCache = null;
+  playableCacheAt = 0;
 }
+
+async function playableMap() {
+  const now = Date.now();
+  if (playableCache && now - playableCacheAt < PLAYABLE_TTL_MS) return playableCache;
+  const rows = await loadWordRows(admin.firestore(), wordLoadOptions(['word', 'categories']));
+  playableCache = categoryWords(rows);
+  playableCacheAt = now;
+  return playableCache;
+}
+
+const ADMIN_WORD_SCAN = {
+  region: 'us-central1',
+  cors: false,
+  timeoutSeconds: 120,
+  memory: '512MiB',
+};
 
 async function loadWordDocs() {
   return loadWordRows(admin.firestore(), wordLoadOptions(EDITOR_FIELDS));
@@ -617,7 +639,7 @@ function gameOf(req, body) {
   return g === 'wordchain' ? 'word-chain' : g;
 }
 
-exports.adminArchive = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(2) }, async (req, res) => {
+exports.adminArchive = onRequest({ ...ADMIN_WORD_SCAN, maxInstances: maxInstancesFor(2) }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   if (!(await adminUid(req))) return res.status(403).json({ ok: false, error: 'admin only' });
   try {
@@ -678,7 +700,7 @@ exports.adminArchive = onRequest({ region: 'us-central1', cors: false, maxInstan
   }
 });
 
-exports.adminArchiveSet = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(2) }, async (req, res) => {
+exports.adminArchiveSet = onRequest({ ...ADMIN_WORD_SCAN, maxInstances: maxInstancesFor(2) }, async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
   const uid = await adminUid(req);
   if (!uid) return res.status(403).json({ ok: false, error: 'admin only' });
@@ -754,7 +776,7 @@ function liveCountMap(map) {
 // Category browser + full membership list for one category (shared DB).
 // GET with no category → tree-aware picker rows (level/parent/children + live word counts).
 // GET ?category= → selected node detail + rich word rows for the editor.
-exports.adminCategoryWords = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(2) }, async (req, res) => {
+exports.adminCategoryWords = onRequest({ ...ADMIN_WORD_SCAN, maxInstances: maxInstancesFor(2) }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   if (!(await adminUid(req))) return res.status(403).json({ ok: false, error: 'admin only' });
   try {
@@ -826,7 +848,7 @@ exports.adminCategoryWords = onRequest({ region: 'us-central1', cors: false, max
 });
 
 // Entendre answer sheet for a category pair: both (AB), A-only, B-only.
-exports.adminEntendreAnswers = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(2) }, async (req, res) => {
+exports.adminEntendreAnswers = onRequest({ ...ADMIN_WORD_SCAN, maxInstances: maxInstancesFor(2) }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   if (!(await adminUid(req))) return res.status(403).json({ ok: false, error: 'admin only' });
   try {
@@ -905,6 +927,7 @@ exports.adminWord = onRequest({ region: 'us-central1', cors: false, maxInstances
       }
       await admin.firestore().doc(`kagedaily_words/${write.word}`).set(payload, { merge: true });
     }
+    invalidatePlayableMap();
     // Manual add/edit means the word should be playable — drop any ban on the primary form.
     const banRef = admin.firestore().doc(`kagedaily_banned/${v.word}`);
     if ((await banRef.get()).exists) await banRef.delete();

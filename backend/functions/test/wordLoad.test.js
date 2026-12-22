@@ -7,13 +7,13 @@ function snap(id, data) {
   return { id, data: () => data };
 }
 
-function fakeDb(docs) {
+function fakeDb(docs, { ranges = true } = {}) {
   function makeQuery(state) {
-    return {
+    const query = {
       select() { return makeQuery(state); },
       orderBy() { return makeQuery(state); },
       limit(n) { return makeQuery({ ...state, limit: n }); },
-      startAfter(doc) { return makeQuery({ ...state, after: doc.id }); },
+      startAfter(doc) { return makeQuery({ ...state, after: doc.id || doc }); },
       where(field, op, value) { return makeQuery({ ...state, where: { field, op, value } }); },
       async get() {
         let rows = docs.slice().sort((a, b) => (a.id < b.id ? -1 : 1));
@@ -23,11 +23,18 @@ function fakeDb(docs) {
             return Array.isArray(cats) && cats.includes(state.where.value);
           });
         }
+        if (state.start) rows = rows.filter((d) => d.id >= state.start);
+        if (state.end) rows = rows.filter((d) => d.id < state.end);
         if (state.after) rows = rows.filter((d) => d.id > state.after);
         if (state.limit) rows = rows.slice(0, state.limit);
         return { docs: rows };
       },
     };
+    if (ranges) {
+      query.startAt = (id) => makeQuery({ ...state, start: id });
+      query.endBefore = (id) => makeQuery({ ...state, end: id });
+    }
+    return query;
   }
   return {
     collection() { return makeQuery({}); },
@@ -52,6 +59,17 @@ test('paged word rows rebuild playable Entendre and Staircase category maps', as
   const stair = staircaseCategories(map);
   assert.deepEqual(stair.map((c) => c.name), ['animal']);
   assert.equal(stair[0].lengths, 10);
+});
+
+test('id-range reads return the same words as a sequential scan', async () => {
+  const docs = ['ant', 'den', 'hat', 'moon', 'oak', 'sun', 'wolf', 'zip'].map((word) => (
+    snap(word, { word, categories: ['talking'] })
+  ));
+  const db = fakeDb(docs);
+  const ranged = await loadWordRows(db, { pageSize: 2 });
+  const sequential = await loadWordRows(fakeDb(docs, { ranges: false }), { pageSize: 2, parallel: false });
+  assert.deepEqual(ranged.map((r) => r.word).sort(), sequential.map((r) => r.word).sort());
+  assert.equal(ranged.length, docs.length);
 });
 
 test('category membership uses array-contains and falls back to comma strings', async () => {
