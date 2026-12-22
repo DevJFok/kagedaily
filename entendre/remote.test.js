@@ -1,6 +1,6 @@
 // Run: node remote.test.js
 const assert = require('assert');
-const { parseCsv, buildLists, remote, curatedHas } = require('./remote.js');
+const { parseCsv, buildLists, remote, curatedHas, isWordsPointer, isWordsPayload } = require('./remote.js');
 
 const csv = [
   'category,word,type,status',
@@ -68,4 +68,8 @@ buildLists([
 assert.ok(remote.approved.has('quokka'), 'approved word with objective tags still in approved');
 assert.ok(remote.curated['6 letters'], 'length tags are curated for daily play');
 assert.ok(!remote.curated['starts with q'] && !remote.curated['word length'], 'starts-with tags stay hidden');
+assert.ok(isWordsPointer({ hash: 'abc', file: '/dict/words.abc.json.gz', words: 1, bytes: 10 }));
+assert.ok(!isWordsPointer({ wordRows: [['word']], blockRows: [['word']], hash: 'abc', file: '/x' }));
+assert.ok(isWordsPayload({ wordRows: [['word']], blockRows: [['word']] }));
+assert.ok(!isWordsPayload({ hash: 'abc', file: '/dict/words.abc.json.gz' }));
 console.log('all remote tests passed');

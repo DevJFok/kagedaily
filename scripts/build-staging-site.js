@@ -137,10 +137,12 @@ const firebaseChanged = edit('entendre/firebase-config.js', (s) =>
 const remoteChanged = edit('entendre/remote.js', (s) =>
   s.split(PROD_SHEET).join(STAGING_SHEET).split(PROD_ARCHIVE).join(STAGING_ARCHIVE)
     .replace("wordsApi: ''", "wordsApi: '/api/words'")
+    .replace("wordsPointer: ''", "wordsPointer: '/dict/words.meta.json'")
     .replace("archiveApi: ''", "archiveApi: '/api/archive'"));
 {
   const built = fs.readFileSync(path.join(OUT, 'entendre', 'remote.js'), 'utf8');
-  if (!built.includes("wordsApi: '/api/words'") || !built.includes("archiveApi: '/api/archive'")) {
+  if (!built.includes("wordsApi: '/api/words'") || !built.includes("archiveApi: '/api/archive'")
+    || !built.includes("wordsPointer: '/dict/words.meta.json'")) {
     throw new Error('staging build did not set the word and archive APIs');
   }
 }
