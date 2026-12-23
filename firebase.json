@@ -34,6 +34,14 @@
         "headers": [{ "key": "Cache-Control", "value": "public, max-age=60, must-revalidate" }]
       },
       {
+        "source": "/archive/gallery/**/*.@(js|css|json)",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=60, must-revalidate" }]
+      },
+      {
+        "source": "/archive/which-first/**/*.@(js|css|json)",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=60, must-revalidate" }]
+      },
+      {
         "source": "/word-chain/**/*.@(js|css)",
         "headers": [{ "key": "Cache-Control", "value": "public, max-age=60, must-revalidate" }]
       },
@@ -76,6 +84,10 @@
     "rewrites": [
       { "source": "/archive/entendre", "destination": "/entendre/index.html" },
       { "source": "/archive/entendre/", "destination": "/entendre/index.html" },
+      { "source": "/archive/gallery", "destination": "/gallery/index.html" },
+      { "source": "/archive/gallery/", "destination": "/gallery/index.html" },
+      { "source": "/archive/which-first", "destination": "/which-first/index.html" },
+      { "source": "/archive/which-first/", "destination": "/which-first/index.html" },
       { "source": "/api/words", "destination": "/dict/words.json" },
       { "source": "/api/gallery-images", "function": { "functionId": "galleryImages", "region": "us-central1" } },
       { "source": "/api/archive", "function": { "functionId": "archive", "region": "us-central1" } },

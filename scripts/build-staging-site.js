@@ -51,8 +51,8 @@ function mustReplace(s, from, to, label) {
   return s.replace(from, to);
 }
 
-// Staging homepage: Entendre leaves the current game list and lives on /archive.
-// Source index.html still includes Entendre so a production build does not change production.
+// Staging homepage: Entendre, Gallery, and Which First leave the current game list and live on /archive.
+// Source index.html still includes those games so a production build does not change production.
 function archiveEntendreOnStagingHome(s) {
   s = mustReplace(s,
     'Play today\'s Entendre, keep your streak, and share your score.',
@@ -60,7 +60,7 @@ function archiveEntendreOnStagingHome(s) {
     'update the staging homepage description');
   s = mustReplace(s,
     'Entendre → Staircase → Gallery → Which First → Word Chain → future',
-    'Staircase → Gallery → Which First → Word Chain → future',
+    'Staircase → Word Chain → future',
     'update the staging homepage game order comment');
   s = mustReplace(s,
     '<a href="leaderboard.html">Leaderboard</a>',
@@ -191,10 +191,90 @@ function archiveEntendreOnStagingHome(s) {
       renderGameBoxes();
     }`,
     'stop loading Entendre account scores onto the staging homepage');
-  if (s.includes("id: 'entendre'") || s.includes('href="entendre/"') || s.includes('href="entendre/"')) {
+  s = mustReplace(s,
+    `      {
+        id: 'gallery',
+        name: 'Gallery',
+        blurb: 'One theme, three rounds of six. Guess who or give up to move on — and the theme anytime.',
+        tileBlurb: 'Theme · three rounds',
+        href: 'gallery/',
+        theme: 'theme-gallery',
+        logo: 'assets/gallery-logo.svg',
+        playedKey: GALLERY_PLAYED_KEY,
+        scoresKey: 'portrait_scores'
+      },
+`,
+    '',
+    'remove Gallery from the staging homepage game list');
+  s = mustReplace(s,
+    `      {
+        id: 'which-first',
+        name: 'Which First',
+        blurb: 'Two images each round. Tap which came first. Five rounds, easy to hard.',
+        tileBlurb: 'Five rounds · tap which first',
+        href: 'which-first/',
+        theme: 'theme-which-first',
+        logo: 'assets/which-first-logo.svg',
+        playedKey: WHICH_FIRST_PLAYED_KEY,
+        scoresKey: 'which_first_scores'
+      },
+`,
+    '',
+    'remove Which First from the staging homepage game list');
+  if (s.includes("id: 'entendre'") || s.includes('href="entendre/"')) {
     throw new Error('staging homepage still presents Entendre as a current game');
   }
+  if (s.includes("id: 'gallery'") || s.includes('href="gallery/"')
+    || s.includes("id: 'which-first'") || s.includes('href="which-first/"')) {
+    throw new Error('staging homepage still presents Gallery or Which First as a current game');
+  }
   return s;
+}
+
+// Publish a finished game under /archive/<game>/ with root-absolute asset URLs so
+// CSS, JS, puzzles.json, and images load even without a trailing slash.
+function publishArchiveGame(game, requiredFiles) {
+  const dest = path.join(OUT, 'archive', game);
+  copyDir(path.join(OUT, game), dest);
+  for (const file of requiredFiles) {
+    if (!fs.existsSync(path.join(dest, file))) {
+      throw new Error('staging build did not publish archive ' + game + ' file ' + file);
+    }
+  }
+  edit('archive/' + game + '/index.html', (s) => {
+    s = s.split('href="../assets/').join('href="/assets/');
+    s = s.split('href="../index.html"').join('href="/index.html"');
+    s = s.split('href="../leaderboard.html"').join('href="/leaderboard.html"');
+    s = s.split('src="../entendre/').join('src="/entendre/');
+    s = s.split('src="../assets/').join('src="/assets/');
+    s = mustReplace(s, 'href="style.css"', 'href="/archive/' + game + '/style.css"',
+      'point the archive ' + game + ' stylesheet at the archive path');
+    return s.replace(/\bsrc="(?!https?:|\/)([^"]+)"/g, 'src="/archive/' + game + '/$1"');
+  });
+  const prefix = '/archive/' + game + '/';
+  for (const file of ['puzzles.js', 'puzzles.json', 'app.js']) {
+    const p = path.join(dest, file);
+    if (!fs.existsSync(p)) continue;
+    let text = fs.readFileSync(p, 'utf8');
+    text = text.split("fetch('puzzles.json'").join("fetch('" + prefix + "puzzles.json'");
+    text = text.split('"src": "images/').join('"src": "' + prefix + 'images/');
+    text = text.split("src: 'images/").join("src: '" + prefix + 'images/');
+    text = text.split("location.href = '../'").join("location.href = '/'");
+    text = text.split("location.href = '../index.html'").join("location.href = '/index.html'");
+    text = text.split("root.location.href = '../'").join("root.location.href = '/'");
+    fs.writeFileSync(p, text);
+  }
+  const archiveGame = fs.readFileSync(path.join(dest, 'index.html'), 'utf8');
+  if (!archiveGame.includes('href="/archive/' + game + '/style.css"')
+    || !archiveGame.includes('src="/archive/' + game + '/app.js"')
+    || !archiveGame.includes('src="/entendre/appcheck.js"')
+    || !archiveGame.includes('Play today')) {
+    throw new Error('staging archive ' + game + ' page is missing archive asset paths or Play today');
+  }
+  if (archiveGame.includes('src="app.js"') || archiveGame.includes('href="style.css"')
+    || archiveGame.includes('href="../assets/') || archiveGame.includes('src="../')) {
+    throw new Error('staging archive ' + game + ' page still has relative asset paths');
+  }
 }
 
 function htmlStaging(s) {
@@ -430,6 +510,11 @@ edit('archive/entendre/index.html', (s) => {
     throw new Error('staging archive Entendre page still has relative asset paths');
   }
 }
+
+publishArchiveGame('gallery', ['index.html', 'style.css', 'app.js', 'scoring.js', 'puzzles.js', 'puzzles.json',
+  'daily.js', 'image-library.js']);
+publishArchiveGame('which-first', ['index.html', 'style.css', 'app.js', 'scoring.js', 'puzzles.js', 'puzzles.json',
+  'daily.js']);
 
 console.log(JSON.stringify({ built: OUT, reviewEndpointSet: reviewChanged, firebaseConfigRemoved: firebaseChanged,
   sheetsRepointed: remoteChanged, roomDatabase: STAGING_DB_URL, prodLinksRepointed: linksRepointed, appCheckAdded,
