@@ -300,6 +300,26 @@
     });
   }
 
+  function loadCatalog() {
+    return fetch('/api/madehere-products', { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('catalog ' + r.status);
+        return r.json();
+      })
+      .then(function (j) {
+        var products = (j && j.products) || [];
+        if (!products.length) throw new Error('empty catalog');
+        catalog = products;
+        return catalog;
+      })
+      .catch(function () {
+        return fetch('products.json').then(function (r) { return r.json(); }).then(function (data) {
+          catalog = (data && data.products) || [];
+          return catalog;
+        });
+      });
+  }
+
   function loadSchedule() {
     var day = today();
     return fetch('/api/archive?game=madehere&day=' + encodeURIComponent(day), { cache: 'no-store' })
@@ -328,8 +348,7 @@
       onPin: onPin,
     });
     bind();
-    scheduleReady = fetch('products.json').then(function (r) { return r.json(); }).then(function (data) {
-      catalog = (data && data.products) || [];
+    scheduleReady = loadCatalog().then(function () {
       return loadSchedule();
     }).then(function () {
       var date = today();

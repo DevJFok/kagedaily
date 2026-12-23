@@ -198,7 +198,7 @@ const LETTERS = 'abcdefghijklmnopqrstuvwxyz'.split('');
 const MADEHERE_ROUNDS = 5;
 const PRODUCT_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-function validateMadeHereArchiveChange(body) {
+function validateMadeHereArchiveChange(body, knownDailyIds) {
   body = body || {};
   const date = String(body.date || '').trim();
   if (!isValidDate(date)) return { ok: false, error: 'date must be YYYY-MM-DD' };
@@ -209,9 +209,11 @@ function validateMadeHereArchiveChange(body) {
   const productIds = ids.map((id) => String(id || '').trim()).filter(Boolean);
   if (productIds.length !== MADEHERE_ROUNDS) return { ok: false, error: 'pick five products' };
   const seen = new Set();
+  const known = knownDailyIds instanceof Set ? knownDailyIds : (knownDailyIds ? new Set(knownDailyIds) : null);
   for (const id of productIds) {
     if (!PRODUCT_ID.test(id)) return { ok: false, error: 'invalid product: ' + id };
     if (seen.has(id)) return { ok: false, error: 'products must be distinct' };
+    if (known && known.size && !known.has(id)) return { ok: false, error: 'unknown daily product: ' + id };
     seen.add(id);
   }
   return { ok: true, value: { date, product_ids: productIds } };
