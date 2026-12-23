@@ -500,8 +500,10 @@
       lastY = e.clientY;
       moved += Math.abs(dx) + Math.abs(dy);
       var sens = 0.0052 * (dist / 3.15);
-      velX = dx * sens;
-      velY = dy * sens;
+      // Pointer deltas are screen-space (right/down positive). Negate so the
+      // surface under the pointer follows the drag: right moves right, up moves up.
+      velX = -dx * sens;
+      velY = -dy * sens;
       applyRotate(velX, velY);
       draw();
     });

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Archive · Kage Daily</title>
-<meta name="description" content="Play archived Kage Daily games, including Entendre.">
+<meta name="description" content="Play archived Kage Daily games, including Entendre, Which First, and Gallery.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -47,6 +47,7 @@
     background: linear-gradient(165deg, #1c2c4e, #121a30);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   }
+  .game + .game { margin-top: 12px; }
   .game:hover, .game:focus-visible { border-color: var(--accent); outline: none; }
   .game img { width: 72px; height: 72px; border-radius: 16px; object-fit: cover; background: rgba(0,0,0,0.22); }
   .game strong { display: block; font-size: 22px; margin-bottom: 4px; }
@@ -94,6 +95,22 @@
         <strong>Entendre</strong>
         <span>Two categories. Two minutes. Words that fit both score the most.</span>
         <span class="play">Play Entendre</span>
+      </div>
+    </a>
+    <a class="game" href="/archive/which-first/">
+      <img src="/assets/which-first-logo.svg" width="72" height="72" alt="">
+      <div>
+        <strong>Which First</strong>
+        <span>Two images each round. Tap which came first. Five rounds, easy to hard.</span>
+        <span class="play">Play Which First</span>
+      </div>
+    </a>
+    <a class="game" href="/archive/gallery/">
+      <img src="/assets/gallery-logo.svg" width="72" height="72" alt="">
+      <div>
+        <strong>Gallery</strong>
+        <span>One theme, three rounds of six. Guess who or give up to move on — and the theme anytime.</span>
+        <span class="play">Play Gallery</span>
       </div>
     </a>
   </main>
