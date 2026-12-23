@@ -161,4 +161,6 @@ test('madehere archive change accepts five distinct product ids or clear', () =>
   assert.equal(validateMadeHereArchiveChange({ date: '2026-12-15', product_ids: ids.concat(['macbook']) }).ok, false);
   assert.equal(validateMadeHereArchiveChange({ date: '2026-12-15', product_ids: ['iphone', 'iphone', 'lego', 'rolex', 'dyson'] }).ok, false);
   assert.equal(validateMadeHereArchiveChange({ date: 'bad', product_ids: ids }).ok, false);
+  assert.equal(validateMadeHereArchiveChange({ date: '2026-12-15', product_ids: ids }, new Set(ids)).ok, true);
+  assert.equal(validateMadeHereArchiveChange({ date: '2026-12-15', product_ids: ids }, new Set(['iphone'])).ok, false);
 });

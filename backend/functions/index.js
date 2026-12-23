@@ -11,6 +11,9 @@ const {
   gamesFor, leaderboardPlayersPath, leaderboardEntryPath, profilePath,
   formatBoard, normalizeLimit, normalizeView, publicHandle,
 } = require('./lib/leaderboardService');
+const {
+  seedProducts, validateProduct, publicProduct, dailyIds,
+} = require('./lib/madeHereCatalog');
 
 if (!admin.apps.length) admin.initializeApp();
 
@@ -257,6 +260,38 @@ const MADEHERE_ARCHIVE = 'kagedaily_madehere_archive';
 function madeHereScheduleEnabled() {
   return projectId(process.env) === STAGING_PROJECT;
 }
+
+const MADEHERE_PRODUCTS = 'kagedaily_madehere_products';
+
+async function loadMadeHereCatalog() {
+  const col = admin.firestore().collection(MADEHERE_PRODUCTS);
+  const snap = await col.get();
+  const have = new Set(snap.docs.map((d) => d.id));
+  const missing = seedProducts().filter((p) => !have.has(p.id));
+  if (missing.length) {
+    const batch = admin.firestore().batch();
+    missing.forEach((p) => {
+      batch.set(col.doc(p.id), { ...p, seeded: true, updated_at: new Date() });
+    });
+    await batch.commit();
+  }
+  const fresh = missing.length ? await col.get() : snap;
+  return fresh.docs.map((d) => publicProduct({ id: d.id, ...d.data() })).filter(Boolean)
+    .sort((a, b) => (a.id < b.id ? -1 : 1));
+}
+
+exports.madeHereProducts = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(3) }, async (req, res) => {
+  if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  if (!madeHereScheduleEnabled()) return res.status(400).json({ ok: false, error: 'unknown game' });
+  try {
+    const products = await loadMadeHereCatalog();
+    res.set('Cache-Control', 'public, max-age=30, must-revalidate');
+    return res.json({ ok: true, products });
+  } catch (err) {
+    console.error('madehere catalog read failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
 
 exports.archive = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(3) }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
@@ -773,7 +808,8 @@ exports.adminArchiveSet = onRequest({ ...ADMIN_WORD_SCAN, maxInstances: maxInsta
     }
     if (game === 'madehere') {
       if (!madeHereScheduleEnabled()) return res.status(400).json({ ok: false, error: 'unknown game' });
-      const checked = validateMadeHereArchiveChange(body);
+      const catalog = await loadMadeHereCatalog();
+      const checked = validateMadeHereArchiveChange(body, dailyIds(catalog));
       if (!checked.ok) return res.status(400).json(checked);
       const v = checked.value;
       const ref = admin.firestore().doc(`${MADEHERE_ARCHIVE}/${v.date}`);
@@ -816,6 +852,39 @@ function liveCountMap(map) {
 // Category browser + full membership list for one category (shared DB).
 // GET with no category → tree-aware picker rows (level/parent/children + live word counts).
 // GET ?category= → selected node detail + rich word rows for the editor.
+exports.adminMadeHereProducts = onRequest({ ...ADMIN_WORD_SCAN, maxInstances: maxInstancesFor(2) }, async (req, res) => {
+  if (req.method !== 'GET' && req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  const uid = await adminUid(req);
+  if (!uid) return res.status(403).json({ ok: false, error: 'admin only' });
+  if (!madeHereScheduleEnabled()) return res.status(400).json({ ok: false, error: 'unknown game' });
+  try {
+    if (req.method === 'GET') {
+      const products = await loadMadeHereCatalog();
+      res.set('Cache-Control', 'no-store');
+      return res.json({ ok: true, products });
+    }
+    const body = bodyOf(req);
+    const checked = validateProduct(body);
+    if (!checked.ok) return res.status(400).json(checked);
+    const product = checked.value;
+    const ref = admin.firestore().doc(`${MADEHERE_PRODUCTS}/${product.id}`);
+    const existing = await ref.get();
+    const create = body.create === true;
+    if (create && existing.exists) return res.status(400).json({ ok: false, error: 'product id already exists: ' + product.id });
+    if (!create && !existing.exists) return res.status(400).json({ ok: false, error: 'unknown product: ' + product.id });
+    await ref.set({
+      ...product,
+      seeded: existing.exists ? !!existing.data().seeded : false,
+      updated_by: uid,
+      updated_at: new Date(),
+    });
+    return res.json({ ok: true, product, created: create });
+  } catch (err) {
+    console.error('madehere product save failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
 exports.adminCategoryWords = onRequest({ ...ADMIN_WORD_SCAN, maxInstances: maxInstancesFor(2) }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   if (!(await adminUid(req))) return res.status(403).json({ ok: false, error: 'admin only' });

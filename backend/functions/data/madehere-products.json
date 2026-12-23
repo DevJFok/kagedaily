@@ -1,0 +1,290 @@
+{
+  "credit": "Earth texture: Solar System Scope (CC BY 4.0).",
+  "products": [
+    {
+      "id": "iphone",
+      "name": "iPhone",
+      "emoji": "📱",
+      "fact": "Foxconn and other partners assemble most iPhones in China, with large finishing lines now running in India and Brazil.",
+      "locations": [
+        { "lat": 34.7466, "lon": 113.6254, "city": "Zhengzhou", "country": "China", "continent": "Asia" },
+        { "lat": 12.8406, "lon": 80.1534, "city": "Sriperumbudur", "country": "India", "continent": "Asia" },
+        { "lat": -23.1857, "lon": -46.8978, "city": "Jundiaí", "country": "Brazil", "continent": "South America" }
+      ]
+    },
+    {
+      "id": "tesla-model-y",
+      "name": "Tesla Model Y",
+      "emoji": "🚗",
+      "fact": "Tesla builds the Model Y at its own plants in California, Texas, Shanghai, and near Berlin.",
+      "locations": [
+        { "lat": 37.4944, "lon": -121.944, "city": "Fremont", "country": "United States", "continent": "North America" },
+        { "lat": 30.222, "lon": -97.617, "city": "Austin", "country": "United States", "continent": "North America" },
+        { "lat": 30.873, "lon": 121.769, "city": "Shanghai", "country": "China", "continent": "Asia" },
+        { "lat": 52.4, "lon": 13.79, "city": "Grünheide", "country": "Germany", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "boeing-787",
+      "name": "Boeing 787 Dreamliner",
+      "emoji": "✈️",
+      "fact": "Boeing finishes 787s in Everett, Washington, and North Charleston, South Carolina.",
+      "locations": [
+        { "lat": 47.923, "lon": -122.272, "city": "Everett", "country": "United States", "continent": "North America" },
+        { "lat": 32.898, "lon": -80.0406, "city": "North Charleston", "country": "United States", "continent": "North America" }
+      ]
+    },
+    {
+      "id": "lego",
+      "name": "LEGO bricks",
+      "emoji": "🧱",
+      "fact": "LEGO moulds bricks in Denmark, Hungary, Mexico, and China, among other plants.",
+      "locations": [
+        { "lat": 55.733, "lon": 9.12, "city": "Billund", "country": "Denmark", "continent": "Europe" },
+        { "lat": 47.955, "lon": 21.717, "city": "Nyíregyháza", "country": "Hungary", "continent": "Europe" },
+        { "lat": 25.87, "lon": -100.24, "city": "Monterrey", "country": "Mexico", "continent": "North America" },
+        { "lat": 30.75, "lon": 120.76, "city": "Jiaxing", "country": "China", "continent": "Asia" }
+      ]
+    },
+    {
+      "id": "airbus-a320",
+      "name": "Airbus A320",
+      "emoji": "🛫",
+      "fact": "Airbus final-assembles A320-family jets in Toulouse, Hamburg, Tianjin, and Mobile, Alabama.",
+      "locations": [
+        { "lat": 43.629, "lon": 1.364, "city": "Toulouse", "country": "France", "continent": "Europe" },
+        { "lat": 53.535, "lon": 9.836, "city": "Hamburg", "country": "Germany", "continent": "Europe" },
+        { "lat": 39.12, "lon": 117.35, "city": "Tianjin", "country": "China", "continent": "Asia" },
+        { "lat": 30.69, "lon": -88.24, "city": "Mobile", "country": "United States", "continent": "North America" }
+      ]
+    },
+    {
+      "id": "toyota-corolla",
+      "name": "Toyota Corolla",
+      "emoji": "🚙",
+      "fact": "The Corolla is built on several continents, including Japan, the United States, Canada, and the United Kingdom.",
+      "locations": [
+        { "lat": 35.083, "lon": 137.156, "city": "Toyota City", "country": "Japan", "continent": "Asia" },
+        { "lat": 34.236, "lon": -88.703, "city": "Blue Springs", "country": "United States", "continent": "North America" },
+        { "lat": 43.22, "lon": -80.43, "city": "Cambridge", "country": "Canada", "continent": "North America" },
+        { "lat": 52.91, "lon": -1.47, "city": "Burnaston", "country": "United Kingdom", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "honda-civic",
+      "name": "Honda Civic",
+      "emoji": "🚘",
+      "fact": "Honda assembles Civics in Japan, Indiana, Ontario, and other regional plants.",
+      "locations": [
+        { "lat": 36.0915, "lon": 139.2310, "city": "Yorii", "country": "Japan", "continent": "Asia" },
+        { "lat": 39.18, "lon": -85.92, "city": "Greensburg", "country": "United States", "continent": "North America" },
+        { "lat": 44.16, "lon": -79.93, "city": "Alliston", "country": "Canada", "continent": "North America" }
+      ]
+    },
+    {
+      "id": "samsung-galaxy",
+      "name": "Samsung Galaxy phone",
+      "emoji": "📲",
+      "fact": "Samsung finishes Galaxy phones in Korea, Vietnam, and India.",
+      "locations": [
+        { "lat": 36.12, "lon": 128.34, "city": "Gumi", "country": "South Korea", "continent": "Asia" },
+        { "lat": 21.59, "lon": 105.85, "city": "Thai Nguyen", "country": "Vietnam", "continent": "Asia" },
+        { "lat": 28.535, "lon": 77.391, "city": "Noida", "country": "India", "continent": "Asia" }
+      ]
+    },
+    {
+      "id": "nintendo-switch",
+      "name": "Nintendo Switch",
+      "emoji": "🎮",
+      "fact": "Nintendo’s Switch hardware is assembled by contract manufacturers, mainly in China and Vietnam.",
+      "locations": [
+        { "lat": 22.543, "lon": 114.058, "city": "Shenzhen", "country": "China", "continent": "Asia" },
+        { "lat": 21.03, "lon": 105.85, "city": "Hanoi", "country": "Vietnam", "continent": "Asia" }
+      ]
+    },
+    {
+      "id": "rolex",
+      "name": "Rolex watch",
+      "emoji": "⌚",
+      "fact": "Rolex makes its watches in Switzerland, with movement and case work centred on Geneva and Biel/Bienne.",
+      "locations": [
+        { "lat": 46.19, "lon": 6.14, "city": "Plan-les-Ouates", "country": "Switzerland", "continent": "Europe" },
+        { "lat": 47.14, "lon": 7.25, "city": "Biel/Bienne", "country": "Switzerland", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "nutella",
+      "name": "Nutella",
+      "emoji": "🍫",
+      "fact": "Ferrero still makes Nutella in Alba, Italy, and at plants such as Villers-Écalles in France and Brzeg in Poland.",
+      "locations": [
+        { "lat": 44.7, "lon": 8.03, "city": "Alba", "country": "Italy", "continent": "Europe" },
+        { "lat": 49.47, "lon": 0.95, "city": "Villers-Écalles", "country": "France", "continent": "Europe" },
+        { "lat": 50.86, "lon": 17.47, "city": "Brzeg", "country": "Poland", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "toblerone",
+      "name": "Toblerone",
+      "emoji": "🔺",
+      "fact": "Toblerone began in Bern and is also produced in Bratislava after Mondelēz expanded manufacturing.",
+      "locations": [
+        { "lat": 46.948, "lon": 7.447, "city": "Bern", "country": "Switzerland", "continent": "Europe" },
+        { "lat": 48.148, "lon": 17.107, "city": "Bratislava", "country": "Slovakia", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "steinway",
+      "name": "Steinway grand piano",
+      "emoji": "🎹",
+      "fact": "Steinway & Sons builds grands in Astoria, New York, and in Hamburg, Germany.",
+      "locations": [
+        { "lat": 40.772, "lon": -73.91, "city": "Astoria", "country": "United States", "continent": "North America" },
+        { "lat": 53.55, "lon": 9.99, "city": "Hamburg", "country": "Germany", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "fender-strat",
+      "name": "Fender Stratocaster",
+      "emoji": "🎸",
+      "fact": "Fender builds American Stratocasters in Corona, California, and Mexican models in Ensenada.",
+      "locations": [
+        { "lat": 33.875, "lon": -117.566, "city": "Corona", "country": "United States", "continent": "North America" },
+        { "lat": 31.867, "lon": -116.596, "city": "Ensenada", "country": "Mexico", "continent": "North America" }
+      ]
+    },
+    {
+      "id": "gibson-les-paul",
+      "name": "Gibson Les Paul",
+      "emoji": "🎵",
+      "fact": "Gibson’s USA Les Pauls come from Nashville, with acoustic work long associated with Bozeman, Montana.",
+      "locations": [
+        { "lat": 36.162, "lon": -86.781, "city": "Nashville", "country": "United States", "continent": "North America" },
+        { "lat": 45.677, "lon": -111.043, "city": "Bozeman", "country": "United States", "continent": "North America" }
+      ]
+    },
+    {
+      "id": "new-balance-990",
+      "name": "New Balance 990",
+      "emoji": "👟",
+      "fact": "New Balance still makes 990-series shoes in New England factories and at Flimby in England.",
+      "locations": [
+        { "lat": 42.525, "lon": -70.896, "city": "Lawrence", "country": "United States", "continent": "North America" },
+        { "lat": 44.8, "lon": -69.72, "city": "Skowhegan", "country": "United States", "continent": "North America" },
+        { "lat": 54.69, "lon": -3.42, "city": "Flimby", "country": "United Kingdom", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "le-creuset",
+      "name": "Le Creuset Dutch oven",
+      "emoji": "🍲",
+      "fact": "Le Creuset still casts its enamelled iron pots at the foundry in Fresnoy-le-Grand, France.",
+      "locations": [
+        { "lat": 49.948, "lon": 3.416, "city": "Fresnoy-le-Grand", "country": "France", "continent": "Europe" },
+        { "lat": 49.922, "lon": 3.388, "city": "Fresnoy-le-Grand enameling", "country": "France", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "harley",
+      "name": "Harley-Davidson motorcycle",
+      "emoji": "🏍️",
+      "fact": "Harley-Davidson builds bikes in York, Pennsylvania, and has run assembly in Thailand for some markets.",
+      "locations": [
+        { "lat": 39.963, "lon": -76.728, "city": "York", "country": "United States", "continent": "North America" },
+        { "lat": 43.05, "lon": -88.07, "city": "Milwaukee area", "country": "United States", "continent": "North America" },
+        { "lat": 12.68, "lon": 101.28, "city": "Rayong", "country": "Thailand", "continent": "Asia" }
+      ]
+    },
+    {
+      "id": "dyson",
+      "name": "Dyson vacuum",
+      "emoji": "🧹",
+      "fact": "Dyson designs in the UK and manufactures most machines in Malaysia, with work also in Singapore and the Philippines.",
+      "locations": [
+        { "lat": 1.49, "lon": 103.74, "city": "Johor", "country": "Malaysia", "continent": "Asia" },
+        { "lat": 1.30, "lon": 103.80, "city": "Singapore", "country": "Singapore", "continent": "Asia" },
+        { "lat": 14.55, "lon": 121.02, "city": "Manila area", "country": "Philippines", "continent": "Asia" }
+      ]
+    },
+    {
+      "id": "macbook",
+      "name": "MacBook",
+      "emoji": "💻",
+      "fact": "MacBooks are assembled by partners in China, with major lines around Shanghai and Chengdu.",
+      "locations": [
+        { "lat": 31.23, "lon": 121.47, "city": "Shanghai", "country": "China", "continent": "Asia" },
+        { "lat": 30.67, "lon": 104.06, "city": "Chengdu", "country": "China", "continent": "Asia" }
+      ]
+    },
+    {
+      "id": "vw-golf",
+      "name": "Volkswagen Golf",
+      "emoji": "🚕",
+      "practiceOnly": true,
+      "fact": "Volkswagen builds Golfs in Wolfsburg and at plants such as Puebla, Mexico.",
+      "locations": [
+        { "lat": 52.43, "lon": 10.79, "city": "Wolfsburg", "country": "Germany", "continent": "Europe" },
+        { "lat": 19.04, "lon": -98.20, "city": "Puebla", "country": "Mexico", "continent": "North America" },
+        { "lat": 23.021, "lon": 113.122, "city": "Foshan", "country": "China", "continent": "Asia" }
+      ]
+    },
+    {
+      "id": "guinness",
+      "name": "Guinness stout",
+      "emoji": "🍺",
+      "practiceOnly": true,
+      "fact": "Guinness is still brewed at St James’s Gate in Dublin and at large overseas breweries such as Lagos.",
+      "locations": [
+        { "lat": 53.344, "lon": -6.286, "city": "Dublin", "country": "Ireland", "continent": "Europe" },
+        { "lat": 6.45, "lon": 3.39, "city": "Lagos", "country": "Nigeria", "continent": "Africa" },
+        { "lat": 3.14, "lon": 101.69, "city": "Kuala Lumpur", "country": "Malaysia", "continent": "Asia" }
+      ]
+    },
+    {
+      "id": "chanel-no5",
+      "name": "Chanel No. 5",
+      "emoji": "🧴",
+      "practiceOnly": true,
+      "fact": "Chanel produces No. 5 in France, including perfume operations tied to Grasse and Compiègne.",
+      "locations": [
+        { "lat": 43.66, "lon": 6.92, "city": "Grasse", "country": "France", "continent": "Europe" },
+        { "lat": 49.42, "lon": 2.83, "city": "Compiègne", "country": "France", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "canon-eos",
+      "name": "Canon EOS camera",
+      "emoji": "📷",
+      "practiceOnly": true,
+      "fact": "Canon assembles EOS cameras in Japan and at plants in Taiwan, China, and Malaysia.",
+      "locations": [
+        { "lat": 33.08, "lon": 130.44, "city": "Nagasaki area", "country": "Japan", "continent": "Asia" },
+        { "lat": 24.15, "lon": 120.67, "city": "Taichung", "country": "Taiwan", "continent": "Asia" },
+        { "lat": 3.14, "lon": 101.69, "city": "Selangor", "country": "Malaysia", "continent": "Asia" }
+      ]
+    },
+    {
+      "id": "sony-xm5",
+      "name": "Sony WH-1000XM5",
+      "emoji": "🎧",
+      "practiceOnly": true,
+      "fact": "Sony’s flagship noise-cancelling headphones are assembled in Malaysia, China, and Thailand.",
+      "locations": [
+        { "lat": 3.07, "lon": 101.52, "city": "Klang", "country": "Malaysia", "continent": "Asia" },
+        { "lat": 31.30, "lon": 120.62, "city": "Suzhou", "country": "China", "continent": "Asia" },
+        { "lat": 13.76, "lon": 100.50, "city": "Bangkok area", "country": "Thailand", "continent": "Asia" }
+      ]
+    },
+    {
+      "id": "brompton",
+      "name": "Brompton folding bike",
+      "emoji": "🚲",
+      "practiceOnly": true,
+      "fact": "Brompton still brazes and assembles its folding bikes in Greenford, west London.",
+      "locations": [
+        { "lat": 51.53, "lon": -0.35, "city": "Greenford", "country": "United Kingdom", "continent": "Europe" },
+        { "lat": 51.51, "lon": -0.13, "city": "London", "country": "United Kingdom", "continent": "Europe" }
+      ]
+    }
+  ]
+}

@@ -372,14 +372,31 @@
 <section id="madeHereAdmin" hidden>
   <button id="backMadeHere" class="back" type="button">← Games</button>
   <h1>MadeHere — daily products</h1>
-  <p class="note">MadeHere has no categories and no theme packs. A day’s puzzle is five products from <code>/madehere/products.json</code>.
-    Pick those five for a future date. Empty days use the automatic date pick. Practice-only products are not listed.
-    Product authoring is not on this page.</p>
+  <p class="note">MadeHere has no categories and no theme packs. A day’s puzzle is five product ids from the catalog.
+    Create or edit a product here, then pick those ids for a future date. Empty days use the automatic date pick.
+    Practice-only products stay in the catalog and are left out of the daily schedule.</p>
   <div class="msg" id="madeHereMsg"></div>
 
   <h2>Product catalog</h2>
+  <p class="note">Each row is one product id. The schedule below selects from these ids.</p>
+  <div class="msg" id="madeHereCatalogMsg"></div>
+  <div class="add-form" id="madeHereProductForm">
+    <label>Product id <input id="madeHereId" autocomplete="off"></label>
+    <label>Name <input id="madeHereName" autocomplete="off"></label>
+    <label>Emoji <input id="madeHereEmoji" autocomplete="off"></label>
+    <label>Practice only <input id="madeHerePractice" type="checkbox"></label>
+    <label style="grid-column: 1 / -1">Fact <input id="madeHereFact" autocomplete="off"></label>
+  </div>
+  <table id="madeHereSites">
+    <thead><tr><th>Latitude</th><th>Longitude</th><th>City</th><th>Country</th><th>Continent</th></tr></thead>
+    <tbody id="madeHereSiteRows"></tbody>
+  </table>
+  <p>
+    <button id="madeHereSaveProduct" type="button">Save product</button>
+    <button id="madeHereNewProduct" type="button">New product</button>
+  </p>
   <table id="madeHereProducts" hidden>
-    <thead><tr><th>Product id</th><th>Name</th><th>Daily</th></tr></thead>
+    <thead><tr><th>Product id</th><th>Name</th><th>Daily</th><th></th></tr></thead>
     <tbody id="madeHereProductRows"></tbody>
   </table>
 
@@ -1387,15 +1404,108 @@
     loadWordChainArchive();
   }
 
+  var madeHereCatalog = [];
+  var madeHereEditing = false;
+
   function productSelect(value) {
     var s = document.createElement('select');
     var blank = document.createElement('option'); blank.value = ''; blank.textContent = '(none)'; s.appendChild(blank);
     madeHereProducts.forEach(function (p) {
-      var o = document.createElement('option'); o.value = p.id; o.textContent = p.name;
+      var o = document.createElement('option'); o.value = p.id; o.textContent = p.id + ' — ' + p.name;
       if (p.id === value) o.selected = true;
       s.appendChild(o);
     });
     return s;
+  }
+
+  function siteRow(site) {
+    site = site || {};
+    var tr = document.createElement('tr');
+    ['lat', 'lon', 'city', 'country', 'continent'].forEach(function (key) {
+      var td = document.createElement('td');
+      var field = document.createElement('input');
+      field.value = site[key] == null ? '' : String(site[key]);
+      field.dataset.site = key;
+      td.appendChild(field);
+      tr.appendChild(td);
+    });
+    return tr;
+  }
+
+  function fillMadeHereForm(product) {
+    product = product || { locations: [{}, {}] };
+    madeHereEditing = !!product.id;
+    $('madeHereId').value = product.id || '';
+    $('madeHereId').readOnly = madeHereEditing;
+    $('madeHereName').value = product.name || '';
+    $('madeHereEmoji').value = product.emoji || '';
+    $('madeHereFact').value = product.fact || '';
+    $('madeHerePractice').checked = !!product.practiceOnly;
+    var rows = $('madeHereSiteRows');
+    rows.textContent = '';
+    var sites = (product.locations && product.locations.length) ? product.locations.slice() : [];
+    while (sites.length < 4) sites.push({});
+    sites.slice(0, 4).forEach(function (site) { rows.appendChild(siteRow(site)); });
+  }
+
+  function readMadeHereForm() {
+    var locations = [];
+    Array.prototype.forEach.call($('madeHereSiteRows').querySelectorAll('tr'), function (tr) {
+      var site = {};
+      Array.prototype.forEach.call(tr.querySelectorAll('input'), function (field) {
+        site[field.dataset.site] = field.value;
+      });
+      if (site.lat || site.lon || site.city || site.country || site.continent) locations.push(site);
+    });
+    return {
+      id: $('madeHereId').value,
+      name: $('madeHereName').value,
+      emoji: $('madeHereEmoji').value,
+      fact: $('madeHereFact').value,
+      practiceOnly: $('madeHerePractice').checked,
+      locations: locations,
+    };
+  }
+
+  function renderMadeHereCatalog(products) {
+    madeHereCatalog = products || [];
+    madeHereProducts = madeHereCatalog.filter(function (p) { return p && p.id && !p.practiceOnly; })
+      .map(function (p) { return { id: p.id, name: p.name || p.id }; });
+    var rows = $('madeHereProductRows');
+    rows.textContent = '';
+    madeHereCatalog.forEach(function (p) {
+      var tr = document.createElement('tr');
+      tr.appendChild(cell(p.id));
+      tr.appendChild(cell(p.name || ''));
+      tr.appendChild(cell(p.practiceOnly ? 'practice only' : 'daily'));
+      var td = document.createElement('td');
+      var edit = document.createElement('button');
+      edit.type = 'button';
+      edit.textContent = 'Edit';
+      edit.onclick = function () {
+        fillMadeHereForm(p);
+        sayArchive('madeHereCatalogMsg', 'Editing ' + p.id + '.');
+      };
+      td.appendChild(edit);
+      tr.appendChild(td);
+      rows.appendChild(tr);
+    });
+    $('madeHereProducts').hidden = !madeHereCatalog.length;
+  }
+
+  function saveMadeHereProduct() {
+    var product = readMadeHereForm();
+    sayArchive('madeHereCatalogMsg', 'Saving ' + (product.id || 'product') + '…');
+    api('/api/admin/madehere-products', {
+      method: 'POST',
+      body: JSON.stringify({ product: product, create: !madeHereEditing }),
+    }).then(function (j) {
+      sayArchive('madeHereCatalogMsg', (j.created ? 'Created ' : 'Saved ') + j.product.id + '.');
+      fillMadeHereForm(j.product);
+      return loadMadeHereArchive();
+    }).catch(function (e) {
+      sayArchive('madeHereCatalogMsg', 'Could not save product: ' + e.message);
+    });
   }
 
   function productNames(ids) {
@@ -1407,24 +1517,11 @@
   function loadMadeHereArchive() {
     sayArchive('madeHereArchiveMsg', 'Loading…');
     return Promise.all([
-      fetch('/madehere/products.json', { cache: 'no-store' }).then(function (r) {
-        if (!r.ok) throw new Error('products ' + r.status);
-        return r.json();
-      }),
+      api('/api/admin/madehere-products'),
       api('/api/admin/archive?game=madehere'),
     ]).then(function (parts) {
-      var catalog = (parts[0] && parts[0].products) || [];
-      madeHereProducts = catalog.filter(function (p) { return p && p.id && !p.practiceOnly; })
-        .map(function (p) { return { id: p.id, name: p.name || p.id }; });
-      var rows = $('madeHereProductRows'); rows.textContent = '';
-      catalog.forEach(function (p) {
-        var tr = document.createElement('tr');
-        tr.appendChild(cell(p.id));
-        tr.appendChild(cell(p.name || ''));
-        tr.appendChild(cell(p.practiceOnly ? 'practice only' : 'daily'));
-        rows.appendChild(tr);
-      });
-      $('madeHereProducts').hidden = !catalog.length;
+      renderMadeHereCatalog((parts[0] && parts[0].products) || []);
+      if (!$('madeHereId').value) fillMadeHereForm(null);
 
       var j = parts[1];
       var byDate = {};
@@ -1546,6 +1643,8 @@
     $('wordChainArchive').hidden = true;
     $('madeHereProducts').hidden = true;
     $('madeHereArchive').hidden = true;
+    madeHereCatalog = [];
+    madeHereEditing = false;
     loadBanned();
   }
 
@@ -1595,6 +1694,12 @@
   $('backWhichFirst').onclick = backToPicker;
   $('backWordChain').onclick = backToPicker;
   $('backMadeHere').onclick = backToPicker;
+  $('madeHereSaveProduct').onclick = saveMadeHereProduct;
+  $('madeHereNewProduct').onclick = function () {
+    fillMadeHereForm(null);
+    sayArchive('madeHereCatalogMsg', 'New product. The id cannot be changed after it is saved.');
+  };
+  $('madeHerePractice').style.width = 'auto';
   $('backWords').onclick = backToPicker;
   $('catListLoad').onclick = function () { loadCategoryWords(); };
   $('catListSelect').onchange = onCategoryPicked;
