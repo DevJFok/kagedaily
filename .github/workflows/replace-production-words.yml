@@ -1,0 +1,72 @@
+# Replaces production's word and ban collections with the staging copy. Manual only.
+# Step 1 always writes a backup of production first (uploaded as a workflow artifact, kept 90 days).
+# dry_run=true (the default) only prints the plan. Set dry_run=false to write.
+name: Replace production words
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'true = plan only, false = replace production'
+        required: true
+        default: 'true'
+        type: choice
+        options: ['true', 'false']
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: replace-production-words
+  cancel-in-progress: false
+
+jobs:
+  replace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/functions/package-lock.json
+
+      - name: Install function deps
+        working-directory: backend/functions
+        run: npm ci
+
+      - name: Authenticate to staging (read only)
+        uses: google-github-actions/auth@v2
+        id: staging
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+          create_credentials_file: true
+
+      - name: Authenticate to production
+        uses: google-github-actions/auth@v2
+        id: prod
+        with:
+          workload_identity_provider: ${{ vars.GCP_PROD_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_PROD_DEPLOY_SA }}
+          create_credentials_file: true
+
+      - name: Plan (and back up production)
+        working-directory: backend/functions
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/replace"
+          args=(--source-creds "${{ steps.staging.outputs.credentials_file_path }}" --target-creds "${{ steps.prod.outputs.credentials_file_path }}" --backup "$RUNNER_TEMP/replace/production-backup.json")
+          if [ "$DRY_RUN" = "false" ]; then args+=(--apply); fi
+          node scripts/replace-words.js "${args[@]}" | tee "$RUNNER_TEMP/replace/plan.txt"
+
+      - name: Keep the backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-words-backup
+          path: ${{ runner.temp }}/replace/production-backup.json
+          retention-days: 90
