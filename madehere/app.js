@@ -148,6 +148,7 @@
       list.appendChild(li);
     });
     show('reveal', true);
+    if (result.site && globe.revealFocus) globe.revealFocus(result.site);
     persist();
   }
 
