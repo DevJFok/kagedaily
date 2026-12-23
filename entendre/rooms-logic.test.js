@@ -47,6 +47,16 @@ test('join is refused for missing, started, expired or full rooms', () => {
   assert.strictEqual(R.canJoin({ status: 'waiting', createdAt: now, players: p(2) }, 'x', now), null);
 });
 
+test('join is refused when the room is for a different game', () => {
+  const now = 1000000;
+  const room = { status: 'waiting', createdAt: now, players: { a: { name: 'Ann' } }, game: 'staircase' };
+  assert.strictEqual(R.canJoin(room, 'x', now, 'staircase'), null);
+  assert.strictEqual(R.canJoin(room, 'x', now, 'gallery'), 'wrong-game');
+  // Legacy rooms without game are treated as entendre.
+  assert.strictEqual(R.canJoin({ status: 'waiting', createdAt: now, players: { a: { name: 'Ann' } } }, 'x', now, 'entendre'), null);
+  assert.strictEqual(R.canJoin({ status: 'waiting', createdAt: now, players: { a: { name: 'Ann' } } }, 'x', now, 'staircase'), 'wrong-game');
+});
+
 test('ranking sorts by score and puts missing scores last', () => {
   const r = R.rankPlayers({ a: { name: 'Ann', score: 50 }, b: { name: 'Bo' }, c: { name: 'Cy', score: 120 } });
   assert.deepStrictEqual(r.map(x => x.name), ['Cy', 'Ann', 'Bo']);
@@ -59,4 +69,7 @@ test('results wait for every score, then fall back after the grace period', () =
   assert.strictEqual(R.resultsReady(players, start, R.ROUND_MS), false);
   assert.strictEqual(R.resultsReady(players, start, R.ROUND_MS + R.RESULT_GRACE_MS), true);
   assert.strictEqual(R.resultsReady({ a: { score: 1 }, b: { score: 2 } }, start, 5), true);
+  // Per-game round length (e.g. Staircase 60s).
+  assert.strictEqual(R.resultsReady(players, start, 60000, 60000), false);
+  assert.strictEqual(R.resultsReady(players, start, 60000 + R.RESULT_GRACE_MS, 60000), true);
 });

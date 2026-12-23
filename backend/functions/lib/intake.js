@@ -9,7 +9,9 @@ function norm(v) {
 
 function gameOf(item) {
   const g = norm(item && (item.game || item.game_id));
-  return g === 'staircase' ? 'staircase' : 'entendre';
+  if (g === 'staircase') return 'staircase';
+  if (g === 'word-chain' || g === 'wordchain') return 'word-chain';
+  return 'entendre';
 }
 
 // store: { getCap(key, date), addCap(key, date, n), knownWithCategories(w, cats), isBanned(w), hasPendingReview(w, cats), writeReviews(rows) }

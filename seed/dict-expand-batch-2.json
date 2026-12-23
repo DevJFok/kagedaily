@@ -1,0 +1,4288 @@
+{
+  "note": "KH-56 dict expand batch 2. Source: Princeton WordNet 3.1 lemmas (in-repo DICT_STR) + wordnet-db lex/hypernym judgment; corpora/ISO fill when needed. Existing category ids only. Multi-category when clear. Staging apply via run-word-content.txt.",
+  "new_categories": [],
+  "category_docs": [],
+  "words": [
+    {
+      "word": "anger",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "asian",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "beat",
+      "categories": [
+        "entertainment"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO music genre"
+    },
+    {
+      "word": "celtic",
+      "categories": [
+        "entertainment"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO music genre"
+    },
+    {
+      "word": "cloud",
+      "categories": [
+        "drink"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO drink (tea / beer)"
+    },
+    {
+      "word": "club",
+      "categories": [
+        "food"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO condiment / sandwich"
+    },
+    {
+      "word": "disco",
+      "categories": [
+        "entertainment"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO music genre"
+    },
+    {
+      "word": "folk",
+      "categories": [
+        "entertainment"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO music genre"
+    },
+    {
+      "word": "funky",
+      "categories": [
+        "entertainment"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO music genre"
+    },
+    {
+      "word": "indian",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "noise",
+      "categories": [
+        "entertainment"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO music genre"
+    },
+    {
+      "word": "polish",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "techno",
+      "categories": [
+        "entertainment"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO music genre"
+    },
+    {
+      "word": "thai",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "ambient",
+      "categories": [
+        "entertainment"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO music genre"
+    },
+    {
+      "word": "american",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "egyptian",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "italian",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "minimal",
+      "categories": [
+        "entertainment"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO music genre"
+    },
+    {
+      "word": "southern",
+      "categories": [
+        "water"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO ocean / sea"
+    },
+    {
+      "word": "standard",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "compressed",
+      "categories": [
+        "drink"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO drink (tea / beer)"
+    },
+    {
+      "word": "industrial",
+      "categories": [
+        "entertainment"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO music genre"
+    },
+    {
+      "word": "southwest",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "vietnamese",
+      "categories": [
+        "drink"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO drink (tea / beer)"
+    },
+    {
+      "word": "progressive",
+      "categories": [
+        "entertainment"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO music genre"
+    },
+    {
+      "word": "aegean",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "assam",
+      "categories": [
+        "drink"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO drink (tea / beer)"
+    },
+    {
+      "word": "baggy",
+      "categories": [
+        "entertainment"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO music genre"
+    },
+    {
+      "word": "bebop",
+      "categories": [
+        "entertainment"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO music genre"
+    },
+    {
+      "word": "bengal",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "creole",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "cuban",
+      "categories": [
+        "food"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO condiment / sandwich"
+    },
+    {
+      "word": "cymric",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "dub",
+      "categories": [
+        "entertainment"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO music genre"
+    },
+    {
+      "word": "glitch",
+      "categories": [
+        "entertainment"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO music genre"
+    },
+    {
+      "word": "grime",
+      "categories": [
+        "entertainment"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO music genre"
+    },
+    {
+      "word": "grunge",
+      "categories": [
+        "entertainment"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO music genre"
+    },
+    {
+      "word": "libyan",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "masai",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "nepali",
+      "categories": [
+        "drink"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO drink (tea / beer)"
+    },
+    {
+      "word": "noma",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "panini",
+      "categories": [
+        "food"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO condiment / sandwich"
+    },
+    {
+      "word": "somali",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "syrian",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "tavern",
+      "categories": [
+        "food"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO condiment / sandwich"
+    },
+    {
+      "word": "tswana",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "yunnan",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "algerian",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "balinese",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "bambino",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "burmese",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "cyclopia",
+      "categories": [
+        "drink"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO drink (tea / beer)"
+    },
+    {
+      "word": "drinker",
+      "categories": [
+        "animal",
+        "reptile"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO dinosaur"
+    },
+    {
+      "word": "dynamite",
+      "categories": [
+        "food"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO condiment / sandwich"
+    },
+    {
+      "word": "faroese",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "iranian",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "javanese",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "labrador",
+      "categories": [
+        "drink"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO drink (tea / beer)"
+    },
+    {
+      "word": "moroccan",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "ragtime",
+      "categories": [
+        "entertainment"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO music genre"
+    },
+    {
+      "word": "siberian",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "snowshoe",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "spotted",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "tibetan",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "tsushima",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "tunisian",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "xinjiang",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "anatolian",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "dixieland",
+      "categories": [
+        "entertainment"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO music genre"
+    },
+    {
+      "word": "flowering",
+      "categories": [
+        "drink"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO drink (tea / beer)"
+    },
+    {
+      "word": "freestyle",
+      "categories": [
+        "entertainment"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO music genre"
+    },
+    {
+      "word": "gunpowder",
+      "categories": [
+        "drink"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO drink (tea / beer)"
+    },
+    {
+      "word": "himalayan",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "horseshoe",
+      "categories": [
+        "food"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO condiment / sandwich"
+    },
+    {
+      "word": "lowercase",
+      "categories": [
+        "entertainment"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO music genre"
+    },
+    {
+      "word": "newsvendor",
+      "categories": [
+        "occupation"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO occupation"
+    },
+    {
+      "word": "ragamuffin",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "serengeti",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "sunderland",
+      "categories": [
+        "city"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO city / town"
+    },
+    {
+      "word": "taxidriver",
+      "categories": [
+        "occupation"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO occupation"
+    },
+    {
+      "word": "therapsida",
+      "categories": [
+        "animal",
+        "reptile"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO dinosaur"
+    },
+    {
+      "word": "californian",
+      "categories": [
+        "animal",
+        "mammal"
+      ],
+      "why": "KH-56 dict expand batch 2: corpora/ISO mammal (corpora)"
+    },
+    {
+      "word": "mayetiola",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "mecoptera",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "melanerpes",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "melanotis",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "melicytus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "melocactus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "melolontha",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "melophagus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "mentzelia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "mercenaria",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "mertensia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "metroxylon",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "micromeria",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "minuartia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "moehringia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "molucella",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "monardella",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "moniliales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "monomorium",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "monotropa",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "morchella",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "mucorales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "muntingia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "muscivora",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "myocastor",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "myrciaria",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "myricales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "myricaria",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "myroxylon",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "myxomycete",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "naiadales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "narthecium",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "naucrates",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "nephelium",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "neuroptera",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "neurospora",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "nigroporus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "nyctaginia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "nycticebus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "nymphicus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "oceanites",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "odontaspis",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "oligoporus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "omphalotus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "onobrychis",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "onopordon",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "onopordum",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "onosmodium",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "opuntiales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "orchidales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "oreopteris",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "osmanthus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "ostryopsis",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "oxylebius",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "oxytropis",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "ozothamnus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "pagophila",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "palaquium",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "palmae",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "panonychus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "paramecia",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "paramecium",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "paranthias",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "parietales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "parietaria",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "parophrys",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "parthenium",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "passerina",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "pastinaca",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "pauropoda",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "pearlweed",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "pearlwort",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "peireskia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "peltandra",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "pennisetum",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "periploca",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "petasites",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "pezizales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "phaeophyta",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "phallales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "philaenus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "phillyrea",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "pholidota",
+      "categories": [
+        "animal",
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant; wn.animal"
+    },
+    {
+      "word": "phoronida",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "phoronidea",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "phyllitis",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "phyllodoce",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "pilosella",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "pinckneya",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "pinguicula",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "pinopsida",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "plectania",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "podalyria",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "podilymbus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "podocarpus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "pogostemon",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "polianthes",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "polyborus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "polycirrus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "polygonum",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "polypodium",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "pomaderris",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "pomolobus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "pooecetes",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "porcellio",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "poronotus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "prenanthes",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "prionotus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "proteales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "psephurus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "psilopsida",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "psittacula",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "psocoptera",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "psychopsis",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "pteridium",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "pulicaria",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "pulmonata",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "pulsatilla",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "pygoscelis",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "pyrularia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "quamassia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "radiigera",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "remilegia",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "rhagoletis",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "rhamnales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "rhinoptera",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "rhipsalis",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "rhizopogon",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "rhoeadales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "roystonea",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "sagittaria",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "salicales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "salpinctes",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "salvadora",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "santalales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "santolina",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "sanvitalia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "sapindales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "saussurea",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "scandentia",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "scaphopoda",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "scartella",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "sceloglaux",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "schefflera",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "sciaenops",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "scincella",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "sclerotium",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "scombresox",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "scutigera",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "secotiales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "serratula",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "setophaga",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "sideritis",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "sinningia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "sitophylus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "sparganium",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "sparmannia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "sphagnales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "sphenodon",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "sphyraena",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "spilogale",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "spiranthes",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "staphylea",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "steatornis",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "steganopus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "stinkhorn",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "stonewort",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "strekelia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "strelitzia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "stropharia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "sturnella",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "subularia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "swainsona",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "symplocus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "synagrops",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "syrrhaptes",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "tachypleus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "tanacetum",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "taraxacum",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "tardigrada",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "tarrietia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "taxopsida",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "telanthera",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "tephrosia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "terrietia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "testacean",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "thalarctos",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "thalassoma",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "thaliacea",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "thalictrum",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "thermobia",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "thermopsis",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "thespesia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "thielavia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "thujopsis",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "thunbergia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "tichodroma",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "tillandsia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "tofieldia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "tolypeutes",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "tomistoma",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "townsendia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "tragopogon",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "triaenodon",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "trichechus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "trigonella",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "trinectes",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "triostium",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "tropaeolum",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "tuberales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "turbatrix",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "tussilago",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "urocystis",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "urosaurus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "urticales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "valeriana",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "verbascum",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "verbesina",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "vesicaria",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "woodwardia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "xenosaurus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "xerobates",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "xyridales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "zaglossus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "zigadenus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "zygocactus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "abelmoschus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "acanthisitta",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "acocanthera",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "acokanthera",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "acrocephalus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "acroclinium",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "acrostichum",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "actinomeris",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "adenanthera",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "agriocharis",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "albatrellus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "ambloplites",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "amphicarpaea",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "anacanthini",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "andreaeales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "anigozanthus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "anisotremus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "antheropeas",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "antilocapra",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "antirrhinum",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "aphyllanthes",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "aplacophora",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "aporocactus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "arabidopsis",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "arceuthobium",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "archilochus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "archosargus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "aristotelia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "artiodactyla",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "ascomycetes",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "aspergillus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "asphodeline",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "atherinopsis",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "austrocedrus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "austrotaxus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "azadirachta",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "azaleastrum",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "balsamorhiza",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "berycomorphi",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "blandfordia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "blastocladia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "blastomyces",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "blastomycete",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "bovinae",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "brachystegia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "burmeisteria",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "caesalpinia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "calandrinia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "calochortus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "calophyllum",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "calycanthus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "campanulales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "campephilus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "camptosorus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "cantharellus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "carpobrotus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "casuarinales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "catharanthus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "centranthus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "centrolobium",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "centunculus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "cephalotaxus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "chamaecrista",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "chamaemelum",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "cheilanthes",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "chimonanthus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "chytridiales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "cnidoscolus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "codariocalyx",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "collinsonia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "commelinales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "convallaria",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "corallorhiza",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "corrodentia",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "cortinarius",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "cosmocampus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "cryptogramma",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "cryptophyta",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "cryptotermes",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "cycliophora",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "cynoglossum",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "cypripedium",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "dactylorhiza",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "dendranthema",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "dendroctonus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "dennstaedtia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "desmograthus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "dialeurodes",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "diapensiales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "dibranchiata",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "dictostylium",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "dictyophera",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "dictyoptera",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "discocephali",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "doryopteris",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "dryopithecus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "earthtongue",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "eburophyton",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "echidnophaga",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "echinocereus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "enceliopsis",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "enterolobium",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "epinephelus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "eriodictyon",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "eriophyllum",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "erythroxylon",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "erythroxylum",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "eschrichtius",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "eucinostomus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "euplectella",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "exaeretodon",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "fasciolopsis",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "galeorhinus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "gastromycete",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "gentianales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "gentianopsis",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "ginkgopsida",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "glossopsitta",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "gnetophytina",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "gregarinida",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "groenlandia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "gymnocarpium",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "gymnocladus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "gymnophiona",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "gynostegium",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "haematoxylon",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "haematoxylum",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "hamamelites",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "haplopappus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "hardenbergia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "heliamphora",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "helichrysum",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "hermissenda",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "heteromeles",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "heterotheca",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "hexalectris",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "horneophyton",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "hyalosperma",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "hydrochoerus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "hydrodamalis",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "hygrophorus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "hymenanthera",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "hymenoptera",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "hypentelium",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "hypericales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "hyperoglyphe",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "hypobasidium",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "hypochaeris",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "hypochoeris",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "hypocreales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "iridoprocne",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "juglandales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "kosteletzya",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "labiatae",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "lachnolaimus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "lagenophera",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "laguncularia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "laminariales",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "latinae",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "lepidocybium",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "leptopteris",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "lesquerella",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "leucadendron",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "leucanthemum",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "lithophragma",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "lonchocarpus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "lycoperdales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "lycopodiales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "lyginopteris",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "macowanites",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "macrotyloma",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "macrozoarces",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "maianthemum",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "malvaviscus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "marattiales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "megaloptera",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "mercurialis",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "microsporum",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "microstomus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "muhlenbergia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "muscardinus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "myxomycetes",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "myxosporidia",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "neolentinus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "nephrolepis",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "nidulariales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "odontophorus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "onychogalea",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "onychophora",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "ornithogalum",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "orthopristis",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "orycteropus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "osteichthyes",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "pachyrhizus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "papaverales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "paralichthys",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "paralithodes",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "parkinsonia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "pellicularia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "penicillium",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "periplaneta",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "perodicticus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "peronospora",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "petrocoptis",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "pharomacrus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "phegopteris",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "phoeniculus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "phylloporus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "phytelephas",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "picariae",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "pinophytina",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "pipistrellus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "pityrogramma",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "plagianthus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "planococcus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "platichthys",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "platyctenea",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "platylobium",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "platymiscium",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "plectorrhiza",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "pleurosorus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "polemoniales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "polydactylus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "polygonales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "polygonatum",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "potamogeton",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "proboscidea",
+      "categories": [
+        "animal",
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant; wn.animal"
+    },
+    {
+      "word": "prociphilus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "psaltriparus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "psettichthys",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "pseudocolus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "pterocarpus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "pterocnemia",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "pterospermum",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "pterostylis",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "pyrocephalus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "rachycentron",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "retrophyllum",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "rhizoctinia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "rhyncostylis",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "sarcocystis",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "schomburgkia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "sciadopitys",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "scleranthus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "scleropages",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "sclerotinia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "scomberesox",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "scophthalmus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "scutellaria",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "seismosaurus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "selaginella",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "selenarctos",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "selenipedium",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "sericocarpus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "seriphidium",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "solenostemon",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "sphaeralcea",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "sphaeriales",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "sphecotheres",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "sphyrapicus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "stenocarpus",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "stictopelia",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "stizolobium",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "strongylodon",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "taxophytina",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "templetonia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "tetragonurus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "tetraneuris",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "tetrapturus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "thamnophilus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "thelypteris",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "titanosaurus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "trachinotus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "trialeurodes",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "trichoceros",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "trichophyton",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "trichoptera",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "trichostema",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "trichostigma",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "trichosurus",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "triplochiton",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "utricularia",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "valerianella",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "verticillium",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "vespertilio",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "vincetoxicum",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "viverricula",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "volvariella",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "whitlowwort",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "xanthorroea",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "xerophyllum",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    },
+    {
+      "word": "zoomastigina",
+      "categories": [
+        "animal"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.animal"
+    },
+    {
+      "word": "zygomycetes",
+      "categories": [
+        "plants"
+      ],
+      "why": "KH-56 dict expand batch 2: wn.plant"
+    }
+  ],
+  "meta": {
+    "limit": 5000,
+    "create_candidates": 602,
+    "retag_candidates": 0,
+    "picked": 602,
+    "picked_create": 602,
+    "picked_retag": 0,
+    "by_category": {
+      "animal": 227,
+      "mammal": 41,
+      "entertainment": 21,
+      "drink": 9,
+      "food": 6,
+      "water": 1,
+      "reptile": 2,
+      "occupation": 2,
+      "city": 1,
+      "plants": 337
+    },
+    "quality_min": 0,
+    "common_preferred": 26
+  }
+}

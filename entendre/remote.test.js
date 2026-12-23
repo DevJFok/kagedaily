@@ -1,6 +1,6 @@
 // Run: node remote.test.js
 const assert = require('assert');
-const { parseCsv, buildLists, remote, curatedHas } = require('./remote.js');
+const { parseCsv, buildLists, remote, curatedHas, isWordsPointer, isWordsPayload } = require('./remote.js');
 
 const csv = [
   'category,word,type,status',
@@ -45,11 +45,31 @@ assert.deepStrictEqual(parseArchive(archiveRows), [
 ], 'M/D/YYYY and ISO dates both read; blanks and bad dates skipped');
 assert.equal(isoDate('1/5/2026'), '2026-01-05');
 
-// Starts-with-letter and word-length tags are hidden from the game; ordinary categories on the same row still count.
+// Length tags are playable; starts-with tags stay hidden. Ordinary categories on the same row still count.
 buildLists([
   ['word', 'category', 'type', 'status'],
   ['jam', 'food,3 letters,starts with j,starts with letter,word length', 'dictionary', 'approved'],
 ], [['word'], ['zzz']]);
 assert.ok(remote.curated.food.has('jam'), 'ordinary category kept');
-assert.ok(!remote.curated['3 letters'] && !remote.curated['starts with j'] && !remote.curated['word length'], 'hidden tags not curated');
+assert.ok(remote.curated['3 letters'], 'length tags are curated for daily play');
+assert.ok(!remote.curated['starts with j'] && !remote.curated['word length'], 'starts-with tags stay hidden');
+// Array category cells (preferred /api/words shape) load the same way.
+buildLists([
+  ['word', 'category', 'type', 'status'],
+  ['rose', ['flower', 'plants', '4 letters'], 'dictionary', 'approved'],
+], [['word']]);
+assert.ok(remote.curated.flower.has('rose') && remote.curated.plants.has('rose'), 'array categories load');
+assert.ok(remote.curated['4 letters'], 'length tags from array cells are curated');
+// Length tags are playable; starts-with stay hidden. Approved allowlist still includes the word.
+buildLists([
+  ['word', 'category', 'type', 'status'],
+  ['quokka', '6 letters,starts with q,starts with letter,word length', 'dictionary', 'approved'],
+], [['word']]);
+assert.ok(remote.approved.has('quokka'), 'approved word with objective tags still in approved');
+assert.ok(remote.curated['6 letters'], 'length tags are curated for daily play');
+assert.ok(!remote.curated['starts with q'] && !remote.curated['word length'], 'starts-with tags stay hidden');
+assert.ok(isWordsPointer({ hash: 'abc', file: '/dict/words.abc.json.gz', words: 1, bytes: 10 }));
+assert.ok(!isWordsPointer({ wordRows: [['word']], blockRows: [['word']], hash: 'abc', file: '/x' }));
+assert.ok(isWordsPayload({ wordRows: [['word']], blockRows: [['word']] }));
+assert.ok(!isWordsPayload({ hash: 'abc', file: '/dict/words.abc.json.gz' }));
 console.log('all remote tests passed');

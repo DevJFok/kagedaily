@@ -11,16 +11,18 @@
 <div style="background:#b00020;color:#fff;text-align:center;font:600 13px system-ui;padding:6px">STAGING: not the live site. Test data only.</div>
 <main>
   <h1>Privacy</h1>
-  <p>This page explains what data Kage Daily collects and how it is used. Last updated December 8, 2026.</p>
+  <p>This page explains what data Kage Daily collects and how it is used. Last updated December 23, 2026.</p>
   <h2>Games</h2>
-  <p>You can play without creating an account. Scores and submitted words may be stored so the daily results and word lists can be built. Private rooms use anonymous sign-in and store your nickname and room activity so players in a room can see each other's results.</p>
+  <p>Kage Daily's games are Staircase, Word Chain, and MadeHere. You can play without an account. When you finish a round, your score may be saved so that daily results, the homepage leaderboard, and daily word lists can be built. Your unfinished round is kept on your device so it can resume if you reload the page. Private rooms for these games store your nickname and room activity so players in a room can see each other's results.</p>
   <h2>Accounts</h2>
-  <p>You can sign in with your Google account. This is optional. When you sign in, Kage Daily receives your Google account ID, display name, and email address from Google through Firebase Authentication. Your daily Entendre scores are saved to your account so you can see them on the homepage. Scores from before you signed in are not moved to your account. Anonymous sessions, used for private rooms, are not saved to an account.</p>
+  <p>You can sign in with your Google account. This is optional. When you sign in, Kage Daily receives your Google account ID, display name, and email address through Firebase Authentication. Scores saved before you signed in are not moved to your account.</p>
   <p>To delete your account and saved scores, email <a href="mailto:hello@kagedaily.com">hello@kagedaily.com</a> from the address on your account.</p>
+  <h2>Anonymous play</h2>
+  <p>Playing without signing in uses an anonymous Firebase session. It stores a random or chosen display name so your score can appear on the homepage leaderboard.</p>
   <h2>Firebase and Google services</h2>
   <p>Kage Daily uses Google Firebase to run the site:</p>
   <ul>
-    <li>Firebase Authentication for optional Google sign-in and for anonymous sessions in private rooms.</li>
+    <li>Firebase Authentication for optional Google sign-in and for anonymous sessions used by private rooms and the homepage leaderboard.</li>
     <li>Cloud Firestore to store word lists, the daily schedule, score history, and related game data.</li>
     <li>Firebase Realtime Database for live private-room state while a room is open.</li>
   </ul>
@@ -29,6 +31,7 @@
   <p>This site shows ads from Google AdSense. Google and its partners may use cookies and similar technologies to show ads based on your visits to this site and other sites. You can learn about and manage these settings at <a href="https://adssettings.google.com">adssettings.google.com</a>.</p>
   <h2>Contact</h2>
   <p>For privacy questions, email <a href="mailto:hello@kagedaily.com">hello@kagedaily.com</a>.</p>
+  <p>Last updated: December 23, 2026</p>
   <p><a href="index.html">Home</a> · <a href="about.html">About</a></p>
 </main>
 </body>

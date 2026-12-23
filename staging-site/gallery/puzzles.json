@@ -1,0 +1,180 @@
+{
+  "packs": [
+    {
+      "id": "presidents-v1",
+      "theme": {
+        "name": "President",
+        "aliases": [
+          "presidents",
+          "us president",
+          "u.s. president",
+          "american president",
+          "the president",
+          "potus",
+          "us presidents",
+          "american presidents",
+          "presidential"
+        ]
+      },
+      "reveal": "Theme: President. Three rounds, easiest subject first: Donald Trump → Barack Obama → Theodore Roosevelt (more niche). Within each round, cards climb niche → popular association.",
+      "funFact": "One office, three wildly different souvenir trails. Trump’s ladder ends at a red hat; Obama’s at Hope-era campaign merch; Theodore Roosevelt’s at the teddy bear that still wears his nickname — with a Bull Moose detour in between. Same job title; the objects tell you which desk.",
+      "subjects": [
+        {
+          "id": "donald-trump",
+          "name": "Donald Trump",
+          "aliases": [
+            "trump",
+            "donald j trump",
+            "donald j. trump",
+            "president trump",
+            "djt",
+            "the donald"
+          ],
+          "reveal": "Donald Trump — golf → Trump Tower → White House → Mar-a-Lago → border wall → MAGA hat (judgment A).",
+          "funFact": "From fairway to MAGA — a brand that treats the presidency like the flagship property.",
+          "images": [
+            {
+              "src": "images/trump-items/trump-golf.jpg",
+              "label": "Golf course",
+              "variance": "golf"
+            },
+            {
+              "src": "images/trump-items/trump-tower.jpg",
+              "label": "Trump Tower",
+              "variance": "trump-tower"
+            },
+            {
+              "src": "images/trump-items/trump-white-house.jpg",
+              "label": "White House",
+              "variance": "white-house"
+            },
+            {
+              "src": "images/trump-items/trump-mar-a-lago.jpg",
+              "label": "Mar-a-Lago",
+              "variance": "mar-a-lago"
+            },
+            {
+              "src": "images/trump-items/trump-border-wall.jpg",
+              "label": "Border wall",
+              "variance": "border-wall"
+            },
+            {
+              "src": "images/trump-items/trump-maga-hat.jpg",
+              "label": "MAGA hat",
+              "variance": "maga-hat"
+            }
+          ]
+        },
+        {
+          "id": "barack-obama",
+          "name": "Barack Obama",
+          "aliases": [
+            "obama",
+            "barack hussein obama",
+            "president obama",
+            "barack h obama",
+            "barack h. obama"
+          ],
+          "reveal": "Barack Obama — UChicago Law → Harvard Law → basketball → Chicago → Nobel Peace Prize → campaign merch (judgment A).",
+          "funFact": "Law school → pickup ball → Chicago → Nobel → the O logo. A climb from seminar rooms to slogan merch.",
+          "images": [
+            {
+              "src": "images/obama-items/obama-uchicago-law.jpg",
+              "label": "University of Chicago Law",
+              "variance": "uchicago-law"
+            },
+            {
+              "src": "images/obama-items/obama-harvard-law.jpg",
+              "label": "Harvard Law School",
+              "variance": "harvard-law"
+            },
+            {
+              "src": "images/obama-items/obama-basketball.jpg",
+              "label": "Basketball",
+              "variance": "basketball"
+            },
+            {
+              "src": "images/obama-items/obama-chicago.jpg",
+              "label": "Chicago",
+              "variance": "chicago"
+            },
+            {
+              "src": "images/obama-items/obama-nobel.jpg",
+              "label": "Nobel Peace Prize",
+              "variance": "nobel-peace-prize"
+            },
+            {
+              "src": "images/obama-items/obama-campaign.jpg",
+              "label": "Campaign merchandise",
+              "variance": "campaign-merch"
+            }
+          ]
+        },
+        {
+          "id": "theodore-roosevelt",
+          "name": "Theodore Roosevelt",
+          "aliases": [
+            "teddy roosevelt",
+            "teddy",
+            "t roosevelt",
+            "t. roosevelt",
+            "tr",
+            "president roosevelt",
+            "theo roosevelt",
+            "colonel roosevelt"
+          ],
+          "reveal": "Theodore Roosevelt — Panama Canal → National Park Service → Rough Riders → Bull Moose → pince-nez → teddy bear (judgment A).",
+          "funFact": "Canal digger, park champion, Rough Rider, Bull Moose — and the only president with a plush animal named after him.",
+          "images": [
+            {
+              "src": "images/roosevelt-items/roosevelt-panama.jpg",
+              "label": "Panama Canal",
+              "variance": "panama-canal"
+            },
+            {
+              "src": "images/roosevelt-items/roosevelt-nps.jpg",
+              "label": "National Park Service",
+              "variance": "nps"
+            },
+            {
+              "src": "images/roosevelt-items/roosevelt-rough-riders.jpg",
+              "label": "Rough Riders",
+              "variance": "rough-riders"
+            },
+            {
+              "src": "images/roosevelt-items/roosevelt-bull-moose.jpg",
+              "label": "Bull Moose button",
+              "variance": "bull-moose"
+            },
+            {
+              "src": "images/roosevelt-items/roosevelt-pince-nez.jpg",
+              "label": "Pince-nez",
+              "variance": "pince-nez"
+            },
+            {
+              "src": "images/roosevelt-items/roosevelt-teddy-bear.jpg",
+              "label": "Teddy bear",
+              "variance": "teddy-bear"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "schedule": {
+    "2026-12-09": "presidents-v1",
+    "2026-12-10": "presidents-v1",
+    "2026-12-11": "presidents-v1",
+    "2026-12-12": "presidents-v1",
+    "2026-12-13": "presidents-v1",
+    "2026-12-14": "presidents-v1",
+    "2026-12-15": "presidents-v1",
+    "2026-12-16": "presidents-v1",
+    "2026-12-17": "presidents-v1",
+    "2026-12-18": "presidents-v1",
+    "2026-12-19": "presidents-v1",
+    "2026-12-20": "presidents-v1",
+    "2026-12-21": "presidents-v1",
+    "2026-12-22": "presidents-v1"
+  }
+}

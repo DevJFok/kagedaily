@@ -1,0 +1,139 @@
+# KH-7: staging dictionary expand / category import.
+# Staging project only (swift-implement-516522-s8). Never writes production.
+# Trigger: push to staging-platform that changes seed/run-expand-dictionary.txt to something
+# other than "idle", or Actions → Expand staging dictionary → Run workflow.
+#
+# Trigger file values:
+#   idle              — no-op
+#   run 1             — copy prod→staging, naming cleanup, phase1 expand (wipes staging extras)
+#   run 2 nocopy      — naming ensure + phase2 new categories; does NOT copy prod (keeps staging expand)
+#   run 3 nocopy      — no copy; phase1 then phase2 (e.g. quality-filter follow-up on both maps)
+name: Expand staging dictionary
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [staging-platform]
+    paths: [seed/run-expand-dictionary.txt]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: expand-staging-dictionary
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: See if this change asked for an expand
+        id: trigger
+        run: |
+          raw=$(tr '\n' ' ' < seed/run-expand-dictionary.txt | tr -s '[:space:]' ' ' | sed 's/^ *//;s/ *$//')
+          value=$(echo "$raw" | tr -d '[:space:]')
+          echo "raw=$raw" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$value" != "idle" ]; then
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+            echo "Trigger: $raw"
+          else
+            echo "run=no" >> "$GITHUB_OUTPUT"
+            echo "Trigger file is idle. No staging expand ran."
+          fi
+          if echo " $raw " | grep -qi ' nocopy '; then
+            echo "skip_copy=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip_copy=no" >> "$GITHUB_OUTPUT"
+          fi
+          if echo "$raw" | grep -Eqi '(^|[ ])both([ ]|$)' || echo "$raw" | grep -Eqi 'run[[:space:]]*3'; then
+            echo "map=both" >> "$GITHUB_OUTPUT"
+          elif echo "$raw" | grep -Eqi '(^|[ ])phase2([ ]|$)' || echo "$raw" | grep -Eqi 'run[[:space:]]*2'; then
+            echo "map=phase2" >> "$GITHUB_OUTPUT"
+          else
+            echo "map=phase1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.trigger.outputs.run == 'yes'
+        with:
+          node-version: 22
+
+      - name: Authenticate to Google Cloud
+        if: steps.trigger.outputs.run == 'yes'
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/datastore
+
+      - name: Install function deps
+        if: steps.trigger.outputs.run == 'yes'
+        working-directory: backend/functions
+        run: npm ci
+
+      - name: Copy production Firestore into staging
+        if: steps.trigger.outputs.run == 'yes' && steps.trigger.outputs.skip_copy != 'yes'
+        working-directory: backend/functions
+        env:
+          SEED_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: node scripts/copy-to-staging.js
+
+      - name: Naming cleanup / jaimie ensure on staging
+        if: steps.trigger.outputs.run == 'yes'
+        working-directory: backend/functions
+        env:
+          SEED_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: node scripts/cleanup-categories.js --apply
+
+      - name: Dictionary expand on staging (single map)
+        if: steps.trigger.outputs.run == 'yes' && steps.trigger.outputs.map != 'both'
+        working-directory: backend/functions
+        env:
+          SEED_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: >
+          node scripts/expand-dictionary.js
+          --mode all
+          --map ${{ steps.trigger.outputs.map }}
+          --force-large
+          --apply
+          --out ../../seed/dictionary-expand-proposal.json
+
+      - name: Dictionary expand on staging (phase1)
+        if: steps.trigger.outputs.run == 'yes' && steps.trigger.outputs.map == 'both'
+        working-directory: backend/functions
+        env:
+          SEED_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: >
+          node scripts/expand-dictionary.js
+          --mode all
+          --map phase1
+          --force-large
+          --apply
+          --out ../../seed/dictionary-expand-proposal-phase1.json
+
+      - name: Dictionary expand on staging (phase2)
+        if: steps.trigger.outputs.run == 'yes' && steps.trigger.outputs.map == 'both'
+        working-directory: backend/functions
+        env:
+          SEED_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: >
+          node scripts/expand-dictionary.js
+          --mode all
+          --map phase2
+          --force-large
+          --apply
+          --out ../../seed/dictionary-expand-proposal-phase2.json
+
+      - name: Publish staging words snapshot
+        if: steps.trigger.outputs.run == 'yes'
+        env:
+          SEED_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          chmod +x scripts/publish-staging-words-snapshot.sh
+          scripts/publish-staging-words-snapshot.sh

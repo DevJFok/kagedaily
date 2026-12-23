@@ -2,8 +2,17 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const scoring = require('./scoring.js');
 
-test('score counts filled rungs only (flat when no popularity)', () => {
-  assert.equal(scoring.scoreForFills({ 4: 'lily', 5: 'tulip' }), 20);
+test('rung score is 10 + word length', () => {
+  assert.equal(scoring.BASE_POINTS, 10);
+  assert.equal(scoring.pointsForWord('cat'), 13); // 3 → 13
+  assert.equal(scoring.pointsForWord('hippopotamus'), 22); // 12 → 22
+  assert.equal(scoring.pointsForWord('lily'), 14);
+  assert.equal(scoring.pointsForWord(''), 0);
+});
+
+test('score counts filled rungs only', () => {
+  // lily(4)=14 + tulip(5)=15
+  assert.equal(scoring.scoreForFills({ 4: 'lily', 5: 'tulip' }), 29);
   assert.equal(scoring.scoreForFills({}), 0);
 });
 
@@ -15,17 +24,9 @@ test('isValidWord checks category membership and length', () => {
   assert.equal(scoring.isValidWord('rose', words, 4), false);
 });
 
-test('pointsForWord rewards the most common word at a length', () => {
-  const counts = { red: 10, tan: 2, blue: 8, cyan: 1 };
-  assert.equal(scoring.pointsForWord('red', counts), 10); // 3-letter max
-  assert.equal(scoring.pointsForWord('tan', counts), 2);
-  assert.equal(scoring.pointsForWord('blue', counts), 10); // 4-letter max
-  assert.equal(scoring.pointsForWord('cyan', counts), 1);
-});
-
-test('scoreForFills uses popularity when provided', () => {
+test('scoreForFills ignores popularity counts (length formula only)', () => {
   const fills = { 3: 'red', 4: 'blue' };
   const counts = { red: 10, tan: 1, blue: 2, cyan: 8 };
-  // red: 10/10*10=10; blue: 2/8*10=3
-  assert.equal(scoring.scoreForFills(fills, counts), 13);
+  // red: 13, blue: 14 — counts argument accepted but unused
+  assert.equal(scoring.scoreForFills(fills, counts), 27);
 });

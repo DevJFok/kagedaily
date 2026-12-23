@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Gallery · Kage Daily</title>
+<meta name="description" content="One theme, three rounds of six clues. Guess each person or give up and move on; after all six cards are open you get three more tries. Guess the theme anytime — fewer guesses score higher.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Manrope:wght@400;600;700&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site-chrome.css">
+<link rel="stylesheet" href="../assets/private-rooms.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="has-site-chrome ui-arcade">
+<header class="site-chrome" data-chrome>
+  <div class="site-chrome-left">
+    <button type="button" class="site-menu-btn" id="site-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-menu" id="site-menu" hidden aria-label="Site">
+      <a href="../index.html">Home</a>
+      <a href="../leaderboard.html">Leaderboard</a>
+    </nav>
+  </div>
+  <a class="site-chrome-brand" href="../index.html">Kage Daily</a>
+  <div class="site-chrome-right">
+    <span class="site-auth-status" id="auth-status" hidden></span>
+    <button type="button" class="site-auth-btn" id="auth-btn" hidden>Sign in with Google</button>
+  </div>
+</header>
+<p class="site-auth-error" id="auth-error" role="status" hidden></p>
+
+<div class="wrap" id="app">
+  <div class="loading" id="loading">Loading today’s Gallery…</div>
+
+  <section class="screen" id="home" hidden>
+    <div class="hud">
+      <h1 class="brand-mark">Gallery</h1>
+      <div class="stats" aria-label="Your stats">
+        <span class="stat">Streak <strong id="streak">0</strong></span>
+        <span class="stat">Best <strong id="best">0</strong></span>
+      </div>
+    </div>
+    <p class="lead">One theme, three rounds of six. Guess the person or give up; guess the theme anytime. Fewer guesses score higher.</p>
+    <div class="mode-actions">
+      <button type="button" class="btn primary" id="play-daily">Play today</button>
+      <button type="button" class="btn" id="play-unlimited">Unlimited</button>
+      <button type="button" class="btn" id="privateRoom">Private room</button>
+      <button type="button" class="btn ghost" id="home-link">Back home</button>
+    </div>
+  </section>
+
+  <section class="screen" id="play" hidden>
+    <div class="play-top">
+      <div class="play-top-copy">
+        <span class="mode-tag" id="mode-tag">Daily</span>
+        <span class="score-live" id="score-live" aria-live="polite">—</span>
+      </div>
+      <button type="button" class="hud-more" id="hud-more" aria-label="More play options" aria-expanded="false" aria-controls="hud-menu">⋯</button>
+    </div>
+    <div class="hud-menu" id="hud-menu" hidden>
+      <button type="button" class="btn ghost" id="quit-play-hud">Quit to menu</button>
+    </div>
+    <div class="gallery gallery-set" id="gallery" aria-label="Gallery — current round of six clues"></div>
+    <div class="msg" id="msg" role="status"></div>
+    <div class="dock">
+      <div class="guess-stack">
+        <div class="entry">
+          <input id="guess-person" type="text" inputmode="text" autocomplete="off" placeholder="Who is this round’s person?" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Guess the current person">
+          <button type="button" id="submit-person">Person</button>
+        </div>
+        <div class="entry theme-entry">
+          <input id="guess-theme" type="text" inputmode="text" autocomplete="off" placeholder="Theme? (anytime)" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Guess the theme">
+          <button type="button" id="submit-theme">Theme</button>
+        </div>
+      </div>
+      <div class="play-actions">
+        <button type="button" class="btn" id="give-up-person">Give up this person</button>
+        <button type="button" class="btn ghost" id="quit-play">Quit to menu</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="result" hidden>
+    <div class="result-card">
+      <h2 id="result-title">Fun fact</h2>
+      <p class="fun-fact" id="fun-fact"></p>
+      <ul class="fun-fact-subjects" id="fun-fact-subjects" aria-label="Subject fun facts"></ul>
+      <div class="result-score-block">
+        <div class="final" id="final-score">0</div>
+        <div class="label">final score</div>
+        <p class="result-meta" id="result-meta"></p>
+        <p class="result-meta" id="saveNote" role="status"></p>
+      </div>
+      <pre class="share-preview" id="share-preview" aria-label="Share text"></pre>
+      <div class="mode-actions result-actions">
+        <button type="button" class="btn primary" id="share">Share results</button>
+        <button type="button" class="btn" id="privateRoomEnd">Private room</button>
+        <button type="button" class="btn" id="again-unlimited" hidden>Another Unlimited</button>
+        <button type="button" class="btn ghost" id="result-home">Back to menu</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="overlay" id="roomChoice" hidden>
+  <div class="card">
+    <button type="button" class="close" id="roomChoiceClose" aria-label="Close">&times;</button>
+    <h2>Private room</h2>
+    <div class="label">play with up to 4 friends</div>
+    <div class="beat" id="roomNote"></div>
+    <button type="button" class="btn primary" id="roomCreate">Create room</button>
+    <button type="button" class="btn" id="roomJoin">Join room</button>
+  </div>
+</div>
+<div class="overlay" id="roomForm" hidden>
+  <div class="card">
+    <button type="button" class="close" id="roomFormClose" aria-label="Back">&times;</button>
+    <h2 id="roomFormTitle">Create room</h2>
+    <input type="text" id="roomName" class="room-input" maxlength="16" placeholder="your nickname" autocomplete="off" aria-label="Your nickname">
+    <input type="text" id="roomCodeInput" class="room-input" inputmode="numeric" maxlength="5" placeholder="5-digit room number" autocomplete="off" aria-label="Room number" hidden>
+    <button type="button" class="btn primary" id="roomFormGo">Create</button>
+    <div class="msg room-form-err" id="roomFormErr" role="status"></div>
+  </div>
+</div>
+<div class="overlay" id="lobby" hidden>
+  <div class="card">
+    <h2>Room</h2>
+    <div class="label">room number</div>
+    <div class="room-code" id="lobbyCode">-----</div>
+    <div class="beat" id="lobbyShareNote">Share this room number with friends.</div>
+    <button type="button" class="btn" id="lobbyCopy">Copy room number</button>
+    <div class="beat" id="lobbyStatus"></div>
+    <ul class="room-players" id="lobbyPlayers"></ul>
+    <button type="button" class="btn primary" id="lobbyStart" hidden>Start game</button>
+    <button type="button" class="btn" id="lobbyLeave">Leave room</button>
+  </div>
+</div>
+<div class="overlay" id="roomResults" hidden>
+  <div class="card">
+    <button type="button" class="close" id="roomResultsClose" aria-label="Close">&times;</button>
+    <h2>Room results</h2>
+    <div id="roomMain">
+      <div class="label" id="roomWait"></div>
+      <ol class="room-rank" id="roomRank"></ol>
+      <button type="button" class="btn" id="roomResultsLeave">Leave room</button>
+    </div>
+  </div>
+</div>
+
+<script src="../entendre/remote.js"></script>
+<script src="../entendre/review-queue.js"></script>
+<script src="../entendre/firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="../entendre/account.js"></script>
+<script src="../assets/site-chrome.js"></script>
+<script src="../entendre/rooms-logic.js"></script>
+<script src="../assets/private-rooms.js"></script>
+<script src="puzzles.js"></script>
+<script src="image-library.js"></script>
+<script src="daily.js"></script>
+<script src="scoring.js"></script>
+<script src="app.js"></script>
+<script>
+  if (window.SiteChrome) window.SiteChrome.init();
+  (function () {
+    var more = document.getElementById('hud-more');
+    var menu = document.getElementById('hud-menu');
+    var hudQuit = document.getElementById('quit-play-hud');
+    var quit = document.getElementById('quit-play');
+    if (!more || !menu) return;
+    more.addEventListener('click', function () {
+      var open = menu.hidden;
+      menu.hidden = !open;
+      more.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    if (hudQuit && quit) hudQuit.addEventListener('click', function () { quit.click(); });
+  })();
+</script>
+</body>
+</html>

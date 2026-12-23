@@ -1,0 +1,796 @@
+{
+  "note": "KH-17 low-confidence DICT_STR ambiguous candidates from kh-7-dict-str-proposal.md. Apply merges proposed playable cats + objective autoTags; idempotent create/retag.",
+  "source": "docs/kh-7-dict-str-proposal.md#low-confidence--ambiguous",
+  "words": [
+    {
+      "word": "amontillado",
+      "categories": [
+        "drink",
+        "food"
+      ],
+      "why": "ambiguous CATS_RAW hits: food, drink"
+    },
+    {
+      "word": "backswimmer",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "balloonfish",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "battlewagon",
+      "categories": [
+        "ship",
+        "vehicle"
+      ],
+      "why": "ambiguous CATS_RAW hits: vehicle, ship"
+    },
+    {
+      "word": "beaugregory",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "benedictine",
+      "categories": [
+        "drink",
+        "food"
+      ],
+      "why": "ambiguous CATS_RAW hits: food, drink"
+    },
+    {
+      "word": "blackbeetle",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "bristletail",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "buffalofish",
+      "categories": [
+        "animal",
+        "fish",
+        "food"
+      ],
+      "why": "ambiguous CATS_RAW hits: food, animal, fish"
+    },
+    {
+      "word": "cardinalfish",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "caterpillar",
+      "categories": [
+        "animal",
+        "vehicle"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, vehicle"
+    },
+    {
+      "word": "centrarchid",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "checkerberry",
+      "categories": [
+        "food",
+        "fruit",
+        "plants"
+      ],
+      "why": "ambiguous CATS_RAW hits: food, fruit, plant"
+    },
+    {
+      "word": "cherrystone",
+      "categories": [
+        "animal",
+        "food"
+      ],
+      "why": "ambiguous CATS_RAW hits: food, animal"
+    },
+    {
+      "word": "chokecherry",
+      "categories": [
+        "food",
+        "fruit",
+        "plants",
+        "tree"
+      ],
+      "why": "ambiguous CATS_RAW hits: fruit, tree, plant"
+    },
+    {
+      "word": "chrysomelid",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "cockleshell",
+      "categories": [
+        "boat",
+        "vehicle"
+      ],
+      "why": "ambiguous CATS_RAW hits: vehicle, boat"
+    },
+    {
+      "word": "collembolan",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "constitution",
+      "categories": [
+        "ship",
+        "vehicle"
+      ],
+      "why": "ambiguous CATS_RAW hits: vehicle, ship"
+    },
+    {
+      "word": "convertible",
+      "categories": [
+        "car",
+        "furniture",
+        "vehicle"
+      ],
+      "why": "ambiguous CATS_RAW hits: vehicle, furniture, car"
+    },
+    {
+      "word": "convictfish",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "cutlassfish",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "cyprinodont",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "deerstalker",
+      "categories": [
+        "clothing",
+        "hat"
+      ],
+      "why": "ambiguous CATS_RAW hits: clothing, hat"
+    },
+    {
+      "word": "diapheromera",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "dolphinfish",
+      "categories": [
+        "animal",
+        "fish",
+        "food"
+      ],
+      "why": "ambiguous CATS_RAW hits: food, animal, fish"
+    },
+    {
+      "word": "dreadnaught",
+      "categories": [
+        "ship",
+        "vehicle"
+      ],
+      "why": "ambiguous CATS_RAW hits: vehicle, ship"
+    },
+    {
+      "word": "dreadnought",
+      "categories": [
+        "ship",
+        "vehicle"
+      ],
+      "why": "ambiguous CATS_RAW hits: vehicle, ship"
+    },
+    {
+      "word": "elasmobranch",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "gracilariid",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "grasshopper",
+      "categories": [
+        "animal",
+        "drink",
+        "food",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: food, animal, drink, insect"
+    },
+    {
+      "word": "greenbottle",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "harvestfish",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "hippoboscid",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "holocephalan",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "holometabola",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "hymenopteran",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "hymenopteron",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "interceptor",
+      "categories": [
+        "aircraft",
+        "vehicle"
+      ],
+      "why": "ambiguous CATS_RAW hits: vehicle, aircraft"
+    },
+    {
+      "word": "lanternfish",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "lasiocampid",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "leatherfish",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "leatherjack",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "lepidopteran",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "lepidopteron",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "mademoiselle",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "merchantman",
+      "categories": [
+        "ship",
+        "vehicle"
+      ],
+      "why": "ambiguous CATS_RAW hits: vehicle, ship"
+    },
+    {
+      "word": "minesweeper",
+      "categories": [
+        "ship",
+        "vehicle"
+      ],
+      "why": "ambiguous CATS_RAW hits: vehicle, ship"
+    },
+    {
+      "word": "mosquitofish",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "mouthbreeder",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "mudspringer",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "muskellunge",
+      "categories": [
+        "animal",
+        "fish",
+        "food"
+      ],
+      "why": "ambiguous CATS_RAW hits: food, animal, fish"
+    },
+    {
+      "word": "neuropteran",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "neuropteron",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "octoberfest",
+      "categories": [
+        "drink",
+        "food"
+      ],
+      "why": "ambiguous CATS_RAW hits: food, drink"
+    },
+    {
+      "word": "ornithopter",
+      "categories": [
+        "aircraft",
+        "vehicle"
+      ],
+      "why": "ambiguous CATS_RAW hits: vehicle, aircraft"
+    },
+    {
+      "word": "orthopteran",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "orthopteron",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "ostariophysi",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "planthopper",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "plecopteran",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "plectognath",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "plectophera",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "prickleback",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "puddingwife",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "pumpkinseed",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "sarsaparilla",
+      "categories": [
+        "drink",
+        "food",
+        "plants"
+      ],
+      "why": "ambiguous CATS_RAW hits: food, drink, plant"
+    },
+    {
+      "word": "schoolmaster",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "scorpaenoid",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "scorpionfish",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "serviceberry",
+      "categories": [
+        "food",
+        "fruit",
+        "plants"
+      ],
+      "why": "ambiguous CATS_RAW hits: food, fruit, plant"
+    },
+    {
+      "word": "sharksucker",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "silversides",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "skilletfish",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "smoothhound",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "snakeblenny",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "soldierfish",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "spongillafly",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "squirrelfish",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "sternwheeler",
+      "categories": [
+        "ship",
+        "vehicle"
+      ],
+      "why": "ambiguous CATS_RAW hits: vehicle, ship"
+    },
+    {
+      "word": "stickleback",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "stumpknocker",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "submersible",
+      "categories": [
+        "ship",
+        "vehicle"
+      ],
+      "why": "ambiguous CATS_RAW hits: vehicle, ship"
+    },
+    {
+      "word": "supertanker",
+      "categories": [
+        "ship",
+        "vehicle"
+      ],
+      "why": "ambiguous CATS_RAW hits: vehicle, ship"
+    },
+    {
+      "word": "surgeonfish",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "tenebrionid",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "tettigoniid",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "thysanopter",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "trichopteran",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "trichopteron",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "triggerfish",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "trumpetfish",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "waldmeister",
+      "categories": [
+        "food",
+        "herb",
+        "plants"
+      ],
+      "why": "ambiguous CATS_RAW hits: food, herb, plant"
+    },
+    {
+      "word": "walkingstick",
+      "categories": [
+        "animal",
+        "insect"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, insect"
+    },
+    {
+      "word": "whalesucker",
+      "categories": [
+        "animal",
+        "fish"
+      ],
+      "why": "ambiguous CATS_RAW hits: animal, fish"
+    },
+    {
+      "word": "whortleberry",
+      "categories": [
+        "food",
+        "fruit",
+        "plants"
+      ],
+      "why": "ambiguous CATS_RAW hits: food, fruit, plant"
+    },
+    {
+      "word": "wintergreen",
+      "categories": [
+        "food",
+        "fruit",
+        "plants"
+      ],
+      "why": "ambiguous CATS_RAW hits: food, fruit, plant"
+    }
+  ]
+}

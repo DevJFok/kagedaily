@@ -14,7 +14,9 @@ test('extra spaces are collapsed, case is lowered', () => {
   assert.strictEqual(normCategory('  Pizza   Topping '), 'pizza topping');
 });
 
-test('digits and punctuation in categories are still rejected', () => {
+test('digits glued into words and punctuation are still rejected; length tags are allowed', () => {
   assert.strictEqual(validateScore({ ...base, category_a: 'pizza1' }).ok, false);
   assert.strictEqual(validateScore({ ...base, category_a: 'pizza-topping' }).ok, false);
+  assert.strictEqual(validateScore({ ...base, category_a: '9 letters' }).ok, true);
+  assert.strictEqual(validateScore({ ...base, category_a: '11 or more letters' }).ok, true);
 });

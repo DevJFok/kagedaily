@@ -18,10 +18,14 @@ function rowsOf(grid) {
     .map((r) => Object.fromEntries(keys.map((k, i) => [k, String(r[i] ?? '').trim()])));
 }
 
+function normalizeCategoryList(raw) {
+  return [...new Set(String(raw || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean))].sort();
+}
+
 function buildWords(rows) {
   return rows.filter((r) => r.status === 'approved' && /^[a-z]+$/.test(r.word.toLowerCase())).map((r) => ({
     word: r.word.toLowerCase(),
-    categories: r.category.toLowerCase().split(',').map((x) => x.trim()).filter(Boolean).sort().join(','),
+    categories: normalizeCategoryList(r.category),
     type: r.type || 'dictionary',
     plural: r['Plural form'] || null,
     singular: r['Singular form'] || null,
@@ -76,8 +80,8 @@ function dedupe(items, idOf, merge) {
 
 // Same word on two rows: keep the union of categories and any plural or singular form either row has.
 function mergeWords(a, b) {
-  const cats = [...new Set([...a.categories.split(','), ...b.categories.split(',')].filter(Boolean))].sort();
-  return { ...b, categories: cats.join(','), plural: b.plural || a.plural, singular: b.singular || a.singular };
+  const cats = normalizeCategoryList([].concat(a.categories || [], b.categories || []).join(','));
+  return { ...b, categories: cats, plural: b.plural || a.plural, singular: b.singular || a.singular };
 }
 
 function encode(v) {
@@ -147,7 +151,7 @@ async function main() {
   const wordD = dedupe(approved, (w) => w.word, mergeWords);
 
   // The game can only play a category that at least one approved word has.
-  const wordCats = new Set(wordD.items.flatMap((w) => w.categories.split(',')).filter(Boolean));
+  const wordCats = new Set(wordD.items.flatMap((w) => w.categories || []).filter(Boolean));
   const arc = buildArchive(rowsOf(archive.Archive), wordCats);
   const arcD = dedupe(arc.good, (e) => e.date, (a, b) => b);
 

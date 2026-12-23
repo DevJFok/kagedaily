@@ -59,6 +59,44 @@ test('staircase daily scores write under scores/staircase', async () => {
   assert.ok(store.docs.get('stats/staircase/daily/2026-12-02_flower_staircase'));
 });
 
+test('gallery which-first and word-chain daily scores are accepted', async () => {
+  const store = createMemoryStore();
+  const gal = await submitScore(store, daily({
+    game_id: 'gallery', category_a: 'president', category_b: 'gallery',
+    request_id: 'gal-1', score: 1600, uid: 'acct-g',
+  }), now);
+  const wf = await submitScore(store, daily({
+    game_id: 'which-first', category_a: 'inventors', category_b: 'which first',
+    request_id: 'wf-1', score: 700, uid: 'acct-g',
+  }), now);
+  const wc = await submitScore(store, daily({
+    game_id: 'word-chain', category_a: 'q', category_b: 'word chain',
+    request_id: 'wc-1', score: 42, uid: 'acct-g',
+  }), now);
+  assert.equal(gal.status, 200);
+  assert.equal(wf.status, 200);
+  assert.equal(wc.status, 200);
+  assert.equal(store.docs.get('scores/gallery/acct-g/2026-12-02').score, 1600);
+  assert.equal(store.docs.get('scores/which-first/acct-g/2026-12-02').score, 700);
+  assert.equal(store.docs.get('scores/word-chain/acct-g/2026-12-02').score, 42);
+  const board = store.docs.get('leaderboards/2026-12-02/players/acct-g');
+  assert.equal(board.gallery, 1600);
+  assert.equal(board['which-first'], 700);
+  assert.equal(board['word-chain'], 42);
+});
+
+test('MadeHere daily scores are accepted on both projects', async () => {
+  const store = createMemoryStore();
+  const body = daily({
+    game_id: 'madehere', category_a: 'madehere', category_b: 'daily',
+    request_id: 'mh-1', score: 16494, uid: 'acct-m',
+  });
+  const accepted = await submitScore(store, body, now);
+  assert.equal(accepted.status, 200);
+  assert.equal(store.docs.get('scores/madehere/acct-m/2026-12-02').score, 16494);
+  assert.equal(store.docs.get('leaderboards/2026-12-02/players/acct-m').madehere, 16494);
+});
+
 test('rejects invalid scores before touching the store', async () => {
   const store = createMemoryStore();
   const r = await submitScore(store, daily({ score: -5 }), now);

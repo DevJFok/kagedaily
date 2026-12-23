@@ -37,8 +37,13 @@
   }
 
   // Why someone cannot join, or null when they can.
-  function canJoin(room, uid, now) {
+  // expectedGame (optional): room.game must match; missing game is treated as 'entendre' for older rooms.
+  function canJoin(room, uid, now, expectedGame) {
     if (!room) return 'no-room';
+    if (expectedGame) {
+      var roomGame = room.game || 'entendre';
+      if (roomGame !== expectedGame) return 'wrong-game';
+    }
     if (room.status !== 'waiting') return 'started';
     if (lobbyExpired(room.createdAt, now)) return 'expired';
     if (playerCount(room.players) >= MAX_PLAYERS && !(room.players && room.players[uid])) return 'full';
@@ -61,8 +66,10 @@
   }
 
   // Results show once every player has a score, or after the round plus a grace period.
-  function resultsReady(players, startAt, now) {
-    var endAt = startAt + ROUND_MS;
+  // roundMs (optional) overrides ROUND_MS so each game can use its own timed length.
+  function resultsReady(players, startAt, now, roundMs) {
+    var length = typeof roundMs === 'number' ? roundMs : ROUND_MS;
+    var endAt = startAt + length;
     if (now >= endAt + RESULT_GRACE_MS) return true;
     return Object.keys(players || {}).every(function (uid) { return typeof (players[uid] || {}).score === 'number'; });
   }

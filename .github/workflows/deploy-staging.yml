@@ -23,7 +23,8 @@ env:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # One-at-a-time Gen2 deploys + quota retries need more wall time than a bulk deploy.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -43,10 +44,38 @@ jobs:
         run: node scripts/build-staging-site.js
 
       - name: Authenticate to Google Cloud
+        id: auth
         uses: google-github-actions/auth@v2
         with:
           workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
           service_account: ${{ vars.GCP_DEPLOY_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/datastore
 
-      - name: Deploy functions, hosting, Firestore rules and Realtime Database rules
-        run: npx --yes firebase-tools@latest deploy --only functions,hosting,firestore:rules,database --project "$FIREBASE_PROJECT" --non-interactive --force
+      - name: Export staging words snapshot
+        env:
+          SEED_TOKEN: ${{ steps.auth.outputs.access_token }}
+        working-directory: backend/functions
+        run: node scripts/export-words-snapshot.js --out ../../staging-site/dict/words.json
+
+      # Storage rules omitted until Firebase Storage API is enabled on staging
+      # (firebasestorage.googleapis.com). Gallery images seed into GCS bucket
+      # swift-implement-516522-s8-gallery via Seed gallery images instead.
+      #
+      # Hosting/rules first, then Gen2 functions one-at-a-time. Concurrent
+      # revision health checks trip "Quota exceeded for total allowable CPU per
+      # project per region" in us-central1 when several functions roll together
+      # (especially back-to-back deploys). See scripts/deploy-functions-batched.sh.
+      - name: Deploy hosting, Firestore rules and Realtime Database rules
+        run: npx --yes firebase-tools@latest deploy --only hosting,firestore:rules,database --project "$FIREBASE_PROJECT" --non-interactive --force
+
+      - name: Deploy Cloud Functions in CPU-safe batches
+        env:
+          BATCH_SIZE: "1"
+          BATCH_PAUSE_SECS: "45"
+          RETRY_WAIT_SECS: "180"
+          STARTUP_SETTLE_SECS: "60"
+          MAX_ATTEMPTS: "5"
+        run: |
+          chmod +x scripts/deploy-functions-batched.sh
+          scripts/deploy-functions-batched.sh "$FIREBASE_PROJECT"

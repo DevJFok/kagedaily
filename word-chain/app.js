@@ -1,0 +1,562 @@
+/* Word Chain daily play.
+ * Allowlist = shared /api/words approved ∩ WordNet dictionary (Words), minus bans.
+ * Prefer the shared DB with other games; WordNet only filters non-dictionary tokens. */
+(function (root) {
+  'use strict';
+
+  var PLAYED_KEY = 'word_chain_played';
+  var FINISHED_KEY = 'word_chain_finished';
+  var SCORES_KEY = 'word_chain_scores';
+  var CHAIN_KEY = 'word_chain_chain';
+  var DURATION_MS = 60000;
+  // Staging testing: allow unlimited replays of the same day.
+  var ALLOW_REPLAY = true;
+  var SITE_URL = 'https://kagedaily.com/word-chain/';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var state = {
+    daily: null,
+    chain: [],
+    used: null,
+    finished: false,
+    started: false,
+  };
+  var deadline = 0;
+  var timerIv = null;
+  var endedByTimer = false;
+  var roomCode = null;
+  var playDict = null;
+
+  function say(text, kind) {
+    var el = $('msg');
+    el.textContent = text || '';
+    el.classList.remove('ok', 'bad');
+    if (kind === 'ok') el.classList.add('ok');
+    if (kind === 'bad') el.classList.add('bad');
+  }
+
+  function getJson(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) { return fallback; }
+  }
+
+  function setJson(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* private mode */ }
+  }
+
+  function statsNow() {
+    return root.WordChainScoring.scoreFromChain(state.chain);
+  }
+
+  function updateLiveStats() {
+    var s = statsNow();
+    $('statWords').textContent = String(s.wordCount);
+    $('statAvg').textContent = s.wordCount ? s.averageWordLength.toFixed(2) : '—';
+    $('statLong').textContent = s.wordCount ? String(s.longestWordLength) : '—';
+    var num = document.querySelector('#score .score-num');
+    if (num) num.textContent = s.wordCount ? String(s.score) : '0';
+  }
+
+  function requiredLetter() {
+    if (!state.daily) return '';
+    return root.WordChainScoring.nextRequiredLetter(state.chain, state.daily.letter);
+  }
+
+  function updateRequired() {
+    var letter = requiredLetter();
+    $('needLetter').textContent = letter ? letter.toUpperCase() : '—';
+    var hint = $('needHint');
+    if (!state.chain.length) {
+      hint.textContent = 'First word starts with today’s letter';
+    } else {
+      hint.textContent = 'Next word starts with the last letter of the previous word';
+    }
+  }
+
+  function formatClock(msLeft) {
+    var s = Math.max(0, Math.ceil(msLeft / 1000));
+    return Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + (s % 60);
+  }
+
+  function stopTimer() {
+    if (timerIv !== null) { clearInterval(timerIv); timerIv = null; }
+  }
+
+  function tick() {
+    if (state.finished || !state.started) return;
+    var left = Math.max(0, deadline - Date.now());
+    $('timer').textContent = formatClock(left);
+    $('timer').classList.toggle('low', left <= 10000);
+    if (left <= 0) {
+      stopTimer();
+      endedByTimer = true;
+      finish();
+    }
+  }
+
+  // absoluteDeadline must be a finite epoch ms (private rooms). Click handlers pass an Event —
+  // treat non-numbers as “no deadline” so solo Play does not become NaN:NaN.
+  function coerceDeadline(absoluteDeadline) {
+    return typeof absoluteDeadline === 'number' && isFinite(absoluteDeadline)
+      ? absoluteDeadline
+      : null;
+  }
+
+  function startTimer(absoluteDeadline) {
+    stopTimer();
+    var fixed = coerceDeadline(absoluteDeadline);
+    deadline = fixed != null ? fixed : (Date.now() + DURATION_MS);
+    timerIv = setInterval(tick, 250);
+    tick();
+  }
+
+  function pinScroll() {
+    if (root.scrollTo) root.scrollTo(0, 0);
+    if (document.documentElement) document.documentElement.scrollTop = 0;
+    if (document.body) document.body.scrollTop = 0;
+  }
+
+  function syncViewport() {
+    var vv = root.visualViewport;
+    var h = vv && vv.height ? vv.height : (root.innerHeight || document.documentElement.clientHeight);
+    var top = vv && typeof vv.offsetTop === 'number' ? vv.offsetTop : 0;
+    var left = vv && typeof vv.offsetLeft === 'number' ? vv.offsetLeft : 0;
+    document.documentElement.style.setProperty('--vvh', Math.max(240, Math.round(h)) + 'px');
+    document.documentElement.style.setProperty('--vv-top', Math.round(top) + 'px');
+    document.documentElement.style.setProperty('--vv-left', Math.round(left) + 'px');
+    var keyboardLikely = vv && root.innerHeight && (root.innerHeight - vv.height) > 120;
+    document.body.classList.toggle('keyboard-open', !!keyboardLikely);
+    pinScroll();
+  }
+
+  function bindViewport() {
+    syncViewport();
+    var vv = root.visualViewport;
+    if (vv) {
+      vv.addEventListener('resize', syncViewport);
+      vv.addEventListener('scroll', syncViewport);
+    }
+    root.addEventListener('resize', syncViewport);
+    root.addEventListener('scroll', pinScroll, { passive: true });
+
+    var input = $('input');
+    input.scrollIntoView = function () { pinScroll(); };
+    input.addEventListener('focus', function () {
+      document.body.classList.add('input-focused');
+      pinScroll();
+      syncViewport();
+      root.requestAnimationFrame(function () { pinScroll(); syncViewport(); });
+      setTimeout(function () { pinScroll(); syncViewport(); }, 50);
+      setTimeout(function () { pinScroll(); syncViewport(); }, 300);
+    });
+    input.addEventListener('blur', function () {
+      document.body.classList.remove('input-focused');
+      setTimeout(function () { pinScroll(); syncViewport(); }, 50);
+    });
+  }
+
+  function renderChain() {
+    var host = $('chain');
+    host.textContent = '';
+    if (!state.chain.length) {
+      var empty = document.createElement('p');
+      empty.className = 'chain-empty';
+      empty.textContent = 'Your chain will grow here.';
+      host.appendChild(empty);
+      return;
+    }
+    state.chain.forEach(function (word) {
+      var pill = document.createElement('div');
+      pill.className = 'chain-word';
+      var label = document.createElement('span');
+      label.textContent = word;
+      var last = document.createElement('span');
+      last.className = 'chain-last';
+      last.textContent = word.slice(-1);
+      pill.appendChild(label);
+      pill.appendChild(last);
+      host.appendChild(pill);
+    });
+    host.scrollTop = host.scrollHeight;
+  }
+
+  function persistChain() {
+    if (!state.daily) return;
+    var all = getJson(CHAIN_KEY, {});
+    all[state.daily.date] = state.chain.slice();
+    setJson(CHAIN_KEY, all);
+  }
+
+  function markPlayed(score) {
+    var played = getJson(PLAYED_KEY, []);
+    if (played.indexOf(state.daily.date) < 0) {
+      played.push(state.daily.date);
+      setJson(PLAYED_KEY, played);
+    }
+    var scores = getJson(SCORES_KEY, {});
+    var prev = scores[state.daily.date];
+    if (typeof prev !== 'number' || score > prev) scores[state.daily.date] = score;
+    setJson(SCORES_KEY, scores);
+  }
+
+  function markFinished() {
+    if (!state.daily) return;
+    var done = getJson(FINISHED_KEY, {});
+    done[state.daily.date] = true;
+    setJson(FINISHED_KEY, done);
+  }
+
+  function isFinishedToday(date) {
+    return !!getJson(FINISHED_KEY, {})[date];
+  }
+
+  function clearPlayedToday() {
+    if (!state.daily) return;
+    var date = state.daily.date;
+    setJson(PLAYED_KEY, getJson(PLAYED_KEY, []).filter(function (d) { return d !== date; }));
+    var chains = getJson(CHAIN_KEY, {});
+    delete chains[date];
+    setJson(CHAIN_KEY, chains);
+    var done = getJson(FINISHED_KEY, {});
+    delete done[date];
+    setJson(FINISHED_KEY, done);
+  }
+
+  function dictionarySet() {
+    return playDict;
+  }
+
+  function tryWord(raw) {
+    if (state.finished || !state.daily || !state.started) return;
+    var need = requiredLetter();
+    var res = root.WordChainScoring.validateCandidate(raw, need, state.used, dictionarySet());
+    if (!res.ok) {
+      say(res.message, 'bad');
+      if (res.reason === 'unknown' && root.ReviewQueue) {
+        root.ReviewQueue.add(root.WordChainScoring.norm(raw), 'word-chain:' + need, 'word-chain');
+      }
+      return;
+    }
+    state.chain.push(res.word);
+    state.used.add(res.word);
+    persistChain();
+    say('+' + res.word.length + ' · chain ' + state.chain.length, 'ok');
+    updateLiveStats();
+    updateRequired();
+    renderChain();
+    $('input').value = '';
+    updateLenCounter();
+    $('input').focus();
+  }
+
+  function updateLenCounter() {
+    var el = $('lenCounter');
+    var num = $('lenCounterNum');
+    if (!el || !num) return;
+    var len = String($('input').value || '').trim().length;
+    if (!len) {
+      el.hidden = true;
+      el.className = 'len-counter';
+      num.textContent = '0';
+      return;
+    }
+    el.hidden = false;
+    num.textContent = String(len);
+    el.className = 'len-counter is-open';
+  }
+
+  function lockPlay() {
+    stopTimer();
+    $('input').disabled = true;
+    $('enter').disabled = true;
+    $('finish').hidden = true;
+    $('reopen').hidden = false;
+    if (ALLOW_REPLAY && !roomCode) $('again').hidden = false;
+    if ($('privateRoom')) $('privateRoom').hidden = !!roomCode;
+    if ($('privateRoomEnd')) $('privateRoomEnd').hidden = !!roomCode;
+    if ($('againEnd')) $('againEnd').hidden = !!roomCode || !ALLOW_REPLAY;
+  }
+
+  function unlockPlay() {
+    state.finished = false;
+    endedByTimer = false;
+    $('input').disabled = false;
+    $('enter').disabled = false;
+    $('finish').hidden = false;
+    $('reopen').hidden = true;
+    $('again').hidden = true;
+    if ($('privateRoom')) $('privateRoom').hidden = false;
+    if ($('privateRoomEnd')) $('privateRoomEnd').hidden = false;
+    if ($('againEnd')) $('againEnd').hidden = !ALLOW_REPLAY;
+  }
+
+  function fillEndCard(s) {
+    $('finalTotal').textContent = String(s.score);
+    $('endWords').textContent = String(s.wordCount);
+    $('endAvg').textContent = s.wordCount ? s.averageWordLength.toFixed(2) : '0.00';
+    $('endLong').textContent = String(s.longestWordLength);
+    $('endFormula').textContent =
+      s.wordCount + ' × ' + (s.wordCount ? s.averageWordLength.toFixed(2) : '0.00') +
+      ' × ' + s.longestWordLength;
+  }
+
+  function finish() {
+    if (state.finished || !state.daily) return;
+    state.finished = true;
+    markFinished();
+    lockPlay();
+    var s = statsNow();
+    $('endTitle').textContent = endedByTimer ? "Time's up!" : 'Chain complete';
+    fillEndCard(s);
+    if (roomCode) {
+      $('saveNote').textContent = 'Private room round — score shared with the room.';
+      if (root.WordChainRooms) root.WordChainRooms.finished(s.score, {});
+    } else {
+      markPlayed(s.score);
+      try {
+        var letter = String((state.daily && state.daily.letter) || 'a').toLowerCase();
+        if (!/^[a-z]$/.test(letter)) letter = 'a';
+        if (root.postScore) {
+          root.postScore(state.daily.date, letter, 'word chain', s.score, 'daily', '00001', 'word-chain');
+        }
+      } catch (e) { /* never stops the results card */ }
+      $('saveNote').textContent = root.postScore ? 'Score saved.' : 'Score kept on this device.';
+    }
+    $('end').hidden = false;
+  }
+
+  function reopenResults() {
+    if (!state.daily) return;
+    var s = statsNow();
+    var saved = getJson(SCORES_KEY, {});
+    if (typeof saved[state.daily.date] === 'number') {
+      // Prefer live chain breakdown; only override final if chain empty after reopen.
+      if (!s.wordCount) s.score = saved[state.daily.date];
+    }
+    $('endTitle').textContent = 'Results';
+    fillEndCard(s);
+    $('saveNote').textContent = '';
+    $('end').hidden = false;
+  }
+
+  function playAgain() {
+    if (!ALLOW_REPLAY || !state.daily) return;
+    $('end').hidden = true;
+    clearPlayedToday();
+    state.chain = [];
+    state.used = new Set();
+    state.started = true;
+    unlockPlay();
+    updateLiveStats();
+    updateRequired();
+    renderChain();
+    say('');
+    updateLenCounter();
+    startTimer();
+    syncViewport();
+    $('input').focus();
+  }
+
+  function share() {
+    var s = statsNow();
+    var saved = getJson(SCORES_KEY, {});
+    if (typeof saved[state.daily.date] === 'number' && saved[state.daily.date] > s.score) {
+      s.score = saved[state.daily.date];
+    }
+    var lines = [
+      'Word Chain ' + state.daily.date,
+      'Letter: ' + state.daily.letter.toUpperCase(),
+      'Score: ' + s.score + ' (' + s.wordCount + ' × ' + s.averageWordLength.toFixed(2) + ' × ' + s.longestWordLength + ')',
+      state.chain.length ? state.chain.join(' → ') : '(empty)',
+      SITE_URL,
+    ];
+    var text = lines.join('\n');
+    if (root.navigator && navigator.share) {
+      navigator.share({ text: text }).catch(function () {});
+    } else if (root.navigator && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        $('saveNote').textContent = 'Copied.';
+      }, function () {});
+    }
+  }
+
+  function beginPlay(absoluteDeadline) {
+    if (!state.daily || state.finished) return;
+    state.started = true;
+    $('startGate').hidden = true;
+    $('playArea').hidden = false;
+    unlockPlay();
+    updateLiveStats();
+    updateRequired();
+    renderChain();
+    startTimer(coerceDeadline(absoluteDeadline));
+    syncViewport();
+    $('input').focus();
+  }
+
+  function startRoom(code, puzzle, deadlineMs) {
+    var date = (puzzle && puzzle.date) || root.WordChainDaily.gameDate(new Date());
+    var letter = (puzzle && puzzle.letter) || root.WordChainDaily.letterForDate(date);
+    state.daily = { date: date, letter: letter };
+    state.chain = [];
+    state.used = new Set();
+    state.finished = false;
+    roomCode = code;
+    $('loading').hidden = true;
+    $('game').hidden = false;
+    $('dailyLetter').textContent = letter.toUpperCase();
+    say('Private room — same letter for everyone.');
+    beginPlay(deadlineMs);
+  }
+
+  function beginAfterDict(daily) {
+    if (!playDict || !playDict.size) {
+      $('loading').textContent = 'Could not load the word list.';
+      return;
+    }
+
+    // Drop any previously saved chain words that are no longer in the play dictionary
+    // (e.g. brand/IP tokens accepted before the dictionary filter).
+    var saved = getJson(CHAIN_KEY, {});
+    if (Array.isArray(saved[daily.date]) && saved[daily.date].length) {
+      state.chain = saved[daily.date].map(function (w) {
+        return root.WordChainScoring.norm(w);
+      }).filter(function (w) { return w && playDict.has(w); });
+      state.chain.forEach(function (w) { state.used.add(w); });
+      persistChain();
+    }
+
+    $('loading').hidden = true;
+    $('game').hidden = false;
+    $('dailyLetter').textContent = daily.letter.toUpperCase();
+    $('timer').textContent = '1:00';
+    updateLiveStats();
+    updateRequired();
+    renderChain();
+
+    // A finished round stays finished after a reload: show its results, no new timer.
+    if (!roomCode && isFinishedToday(daily.date)) {
+      state.started = true;
+      state.finished = true;
+      $('startGate').hidden = true;
+      $('playArea').hidden = false;
+      lockPlay();
+      say('Today’s chain is finished. Tap Results to see your score.');
+      return;
+    }
+
+    // Gate: timer starts when the player hits Play (or resumes an in-progress chain).
+    if (state.chain.length) {
+      state.started = true;
+      $('startGate').hidden = true;
+      $('playArea').hidden = false;
+      unlockPlay();
+      say('Resumed chain from this device. Finish or Play again.');
+      if (ALLOW_REPLAY) $('again').hidden = false;
+      startTimer();
+      syncViewport();
+      $('input').focus();
+    } else {
+      state.started = false;
+      $('startGate').hidden = false;
+      $('playArea').hidden = true;
+    }
+  }
+
+  function loadSchedule() {
+    var day = root.WordChainDaily.gameDate(new Date());
+    var url = '/api/archive?game=word-chain&day=' + encodeURIComponent(day);
+    return fetch(url, { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('schedule ' + r.status);
+        return r.json();
+      })
+      .then(function (j) {
+        return root.WordChainDaily.parseSchedule(j.archiveRows || []);
+      })
+      .catch(function () { return Object.create(null); });
+  }
+
+  function start() {
+    state.used = new Set();
+    state.chain = [];
+    roomCode = null;
+
+    var remote = root.EntendreRemote;
+    var approved = remote && remote.approved;
+    if (!approved || !approved.size) {
+      $('loading').textContent = 'Could not load the word list.';
+      return;
+    }
+    if (!root.Words || typeof root.Words.isDictionaryWord !== 'function') {
+      $('loading').textContent = 'Could not load the word list.';
+      return;
+    }
+
+    // Load words.js after remote.js so wrapWords does not short-circuit WordNet for
+    // every approved token (brands / names / IP). Intersection stays shared-DB gated.
+    Promise.all([
+      loadSchedule(),
+      root.WordChainScoring.buildPlayDictionary(
+        approved,
+        remote.blocked,
+        root.Words.isDictionaryWord
+      ),
+    ]).then(function (parts) {
+      var schedule = parts[0] || Object.create(null);
+      playDict = parts[1];
+      var daily = root.WordChainDaily.resolveDaily(null, schedule);
+      state.daily = daily;
+      beginAfterDict(daily);
+    }, function () {
+      $('loading').textContent = 'Could not load the word list.';
+    });
+  }
+
+  $('enter').onclick = function () { tryWord($('input').value); };
+  $('input').addEventListener('input', updateLenCounter);
+  $('input').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); tryWord($('input').value); }
+  });
+  $('finish').onclick = function () { endedByTimer = false; finish(); };
+  $('reopen').onclick = reopenResults;
+  $('again').onclick = playAgain;
+  $('againEnd').onclick = playAgain;
+  $('closeEnd').onclick = function () { $('end').hidden = true; };
+  $('homeEnd').onclick = function () { root.location.href = '../'; };
+  $('share').onclick = share;
+  $('startBtn').onclick = function () { beginPlay(); };
+
+  bindViewport();
+
+  var ready = root.EntendreReady || Promise.resolve();
+  ready.then(function () {
+    start();
+  }, function () {
+    $('loading').textContent = 'Could not load the word list.';
+  }).then(function () {
+    if (!root.PrivateRooms) return;
+    root.PrivateRooms.mount({
+      gameId: 'word-chain',
+      apiName: 'WordChainRooms',
+      nickKey: 'word_chain_nick',
+      roundMs: DURATION_MS,
+      gameDate: function () { return root.WordChainDaily.gameDate(new Date()); },
+      getPuzzle: function () {
+        var daily = state.daily || root.WordChainDaily.resolveDaily();
+        return { date: daily.date, letter: daily.letter };
+      },
+      startRound: function (code, puzzle, deadlineMs) {
+        startRoom(code, puzzle, deadlineMs);
+      },
+      hideOverlays: function () {
+        if ($('end')) $('end').hidden = true;
+      },
+      onCloseToStart: function () {
+        if (!state.started && $('startGate')) $('startGate').hidden = false;
+      }
+    });
+  });
+})(typeof window !== 'undefined' ? window : globalThis);

@@ -16,7 +16,7 @@ test('only approved words are seeded, with sorted categories and plural/singular
     ['animal', 'ab3', 'dictionary', 'approved', '', ''],
   ]);
   const words = buildWords(rows);
-  assert.deepEqual(words, [{ word: 'acura', categories: 'brand,car,acura'.split(',').sort().join(','), type: 'brand', plural: 'acuras', singular: null }]);
+  assert.deepEqual(words, [{ word: 'acura', categories: 'brand,car,acura'.split(',').sort(), type: 'brand', plural: 'acuras', singular: null }]);
 });
 
 test('category path is padded to three levels', () => {

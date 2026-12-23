@@ -12,6 +12,7 @@ These are the owner's standing rules. Follow them every time.
    - `index.html` (homepage, repo root), `entendre/index.html` (game page), `staging-admin/index.html` (admin page), `backend/functions/index.js` (server code).
    - `entendre/app.js` is the game. Edit the files in `entendre/`. **Never** edit `staging-site/` or `prod-site/`: the deploy builds those from `entendre/`.
 2. **Always name the branch.** Day-to-day work happens on `staging-platform`.
+   - **Production push must exclude Entendre.** Staging moved Entendre off the current homepage onto `/archive` (play stays at `/archive/entendre/`, and `/entendre/` remains a working alias). Production still serves Entendre as a current game at https://kagedaily.com/entendre/. A later `staging-platform` → `production` merge must not ship the staging homepage Entendre removal, the `/archive` listing, or the staging share-link rewrite. Leave production Entendre where it is unless the owner explicitly asks to archive it on production.
 3. **Give the whole file to replace.** Never "add this under line X". The owner edits on github.com: open the file, click the pencil icon, Ctrl+A, Delete, paste, Commit changes.
 4. **Give exact click paths**, such as "Actions → Deploy staging → newest run → Re-run jobs → Re-run failed jobs".
 5. **Ask before anything irreversible**: merging into `main`, deleting projects, re-running the production data copy, banning words in bulk.
@@ -85,7 +86,7 @@ Players can sign in with Google. Daily scores are saved per account and shown on
    - Only the **newest** run matters; runs for half-finished commits can fail and that's fine.
    - Never re-run an old run: it deploys old code.
 2. **Test on https://staging.kagedaily.com.** Use Ctrl+Shift+R to skip the browser cache.
-3. **Open a pull request into `production`:** GitHub → Pull requests → New pull request, base `production`, compare `staging-platform`, then Create, Merge, Confirm.
+3. **Open a pull request into `production`:** GitHub → Pull requests → New pull request, base `production`, compare `staging-platform`, then Create, Merge, Confirm. **Do not merge the Entendre archive move.** Staging homepage, `/archive`, and `/archive/entendre/` are staging-only until the owner says otherwise. A future production push must exclude Entendre (leave production Entendre on the homepage and at `/entendre/`).
 4. **Merging triggers Deploy production.** Then test https://kagedaily.com.
 
 **If a deploy fails with "Quota exceeded for total allowable CPU per project per region"**, nothing is wrong with the code:
@@ -101,6 +102,8 @@ Players can sign in with Google. Daily scores are saved per account and shown on
 | `copy-prod-data.yml` | Copy production data | push to `production` that changes `seed/run-copy-prod.txt` | One-time cutover copy (last run "copy 4"). **Do not run again**: it would overwrite production words with the old sheet. |
 | `copy-to-staging.yml` | Copy production to staging | push to `staging-platform` that changes `seed/run-copy-to-staging.txt` to something other than `idle`, or Actions → Run workflow | Reads production Firestore and writes staging. See task 11. |
 | `grant-staging-admin.yml` | Grant staging admin | manual | Gives an account the `admin` claim on staging |
+| `expand-dict-str-low.yml` | Expand DICT_STR low-confidence | push changing `seed/run-dict-str-low.txt` away from `idle`, or Actions → Run workflow | KH-17 curated 97-word ambiguous batch (`seed/dict-str-low-batch.json`). Staging by default; prod ad hoc on `production`. |
+| `migrate-objective-categories.yml` | Migrate objective categories | push changing `seed/run-migrate-objective-categories.txt` away from `idle`, or Actions → Run workflow | KH-33 backfill length / starts-with tags on all approved words. Staging by default; prod ad hoc. |
 
 Repository variables: `GCP_WIF_PROVIDER`, `GCP_DEPLOY_SA`, `GCP_PROD_WIF_PROVIDER`, `GCP_PROD_DEPLOY_SA`. These are keyless and hold no secrets.
 
@@ -109,7 +112,9 @@ Repository variables: `GCP_WIF_PROVIDER`, `GCP_DEPLOY_SA`, `GCP_PROD_WIF_PROVIDE
 ## 4. Code map
 
 ### Front end (static, served by Firebase Hosting)
-- `index.html` (homepage): shows days, streak and scores. For signed-in players, `scoresForView` merges local scores with account scores. The first More games tile links to Staircase.
+- `index.html` (homepage / Home): source still lists Entendre so a production build keeps the current production homepage. The staging build (`scripts/build-staging-site.js`) removes Entendre from the current homepage tiles and adds Archive links. Shared hamburger site chrome lives in `assets/site-chrome.css` / `assets/site-chrome.js`.
+- `archive/index.html` (staging `/archive`): lists archived games and opens Entendre at `/archive/entendre/`. The staging build copies the finished Entendre files to `staging-site/archive/entendre/` and points that page's CSS and JS at `/archive/entendre/...`. Hosting rewrites cannot map `/archive/entendre/**` onto `/entendre/**`, and a `/archive/entendre` → `/archive/entendre/` redirect loops because Hosting treats those two paths as the same rule. `/api/archive` is unchanged and still serves daily schedules. `/entendre/` still plays the game.
+- `leaderboard.html`: cross-game daily board (Overall / Entendre / Staircase + sticky you-row). Not embedded on the homepage body.
 - `staircase/index.html`: Staircase daily. One category (separate from Entendre's daily pair), rungs only for lengths that exist in that category's Entendre word list (gaps omitted). One-minute timer; Wordle-like flip on accept; Finish uses popularity-weighted score (most common words at a length score more). Staging allows Play again (no one-play lock). Long rungs stay one line; layout follows `visualViewport` when the keyboard is open. Posts `game_id: staircase` with `category_b: staircase`.
 - `entendre/index.html`: the game page.
   - **Start popup buttons:** Play today, Play endless, Play archive, Private room, How to play.
@@ -137,10 +142,13 @@ Hosting rewrites `/api/*` to these functions; the rewrites are in `firebase.json
 
 | Path | Function | What it does |
 |---|---|---|
-| `/api/words` | `words` | Approved words and bans, cached for 1 hour |
-| `/api/archive` | `archive` | Daily schedule, cached for 5 minutes |
+| `/api/words` | staging: static `/dict/words.json`; production: `words` | Approved words and bans. Staging games read `/dict/words.meta.json` then the hashed gzip file; `/api/words` remains the full JSON fallback. Production still uses the Cloud Function (1 hour cache). |
+| `/api/gallery-images` | `galleryImages` | Gallery shared image library metadata + Storage URLs, cached 5 minutes |
+| `/api/archive` | `archive` | Daily schedule, cached for 5 minutes. Not the same URL as the staging `/archive` page. |
 | `/api/score` | `score` | Saves a score. One daily score per account per day. Updates the daily curve stats or the endless curve stats. |
 | `/api/my-scores` | `myScores` | A signed-in player's last 60 daily scores |
+| `/api/leaderboard` | `leaderboard` | Homepage board: `?view=overall\|entendre\|staircase` for the NY game day (Overall = equal-weight normalized) |
+| `/api/profile` | `profile` | GET/POST leaderboard handle for the current Firebase user (Google or anonymous) |
 | `/api/submit-words` | `submitWord` | Rejected words go into the review queue. Cap: 200 per device per game day. |
 | `/api/stats` | `stats` | Curve numbers; `mode=endless` returns the endless curve |
 | `/api/staircase-word` | `staircaseWord` | Increment Staircase word popularity for date+category (once per device) |
@@ -233,10 +241,10 @@ The Google Sheets (word list and archive) are now **historical copies only**. Pr
     - Unshare the archive sheets from the cloud service accounts.
 17. **Staircase dictionary expansion (later).** Validation today uses only the Entendre approved word list for the day's category. Later: allow a broader dictionary (or player submissions) so more lengths fill out.
 18. **Staircase scoring stretch: live on staging (PR #37).** Accepted words increment Firestore `staircase_popularity/{date}__{category}/words/{word}` (once per device). Finish score scales by relative frequency within each length (most common → 10 pts). APIs: `/api/staircase-word`, `/api/staircase-popularity`.
-19. **Homepage cross-game leaderboard (later).** Show scores across Entendre, Staircase, and future games on the homepage.
+19. **Homepage cross-game leaderboard: built on staging (PR pending).** Three views (Overall equal-weight, Entendre, Staircase). Google + anonymous daily scores; chosen handle for Google, random handle for anonymous. No backfill. “Your week” left Entendre-only until clarified.
 20. **Staircase on staging: mockup in PR #37.** Daily-only at `/staircase/`, homepage tile, score + stats `game_id=staircase`. Separate daily category via date hash (avoids Entendre's A/B when possible). Do **not** merge to `production` until the owner says release.
 
 ### Known small issues
-- `/api/words` is cached for 1 hour, so newly approved words take up to an hour to appear in the game.
+- Staging games load a versioned gzip word list (`staging-site/dict/words.<hash>.json.gz`) named by `/dict/words.meta.json`. The uncompressed `/dict/words.json` fallback is still published. Snapshots refresh on Deploy staging, after staging word expands/copies, or via Actions → Publish staging words snapshot. Production `/api/words` is still cached for 1 hour.
 - Ad blockers can block reCAPTCHA. Once enforcement is on, those players can't submit scores.
 - Deploys print a Node 20 warning on GitHub Actions; it is only informational.

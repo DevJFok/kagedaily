@@ -59,10 +59,16 @@
 
   function labelFor(term) { return term.charAt(0).toUpperCase() + term.slice(1); }
 
-  // Starts-with-letter and word-length tags stay in the sheet but are not playable yet. Hiding them here keeps them
-  // out of daily, endless and random pairs until the new mode is ready.
+  // Starts-with tags stay out of curated play. Length tags ("9 letters", "11 or more letters") are playable
+  // daily categories (admin can schedule them under Entendre).
   function isHiddenTag(c) {
-    return c === 'starts with letter' || c === 'word length' || /^starts with [a-z]$/.test(c) || /^(\d+ letters|11 or more letters)$/.test(c);
+    return c === 'starts with letter' || c === 'word length' || /^starts with [a-z]$/.test(c);
+  }
+
+  // Category cell is preferably a string[] of ids; legacy Sheets/API cells remain comma-separated strings.
+  function parseCategoryCell(cell) {
+    if (Array.isArray(cell)) return cell.map(norm).filter(Boolean);
+    return String(cell || '').split(',').map(norm).filter(Boolean);
   }
 
   function buildLists(wordRows, blockRows) {
@@ -70,15 +76,18 @@
     var ci = header.indexOf('category'), wi = header.indexOf('word'), si = header.indexOf('status');
     var pi = header.indexOf('plural form'), sgi = header.indexOf('singular form');
     wordRows.slice(1).forEach(function (r) {
-      var cats = String(r[ci] || '').split(',').map(norm).filter(function (c) { return c && !isHiddenTag(c); });
+      var cats = parseCategoryCell(r[ci]).filter(function (c) { return c && !isHiddenTag(c); });
       var word = norm(r[wi]), status = norm(r[si]);
-      if (!cats.length || !word || status !== 'approved') return;
-      // One row per word; its category cell can list several categories, separated by commas.
-      cats.forEach(function (cat) { (remote.curated[cat] = remote.curated[cat] || new Set()).add(word); });
+      if (!word || status !== 'approved') return;
+      // Approved membership is the shared dictionary allowlist (Word Chain and wrapWords).
+      // Curated category Sets still require at least one playable (non-hidden) category.
       remote.approved.add(word);
       var plural = pi >= 0 ? norm(r[pi]) : '', singular = sgi >= 0 ? norm(r[sgi]) : '';
       if (singular) remote.singular[word] = singular;
       if (plural) remote.singular[plural] = word;
+      if (!cats.length) return;
+      // One row per word; membership is multi-value (array preferred; comma string still accepted).
+      cats.forEach(function (cat) { (remote.curated[cat] = remote.curated[cat] || new Set()).add(word); });
     });
     var bh = blockRows[0].map(function (h) { return h.trim().toLowerCase(); });
     var bi = bh.indexOf('word');
@@ -125,7 +134,9 @@
   async function load() {
     try {
       if (CONFIG.wordsApi) {
-        var payload = await (await fetch(CONFIG.wordsApi)).json();
+        var wordsRes = await fetch(CONFIG.wordsApi);
+        if (!wordsRes.ok) throw new Error('words api http ' + wordsRes.status);
+        var payload = await wordsRes.json();
         if (!payload || !payload.wordRows || !payload.blockRows) throw new Error('words api returned no lists');
         buildLists(payload.wordRows, payload.blockRows);
       } else {

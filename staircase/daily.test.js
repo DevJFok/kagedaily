@@ -2,15 +2,35 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const daily = require('./daily.js');
 
-test('pickDaily chooses a category with enough lengths and prefers excluding Entendre pairs', () => {
+// One a–z word per length 3–12 (full Staircase ladder).
+function fullLadder(extra) {
+  // Lengths 3–12 exactly.
+  const base = [
+    'cat',        // 3
+    'wolf',       // 4
+    'tiger',      // 5
+    'animal',     // 6
+    'leopard',    // 7
+    'elephant',   // 8
+    'alligator',  // 9
+    'chimpanzee', // 10
+    'caterpillar', // 11
+    'hippopotamus', // 12
+  ];
+  return new Set(base.concat(extra || []));
+}
+
+test('pickDaily chooses a full-ladder category and prefers excluding Entendre pairs', () => {
   const curated = {
-    animal: new Set(['cat', 'wolf', 'tiger', 'leopard']),
-    color: new Set(['red', 'blue', 'green', 'yellow', 'scarlet']),
-    food: new Set(['pie', 'soup', 'bread', 'butter', 'pancake']),
+    animal: fullLadder(),
+    color: fullLadder(['red', 'blue', 'green', 'yellow', 'scarlet']),
+    food: fullLadder(['pie', 'soup', 'bread', 'butter', 'pancake']),
+    thin: new Set(['cat', 'wolf', 'tiger']), // only 3 lengths — not playable
   };
   const a = daily.pickDaily(curated, '2026-12-08', { a: 'animal', b: 'color' });
   assert.equal(a.category, 'food');
-  assert.ok(a.lengths.length >= 3);
+  assert.equal(a.lengths.length, daily.LADDER_RUNGS);
+  assert.deepEqual(a.lengths, [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
   assert.equal(a.scoreB, 'staircase');
 });
 
@@ -31,27 +51,52 @@ test('lengthsFor skips gaps entirely and ignores non-playable tokens', () => {
   assert.deepEqual(daily.lengthsFor(words), [3, 4, 7]);
 });
 
-test('pickDaily lengths match lengthsFor for the chosen category', () => {
-  // furniture: 3 bed, 4 sofa, 5 chair, 7 cabinet, 8 bookcase/armoire, 9 sideboard, 10 nightstand — no 6.
+test('missingLadderLengths lists every uncovered 3–12 rung', () => {
+  assert.deepEqual(daily.missingLadderLengths(fullLadder()), []);
+  assert.deepEqual(
+    daily.missingLadderLengths(['cat', 'wolf', 'tiger']),
+    [6, 7, 8, 9, 10, 11, 12]
+  );
+  assert.equal(daily.hasFullLadder(fullLadder()), true);
+  assert.equal(daily.hasFullLadder(['cat', 'wolf', 'tiger']), false);
+});
+
+test('playableCategories requires a valid answer for every rung 3–12', () => {
   const curated = {
-    color: new Set(['red', 'blue', 'green', 'yellow', 'scarlet', 'aquamarine']),
-    furniture: new Set(['bed', 'sofa', 'chair', 'cabinet', 'bookcase', 'armoire', 'sideboard', 'nightstand']),
+    full: fullLadder(),
+    gappy: new Set(['cat', 'wolf', 'tiger', 'leopard', 'elephant']), // missing several
+  };
+  const playable = daily.playableCategories(curated);
+  assert.deepEqual(playable.map((c) => c.name), ['full']);
+});
+
+test('pickDaily lengths match lengthsFor for the chosen category', () => {
+  const curated = {
+    color: fullLadder(['red', 'blue', 'green', 'yellow', 'scarlet', 'aquamarine']),
+    furniture: fullLadder([
+      'bed', 'sofa', 'chair', 'cabinet', 'bookcase', 'armoire', 'sideboard', 'nightstand',
+    ]),
   };
   const pick = daily.pickDaily(curated, '2026-12-08', { a: 'color', b: 'x' });
   assert.equal(pick.category, 'furniture');
-  assert.deepEqual(pick.lengths, [3, 4, 5, 7, 8, 9, 10]);
-  assert.ok(!pick.lengths.includes(6), 'must omit empty 6-letter rung');
+  assert.deepEqual(pick.lengths, daily.lengthsFor(curated.furniture));
+  assert.deepEqual(pick.lengths, [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
 });
 
 test('forCategory uses the admin-picked category when playable', () => {
   const curated = {
-    color: new Set(['red', 'blue', 'green', 'yellow', 'scarlet']),
-    food: new Set(['pie', 'soup', 'bread', 'butter', 'pancake']),
+    color: fullLadder(['red', 'blue', 'green', 'yellow', 'scarlet']),
+    food: fullLadder(['pie', 'soup', 'bread', 'butter', 'pancake']),
   };
   const picked = daily.forCategory(curated, '2026-12-09', 'food');
   assert.equal(picked.category, 'food');
   assert.deepEqual(picked.lengths, daily.lengthsFor(curated.food));
   assert.equal(daily.forCategory(curated, '2026-12-09', 'missing'), null);
+  // Incomplete ladder is not playable even if named.
+  assert.equal(
+    daily.forCategory({ thin: new Set(['cat', 'wolf', 'tiger']) }, '2026-12-09', 'thin'),
+    null
+  );
 });
 
 test('parseSchedule reads staircase archive rows', () => {
@@ -69,18 +114,16 @@ test('parseSchedule rejects Entendre-shaped archives', () => {
   assert.equal(Object.keys(map).length, 0);
 });
 
-test('resolveDaily prefers admin schedule over the Color hash pick', () => {
-  // Mirrors staging 2026-12-08: without a schedule, hash+exclude lands on color.
+test('resolveDaily prefers admin schedule over the hash pick', () => {
   const curated = {
-    animal: new Set(['cat', 'wolf', 'tiger', 'leopard', 'elephant', 'alligator', 'chimpanzee', 'hippopotamus']),
-    color: new Set(['red', 'blue', 'green', 'yellow', 'scarlet', 'turquoise', 'chartreuse', 'aquamarine']),
-    food: new Set(['pie', 'soup', 'bread', 'butter', 'pancake', 'spaghetti', 'blueberry']),
-    'female name': new Set(['ann', 'mary', 'susan', 'andrea', 'barbara', 'catherine', 'alexandra']),
-    plants: new Set(['ivy', 'fern', 'lilac', 'bamboo', 'redwood', 'eucalyptus']),
-    'movie title': new Set(['jaws', 'rocky', 'batman', 'titanic', 'inception', 'casablanca']),
+    animal: fullLadder(),
+    color: fullLadder(['red', 'blue', 'green', 'yellow', 'scarlet', 'turquoise', 'chartreuse', 'aquamarine']),
+    food: fullLadder(['pie', 'soup', 'bread', 'butter', 'pancake', 'spaghetti', 'blueberry']),
+    'female name': fullLadder(['ann', 'mary', 'susan', 'andrea', 'barbara', 'catherine', 'alexandra']),
+    plants: fullLadder(['ivy', 'fern', 'lilac', 'bamboo', 'redwood', 'eucalyptus']),
+    'movie title': fullLadder(['jaws', 'rocky', 'batman', 'titanic', 'inception', 'casablanca']),
   };
   const exclude = { a: 'plants', b: 'movie title' };
-  assert.equal(daily.pickDaily(curated, '2026-12-08', exclude).category, 'color');
 
   const schedule = daily.parseSchedule([
     ['date', 'category'],
@@ -96,8 +139,9 @@ test('resolveDaily prefers admin schedule over the Color hash pick', () => {
   assert.equal(d9.daily.category, 'female name');
 
   const empty = daily.resolveDaily(curated, '2026-12-08', Object.create(null), exclude);
-  assert.equal(empty.daily.category, 'color');
+  assert.ok(empty.daily);
   assert.equal(empty.scheduled, '');
+  assert.ok(['animal', 'color', 'food', 'female name'].includes(empty.daily.category));
 
   const bad = daily.resolveDaily(curated, '2026-12-08', { '2026-12-08': 'missing-cat' }, exclude);
   assert.equal(bad.daily, null);

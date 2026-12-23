@@ -1,0 +1,81 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const scoring = require('./scoring.js');
+
+const dict = new Set(['apple', 'eel', 'lake', 'a', 'an', 'new', 'word']);
+
+test('validateCandidate enforces chain start, dictionary, and duplicates', () => {
+  const used = new Set();
+  assert.equal(scoring.validateCandidate('apple', 'a', used, dict).ok, true);
+  used.add('apple');
+  assert.equal(scoring.validateCandidate('eel', 'e', used, dict).ok, true);
+  used.add('eel');
+  assert.equal(scoring.validateCandidate('zzz', 'z', used, dict).reason, 'unknown');
+  assert.equal(scoring.validateCandidate('lake', 'x', used, dict).reason, 'chain');
+  assert.equal(scoring.validateCandidate('apple', 'e', used, dict).reason, 'duplicate');
+});
+
+test('buildPlayDictionary keeps shared approved ∩ dictionary, drops bans and non-dict', async () => {
+  const approved = new Set(['apple', 'aatrox', 'adidas', 'accents', 'spam']);
+  const blocked = new Set(['spam']);
+  const wordnetish = new Set(['apple', 'accent']); // accents passes via caller mock
+  const isDict = (w) => w === 'accents' || wordnetish.has(w);
+  const play = await scoring.buildPlayDictionary(approved, blocked, isDict);
+  assert.equal(play.has('apple'), true);
+  assert.equal(play.has('accents'), true);
+  assert.equal(play.has('aatrox'), false, 'IP token not in dictionary filter');
+  assert.equal(play.has('adidas'), false, 'brand not in dictionary filter');
+  assert.equal(play.has('spam'), false, 'banned word excluded');
+});
+
+test('buildPlayDictionary without dictionary checker keeps approved minus bans', async () => {
+  const play = await scoring.buildPlayDictionary(
+    new Set(['oak', 'banned']),
+    new Set(['banned']),
+    null
+  );
+  assert.equal(play.has('oak'), true);
+  assert.equal(play.has('banned'), false);
+});
+
+test('nextRequiredLetter uses daily letter then last letter of chain', () => {
+  assert.equal(scoring.nextRequiredLetter([], 'q'), 'q');
+  assert.equal(scoring.nextRequiredLetter(['apple'], 'a'), 'e');
+  assert.equal(scoring.nextRequiredLetter(['apple', 'eel'], 'a'), 'l');
+});
+
+test('score = wordCount * avg(2dp) * longest', () => {
+  const chain = ['apple', 'eel', 'lake']; // 5, 3, 4 → avg 4.00, longest 5
+  const s = scoring.scoreFromChain(chain);
+  assert.equal(s.wordCount, 3);
+  assert.equal(s.averageWordLength, 4);
+  assert.equal(s.longestWordLength, 5);
+  assert.equal(s.score, 60);
+
+  const uneven = ['a', 'an', 'new']; // 1, 2, 3 → avg 2.00, longest 3 → 3*2*3=18
+  assert.equal(scoring.scoreFromChain(uneven).score, 18);
+
+  // 5 words length 4 → avg 4.00; force a fractional avg
+  const frac = ['word', 'door', 'road', 'dare']; // 4,4,4,4 → 4.00
+  assert.equal(scoring.averageWordLength(frac), 4);
+  // 3, 4, 5 → avg 4.00
+  assert.equal(scoring.averageWordLength(['cat', 'door', 'apple']), 4);
+  // 2, 3, 4 → avg 3.00
+  assert.equal(scoring.averageWordLength(['an', 'new', 'word']), 3);
+  // 5, 5, 4 → avg 4.67
+  assert.equal(scoring.averageWordLength(['apple', 'eagle', 'lake']), 4.67);
+  const s2 = scoring.scoreFromChain(['apple', 'eagle', 'lake']);
+  assert.equal(s2.averageWordLength, 4.67);
+  assert.equal(s2.longestWordLength, 5);
+  assert.equal(s2.score, Math.round(3 * 4.67 * 5 * 100) / 100);
+});
+
+test('empty chain scores zero', () => {
+  const s = scoring.scoreFromChain([]);
+  assert.deepEqual(s, {
+    wordCount: 0,
+    averageWordLength: 0,
+    longestWordLength: 0,
+    score: 0,
+  });
+});

@@ -1,0 +1,6306 @@
+{
+  "note": "KH-41 Michael word content expand: things in space + street names + athlete types + mayor\u2192occupation. Categories as string[] arrays. Staging apply via run-word-content.txt.",
+  "new_categories": [
+    "things in space"
+  ],
+  "category_docs": [
+    {
+      "name": "things in space",
+      "path": [
+        "things in space",
+        "",
+        ""
+      ],
+      "level": 1,
+      "parent": null,
+      "word_count": 0,
+      "status": "live"
+    }
+  ],
+  "words": [
+    {
+      "word": "acton",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "adams",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "addison",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "adelaide",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "airlock",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "akihabara",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "alcala",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "aldebaran",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "aldgate",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "alexander",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "algol",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "allen",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "altair",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "alvarado",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "andromeda",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "ann",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "antares",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "apogee",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "appia",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "arab",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "archer",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "archway",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "arcturus",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "ariel",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "asakusa",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "ashland",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "asterism",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "asteroid",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "astor",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "astrolabe",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "astronaut",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "attorney",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "aurora",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "austin",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "avenuea",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "avenueb",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "avenuec",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "avenued",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "aviation",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "azimuth",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "backchecker",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "badmintoner",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "bainbridge",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "baker",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "banker",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "barbican",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "barclay",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "barrow",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "baruch",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "baryon",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "basejumper",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "basin",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "basketballer",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "bastille",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "bathurst",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "batignolles",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "battersea",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "bay",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "bayard",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "beaubourg",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "beaver",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "belleville",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "belmont",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "bencoolen",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "berry",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "betelgeuse",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "bethnal",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "bethune",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "beverly",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "bigbang",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "bishopsgate",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "blackfriars",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "blackhole",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "blazar",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "bloor",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "bmxer",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "boerum",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "bolide",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "bond",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "booster",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "borough",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "boson",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "boulderer",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "bourke",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "bradhurst",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "brannan",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "brasbasah",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "brentford",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "bridge",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "brighton",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "brixton",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "broadview",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "bromley",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "brompton",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "brooklyn",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "bryant",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "buchanan",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "buckingham",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "buffalo",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "bugis",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "bund",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "burbank",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "bush",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "bushwick",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "cahuenga",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "caledonian",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "california",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "calisthenist",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "callisto",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "calyer",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "camberwell",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "camden",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "cannon",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "canopus",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "canyon",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "capella",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "capoeirista",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "capsule",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "carlaw",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "cassini",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "castellana",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "castlereagh",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "castro",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "catford",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "catherine",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "centauri",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "central",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "century",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "ceres",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "cermak",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "chancery",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "chandra",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "channel",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "charlton",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "charon",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "charonne",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "charterhouse",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "chatsworth",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "chauncey",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "cheapside",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "cherry",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "chester",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "chestnut",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "chicago",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "china",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "chiswick",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "christie",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "chromosphere",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "chrystie",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "cicero",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "cityroad",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "clapham",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "clarkson",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "classon",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "clay",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "clerkenwell",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "clichy",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "cliff",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "cluster",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "coldwater",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "college",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "collins",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "columbia",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "comet",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "commerce",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "commercial",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "concorde",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "condotti",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "congress",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "convent",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "cooper",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "cornhill",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "corona",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "corso",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "cosmonaut",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "cosmos",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "cottage",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "countdown",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "courcelles",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "coxwell",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "cranberry",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "crater",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "crenshaw",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "cromwell",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "cropsey",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "crossbay",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "crossfitter",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "croydon",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "dalston",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "darkenergy",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "darkmatter",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "daumesnil",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "daystar",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "dearborn",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "decatur",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "deimos",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "dekalb",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "deneb",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "deptford",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "desplaines",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "devon",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "devonshire",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "dey",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "diagonal",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "diamond",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "digger",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "dione",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "dirtbiker",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "diversey",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "divisadero",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "division",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "docking",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "dolores",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "donlands",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "douglass",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "dover",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "downing",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "doyer",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "dragonboater",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "duane",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "duboce",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "dundas",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "dutch",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "dyckman",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "ealing",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "earth",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "eastbroadway",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "eastnewyork",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "eckford",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "eclipse",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "ecliptic",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "eddy",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "edgecombe",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "edgware",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "eglinton",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "electron",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "eleventh",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "ellis",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "elm",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "embankment",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "embarcadero",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "emmons",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "empire",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "enceladus",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "epeeist",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "equinox",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "erie",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "eris",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "europa",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "euston",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "eventhorizon",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "eversholt",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "exchange",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "exhibition",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "exoplanet",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "exosphere",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "fairfax",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "farmers",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "farringdon",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "fell",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "fetter",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "figueroa",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "figureskater",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "filament",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "filbert",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "fillmore",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "finch",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "finchley",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "fireball",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "flaminia",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "fleet",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "flinders",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "florence",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "flushing",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "foilboarder",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "foilist",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "folsom",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "forechecker",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "foster",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "fountain",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "frankfort",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "freerunner",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "friedrich",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "front",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "froome",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "fulham",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "fullerton",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "galaxy",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "galileo",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "ganymede",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "garfield",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "gate",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "gates",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "geary",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "gerrard",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "ginza",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "globe",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "gloucester",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "gluon",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "goerck",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "gold",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "golden",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "goswell",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "gough",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "gouverneur",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "gracechurch",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "graham",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "gramercy",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "grant",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "granvia",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "gravity",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "greatjones",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "green",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "greenpoint",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "greenwood",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "grove",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "guernsey",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "guerrero",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "habitat",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "hackney",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "haight",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "halsey",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "halsted",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "hammersmith",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "hampstead",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "handballer",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "hangglider",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "harbour",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "harlem",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "harley",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "harrow",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "haumea",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "haussmann",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "havemeyer",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "hayes",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "heliopause",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "heliosphere",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "helium",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "helmet",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "hempstead",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "herkimer",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "hesperus",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "hester",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "hicks",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "higgs",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "highland",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "hillside",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "himrod",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "holborn",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "holland",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "holloway",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "hollywood",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "hopkins",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "hounslow",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "howard",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "huaihai",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "hubbard",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "hubble",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "humboldt",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "huron",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "hyde",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "hydra",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "hydrogen",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "hygiea",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "hyperion",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "iapetus",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "iceclimber",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "iceskater",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "illinois",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "imperial",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "ionosphere",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "ironman",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "ironwoman",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "irving",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "islington",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "jackson",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "jamaica",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "james",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "jane",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "jarvis",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "javelinist",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "jefferson",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "jericho",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "jetpack",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "jewel",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "jiujitsuka",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "john",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "jones",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "junction",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "jupiter",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "keele",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "kenmare",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "kennedy",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "kennington",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "kensington",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "kent",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "kepler",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "kerberos",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "kilburn",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "king",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "kings",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "kingsland",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "kingston",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "kinzie",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "kissena",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "kitesurfer",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "kuiper",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "labrea",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "lacienega",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "lacrosser",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "laguna",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "lakeshore",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "lander",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "lankershim",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "larkin",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "lasalle",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "laurel",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "lawnbowler",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "lawrence",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "leadenhall",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "lefferts",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "leonard",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "leroy",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "lewis",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "lewisham",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "liftoff",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "lincoln",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "linden",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "liverpool",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "livonia",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "lombard",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "longboarder",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "longsnapper",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "ludgate",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "luminosity",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "lyon",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "macdonough",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "macdougal",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "macon",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "macquarie",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "magnetar",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "magnitude",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "magnolia",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "makemake",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "malesherbes",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "manchester",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "mangin",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "manhattan",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "marina",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "marion",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "market",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "markham",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "marksman",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "mars",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "marylebone",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "mayor",
+      "categories": [
+        "occupation"
+      ],
+      "why": "KH-41 mayor in job/occupation"
+    },
+    {
+      "word": "mcallister",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "mccowan",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "mcguinness",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "meeker",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "melrose",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "menahan",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "menilmontant",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "mercury",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "mermaid",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "merrick",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "mesosphere",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "meteor",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "meteorite",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "meteoroid",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "metropolitan",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "michigan",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "middagh",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "miler",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "millbank",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "mimas",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "minetta",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "minories",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "mira",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "mirach",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "miranda",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "mission",
+      "categories": [
+        "street names",
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "mmafighter",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "module",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "monceau",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "monica",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "monitor",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "monroe",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "montauk",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "montgomery",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "montmartre",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "montparnasse",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "moon",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "moonbase",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "moonbeam",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "moonlight",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "moonwalk",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "moore",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "moorgate",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "morgan",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "morton",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "mulholland",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "multiverse",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "muon",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "myrtle",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "nadir",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "nanjing",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "navona",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "neasden",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "nebula",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "neptune",
+      "categories": [
+        "nyc street names",
+        "street names",
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "nereid",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "netballer",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "netminder",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "neutrino",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "neutron",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "new",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "newcross",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "newlots",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "newyork",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "nicholas",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "nix",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "nomentana",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "nordhoff",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "norfolk",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "norman",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "north",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "northern",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "nostrand",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "nova",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "oak",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "oarswoman",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "oberkampf",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "oberon",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "observatory",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "ocean",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "octavia",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "ofarrell",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "ohio",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "oldslip",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "oldstreet",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "oliver",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "olympic",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "omotesando",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "ontario",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "oort",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "opener",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "opera",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "orange",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "orbit",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "orbiter",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "orion",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "orleans",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "orrery",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "ossington",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "ostiense",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "oval",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "oxford",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "pacific",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "paddington",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "page",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "pallas",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "palmetto",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "pape",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "paraglider",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "parallax",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "parkourist",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "parliament",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "parsons",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "parthenia",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "passrusher",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "payload",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "peckham",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "pell",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "pennsylvania",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "pentonville",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "penumbra",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "pereire",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "perigee",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "pershing",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "peterson",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "phobos",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "phosphorus",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "photon",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "photosphere",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "piccadilly",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "pickleballer",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "pico",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "pierce",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "pigalle",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "pike",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "pineapple",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "pioneer",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "pitkin",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "pitt",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "planet",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "planetarium",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "planisphere",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "plasma",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "platt",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "pluto",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "pointguard",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "polaris",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "polevaulter",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "polk",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "poplar",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "portland",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "portobello",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "positron",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "post",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "potsdamer",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "powell",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "prado",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "presidio",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "procyon",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "prominence",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "prospect",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "proteus",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "proton",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "protostar",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "puckhandler",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "pugilist",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "pulaski",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "pulsar",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "putnam",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "putney",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "quark",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "quasar",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "queen",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "queens",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "queensquay",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "quincy",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "racewalker",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "racine",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "ralph",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "ramblas",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "randolph",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "redshift",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "reentry",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "regent",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "regulus",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "republique",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "returner",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "reuilly",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "rhea",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "richelieu",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "richmond",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "ridge",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "rifleman",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "rigel",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "riverside",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "rivoli",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "roadcyclist",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "robertson",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "rochester",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "rockaway",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "rocket",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "rogers",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "roosevelt",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "roscoe",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "rover",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "rugbyist",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "runningback",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "rush",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "russell",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "rutgers",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "saberist",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "sacramento",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "salaria",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "santa",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "saratoga",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "satellite",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "saticoy",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "saturn",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "schenectady",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "scott",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "sculler",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "seaford",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "sebastopol",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "sedna",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "sepulveda",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "serangoon",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "serrano",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "sheffield",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "sheppard",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "sherbourne",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "sheridan",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "sheriff",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "sherman",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "shibuya",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "shinjuku",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "shoreditch",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "shorttracker",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "shuttle",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "singularity",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "sirius",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "skeetshooter",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "skeletonist",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "skijorer",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "skillman",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "skimboarder",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "skylab",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "slackliner",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "slauson",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "sloane",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "softballer",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "solarwind",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "solstice",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "south",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "southwark",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "spacecraft",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "spaceship",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "spacesuit",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "spadina",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "spencer",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "spica",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "spiral",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "spitzer",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "splashdown",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "sportclimber",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "springfield",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "spruce",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "sputnik",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "star",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "stardust",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "starlight",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "starr",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "starship",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "station",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "stclair",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "stillwell",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "stmarks",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "stockton",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "stonyisland",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "strand",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "strasbourg",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "stratosphere",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "strongwoman",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "styx",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "suffolk",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "sumotori",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "sun",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "sunbeam",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "sunflare",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "sunlight",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "sunrise",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "sunset",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "sunspot",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "superior",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "supernova",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "surf",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "sutphin",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "sutter",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "sutton",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "suydam",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "swanston",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "taekwondoin",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "takeshita",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "telemarker",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "telescope",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "temple",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "tethys",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "thames",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "thermosphere",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "thomas",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "threadneedle",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "thruster",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "tiburtina",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "tightend",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "titan",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "titania",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "tompkins",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "tottenham",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "touhy",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "townsend",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "trackcyclist",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "trailrunner",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "trapshooter",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "trastevere",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "triton",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "troy",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "tuileries",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "tujunga",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "turk",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "twelfth",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "twickenham",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "umbra",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "umbriel",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "union",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "universe",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "university",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "uranus",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "utica",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "uxbridge",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "vacuum",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "valencia",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "vallejo",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "vanburen",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "vandam",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "vanness",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "vanwyck",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "vauxhall",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "vega",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "veneto",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "venice",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "ventura",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "venus",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "vermilyea",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "vermont",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "vesper",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "vesta",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "victoria",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "vincennes",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "vine",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "volleyballer",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "voltaire",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "voyager",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "wabash",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "wacker",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "wakeboarder",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "walker",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "waller",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "wandsworth",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "wantagh",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "warden",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "water",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "waterpoloist",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "webster",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "welbeck",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "wellington",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "wells",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "wembley",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "westbourne",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "westbroadway",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "westend",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "western",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "westminster",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "white",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "whitechapel",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "whitehole",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "wideout",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "willesden",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "willet",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "william",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "willow",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "wilshire",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "wilson",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "wimbledon",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "wimpole",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "wingsuiter",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "woodbine",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "woodhaven",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "woodside",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "woolwich",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "world",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "wormhole",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "wushuist",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "wythe",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "yachtsman",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "yachtswoman",
+      "categories": [
+        "type of athlete"
+      ],
+      "why": "KH-41 athlete types"
+    },
+    {
+      "word": "yanaka",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "yanan",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "yonge",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "york",
+      "categories": [
+        "nyc street names",
+        "street names"
+      ],
+      "why": "KH-41 nyc street expand"
+    },
+    {
+      "word": "yorkmills",
+      "categories": [
+        "street names"
+      ],
+      "why": "KH-41 street expand"
+    },
+    {
+      "word": "zenith",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    },
+    {
+      "word": "zodiac",
+      "categories": [
+        "things in space"
+      ],
+      "why": "KH-41 things in space"
+    }
+  ]
+}

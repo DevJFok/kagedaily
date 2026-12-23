@@ -1,0 +1,76 @@
+{
+  "topic": "James Bond",
+  "experiment": "KH-22 item/location association ranking A/B/C (concept pivot)",
+  "concept": "Subject is a character; each of six images is an item or location associated with that subject, ordered least→most associated.",
+  "cards": {
+    "monte-carlo": {
+      "src": "images/bond-items/bond-monte-carlo.jpg",
+      "medium": "Casino",
+      "mediumAnswers": [
+        "casino", "monte carlo casino", "monte-carlo casino", "casino de monte-carlo",
+        "casino building", "gambling house", "casino exterior"
+      ],
+      "label": "Casino de Monte-Carlo (Monaco)"
+    },
+    "sis": {
+      "src": "images/bond-items/bond-sis.jpg",
+      "medium": "Headquarters",
+      "mediumAnswers": [
+        "headquarters", "hq", "intelligence headquarters", "government building",
+        "office building", "mi6 building", "sis building", "spy headquarters",
+        "secret intelligence service building", "vauxhall cross"
+      ],
+      "label": "SIS / MI6 Building, Vauxhall Cross"
+    },
+    "goldeneye": {
+      "src": "images/bond-items/bond-goldeneye.jpg",
+      "medium": "Estate",
+      "mediumAnswers": [
+        "estate", "villa", "writer's estate", "writers estate", "house",
+        "jamaica estate", "goldeneye estate", "fleming estate", "beach house"
+      ],
+      "label": "Goldeneye estate (Oracabessa, Jamaica)"
+    },
+    "walther-ppk": {
+      "src": "images/bond-items/bond-walther-ppk.jpg",
+      "medium": "Handgun",
+      "mediumAnswers": [
+        "handgun", "pistol", "gun", "firearm", "semi-automatic pistol",
+        "walther ppk", "ppk", "sidearm"
+      ],
+      "label": "Walther PPK"
+    },
+    "martini": {
+      "src": "images/bond-items/bond-martini.jpg",
+      "medium": "Cocktail",
+      "mediumAnswers": [
+        "cocktail", "drink", "martini", "vodka martini", "mixed drink",
+        "cocktail glass", "beverage"
+      ],
+      "label": "Vodka martini"
+    },
+    "db5": {
+      "src": "images/bond-items/bond-db5.jpg",
+      "medium": "Sports car",
+      "mediumAnswers": [
+        "sports car", "car", "automobile", "grand tourer", "aston martin",
+        "aston martin db5", "db5", "classic car", "coupe"
+      ],
+      "label": "Aston Martin DB5 (Skyfall film car)"
+    }
+  },
+  "orders": {
+    "A": {
+      "method": "Judgment call of association strength with James Bond",
+      "order": ["monte-carlo", "sis", "goldeneye", "walther-ppk", "martini", "db5"]
+    },
+    "B": {
+      "method": "Google Trends Bond-tethered search interest (US, today 5-y, ascending mean)",
+      "order": ["monte-carlo", "sis", "walther-ppk", "martini", "goldeneye", "db5"]
+    },
+    "C": {
+      "method": "Wikimedia Commons file pageviews (365d user views, ascending)",
+      "order": ["martini", "sis", "monte-carlo", "goldeneye", "db5", "walther-ppk"]
+    }
+  }
+}

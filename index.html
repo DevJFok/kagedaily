@@ -6,125 +6,296 @@
 <meta name="google-adsense-account" content="ca-pub-5667804921944524">
 <title>Kage Daily: daily word games</title>
 <meta name="description" content="Kage Daily is a home for small daily word games. Play today's Entendre, keep your streak, and share your score.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site-chrome.css">
 <style>
   :root {
-    --bg: #2b0a16;
-    --panel: #3a1222;
-    --accent: #ff3654;
-    --accent-text: #ff9f1c;
-    --done: #3ddc97;
-    --cream: #f8ecd8;
-    --plum: #2b0a16;
-    --muted: #d0aab5;
-    --line: #5a2236;
+    --bg: #161412;
+    --panel: #1d1b19;
+    --accent: #f0c56a;
+    --done: #7dbe96;
+    --cream: #f4efe6;
+    --muted: #b7b1a6;
+    --line: rgba(244, 239, 230, 0.12);
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; min-height: 100%; background: #0b1430 url("assets/home-bg.svg") center top / cover no-repeat fixed; color: var(--cream); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    color: var(--cream);
+    font-family: Outfit, system-ui, -apple-system, "Segoe UI", sans-serif;
+    background-color: var(--bg);
+    /* Soft charcoal grid: close to Homepage B, quieter than a high-contrast arcade floor. */
+    background-image:
+      radial-gradient(120% 70% at 50% -10%, rgba(240, 197, 106, 0.07), transparent 52%),
+      linear-gradient(rgba(244, 239, 230, 0.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(244, 239, 230, 0.028) 1px, transparent 1px);
+    background-size: auto, 32px 32px, 32px 32px;
+    background-attachment: fixed;
+  }
   a { color: inherit; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 16px 16px 32px; }
-  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0 16px; flex-wrap: wrap; }
-  .logo { font-size: 18px; font-weight: 500; letter-spacing: 0.5px; margin: 0; }
-  .top-right { display: flex; align-items: center; justify-content: flex-end; gap: 14px; flex-wrap: wrap; margin-left: auto; text-align: right; font-size: 14px; color: var(--muted); }
-  .top-right a { text-decoration: none; }
-  .top-right a:hover, .top-right a:focus-visible { color: var(--cream); }
-  .auth { min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--muted); background: transparent; color: var(--cream); font: inherit; font-size: 14px; cursor: pointer; }
-  .auth:hover, .auth:focus-visible { border-color: var(--cream); outline: none; }
-  .auth-status { font-size: 13px; color: var(--muted); }
-  .auth-error { font-size: 13px; color: var(--accent-text); }
-  .banner { border-radius: 12px; padding: 20px 18px; background: #0b1430 url("assets/entendre-bg.svg") center / cover no-repeat; color: var(--cream); }
-  .kicker { font-size: 12px; color: var(--cream); opacity: 0.85; margin: 0 0 4px; }
-  .name { font-size: 30px; font-weight: 500; margin: 0 0 4px; color: #ffffff; }
-  .desc { font-size: 15px; margin: 0 0 16px; }
-  .play { display: inline-block; min-height: 44px; line-height: 44px; padding: 0 22px; border-radius: 8px; background: var(--cream); color: var(--plum); font-size: 15px; font-weight: 500; text-decoration: none; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 8px 16px 32px; }
+  .shelf { display: flex; flex-direction: column; gap: 14px; }
+  .shelf-main, .shelf-rail { min-width: 0; }
+  /* Top "today" box + lower tiles rotate by unfinished-first order (Entendre → Staircase → Gallery → Which First → Word Chain → future). */
+  .banner {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    padding: 22px 18px 18px;
+    min-height: 280px;
+    color: var(--cream);
+    border: 1px solid rgba(240, 197, 106, 0.28);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 18px 40px rgba(0, 0, 0, 0.28);
+    background:
+      radial-gradient(90% 80% at 12% 0%, rgba(240, 197, 106, 0.16), transparent 46%),
+      linear-gradient(160deg, #1a2744 0%, #10182c 58%, #0d1424 100%);
+  }
+  .banner::after {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.05) 48%, transparent 64%);
+    animation: poster-drift 8s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes poster-drift {
+    0%, 100% { transform: translateX(-6%); }
+    50% { transform: translateX(8%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .banner::after { animation: none; }
+  }
+  .banner.theme-entendre {
+    border-color: rgba(240, 197, 106, 0.32);
+    background:
+      radial-gradient(90% 80% at 12% 0%, rgba(240, 197, 106, 0.18), transparent 46%),
+      linear-gradient(160deg, #1b2a4a 0%, #10182c 58%, #0d1424 100%);
+  }
+  .banner.theme-staircase {
+    border-color: rgba(125, 190, 150, 0.28);
+    background:
+      radial-gradient(90% 80% at 12% 0%, rgba(125, 190, 150, 0.16), transparent 46%),
+      linear-gradient(160deg, #1d3a2c 0%, #14261e 60%, #101c17 100%);
+  }
+  .banner.theme-gallery {
+    border-color: rgba(212, 176, 122, 0.28);
+    background:
+      radial-gradient(90% 80% at 12% 0%, rgba(212, 176, 122, 0.14), transparent 46%),
+      linear-gradient(160deg, #3a2c22 0%, #241c16 60%, #1a1410 100%);
+  }
+  .banner.theme-which-first {
+    border-color: rgba(168, 184, 216, 0.28);
+    background:
+      radial-gradient(90% 80% at 12% 0%, rgba(168, 184, 216, 0.16), transparent 46%),
+      linear-gradient(160deg, #2a3654 0%, #1c2438 60%, #151c2c 100%);
+  }
+  .banner.theme-word-chain {
+    border-color: rgba(126, 200, 212, 0.28);
+    background:
+      radial-gradient(90% 80% at 12% 0%, rgba(126, 200, 212, 0.16), transparent 46%),
+      linear-gradient(160deg, #1a4450 0%, #123038 60%, #0e242c 100%);
+  }
+  .banner.done { filter: saturate(0.55); opacity: 0.92; }
+  .kicker {
+    position: relative;
+    z-index: 1;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 14px;
+    font-weight: 600;
+  }
+  .name { position: relative; z-index: 1; font-size: 36px; font-weight: 700; margin: 0 0 8px; color: #ffffff; letter-spacing: -0.03em; }
+  .desc { position: relative; z-index: 1; font-size: 15px; margin: 0 0 18px; color: #e8e2d6; line-height: 1.4; }
+  .play {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    line-height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #1a1408;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+  }
   .play:hover, .play:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
-  .timer { font-size: 14px; color: var(--cream); margin: 12px 0 0; }
-  .timer strong { font-weight: 500; font-variant-numeric: tabular-nums; }
-  .streak { margin: 16px 0 0; padding: 14px; border-radius: 12px; background: var(--panel); border: 0.5px solid var(--line); }
-  .streak-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
-  .streak-head h2 { font-size: 15px; font-weight: 500; margin: 0; }
-  .streak-count { font-size: 14px; color: var(--accent-text); }
-  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-  .day { text-align: center; font-size: 12px; color: var(--muted); }
-  .dot { width: 100%; max-width: 36px; aspect-ratio: 1 / 1; margin: 0 auto 6px; border-radius: 50%; border: 0.5px solid var(--line); background: var(--bg); }
+  .banner-status { display: inline-block; margin: 0 0 10px; font-size: 12px; color: var(--done); font-weight: 600; position: relative; z-index: 1; }
+  .banner-status[hidden] { display: none; }
+  .banner-logo {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 72px;
+    height: 72px;
+    border-radius: 16px;
+    object-fit: cover;
+    margin: 0 0 16px;
+    background: rgba(0, 0, 0, 0.22);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+  }
+  .timer { position: relative; z-index: 1; font-size: 13px; color: var(--muted); margin: 12px 0 0; text-align: center; }
+  .timer strong { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--cream); }
+  .streak { margin: 0; padding: 0; background: transparent; border: 0; }
+  .streak-head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 8px; }
+  .streak-head h2 { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin: 0; color: var(--muted); }
+  .streak-count { font-size: 12px; color: var(--accent); }
+  .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+  .day {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    min-width: 0;
+    padding: 8px 2px 6px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .day:has(.dot.today) { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(240, 197, 106, 0.18); color: var(--cream); }
+  .dot { display: none; }
   .dot.done { background: var(--done); border-color: var(--done); }
-  .dot.today { border: 2px solid var(--accent-text); }
-  .score { min-height: 18px; margin-top: 4px; font-size: 13px; font-weight: 500; color: var(--cream); font-variant-numeric: tabular-nums; }
+  .dot.today { border: 2px solid var(--accent); }
+  .score { min-height: 16px; margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--cream); font-variant-numeric: tabular-nums; }
+  .day:has(.dot.today) .score { color: var(--accent); text-transform: lowercase; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .section-title { font-size: 15px; font-weight: 500; margin: 24px 0 10px; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .tile { aspect-ratio: 1 / 1; border-radius: 12px; background: var(--panel); border: 1px dashed var(--line); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; color: var(--muted); padding: 8px; text-decoration: none; }
-  a.tile.live { border-style: solid; border-color: var(--line); color: var(--cream); background: #18352d; }
-  a.tile.live:hover, a.tile.live:focus-visible { border-color: var(--accent-text); color: #fff; outline: none; }
-  a.tile.live strong { display: block; font-size: 15px; font-weight: 500; margin-bottom: 4px; }
-  a.tile.live span { display: block; font-size: 12px; color: var(--muted); }
+  .section-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* minmax(0,1fr) + tile min-width/min-height:0: aspect-ratio tiles otherwise keep ~content size as min track size and overflow the viewport on phones. */
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .tile {
+    min-width: 0; min-height: 0; aspect-ratio: 1 / 1.08; overflow: hidden; border-radius: 14px;
+    background: rgba(255, 255, 255, 0.02); border: 1px dashed rgba(244, 239, 230, 0.18);
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    font-size: 13px; color: var(--muted); padding: 8px; text-decoration: none;
+  }
+  a.tile.live {
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.08);
+    color: var(--cream);
+    background: #18352d;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    text-align: left;
+    gap: 4px;
+    padding: 12px 10px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: transform 0.12s ease, border-color 0.12s ease;
+  }
+  a.tile.live.theme-entendre { background: linear-gradient(165deg, #1c2c4e, #121a30); border-color: rgba(240, 197, 106, 0.28); }
+  a.tile.live.theme-staircase { background: linear-gradient(165deg, #234434, #163026); border-color: rgba(125, 190, 150, 0.28); }
+  a.tile.live.theme-gallery { background: linear-gradient(165deg, #3a2c22, #241c16); border-color: rgba(212, 176, 122, 0.28); }
+  a.tile.live.theme-which-first { background: linear-gradient(165deg, #2c3a5c, #1c2438); border-color: rgba(168, 184, 216, 0.28); }
+  a.tile.live.theme-word-chain { background: linear-gradient(165deg, #1d4a56, #123038); border-color: rgba(126, 200, 212, 0.28); }
+  a.tile.live.done { filter: saturate(0.4); border-color: rgba(125, 190, 150, 0.4); }
+  a.tile.live:hover, a.tile.live:focus-visible { border-color: var(--accent); color: #fff; outline: none; }
+  a.tile.live:active { transform: scale(0.98); }
+  a.tile.live strong { display: block; font-size: 14px; font-weight: 650; margin-bottom: 0; }
+  a.tile.live span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 11px; color: #d7d0c4; background: rgba(0, 0, 0, 0.28); border-radius: 999px; padding: 2px 7px; max-width: 100%; line-height: 1.25; }
+  a.tile.live .tile-logo {
+    display: block;
+    width: min(52px, 46%);
+    aspect-ratio: 1 / 1;
+    height: auto;
+    margin: 0 0 auto;
+    border-radius: 12px;
+    object-fit: cover;
+    background: rgba(0, 0, 0, 0.18);
+  }
+  a.tile.live strong, a.tile.live span, a.tile.live .tile-done { max-width: 100%; overflow-wrap: anywhere; }
+  a.tile.live .tile-done { font-size: 11px; color: var(--done); background: transparent; padding: 0; }
   .foot { margin-top: 32px; font-size: 13px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
   .foot a:hover, .foot a:focus-visible { color: var(--cream); }
 
-  @media (max-width: 520px) {
-    .top { flex-wrap: nowrap; }
-    .top-right { flex-wrap: nowrap; gap: 8px; min-width: 0; }
-    .auth-status { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-    .auth { min-height: 30px; padding: 0 10px; font-size: 12px; white-space: nowrap; flex-shrink: 0; }
+  @media (max-width: 400px) {
+    .tile { padding: 8px; font-size: 12px; }
+    a.tile.live { gap: 3px; padding: 10px 8px; }
+    a.tile.live strong { font-size: 13px; }
+    a.tile.live span { font-size: 10px; }
   }
+
   @media (min-width: 640px) {
-    .wrap { padding: 24px 24px 40px; }
-    .banner { padding: 32px 36px; }
-    .name { font-size: 44px; }
+    .wrap { padding: 12px 24px 40px; }
+    .banner { padding: 32px 28px 24px; min-height: 320px; }
+    .name { font-size: 48px; }
     .desc { font-size: 17px; }
-    .play { min-height: 48px; line-height: 48px; padding: 0 28px; font-size: 16px; }
-    .grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .streak { padding: 18px 20px; }
-    .dot { max-width: 44px; }
-    .score { font-size: 14px; }
+    .grid { gap: 12px; }
   }
   @media (min-width: 900px) {
-    .grid { grid-template-columns: repeat(6, 1fr); }
+    .wrap { padding: 16px 32px 48px; }
+    .shelf {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 18px 20px;
+      align-items: start;
+    }
+    .banner { min-height: 340px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    a.tile.live { min-height: 148px; aspect-ratio: auto; }
+    .tile { aspect-ratio: auto; min-height: 148px; }
   }
 </style>
 </head>
-<body>
+<body class="ui-arcade">
+<header class="site-chrome" data-chrome>
+  <div class="site-chrome-left">
+    <button type="button" class="site-menu-btn" id="site-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-menu" id="site-menu" hidden aria-label="Site">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="leaderboard.html">Leaderboard</a>
+    </nav>
+  </div>
+  <a class="site-chrome-brand" href="index.html">Kage Daily</a>
+  <div class="site-chrome-right">
+    <span class="site-auth-status" id="auth-status" hidden></span>
+    <button type="button" class="site-auth-btn" id="auth-btn" hidden>Sign in with Google</button>
+  </div>
+</header>
 <div class="wrap">
-  <header class="top">
-    <p class="logo">Kage Daily</p>
-    <div class="top-right">
-      <span class="auth-status" id="auth-status"></span>
-      <button type="button" class="auth" id="auth-btn" hidden>Sign in with Google</button>
+  <p class="site-auth-error" id="auth-error" role="status" hidden></p>
+
+  <main class="shelf">
+    <div class="shelf-main">
+      <section class="banner theme-entendre" id="today-box" aria-labelledby="today-title">
+        <p class="kicker" id="today-kicker">Today's puzzle</p>
+        <p class="banner-status" id="today-status" hidden>Finished today</p>
+        <img class="banner-logo" id="today-logo" src="assets/entendre-logo.png" width="72" height="72" alt="">
+        <h1 class="name" id="today-title">Entendre</h1>
+        <p class="desc" id="today-desc">Two categories. Two minutes. Words that fit both score the most.</p>
+        <a class="play" id="today-play" href="entendre/">Play today</a>
+        <p class="timer" id="timer" aria-live="off">Next puzzle in <strong id="countdown">--:--:--</strong></p>
+      </section>
+
+      <section class="streak" aria-labelledby="streak-title">
+        <div class="streak-head">
+          <h2 id="streak-title">Your week</h2>
+          <span class="streak-count" id="streak-count"></span>
+        </div>
+        <div class="days" id="days"></div>
+      </section>
     </div>
-  </header>
-  <p class="auth-error" id="auth-error" role="status" hidden></p>
 
-  <main>
-    <section class="banner" aria-labelledby="today-title">
-      <p class="kicker">Today's puzzle</p>
-      <h1 class="name" id="today-title">Entendre</h1>
-      <p class="desc">Two categories. Two minutes. Words that fit both score the most.</p>
-      <a class="play" href="entendre/">Play today</a>
-      <p class="timer" id="timer" aria-live="off">Next puzzle in <strong id="countdown">--:--:--</strong></p>
-    </section>
-
-    <section class="streak" aria-labelledby="streak-title">
-      <div class="streak-head">
-        <h2 id="streak-title">Your week</h2>
-        <span class="streak-count" id="streak-count"></span>
+    <div class="shelf-rail">
+      <h2 class="section-title" id="more-title">More games</h2>
+      <div class="grid" id="games-grid" aria-label="More games">
+        <!-- Filled by renderGameBoxes(): unfinished bubble up; finished drop below. -->
       </div>
-      <div class="days" id="days"></div>
-    </section>
-
-    <h2 class="section-title">More games</h2>
-    <div class="grid" aria-label="More games">
-      <a class="tile live" href="staircase/"><strong>Staircase</strong><span>Daily climb</span></a>
-      <div class="tile" aria-disabled="true">Coming soon</div>
-      <div class="tile" aria-disabled="true">Coming soon</div>
-      <div class="tile" aria-disabled="true">Coming soon</div>
-      <div class="tile" aria-disabled="true">Coming soon</div>
-      <div class="tile" aria-disabled="true">Coming soon</div>
     </div>
   </main>
 
   <footer class="foot">
     <a href="about.html">About</a>
     <a href="privacy.html">Privacy</a>
-    <a href="mailto:hello@kagedaily.com">Contact</a>
+    <a href="contact.html">Contact</a>
   </footer>
 </div>
 <script src="entendre/firebase-config.js"></script>
@@ -132,16 +303,73 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="entendre/account.js"></script>
+<script src="assets/site-chrome.js"></script>
 <script>
   (function () {
     var TZ = 'America/New_York';
     var PLAYED_KEY = 'entendre_played';
     var SCORES_KEY = 'entendre_scores';
+    var STAIRCASE_PLAYED_KEY = 'staircase_played';
+    // Legacy key name (portrait_played): keep so unfinished-bubble / streak state survives the Gallery rename.
+    var GALLERY_PLAYED_KEY = 'portrait_played';
+    var WHICH_FIRST_PLAYED_KEY = 'which_first_played';
+    var WORD_CHAIN_PLAYED_KEY = 'word_chain_played';
+    var COMING_SOON_SLOTS = 0;
+    // Canonical order: Entendre → Staircase → Gallery → Which First → Word Chain → future. Unfinished bubble to the top box.
+    var GAMES = [
+      {
+        id: 'entendre',
+        name: 'Entendre',
+        blurb: 'Two categories. Two minutes. Words that fit both score the most.',
+        tileBlurb: 'Double meanings',
+        href: 'entendre/',
+        theme: 'theme-entendre',
+        logo: 'assets/entendre-logo.png',
+        playedKey: PLAYED_KEY
+      },
+      {
+        id: 'staircase',
+        name: 'Staircase',
+        blurb: 'Climb a category by filling words of increasing length.',
+        tileBlurb: 'Daily climb',
+        href: 'staircase/',
+        theme: 'theme-staircase',
+        logo: 'assets/staircase-logo.png',
+        playedKey: STAIRCASE_PLAYED_KEY
+      },
+      {
+        id: 'gallery',
+        name: 'Gallery',
+        blurb: 'One theme, three rounds of six. Guess who or give up to move on — and the theme anytime.',
+        tileBlurb: 'Theme · three rounds',
+        href: 'gallery/',
+        theme: 'theme-gallery',
+        logo: 'assets/gallery-logo.svg',
+        playedKey: GALLERY_PLAYED_KEY
+      },
+      {
+        id: 'which-first',
+        name: 'Which First',
+        blurb: 'Two images each round. Tap which came first. Five rounds, easy to hard.',
+        tileBlurb: 'Five rounds · tap which first',
+        href: 'which-first/',
+        theme: 'theme-which-first',
+        logo: 'assets/which-first-logo.svg',
+        playedKey: WHICH_FIRST_PLAYED_KEY
+      },
+      {
+        id: 'word-chain',
+        name: 'Word Chain',
+        blurb: 'One minute. Start with today’s letter, then chain each word from the last letter of the one before.',
+        tileBlurb: 'One minute · chain words',
+        href: 'word-chain/',
+        theme: 'theme-word-chain',
+        logo: 'assets/word-chain-logo.svg',
+        playedKey: WORD_CHAIN_PLAYED_KEY
+      }
+    ];
     var remote = null; // scores from the signed-in account; null until loaded, when signed out, or when the account has no list
     var acct = window.EntendreAccount;
-    var authBtn = document.getElementById('auth-btn');
-    var authStatus = document.getElementById('auth-status');
-    var authError = document.getElementById('auth-error');
 
     function nyDateString(d) {
       return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
@@ -163,8 +391,6 @@
 
     function signedIn() { return !!(acct && acct.current()); }
 
-    // Each day shows the account's score when the account has one for that day, and otherwise the score kept in this
-    // browser. Staging keeps account scores in Firestore, which this page doesn't read yet, so it shows the browser's.
     function scoresForView() {
       var local = readJson(SCORES_KEY, {});
       if (!signedIn() || !remote) return local;
@@ -178,6 +404,81 @@
       var list = readJson(PLAYED_KEY, []);
       if (signedIn() && remote) Object.keys(remote).forEach(function (d) { if (list.indexOf(d) < 0) list.push(d); });
       return list;
+    }
+
+    function gameFinishedToday(game, today) {
+      if (game.id === 'entendre') return playedDates().indexOf(today) >= 0;
+      return readJson(game.playedKey, []).indexOf(today) >= 0;
+    }
+
+    // Unfinished first (canonical order), then finished (same order). First slot = top box.
+    function orderedGames(today) {
+      var open = [];
+      var done = [];
+      GAMES.forEach(function (g) {
+        if (gameFinishedToday(g, today)) done.push(g);
+        else open.push(g);
+      });
+      return open.concat(done);
+    }
+
+    function renderGameBoxes() {
+      var today = nyDateString(new Date());
+      var ordered = orderedGames(today);
+      var featured = ordered[0] || GAMES[0];
+      var rest = ordered.slice(1);
+      var box = document.getElementById('today-box');
+      var status = document.getElementById('today-status');
+      var finished = gameFinishedToday(featured, today);
+
+      box.className = 'banner ' + featured.theme + (finished ? ' done' : '');
+      document.getElementById('today-kicker').textContent = finished ? 'Finished today' : "Today's puzzle";
+      status.hidden = !finished;
+      var logo = document.getElementById('today-logo');
+      logo.src = featured.logo;
+      logo.alt = '';
+      document.getElementById('today-title').textContent = featured.name;
+      document.getElementById('today-desc').textContent = featured.blurb;
+      var play = document.getElementById('today-play');
+      play.href = featured.href;
+      play.textContent = finished ? 'Play again' : 'Play today';
+
+      var grid = document.getElementById('games-grid');
+      grid.innerHTML = '';
+      rest.forEach(function (g) {
+        var done = gameFinishedToday(g, today);
+        var a = document.createElement('a');
+        a.className = 'tile live ' + g.theme + (done ? ' done' : '');
+        a.href = g.href;
+        var mark = document.createElement('img');
+        mark.className = 'tile-logo';
+        mark.src = g.logo;
+        mark.width = 56;
+        mark.height = 56;
+        mark.alt = '';
+        a.appendChild(mark);
+        var strong = document.createElement('strong');
+        strong.textContent = g.name;
+        a.appendChild(strong);
+        var span = document.createElement('span');
+        span.textContent = g.tileBlurb;
+        a.appendChild(span);
+        if (done) {
+          var doneLabel = document.createElement('span');
+          doneLabel.className = 'tile-done';
+          doneLabel.textContent = 'Done';
+          a.appendChild(doneLabel);
+        }
+        grid.appendChild(a);
+      });
+      for (var i = 0; i < COMING_SOON_SLOTS; i++) {
+        var soon = document.createElement('div');
+        soon.className = 'tile';
+        soon.setAttribute('aria-disabled', 'true');
+        soon.textContent = 'Coming soon';
+        grid.appendChild(soon);
+      }
+      document.getElementById('more-title').textContent = rest.length ? 'More games' : 'Coming soon';
     }
 
     function renderWeek() {
@@ -199,7 +500,7 @@
         cell.appendChild(document.createTextNode(weekdayLetter(ds)));
         var score = document.createElement('div');
         score.className = 'score';
-        score.textContent = has ? String(scores[ds]) : '';
+        score.textContent = has ? String(scores[ds]) : (i === 0 && !isPlayed ? 'play' : '—');
         score.setAttribute('aria-hidden', 'true');
         cell.appendChild(score);
         var label = document.createElement('span');
@@ -209,40 +510,18 @@
         days.appendChild(cell);
       }
 
-      // Streak counts back from today, or from yesterday if today's puzzle isn't played yet.
       var start = played.indexOf(today) >= 0 ? 0 : 1;
       var streak = 0;
       for (var j = start; played.indexOf(shiftDate(today, -j)) >= 0; j++) streak++;
       document.getElementById('streak-count').textContent = streak > 0 ? streak + '-day streak' : 'Play today to start a streak';
     }
 
-    function renderAuth() {
-      var user = acct && acct.current();
-      if (!user) {
-        authStatus.textContent = 'Playing as a guest';
-        authBtn.textContent = 'Sign in with Google';
-      } else {
-        var first = (user.displayName || '').split(' ')[0] || 'player';
-        authStatus.textContent = 'Signed in as ' + first;
-        authBtn.textContent = 'Sign out';
-      }
-    }
-
-    // Runs on every sign-in change. Reloads the account's scores when someone is signed in.
-    function refresh() {
+    function refreshScores() {
       remote = null;
-      renderAuth();
       renderWeek();
-      if (signedIn()) acct.loadScores().then(function (s) { remote = s; renderWeek(); });
+      renderGameBoxes();
+      if (signedIn()) acct.loadScores().then(function (s) { remote = s; renderWeek(); renderGameBoxes(); });
     }
-
-    function showError(msg) { authError.textContent = msg; authError.hidden = !msg; }
-
-    authBtn.addEventListener('click', function () {
-      showError('');
-      var pending = signedIn() ? acct.signOut() : acct.signIn();
-      pending.catch(function () { showError('Couldn’t sign in. Try again.'); });
-    });
 
     function secondsUntilMidnightNY() {
       var parts = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
@@ -260,13 +539,9 @@
       document.getElementById('countdown').textContent = pad(h) + ':' + pad(m) + ':' + pad(sec);
     }
 
-    // Sign-in needs Firebase. If it can't start, the page still works as a guest.
-    if (acct && acct.init()) {
-      authBtn.hidden = false;
-      acct.onChange(refresh);
-    }
-    renderAuth();
+    if (window.SiteChrome) window.SiteChrome.init({ onAuthChange: refreshScores });
     renderWeek();
+    renderGameBoxes();
     tick();
     setInterval(tick, 1000);
   })();

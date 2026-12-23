@@ -15,9 +15,11 @@ test('rejects a non-ISO date', () => {
   assert.equal(validateScore({ ...good, date: '12/02/2026' }).ok, false);
 });
 
-test('rejects categories with digits or spaces', () => {
+test('rejects bad categories; length tags are allowed', () => {
   assert.equal(validateScore({ ...good, category_a: 'food 2' }).ok, false);
   assert.equal(validateScore({ ...good, category_b: '' }).ok, false);
+  assert.equal(validateScore({ ...good, category_a: '9 letters', category_b: 'food' }).ok, true);
+  assert.equal(validateScore({ ...good, category_a: '11 or more letters', category_b: 'animal' }).ok, true);
 });
 
 test('rejects scores out of range or not numeric', () => {

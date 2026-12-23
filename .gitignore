@@ -1,3 +1,5 @@
 node_modules/
 .firebase/
 firebase-debug.log
+staging-site/dict/
+prod-site/dict/

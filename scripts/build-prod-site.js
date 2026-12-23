@@ -64,7 +64,7 @@ if (!appCheckKey) throw new Error('infra/appcheck-prod.json has no site key');
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
-for (const f of ['index.html', 'about.html', 'privacy.html', 'ads.txt']) {
+for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html', 'contact.html', 'ads.txt']) {
   if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
 }
 const adsTxt = fs.readFileSync(path.join(OUT, 'ads.txt'), 'utf8').replace(/\r\n/g, '\n').trimEnd() + '\n';
@@ -74,6 +74,9 @@ if (!/^(google\.com, pub-\d+, DIRECT, f08c47fec0942fa0\n)+$/.test(adsTxt)) {
 copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
 copyDir(path.join(ROOT, 'entendre'), path.join(OUT, 'entendre'));
 copyDir(path.join(ROOT, 'staircase'), path.join(OUT, 'staircase'));
+copyDir(path.join(ROOT, 'gallery'), path.join(OUT, 'gallery'));
+copyDir(path.join(ROOT, 'which-first'), path.join(OUT, 'which-first'));
+copyDir(path.join(ROOT, 'word-chain'), path.join(OUT, 'word-chain'));
 // Admin review page (replaces the Apps Script review path). Only accounts with the admin claim can use it.
 // The source page is labelled for staging; production gets its own labels. It stays noindex.
 fs.mkdirSync(path.join(OUT, 'admin'), { recursive: true });
@@ -101,11 +104,36 @@ const staircaseAppCheckAdded = edit('staircase/index.html', (s) => {
   return s.replace(queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag)
     .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
 });
-const homeAppCheckAdded = edit('index.html', (s) => {
-  const accountTag = '<script src="entendre/account.js"></script>';
-  if (!s.includes(accountTag)) throw new Error('could not place App Check in index.html');
-  return s.replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>\n<script src="entendre/appcheck.js"></script>');
+const galleryAppCheckAdded = edit('gallery/index.html', (s) => {
+  const queueTag = '<script src="../entendre/review-queue.js"></script>';
+  const accountTag = '<script src="../entendre/account.js"></script>';
+  if (!s.includes(queueTag) || !s.includes(accountTag)) throw new Error('could not place App Check in gallery/index.html');
+  return s.replace(queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag)
+    .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
 });
+const whichFirstAppCheckAdded = edit('which-first/index.html', (s) => {
+  const queueTag = '<script src="../entendre/review-queue.js"></script>';
+  const accountTag = '<script src="../entendre/account.js"></script>';
+  if (!s.includes(queueTag) || !s.includes(accountTag)) throw new Error('could not place App Check in which-first/index.html');
+  return s.replace(queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag)
+    .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
+});
+const wordChainAppCheckAdded = edit('word-chain/index.html', (s) => {
+  const queueTag = '<script src="../entendre/review-queue.js"></script>';
+  const accountTag = '<script src="../entendre/account.js"></script>';
+  if (!s.includes(queueTag) || !s.includes(accountTag)) throw new Error('could not place App Check in word-chain/index.html');
+  return s.replace(queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag)
+    .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
+});
+function addHomeAppCheck(file) {
+  return edit(file, (s) => {
+    const accountTag = '<script src="entendre/account.js"></script>';
+    if (!s.includes(accountTag)) throw new Error('could not place App Check in ' + file);
+    return s.replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>\n<script src="entendre/appcheck.js"></script>');
+  });
+}
+const homeAppCheckAdded = addHomeAppCheck('index.html');
+const leaderboardAppCheckAdded = addHomeAppCheck('leaderboard.html');
 
 const reviewChanged = edit('entendre/review-queue.js', (s) =>
   s.replace(/var CONFIG = \{[^}]*\};/, "var CONFIG = { endpoint: '/api/submit-words', scoreEndpoint: '/api/score', statsEndpoint: '/api/stats', staircaseWordEndpoint: '/api/staircase-word', staircasePopularityEndpoint: '/api/staircase-popularity', archivePost: false, statsEnabled: true, batchSize: 50, dailyCap: 200 };"));
@@ -133,4 +161,5 @@ if (leftovers.length) throw new Error('Staging or old identifier left in: ' + le
 
 console.log(JSON.stringify({ built: OUT, project: PROD_PROJECT, roomDatabase: prodFirebase.databaseURL,
   reviewEndpointSet: reviewChanged, firebaseConfigSet: firebaseChanged, apisSet: remoteChanged, appCheckAdded,
-  homeAppCheckAdded, staircaseAppCheckAdded, adminRelabelled }));
+  homeAppCheckAdded, leaderboardAppCheckAdded, staircaseAppCheckAdded, galleryAppCheckAdded, whichFirstAppCheckAdded,
+  wordChainAppCheckAdded, adminRelabelled }));
