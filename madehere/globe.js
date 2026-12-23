@@ -173,7 +173,9 @@
     var la = lat * Math.PI / 180;
     var lo = lon * Math.PI / 180;
     var cl = Math.cos(la);
-    return [cl * Math.cos(lo), Math.sin(la), cl * Math.sin(lo)];
+    // Camera looks from +Z with +Y up. Negating Z puts east on the right
+    // when north is up, instead of mirroring the continents.
+    return [cl * Math.cos(lo), Math.sin(la), -cl * Math.sin(lo)];
   }
 
   function vecToLatLon(v) {
@@ -181,7 +183,7 @@
     var x = v[0] / n, y = v[1] / n, z = v[2] / n;
     return {
       lat: Math.asin(Math.max(-1, Math.min(1, y))) * 180 / Math.PI,
-      lon: Math.atan2(z, x) * 180 / Math.PI,
+      lon: Math.atan2(-z, x) * 180 / Math.PI,
     };
   }
 
@@ -219,9 +221,7 @@
       for (var j = 0; j < lonBands; j++) {
         var a = i * (lonBands + 1) + j;
         var b = a + lonBands + 1;
-        // Longitude now increases the opposite way from the old phi sweep, so
-        // reverse the winding to keep the outside faces front-facing.
-        idx.push(a, a + 1, b, b, a + 1, b + 1);
+        idx.push(a, b, a + 1, b, b + 1, a + 1);
       }
     }
     return { pos: pos, uv: uv, idx: idx };
@@ -448,9 +448,18 @@
       quat = quatNorm(quatMul(pitch, quatMul(yaw, quat)));
     }
 
+    function alignNorth() {
+      var north = rotateVec(quat, [0, 1, 0]);
+      var ang = Math.atan2(north[0], north[1]);
+      if (Math.abs(ang) < 1e-6) return;
+      // Positive Z rotation increases atan2(x, y), so add ang to cancel the roll.
+      quat = quatNorm(quatMul(quatFromAxisAngle(0, 0, 1, ang), quat));
+    }
+
     function faceLatLon(lat, lon) {
       var facing = rotateVec(quat, latLonToVec(lat, lon));
       quat = quatNorm(quatMul(quatFromTo(facing, [0, 0, 1]), quat));
+      alignNorth();
     }
 
     function revealBand() {
