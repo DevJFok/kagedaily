@@ -244,13 +244,19 @@ exports.galleryImages = onRequest({ region: 'us-central1', cors: false, maxInsta
 });
 
 // Daily schedules by date. Served at /api/archive through Hosting.
-// ?game=staircase|gallery|which-first|word-chain selects the matching Firestore collection.
+// ?game=staircase|gallery|which-first|word-chain|madehere selects the matching Firestore collection.
 // Entendre (default) returns the A/B category payload; other games return archiveRows tables.
+// MadeHere is staging-only. Its schedule unit is the day's five product ids.
 const PACK_ARCHIVE = {
   gallery: 'kagedaily_gallery_archive',
   'which-first': 'kagedaily_which_first_archive',
 };
 const LETTER_ARCHIVE = 'kagedaily_word_chain_archive';
+const MADEHERE_ARCHIVE = 'kagedaily_madehere_archive';
+
+function madeHereScheduleEnabled() {
+  return projectId(process.env) === STAGING_PROJECT;
+}
 
 exports.archive = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(3) }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
@@ -282,6 +288,16 @@ exports.archive = onRequest({ region: 'us-central1', cors: false, maxInstances: 
       snap.docs.map((d) => d.data()).filter((e) => e && e.date && e.letter)
         .sort((a, b) => (a.date < b.date ? -1 : 1))
         .forEach((e) => archiveRows.push([e.date, e.letter]));
+      res.set('Cache-Control', 'public, max-age=60, must-revalidate');
+      return res.json({ archiveRows });
+    }
+    if (game === 'madehere') {
+      if (!madeHereScheduleEnabled()) return res.status(400).json({ ok: false, error: 'unknown game' });
+      const snap = await admin.firestore().collection(MADEHERE_ARCHIVE).get();
+      const archiveRows = [['date', 'ids']];
+      snap.docs.map((d) => d.data()).filter((e) => e && e.date && Array.isArray(e.product_ids) && e.product_ids.length)
+        .sort((a, b) => (a.date < b.date ? -1 : 1))
+        .forEach((e) => archiveRows.push([e.date, e.product_ids.join(',')]));
       res.set('Cache-Control', 'public, max-age=60, must-revalidate');
       return res.json({ archiveRows });
     }
@@ -578,10 +594,11 @@ exports.adminBanned = onRequest({ region: 'us-central1', cors: false, maxInstanc
 // Daily puzzle schedule (admin only). GET lists scheduled days; POST sets or clears one day.
 // Firestore collections are the source of truth; games read them through /api/archive?game=….
 // Entendre: A/B categories. Staircase: one category. Gallery/Which First: pack_id. Word Chain: letter.
+// MadeHere: five product ids for the day. Staging only.
 const {
   categoryWords, sharedCount, wordsInCategory, partitionPair, validateArchiveChange,
   staircaseCategories, validateStaircaseArchiveChange, lengthsForWords, normCat,
-  validatePackArchiveChange, validateLetterArchiveChange, LETTERS,
+  validatePackArchiveChange, validateLetterArchiveChange, validateMadeHereArchiveChange, LETTERS,
 } = require('./lib/archiveAdmin');
 const { prepareManualWord, prepareWordEdit } = require('./lib/adminWord');
 const { normalizeCategories } = require('./lib/categories');
@@ -685,6 +702,15 @@ exports.adminArchive = onRequest({ ...ADMIN_WORD_SCAN, maxInstances: maxInstance
         letters: LETTERS.map((letter) => ({ name: letter })),
       });
     }
+    if (game === 'madehere') {
+      if (!madeHereScheduleEnabled()) return res.status(400).json({ ok: false, error: 'unknown game' });
+      const snap = await admin.firestore().collection(MADEHERE_ARCHIVE).get();
+      const days = snap.docs.map((d) => d.data()).filter((e) => e && e.date)
+        .map((e) => ({ date: e.date, product_ids: Array.isArray(e.product_ids) ? e.product_ids : [] }))
+        .sort((x, y) => (x.date < y.date ? -1 : 1));
+      res.set('Cache-Control', 'no-store');
+      return res.json({ ok: true, game: 'madehere', today: gameDate(new Date()), days });
+    }
     if (game !== 'entendre') return res.status(400).json({ ok: false, error: 'unknown game' });
     const [map, snap] = await Promise.all([playableMap(), admin.firestore().collection('kagedaily_archive').get()]);
     const days = snap.docs.map((d) => d.data()).filter((e) => e && e.date)
@@ -744,6 +770,19 @@ exports.adminArchiveSet = onRequest({ ...ADMIN_WORD_SCAN, maxInstances: maxInsta
       }
       await ref.set({ date: v.date, letter: v.letter, updated_by: uid, updated_at: new Date() });
       return res.json({ ok: true, game: 'word-chain', date: v.date, letter: v.letter });
+    }
+    if (game === 'madehere') {
+      if (!madeHereScheduleEnabled()) return res.status(400).json({ ok: false, error: 'unknown game' });
+      const checked = validateMadeHereArchiveChange(body);
+      if (!checked.ok) return res.status(400).json(checked);
+      const v = checked.value;
+      const ref = admin.firestore().doc(`${MADEHERE_ARCHIVE}/${v.date}`);
+      if (v.clear) {
+        await ref.delete();
+        return res.json({ ok: true, game: 'madehere', cleared: v.date });
+      }
+      await ref.set({ date: v.date, product_ids: v.product_ids, updated_by: uid, updated_at: new Date() });
+      return res.json({ ok: true, game: 'madehere', date: v.date, product_ids: v.product_ids });
     }
     if (game !== 'entendre') return res.status(400).json({ ok: false, error: 'unknown game' });
     const map = await playableMap();

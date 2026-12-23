@@ -275,11 +275,12 @@
     var suppressTap = false;
     var startX = 0;
     var startY = 0;
-    var grab = null;
     var pointers = {};
     var pinch0 = 0;
     var dist0 = dist;
     var tapSlop = 16;
+    var lastX = 0;
+    var lastY = 0;
     var pin = null;
     var sites = [];
     var lineTo = null;
@@ -442,10 +443,13 @@
       drawOverlay(mats);
     }
 
-    function applyRotate(dx, dy) {
-      var yaw = quatFromAxisAngle(0, 1, 0, dx);
-      var pitch = quatFromAxisAngle(1, 0, 0, dy);
-      quat = quatNorm(quatMul(pitch, quatMul(yaw, quat)));
+    function dragScale() {
+      var rect = canvas.getBoundingClientRect();
+      return Math.PI / Math.max(160, Math.min(rect.width, rect.height));
+    }
+
+    function applyScreenDrag(dx, dy) {
+      quat = dragRotate(quat, dx, dy, dragScale());
     }
 
     function alignNorth() {
@@ -564,12 +568,12 @@
         suppressTap = false;
         startX = e.clientX;
         startY = e.clientY;
-        grab = viewHit(e.clientX, e.clientY, true);
+        lastX = e.clientX;
+        lastY = e.clientY;
       } else if (Object.keys(pointers).length === 2) {
         dragging = false;
         rotating = false;
         suppressTap = true;
-        grab = null;
         pinch0 = pinchDistance();
         dist0 = dist;
       }
@@ -589,11 +593,17 @@
       if (!dragging) return;
       var travel = Math.hypot(e.clientX - startX, e.clientY - startY);
       if (!rotating && travel < tapSlop) return;
-      rotating = true;
-      var next = viewHit(e.clientX, e.clientY, true);
-      if (grab && next) {
-        quat = quatNorm(quatMul(quatFromTo(grab, next), quat));
-        grab = next;
+      if (!rotating) {
+        rotating = true;
+        lastX = startX;
+        lastY = startY;
+      }
+      var dx = e.clientX - lastX;
+      var dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (dx || dy) {
+        applyScreenDrag(dx, dy);
         draw();
       }
     });
@@ -610,7 +620,8 @@
         suppressTap = true;
         startX = remain.x;
         startY = remain.y;
-        grab = viewHit(remain.x, remain.y, true);
+        lastX = remain.x;
+        lastY = remain.y;
         return;
       }
       if (Object.keys(pointers).length === 0) {
@@ -618,7 +629,6 @@
         var canPin = was && !suppressTap && !rotating && travel <= tapSlop && !locked;
         dragging = false;
         rotating = false;
-        grab = null;
         if (canPin) {
           var hit = pick(e.clientX, e.clientY);
           if (hit) {
@@ -673,5 +683,34 @@
     };
   }
 
-  root.MadeHereGlobe = { create: createGlobe, latLonToVec: latLonToVec, vecToLatLon: vecToLatLon };
+  // Yaw follows horizontal drag, pitch follows vertical drag, then roll is removed
+  // so north stays up. Pitch stops before the view crosses a pole.
+  function centerLatitude(q) {
+    var facing = rotateVec(invertQuat(q), [0, 0, 1]);
+    return Math.asin(Math.max(-1, Math.min(1, facing[1]))) * 180 / Math.PI;
+  }
+
+  function alignQuatNorth(q) {
+    var north = rotateVec(q, [0, 1, 0]);
+    var ang = Math.atan2(north[0], north[1]);
+    if (Math.abs(ang) < 1e-6) return q;
+    return quatNorm(quatMul(quatFromAxisAngle(0, 0, 1, ang), q));
+  }
+
+  function dragRotate(q, dx, dy, scale) {
+    var step = scale || 0.005;
+    var next = quatNorm(quatMul(quatFromAxisAngle(0, 1, 0, dx * step), q));
+    var pitched = quatNorm(quatMul(quatFromAxisAngle(1, 0, 0, dy * step), next));
+    if (Math.abs(centerLatitude(pitched)) <= 78) next = pitched;
+    return alignQuatNorth(next);
+  }
+
+  root.MadeHereGlobe = {
+    create: createGlobe,
+    latLonToVec: latLonToVec,
+    vecToLatLon: vecToLatLon,
+    dragRotate: dragRotate,
+    centerLatitude: centerLatitude,
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = root.MadeHereGlobe;
 })(typeof window !== 'undefined' ? window : globalThis);

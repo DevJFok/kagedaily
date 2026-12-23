@@ -193,10 +193,35 @@ function validateLetterArchiveChange(body) {
 
 const LETTERS = 'abcdefghijklmnopqrstuvwxyz'.split('');
 
+// MadeHere has no categories or packs. A day's puzzle is five distinct product ids.
+// body: { date, product_ids } or { date, clear: true }.
+const MADEHERE_ROUNDS = 5;
+const PRODUCT_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+function validateMadeHereArchiveChange(body) {
+  body = body || {};
+  const date = String(body.date || '').trim();
+  if (!isValidDate(date)) return { ok: false, error: 'date must be YYYY-MM-DD' };
+  if (body.clear === true) return { ok: true, value: { date, clear: true } };
+  let ids = body.product_ids || body.productIds || body.ids;
+  if (typeof ids === 'string') ids = ids.split(',');
+  if (!Array.isArray(ids)) return { ok: false, error: 'pick five products' };
+  const productIds = ids.map((id) => String(id || '').trim()).filter(Boolean);
+  if (productIds.length !== MADEHERE_ROUNDS) return { ok: false, error: 'pick five products' };
+  const seen = new Set();
+  for (const id of productIds) {
+    if (!PRODUCT_ID.test(id)) return { ok: false, error: 'invalid product: ' + id };
+    if (seen.has(id)) return { ok: false, error: 'products must be distinct' };
+    seen.add(id);
+  }
+  return { ok: true, value: { date, product_ids: productIds } };
+}
+
 module.exports = {
   isHiddenTag, categoryWords, sharedCount, sharedWords, wordsInCategory, partitionPair,
   validateArchiveChange, normCat,
   lengthsForWords, missingLadderLengths, staircaseCategories, validateStaircaseArchiveChange,
-  validatePackArchiveChange, validateLetterArchiveChange, LETTERS, isValidDate,
+  validatePackArchiveChange, validateLetterArchiveChange, validateMadeHereArchiveChange, LETTERS, isValidDate,
+  MADEHERE_ROUNDS,
   STAIR_MIN_RUNGS, STAIR_LADDER_RUNGS, STAIR_MIN_LEN, STAIR_MAX_LEN,
 };

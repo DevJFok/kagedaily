@@ -5,7 +5,7 @@ const {
   validateArchiveChange, isHiddenTag,
   staircaseCategories, validateStaircaseArchiveChange, lengthsForWords,
   missingLadderLengths, STAIR_LADDER_RUNGS,
-  validatePackArchiveChange, validateLetterArchiveChange,
+  validatePackArchiveChange, validateLetterArchiveChange, validateMadeHereArchiveChange,
 } = require('../lib/archiveAdmin');
 
 const words = [
@@ -145,4 +145,20 @@ test('letter archive change accepts a–z or clear', () => {
   );
   assert.equal(validateLetterArchiveChange({ date: '2026-12-15', letter: 'qq' }).ok, false);
   assert.equal(validateLetterArchiveChange({ date: '2026-12-15', letter: '' }).ok, false);
+});
+
+test('madehere archive change accepts five distinct product ids or clear', () => {
+  const ids = ['iphone', 'lego', 'rolex', 'nutella', 'dyson'];
+  assert.deepEqual(
+    validateMadeHereArchiveChange({ date: '2026-12-15', product_ids: ids }),
+    { ok: true, value: { date: '2026-12-15', product_ids: ids } },
+  );
+  assert.deepEqual(
+    validateMadeHereArchiveChange({ date: '2026-12-15', clear: true }),
+    { ok: true, value: { date: '2026-12-15', clear: true } },
+  );
+  assert.equal(validateMadeHereArchiveChange({ date: '2026-12-15', product_ids: ids.slice(0, 4) }).ok, false);
+  assert.equal(validateMadeHereArchiveChange({ date: '2026-12-15', product_ids: ids.concat(['macbook']) }).ok, false);
+  assert.equal(validateMadeHereArchiveChange({ date: '2026-12-15', product_ids: ['iphone', 'iphone', 'lego', 'rolex', 'dyson'] }).ok, false);
+  assert.equal(validateMadeHereArchiveChange({ date: 'bad', product_ids: ids }).ok, false);
 });

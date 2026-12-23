@@ -25,6 +25,26 @@ assert.notDeepStrictEqual(a, next);
 
 assert.ok(daily.practicePool(data.products).length > daily.dailyPool(data.products).length);
 
+var scheduledIds = ['iphone', 'lego', 'rolex', 'nutella', 'dyson'];
+var schedule = daily.parseSchedule([
+  ['date', 'ids'],
+  ['2026-12-24', scheduledIds.join(',')],
+  ['bad', 'iphone'],
+]);
+assert.deepStrictEqual(schedule['2026-12-24'], scheduledIds);
+assert.strictEqual(schedule.bad, undefined);
+var resolved = daily.resolveDaily(data.products, '2026-12-24', schedule);
+assert.strictEqual(resolved.scheduled, true);
+assert.strictEqual(resolved.missing, false);
+assert.deepStrictEqual(resolved.products.map(function (p) { return p.id; }), scheduledIds);
+var fallback = daily.resolveDaily(data.products, '2026-12-22', schedule);
+assert.strictEqual(fallback.scheduled, false);
+assert.deepStrictEqual(fallback.products.map(function (p) { return p.id; }), a);
+var broken = daily.resolveDaily(data.products, '2026-12-24', { '2026-12-24': ['iphone', 'missing'] });
+assert.strictEqual(broken.missing, true);
+assert.deepStrictEqual(broken.products.map(function (p) { return p.id; }), daily.pickDaily(data.products, '2026-12-24').map(function (p) { return p.id; }));
+assert.strictEqual(daily.productsFromIds(data.products, ['vw-golf', 'lego', 'rolex', 'nutella', 'dyson']), null);
+
 var streak = daily.nextStreak({ count: 3, lastDate: '2026-12-21' }, '2026-12-22');
 assert.strictEqual(streak.count, 4);
 var reset = daily.nextStreak({ count: 3, lastDate: '2026-12-20' }, '2026-12-22');

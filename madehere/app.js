@@ -21,6 +21,8 @@
 
   var globe = null;
   var catalog = [];
+  var remoteSchedule = Object.create(null);
+  var scheduleReady = null;
   var state = null;
   var roomCode = null;
 
@@ -55,6 +57,7 @@
     if (!state || state.mode !== 'daily' || roomCode) return;
     writeJson(STATE_KEY, {
       date: state.date,
+      productIds: state.productIds || [],
       round: state.round,
       total: state.total,
       results: state.results,
@@ -68,19 +71,22 @@
     var date = opts.date || today();
     var products = opts.products || (mode === 'practice'
       ? dailyApi.pickPractice(catalog, dailyApi.ROUNDS, Date.now())
-      : dailyApi.pickDaily(catalog, date));
+      : dailyApi.resolveDaily(catalog, date, remoteSchedule).products);
+    var productIds = products.map(function (p) { return p.id; });
     var saved = mode === 'daily' && !roomCode ? readJson(STATE_KEY, null) : null;
+    var savedIds = saved && saved.productIds ? saved.productIds.join(',') : '';
     state = {
       mode: mode,
       date: date,
       products: products,
+      productIds: productIds,
       round: 0,
       total: 0,
       results: [],
       done: false,
       pin: null,
     };
-    if (saved && saved.date === date && saved.results && saved.results.length && !saved.done) {
+    if (saved && saved.date === date && savedIds === productIds.join(',') && saved.results && saved.results.length && !saved.done) {
       state.round = saved.round;
       state.total = saved.total;
       state.results = saved.results;
@@ -271,8 +277,12 @@
   }
 
   function bind() {
-    $('playDaily').addEventListener('click', function () { startMode('daily'); });
-    $('playPractice').addEventListener('click', function () { startMode('practice'); });
+    $('playDaily').addEventListener('click', function () {
+      whenReady(function () { startMode('daily'); });
+    });
+    $('playPractice').addEventListener('click', function () {
+      whenReady(function () { startMode('practice'); });
+    });
     $('lockBtn').addEventListener('click', lockIn);
     $('nextBtn').addEventListener('click', nextRound);
     $('clearPin').addEventListener('click', function () {
@@ -284,10 +294,32 @@
       $('clearPin').hidden = true;
     });
     $('shareBtn').addEventListener('click', share);
-    $('practiceAgain').addEventListener('click', function () { startMode('practice'); });
+    $('practiceAgain').addEventListener('click', function () { whenReady(function () { startMode('practice'); }); });
     $('reveal').addEventListener('click', function (e) {
       if (e.target === $('reveal')) show('reveal', false);
     });
+  }
+
+  function loadSchedule() {
+    var day = today();
+    return fetch('/api/archive?game=madehere&day=' + encodeURIComponent(day), { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('schedule ' + r.status);
+        return r.json();
+      })
+      .then(function (j) {
+        remoteSchedule = dailyApi.parseSchedule(j.archiveRows || []);
+        return remoteSchedule;
+      })
+      .catch(function () {
+        remoteSchedule = remoteSchedule || Object.create(null);
+        return remoteSchedule;
+      });
+  }
+
+  function whenReady(fn) {
+    var ready = scheduleReady || Promise.resolve();
+    ready.then(fn).catch(function () { fn(); });
   }
 
   function boot() {
@@ -296,8 +328,10 @@
       onPin: onPin,
     });
     bind();
-    fetch('products.json').then(function (r) { return r.json(); }).then(function (data) {
+    scheduleReady = fetch('products.json').then(function (r) { return r.json(); }).then(function (data) {
       catalog = (data && data.products) || [];
+      return loadSchedule();
+    }).then(function () {
       var date = today();
       var played = readJson(PLAYED_KEY, []);
       var scores = readJson(SCORES_KEY, {});
@@ -314,7 +348,7 @@
   function startRoom(code, puzzle) {
     roomCode = code;
     var date = (puzzle && puzzle.date) || today();
-    var products = productsFromIds(puzzle && puzzle.ids) || dailyApi.pickDaily(catalog, date);
+    var products = productsFromIds(puzzle && puzzle.ids) || dailyApi.resolveDaily(catalog, date, remoteSchedule).products;
     startMode('daily', { room: true, date: date, products: products });
   }
 
@@ -329,7 +363,7 @@
       getPuzzle: function () {
         if (!catalog.length) throw new Error('Today’s MadeHere products are not ready yet.');
         var date = today();
-        return { date: date, ids: dailyApi.pickDaily(catalog, date).map(function (p) { return p.id; }) };
+        return { date: date, ids: dailyApi.resolveDaily(catalog, date, remoteSchedule).products.map(function (p) { return p.id; }) };
       },
       startRound: function (code, puzzle) {
         startRoom(code, puzzle);
