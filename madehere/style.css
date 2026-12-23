@@ -128,6 +128,32 @@ body {
 .fact { margin: 10px 0; line-height: 1.4; }
 .emoji { font-size: 42px; margin: 0; }
 .card .btn { width: 100%; margin-top: 8px; }
+#reveal.overlay-card {
+  background: transparent;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  padding: 0 12px calc(78px + env(safe-area-inset-bottom));
+  overflow: hidden;
+}
+#reveal .card {
+  pointer-events: auto;
+  width: min(380px, 100%);
+  max-height: min(36dvh, 300px);
+  padding: 12px 14px 10px;
+  background: rgba(18, 26, 43, 0.96);
+}
+#reveal .fact {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 6px 0;
+}
+#reveal .distance { font-size: 16px; margin: 4px 0; }
+#reveal .round-score { font-size: 26px; }
+#reveal h2 { margin: 2px 0 4px; font-size: 22px; }
+#reveal .sites { margin-top: 6px; }
 .close {
   float: right;
   border: 0;

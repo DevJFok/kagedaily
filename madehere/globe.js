@@ -127,6 +127,25 @@
     return [x / n * s, y / n * s, z / n * s, Math.cos(h)];
   }
 
+  function quatFromTo(from, to) {
+    var ax = from[0], ay = from[1], az = from[2];
+    var bx = to[0], by = to[1], bz = to[2];
+    var cx = ay * bz - az * by;
+    var cy = az * bx - ax * bz;
+    var cz = ax * by - ay * bx;
+    var d = ax * bx + ay * by + az * bz;
+    if (d > 0.999999) return quatIdentity();
+    if (d < -0.999999) {
+      var ox = Math.abs(ax) < 0.9 ? 1 : 0;
+      var oy = ox ? 0 : 1;
+      var rx = ay * 0 - az * oy;
+      var ry = az * ox - ax * 0;
+      var rz = ax * oy - ay * ox;
+      return quatFromAxisAngle(rx, ry, rz, Math.PI);
+    }
+    return quatNorm([cx, cy, cz, 1 + d]);
+  }
+
   function quatToMat3(q) {
     var x = q[0], y = q[1], z = q[2], w = q[3];
     var xx = x * x, yy = y * y, zz = z * z;
@@ -245,15 +264,16 @@
     var dist = 3.15;
     var minDist = 1.55;
     var maxDist = 4.6;
-    var velX = 0;
-    var velY = 0;
     var dragging = false;
-    var moved = 0;
-    var lastX = 0;
-    var lastY = 0;
+    var rotating = false;
+    var suppressTap = false;
+    var startX = 0;
+    var startY = 0;
+    var grab = null;
     var pointers = {};
     var pinch0 = 0;
     var dist0 = dist;
+    var tapSlop = 16;
     var pin = null;
     var sites = [];
     var lineTo = null;
@@ -315,11 +335,16 @@
         var p = project(lat, lon, mats);
         if (!p) return;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 7 * dpr, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, 8 * dpr, 0, Math.PI * 2);
         ctx.fillStyle = fill;
         ctx.fill();
-        ctx.lineWidth = 2 * dpr;
+        ctx.lineWidth = 2.4 * dpr;
         ctx.strokeStyle = ring;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 13 * dpr, 0, Math.PI * 2);
+        ctx.lineWidth = 1.6 * dpr;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
         ctx.stroke();
         if (label) {
           ctx.font = '600 ' + Math.round(12 * dpr) + 'px Outfit, system-ui, sans-serif';
@@ -411,48 +436,98 @@
       drawOverlay(mats);
     }
 
-    function tick() {
-      raf = 0;
-      if (!dragging && (Math.abs(velX) > 0.0002 || Math.abs(velY) > 0.0002)) {
-        applyRotate(velX, velY);
-        velX *= 0.94;
-        velY *= 0.94;
-        draw();
-        raf = requestAnimationFrame(tick);
-      }
-    }
-
     function applyRotate(dx, dy) {
       var yaw = quatFromAxisAngle(0, 1, 0, dx);
       var pitch = quatFromAxisAngle(1, 0, 0, dy);
       quat = quatNorm(quatMul(pitch, quatMul(yaw, quat)));
     }
 
-    function pointerPos(e) {
-      var r = canvas.getBoundingClientRect();
-      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    function faceLatLon(lat, lon) {
+      var facing = rotateVec(quat, latLonToVec(lat, lon));
+      quat = quatNorm(quatMul(quatFromTo(facing, [0, 0, 1]), quat));
     }
 
-    function pick(clientX, clientY) {
+    function revealBand() {
+      var minY = overlay.height * 0.16;
+      var maxY = overlay.height * 0.36;
+      var reveal = document.getElementById('reveal');
+      var card = reveal && !reveal.hidden ? reveal.querySelector('.card') : null;
+      if (card) {
+        var overlayRect = overlay.getBoundingClientRect();
+        var cardTop = card.getBoundingClientRect().top;
+        var dpr = overlay.height / Math.max(1, overlayRect.height);
+        var clearY = (cardTop - overlayRect.top - 36) * dpr;
+        if (isFinite(clearY)) maxY = Math.min(maxY, Math.max(minY + 8, clearY));
+      }
+      return { minY: minY, maxY: maxY, target: (minY + maxY) / 2 };
+    }
+
+    function viewFromOverlayPixel(px, py) {
+      var rect = canvas.getBoundingClientRect();
+      var clientX = rect.left + (px / Math.max(1, overlay.width)) * rect.width;
+      var clientY = rect.top + (py / Math.max(1, overlay.height)) * rect.height;
+      return viewHit(clientX, clientY, false);
+    }
+
+    function revealFocus(lat, lon) {
+      if (!isFinite(lat) || !isFinite(lon)) {
+        draw();
+        return;
+      }
+      faceLatLon(lat, lon);
+      var band = revealBand();
+      var want = viewFromOverlayPixel(overlay.width / 2, band.target);
+      var current = rotateVec(quat, latLonToVec(lat, lon));
+      if (want) {
+        quat = quatNorm(quatMul(quatFromTo(current, want), quat));
+      }
+      draw();
+    }
+
+    function pointerPos(e) {
+      return { x: e.clientX, y: e.clientY };
+    }
+
+    function rayDir(clientX, clientY) {
       var r = canvas.getBoundingClientRect();
       var x = ((clientX - r.left) / r.width) * 2 - 1;
       var y = 1 - ((clientY - r.top) / r.height) * 2;
       var aspect = r.width / Math.max(1, r.height);
       var f = Math.tan(38 * Math.PI / 360);
       var dirCam = [x * f * aspect, y * f, -1];
-      var n = Math.hypot(dirCam[0], dirCam[1], dirCam[2]);
-      dirCam = [dirCam[0] / n, dirCam[1] / n, dirCam[2] / n];
+      var n = Math.hypot(dirCam[0], dirCam[1], dirCam[2]) || 1;
+      return [dirCam[0] / n, dirCam[1] / n, dirCam[2] / n];
+    }
+
+    function viewHit(clientX, clientY, clampMiss) {
+      var dirCam = rayDir(clientX, clientY);
       var origin = [0, 0, dist];
-      // Ray-sphere: camera looks toward -Z, globe at origin.
-      var oc = origin;
-      var b = oc[0] * dirCam[0] + oc[1] * dirCam[1] + oc[2] * dirCam[2];
-      var c = oc[0] * oc[0] + oc[1] * oc[1] + oc[2] * oc[2] - 1;
+      var b = origin[0] * dirCam[0] + origin[1] * dirCam[1] + origin[2] * dirCam[2];
+      var c = origin[0] * origin[0] + origin[1] * origin[1] + origin[2] * origin[2] - 1;
       var disc = b * b - c;
-      if (disc < 0) return null;
-      var t = -b - Math.sqrt(disc);
-      if (t < 0) t = -b + Math.sqrt(disc);
-      if (t < 0) return null;
-      var hit = [origin[0] + dirCam[0] * t, origin[1] + dirCam[1] * t, origin[2] + dirCam[2] * t];
+      var hit;
+      if (disc >= 0) {
+        var t = -b - Math.sqrt(disc);
+        if (t < 0) t = -b + Math.sqrt(disc);
+        if (t < 0) return null;
+        hit = [origin[0] + dirCam[0] * t, origin[1] + dirCam[1] * t, origin[2] + dirCam[2] * t];
+      } else if (clampMiss) {
+        var px = origin[0] + dirCam[0] * (-b);
+        var py = origin[1] + dirCam[1] * (-b);
+        var pz = origin[2] + dirCam[2] * (-b);
+        var pn = Math.hypot(px, py, pz) || 1;
+        hit = [px / pn, py / pn, pz / pn];
+        if (hit[2] < 0.05) hit[2] = 0.05;
+      } else {
+        return null;
+      }
+      var hn = Math.hypot(hit[0], hit[1], hit[2]) || 1;
+      return [hit[0] / hn, hit[1] / hn, hit[2] / hn];
+    }
+
+    function pick(clientX, clientY) {
+      var hit = viewHit(clientX, clientY, false);
+      if (!hit) return null;
       var local = rotateVec(invertQuat(quat), hit);
       return vecToLatLon(local);
     }
@@ -470,13 +545,16 @@
       pointers[e.pointerId] = pointerPos(e);
       if (Object.keys(pointers).length === 1) {
         dragging = true;
-        moved = 0;
-        lastX = e.clientX;
-        lastY = e.clientY;
-        velX = 0;
-        velY = 0;
+        rotating = false;
+        suppressTap = false;
+        startX = e.clientX;
+        startY = e.clientY;
+        grab = viewHit(e.clientX, e.clientY, true);
       } else if (Object.keys(pointers).length === 2) {
         dragging = false;
+        rotating = false;
+        suppressTap = true;
+        grab = null;
         pinch0 = pinchDistance();
         dist0 = dist;
       }
@@ -494,36 +572,47 @@
         return;
       }
       if (!dragging) return;
-      var dx = e.clientX - lastX;
-      var dy = e.clientY - lastY;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      moved += Math.abs(dx) + Math.abs(dy);
-      var sens = 0.0052 * (dist / 3.15);
-      // Pointer deltas are screen-space (right/down positive). Negate so the
-      // surface under the pointer follows the drag: right moves right, up moves up.
-      velX = -dx * sens;
-      velY = -dy * sens;
-      applyRotate(velX, velY);
-      draw();
+      var travel = Math.hypot(e.clientX - startX, e.clientY - startY);
+      if (!rotating && travel < tapSlop) return;
+      rotating = true;
+      var next = viewHit(e.clientX, e.clientY, true);
+      if (grab && next) {
+        quat = quatNorm(quatMul(quatFromTo(grab, next), quat));
+        grab = next;
+        draw();
+      }
     });
 
     function endPointer(e) {
       var was = pointers[e.pointerId];
       delete pointers[e.pointerId];
       if (Object.keys(pointers).length < 2) pinch0 = 0;
+      if (Object.keys(pointers).length === 1) {
+        var remainId = Object.keys(pointers)[0];
+        var remain = pointers[remainId];
+        dragging = true;
+        rotating = false;
+        suppressTap = true;
+        startX = remain.x;
+        startY = remain.y;
+        grab = viewHit(remain.x, remain.y, true);
+        return;
+      }
       if (Object.keys(pointers).length === 0) {
+        var travel = was ? Math.hypot(e.clientX - startX, e.clientY - startY) : tapSlop + 1;
+        var canPin = was && !suppressTap && !rotating && travel <= tapSlop && !locked;
         dragging = false;
-        if (was && moved < 8 && !locked) {
+        rotating = false;
+        grab = null;
+        if (canPin) {
           var hit = pick(e.clientX, e.clientY);
           if (hit) {
             pin = hit;
             draw();
             onPin(hit);
           }
-        } else if (!raf) {
-          raf = requestAnimationFrame(tick);
         }
+        suppressTap = false;
       }
     }
     canvas.addEventListener('pointerup', endPointer);
@@ -553,7 +642,12 @@
         sites = revealSites || [];
         lineTo = nearest || null;
         locked = true;
-        draw();
+        var focus = nearest || (sites.length ? sites[0] : null);
+        if (focus) revealFocus(focus.lat, focus.lon);
+        else draw();
+      },
+      revealFocus: function (site) {
+        if (site) revealFocus(site.lat, site.lon);
       },
       setLocked: function (v) { locked = !!v; },
       resize: resize,
