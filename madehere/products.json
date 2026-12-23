@@ -76,7 +76,7 @@
       "emoji": "🚘",
       "fact": "Honda assembles Civics in Japan, Indiana, Ontario, and other regional plants.",
       "locations": [
-        { "lat": 34.97, "lon": 138.39, "city": "Yorii", "country": "Japan", "continent": "Asia" },
+        { "lat": 36.0915, "lon": 139.2310, "city": "Yorii", "country": "Japan", "continent": "Asia" },
         { "lat": 39.18, "lon": -85.92, "city": "Greensburg", "country": "United States", "continent": "North America" },
         { "lat": 44.16, "lon": -79.93, "city": "Alliston", "country": "Canada", "continent": "North America" }
       ]
