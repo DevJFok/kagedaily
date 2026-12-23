@@ -289,7 +289,7 @@ function htmlStaging(s) {
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
-for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html', 'CNAME']) {
+for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html', 'contact.html', 'CNAME']) {
   if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
 }
 copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
@@ -305,7 +305,7 @@ fs.mkdirSync(path.join(OUT, 'admin'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'staging-admin', 'index.html'), path.join(OUT, 'admin', 'index.html'));
 fs.rmSync(path.join(OUT, 'CNAME'), { force: true }); // staging is not a custom domain build
 
-for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html', 'archive/index.html', 'entendre/index.html', 'staircase/index.html', 'gallery/index.html', 'which-first/index.html', 'word-chain/index.html', 'madehere/index.html']) edit(f, htmlStaging);
+for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html', 'contact.html', 'archive/index.html', 'entendre/index.html', 'staircase/index.html', 'gallery/index.html', 'which-first/index.html', 'word-chain/index.html', 'madehere/index.html']) edit(f, htmlStaging);
 edit('index.html', archiveEntendreOnStagingHome);
 edit('leaderboard.html', (s) => mustReplace(s,
   '<a href="leaderboard.html" aria-current="page">Leaderboard</a>',

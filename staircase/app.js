@@ -3,6 +3,7 @@
   'use strict';
 
   var PLAYED_KEY = 'staircase_played';
+  var FINISHED_KEY = 'staircase_finished';
   var SCORES_KEY = 'staircase_scores';
   var FILLS_KEY = 'staircase_fills';
   var DURATION_MS = 60000;
@@ -256,6 +257,17 @@
     setJson(SCORES_KEY, scores);
   }
 
+  function markFinished() {
+    if (!state.daily) return;
+    var done = getJson(FINISHED_KEY, {});
+    done[state.daily.date] = true;
+    setJson(FINISHED_KEY, done);
+  }
+
+  function isFinishedToday(date) {
+    return !!getJson(FINISHED_KEY, {})[date];
+  }
+
   function clearPlayedToday() {
     if (!state.daily) return;
     var date = state.daily.date;
@@ -263,6 +275,9 @@
     var fills = getJson(FILLS_KEY, {});
     delete fills[date];
     setJson(FILLS_KEY, fills);
+    var done = getJson(FINISHED_KEY, {});
+    delete done[date];
+    setJson(FINISHED_KEY, done);
   }
 
   function tryWord(raw) {
@@ -391,6 +406,7 @@
   function finish() {
     if (state.finished || !state.daily) return;
     state.finished = true;
+    markFinished();
     lockPlay();
     $('endTitle').textContent = endedByTimer ? "Time's up!" : 'Staircase complete';
     var total = scoreNow();
@@ -506,7 +522,13 @@
     } else {
       say(roomCode ? 'Private room — same category for everyone.' : '');
     }
-    startTimer(opts.deadline || null);
+    if (!roomCode && isFinishedToday(daily.date)) {
+      state.finished = true;
+      lockPlay();
+      say('Today’s round is finished. Tap Results to see your score.');
+    } else {
+      startTimer(opts.deadline || null);
+    }
     syncViewport();
     updateLenCounter();
     $('input').focus();

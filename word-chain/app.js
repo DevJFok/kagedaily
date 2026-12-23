@@ -5,6 +5,7 @@
   'use strict';
 
   var PLAYED_KEY = 'word_chain_played';
+  var FINISHED_KEY = 'word_chain_finished';
   var SCORES_KEY = 'word_chain_scores';
   var CHAIN_KEY = 'word_chain_chain';
   var DURATION_MS = 60000;
@@ -200,6 +201,17 @@
     setJson(SCORES_KEY, scores);
   }
 
+  function markFinished() {
+    if (!state.daily) return;
+    var done = getJson(FINISHED_KEY, {});
+    done[state.daily.date] = true;
+    setJson(FINISHED_KEY, done);
+  }
+
+  function isFinishedToday(date) {
+    return !!getJson(FINISHED_KEY, {})[date];
+  }
+
   function clearPlayedToday() {
     if (!state.daily) return;
     var date = state.daily.date;
@@ -207,6 +219,9 @@
     var chains = getJson(CHAIN_KEY, {});
     delete chains[date];
     setJson(CHAIN_KEY, chains);
+    var done = getJson(FINISHED_KEY, {});
+    delete done[date];
+    setJson(FINISHED_KEY, done);
   }
 
   function dictionarySet() {
@@ -290,6 +305,7 @@
   function finish() {
     if (state.finished || !state.daily) return;
     state.finished = true;
+    markFinished();
     lockPlay();
     var s = statsNow();
     $('endTitle').textContent = endedByTimer ? "Time's up!" : 'Chain complete';
@@ -419,6 +435,17 @@
     updateLiveStats();
     updateRequired();
     renderChain();
+
+    // A finished round stays finished after a reload: show its results, no new timer.
+    if (!roomCode && isFinishedToday(daily.date)) {
+      state.started = true;
+      state.finished = true;
+      $('startGate').hidden = true;
+      $('playArea').hidden = false;
+      lockPlay();
+      say('Today’s chain is finished. Tap Results to see your score.');
+      return;
+    }
 
     // Gate: timer starts when the player hits Play (or resumes an in-progress chain).
     if (state.chain.length) {
