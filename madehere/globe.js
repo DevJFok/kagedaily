@@ -201,24 +201,27 @@
     var pos = [];
     var uv = [];
     var idx = [];
+    // Equirectangular earth-day.jpg: u=0 is lon -180, u=0.5 is lon 0.
+    // After UNPACK_FLIP_Y, v=1 is the north pole. Use the same latLonToVec as
+    // markers and picking so a site lands on its texture pixel.
     for (var lat = 0; lat <= latBands; lat++) {
-      var theta = lat * Math.PI / latBands;
-      var sinT = Math.sin(theta);
-      var cosT = Math.cos(theta);
+      var v = 1 - lat / latBands;
+      var latDeg = 90 - (lat / latBands) * 180;
       for (var lon = 0; lon <= lonBands; lon++) {
-        var phi = lon * 2 * Math.PI / lonBands;
-        var x = Math.cos(phi) * sinT;
-        var y = cosT;
-        var z = Math.sin(phi) * sinT;
-        pos.push(x, y, z);
-        uv.push(lon / lonBands, 1 - lat / latBands);
+        var u = lon / lonBands;
+        var lonDeg = -180 + u * 360;
+        var p = latLonToVec(latDeg, lonDeg);
+        pos.push(p[0], p[1], p[2]);
+        uv.push(u, v);
       }
     }
     for (var i = 0; i < latBands; i++) {
       for (var j = 0; j < lonBands; j++) {
         var a = i * (lonBands + 1) + j;
         var b = a + lonBands + 1;
-        idx.push(a, b, a + 1, b, b + 1, a + 1);
+        // Longitude now increases the opposite way from the old phi sweep, so
+        // reverse the winding to keep the outside faces front-facing.
+        idx.push(a, a + 1, b, b, a + 1, b + 1);
       }
     }
     return { pos: pos, uv: uv, idx: idx };
@@ -253,7 +256,10 @@
     var img = new Image();
     img.onload = function () {
       gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0);
+      // Image rows start at the north pole; WebGL v=0 is the first uploaded row
+      // unless the upload is flipped. Markers treat +Y as north, so flip Y and
+      // keep v=1 on the north pole.
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 1);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
       draw();
     };
