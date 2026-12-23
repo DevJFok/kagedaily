@@ -12,6 +12,7 @@
   h2 { font-size: 18px; margin: 32px 0 8px; }
   .banner { background: #b00020; color: #fff; padding: 6px 10px; border-radius: 4px; margin-bottom: 16px; }
   table { border-collapse: collapse; width: 100%; background: #fff; }
+  .schedule-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; vertical-align: top; }
   input, select { width: 100%; box-sizing: border-box; padding: 4px; }
   button { margin-right: 6px; padding: 6px 12px; }
@@ -266,10 +267,12 @@
     <p class="note">One category per day. Changes reach the game within 5 minutes. A day left empty uses the automatic pick.
       Only categories with a valid answer for every rung length 3–12 are listed (incomplete ladders cannot be saved). "Rungs" should be 10.</p>
     <div class="msg" id="staircaseArchiveMsg"></div>
+    <div class="schedule-scroll">
     <table>
       <thead><tr><th>Date</th><th>Category</th><th>Rungs</th><th></th></tr></thead>
       <tbody id="staircaseArchiveRows"></tbody>
     </table>
+    </div>
     <details>
       <summary>Past days</summary>
       <table>
@@ -1196,7 +1199,7 @@
         var tdCat = document.createElement('td'); tdCat.appendChild(cat); tr.appendChild(tdCat);
         var rungs = cell(day ? String(day.lengths) : 'empty');
         if (!day) rungs.className = 'empty';
-        else if (day.lengths < 3) rungs.className = 'low';
+        else if (day.lengths < 10) rungs.className = 'low';
         tr.appendChild(rungs);
         var actions = document.createElement('td');
         var save = document.createElement('button'); save.type = 'button'; save.textContent = 'Save';
@@ -1228,14 +1231,14 @@
       var empty = dates.filter(function (d) { return !byDate[d]; }).length;
       sayArchive('staircaseArchiveMsg', empty ? empty + ' of the next ' + DAYS_AHEAD + ' days are empty.' : 'The next ' + DAYS_AHEAD + ' days are all set.');
     }).catch(function (e) {
-      $('staircaseArchive').hidden = e.message === 'admin only';
+      $('staircaseArchive').hidden = true;
       sayArchive('staircaseArchiveMsg', 'Could not load the schedule: ' + e.message);
     });
   }
 
   function setStaircaseDay(body) {
     sayArchive('staircaseArchiveMsg', 'Saving ' + body.date + '…');
-    api('/api/admin/archive-set', { method: 'POST', body: JSON.stringify(body) })
+    api('/api/admin/archive-set?game=staircase', { method: 'POST', body: JSON.stringify(body) })
       .then(function (j) {
         sayArchive('staircaseArchiveMsg', j.cleared
           ? 'Cleared ' + j.cleared + '.'
