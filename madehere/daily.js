@@ -54,6 +54,56 @@
     return idx.slice(0, n).map(function (i) { return pool[i]; });
   }
 
+  function dailyIds(products) {
+    var ids = {};
+    dailyPool(products).forEach(function (p) { if (p && p.id) ids[p.id] = p; });
+    return ids;
+  }
+
+  // Rows from /api/archive?game=madehere → { 'YYYY-MM-DD': ['id', ...], ... }.
+  // A day's puzzle is five product ids. MadeHere has no categories or packs.
+  function parseSchedule(archiveRows) {
+    var out = Object.create(null);
+    if (!archiveRows || !archiveRows.length) return out;
+    var start = 0;
+    var header = archiveRows[0];
+    if (header && String(header[0]).toLowerCase() === 'date') start = 1;
+    for (var i = start; i < archiveRows.length; i++) {
+      var row = archiveRows[i];
+      if (!row || row.length < 2) continue;
+      var d = String(row[0] || '').trim();
+      var ids = String(row[1] || '').split(',').map(function (id) { return id.trim(); }).filter(Boolean);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(d) && ids.length) out[d] = ids;
+    }
+    return out;
+  }
+
+  function productsFromIds(products, ids) {
+    if (!ids || ids.length !== ROUNDS) return null;
+    var byId = dailyIds(products);
+    var seen = {};
+    var out = [];
+    for (var i = 0; i < ids.length; i++) {
+      var id = ids[i];
+      if (!byId[id] || seen[id]) return null;
+      seen[id] = true;
+      out.push(byId[id]);
+    }
+    return out;
+  }
+
+  // Admin schedule wins when it names five known daily products. Otherwise the date hash pick.
+  function resolveDaily(products, dateStr, remoteSchedule) {
+    var date = dateStr || gameDate();
+    var scheduled = remoteSchedule && remoteSchedule[date] ? remoteSchedule[date] : null;
+    if (scheduled) {
+      var picked = productsFromIds(products, scheduled);
+      if (picked) return { products: picked, date: date, scheduled: true, missing: false };
+      return { products: pickDaily(products, date), date: date, scheduled: true, missing: true };
+    }
+    return { products: pickDaily(products, date), date: date, scheduled: false, missing: false };
+  }
+
   function pickPractice(products, count, seed) {
     var pool = practicePool(products);
     var n = Math.min(count || ROUNDS, pool.length);
@@ -90,6 +140,9 @@
     dailyPool: dailyPool,
     practicePool: practicePool,
     pickDaily: pickDaily,
+    parseSchedule: parseSchedule,
+    productsFromIds: productsFromIds,
+    resolveDaily: resolveDaily,
     pickPractice: pickPractice,
     shiftDate: shiftDate,
     nextStreak: nextStreak,
