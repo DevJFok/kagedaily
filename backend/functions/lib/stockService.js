@@ -1,4 +1,4 @@
-// The stock guessing game (name to be decided). Five rounds a day, the same for everyone: the player sees one
+// The stock guessing game (Call the Close). Five rounds a day, the same for everyone: the player sees one
 // old closing price and guesses the latest one. The server keeps the answer and the price path until the guess
 // is locked in. Staging only for now. No Firebase imports, so the rules can be tested on their own.
 const { projectId, STAGING_PROJECT } = require('./instanceLimits');

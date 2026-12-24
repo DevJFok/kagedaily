@@ -1,6 +1,6 @@
-// Adds the stock game (name to be decided) to the staging homepage and leaderboard. Runs after staging-orderup.js.
+// Adds Call the Close (the stock game) to the staging homepage and leaderboard. Runs after staging-orderup.js.
 // The production build never calls this.
-const NAME = 'Name TBD';
+const NAME = 'Call the Close';
 
 module.exports = function addStock({ edit, mustReplace }) {
   edit('index.html', (s) => {

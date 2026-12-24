@@ -1,4 +1,4 @@
-/* Stock game (name to be decided): guess where each stock closed. The server keeps the answer until the guess is locked. */
+/* Stock game (Call the Close): guess where each stock closed. The server keeps the answer until the guess is locked. */
 (function (root) {
   'use strict';
   var API = '/api/stock';
@@ -360,7 +360,7 @@
   // No company names in the share, so it spoils nothing.
   function shareText() {
     var lines = state.rounds.map(function (r, i) { return (i + 1) + ' ' + mark(r.error_pct) + ' off ' + r.error_pct.toFixed(1) + '%'; });
-    var head = 'Name TBD · ' + day(state.date) + ' · ' + state.day_score + '/' + state.max_score;
+    var head = 'Call the Close · ' + day(state.date) + ' · ' + state.day_score + '/' + state.max_score;
     return [head].concat(lines, root.location.origin + '/stock/').join('\n');
   }
 
