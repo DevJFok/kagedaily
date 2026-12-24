@@ -162,10 +162,11 @@ const prodFirebase = { ...webConfig, databaseURL: webConfig.databaseURL || DEFAU
 const firebaseChanged = edit('entendre/firebase-config.js', (s) =>
   s.replace(/window\.ENTENDRE_FIREBASE = \{[\s\S]*?\};/, 'window.ENTENDRE_FIREBASE = ' + JSON.stringify(prodFirebase) + ';'));
 const remoteChanged = edit('entendre/remote.js', (s) =>
-  s.replace("wordsApi: ''", "wordsApi: '/api/words'").replace("archiveApi: ''", "archiveApi: '/api/archive'"));
+  s.replace("wordsApi: ''", "wordsApi: '/api/words'").replace("wordsPointer: ''", "wordsPointer: '/dict/words.meta.json'").replace("archiveApi: ''", "archiveApi: '/api/archive'"));
 {
   const built = fs.readFileSync(path.join(OUT, 'entendre', 'remote.js'), 'utf8');
-  if (!built.includes("wordsApi: '/api/words'") || !built.includes("archiveApi: '/api/archive'")) {
+  if (!built.includes("wordsApi: '/api/words'") || !built.includes("archiveApi: '/api/archive'")
+    || !built.includes("wordsPointer: '/dict/words.meta.json'")) {
     throw new Error('production build did not set the word and archive APIs');
   }
 }

@@ -4,6 +4,18 @@
 
 const DEFAULT_STAGING_WORDS_URL = 'https://staging.kagedaily.com/dict/words.json';
 
+const PROD_WORDS_URL = 'https://kagedaily.com/dict/words.json';
+const SNAPSHOT_URLS = {
+  'swift-implement-516522-s8': DEFAULT_STAGING_WORDS_URL,
+  kagedaily: PROD_WORDS_URL,
+};
+
+// The published snapshot for a project, or '' when it has none (tests, emulators).
+function wordsSnapshotUrl(project, env = process.env) {
+  if (project === 'swift-implement-516522-s8') return stagingWordsUrl(env);
+  return SNAPSHOT_URLS[project] || '';
+}
+
 function headerIndex(header, name) {
   return header.findIndex((cell) => String(cell || '').trim().toLowerCase() === name);
 }
@@ -49,5 +61,7 @@ module.exports = {
   DEFAULT_STAGING_WORDS_URL,
   wordDocsFromSnapshot,
   stagingWordsUrl,
+  wordsSnapshotUrl,
+  PROD_WORDS_URL,
   loadWordDocsFromSnapshot,
 };

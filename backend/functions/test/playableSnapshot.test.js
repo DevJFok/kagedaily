@@ -46,3 +46,10 @@ test('staging words url can be overridden', () => {
   assert.equal(stagingWordsUrl({}), 'https://staging.kagedaily.com/dict/words.json');
   assert.equal(stagingWordsUrl({ STAGING_WORDS_URL: 'https://example.test/words.json' }), 'https://example.test/words.json');
 });
+
+test('each project reads its own published word snapshot', () => {
+  const { wordsSnapshotUrl } = require('../lib/playableSnapshot');
+  assert.strictEqual(wordsSnapshotUrl('kagedaily', {}), 'https://kagedaily.com/dict/words.json');
+  assert.strictEqual(wordsSnapshotUrl('swift-implement-516522-s8', {}), 'https://staging.kagedaily.com/dict/words.json');
+  assert.strictEqual(wordsSnapshotUrl('demo-test', {}), '');
+});

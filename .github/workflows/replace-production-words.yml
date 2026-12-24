@@ -1,21 +1,17 @@
-# Replaces production's word and ban collections with the staging copy. Manual only.
-# Step 1 always writes a backup of production first (uploaded as a workflow artifact, kept 90 days).
-# dry_run=true (the default) only prints the plan. Set dry_run=false to write.
+# Step 2 of the production word replace. Trigger: seed/run-replace-words.txt on production, containing
+#   preview <export run id>   plan and back up only
+#   apply <export run id>     back up, then replace
 name: Replace production words
 
 on:
-  workflow_dispatch:
-    inputs:
-      dry_run:
-        description: 'true = plan only, false = replace production'
-        required: true
-        default: 'true'
-        type: choice
-        options: ['true', 'false']
+  push:
+    branches: [production]
+    paths: [seed/run-replace-words.txt]
 
 permissions:
   contents: read
   id-token: write
+  actions: read
 
 concurrency:
   group: replace-production-words
@@ -28,45 +24,58 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Read the request
+        id: trigger
+        run: |
+          read -r mode run_id < seed/run-replace-words.txt || true
+          case "$mode" in
+            preview|apply) [[ "$run_id" =~ ^[0-9]+$ ]] || { echo "missing export run id"; exit 1; }
+              { echo "run=yes"; echo "mode=$mode"; echo "run_id=$run_id"; } >> "$GITHUB_OUTPUT" ;;
+            idle) echo "Trigger file is idle." ;;
+            *) echo "unknown request: $mode"; exit 1 ;;
+          esac
+
       - uses: actions/setup-node@v4
+        if: steps.trigger.outputs.run == 'yes'
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: backend/functions/package-lock.json
 
       - name: Install function deps
+        if: steps.trigger.outputs.run == 'yes'
         working-directory: backend/functions
         run: npm ci
 
-      - name: Authenticate to staging (read only)
-        uses: google-github-actions/auth@v2
-        id: staging
+      - uses: actions/download-artifact@v4
+        if: steps.trigger.outputs.run == 'yes'
         with:
-          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
-          service_account: ${{ vars.GCP_DEPLOY_SA }}
-          create_credentials_file: true
+          name: staging-words-export
+          path: ${{ runner.temp }}/export
+          run-id: ${{ steps.trigger.outputs.run_id }}
+          github-token: ${{ github.token }}
 
       - name: Authenticate to production
+        if: steps.trigger.outputs.run == 'yes'
         uses: google-github-actions/auth@v2
-        id: prod
         with:
           workload_identity_provider: ${{ vars.GCP_PROD_WIF_PROVIDER }}
           service_account: ${{ vars.GCP_PROD_DEPLOY_SA }}
-          create_credentials_file: true
 
-      - name: Plan (and back up production)
+      - name: Back up, then preview or apply
+        if: steps.trigger.outputs.run == 'yes'
         working-directory: backend/functions
         env:
-          DRY_RUN: ${{ inputs.dry_run }}
+          MODE: ${{ steps.trigger.outputs.mode }}
         run: |
-          mkdir -p "$RUNNER_TEMP/replace"
-          args=(--source-creds "${{ steps.staging.outputs.credentials_file_path }}" --target-creds "${{ steps.prod.outputs.credentials_file_path }}" --backup "$RUNNER_TEMP/replace/production-backup.json")
-          if [ "$DRY_RUN" = "false" ]; then args+=(--apply); fi
-          node scripts/replace-words.js "${args[@]}" | tee "$RUNNER_TEMP/replace/plan.txt"
+          args=(--source "$RUNNER_TEMP/export/staging-words.json" --backup "$RUNNER_TEMP/production-backup.json")
+          if [ "$MODE" = "apply" ]; then args+=(--apply); fi
+          node scripts/replace-words.js "${args[@]}"
 
       - name: Keep the backup
+        if: always() && steps.trigger.outputs.run == 'yes'
         uses: actions/upload-artifact@v4
         with:
           name: production-words-backup
-          path: ${{ runner.temp }}/replace/production-backup.json
+          path: ${{ runner.temp }}/production-backup.json
           retention-days: 90
