@@ -18,6 +18,7 @@ html {
   overscroll-behavior: none;
   position: fixed;
   inset: 0;
+  background-color: #10282e;
 }
 body {
   margin: 0;
@@ -29,7 +30,8 @@ body {
   max-height: var(--vvh, 100dvh);
   background:
     radial-gradient(ellipse 90% 55% at 50% -10%, rgba(212, 160, 90, 0.12), transparent 55%),
-    linear-gradient(180deg, #0d2228 0%, var(--bg) 48%, #0c242a 100%);
+    linear-gradient(180deg, #0d2228 0%, var(--bg) 48%, #0c242a 100%),
+    var(--bg);
   color: var(--ink);
   font-family: Newsreader, "Palatino Linotype", Palatino, Georgia, serif;
   overflow: hidden;

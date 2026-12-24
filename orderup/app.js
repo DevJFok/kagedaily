@@ -79,11 +79,6 @@
   var motion = !(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
   function play(node, frames, opts) { if (motion && node && node.animate) node.animate(frames, opts); }
 
-  // Each block keeps its own candy colour wherever it sits in the stack.
-  function colour(name) {
-    for (var i = 0, h = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
-    return 'c' + (h % 7);
-  }
   function number(display) { return parseFloat(String(display).replace(/[^0-9.]/g, '')); }
 
   // Bar length shows the gaps: the smallest value on screen is short, the largest fills the block.
@@ -200,7 +195,7 @@
     list.innerHTML = '';
     state.stack.forEach(function (b) {
       // The free starting block stays beige: the player did not place it.
-      list.appendChild(blockNode(b, b.given ? 'given' : colour(b.name)));
+      list.appendChild(blockNode(b, b.given ? 'given' : 'placed'));
     });
     if (state.missed) {
       var wrong = blockNode(state.missed, 'wrong');
