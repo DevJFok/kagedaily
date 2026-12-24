@@ -266,6 +266,14 @@
     line('It closed at ', money(r.actual), ' (' + pct(r.change_pct) + ' since ' + day(r.start_date) + ').');
     line('Your guess: ', money(r.guess), ', off by ' + r.error_pct.toFixed(1) + '%.');
     line('', '+' + r.score, ' of ' + r.max + ' points');
+    // A link to MadeHere when it has this company's products.
+    if (r.makes && r.makes.length) {
+      p.appendChild(document.createTextNode(r.name + ' makes the ' + r.makes[0] + '. '));
+      var a = document.createElement('a');
+      a.href = '../madehere/';
+      a.textContent = 'Play MadeHere';
+      p.appendChild(a);
+    }
   }
 
   // Set the guess from a finger position, or slide along the revealed path.

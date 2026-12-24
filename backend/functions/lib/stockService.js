@@ -3,6 +3,7 @@
 // is locked in. Staging only for now. No Firebase imports, so the rules can be tested on their own.
 const { projectId, STAGING_PROJECT } = require('./instanceLimits');
 const { SAMPLE, seeded, sampleSeries } = require('./stockData');
+const { makes } = require('./companies');
 
 // Round by round: points available, the error that scores nothing, the window in trading days,
 // and the chart's starting price range as multiples of the old price.
@@ -94,7 +95,7 @@ function view(day, run) {
         ...out, guess: run.guesses[i], actual, score: scores[i],
         change_pct: ((actual - r.closes[0]) / r.closes[0]) * 100,
         error_pct: (Math.abs(run.guesses[i] - actual) / actual) * 100,
-        dates: r.dates, closes: r.closes,
+        dates: r.dates, closes: r.closes, makes: makes(r.ticker),
       };
     }),
   };

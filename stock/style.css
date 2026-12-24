@@ -58,3 +58,4 @@ body .howto-dialog form button { background: var(--accent); color: #05221d; }
 .sc-label, .sc-text { fill: var(--muted); font-size: 7px; }
 .sc-note { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
 @media (max-height: 600px) { #chart { height: 160px; min-height: 160px; } .kicker { display: none; } .sample, .meta { font-size: 12px; } }
+.outcome a { color: var(--accent); }

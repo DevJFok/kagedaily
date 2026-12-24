@@ -63,3 +63,8 @@ test('nothing about an answer reaches the browser before its guess is locked', (
   assert.equal(v.day_score, s.totalScore(day, run));
   assert.ok(v.day_score >= 900);
 });
+
+test('every shared company points at real MadeHere products', () => {
+  const { companies, makes } = require('../lib/companies');
+  companies.forEach((c) => assert.equal(makes(c.ticker).length, c.products.length, c.ticker));
+});

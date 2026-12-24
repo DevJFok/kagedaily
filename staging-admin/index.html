@@ -123,6 +123,7 @@
     <button id="pickWordChain" type="button">Word Chain</button>
     <button id="pickMadeHere" type="button">MadeHere</button>
     <button id="pickOrderUp" type="button" hidden>OrderUp</button>
+    <button id="pickSchedule" type="button">Schedule</button>
     <button id="pickWords" type="button">Word DB</button>
     <button id="pickArchive" type="button" aria-expanded="false" aria-controls="archivePicker">Archive</button>
   </div>
@@ -437,6 +438,14 @@
   </section>
 </section>
 
+<section id="scheduleAdmin" hidden>
+  <button id="backSchedule" class="back" type="button">← Games</button>
+  <h1>Schedule: next 14 days</h1>
+  <p class="note">What each game will show. “Auto” means the game picks for itself. Tap a game’s name to change it.</p>
+  <div class="msg" id="scheduleMsg"></div>
+  <div style="overflow-x:auto"><table><thead id="scheduleHead"></thead><tbody id="scheduleRows"></tbody></table></div>
+</section>
+
 <section id="orderUpAdmin" hidden>
   <button id="backOrderUp" class="back" type="button">← Games</button>
   <h1>OrderUp — topics and days</h1>
@@ -479,7 +488,7 @@
   var galleryPacks = []; // [{ id, theme, subjects }]
   var whichFirstPacks = []; // [{ id, theme, pairs }]
   var madeHereProducts = []; // daily products [{ id, name }]
-  var ADMIN_VIEWS = ['picker', 'entendre', 'staircase', 'gallery', 'which-first', 'word-chain', 'madehere', 'orderup', 'words'];
+  var ADMIN_VIEWS = ['picker', 'entendre', 'staircase', 'gallery', 'which-first', 'word-chain', 'madehere', 'orderup', 'schedule', 'words'];
 
   function say(text) { $('msg').textContent = text || ''; }
   function sayArchive(id, text) { $(id).textContent = text || ''; }
@@ -502,6 +511,57 @@
     });
   }
 
+  // One table for every game's coming days. It only reads; changes are made on each game's own page.
+  var SCHEDULED = [
+    { label: 'Staircase', open: 'pickStaircase', url: '/api/admin/archive?game=staircase', show: function (d) { return d.category; } },
+    { label: 'Word Chain', open: 'pickWordChain', url: '/api/admin/archive?game=word-chain', show: function (d) { return d.letter.toUpperCase(); } },
+    { label: 'MadeHere', open: 'pickMadeHere', url: '/api/admin/archive?game=madehere', show: function (d) { return d.product_ids.join(', '); } },
+    { label: 'OrderUp', open: 'pickOrderUp', url: '/api/admin/orderup', show: function (d, data) {
+      if (!d.picked && !d.locked) return '';
+      return d.topic_ids.map(function (id) {
+        var t = (data.topics || []).filter(function (x) { return x.id === id; })[0];
+        return t ? t.title : id;
+      }).join(', ');
+    } }
+  ];
+
+  function openSchedule() {
+    showView('schedule');
+    $('scheduleHead').textContent = '';
+    $('scheduleRows').textContent = '';
+    $('scheduleMsg').textContent = 'Loading…';
+    Promise.all(SCHEDULED.map(function (g) {
+      return api(g.url).catch(function (e) { return { error: e.message, days: [] }; });
+    })).then(function (all) {
+      var today = (all.filter(function (a) { return a.today; })[0] || {}).today;
+      var failed = SCHEDULED.filter(function (g, i) { return all[i].error; }).map(function (g) { return g.label; });
+      $('scheduleMsg').textContent = failed.length ? 'Could not load: ' + failed.join(', ') : '';
+      if (!today) return;
+      var head = document.createElement('tr');
+      head.appendChild(cell('Date'));
+      SCHEDULED.forEach(function (g) {
+        var th = document.createElement('th');
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = g.label;
+        b.onclick = function () { $(g.open).click(); };
+        th.appendChild(b);
+        head.appendChild(th);
+      });
+      $('scheduleHead').appendChild(head);
+      for (var n = 0; n < 14; n++) {
+        var date = new Date(Date.parse(today + 'T12:00:00Z') + n * 86400000).toISOString().slice(0, 10);
+        var tr = document.createElement('tr');
+        tr.appendChild(cell(date));
+        SCHEDULED.forEach(function (g, i) {
+          var d = (all[i].days || []).filter(function (x) { return x.date === date; })[0];
+          tr.appendChild(cell(all[i].error ? '?' : (d && g.show(d, all[i])) || 'Auto'));
+        });
+        $('scheduleRows').appendChild(tr);
+      }
+    });
+  }
+
   function cell(text) { var td = document.createElement('td'); td.textContent = text; return td; }
   function input(value) { var i = document.createElement('input'); i.value = value || ''; return i; }
 
@@ -515,6 +575,7 @@
     $('wordChainAdmin').hidden = next !== 'word-chain';
     $('madeHereAdmin').hidden = next !== 'madehere';
     $('orderUpAdmin').hidden = next !== 'orderup';
+    $('scheduleAdmin').hidden = next !== 'schedule';
     $('wordsAdmin').hidden = next !== 'words';
   }
 
@@ -1806,6 +1867,8 @@
     $('pickArchive').setAttribute('aria-expanded', open ? 'true' : 'false');
   };
   $('pickOrderUp').onclick = openOrderUp;
+  $('pickSchedule').onclick = openSchedule;
+  $('backSchedule').onclick = backToPicker;
   $('backOrderUp').onclick = backToPicker;
   $('ouNew').onclick = function () { fillTopic(null); };
   $('ouSave').onclick = saveTopic;
