@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const {
   GAMES, gamesFor, publicHandle, randomHandle, buildEntry, formatEntries, formatBoard, overallScore, dayMax,
   dayMaxes, normalizeLimit, normalizeView, leaderboardEntryPath, otherGameScorePath, profilePath,
-  gameScorePath,
+  gameScorePath, rankAll,
 } = require('../lib/leaderboardService');
 const { submitScore } = require('../lib/scoreService');
 const { createMemoryStore } = require('../lib/memoryStore');
@@ -97,7 +97,7 @@ test('per-game views rank that game only', () => {
   const docs = [
     { name: 'AlphaOne', 'word-chain': 100, staircase: 90, madehere: 50 },
     { name: 'BetaTwo', 'word-chain': 200, staircase: 10, madehere: null },
-    { name: 'ChiThree', 'word-chain': null, staircase: 50, madehere: 800 },
+    { name: 'ChiThree', 'word-chain': null, staircase: 50, madehere: 180 },
   ];
   const ent = formatEntries(docs, 10, 'word-chain');
   assert.equal(ent.length, 2);
@@ -108,7 +108,7 @@ test('per-game views rank that game only', () => {
   assert.equal(str[0].score, 90);
   const gal = formatEntries(docs, 10, 'madehere');
   assert.equal(gal[0].name, 'ChiThree');
-  assert.equal(gal[0].score, 800);
+  assert.equal(gal[0].score, 180);
 });
 
 test('normalizeLimit and normalizeView', () => {
@@ -210,4 +210,9 @@ test('formatBoard me is null when uid has no row for that view', () => {
 
 test('dayMax still works for a single field', () => {
   assert.equal(dayMax([{ entendre: 3 }, { entendre: 9 }], 'entendre'), 9);
+});
+
+test('MadeHere rows saved on the old scale are ranked on the 200-point scale', () => {
+  const rows = rankAll([{ name: 'Old', madehere: 13100 }, { name: 'New', madehere: 150 }], 'madehere');
+  assert.deepEqual(rows.map((r) => [r.name, r.score]), [['New', 150], ['Old', 100]]);
 });

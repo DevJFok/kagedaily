@@ -81,7 +81,6 @@ fs.rmSync(path.join(OUT, 'CNAME'), { force: true }); // staging is not a custom 
 
 for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html', 'contact.html', 'archive/index.html', 'entendre/index.html', 'staircase/index.html', 'gallery/index.html', 'which-first/index.html', 'word-chain/index.html', 'madehere/index.html']) edit(f, htmlStaging);
 const layout = require('./site-layout')({ OUT, edit, copyDir });
-edit('index.html', layout.currentGamesHome);
 layout.addArchiveMenuLinks();
 const madeHereBoardAdded = layout.addMadeHereBoard();
 
@@ -132,7 +131,6 @@ const madeHereAppCheckAdded = edit('madehere/index.html', (s) => {
   return s.replace(queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag)
     .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
 });
-const madeHereHomeAdded = layout.addMadeHereHome();
 // App Check, homepage + leaderboard: the library and appcheck.js load after account.js, so /api/my-scores and /api/profile carry the token.
 function addHomeAppCheck(file) {
   return edit(file, (s) => {
@@ -195,4 +193,4 @@ if (leftovers.length) throw new Error('Production identifier left in: ' + leftov
 console.log(JSON.stringify({ built: OUT, reviewEndpointSet: reviewChanged, firebaseConfigRemoved: firebaseChanged,
   sheetsRepointed: remoteChanged, roomDatabase: STAGING_DB_URL, prodLinksRepointed: linksRepointed, appCheckAdded,
   homeAppCheckAdded, leaderboardAppCheckAdded, archiveAppCheckAdded, staircaseAppCheckAdded, galleryAppCheckAdded, whichFirstAppCheckAdded,
-  wordChainAppCheckAdded, madeHereAppCheckAdded, madeHereHomeAdded, madeHereBoardAdded }));
+  wordChainAppCheckAdded, madeHereAppCheckAdded, madeHereBoardAdded }));

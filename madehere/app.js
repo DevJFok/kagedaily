@@ -74,6 +74,11 @@
       : dailyApi.resolveDaily(catalog, date, remoteSchedule).products);
     var productIds = products.map(function (p) { return p.id; });
     var saved = mode === 'daily' && !roomCode ? readJson(STATE_KEY, null) : null;
+    // A round saved on the old scale is converted once, so totals never mix scales.
+    if (saved && saved.total > scoring.MAX_GAME) {
+      saved.total = scoring.toCurrentScale(saved.total);
+      (saved.results || []).forEach(function (r) { r.score = Math.round(r.score * scoring.MAX_ROUND / 5240); });
+    }
     var savedIds = saved && saved.productIds ? saved.productIds.join(',') : '';
     state = {
       mode: mode,
@@ -179,7 +184,7 @@
   function finish() {
     state.done = true;
     globe.setLocked(true);
-    var high = Math.max(readJson(HIGH_KEY, 0) || 0, state.total);
+    var high = Math.max(scoring.toCurrentScale(readJson(HIGH_KEY, 0) || 0), state.total);
     writeJson(HIGH_KEY, high);
     var streak = readJson(STREAK_KEY, { count: 0, lastDate: '' });
     if (state.mode === 'daily' && !roomCode) {
@@ -200,7 +205,7 @@
     $('endStreak').textContent = 'Streak ' + (streak.count || 0);
     $('endHigh').textContent = 'High score ' + high;
     if (state.mode === 'daily' && !roomCode) {
-      root.ScoreCurve.show({ game: 'madehere', date: state.date, a: 'madehere', b: 'daily', score: state.total });
+      root.ScoreCurve.show({ game: 'madehere', date: state.date, a: 'madehere', b: 'daily200', score: state.total });
     } else {
       root.ScoreCurve.hide();
     }
@@ -219,7 +224,7 @@
     var day = state.mode === 'practice' ? 'practice' : new Date(state.date + 'T12:00:00Z')
       .toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
     var rounds = (state.results || []).map(function (r) {
-      var points = S.outOf100(typeof r.base === 'number' ? r.base : S.distanceScore(r.km));
+      var points = S.closeness(r.km);
       return points + S.emojiFor(points);
     }).join(' ');
     return ['MadeHere · ' + day, rounds, 'Final score: ' + Number(state.total).toLocaleString('en-US'), siteUrl()].join('\n');
