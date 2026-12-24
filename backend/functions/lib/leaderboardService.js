@@ -10,10 +10,13 @@ function gamesFor(env = process.env) {
 }
 
 function viewsFor(env = process.env) {
-  return ['overall'].concat(gamesFor(env));
+  return ['overall'].concat(BOARD_GAMES);
 }
 
-const VIEWS = ['overall'].concat(GAMES);
+// The board shows only the current games. Archived games still save scores.
+const BOARD_GAMES = ['staircase', 'word-chain', 'madehere'];
+
+const VIEWS = ['overall'].concat(BOARD_GAMES);
 const DEFAULT_LIMIT = 20;
 const MAX_LIMIT = 50;
 const HANDLE_RE = /^[A-Za-z][A-Za-z0-9_-]{2,15}$/;
@@ -139,7 +142,7 @@ function dayMax(docs, field) {
 
 function dayMaxes(docs) {
   const maxes = {};
-  gamesFor().forEach((g) => { maxes[g] = dayMax(docs, g); });
+  BOARD_GAMES.forEach((g) => { maxes[g] = dayMax(docs, g); });
   return maxes;
 }
 
@@ -151,11 +154,11 @@ function normScore(score, max) {
 // Equal-weight overall: each game scaled 0–1 by that day's max on the board, then summed (missing = 0).
 function overallScore(row, maxes) {
   const m = maxes && typeof maxes === 'object' ? maxes : {};
-  return gamesFor().reduce((sum, g) => sum + normScore(row[g], m[g]), 0);
+  return BOARD_GAMES.reduce((sum, g) => sum + normScore(row[g], m[g]), 0);
 }
 
 function gamesPlayed(row) {
-  return gamesFor().reduce((n, g) => n + (row[g] != null ? 1 : 0), 0);
+  return BOARD_GAMES.reduce((n, g) => n + (row[g] != null ? 1 : 0), 0);
 }
 
 function compareOverall(a, b, maxes) {
@@ -212,7 +215,7 @@ function publicRow(row, view, rank, maxes) {
 // Full ranking for a view (keeps uid for the sticky “you” lookup).
 function rankAll(docs, view) {
   const v = normalizeView(view);
-  if (gamesFor().includes(v)) {
+  if (BOARD_GAMES.includes(v)) {
     const field = v;
     return docs.filter((d) => typeof d[field] === 'number')
       .slice()
@@ -220,7 +223,7 @@ function rankAll(docs, view) {
       .map((row, i) => ({ ...publicRow(row, v, i + 1), uid: row.uid || null }));
   }
   const maxes = dayMaxes(docs);
-  return docs.slice()
+  return docs.filter((d) => gamesPlayed(d) > 0)
     .sort((a, b) => compareOverall(a, b, maxes))
     .map((row, i) => ({ ...publicRow(row, 'overall', i + 1, maxes), uid: row.uid || null }));
 }
@@ -250,6 +253,7 @@ function formatEntries(docs, limit, view) {
 module.exports = {
   GAMES,
   VIEWS,
+  BOARD_GAMES,
   gamesFor,
   viewsFor,
   DEFAULT_LIMIT,

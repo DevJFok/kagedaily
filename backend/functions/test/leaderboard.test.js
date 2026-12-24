@@ -75,14 +75,14 @@ test('buildEntry keeps previous scores when other score docs are missing', () =>
   assert.equal(row['which-first'], 400);
 });
 
-test('overall equal-weight ranking ignores raw Entendre scale', () => {
+test('overall equal-weight ranking ignores raw Word Chain scale', () => {
   const docs = [
-    { name: 'HiEnt', entendre: 9000, staircase: 10, total: 9010 },
-    { name: 'Balanced', entendre: 4500, staircase: 50, total: 4550 },
-    { name: 'HiStr', entendre: 1000, staircase: 100, total: 1100 },
+    { name: 'HiEnt', 'word-chain': 9000, staircase: 10, total: 9010 },
+    { name: 'Balanced', 'word-chain': 4500, staircase: 50, total: 4550 },
+    { name: 'HiStr', 'word-chain': 1000, staircase: 100, total: 1100 },
   ];
   const maxes = dayMaxes(docs);
-  assert.equal(maxes.entendre, 9000);
+  assert.equal(maxes['word-chain'], 9000);
   assert.equal(maxes.staircase, 100);
   // Balanced: 0.5 + 0.5 = 1.0; HiEnt: 1 + 0.1 = 1.1; HiStr: ~0.11 + 1 = 1.11
   assert.ok(overallScore(docs[2], maxes) > overallScore(docs[1], maxes));
@@ -95,18 +95,18 @@ test('overall equal-weight ranking ignores raw Entendre scale', () => {
 
 test('per-game views rank that game only', () => {
   const docs = [
-    { name: 'AlphaOne', entendre: 100, staircase: 90, gallery: 50 },
-    { name: 'BetaTwo', entendre: 200, staircase: 10, gallery: null },
-    { name: 'ChiThree', entendre: null, staircase: 50, gallery: 800 },
+    { name: 'AlphaOne', 'word-chain': 100, staircase: 90, madehere: 50 },
+    { name: 'BetaTwo', 'word-chain': 200, staircase: 10, madehere: null },
+    { name: 'ChiThree', 'word-chain': null, staircase: 50, madehere: 800 },
   ];
-  const ent = formatEntries(docs, 10, 'entendre');
+  const ent = formatEntries(docs, 10, 'word-chain');
   assert.equal(ent.length, 2);
   assert.equal(ent[0].name, 'BetaTwo');
   assert.equal(ent[0].score, 200);
   const str = formatEntries(docs, 10, 'staircase');
   assert.equal(str[0].name, 'AlphaOne');
   assert.equal(str[0].score, 90);
-  const gal = formatEntries(docs, 10, 'gallery');
+  const gal = formatEntries(docs, 10, 'madehere');
   assert.equal(gal[0].name, 'ChiThree');
   assert.equal(gal[0].score, 800);
 });
@@ -115,9 +115,12 @@ test('normalizeLimit and normalizeView', () => {
   assert.equal(normalizeLimit(undefined), 20);
   assert.equal(normalizeLimit(999), 50);
   assert.equal(normalizeView('Staircase'), 'staircase');
-  assert.equal(normalizeView('which-first'), 'which-first');
+  assert.equal(normalizeView('madehere'), 'madehere');
   assert.equal(normalizeView('word-chain'), 'word-chain');
   assert.equal(normalizeView('nope'), 'overall');
+  // Archived games are no longer board views.
+  assert.equal(normalizeView('which-first'), 'overall');
+  assert.equal(normalizeView('entendre'), 'overall');
 });
 
 test('signed-in daily scores write a leaderboard entry, profile, and merge games', async () => {
@@ -185,10 +188,10 @@ test('guest daily scores without uid do not write a leaderboard entry', async ()
 test('formatBoard returns me with full-board rank outside the visible limit', () => {
   const docs = [];
   for (let i = 0; i < 5; i++) {
-    docs.push({ uid: 'u' + i, name: 'Player' + i + 'x', entendre: 1000 - i * 10, staircase: 10 + i });
+    docs.push({ uid: 'u' + i, name: 'Player' + i + 'x', 'word-chain': 1000 - i * 10, staircase: 10 + i });
   }
-  docs.push({ uid: 'me', name: 'MeHandle', entendre: 100, staircase: 1 });
-  const board = formatBoard(docs, 3, 'entendre', 'me');
+  docs.push({ uid: 'me', name: 'MeHandle', 'word-chain': 100, staircase: 1 });
+  const board = formatBoard(docs, 3, 'word-chain', 'me');
   assert.equal(board.entries.length, 3);
   assert.equal(board.me.name, 'MeHandle');
   assert.equal(board.me.rank, 6);

@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site-chrome.css">
 <link rel="stylesheet" href="../assets/private-rooms.css">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="has-site-chrome">
@@ -46,6 +47,7 @@
   </div>
 
   <div class="globe-wrap" id="globeWrap">
+    <div id="map" aria-label="Interactive globe"></div>
     <canvas id="globe" aria-label="Interactive Earth globe"></canvas>
     <canvas id="overlay" aria-hidden="true"></canvas>
     <p class="hint" id="hint">Drag to rotate · pinch or scroll to zoom · tap to pin</p>
@@ -88,7 +90,6 @@
     <p class="label">total score</p>
     <p class="meta" id="endStreak">Streak 0</p>
     <p class="meta" id="endHigh">High score 0</p>
-    <canvas id="shareCard" width="720" height="900" hidden></canvas>
     <p class="meta" id="saveNote" role="status" hidden></p>
     <button type="button" class="btn primary" id="shareBtn">Share result</button>
     <button type="button" class="btn" id="privateRoomEnd">Private room</button>
@@ -162,7 +163,9 @@
 <script src="../assets/private-rooms.js"></script>
 <script src="daily.js"></script>
 <script src="scoring.js"></script>
+<script src="vendor/maplibre-gl.js"></script>
 <script src="globe.js"></script>
+<script src="map.js"></script>
 <script src="app.js"></script>
 <script>
   if (window.SiteChrome) window.SiteChrome.init();

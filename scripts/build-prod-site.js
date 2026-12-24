@@ -172,6 +172,22 @@ const remoteChanged = edit('entendre/remote.js', (s) =>
 }
 
 
+// One canonical address per page, so copies served at other addresses (kagedaily.web.app, trailing
+// slashes, query strings) are not counted as duplicate pages.
+const CANONICAL = {
+  'index.html': '', 'leaderboard.html': 'leaderboard', 'about.html': 'about', 'privacy.html': 'privacy',
+  'contact.html': 'contact', 'archive/index.html': 'archive/', 'staircase/index.html': 'staircase/',
+  'word-chain/index.html': 'word-chain/', 'madehere/index.html': 'madehere/', 'entendre/index.html': 'entendre/',
+  'gallery/index.html': 'gallery/', 'which-first/index.html': 'which-first/',
+};
+for (const [file, url] of Object.entries(CANONICAL)) {
+  edit(file, (s) => {
+    if (s.includes('rel="canonical"')) return s;
+    if (!s.includes('</title>')) throw new Error('could not add a canonical link to ' + file);
+    return s.replace('</title>', '</title>\n<link rel="canonical" href="https://kagedaily.com/' + url + '">');
+  });
+}
+
 // Guard: fail the build if anything from staging or the old Firebase project survived.
 const leftovers = [];
 eachSiteFile(OUT, (p) => {

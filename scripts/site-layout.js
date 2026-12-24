@@ -201,10 +201,6 @@ function addMadeHereBoard() {
     "      { id: 'word-chain', label: 'Word Chain', short: 'Chain' },",
     "      { id: 'word-chain', label: 'Word Chain', short: 'Chain' },\n      { id: 'madehere', label: 'MadeHere', short: 'Here' },",
     'add MadeHere to the leaderboard games');
-  out = mustReplace(out,
-    '.board-scroll .board-table.board-overall { min-width: 36rem; }',
-    '.board-scroll .board-table.board-overall { min-width: 42rem; }',
-    'widen the overall leaderboard for MadeHere');
   if (!out.includes('data-view="madehere"') || !out.includes("id: 'madehere'")) {
     throw new Error('site build could not add MadeHere to the leaderboard');
   }

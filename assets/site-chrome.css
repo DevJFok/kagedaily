@@ -199,3 +199,11 @@ body.ui-arcade .site-auth-error { color: #f0c56a; }
 .howto-dialog h2 { margin: 0 0 10px; font-size: 1.35rem; }
 .howto-dialog p { margin: 0 0 12px; }
 .howto-dialog button { width: 100%; padding: 12px; border: 0; border-radius: 999px; background: #f0c56a; color: #1a1408; font: inherit; font-weight: 700; cursor: pointer; }
+
+/* Popup buttons: compact pills with space between them */
+body .overlay .card .btn, body .overlay-card .card .btn, body .start-gate .btn {
+  display: flex; align-items: center; justify-content: center;
+  width: min(230px, 100%); min-height: 38px; margin: 10px auto 0; padding: 8px 18px;
+  font-size: 0.9rem; line-height: 1.2; border-radius: 999px; box-shadow: none;
+}
+body .overlay .card .btn[hidden], body .overlay-card .card .btn[hidden], body .start-gate .btn[hidden] { display: none; }

@@ -47,7 +47,7 @@
   }
 
   function statsNow() {
-    return root.WordChainScoring.scoreFromChain(state.chain);
+    return root.WordChainScoring.scoreFromChain(state.chain, state.daily && state.daily.letter, root.WordChainCommon);
   }
 
   function updateLiveStats() {
@@ -242,7 +242,12 @@
     state.chain.push(res.word);
     state.used.add(res.word);
     persistChain();
-    say('+' + res.word.length + ' · chain ' + state.chain.length, 'ok');
+    var b = root.WordChainScoring.wordBonus(res.word, state.chain.length - 1, state.daily.letter, root.WordChainCommon);
+    var why = [];
+    if (b.length) why.push('long +' + b.length);
+    if (b.rarity) why.push('rare +' + b.rarity);
+    if (b.letter) why.push('today’s letter +' + b.letter);
+    say('chain ' + state.chain.length + (why.length ? ' · ' + why.join(' · ') : ''), 'ok');
     updateLiveStats();
     updateRequired();
     renderChain();
@@ -299,7 +304,7 @@
     $('endLong').textContent = String(s.longestWordLength);
     $('endFormula').textContent =
       s.wordCount + ' × ' + (s.wordCount ? s.averageWordLength.toFixed(2) : '0.00') +
-      ' × ' + s.longestWordLength;
+      ' × ' + s.longestWordLength + (s.bonus ? ' + ' + s.bonus + ' bonus' : '');
   }
 
   function finish() {
@@ -368,7 +373,7 @@
     var lines = [
       'Word Chain ' + state.daily.date,
       'Letter: ' + state.daily.letter.toUpperCase(),
-      'Score: ' + s.score + ' (' + s.wordCount + ' × ' + s.averageWordLength.toFixed(2) + ' × ' + s.longestWordLength + ')',
+      'Score: ' + s.score + ' (' + s.wordCount + ' × ' + s.averageWordLength.toFixed(2) + ' × ' + s.longestWordLength + (s.bonus ? ' + ' + s.bonus + ' bonus' : '') + ')',
       state.chain.length ? state.chain.join(' → ') : '(empty)',
       SITE_URL,
     ];
