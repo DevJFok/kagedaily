@@ -31,7 +31,7 @@
         ]
       },
       {
-        "regex": "^(/|/(about|contact|privacy|leaderboard|staircase|word-chain|madehere|entendre|gallery|which-first|archive|admin)/?)$",
+        "regex": "^(/|/(about|contact|privacy|leaderboard|staircase|word-chain|madehere|orderup|entendre|gallery|which-first|archive|admin)/?)$",
         "headers": [
           {
             "key": "Cache-Control",
@@ -169,6 +169,13 @@
         "source": "/api/madehere-products",
         "function": {
           "functionId": "madeHereProducts",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/orderup",
+        "function": {
+          "functionId": "orderup",
           "region": "us-central1"
         }
       },

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OrderUp · Kage Daily</title>
+<meta name="description" content="Put 20 blocks in order, highest to lowest. A new ranking every day.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site-chrome.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="has-site-chrome">
+<header class="site-chrome" data-chrome>
+  <div class="site-chrome-left">
+    <button type="button" class="site-menu-btn" id="site-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-menu" id="site-menu" hidden aria-label="Site">
+      <a href="../index.html">Home</a>
+      <a href="../leaderboard.html?view=orderup">Leaderboard</a>
+      <button type="button" class="site-menu-howto" onclick="document.getElementById('site-menu').hidden=true;document.getElementById('howto').showModal()">How to play</button>
+    </nav>
+  </div>
+  <a class="site-chrome-brand" href="../index.html">Kage Daily</a>
+  <div class="site-chrome-right">
+    <span class="site-auth-status" id="auth-status" hidden></span>
+    <button type="button" class="site-auth-btn" id="auth-btn" hidden>Sign in with Google</button>
+  </div>
+</header>
+<p class="site-auth-error" id="auth-error" role="status" hidden></p>
+
+<main class="wrap">
+  <p class="kicker">OrderUp · highest to lowest</p>
+  <h1 id="title">Loading today’s ranking…</h1>
+  <p class="meta" id="meta"></p>
+  <p class="status" id="status" role="status"></p>
+  <button type="button" class="btn" id="retry" hidden>Try again</button>
+
+  <div id="board" hidden>
+    <p class="end-label" id="topLabel"></p>
+    <ol class="stack" id="stack"></ol>
+    <p class="end-label" id="bottomLabel"></p>
+  </div>
+
+  <div class="dock" id="dock" hidden>
+    <button type="button" class="btn primary" id="placeBtn">Place it</button>
+    <button type="button" class="btn primary" id="resultsBtn" hidden>See result</button>
+  </div>
+</main>
+
+<dialog class="howto-dialog" id="result" aria-labelledby="result-title">
+  <h2 id="result-title">Result</h2>
+  <p class="final" id="resultCount"></p>
+  <p class="meta" id="resultScore"></p>
+  <p class="meta" id="resultNote"></p>
+  <div class="score-curve" id="scoreCurve" hidden></div>
+  <button type="button" class="btn primary" id="shareBtn">Share result</button>
+  <form method="dialog"><button class="btn">Close</button></form>
+  <p class="meta"><a href="../index.html">Back home</a></p>
+</dialog>
+
+<dialog class="howto-dialog" id="howto" aria-labelledby="howto-title">
+  <h2 id="howto-title">How to play OrderUp</h2>
+  <p>One ranking a day, such as the tallest buildings. One block is already placed for you. New blocks arrive one at a time at the bottom.</p>
+  <p>Drag each block to where it belongs, highest value at the top, then press Place it. You can also use the arrows.</p>
+  <p>Right: the block turns green, its value appears and the next one arrives. Wrong: the game ends.</p>
+  <p>Place 20 to finish. The first correct block is worth 1 point, the second 2, and so on, for 210 in all. Everyone gets the same blocks in the same order, new at midnight New York time.</p>
+  <form method="dialog"><button>Got it</button></form>
+</dialog>
+
+<script src="../entendre/firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="../entendre/review-queue.js"></script>
+<script src="../entendre/account.js"></script>
+<script src="../assets/site-chrome.js"></script>
+<script src="../assets/score-curve.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

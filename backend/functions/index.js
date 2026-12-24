@@ -14,6 +14,8 @@ const {
 const {
   seedProducts, validateProduct, publicProduct, dailyIds,
 } = require('./lib/madeHereCatalog');
+const { orderUpEnabled, scoreFor, view } = require('./lib/orderupService');
+const { createOrderUpStore } = require('./lib/orderupStore');
 
 if (!admin.apps.length) admin.initializeApp();
 
@@ -1070,3 +1072,54 @@ exports.adminWord = onRequest({ region: 'us-central1', cors: false, maxInstances
     return res.status(500).json({ ok: false, error: 'server error' });
   }
 });
+
+// OrderUp (staging only). GET /api/orderup returns today's run; POST judges one placement { step, index }.
+// The player is identified by their ID token (Google or anonymous): one run per player per day.
+if (orderUpEnabled(process.env)) {
+  exports.orderup = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(10) }, async (req, res) => {
+    cors(req, res);
+    if (req.method === 'OPTIONS') return res.status(204).end();
+    if (req.method !== 'GET' && req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+    res.set('Cache-Control', 'no-store');
+    if (!(await appCheckAllows(req, 'orderup'))) return res.status(401).json({ ok: false, error: 'app check failed' });
+    if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'orderup', limit: 120, now: new Date() }))) {
+      return res.status(429).json({ ok: false, error: 'too many requests' });
+    }
+    const uid = await verifiedUid(req);
+    if (!uid) return res.status(401).json({ ok: false, error: 'sign-in token required' });
+    try {
+      const store = createOrderUpStore(admin.firestore());
+      const today = gameDate(new Date());
+      const day = await store.day(today);
+      if (!day) return res.status(503).json({ ok: false, error: 'no puzzle today' });
+      let run;
+      let correct = null;
+      let status = 200;
+      let handle = '';
+      if (req.method === 'POST') {
+        const body = bodyOf(req);
+        if (body.date !== today) return res.status(409).json({ ok: false, error: 'new day' });
+        handle = publicHandle(body.display_name);
+        ({ run, correct, status } = await store.place(day, uid, Number(body.step), Number(body.index)));
+        if (status === 400) return res.status(400).json({ ok: false, error: 'bad placement' });
+      } else {
+        run = await store.run(today, uid);
+      }
+      if (run.over && !run.recorded) {
+        try {
+          const saved = await submitScore(createFirestoreStore(), {
+            game_id: 'orderup', date: today, category_a: 'orderup', category_b: 'daily', score: scoreFor(run.placed),
+            mode: 'daily', uid, request_id: `orderup-${today}-${uid}`.slice(0, 64), display_name: handle,
+          }, new Date(), { server: true });
+          if (saved.status === 200) await store.markRecorded(today, uid);
+        } catch (err) {
+          console.error('orderup score save failed', err && err.message);
+        }
+      }
+      return res.status(status).json({ ...view(day, run), correct });
+    } catch (err) {
+      console.error('orderup failed', err && err.message);
+      return res.status(500).json({ ok: false, error: 'server error' });
+    }
+  });
+}

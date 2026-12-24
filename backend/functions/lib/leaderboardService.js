@@ -2,11 +2,12 @@
 // Updated when a daily score is saved with a verified uid.
 // Production homepage games: Entendre, Staircase, Gallery, Which First, Word Chain.
 // MadeHere is staging-only and is added only when this process runs in the staging project.
-const { projectId, STAGING_PROJECT } = require('./instanceLimits');
+const { orderUpEnabled } = require('./orderupService');
 const GAMES = ['entendre', 'staircase', 'gallery', 'which-first', 'word-chain'];
 
+// OrderUp is added only in the staging project.
 function gamesFor(env = process.env) {
-  return GAMES.concat(['madehere']);
+  return GAMES.concat(['madehere'], orderUpEnabled(env) ? ['orderup'] : []);
 }
 
 function viewsFor(env = process.env) {
@@ -14,7 +15,7 @@ function viewsFor(env = process.env) {
 }
 
 // The board shows only the current games. Archived games still save scores.
-const BOARD_GAMES = ['staircase', 'word-chain', 'madehere'];
+const BOARD_GAMES = ['staircase', 'word-chain', 'madehere'].concat(orderUpEnabled(process.env) ? ['orderup'] : []);
 
 const VIEWS = ['overall'].concat(BOARD_GAMES);
 const DEFAULT_LIMIT = 20;
