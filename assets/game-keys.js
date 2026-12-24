@@ -24,6 +24,7 @@
       pad.appendChild(el);
       return el;
     }
+    var buttons = [];
     function add(el, key, text, cls, label) {
       var b = document.createElement('button');
       b.type = 'button';
@@ -31,11 +32,10 @@
       b.textContent = text;
       b.setAttribute('aria-label', label || key);
       if (!cls) b.setAttribute('data-pop', text);
-      function up() { setTimeout(function () { b.classList.remove('down'); }, 90); }
-      b.addEventListener('pointerdown', function (e) { e.preventDefault(); b.classList.add('down'); press(key); });
-      b.addEventListener('pointerup', up);
-      b.addEventListener('pointercancel', up);
-      b.addEventListener('pointerleave', up);
+      b.kdKey = key;
+      // Screen readers and switch control send a click with no touch or mouse press behind it.
+      b.addEventListener('click', function (e) { if (e.detail === 0) press(key); });
+      buttons.push(b);
       el.appendChild(b);
     }
     function gap(el, cls) {
@@ -53,6 +53,60 @@
     gap(last, 'kd-side');
     add(last, 'enter', 'space', 'kd-space', 'Space, enters the word');
     add(last, 'enter', '✓', 'kd-return', 'Enter');
+    // Like the phone keyboard, there are no dead spots: a tap between keys goes to the closest one.
+    function nearest(x, y) {
+      var best = null, bestD = Infinity;
+      for (var i = 0; i < buttons.length; i++) {
+        var r = buttons[i].getBoundingClientRect();
+        var dx = Math.max(r.left - x, 0, x - r.right);
+        var dy = Math.max(r.top - y, 0, y - r.bottom);
+        var d = dx * dx + dy * dy;
+        if (d < bestD) { bestD = d; best = buttons[i]; }
+      }
+      return best;
+    }
+    var held = {};
+    function down(id, x, y) {
+      var b = nearest(x, y);
+      if (!b) return;
+      up(id);
+      var h = held[id] = { b: b };
+      clearTimeout(b.kdOff);
+      b.classList.add('down');
+      press(b.kdKey);
+      // Holding delete keeps deleting.
+      if (b.kdKey === 'back') {
+        h.wait = setTimeout(function () {
+          h.repeat = setInterval(function () { press('back'); }, 90);
+        }, 450);
+      }
+    }
+    function up(id) {
+      var h = held[id];
+      if (!h) return;
+      delete held[id];
+      clearTimeout(h.wait);
+      clearInterval(h.repeat);
+      h.b.kdOff = setTimeout(function () { h.b.classList.remove('down'); }, 70);
+    }
+    // Touch events report every finger, so a second tap that lands before the first lifts still counts.
+    // Cancelling them also stops the browser treating quick taps as a zoom or scroll gesture.
+    function eachTouch(e, fn) {
+      if (e.cancelable) e.preventDefault();
+      for (var i = 0; i < e.changedTouches.length; i++) {
+        var t = e.changedTouches[i];
+        fn(t.identifier, t.clientX, t.clientY);
+      }
+    }
+    pad.addEventListener('touchstart', function (e) { eachTouch(e, down); }, { passive: false });
+    pad.addEventListener('touchend', function (e) { eachTouch(e, up); }, { passive: false });
+    pad.addEventListener('touchcancel', function (e) { eachTouch(e, up); }, { passive: false });
+    pad.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      e.preventDefault();
+      down('mouse', e.clientX, e.clientY);
+    });
+    root.addEventListener('pointerup', function (e) { if (e.pointerType === 'mouse') up('mouse'); });
     host.appendChild(pad);
     input.readOnly = true;
     input.setAttribute('inputmode', 'none');
