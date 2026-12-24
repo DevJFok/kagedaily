@@ -3,11 +3,12 @@
 // Production homepage games: Entendre, Staircase, Gallery, Which First, Word Chain.
 // MadeHere is staging-only and is added only when this process runs in the staging project.
 const { orderUpEnabled } = require('./orderupService');
+const { stockEnabled } = require('./stockService');
 const GAMES = ['entendre', 'staircase', 'gallery', 'which-first', 'word-chain'];
 
-// OrderUp is added only in the staging project.
+// OrderUp and the stock game are added only in the staging project.
 function gamesFor(env = process.env) {
-  return GAMES.concat(['madehere'], orderUpEnabled(env) ? ['orderup'] : []);
+  return GAMES.concat(['madehere'], orderUpEnabled(env) ? ['orderup'] : [], stockEnabled(env) ? ['stock'] : []);
 }
 
 function viewsFor(env = process.env) {
@@ -15,7 +16,7 @@ function viewsFor(env = process.env) {
 }
 
 // The board shows only the current games. Archived games still save scores.
-const BOARD_GAMES = ['staircase', 'word-chain', 'madehere'].concat(orderUpEnabled(process.env) ? ['orderup'] : []);
+const BOARD_GAMES = ['staircase', 'word-chain', 'madehere'].concat(orderUpEnabled(process.env) ? ['orderup'] : [], stockEnabled(process.env) ? ['stock'] : []);
 
 const VIEWS = ['overall'].concat(BOARD_GAMES);
 const DEFAULT_LIMIT = 20;

@@ -16,6 +16,8 @@ const {
 } = require('./lib/madeHereCatalog');
 const { orderUpEnabled, view, dayOver, totalScore, readyTopics, checkTopic, PER_DAY } = require('./lib/orderupService');
 const { createOrderUpStore } = require('./lib/orderupStore');
+const stock = require('./lib/stockService');
+const { createStockStore } = require('./lib/stockStore');
 
 if (!admin.apps.length) admin.initializeApp();
 
@@ -1165,6 +1167,54 @@ if (orderUpEnabled(process.env)) {
       return res.status(400).json({ ok: false, error: 'unknown action' });
     } catch (err) {
       console.error('adminOrderUp failed', err && err.message);
+      return res.status(500).json({ ok: false, error: 'server error' });
+    }
+  });
+}
+
+// The stock game (staging only). GET /api/stock returns today's run; POST locks one guess { date, round, guess }.
+if (stock.stockEnabled(process.env)) {
+  exports.stock = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(10) }, async (req, res) => {
+    cors(req, res);
+    if (req.method === 'OPTIONS') return res.status(204).end();
+    if (req.method !== 'GET' && req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+    res.set('Cache-Control', 'no-store');
+    if (!(await appCheckAllows(req, 'stock'))) return res.status(401).json({ ok: false, error: 'app check failed' });
+    if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'stock', limit: 120, now: new Date() }))) {
+      return res.status(429).json({ ok: false, error: 'too many requests' });
+    }
+    const uid = await verifiedUid(req);
+    if (!uid) return res.status(401).json({ ok: false, error: 'sign-in token required' });
+    try {
+      const store = createStockStore(admin.firestore());
+      const today = gameDate(new Date());
+      const day = await store.day(today);
+      let run;
+      let status = 200;
+      let handle = '';
+      if (req.method === 'POST') {
+        const body = bodyOf(req);
+        if (body.date !== today) return res.status(409).json({ ok: false, error: 'new day' });
+        handle = publicHandle(body.display_name);
+        ({ run, status } = await store.guess(day, uid, Number(body.round), Number(body.guess)));
+        if (status === 400) return res.status(400).json({ ok: false, error: 'bad guess' });
+      } else {
+        run = await store.run(today, uid);
+      }
+      if (stock.dayOver(run) && !run.recorded) {
+        try {
+          const saved = await submitScore(createFirestoreStore(), {
+            game_id: 'stock', date: today, category_a: 'stock', category_b: 'daily', score: stock.totalScore(day, run),
+            mode: 'daily', uid, request_id: `stock-${today}-${uid}`.slice(0, 64), display_name: handle,
+          }, new Date(), { server: true });
+          if (saved.status === 200) await store.markRecorded(today, uid);
+        } catch (err) {
+          console.error('stock score save failed', err && err.message);
+        }
+      }
+      return res.status(status).json(stock.view(day, run));
+    } catch (err) {
+      console.error('stock failed', err && err.message);
       return res.status(500).json({ ok: false, error: 'server error' });
     }
   });
