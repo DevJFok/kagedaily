@@ -213,7 +213,14 @@ function publicRow(row, view, rank, maxes) {
 }
 
 // Full ranking for a view (keeps uid for the sticky “you” lookup).
-function rankAll(docs, view) {
+// MadeHere moved to a 200-point game; rows saved on the old scale are shown converted.
+function madeHereScale(row) {
+  const s = row && row.madehere;
+  return typeof s === 'number' && s > 200 ? { ...row, madehere: Math.min(200, Math.round(s * 200 / 26200)) } : row;
+}
+
+function rankAll(allDocs, view) {
+  const docs = allDocs.map(madeHereScale);
   const v = normalizeView(view);
   if (BOARD_GAMES.includes(v)) {
     const field = v;

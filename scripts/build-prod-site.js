@@ -81,7 +81,6 @@ copyDir(path.join(ROOT, 'madehere'), path.join(OUT, 'madehere'));
 copyDir(path.join(ROOT, 'archive'), path.join(OUT, 'archive'));
 // Same homepage, MadeHere and archive layout as staging.
 const layout = require('./site-layout')({ OUT, edit, copyDir });
-edit('index.html', layout.currentGamesHome);
 layout.addArchiveMenuLinks();
 const madeHereBoardAdded = layout.addMadeHereBoard();
 // Admin review page (replaces the Apps Script review path). Only accounts with the admin claim can use it.
@@ -139,7 +138,6 @@ const madeHereAppCheckAdded = edit('madehere/index.html', (s) => {
   return s.replace(queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag)
     .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
 });
-const madeHereHomeAdded = layout.addMadeHereHome();
 function addHomeAppCheck(file) {
   return edit(file, (s) => {
     const accountTag = '<script src="entendre/account.js"></script>';
@@ -200,4 +198,4 @@ if (leftovers.length) throw new Error('Staging or old identifier left in: ' + le
 console.log(JSON.stringify({ built: OUT, project: PROD_PROJECT, roomDatabase: prodFirebase.databaseURL,
   reviewEndpointSet: reviewChanged, firebaseConfigSet: firebaseChanged, apisSet: remoteChanged, appCheckAdded,
   homeAppCheckAdded, leaderboardAppCheckAdded, staircaseAppCheckAdded, galleryAppCheckAdded, whichFirstAppCheckAdded,
-  wordChainAppCheckAdded, madeHereAppCheckAdded, madeHereHomeAdded, madeHereBoardAdded, archiveAppCheckAdded, adminRelabelled }));
+  wordChainAppCheckAdded, madeHereAppCheckAdded, madeHereBoardAdded, archiveAppCheckAdded, adminRelabelled }));

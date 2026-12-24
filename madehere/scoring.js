@@ -4,14 +4,19 @@
 
   var EARTH_KM = 6371;
   var FULL_KM = 25;
-  // Points fall off exponentially: about 82/100 at 500 km, 55 at 1,500 km, 30 at 3,000 km.
+  // Closeness falls off exponentially: about 82/100 at 500 km, 55 at 1,500 km, 30 at 3,000 km.
   var FALLOFF_KM = 2500;
-  // Share emoji by round score out of 100 (distance points only, before bonuses). Keep in sync
+  // Share emoji by closeness out of 100 (distance only, before bonuses). Keep in sync
   // with the project note "kage-daily-scoring-notes".
   var BANDS = [[100, '🎯'], [95, '🔥'], [85, '👑'], [70, '👏'], [50, '👍'], [25, '😐'], [0, '😬']];
-  var MAX_ROUND = 5000;
-  var CONTINENT_BONUS = 80;
-  var COUNTRY_BONUS = 160;
+  // A round is worth up to 35 (distance, helped by continent/country), plus 5 for a perfect pin: 40.
+  // Five rounds: 200.
+  var MAX_ROUND = 35;
+  var PERFECT_BONUS = 5;
+  var CONTINENT_BONUS = 2;
+  var COUNTRY_BONUS = 4;
+  var MAX_GAME = 200;
+  var OLD_MAX_GAME = 26200;
 
   function toRad(d) { return d * Math.PI / 180; }
 
@@ -38,14 +43,23 @@
     return { site: best, km: bestKm };
   }
 
+  // 0 to 100. 100 only within 25 km, so 🎯 is never reached by rounding up.
+  function closeness(km) {
+    if (!(km >= 0)) return 0;
+    if (km <= FULL_KM) return 100;
+    return Math.floor(100 * Math.exp(-(km - FULL_KM) / FALLOFF_KM));
+  }
+
   function distanceScore(km) {
     if (!(km >= 0)) return 0;
     if (km <= FULL_KM) return MAX_ROUND;
-    return Math.round(MAX_ROUND * Math.exp(-(km - FULL_KM) / FALLOFF_KM));
+    return Math.floor(MAX_ROUND * Math.exp(-(km - FULL_KM) / FALLOFF_KM));
   }
 
-  // 100 only for a full-points pin, so 🎯 is never reached by rounding up.
-  function outOf100(base) { return Math.floor(base * 100 / MAX_ROUND); }
+  // Scores saved before the 200-point scale ran into the thousands; bring those onto the new scale.
+  function toCurrentScale(total) {
+    return total > MAX_GAME ? Math.min(MAX_GAME, Math.round(total * MAX_GAME / OLD_MAX_GAME)) : total;
+  }
 
   function emojiFor(points) {
     for (var i = 0; i < BANDS.length; i++) if (points >= BANDS[i][0]) return BANDS[i][1];
@@ -85,7 +99,12 @@
         bonusWhy = bonusWhy ? 'near-site+continent' : 'near-site';
       }
     }
-    var total = Math.min(MAX_ROUND + CONTINENT_BONUS + COUNTRY_BONUS, base + bonus);
+    var total = Math.min(MAX_ROUND, base + bonus);
+    if (near.km <= FULL_KM) {
+      total = MAX_ROUND + PERFECT_BONUS;
+      bonus = PERFECT_BONUS;
+      bonusWhy = 'perfect';
+    }
     return {
       km: near.km,
       site: near.site,
@@ -107,7 +126,10 @@
     FULL_KM: FULL_KM,
     FALLOFF_KM: FALLOFF_KM,
     BANDS: BANDS,
-    outOf100: outOf100,
+    closeness: closeness,
+    toCurrentScale: toCurrentScale,
+    PERFECT_BONUS: PERFECT_BONUS,
+    MAX_GAME: MAX_GAME,
     emojiFor: emojiFor,
     MAX_ROUND: MAX_ROUND,
     CONTINENT_BONUS: CONTINENT_BONUS,

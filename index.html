@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-adsense-account" content="ca-pub-5667804921944524">
 <title>Kage Daily: daily word games</title>
-<meta name="description" content="Kage Daily is a home for small daily word games. Play today's Entendre, keep your streak, and share your score.">
+<meta name="description" content="Kage Daily is a home for small daily word games. Three short daily puzzles: Staircase, Word Chain and MadeHere. Free, no sign-up. Play today's, keep your streak, and share your score.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -36,217 +36,54 @@
     background-attachment: fixed;
   }
   a { color: inherit; }
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 8px 16px 32px; }
-  .shelf { display: flex; flex-direction: column; gap: 14px; }
-  .shelf-main, .shelf-rail { min-width: 0; }
-  /* Top "today" box + lower tiles rotate by unfinished-first order (Entendre → Staircase → Gallery → Which First → Word Chain → future). */
-  .banner {
-    position: relative;
-    overflow: hidden;
-    border-radius: 16px;
-    padding: 22px 18px 18px;
-    min-height: 280px;
-    color: var(--cream);
-    border: 1px solid rgba(240, 197, 106, 0.28);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 18px 40px rgba(0, 0, 0, 0.28);
-    background:
-      radial-gradient(90% 80% at 12% 0%, rgba(240, 197, 106, 0.16), transparent 46%),
-      linear-gradient(160deg, #1a2744 0%, #10182c 58%, #0d1424 100%);
-  }
-  .banner::after {
-    content: "";
-    position: absolute;
-    inset: -20%;
-    background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.05) 48%, transparent 64%);
-    animation: poster-drift 8s ease-in-out infinite;
-    pointer-events: none;
-  }
-  @keyframes poster-drift {
-    0%, 100% { transform: translateX(-6%); }
-    50% { transform: translateX(8%); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .banner::after { animation: none; }
-  }
-  .banner.theme-entendre {
-    border-color: rgba(240, 197, 106, 0.32);
-    background:
-      radial-gradient(90% 80% at 12% 0%, rgba(240, 197, 106, 0.18), transparent 46%),
-      linear-gradient(160deg, #1b2a4a 0%, #10182c 58%, #0d1424 100%);
-  }
-  .banner.theme-staircase {
-    border-color: rgba(125, 190, 150, 0.28);
-    background:
-      radial-gradient(90% 80% at 12% 0%, rgba(125, 190, 150, 0.16), transparent 46%),
-      linear-gradient(160deg, #1d3a2c 0%, #14261e 60%, #101c17 100%);
-  }
-  .banner.theme-gallery {
-    border-color: rgba(212, 176, 122, 0.28);
-    background:
-      radial-gradient(90% 80% at 12% 0%, rgba(212, 176, 122, 0.14), transparent 46%),
-      linear-gradient(160deg, #3a2c22 0%, #241c16 60%, #1a1410 100%);
-  }
-  .banner.theme-which-first {
-    border-color: rgba(168, 184, 216, 0.28);
-    background:
-      radial-gradient(90% 80% at 12% 0%, rgba(168, 184, 216, 0.16), transparent 46%),
-      linear-gradient(160deg, #2a3654 0%, #1c2438 60%, #151c2c 100%);
-  }
-  .banner.theme-word-chain {
-    border-color: rgba(126, 200, 212, 0.28);
-    background:
-      radial-gradient(90% 80% at 12% 0%, rgba(126, 200, 212, 0.16), transparent 46%),
-      linear-gradient(160deg, #1a4450 0%, #123038 60%, #0e242c 100%);
-  }
-  .banner.done { filter: saturate(0.55); opacity: 0.92; }
-  .kicker {
-    position: relative;
-    z-index: 1;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin: 0 0 14px;
-    font-weight: 600;
-  }
-  .name { position: relative; z-index: 1; font-size: 36px; font-weight: 700; margin: 0 0 8px; color: #ffffff; letter-spacing: -0.03em; }
-  .desc { position: relative; z-index: 1; font-size: 15px; margin: 0 0 18px; color: #e8e2d6; line-height: 1.4; }
-  .play {
-    position: relative;
-    z-index: 1;
-    display: block;
-    width: 100%;
-    min-height: 48px;
-    line-height: 48px;
-    padding: 0 22px;
-    border-radius: 999px;
-    background: var(--accent);
-    color: #1a1408;
-    font-size: 16px;
-    font-weight: 700;
-    text-align: center;
-    text-decoration: none;
-  }
-  .play:hover, .play:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
-  .banner-status { display: inline-block; margin: 0 0 10px; font-size: 12px; color: var(--done); font-weight: 600; position: relative; z-index: 1; }
-  .banner-status[hidden] { display: none; }
-  .banner-logo {
-    position: relative;
-    z-index: 1;
-    display: block;
-    width: 72px;
-    height: 72px;
-    border-radius: 16px;
-    object-fit: cover;
-    margin: 0 0 16px;
-    background: rgba(0, 0, 0, 0.22);
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
-  }
-  .timer { position: relative; z-index: 1; font-size: 13px; color: var(--muted); margin: 12px 0 0; text-align: center; }
-  .timer strong { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--cream); }
-  .streak { margin: 0; padding: 0; background: transparent; border: 0; }
-  .streak-head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 8px; }
-  .streak-head h2 { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin: 0; color: var(--muted); }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 10px 14px 28px; }
+  h2.label { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 8px; color: var(--muted); }
+  p { line-height: 1.45; }
+  .intro { border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 10px; }
+  .intro p { margin: 0; color: #d7d0c4; font-size: 14px; }
+  .card { position: relative; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 14px; padding: 14px; cursor: pointer; }
+  .card.picked { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .card h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 17px; }
+  .card p { margin: 0 0 10px; font-size: 13.5px; color: #d7d0c4; }
+  .theme-staircase { background: linear-gradient(165deg, #234434, #163026); }
+  .theme-word-chain { background: linear-gradient(165deg, #1d4a56, #123038); }
+  .theme-madehere { background: linear-gradient(165deg, #1a3358, #102038); }
+  #featured { margin-bottom: 8px; }
+  #featured h3 { font-size: 22px; }
+  #featured .logo { width: 40px; height: 40px; }
+  .logo { width: 30px; height: 30px; border-radius: 8px; object-fit: cover; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pair .card { display: flex; flex-direction: column; }
+  .pair .card h3 { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .pair .card p { flex: 1; }
+  .pill { display: block; text-align: center; text-decoration: none; font-weight: 700; border-radius: 999px; padding: 10px; background: var(--accent); color: #1b1710; }
+  .pill.done { background: #9fd3f5; color: #10202c; }
+  #featured .pill.done { width: max-content; margin: 0 auto; padding: 9px 20px; }
+  .pill:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+  .week { margin-top: 18px; }
+  .week-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
   .streak-count { font-size: 12px; color: var(--accent); }
+  .tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+  .tabs button { flex: 1; font: inherit; font-size: 12px; color: var(--cream); background: transparent; border: 1px solid rgba(244, 239, 230, 0.18); border-radius: 999px; padding: 7px 2px; cursor: pointer; white-space: nowrap; }
+  .tabs button:first-child { flex: 0.6; }
+  .tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #1b1710; font-weight: 700; }
+  table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 3px 4px; font-size: 11.5px; text-align: center; margin: 0 -3px; }
+  th { font-weight: 500; color: var(--muted); }
+  th:first-child { width: 76px; }
+  th[scope="row"] { text-align: left; color: var(--cream); white-space: nowrap; }
+  td { border: 1px solid var(--line); border-radius: 7px; padding: 6px 0; font-variant-numeric: tabular-nums; }
+  tr.total td { border-color: rgba(240, 197, 106, 0.5); color: var(--accent); font-weight: 700; }
+  tr.total th[scope="row"] { color: var(--accent); }
   .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
-  .day {
-    text-align: center;
-    font-size: 12px;
-    color: var(--muted);
-    min-width: 0;
-    padding: 8px 2px 6px;
-    border-radius: 10px;
-    border: 1px solid var(--line);
-    background: rgba(255, 255, 255, 0.03);
-  }
-  .day:has(.dot.today) { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(240, 197, 106, 0.18); color: var(--cream); }
-  .dot { display: none; }
-  .dot.done { background: var(--done); border-color: var(--done); }
-  .dot.today { border: 2px solid var(--accent); }
-  .score { min-height: 16px; margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--cream); font-variant-numeric: tabular-nums; }
-  .day:has(.dot.today) .score { color: var(--accent); text-transform: lowercase; }
+  .day { text-align: center; font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 7px 0; }
+  .day b { display: block; margin-top: 3px; color: var(--cream); font-variant-numeric: tabular-nums; }
+  .rank { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .how { margin-top: 16px; }
+  .how p { margin: 0; color: #d7d0c4; font-size: 14px; }
+  .foot { display: flex; justify-content: space-between; margin-top: 26px; font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .foot a:hover, .rank:hover { color: var(--cream); }
+  [hidden] { display: none !important; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .section-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  /* minmax(0,1fr) + tile min-width/min-height:0: aspect-ratio tiles otherwise keep ~content size as min track size and overflow the viewport on phones. */
-  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  .tile {
-    min-width: 0; min-height: 0; aspect-ratio: 1 / 1.08; overflow: hidden; border-radius: 14px;
-    background: rgba(255, 255, 255, 0.02); border: 1px dashed rgba(244, 239, 230, 0.18);
-    display: flex; align-items: center; justify-content: center; text-align: center;
-    font-size: 13px; color: var(--muted); padding: 8px; text-decoration: none;
-  }
-  a.tile.live {
-    border-style: solid;
-    border-color: rgba(255, 255, 255, 0.08);
-    color: var(--cream);
-    background: #18352d;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: flex-start;
-    text-align: left;
-    gap: 4px;
-    padding: 12px 10px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    transition: transform 0.12s ease, border-color 0.12s ease;
-  }
-  a.tile.live.theme-entendre { background: linear-gradient(165deg, #1c2c4e, #121a30); border-color: rgba(240, 197, 106, 0.28); }
-  a.tile.live.theme-staircase { background: linear-gradient(165deg, #234434, #163026); border-color: rgba(125, 190, 150, 0.28); }
-  a.tile.live.theme-gallery { background: linear-gradient(165deg, #3a2c22, #241c16); border-color: rgba(212, 176, 122, 0.28); }
-  a.tile.live.theme-which-first { background: linear-gradient(165deg, #2c3a5c, #1c2438); border-color: rgba(168, 184, 216, 0.28); }
-  a.tile.live.theme-word-chain { background: linear-gradient(165deg, #1d4a56, #123038); border-color: rgba(126, 200, 212, 0.28); }
-  /* Tiles carry a Play pill, so they grow with their content instead of staying near-square. */
-  .banner, a.tile.live { cursor: pointer; }
-  .tile.live { aspect-ratio: auto; }
-  .banner.picked, a.tile.live.picked { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .tile-play { align-self: stretch; margin-top: 8px; padding: 7px; border-radius: 99px; background: var(--accent); color: #1b1710; font-weight: 700; font-size: 0.85rem; text-align: center; }
-  a.tile.live.done { filter: saturate(0.4); border-color: rgba(125, 190, 150, 0.4); }
-  a.tile.live:hover, a.tile.live:focus-visible { border-color: var(--accent); color: #fff; outline: none; }
-  a.tile.live:active { transform: scale(0.98); }
-  a.tile.live strong { display: block; font-size: 14px; font-weight: 650; margin-bottom: 0; }
-  a.tile.live span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 11px; color: #d7d0c4; background: rgba(0, 0, 0, 0.28); border-radius: 999px; padding: 2px 7px; max-width: 100%; line-height: 1.25; }
-  a.tile.live .tile-logo {
-    display: block;
-    width: min(52px, 46%);
-    aspect-ratio: 1 / 1;
-    height: auto;
-    margin: 0 0 auto;
-    border-radius: 12px;
-    object-fit: cover;
-    background: rgba(0, 0, 0, 0.18);
-  }
-  a.tile.live strong, a.tile.live span, a.tile.live .tile-done { max-width: 100%; overflow-wrap: anywhere; }
-  a.tile.live .tile-done { font-size: 11px; color: var(--done); background: transparent; padding: 0; }
-  .foot { margin-top: 32px; font-size: 13px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
-  .foot a:hover, .foot a:focus-visible { color: var(--cream); }
-
-  @media (max-width: 400px) {
-    .tile { padding: 8px; font-size: 12px; }
-    a.tile.live { gap: 3px; padding: 10px 8px; }
-    a.tile.live strong { font-size: 13px; }
-    a.tile.live span { font-size: 10px; }
-  }
-
-  a.tile.live .tile-play { display: block; -webkit-line-clamp: none; background: var(--accent); color: #1b1710; font-size: 0.85rem; padding: 7px; max-width: none; flex: none; }
-  @media (min-width: 640px) {
-    .wrap { padding: 12px 24px 40px; }
-    .banner { padding: 32px 28px 24px; min-height: 320px; }
-    .name { font-size: 48px; }
-    .desc { font-size: 17px; }
-    .grid { gap: 12px; }
-  }
-  @media (min-width: 900px) {
-    .wrap { padding: 16px 32px 48px; }
-    .shelf {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-      gap: 18px 20px;
-      align-items: start;
-    }
-    .banner { min-height: 340px; }
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    a.tile.live { min-height: 148px; aspect-ratio: auto; }
-    .tile { aspect-ratio: auto; min-height: 148px; }
-  }
 </style>
 </head>
 <body class="ui-arcade">
@@ -258,6 +95,7 @@
     <nav class="site-menu" id="site-menu" hidden aria-label="Site">
       <a href="index.html" aria-current="page">Home</a>
       <a href="leaderboard.html">Leaderboard</a>
+      <a href="archive/">Archive</a>
     </nav>
   </div>
   <a class="site-chrome-brand" href="index.html">Kage Daily</a>
@@ -268,38 +106,44 @@
 </header>
 <div class="wrap">
   <p class="site-auth-error" id="auth-error" role="status" hidden></p>
+  <h1 class="sr-only">Kage Daily: three daily puzzles</h1>
 
-  <main class="shelf">
-    <div class="shelf-main">
-      <section class="banner theme-entendre" id="today-box" aria-labelledby="today-title">
-        <p class="kicker" id="today-kicker">Today's puzzle</p>
-        <p class="banner-status" id="today-status" hidden>Finished today</p>
-        <img class="banner-logo" id="today-logo" src="assets/entendre-logo.png" width="72" height="72" alt="">
-        <h1 class="name" id="today-title">Entendre</h1>
-        <p class="desc" id="today-desc">Two categories. Two minutes. Words that fit both score the most.</p>
-        <a class="play" id="today-play" href="entendre/">Play today</a>
-        <p class="timer" id="timer" aria-live="off">Next puzzle in <strong id="countdown">--:--:--</strong></p>
-      </section>
+  <section class="intro" id="intro" aria-labelledby="intro-title">
+    <h2 class="label" id="intro-title">What is Kage Daily?</h2>
+    <p>Three short puzzles, new every day, free with no sign-up. Play each once, keep a streak and compare your score with everyone else’s.</p>
+  </section>
 
-      <section class="streak" aria-labelledby="streak-title">
-        <div class="streak-head">
-          <h2 id="streak-title">Your week</h2>
-          <span class="streak-count" id="streak-count"></span>
-        </div>
-        <div class="days" id="days"></div>
-      </section>
-    </div>
+  <main>
+    <div id="featured"></div>
+    <div class="pair" id="pair"></div>
 
-    <div class="shelf-rail">
-      <h2 class="section-title" id="more-title">More games</h2>
-      <div class="grid" id="games-grid" aria-label="More games">
-        <!-- Filled by renderGameBoxes(): unfinished bubble up; finished drop below. -->
+    <section class="week" aria-labelledby="week-title">
+      <div class="week-head">
+        <h2 class="label" id="week-title">Your week</h2>
+        <span class="streak-count" id="streak-count"></span>
       </div>
-    </div>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div id="scores"></div>
+      <a class="rank" id="rank" href="leaderboard.html">See where you rank</a>
+      <div class="how" data-how="staircase" hidden>
+        <h2 class="label">How to play Staircase</h2>
+        <p>One category a day. You have one minute to fill the steps with words from it, one word for each length. Each step scores 10 points plus the number of letters.</p>
+      </div>
+      <div class="how" data-how="word-chain" hidden>
+        <h2 class="label">How to play Word Chain</h2>
+        <p>Start with today’s letter. Each next word begins with the last letter of the one before. You have one minute. Longer and rarer words score more.</p>
+      </div>
+      <div class="how" data-how="madehere" hidden>
+        <h2 class="label">How to play MadeHere</h2>
+        <p>Five products a day. Pin on the globe where each one is made. Each is worth up to 35 points, the right country or continent helps, and a perfect pin earns 5 extra, for 200 in all.</p>
+      </div>
+    </section>
   </main>
 
   <footer class="foot">
     <a href="about.html">About</a>
+    <a href="about.html#how-to-play">How to play</a>
+    <a href="archive/">Archive</a>
     <a href="privacy.html">Privacy</a>
     <a href="contact.html">Contact</a>
   </footer>
@@ -313,281 +157,154 @@
 <script>
   (function () {
     var TZ = 'America/New_York';
-    var PLAYED_KEY = 'entendre_played';
-    var SCORES_KEY = 'entendre_scores';
-    var STAIRCASE_PLAYED_KEY = 'staircase_played';
-    // Legacy key name (portrait_played): keep so unfinished-bubble / streak state survives the Gallery rename.
-    var GALLERY_PLAYED_KEY = 'portrait_played';
-    var WHICH_FIRST_PLAYED_KEY = 'which_first_played';
-    var WORD_CHAIN_PLAYED_KEY = 'word_chain_played';
-    var COMING_SOON_SLOTS = 0;
-    // Canonical order: Entendre → Staircase → Gallery → Which First → Word Chain → future. Unfinished bubble to the top box.
     var GAMES = [
-      {
-        id: 'entendre',
-        name: 'Entendre',
-        blurb: 'Two categories. Two minutes. Words that fit both score the most.',
-        tileBlurb: 'Double meanings',
-        href: 'entendre/',
-        theme: 'theme-entendre',
-        logo: 'assets/entendre-logo.png',
-        playedKey: PLAYED_KEY
-      },
-      {
-        id: 'staircase',
-        name: 'Staircase',
-        blurb: 'Climb a category by filling words of increasing length.',
-        tileBlurb: 'Daily climb',
-        href: 'staircase/',
-        theme: 'theme-staircase',
-        logo: 'assets/staircase-logo.png',
-        playedKey: STAIRCASE_PLAYED_KEY
-      },
-      {
-        id: 'gallery',
-        name: 'Gallery',
-        blurb: 'One theme, three rounds of six. Guess who or give up to move on — and the theme anytime.',
-        tileBlurb: 'Theme · three rounds',
-        href: 'gallery/',
-        theme: 'theme-gallery',
-        logo: 'assets/gallery-logo.svg',
-        playedKey: GALLERY_PLAYED_KEY
-      },
-      {
-        id: 'which-first',
-        name: 'Which First',
-        blurb: 'Two images each round. Tap which came first. Five rounds, easy to hard.',
-        tileBlurb: 'Five rounds · tap which first',
-        href: 'which-first/',
-        theme: 'theme-which-first',
-        logo: 'assets/which-first-logo.svg',
-        playedKey: WHICH_FIRST_PLAYED_KEY
-      },
-      {
-        id: 'word-chain',
-        name: 'Word Chain',
-        blurb: 'One minute. Start with today’s letter, then chain each word from the last letter of the one before.',
-        tileBlurb: 'One minute · chain words',
-        href: 'word-chain/',
-        theme: 'theme-word-chain',
-        logo: 'assets/word-chain-logo.svg',
-        playedKey: WORD_CHAIN_PLAYED_KEY
-      }
+      { id: 'staircase', name: 'Staircase', blurb: 'Climb a category by filling words of increasing length.', short: 'Climb the lengths', logo: 'assets/staircase-logo.png', played: 'staircase_played', scores: 'staircase_scores' },
+      { id: 'word-chain', name: 'Word Chain', blurb: 'One minute. Start with today’s letter, then chain each word from the last letter of the one before.', short: 'One minute of words', logo: 'assets/word-chain-logo.svg', played: 'word_chain_played', scores: 'word_chain_scores' },
+      { id: 'madehere', name: 'MadeHere', blurb: 'Five products. Pin on the globe where each one is made.', short: 'Pin the factory', logo: 'assets/madehere-logo.svg', played: 'madehere_played', scores: 'madehere_scores' }
     ];
-    var remote = null; // scores from the signed-in account; null until loaded, when signed out, or when the account has no list
-    var acct = window.EntendreAccount;
-    var pickedId = null; // game card the player tapped; its scores fill "Your week"
-    var featuredId = null;
+    var tab = 'all';
 
-    function nyDateString(d) {
+    function nyDate(d) {
       return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
     }
-
-    function shiftDate(dateStr, days) {
-      var d = new Date(dateStr + 'T12:00:00Z');
-      d.setUTCDate(d.getUTCDate() + days);
+    function shift(day, n) {
+      var d = new Date(day + 'T12:00:00Z');
+      d.setUTCDate(d.getUTCDate() + n);
       return d.toISOString().slice(0, 10);
     }
-
-    function weekdayLetter(dateStr) {
-      return new Date(dateStr + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'narrow', timeZone: 'UTC' });
+    function letter(day) {
+      return new Date(day + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'narrow', timeZone: 'UTC' });
     }
-
-    function readJson(key, fallback) {
-      try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); } catch (e) { return fallback; }
+    function read(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch (e) { return fallback; }
     }
-
-    function signedIn() { return !!(acct && acct.current()); }
-
-    function scoresForView() {
-      var local = readJson(SCORES_KEY, {});
-      if (!signedIn() || !remote) return local;
-      var merged = {};
-      Object.keys(local).forEach(function (d) { merged[d] = local[d]; });
-      Object.keys(remote).forEach(function (d) { merged[d] = remote[d]; });
-      return merged;
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
     }
-
-    function playedDates() {
-      var list = readJson(PLAYED_KEY, []);
-      if (signedIn() && remote) Object.keys(remote).forEach(function (d) { if (list.indexOf(d) < 0) list.push(d); });
-      return list;
+    function scoreOn(g, day) {
+      var v = read(g.scores, {})[day];
+      if (typeof v !== 'number') return null;
+      // MadeHere scores saved on the old scale (thousands) are shown on the 200-point scale.
+      if (g.id === 'madehere' && v > 200) v = Math.min(200, Math.round(v * 200 / 26200));
+      return Math.round(v);
     }
+    function doneOn(g, day) { return read(g.played, []).indexOf(day) >= 0; }
+    function fmt(v) { return v == null ? '—' : v >= 1000 ? (v / 1000).toFixed(1) + 'k' : String(v); }
 
-    function gameFinishedToday(game, today) {
-      if (game.id === 'entendre') return playedDates().indexOf(today) >= 0;
-      return readJson(game.playedKey, []).indexOf(today) >= 0;
-    }
-
-    // Unfinished first (canonical order), then finished (same order). First slot = top box.
-    function orderedGames(today) {
-      var open = [];
-      var done = [];
-      GAMES.forEach(function (g) {
-        if (gameFinishedToday(g, today)) done.push(g);
-        else open.push(g);
-      });
-      return open.concat(done);
-    }
-
-    function renderGameBoxes() {
-      var today = nyDateString(new Date());
-      var ordered = orderedGames(today);
-      var featured = ordered[0] || GAMES[0];
-      featuredId = featured.id;
-      var rest = ordered.slice(1);
-      var box = document.getElementById('today-box');
-      var status = document.getElementById('today-status');
-      var finished = gameFinishedToday(featured, today);
-
-      box.className = 'banner ' + featured.theme + (finished ? ' done' : '');
-      document.getElementById('today-kicker').textContent = finished ? 'Finished today' : "Today's puzzle";
-      status.hidden = !finished;
-      var logo = document.getElementById('today-logo');
-      logo.src = featured.logo;
+    function card(g, today, featured) {
+      var done = doneOn(g, today);
+      var box = el('div', 'card theme-' + g.id + (tab === g.id ? ' picked' : ''));
+      box.setAttribute('data-game', g.id);
+      if (featured) box.appendChild(el('h2', 'label', 'Today’s puzzle'));
+      var title = el('h3');
+      var logo = el('img', 'logo');
+      logo.src = g.logo;
       logo.alt = '';
-      document.getElementById('today-title').textContent = featured.name;
-      box.classList.toggle('picked', shownId() === featured.id);
-      document.getElementById('today-desc').textContent = featured.blurb;
-      var play = document.getElementById('today-play');
-      play.href = featured.href;
-      play.textContent = finished ? 'Play again' : 'Play today';
+      title.appendChild(logo);
+      title.appendChild(document.createTextNode(g.name));
+      box.appendChild(title);
+      box.appendChild(el('p', '', featured ? g.blurb : g.short));
+      var score = scoreOn(g, today);
+      var go = el('a', 'pill' + (done ? ' done' : ''), done ? '✓ ' + (score == null ? 'Done' : fmt(score)) : (featured ? 'Play today' : 'Play'));
+      go.href = g.id + '/';
+      if (done) go.setAttribute('aria-label', g.name + ' finished' + (score == null ? '' : ', score ' + score) + '. Open again');
+      box.appendChild(go);
+      // The pill opens the game; the rest of the card shows that game's week.
+      box.onclick = function (e) { if (!e.target.closest('a')) { tab = g.id; render(); } };
+      return box;
+    }
 
-      var grid = document.getElementById('games-grid');
-      grid.innerHTML = '';
-      rest.forEach(function (g) {
-        var done = gameFinishedToday(g, today);
-        var a = document.createElement('a');
-        a.className = 'tile live ' + g.theme + (done ? ' done' : '');
-        a.href = g.href;
-        if (shownId() === g.id) a.className += ' picked';
-        a.onclick = function (e) {
-          // Only the Play pill opens the game; the rest of the card shows its week.
-          if (e.target.className === 'tile-play' || e.metaKey || e.ctrlKey) return;
-          e.preventDefault();
-          pick(g.id);
-        };
-        var mark = document.createElement('img');
-        mark.className = 'tile-logo';
-        mark.src = g.logo;
-        mark.width = 56;
-        mark.height = 56;
-        mark.alt = '';
-        a.appendChild(mark);
-        var strong = document.createElement('strong');
-        strong.textContent = g.name;
-        a.appendChild(strong);
-        var span = document.createElement('span');
-        span.textContent = g.tileBlurb;
-        a.appendChild(span);
-        if (done) {
-          var doneLabel = document.createElement('span');
-          doneLabel.className = 'tile-done';
-          doneLabel.textContent = 'Done';
-          a.appendChild(doneLabel);
-        }
-        var go = document.createElement('span');
-        go.className = 'tile-play';
-        go.textContent = done ? 'Play again' : 'Play';
-        a.appendChild(go);
-        grid.appendChild(a);
+    function weekTable(days) {
+      var table = el('table');
+      var head = table.insertRow();
+      head.appendChild(el('th'));
+      days.forEach(function (d) { head.appendChild(el('th', '', letter(d))); });
+      var totals = days.map(function () { return null; });
+      function row(name, values, cls) {
+        var tr = table.insertRow();
+        if (cls) tr.className = cls;
+        var th = el('th', '', name);
+        th.scope = 'row';
+        tr.appendChild(th);
+        values.forEach(function (v) { tr.appendChild(el('td', '', fmt(v))); });
+      }
+      GAMES.forEach(function (g) {
+        var values = days.map(function (d) { return scoreOn(g, d); });
+        values.forEach(function (v, i) { if (v != null) totals[i] = (totals[i] || 0) + v; });
+        row(g.name, values);
       });
-      for (var i = 0; i < COMING_SOON_SLOTS; i++) {
-        var soon = document.createElement('div');
-        soon.className = 'tile';
-        soon.setAttribute('aria-disabled', 'true');
-        soon.textContent = 'Coming soon';
-        grid.appendChild(soon);
-      }
-      document.getElementById('more-title').textContent = rest.length ? 'More games' : 'Coming soon';
+      row('Total', totals, 'total');
+      return table;
     }
 
-    // The tapped card, else the last unfinished-order game finished today, else the featured one.
-    function shownId() {
-      if (pickedId) return pickedId;
-      var today = nyDateString(new Date());
-      var done = GAMES.filter(function (g) { return gameFinishedToday(g, today); });
-      return done.length ? done[done.length - 1].id : featuredId;
+    function dayBoxes(g, days) {
+      var wrap = el('div', 'days');
+      days.forEach(function (d) {
+        var cell = el('div', 'day', letter(d));
+        cell.appendChild(el('b', '', fmt(scoreOn(g, d))));
+        wrap.appendChild(cell);
+      });
+      return wrap;
     }
 
-    function shownGame() {
-      var id = shownId();
-      return GAMES.filter(function (g) { return g.id === id; })[0] || GAMES[0];
-    }
+    function render() {
+      var today = nyDate(new Date());
+      var days = [];
+      for (var i = 6; i >= 0; i--) days.push(shift(today, -i));
 
-    function pick(id) {
-      pickedId = id;
-      renderGameBoxes();
-      renderWeek();
-    }
+      // Unfinished games first, so the big card is always something left to play.
+      var open = GAMES.filter(function (g) { return !doneOn(g, today); });
+      var ordered = open.concat(GAMES.filter(function (g) { return doneOn(g, today); }));
+      var featured = document.getElementById('featured');
+      var pair = document.getElementById('pair');
+      featured.innerHTML = '';
+      pair.innerHTML = '';
+      featured.appendChild(card(ordered[0], today, true));
+      ordered.slice(1).forEach(function (g) { pair.appendChild(card(g, today, false)); });
 
-    function renderWeek() {
-      var today = nyDateString(new Date());
-      var played = playedDates();
-      var scores = scoresForView();
-      var days = document.getElementById('days');
-      days.innerHTML = '';
-      document.getElementById('streak-title').textContent = 'Your week · ' + shownGame().name;
-      for (var i = 6; i >= 0; i--) {
-        var ds = shiftDate(today, -i);
-        var isPlayed = played.indexOf(ds) >= 0;
-        var has = typeof scores[ds] === 'number';
-        var cell = document.createElement('div');
-        cell.className = 'day';
-        var dot = document.createElement('div');
-        dot.className = 'dot' + (isPlayed ? ' done' : '') + (i === 0 ? ' today' : '');
-        dot.setAttribute('aria-hidden', 'true');
-        cell.appendChild(dot);
-        cell.appendChild(document.createTextNode(weekdayLetter(ds)));
-        var score = document.createElement('div');
-        score.className = 'score';
-        score.textContent = has ? String(scores[ds]) : (i === 0 && !isPlayed ? 'play' : '—');
-        score.setAttribute('aria-hidden', 'true');
-        cell.appendChild(score);
-        var label = document.createElement('span');
-        label.className = 'sr-only';
-        label.textContent = isPlayed ? (has ? ' played, score ' + scores[ds] : ' played') : ' not played';
-        cell.appendChild(label);
-        days.appendChild(cell);
-      }
+      var tabs = document.getElementById('tabs');
+      tabs.innerHTML = '';
+      [{ id: 'all', name: 'All' }].concat(GAMES).forEach(function (t) {
+        var b = el('button', '', t.name);
+        b.type = 'button';
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-selected', String(tab === t.id));
+        b.onclick = function () { tab = t.id; render(); };
+        tabs.appendChild(b);
+      });
 
-      var start = played.indexOf(today) >= 0 ? 0 : 1;
+      var scores = document.getElementById('scores');
+      scores.innerHTML = '';
+      var shown = GAMES.filter(function (g) { return g.id === tab; })[0];
+      scores.appendChild(shown ? dayBoxes(shown, days) : weekTable(days));
+      document.getElementById('rank').href = 'leaderboard.html' + (shown ? '?view=' + shown.id : '');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-how]'), function (n) {
+        n.hidden = n.getAttribute('data-how') !== tab;
+      });
+
+      // Streak: days in a row with at least one of the selected games played.
+      var lists = (shown ? [shown] : GAMES).map(function (g) { return read(g.played, []); });
+      function any(day) { return lists.some(function (l) { return l.indexOf(day) >= 0; }); }
       var streak = 0;
-      for (var j = start; played.indexOf(shiftDate(today, -j)) >= 0; j++) streak++;
-      document.getElementById('streak-count').textContent = streak > 0 ? streak + '-day streak' : 'Play today to start a streak';
+      for (var j = any(today) ? 0 : 1; any(shift(today, -j)); j++) streak++;
+      document.getElementById('streak-count').textContent = streak > 0 ? streak + '-day streak' : '';
     }
 
-    function refreshScores() {
-      remote = null;
-      renderWeek();
-      renderGameBoxes();
-      if (signedIn()) acct.loadScores().then(function (s) { remote = s; renderWeek(); renderGameBoxes(); });
-    }
+    // The intro is for first-time visitors: hidden once seen, or if this device has played anything before.
+    var returning = read('kd_visited', 0) || GAMES.map(function (g) { return g.played; })
+      .concat(['entendre_played', 'portrait_played', 'which_first_played'])
+      .some(function (k) { return read(k, []).length > 0; });
+    document.getElementById('intro').hidden = !!returning;
+    try { localStorage.setItem('kd_visited', '1'); } catch (e) { /* private mode */ }
 
-    function secondsUntilMidnightNY() {
-      var parts = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
-        .formatToParts(new Date());
-      var n = {};
-      parts.forEach(function (p) { n[p.type] = parseInt(p.value, 10); });
-      return 86400 - (n.hour * 3600 + n.minute * 60 + n.second);
-    }
-
-    function pad(n) { return (n < 10 ? '0' : '') + n; }
-
-    function tick() {
-      var s = secondsUntilMidnightNY();
-      var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
-      document.getElementById('countdown').textContent = pad(h) + ':' + pad(m) + ':' + pad(sec);
-    }
-
-    if (window.SiteChrome) window.SiteChrome.init({ onAuthChange: refreshScores });
-    document.getElementById('today-box').onclick = function (e) {
-      if (!e.target.closest('a')) pick(featuredId);
-    };
-    renderGameBoxes();
-    renderWeek();
-    tick();
-    setInterval(tick, 1000);
+    if (window.SiteChrome) window.SiteChrome.init({ onAuthChange: render });
+    render();
+    // Coming back from a game (back button or another tab) must show the new score.
+    window.addEventListener('pageshow', render);
+    window.addEventListener('focus', render);
   })();
 </script>
 </body>
