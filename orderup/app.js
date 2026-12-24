@@ -38,7 +38,7 @@
     }).then(function (res) {
       if (res.status === 401 && (tries || 0) < 6) return wait(700).then(function () { return call(method, body, (tries || 0) + 1); });
       return res.json().then(function (data) {
-        if (!data || (!data.stack && !data.error)) throw new Error('bad reply');
+        if (!data || (!data.stack && !data.error)) throw new Error('bad reply ' + res.status);
         data.status = res.status;
         return data;
       });
@@ -52,15 +52,16 @@
     $('retry').hidden = true;
     call('GET').then(function (data) {
       if (run !== loadRun) return;
-      if (!data.stack) throw new Error(data.error);
+      if (!data.stack) throw new Error(data.status + ' ' + data.error);
       state = data;
       remember();
       render();
       message('');
-    }).catch(function () {
+    }).catch(function (err) {
       if (run !== loadRun) return;
       $('title').textContent = 'OrderUp';
-      message('Couldn’t load today’s ranking.');
+      // The reason is shown to make a report from a phone useful (staging only for now).
+      message('Couldn’t load today’s ranking. (' + ((err && (err.code || err.message)) || 'unknown') + ')');
       $('retry').hidden = false;
     });
   }
