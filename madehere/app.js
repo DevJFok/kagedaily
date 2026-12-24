@@ -199,9 +199,9 @@
     $('endStreak').textContent = 'Streak ' + (streak.count || 0);
     $('endHigh').textContent = 'High score ' + high;
     if (state.mode === 'daily' && !roomCode) {
-      try {
-        if (root.postScore) root.postScore(state.date, 'madehere', 'daily', state.total, 'daily', '00001', 'madehere');
-      } catch (e) { /* never stops the results card */ }
+      root.ScoreCurve.show({ game: 'madehere', date: state.date, a: 'madehere', b: 'daily', score: state.total });
+    } else {
+      root.ScoreCurve.hide();
     }
     $('saveNote').hidden = !(roomCode || (state.mode === 'daily' && root.postScore));
     $('saveNote').textContent = roomCode

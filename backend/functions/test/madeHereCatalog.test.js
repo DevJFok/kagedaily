@@ -12,7 +12,7 @@ const bundled = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/madeher
 test('bundled MadeHere seed matches the play catalog', () => {
   assert.deepEqual(bundled.products.map((p) => p.id), liveSeed.products.map((p) => p.id));
   assert.equal(seedProducts().length, liveSeed.products.length);
-  assert.ok(seedProducts().every((p) => p.id && p.name && p.fact && p.locations.length >= 2));
+  assert.ok(seedProducts().every((p) => p.id && p.name && p.fact && p.locations.length >= 1));
 });
 
 test('product authoring requires id, name, fact, and real site coordinates', () => {
@@ -34,7 +34,7 @@ test('product authoring requires id, name, fact, and real site coordinates', () 
   assert.equal(validateProduct({ ...good, id: 'Bad Id' }).ok, false);
   assert.equal(validateProduct({ ...good, name: '' }).ok, false);
   assert.equal(validateProduct({ ...good, fact: 'too short' }).ok, false);
-  assert.equal(validateProduct({ ...good, locations: good.locations.slice(0, 1) }).ok, false);
+  assert.equal(validateProduct({ ...good, locations: [] }).ok, false);
   assert.equal(validateProduct({
     ...good,
     locations: [{ lat: 0, lon: 0, city: 'Nowhere', country: 'Ocean' }, good.locations[1]],

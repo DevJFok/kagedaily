@@ -307,6 +307,12 @@
       ' × ' + s.longestWordLength + (s.bonus ? ' + ' + s.bonus + ' bonus' : '');
   }
 
+  function showCurve(score, post) {
+    var letter = String((state.daily && state.daily.letter) || 'a').toLowerCase();
+    if (!/^[a-z]$/.test(letter)) letter = 'a';
+    root.ScoreCurve.show({ game: 'word-chain', date: state.daily.date, a: letter, b: 'word chain', score: score, post: post });
+  }
+
   function finish() {
     if (state.finished || !state.daily) return;
     state.finished = true;
@@ -320,15 +326,10 @@
       if (root.WordChainRooms) root.WordChainRooms.finished(s.score, {});
     } else {
       markPlayed(s.score);
-      try {
-        var letter = String((state.daily && state.daily.letter) || 'a').toLowerCase();
-        if (!/^[a-z]$/.test(letter)) letter = 'a';
-        if (root.postScore) {
-          root.postScore(state.daily.date, letter, 'word chain', s.score, 'daily', '00001', 'word-chain');
-        }
-      } catch (e) { /* never stops the results card */ }
       $('saveNote').textContent = root.postScore ? 'Score saved.' : 'Score kept on this device.';
+      showCurve(s.score, true);
     }
+    if (roomCode) root.ScoreCurve.hide();
     $('end').hidden = false;
   }
 
@@ -343,6 +344,7 @@
     $('endTitle').textContent = 'Results';
     fillEndCard(s);
     $('saveNote').textContent = '';
+    if (!roomCode) showCurve(s.score, false);
     $('end').hidden = false;
   }
 

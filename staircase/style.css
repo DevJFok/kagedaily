@@ -274,13 +274,6 @@ body.input-focused #again { display: none !important; }
 .end-top .final { font-size: clamp(2rem, 9vw, 2.4rem); }
 .final { font-size: 2.6rem; font-weight: 800; color: var(--good); line-height: 1; }
 .label { color: var(--muted); margin-bottom: 12px; }
-.curve-box { min-width: 0; }
-.curve-box svg { width: 100%; height: auto; display: block; overflow: visible; }
-.curve-area { fill: var(--accent); fill-opacity: 0.35; stroke: var(--ink); stroke-width: 1.5; }
-.curve-line { fill: none; stroke: var(--ink); stroke-width: 1.5; }
-.curve-you { stroke: var(--bad); stroke-width: 2; }
-.curve-you-label { fill: var(--bad); font-weight: 700; font-size: 8px; }
-.curve-dot { fill: var(--bad); stroke: var(--ink); stroke-width: 0.8; }
 .curve-text { fill: var(--ink); font-size: 7px; opacity: 0.7; }
 .beat { min-height: 1.3rem; margin: 8px 0 14px; font-weight: 700; }
 @media (max-width: 360px) {
@@ -297,3 +290,5 @@ body.input-focused #again { display: none !important; }
   :root { --tile: 40px; }
   .wrap { max-width: 640px; padding-top: 12px; }
 }
+
+.end-top { display: block; text-align: center; }

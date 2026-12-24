@@ -1,5 +1,5 @@
 /* MadeHere globe on MapLibre GL, with self-hosted Natural Earth data (public domain).
- * Same interface as globe.js, which stays as the fallback. Borders, cities and names are drawn as
+ * Same interface as globe.js, which stays as the fallback. Borders, country names and city lights are drawn as
  * vectors, so they stay sharp at any zoom, and the map follows the finger, so dragging slows as you zoom in. */
 (function (root) {
   'use strict';
@@ -28,47 +28,49 @@
     return out;
   }
 
+  // Glow size grows with zoom and shrinks with rank (0 is the largest city).
+  function lightRadius(scale) {
+    function at(px) { return ['*', scale * px, ['max', 0.35, ['-', 1.5, ['*', 0.13, ['get', 'rank']]]]]; }
+    return ['interpolate', ['linear'], ['zoom'], 1, at(1.2), 4, at(2.4), 7, at(4.5), 10, at(8)];
+  }
+
   function style(base) {
     function data(name) { return { type: 'geojson', data: base + name + '.json', maxzoom: 10 }; }
-    function cityLayers(id, maxRank, minzoom, size) {
-      var filter = ['<=', ['get', 'rank'], maxRank];
-      return [
-        { id: id + '-dot', type: 'circle', source: 'cities', minzoom: minzoom, filter: filter,
-          paint: { 'circle-radius': 2.6, 'circle-color': '#ffffff', 'circle-stroke-width': 1, 'circle-stroke-color': '#0b1a2e' } },
-        { id: id + '-name', type: 'symbol', source: 'cities', minzoom: minzoom, filter: filter,
-          layout: { 'text-field': ['get', 'name'], 'text-size': size, 'text-anchor': 'left', 'text-offset': [0.55, 0],
-            'symbol-sort-key': ['get', 'rank'] },
-          paint: { 'text-color': '#ffffff', 'text-halo-color': '#0b1a2e', 'text-halo-width': 1.4 } },
-      ];
-    }
     return {
       version: 8,
       projection: { type: 'globe' },
       sources: {
         countries: data('countries'), states: data('states'), lakes: data('lakes'),
-        'country-labels': data('country-labels'), cities: data('cities'),
+        'country-labels': data('country-labels'), cities: data('cities'), urban: data('urban'),
         line: { type: 'geojson', data: empty() },
       },
       sky: { 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.9, 4, 0.3, 6, 0] },
       layers: [
-        { id: 'ocean', type: 'background', paint: { 'background-color': '#12365c' } },
-        { id: 'land', type: 'fill', source: 'countries', paint: { 'fill-color': '#4d7a52' } },
-        { id: 'lakes', type: 'fill', source: 'lakes', paint: { 'fill-color': '#12365c' } },
+        { id: 'ocean', type: 'background', paint: { 'background-color': '#0a1a33' } },
+        { id: 'land', type: 'fill', source: 'countries', paint: { 'fill-color': '#1d3b3a' } },
+        { id: 'lakes', type: 'fill', source: 'lakes', paint: { 'fill-color': '#0a1a33' } },
         { id: 'states', type: 'line', source: 'states', minzoom: 3.2,
           paint: { 'line-color': 'rgba(244,239,230,0.38)', 'line-width': 0.8, 'line-dasharray': [3, 2] } },
         { id: 'borders', type: 'line', source: 'countries',
-          paint: { 'line-color': '#e9f0d8', 'line-width': ['interpolate', ['linear'], ['zoom'], 0, 0.6, 6, 1.6] } },
+          paint: { 'line-color': '#8fb7c9', 'line-width': ['interpolate', ['linear'], ['zoom'], 0, 0.6, 6, 1.6] } },
         { id: 'country-name', type: 'symbol', source: 'country-labels', maxzoom: 6,
           filter: ['step', ['zoom'], ['<=', ['get', 'rank'], 2], 2.4, ['<=', ['get', 'rank'], 4], 3.6, true],
           layout: { 'text-field': ['get', 'name'], 'text-size': ['interpolate', ['linear'], ['zoom'], 1, 10, 5, 15],
             'symbol-sort-key': ['get', 'rank'], 'text-transform': 'uppercase', 'text-letter-spacing': 0.06 },
-          paint: { 'text-color': '#f7f2e2', 'text-halo-color': '#22402c', 'text-halo-width': 1.3 } },
-      ].concat(
-        cityLayers('major', 2, 3.2, 12),
-        cityLayers('mid', 5, 4.6, 12),
-        cityLayers('town', 20, 6, 12),
-        [{ id: 'answer-line', type: 'line', source: 'line', paint: { 'line-color': '#f0c56a', 'line-width': 2.4 } }]
-      ),
+          paint: { 'text-color': '#f7f2e2', 'text-halo-color': '#0f2627', 'text-halo-width': 1.3 } },
+        // City lights: real built-up areas, plus a glow on each populated place (bigger city, bigger glow).
+        { id: 'urban', type: 'fill', source: 'urban', minzoom: 3, paint: { 'fill-color': '#ffd479',
+          'fill-opacity': ['interpolate', ['linear'], ['zoom'], 3, 0.25, 5, 0.32, 8, 0.18] } },
+        { id: 'light-glow', type: 'circle', source: 'cities', paint: {
+          'circle-color': '#ffc861', 'circle-blur': 1, 'circle-opacity': 0.55,
+          'circle-radius': lightRadius(2.6) } },
+        { id: 'light-core', type: 'circle', source: 'cities', paint: {
+          'circle-color': '#fff1c4', 'circle-blur': 0.35,
+          'circle-opacity': ['interpolate', ['linear'], ['zoom'],
+            1, ['case', ['<=', ['get', 'rank'], 3], 0.9, 0], 4, ['case', ['<=', ['get', 'rank'], 6], 0.95, 0.35], 6, 0.95],
+          'circle-radius': lightRadius(0.8) } },
+        { id: 'answer-line', type: 'line', source: 'line', paint: { 'line-color': '#7fd8ff', 'line-width': 2.4 } },
+      ],
     };
   }
 

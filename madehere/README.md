@@ -8,7 +8,7 @@ Edit `madehere/products.json`. Each product needs:
 
 - `id`, `name`, `emoji` (or later an `image` path)
 - `fact`: one sentence shown after lock-in
-- `locations`: 2 to 4 `{ lat, lon, city, country, continent }`
+- `locations`: 1 to 4 `{ lat, lon, city, country, continent }`
 - optional `practiceOnly: true` to keep it out of the daily five
 
 Daily picks 5 non-practice products from a hash of the America/New_York date. Practice draws from the full list.

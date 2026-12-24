@@ -76,7 +76,7 @@
       "emoji": "🚘",
       "fact": "Honda assembles Civics in Japan, Indiana, Ontario, and other regional plants.",
       "locations": [
-        { "lat": 36.0915, "lon": 139.2310, "city": "Yorii", "country": "Japan", "continent": "Asia" },
+        { "lat": 36.0915, "lon": 139.231, "city": "Yorii", "country": "Japan", "continent": "Asia" },
         { "lat": 39.18, "lon": -85.92, "city": "Greensburg", "country": "United States", "continent": "North America" },
         { "lat": 44.16, "lon": -79.93, "city": "Alliston", "country": "Canada", "continent": "North America" }
       ]
@@ -202,7 +202,7 @@
       "fact": "Dyson designs in the UK and manufactures most machines in Malaysia, with work also in Singapore and the Philippines.",
       "locations": [
         { "lat": 1.49, "lon": 103.74, "city": "Johor", "country": "Malaysia", "continent": "Asia" },
-        { "lat": 1.30, "lon": 103.80, "city": "Singapore", "country": "Singapore", "continent": "Asia" },
+        { "lat": 1.3, "lon": 103.8, "city": "Singapore", "country": "Singapore", "continent": "Asia" },
         { "lat": 14.55, "lon": 121.02, "city": "Manila area", "country": "Philippines", "continent": "Asia" }
       ]
     },
@@ -224,7 +224,7 @@
       "fact": "Volkswagen builds Golfs in Wolfsburg and at plants such as Puebla, Mexico.",
       "locations": [
         { "lat": 52.43, "lon": 10.79, "city": "Wolfsburg", "country": "Germany", "continent": "Europe" },
-        { "lat": 19.04, "lon": -98.20, "city": "Puebla", "country": "Mexico", "continent": "North America" },
+        { "lat": 19.04, "lon": -98.2, "city": "Puebla", "country": "Mexico", "continent": "North America" },
         { "lat": 23.021, "lon": 113.122, "city": "Foshan", "country": "China", "continent": "Asia" }
       ]
     },
@@ -271,8 +271,8 @@
       "fact": "Sony’s flagship noise-cancelling headphones are assembled in Malaysia, China, and Thailand.",
       "locations": [
         { "lat": 3.07, "lon": 101.52, "city": "Klang", "country": "Malaysia", "continent": "Asia" },
-        { "lat": 31.30, "lon": 120.62, "city": "Suzhou", "country": "China", "continent": "Asia" },
-        { "lat": 13.76, "lon": 100.50, "city": "Bangkok area", "country": "Thailand", "continent": "Asia" }
+        { "lat": 31.3, "lon": 120.62, "city": "Suzhou", "country": "China", "continent": "Asia" },
+        { "lat": 13.76, "lon": 100.5, "city": "Bangkok area", "country": "Thailand", "continent": "Asia" }
       ]
     },
     {
@@ -284,6 +284,465 @@
       "locations": [
         { "lat": 51.53, "lon": -0.35, "city": "Greenford", "country": "United Kingdom", "continent": "Europe" },
         { "lat": 51.51, "lon": -0.13, "city": "London", "country": "United Kingdom", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "porsche-911-992",
+      "name": "Porsche 911 (992, 2019–)",
+      "emoji": "🏎️",
+      "fact": "The 992-generation 911 is assembled at Porsche's Zuffenhausen plant in Stuttgart.",
+      "locations": [
+        { "lat": 48.834, "lon": 9.152, "city": "Stuttgart", "country": "Germany", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "chevrolet-corvette-c8",
+      "name": "Chevrolet Corvette C8 (2020–)",
+      "emoji": "🏎️",
+      "fact": "Every mid-engine C8 Corvette is assembled in Bowling Green, Kentucky.",
+      "locations": [
+        { "lat": 36.9685, "lon": -86.4808, "city": "Bowling Green", "country": "United States", "continent": "North America" }
+      ]
+    },
+    {
+      "id": "ford-f150-2021",
+      "name": "Ford F-150 (14th gen, 2021–)",
+      "emoji": "🛻",
+      "fact": "Gas and hybrid F-150s come from Dearborn, Michigan, and Claycomo, Missouri, outside Kansas City.",
+      "locations": [
+        { "lat": 42.3223, "lon": -83.1763, "city": "Dearborn", "country": "United States", "continent": "North America" },
+        { "lat": 39.2008, "lon": -94.4886, "city": "Claycomo", "country": "United States", "continent": "North America" }
+      ]
+    },
+    {
+      "id": "bmw-x5-g05",
+      "name": "BMW X5 (G05, 2019–2026)",
+      "emoji": "🚙",
+      "fact": "The G05 X5 is built in Spartanburg, South Carolina, with a long-wheelbase version made in Shenyang for China.",
+      "locations": [
+        { "lat": 34.9495, "lon": -81.932, "city": "Spartanburg", "country": "United States", "continent": "North America" },
+        { "lat": 41.8057, "lon": 123.4315, "city": "Shenyang", "country": "China", "continent": "Asia" }
+      ]
+    },
+    {
+      "id": "nissan-gtr-r35",
+      "name": "Nissan GT-R (R35, 2007–2025)",
+      "emoji": "🏎️",
+      "fact": "The R35 GT-R was built at Nissan's Tochigi plant until the last car left the line in August 2025.",
+      "locations": [
+        { "lat": 36.439, "lon": 139.91, "city": "Kaminokawa", "country": "Japan", "continent": "Asia" }
+      ]
+    },
+    {
+      "id": "jeep-wrangler-jl",
+      "name": "Jeep Wrangler (JL, 2018–)",
+      "emoji": "🚙",
+      "fact": "The JL Wrangler is assembled in Toledo, Ohio, the home of Jeep since World War II.",
+      "locations": [
+        { "lat": 41.6528, "lon": -83.5379, "city": "Toledo", "country": "United States", "continent": "North America" }
+      ]
+    },
+    {
+      "id": "mercedes-g-class-w463",
+      "name": "Mercedes-Benz G-Class (W463)",
+      "emoji": "🚙",
+      "fact": "The G-Wagen is hand-assembled by Magna Steyr in Graz.",
+      "locations": [
+        { "lat": 47.0707, "lon": 15.4395, "city": "Graz", "country": "Austria", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "land-rover-defender-l663",
+      "name": "Land Rover Defender (L663, 2020–)",
+      "emoji": "🚙",
+      "fact": "The new-generation Defender left Britain: it is built in Nitra, Slovakia.",
+      "locations": [
+        { "lat": 48.3069, "lon": 18.0864, "city": "Nitra", "country": "Slovakia", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "mazda-mx5-nd",
+      "name": "Mazda MX-5 Miata (ND, 2016–)",
+      "emoji": "🚗",
+      "fact": "The fourth-generation Miata is built at Mazda's Ujina plant in Hiroshima.",
+      "locations": [
+        { "lat": 34.36, "lon": 132.485, "city": "Hiroshima", "country": "Japan", "continent": "Asia" }
+      ]
+    },
+    {
+      "id": "ford-mustang-s650",
+      "name": "Ford Mustang (S650, 2024–)",
+      "emoji": "🐎",
+      "fact": "The seventh-generation Mustang is assembled in Flat Rock, Michigan.",
+      "locations": [
+        { "lat": 42.0964, "lon": -83.2919, "city": "Flat Rock", "country": "United States", "continent": "North America" }
+      ]
+    },
+    {
+      "id": "ferrari-296-gtb",
+      "name": "Ferrari 296 GTB (2022–)",
+      "emoji": "🏎️",
+      "fact": "Ferrari builds the V6 hybrid 296 GTB at its Maranello factory.",
+      "locations": [
+        { "lat": 44.53, "lon": 10.866, "city": "Maranello", "country": "Italy", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "lamborghini-huracan",
+      "name": "Lamborghini Huracán (2014–2024)",
+      "emoji": "🏎️",
+      "fact": "The Huracán was built at Lamborghini's factory in Sant'Agata Bolognese.",
+      "locations": [
+        { "lat": 44.663, "lon": 11.133, "city": "Sant'Agata Bolognese", "country": "Italy", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "tesla-cybertruck",
+      "name": "Tesla Cybertruck (2023–)",
+      "emoji": "🛻",
+      "fact": "The stainless-steel Cybertruck is built at Giga Texas in Austin.",
+      "locations": [
+        { "lat": 30.222, "lon": -97.617, "city": "Austin", "country": "United States", "continent": "North America" }
+      ]
+    },
+    {
+      "id": "rivian-r1t",
+      "name": "Rivian R1T (2021–)",
+      "emoji": "🛻",
+      "fact": "Rivian builds the R1T in a former Mitsubishi plant in Normal, Illinois.",
+      "locations": [
+        { "lat": 40.5142, "lon": -88.9906, "city": "Normal", "country": "United States", "continent": "North America" }
+      ]
+    },
+    {
+      "id": "mini-hatch-f56",
+      "name": "Mini Hatch (F56, 2014–2024)",
+      "emoji": "🚗",
+      "fact": "The F56 Mini was built in Oxford, with extra production by VDL Nedcar in Born, Netherlands.",
+      "locations": [
+        { "lat": 51.732, "lon": -1.204, "city": "Oxford", "country": "United Kingdom", "continent": "Europe" },
+        { "lat": 51.033, "lon": 5.81, "city": "Born", "country": "Netherlands", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "rolls-royce-phantom-viii",
+      "name": "Rolls-Royce Phantom VIII (2017–)",
+      "emoji": "🚘",
+      "fact": "Each Phantom is hand-built at Rolls-Royce's Goodwood headquarters in West Sussex.",
+      "locations": [
+        { "lat": 50.859, "lon": -0.758, "city": "Goodwood", "country": "United Kingdom", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "boeing-737-max",
+      "name": "Boeing 737 MAX",
+      "emoji": "✈️",
+      "fact": "The 737 MAX is assembled in Renton, Washington, with an added line in Everett.",
+      "locations": [
+        { "lat": 47.493, "lon": -122.217, "city": "Renton", "country": "United States", "continent": "North America" },
+        { "lat": 47.923, "lon": -122.271, "city": "Everett", "country": "United States", "continent": "North America" }
+      ]
+    },
+    {
+      "id": "airbus-a350",
+      "name": "Airbus A350",
+      "emoji": "✈️",
+      "fact": "All A350 final assembly happens in Toulouse.",
+      "locations": [
+        { "lat": 43.629, "lon": 1.3638, "city": "Toulouse", "country": "France", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "f35-lightning-ii",
+      "name": "Lockheed Martin F-35 Lightning II",
+      "emoji": "✈️",
+      "fact": "F-35s are assembled mainly in Fort Worth, Texas, with further lines in Cameri, Italy, and near Nagoya.",
+      "locations": [
+        { "lat": 32.769, "lon": -97.441, "city": "Fort Worth", "country": "United States", "continent": "North America" },
+        { "lat": 45.529, "lon": 8.668, "city": "Cameri", "country": "Italy", "continent": "Europe" },
+        { "lat": 35.255, "lon": 136.924, "city": "Komaki", "country": "Japan", "continent": "Asia" }
+      ]
+    },
+    {
+      "id": "cessna-172-skyhawk",
+      "name": "Cessna 172 Skyhawk",
+      "emoji": "🛩️",
+      "fact": "Cessna moved 172 production from Wichita to Independence, Kansas, in the 1990s.",
+      "locations": [
+        { "lat": 37.158, "lon": -95.778, "city": "Independence", "country": "United States", "continent": "North America" }
+      ]
+    },
+    {
+      "id": "boeing-777",
+      "name": "Boeing 777",
+      "emoji": "✈️",
+      "fact": "Every 777 has been assembled at Boeing's giant Everett factory in Washington.",
+      "locations": [
+        { "lat": 47.923, "lon": -122.271, "city": "Everett", "country": "United States", "continent": "North America" }
+      ]
+    },
+    {
+      "id": "omega-speedmaster",
+      "name": "Omega Speedmaster Moonwatch",
+      "emoji": "⌚",
+      "fact": "Omega makes the Moonwatch at its headquarters in Biel/Bienne.",
+      "locations": [
+        { "lat": 47.1368, "lon": 7.2468, "city": "Biel/Bienne", "country": "Switzerland", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "grand-seiko-snowflake",
+      "name": "Grand Seiko Snowflake (SBGA211)",
+      "emoji": "⌚",
+      "fact": "The Spring Drive Snowflake is made at the Shinshu Watch Studio in Shiojiri, Nagano.",
+      "locations": [
+        { "lat": 36.115, "lon": 137.953, "city": "Shiojiri", "country": "Japan", "continent": "Asia" }
+      ]
+    },
+    {
+      "id": "leica-m11",
+      "name": "Leica M11 (2022–)",
+      "emoji": "📷",
+      "fact": "Leica assembles the M11 rangefinder in Wetzlar.",
+      "locations": [
+        { "lat": 50.559, "lon": 8.497, "city": "Wetzlar", "country": "Germany", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "hasselblad-x2d",
+      "name": "Hasselblad X2D 100C (2022–)",
+      "emoji": "📷",
+      "fact": "Hasselblad's medium-format X2D is handmade in Gothenburg.",
+      "locations": [
+        { "lat": 57.7089, "lon": 11.9746, "city": "Gothenburg", "country": "Sweden", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "martin-d28",
+      "name": "Martin D-28 guitar",
+      "emoji": "🎸",
+      "fact": "C. F. Martin has built the D-28 dreadnought in Nazareth, Pennsylvania, for decades.",
+      "locations": [
+        { "lat": 40.74, "lon": -75.3096, "city": "Nazareth", "country": "United States", "continent": "North America" }
+      ]
+    },
+    {
+      "id": "taylor-814ce",
+      "name": "Taylor 814ce guitar",
+      "emoji": "🎸",
+      "fact": "Taylor builds its 800 Series guitars in El Cajon, California.",
+      "locations": [
+        { "lat": 32.7948, "lon": -116.9625, "city": "El Cajon", "country": "United States", "continent": "North America" }
+      ]
+    },
+    {
+      "id": "zippo-lighter",
+      "name": "Zippo windproof lighter",
+      "emoji": "🔥",
+      "fact": "Zippo lighters have come out of Bradford, Pennsylvania, since 1933.",
+      "locations": [
+        { "lat": 41.9559, "lon": -78.6439, "city": "Bradford", "country": "United States", "continent": "North America" }
+      ]
+    },
+    {
+      "id": "kitchenaid-artisan",
+      "name": "KitchenAid Artisan stand mixer",
+      "emoji": "🍰",
+      "fact": "KitchenAid stand mixers have been made in Greenville, Ohio, since 1941.",
+      "locations": [
+        { "lat": 40.1028, "lon": -84.633, "city": "Greenville", "country": "United States", "continent": "North America" }
+      ]
+    },
+    {
+      "id": "lodge-skillet-1025",
+      "name": "Lodge 10.25\" cast iron skillet",
+      "emoji": "🍳",
+      "fact": "Lodge has cast its skillets in South Pittsburg, Tennessee, since 1896.",
+      "locations": [
+        { "lat": 35.0128, "lon": -85.7058, "city": "South Pittsburg", "country": "United States", "continent": "North America" }
+      ]
+    },
+    {
+      "id": "vitamix-5200",
+      "name": "Vitamix 5200 blender",
+      "emoji": "🥤",
+      "fact": "Vitamix blenders are built in Olmsted Township, outside Cleveland.",
+      "locations": [
+        { "lat": 41.375, "lon": -81.936, "city": "Olmsted Township", "country": "United States", "continent": "North America" }
+      ]
+    },
+    {
+      "id": "crayola-64",
+      "name": "Crayola 64-count crayons",
+      "emoji": "🖍️",
+      "fact": "Crayola makes its crayons around Easton, Pennsylvania.",
+      "locations": [
+        { "lat": 40.6884, "lon": -75.2207, "city": "Easton", "country": "United States", "continent": "North America" }
+      ]
+    },
+    {
+      "id": "red-wing-875",
+      "name": "Red Wing 875 moc toe boot",
+      "emoji": "🥾",
+      "fact": "The 875 is made by Red Wing in the Minnesota town of the same name.",
+      "locations": [
+        { "lat": 44.5625, "lon": -92.5338, "city": "Red Wing", "country": "United States", "continent": "North America" }
+      ]
+    },
+    {
+      "id": "louisville-slugger",
+      "name": "Louisville Slugger wood bat",
+      "emoji": "⚾",
+      "fact": "Louisville Slugger bats are still turned in Louisville, Kentucky.",
+      "locations": [
+        { "lat": 38.257, "lon": -85.764, "city": "Louisville", "country": "United States", "continent": "North America" }
+      ]
+    },
+    {
+      "id": "wilson-the-duke",
+      "name": "Wilson \"The Duke\" NFL football",
+      "emoji": "🏈",
+      "fact": "Every NFL game ball is made at Wilson's factory in Ada, Ohio.",
+      "locations": [
+        { "lat": 40.7695, "lon": -83.8227, "city": "Ada", "country": "United States", "continent": "North America" }
+      ]
+    },
+    {
+      "id": "pelican-1510",
+      "name": "Pelican 1510 carry-on case",
+      "emoji": "🧳",
+      "fact": "Pelican molds its protector cases in Torrance, California.",
+      "locations": [
+        { "lat": 33.8358, "lon": -118.3406, "city": "Torrance", "country": "United States", "continent": "North America" }
+      ]
+    },
+    {
+      "id": "maglite-d-cell",
+      "name": "Maglite D-cell flashlight",
+      "emoji": "🔦",
+      "fact": "Mag Instrument makes its aluminium flashlights in Ontario, California.",
+      "locations": [
+        { "lat": 34.0633, "lon": -117.6509, "city": "Ontario", "country": "United States", "continent": "North America" }
+      ]
+    },
+    {
+      "id": "birkenstock-arizona",
+      "name": "Birkenstock Arizona sandal",
+      "emoji": "🩴",
+      "fact": "The Arizona is made in Germany, with Görlitz the company's largest site.",
+      "locations": [
+        { "lat": 51.1528, "lon": 14.987, "city": "Görlitz", "country": "Germany", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "lamy-safari",
+      "name": "Lamy Safari fountain pen (1980–)",
+      "emoji": "🖊️",
+      "fact": "Lamy has made the Safari in Heidelberg since its 1980 launch.",
+      "locations": [
+        { "lat": 49.3988, "lon": 8.6724, "city": "Heidelberg", "country": "Germany", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "victorinox-huntsman",
+      "name": "Victorinox Huntsman Swiss Army knife",
+      "emoji": "🔪",
+      "fact": "Victorinox makes its Swiss Army knives in Ibach, in the canton of Schwyz.",
+      "locations": [
+        { "lat": 47.013, "lon": 8.645, "city": "Ibach", "country": "Switzerland", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "faber-castell-9000",
+      "name": "Faber-Castell 9000 pencil",
+      "emoji": "✏️",
+      "fact": "The green Castell 9000 has its home at Faber-Castell's works in Stein, near Nuremberg.",
+      "locations": [
+        { "lat": 49.415, "lon": 11.018, "city": "Stein", "country": "Germany", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "la-marzocco-linea-mini",
+      "name": "La Marzocco Linea Mini",
+      "emoji": "☕",
+      "fact": "La Marzocco hand-builds its espresso machines in Scarperia, outside Florence.",
+      "locations": [
+        { "lat": 43.993, "lon": 11.355, "city": "Scarperia", "country": "Italy", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "rimowa-original-cabin",
+      "name": "Rimowa Original Cabin suitcase",
+      "emoji": "🧳",
+      "fact": "Rimowa's grooved aluminium cases come from Cologne, with a second plant in the Czech Republic.",
+      "locations": [
+        { "lat": 50.9375, "lon": 6.9603, "city": "Cologne", "country": "Germany", "continent": "Europe" },
+        { "lat": 49.431, "lon": 15.223, "city": "Pelhřimov", "country": "Czech Republic", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "aga-cooker",
+      "name": "AGA range cooker",
+      "emoji": "🔥",
+      "fact": "Though invented in Sweden, the AGA cooker is now made in Telford, England.",
+      "locations": [
+        { "lat": 52.678, "lon": -2.449, "city": "Telford", "country": "United Kingdom", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "heinz-beanz",
+      "name": "Heinz Beanz (415g tin)",
+      "emoji": "🥫",
+      "fact": "Heinz cooks Britain's beans at Kitt Green in Wigan.",
+      "locations": [
+        { "lat": 53.539, "lon": -2.69, "city": "Wigan", "country": "United Kingdom", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "cadbury-dairy-milk",
+      "name": "Cadbury Dairy Milk",
+      "emoji": "🍫",
+      "fact": "Dairy Milk was born at Bournville in Birmingham, which still makes it.",
+      "locations": [
+        { "lat": 52.43, "lon": -1.934, "city": "Bournville", "country": "United Kingdom", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "marmite",
+      "name": "Marmite",
+      "emoji": "🫙",
+      "fact": "Marmite has been made in Burton upon Trent since 1902, using brewers' yeast.",
+      "locations": [
+        { "lat": 52.8019, "lon": -1.6367, "city": "Burton upon Trent", "country": "United Kingdom", "continent": "Europe" }
+      ]
+    },
+    {
+      "id": "tabasco-original",
+      "name": "Tabasco Original Red Sauce",
+      "emoji": "🌶️",
+      "fact": "All Tabasco sauce is bottled on Avery Island, Louisiana.",
+      "locations": [
+        { "lat": 29.899, "lon": -91.908, "city": "Avery Island", "country": "United States", "continent": "North America" }
+      ]
+    },
+    {
+      "id": "jack-daniels-no7",
+      "name": "Jack Daniel's Old No. 7",
+      "emoji": "🥃",
+      "fact": "Every bottle of Old No. 7 is distilled in Lynchburg, Tennessee.",
+      "locations": [
+        { "lat": 35.2831, "lon": -86.3742, "city": "Lynchburg", "country": "United States", "continent": "North America" }
+      ]
+    },
+    {
+      "id": "kikkoman-soy-sauce",
+      "name": "Kikkoman soy sauce",
+      "emoji": "🍶",
+      "fact": "Kikkoman brews in Noda, Japan, and also in Walworth, Wisconsin, and Sappemeer in the Netherlands.",
+      "locations": [
+        { "lat": 35.955, "lon": 139.875, "city": "Noda", "country": "Japan", "continent": "Asia" },
+        { "lat": 42.532, "lon": -88.6, "city": "Walworth", "country": "United States", "continent": "North America" },
+        { "lat": 53.162, "lon": 6.794, "city": "Sappemeer", "country": "Netherlands", "continent": "Europe" }
       ]
     }
   ]

@@ -77,12 +77,10 @@
         <div class="final" id="finalTotal">0</div>
         <div class="label">final score</div>
       </div>
-      <div class="curve-box" id="curveBox" hidden>
-        <svg id="curve" viewBox="0 0 140 90" role="img" aria-label="Today's Staircase score distribution with your score marked"></svg>
-      </div>
     </div>
     <div class="beat" id="saveNote" role="status"></div>
-    <div class="beat" id="beatLine"></div>
+    <div class="score-curve" id="scoreCurve" hidden></div>
+    
     <button type="button" class="btn primary" id="share">Share results</button>
     <button type="button" class="btn" id="privateRoomEnd">Private room</button>
     <button type="button" class="btn" id="againEnd">Play again</button>
@@ -152,6 +150,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="../entendre/account.js"></script>
 <script src="../assets/site-chrome.js"></script>
+<script src="../assets/score-curve.js"></script>
 <script src="../entendre/scoring.js"></script>
 <script src="../entendre/rooms-logic.js"></script>
 <script src="../assets/private-rooms.js"></script>
