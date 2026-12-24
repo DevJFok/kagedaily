@@ -16,6 +16,7 @@ const {
 } = require('./lib/madeHereCatalog');
 const { orderUpEnabled, view, dayOver, totalScore, readyTopics, checkTopic, PER_DAY } = require('./lib/orderupService');
 const { createOrderUpStore } = require('./lib/orderupStore');
+const photos = require('./lib/madeHerePhotos');
 const stock = require('./lib/stockService');
 const { createStockStore } = require('./lib/stockStore');
 
@@ -288,7 +289,17 @@ exports.madeHereProducts = onRequest({ region: 'us-central1', cors: false, maxIn
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   if (!madeHereScheduleEnabled()) return res.status(400).json({ ok: false, error: 'unknown game' });
   try {
-    const products = await loadMadeHereCatalog();
+    const db = admin.firestore();
+    const photoId = String((req.query && req.query.photo) || '');
+    if (photoId) {
+      const photo = /^[a-z0-9-]{1,80}$/.test(photoId) ? await photos.readPhoto(db, photoId) : null;
+      if (!photo) return res.status(404).json({ ok: false, error: 'no photo' });
+      // The address carries a version, so a changed photo gets a new address.
+      res.set('Cache-Control', 'public, max-age=31536000, immutable');
+      res.set('Content-Type', photo.type);
+      return res.status(200).send(Buffer.from(photo.data, 'base64'));
+    }
+    const products = photos.applyPhotos(await loadMadeHereCatalog(), await photos.readIndex(db));
     res.set('Cache-Control', 'public, max-age=30, must-revalidate');
     return res.json({ ok: true, products });
   } catch (err) {
@@ -875,11 +886,30 @@ exports.adminMadeHereProducts = onRequest({ ...ADMIN_WORD_SCAN, maxInstances: ma
   if (!madeHereScheduleEnabled()) return res.status(400).json({ ok: false, error: 'unknown game' });
   try {
     if (req.method === 'GET') {
-      const products = await loadMadeHereCatalog();
+      const products = photos.markPhotos(await loadMadeHereCatalog(), await photos.readIndex(admin.firestore()));
       res.set('Cache-Control', 'no-store');
       return res.json({ ok: true, products });
     }
     const body = bodyOf(req);
+    // Our own copy of a photo: upload a picture file, or copy the current Wikimedia one.
+    if (body.action === 'upload_photo' || body.action === 'copy_photo') {
+      const product = (await loadMadeHereCatalog()).find((p) => p.id === body.id);
+      if (!product) return res.status(400).json({ ok: false, error: 'save the product first' });
+      let buf;
+      let credit = body.credit;
+      let page = body.page;
+      if (body.action === 'copy_photo') {
+        const got = await photos.copyFromWikimedia(product.image);
+        if (!got.ok) return res.status(400).json(got);
+        buf = got.buf;
+        credit = product.image_credit;
+        page = product.image_page;
+      } else {
+        buf = Buffer.from(String(body.data || ''), 'base64');
+      }
+      const saved = await photos.savePhoto(admin.firestore(), product, buf, { credit, page }, uid);
+      return res.status(saved.ok ? 200 : 400).json(saved);
+    }
     const checked = validateProduct(body);
     if (!checked.ok) return res.status(400).json(checked);
     const product = checked.value;
