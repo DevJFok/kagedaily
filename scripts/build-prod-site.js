@@ -77,6 +77,13 @@ copyDir(path.join(ROOT, 'staircase'), path.join(OUT, 'staircase'));
 copyDir(path.join(ROOT, 'gallery'), path.join(OUT, 'gallery'));
 copyDir(path.join(ROOT, 'which-first'), path.join(OUT, 'which-first'));
 copyDir(path.join(ROOT, 'word-chain'), path.join(OUT, 'word-chain'));
+copyDir(path.join(ROOT, 'madehere'), path.join(OUT, 'madehere'));
+copyDir(path.join(ROOT, 'archive'), path.join(OUT, 'archive'));
+// Same homepage, MadeHere and archive layout as staging.
+const layout = require('./site-layout')({ OUT, edit, copyDir });
+edit('index.html', layout.currentGamesHome);
+layout.addArchiveMenuLinks();
+const madeHereBoardAdded = layout.addMadeHereBoard();
 // Admin review page (replaces the Apps Script review path). Only accounts with the admin claim can use it.
 // The source page is labelled for staging; production gets its own labels. It stays noindex.
 fs.mkdirSync(path.join(OUT, 'admin'), { recursive: true });
@@ -125,6 +132,14 @@ const wordChainAppCheckAdded = edit('word-chain/index.html', (s) => {
   return s.replace(queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag)
     .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
 });
+const madeHereAppCheckAdded = edit('madehere/index.html', (s) => {
+  const queueTag = '<script src="../entendre/review-queue.js"></script>';
+  const accountTag = '<script src="../entendre/account.js"></script>';
+  if (!s.includes(queueTag) || !s.includes(accountTag)) throw new Error('could not place App Check in madehere/index.html');
+  return s.replace(queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag)
+    .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
+});
+const madeHereHomeAdded = layout.addMadeHereHome();
 function addHomeAppCheck(file) {
   return edit(file, (s) => {
     const accountTag = '<script src="entendre/account.js"></script>';
@@ -134,6 +149,11 @@ function addHomeAppCheck(file) {
 }
 const homeAppCheckAdded = addHomeAppCheck('index.html');
 const leaderboardAppCheckAdded = addHomeAppCheck('leaderboard.html');
+const archiveAppCheckAdded = edit('archive/index.html', (s) => {
+  const accountTag = '<script src="/entendre/account.js"></script>';
+  if (!s.includes(accountTag)) throw new Error('could not place App Check in archive/index.html');
+  return s.replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>\n<script src="/entendre/appcheck.js"></script>');
+});
 
 const reviewChanged = edit('entendre/review-queue.js', (s) =>
   s.replace(/var CONFIG = \{[^}]*\};/, "var CONFIG = { endpoint: '/api/submit-words', scoreEndpoint: '/api/score', statsEndpoint: '/api/stats', staircaseWordEndpoint: '/api/staircase-word', staircasePopularityEndpoint: '/api/staircase-popularity', archivePost: false, statsEnabled: true, batchSize: 50, dailyCap: 200 };"));
@@ -150,6 +170,8 @@ const remoteChanged = edit('entendre/remote.js', (s) =>
   }
 }
 
+layout.publishArchive();
+
 // Guard: fail the build if anything from staging or the old Firebase project survived.
 const leftovers = [];
 eachSiteFile(OUT, (p) => {
@@ -162,4 +184,4 @@ if (leftovers.length) throw new Error('Staging or old identifier left in: ' + le
 console.log(JSON.stringify({ built: OUT, project: PROD_PROJECT, roomDatabase: prodFirebase.databaseURL,
   reviewEndpointSet: reviewChanged, firebaseConfigSet: firebaseChanged, apisSet: remoteChanged, appCheckAdded,
   homeAppCheckAdded, leaderboardAppCheckAdded, staircaseAppCheckAdded, galleryAppCheckAdded, whichFirstAppCheckAdded,
-  wordChainAppCheckAdded, adminRelabelled }));
+  wordChainAppCheckAdded, madeHereAppCheckAdded, madeHereHomeAdded, madeHereBoardAdded, archiveAppCheckAdded, adminRelabelled }));
