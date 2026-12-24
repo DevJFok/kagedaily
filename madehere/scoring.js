@@ -4,7 +4,11 @@
 
   var EARTH_KM = 6371;
   var FULL_KM = 25;
-  var ZERO_KM = 15000;
+  // Points fall off exponentially: about 82/100 at 500 km, 55 at 1,500 km, 30 at 3,000 km.
+  var FALLOFF_KM = 2500;
+  // Share emoji by round score out of 100 (distance points only, before bonuses). Keep in sync
+  // with the project note "kage-daily-scoring-notes".
+  var BANDS = [[100, '🎯'], [95, '🔥'], [85, '👑'], [70, '👏'], [50, '👍'], [25, '😐'], [0, '😬']];
   var MAX_ROUND = 5000;
   var CONTINENT_BONUS = 80;
   var COUNTRY_BONUS = 160;
@@ -37,9 +41,15 @@
   function distanceScore(km) {
     if (!(km >= 0)) return 0;
     if (km <= FULL_KM) return MAX_ROUND;
-    if (km >= ZERO_KM) return 0;
-    var t = (km - FULL_KM) / (ZERO_KM - FULL_KM);
-    return Math.round(MAX_ROUND * (1 - t));
+    return Math.round(MAX_ROUND * Math.exp(-(km - FULL_KM) / FALLOFF_KM));
+  }
+
+  // 100 only for a full-points pin, so 🎯 is never reached by rounding up.
+  function outOf100(base) { return Math.floor(base * 100 / MAX_ROUND); }
+
+  function emojiFor(points) {
+    for (var i = 0; i < BANDS.length; i++) if (points >= BANDS[i][0]) return BANDS[i][1];
+    return BANDS[BANDS.length - 1][1];
   }
 
   function continentOf(lat, lon) {
@@ -95,7 +105,10 @@
   var api = {
     EARTH_KM: EARTH_KM,
     FULL_KM: FULL_KM,
-    ZERO_KM: ZERO_KM,
+    FALLOFF_KM: FALLOFF_KM,
+    BANDS: BANDS,
+    outOf100: outOf100,
+    emojiFor: emojiFor,
     MAX_ROUND: MAX_ROUND,
     CONTINENT_BONUS: CONTINENT_BONUS,
     COUNTRY_BONUS: COUNTRY_BONUS,

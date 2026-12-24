@@ -373,10 +373,10 @@
       s.score = saved[state.daily.date];
     }
     var lines = [
-      'Word Chain ' + state.daily.date,
-      'Letter: ' + state.daily.letter.toUpperCase(),
-      'Score: ' + s.score + ' (' + s.wordCount + ' × ' + s.averageWordLength.toFixed(2) + ' × ' + s.longestWordLength + (s.bonus ? ' + ' + s.bonus + ' bonus' : '') + ')',
-      state.chain.length ? state.chain.join(' → ') : '(empty)',
+      'Word Chain · ' + new Date(state.daily.date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }),
+      'Start letter: ' + state.daily.letter.toUpperCase(),
+      '🔗 ' + s.wordCount + (s.wordCount === 1 ? ' word' : ' words') + ' · 📏 longest ' + s.longestWordLength + ' · avg ' + s.averageWordLength.toFixed(1),
+      'Final score: ' + s.score,
       SITE_URL,
     ];
     var text = lines.join('\n');

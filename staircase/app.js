@@ -394,10 +394,16 @@
     var total = scoreNow();
     var saved = getJson(SCORES_KEY, {});
     if (typeof saved[state.daily.date] === 'number') total = saved[state.daily.date];
-    var lines = ['Staircase ' + state.daily.date, root.StaircaseDaily.label(state.daily.category), 'Score: ' + total];
-    state.daily.lengths.forEach(function (len) {
-      lines.push(len + ': ' + (state.fills[len] ? state.fills[len].toUpperCase() : '—'));
-    });
+    // Squares only: sharing the words would give the answers away.
+    var filled = state.daily.lengths.filter(function (len) { return !!state.fills[len]; });
+    var count = state.daily.lengths.length;
+    var lines = [
+      'Staircase · ' + new Date(state.daily.date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) + ' · ' + root.StaircaseDaily.label(state.daily.category),
+      state.daily.lengths.map(function (len) { return state.fills[len] ? '🟩' : '⬜'; }).join('') + ' ' + filled.length + '/' + count + (filled.length === count ? ' ✅' : ''),
+      'Longest: ' + (filled.length ? Math.max.apply(null, filled) + ' letters' : '—'),
+      'Final score: ' + total,
+      root.location.origin + '/staircase/',
+    ];
     var text = lines.join('\n');
     if (root.navigator && navigator.share) {
       navigator.share({ text: text }).catch(function () {});
