@@ -157,9 +157,15 @@
     });
   }
 
-  function renderChain() {
+  // Each link has its own colour: the last letter of a word and the first letter of the next one match.
+  var LINKS = ['#4da3ff', '#ff9f43', '#3ed66b', '#c58bff', '#ff7ab6', '#35d0c5'];
+  function linkColour(i) { return LINKS[i % LINKS.length]; }
+
+  function renderChain(fresh) {
     var host = $('chain');
     host.textContent = '';
+    var need = $('needLetter');
+    need.style.background = state.chain.length ? linkColour(state.chain.length - 1) : '';
     if (!state.chain.length) {
       var empty = document.createElement('p');
       empty.className = 'chain-empty';
@@ -167,19 +173,44 @@
       host.appendChild(empty);
       return;
     }
-    state.chain.forEach(function (word) {
-      var pill = document.createElement('div');
-      pill.className = 'chain-word';
-      var label = document.createElement('span');
-      label.textContent = word;
-      var last = document.createElement('span');
-      last.className = 'chain-last';
-      last.textContent = word.slice(-1);
-      pill.appendChild(label);
-      pill.appendChild(last);
-      host.appendChild(pill);
+    var width = (host.clientWidth || 340) - 4;
+    var step = 28;
+    var offset = 0;
+    state.chain.forEach(function (word, i) {
+      var row = document.createElement('div');
+      row.className = 'chain-word' + (fresh && i === state.chain.length - 1 ? ' fresh' : '');
+      row.setAttribute('aria-label', word);
+      // A row sits so its first letter is under the letter it links from.
+      var rowWidth = word.length * step - 3;
+      if (offset + rowWidth > width) offset = 0;
+      row.style.marginLeft = offset + 'px';
+      var size = rowWidth > width ? Math.floor((width - 3 * (word.length - 1)) / word.length) : 25;
+      word.split('').forEach(function (ch, j) {
+        var tile = document.createElement('span');
+        tile.className = 'tile';
+        tile.textContent = ch;
+        tile.style.width = size + 'px';
+        tile.style.animationDelay = (j * 0.04) + 's';
+        var colour = j === word.length - 1 ? linkColour(i) : (j === 0 && i > 0 ? linkColour(i - 1) : '');
+        if (colour) tile.style.background = colour;
+        row.appendChild(tile);
+      });
+      host.appendChild(row);
+      offset += (word.length - 1) * step;
     });
     host.scrollTop = host.scrollHeight;
+  }
+
+  function replay(el, cls) {
+    if (!el) return;
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+  }
+
+  function setLive(on) {
+    document.body.classList.toggle('kd-live', on && !!(root.KageKeys && root.KageKeys.isTouch()));
+    document.body.classList.remove('kd-chrome');
   }
 
   function persistChain() {
@@ -234,6 +265,7 @@
     var res = root.WordChainScoring.validateCandidate(raw, need, state.used, dictionarySet());
     if (!res.ok) {
       say(res.message, 'bad');
+      replay(document.querySelector('.entry'), 'shake');
       if (res.reason === 'unknown' && root.ReviewQueue) {
         root.ReviewQueue.add(root.WordChainScoring.norm(raw), 'word-chain:' + need, 'word-chain');
       }
@@ -247,10 +279,11 @@
     if (b.length) why.push('long +' + b.length);
     if (b.rarity) why.push('rare +' + b.rarity);
     if (b.letter) why.push('today’s letter +' + b.letter);
-    say('chain ' + state.chain.length + (why.length ? ' · ' + why.join(' · ') : ''), 'ok');
+    say((state.chain.length >= 3 ? '🔥 ' : '') + 'chain ' + state.chain.length + (why.length ? ' · ' + why.join(' · ') : ''), 'ok');
     updateLiveStats();
     updateRequired();
-    renderChain();
+    renderChain(true);
+    replay($('needLetter'), 'jump');
     $('input').value = '';
     updateLenCounter();
     $('input').focus();
@@ -274,6 +307,7 @@
 
   function lockPlay() {
     stopTimer();
+    setLive(false);
     $('input').disabled = true;
     $('enter').disabled = true;
     $('finish').hidden = true;
@@ -287,6 +321,7 @@
   function unlockPlay() {
     state.finished = false;
     endedByTimer = false;
+    setLive(true);
     $('input').disabled = false;
     $('enter').disabled = false;
     $('finish').hidden = false;
@@ -537,6 +572,10 @@
   $('startBtn').onclick = function () { beginPlay(); };
 
   bindViewport();
+
+  $('kdMenu').onclick = function () { document.body.classList.toggle('kd-chrome'); };
+  $('kdFinish').onclick = function () { $('finish').click(); };
+  if (root.KageKeys) root.KageKeys.mount($('playArea'), $('input'), function () { tryWord($('input').value); });
 
   var ready = root.EntendreReady || Promise.resolve();
   ready.then(function () {

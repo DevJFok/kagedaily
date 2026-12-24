@@ -352,3 +352,20 @@ body.input-focused #again { display: none !important; }
   .wrap { max-width: 560px; }
   .stat-num { font-size: 1.3rem; }
 }
+
+/* Maroon board with letter tiles. */
+:root { --bg: #4a0e1d; --panel: #5c1426; --muted: #f0c3c9; --accent: #ffd54a; --good: #8ff0a6; --bad: #ffb4a8; }
+html { background-color: #3f0b18; }
+body { background: radial-gradient(circle at 50% 20%, #7a1c33, #3f0b18 75%), #3f0b18; }
+.stat { background: rgba(255, 255, 255, 0.09); }
+.chain-word { display: flex; justify-content: flex-start; gap: 3px; width: max-content; max-width: 100%; padding: 0; margin-bottom: 7px; border: 0; flex: none; animation: none; text-transform: uppercase; }
+.tile { display: flex; align-items: center; justify-content: center; height: 30px; border-radius: 6px; background: #fbf1e0; color: #2a0710; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45); font-family: "IBM Plex Sans", system-ui, sans-serif; font-weight: 700; font-size: 17px; }
+.chain-word.fresh .tile { animation: snap 0.3s ease both; }
+@keyframes snap { from { opacity: 0; transform: translateY(14px) scale(1.3); } to { opacity: 1; transform: none; } }
+.need-letter { flex: 0 0 62px; min-height: 58px; border: 0; border-radius: 14px; background: #ffd54a; color: #2a0710; font-size: 2.2rem; font-weight: 700; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.4); }
+.need-stats-row .stats { display: flex; gap: 8px; flex: 1 1 auto; }
+.need-stats-row .stat { flex: 1 1 0; }
+.need-letter.jump { animation: jump 0.45s ease; }
+@keyframes jump { 0% { transform: translateY(26px) scale(0.6); } 60% { transform: translateY(-5px) scale(1.14); } 100% { transform: none; } }
+body.keyboard-open .need-letter { font-size: 1.8rem; }
+@media (prefers-reduced-motion: reduce) { .chain-word.fresh .tile, .need-letter.jump { animation: none; } }

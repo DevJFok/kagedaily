@@ -30,8 +30,8 @@ module.exports = function addOrderUp({ edit, mustReplace }) {
     s = mustReplace(s, 'data-view="madehere" aria-selected="false">MadeHere</button>',
       'data-view="madehere" aria-selected="false">MadeHere</button>\n        <button type="button" class="board-tab" role="tab" id="tab-orderup" data-view="orderup" aria-selected="false">OrderUp</button>',
       'OrderUp: leaderboard tab');
-    return mustReplace(s, "      { id: 'madehere', label: 'MadeHere', short: 'Here' },",
-      "      { id: 'madehere', label: 'MadeHere', short: 'Here' },\n      { id: 'orderup', label: 'OrderUp', short: 'Order' },",
+    return mustReplace(s, "      { id: 'madehere', label: 'MadeHere' },",
+      "      { id: 'madehere', label: 'MadeHere' },\n      { id: 'orderup', label: 'OrderUp' },",
       'OrderUp: leaderboard games');
   });
 };

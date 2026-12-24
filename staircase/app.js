@@ -195,8 +195,8 @@
     var rows = state.daily.lengths.length;
     var tileH = tile;
     if (host && host.clientHeight) {
-      tileH = Math.floor((host.clientHeight - 4 - 4 * (rows - 1)) / rows);
-      tileH = Math.max(14, Math.min(tile, tileH));
+      tileH = Math.floor((host.clientHeight - 4 - (parseFloat(getComputedStyle(host).rowGap) || 4) * (rows - 1)) / rows);
+      tileH = Math.max(12, Math.min(tile, tileH));
     }
     document.documentElement.style.setProperty('--tile', tile + 'px');
     document.documentElement.style.setProperty('--tile-h', tileH + 'px');
