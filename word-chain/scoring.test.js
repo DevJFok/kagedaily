@@ -73,9 +73,22 @@ test('score = wordCount * avg(2dp) * longest', () => {
 test('empty chain scores zero', () => {
   const s = scoring.scoreFromChain([]);
   assert.deepEqual(s, {
+    base: 0,
+    bonus: 0,
     wordCount: 0,
     averageWordLength: 0,
     longestWordLength: 0,
     score: 0,
   });
+});
+
+test('word bonuses add length, rarity and today\u2019s letter', () => {
+  const lists = { common: new Set(['cat', 'table']), familiar: new Set(['tonic', 'cabin']) };
+  assert.equal(scoring.wordBonus('cat', 0, 'c', lists).total, 0);
+  assert.equal(scoring.wordBonus('tonic', 1, 'c', lists).rarity, 3);
+  assert.equal(scoring.wordBonus('cabin', 2, 'c', lists).letter, 5);
+  assert.equal(scoring.wordBonus('crumpets', 1, 'c', lists).total, 6 + 6 + 5);
+  const s = scoring.scoreFromChain(['cat', 'tonic', 'cabin'], 'c', lists);
+  assert.equal(s.bonus, 11);
+  assert.equal(s.score, Math.round((s.base + 11) * 100) / 100);
 });

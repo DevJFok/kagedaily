@@ -7,7 +7,7 @@ const PRODUCT_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const CONTINENTS = [
   'Africa', 'Antarctica', 'Asia', 'Europe', 'North America', 'Oceania', 'South America',
 ];
-const MIN_SITES = 2;
+const MIN_SITES = 1;
 const MAX_SITES = 4;
 
 function continentOf(lat, lon) {
@@ -80,7 +80,7 @@ function validateProduct(body, opts) {
   if (fact.length > 500) return { ok: false, error: 'fact is too long' };
   const locations = Array.isArray(src.locations) ? src.locations : [];
   if (locations.length < MIN_SITES || locations.length > MAX_SITES) {
-    return { ok: false, error: 'add 2 to 4 manufacturing sites' };
+    return { ok: false, error: 'add 1 to 4 manufacturing sites' };
   }
   const sites = [];
   for (let i = 0; i < locations.length; i++) {

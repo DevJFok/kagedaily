@@ -9,7 +9,7 @@ const { createRateLimitStore } = require('./lib/rateLimitStore');
 const { maxInstancesFor, projectId, STAGING_PROJECT } = require('./lib/instanceLimits');
 const {
   gamesFor, leaderboardPlayersPath, leaderboardEntryPath, profilePath,
-  formatBoard, normalizeLimit, normalizeView, publicHandle,
+  BOARD_GAMES, formatBoard, normalizeLimit, normalizeView, publicHandle,
 } = require('./lib/leaderboardService');
 const {
   seedProducts, validateProduct, publicProduct, dailyIds,
@@ -423,7 +423,7 @@ exports.leaderboard = onRequest({ region: 'us-central1', cors: false, maxInstanc
       date,
       period: 'daily',
       view,
-      games: gamesFor(),
+      games: BOARD_GAMES,
       metric: view === 'overall' ? 'equal_weight_normalized' : view,
       entries: board.entries,
       me: board.me,

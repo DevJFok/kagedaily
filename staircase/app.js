@@ -313,71 +313,16 @@
     } catch (e) { /* popularity is best-effort */ }
   }
 
-  // Same results-curve drawing as Entendre (entendre/app.js drawCurve), using Scoring.density.
-  function drawCurve(s, total, ui) {
-    ui = ui || { svg: $('curve'), beat: $('beatLine'), box: $('curveBox') };
-    var svg = ui.svg, beat = ui.beat, box = ui.box;
-    var W = 140, BASE = 72, TOP = 12, STEPS = 70;
-    svg.innerHTML = '';
-    var who = ui.who || 'players today';
-    if (!s) { box.hidden = true; beat.textContent = 'Couldn’t load the scores.'; return; }
-    if (!s.n) { box.hidden = true; beat.textContent = ui.first || 'You’re the first Staircase player today.'; return; }
-    beat.textContent = s.beat == null ? '' : 'You beat ' + Math.round(s.beat * 100) + '% of ' + who;
-    if (s.n < 2) { box.hidden = true; return; }
-    var scores = Array.isArray(s.scores) && s.scores.length ? s.scores.slice() : null;
-    if (!scores && !(s.sd > 0)) { box.hidden = true; return; }
-    var density = root.Scoring && root.Scoring.density;
-    var hi = Math.max(1, total, scores ? scores[scores.length - 1] : s.mean + 3 * s.sd);
-    var yAt = scores && density
-      ? function (x) { return density(scores, [x])[0]; }
-      : function (x) { var z = (x - s.mean) / s.sd; return Math.exp(-0.5 * z * z); };
-    box.hidden = false;
-
-    var xs = [], i;
-    for (i = 0; i <= STEPS; i++) xs.push(hi * i / STEPS);
-    var ys = xs.map(yAt);
-    var peak = Math.max.apply(null, ys) || 1;
-    var k = (BASE - TOP) / peak;
-    var pts = xs.map(function (x, j) { return [(W * j / STEPS), BASE - ys[j] * k]; });
-    var line = pts.map(function (p, j) { return (j ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
-    var parts = [];
-    parts.push('<path class="curve-area" d="' + line + ' L' + W + ',' + BASE + ' L0,' + BASE + ' Z"></path>');
-    parts.push('<path class="curve-line" d="' + line + '"></path>');
-
-    var ux = W * total / hi;
-    var uy = BASE - yAt(total) * k;
-    parts.push('<line class="curve-you" x1="' + ux.toFixed(1) + '" y1="' + (TOP + 6) + '" x2="' + ux.toFixed(1) + '" y2="' + BASE + '"></line>');
-    parts.push('<circle class="curve-dot" cx="' + ux.toFixed(1) + '" cy="' + uy.toFixed(1) + '" r="2.6"></circle>');
-    parts.push('<text class="curve-you-label" x="' + Math.min(W - 10, Math.max(10, ux)).toFixed(1) + '" y="' + (TOP - 2) + '" text-anchor="middle">you</text>');
-    parts.push('<text class="curve-text" x="0" y="' + (BASE + 10) + '">0</text>');
-    parts.push('<text class="curve-text" x="' + W + '" y="' + (BASE + 10) + '" text-anchor="end">' + Math.round(hi) + '</text>');
-    svg.innerHTML = parts.join('');
-  }
-
   function showCurve(total) {
-    var box = $('curveBox');
-    box.hidden = false;
-    $('beatLine').textContent = 'checking today’s scores…';
-    var date = state.daily.date, a = state.daily.category, b = state.daily.scoreB;
     if (roomCode) {
-      box.hidden = true;
-      $('beatLine').textContent = '';
+      root.ScoreCurve.hide();
       $('saveNote').textContent = 'Private room round — score shared with the room.';
       if (root.StaircaseRooms) root.StaircaseRooms.finished(total, {});
-      return Promise.resolve();
+      return;
     }
-    var read = root.scoreStats
-      ? root.scoreStats(date, a, b, total, 'daily', 'staircase')
-      : Promise.resolve(null);
-    return read
-      .then(function (s) { try { drawCurve(s, total); } catch (e) { drawCurve(null, total); } })
-      .then(function () {
-        markPlayed(total);
-        try {
-          if (root.postScore) root.postScore(date, a, b, total, 'daily', '00001', 'staircase');
-        } catch (e) { /* never stops the results card */ }
-        $('saveNote').textContent = root.postScore ? 'Score saved.' : 'Score kept on this device.';
-      });
+    markPlayed(total);
+    $('saveNote').textContent = root.postScore ? 'Score saved.' : 'Score kept on this device.';
+    root.ScoreCurve.show({ game: 'staircase', date: state.daily.date, a: state.daily.category, b: state.daily.scoreB, score: total });
   }
 
   function lockPlay() {
@@ -414,8 +359,6 @@
     var num = document.querySelector('#score .score-num');
     if (num) num.textContent = String(total);
     $('saveNote').textContent = '';
-    $('curveBox').hidden = true;
-    $('beatLine').textContent = '';
     $('end').hidden = false;
     showCurve(total);
   }
@@ -428,14 +371,8 @@
     $('endTitle').textContent = 'Results';
     $('finalTotal').textContent = String(total);
     $('saveNote').textContent = '';
-    $('curveBox').hidden = true;
-    $('beatLine').textContent = 'checking today’s scores…';
     $('end').hidden = false;
-    var date = state.daily.date, a = state.daily.category, b = state.daily.scoreB;
-    var read = root.scoreStats
-      ? root.scoreStats(date, a, b, total, 'daily', 'staircase')
-      : Promise.resolve(null);
-    read.then(function (s) { try { drawCurve(s, total); } catch (e) { drawCurve(null, total); } });
+    root.ScoreCurve.show({ game: 'staircase', date: state.daily.date, a: state.daily.category, b: state.daily.scoreB, score: total, post: false });
   }
 
   function playAgain() {

@@ -21,6 +21,7 @@
     <nav class="site-menu" id="site-menu" hidden aria-label="Site">
       <a href="../index.html">Home</a>
       <a href="../leaderboard.html">Leaderboard</a>
+      <button type="button" class="site-menu-howto" onclick="document.getElementById('site-menu').hidden=true;document.getElementById('howto').showModal()">How to play</button>
     </nav>
   </div>
   <a class="site-chrome-brand" href="../index.html">Kage Daily</a>
@@ -148,6 +149,15 @@
     </div>
   </div>
 </div>
+
+<dialog class="howto-dialog" id="howto" aria-labelledby="howto-title">
+  <h2 id="howto-title">How to play Gallery</h2>
+  <p>Gallery is a picture puzzle built around one daily theme. There are three rounds, and each shows six clues about one person.</p>
+  <p>Guess who the person is, or give up and move on. You can guess the theme that links all three people at any time.</p>
+  <p>A perfect game takes four guesses: three people and the theme. Every extra guess lowers your score, and missing a person costs more, so think before you type.</p>
+  <p>Play today’s set, try Unlimited mode, or open a private room with friends.</p>
+  <form method="dialog"><button>Got it</button></form>
+</dialog>
 
 <script src="../entendre/remote.js"></script>
 <script src="../entendre/review-queue.js"></script>

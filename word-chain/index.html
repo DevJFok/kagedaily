@@ -21,6 +21,7 @@
     <nav class="site-menu" id="site-menu" hidden aria-label="Site">
       <a href="../index.html">Home</a>
       <a href="../leaderboard.html">Leaderboard</a>
+      <button type="button" class="site-menu-howto" onclick="document.getElementById('site-menu').hidden=true;document.getElementById('howto').showModal()">How to play</button>
     </nav>
   </div>
   <a class="site-chrome-brand" href="../index.html">Kage Daily</a>
@@ -119,6 +120,7 @@
     </div>
     <p class="end-formula" id="endFormula">0 × 0.00 × 0</p>
     <div class="beat" id="saveNote" role="status"></div>
+    <div class="score-curve" id="scoreCurve" hidden></div>
     <button type="button" class="btn primary" id="share">Share results</button>
     <button type="button" class="btn" id="privateRoomEnd">Private room</button>
     <button type="button" class="btn" id="againEnd">Play again</button>
@@ -171,6 +173,15 @@
   </div>
 </div>
 
+<dialog class="howto-dialog" id="howto" aria-labelledby="howto-title">
+  <h2 id="howto-title">How to play Word Chain</h2>
+  <p>Each day has one starting letter. Your first word must begin with it, and every word after that must begin with the last letter of the word before. For example, apple, then eagle, then engine.</p>
+  <p>You have one minute. Words must be in the game’s word list, use letters only, and cannot be repeated in the same run.</p>
+  <p>Your base score is the number of words, multiplied by your average word length, multiplied by the length of your longest word. Bonuses are added for each word: 2 points for every letter past five, 3 for a less common word or 6 for a rare one, and 5 when a later word also starts with today’s letter.</p>
+  <p>The letter changes daily at midnight New York time. Share your result, or open a private room and play the same letter with friends.</p>
+  <form method="dialog"><button>Got it</button></form>
+</dialog>
+
 <script src="../entendre/remote.js"></script>
 <script src="../entendre/review-queue.js"></script>
 <script src="../entendre/firebase-config.js"></script>
@@ -179,11 +190,13 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="../entendre/account.js"></script>
 <script src="../assets/site-chrome.js"></script>
+<script src="../assets/score-curve.js"></script>
 <!-- words.js after remote.js so wrapWords does not treat every approved token as a dictionary word. -->
 <script src="../entendre/words.js"></script>
 <script src="../entendre/rooms-logic.js"></script>
 <script src="../assets/private-rooms.js"></script>
 <script src="daily.js"></script>
+<script src="common-words.js"></script>
 <script src="scoring.js"></script>
 <script src="app.js"></script>
 <script>

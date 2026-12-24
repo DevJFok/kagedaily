@@ -1,5 +1,5 @@
 // In-memory store with the same interface as the Firestore store. Used by tests only.
-const { applyScore } = require('./statsService');
+const { applyScore, bucketSizeFor } = require('./statsService');
 const { scoreOf } = require('./leaderboardService');
 function createMemoryStore() {
   const docs = new Map();
@@ -11,7 +11,7 @@ function createMemoryStore() {
       docs.set(ledgerPath, ledgerDoc);
       if (dailyPath) docs.set(dailyPath, scoreDoc);
       else docs.set(scorePath, scoreDoc);
-      if (statsPath) docs.set(statsPath, applyScore(docs.get(statsPath), score));
+      if (statsPath) docs.set(statsPath, applyScore(docs.get(statsPath), score, bucketSizeFor(statsPath.split('/')[1])));
       if (leaderboard) {
         const previous = docs.get(leaderboard.entryPath) || null;
         const profile = leaderboard.profilePath ? (docs.get(leaderboard.profilePath) || null) : null;

@@ -107,14 +107,40 @@
     return max;
   }
 
-  function scoreFromChain(chain) {
+  // Per-word bonuses on top of the base product.
+  // Length: +2 for every letter past five. Rarity: +3 for a less common word, +6 for a rare one.
+  // Letter: +5 when a later word also starts with today's letter.
+  var LENGTH_FREE = 5;
+  var LENGTH_STEP = 2;
+  var UNCOMMON_BONUS = 3;
+  var RARE_BONUS = 6;
+  var LETTER_BONUS = 5;
+
+  function wordBonus(word, index, dailyLetter, lists) {
+    var w = norm(word);
+    var length = Math.max(0, w.length - LENGTH_FREE) * LENGTH_STEP;
+    var rarity = 0;
+    if (lists && lists.common && !lists.common.has(w)) {
+      rarity = lists.familiar && lists.familiar.has(w) ? UNCOMMON_BONUS : RARE_BONUS;
+    }
+    var letter = index > 0 && dailyLetter && w.charAt(0) === String(dailyLetter).toLowerCase()
+      ? LETTER_BONUS : 0;
+    return { length: length, rarity: rarity, letter: letter, total: length + rarity + letter };
+  }
+
+  function scoreFromChain(chain, dailyLetter, lists) {
     var wordCount = chain && chain.length ? chain.length : 0;
     var avg = averageWordLength(chain);
     var longest = longestWordLength(chain);
     var score = wordCount * avg * longest;
     // Keep a tidy display number (product of 2-decimal avg can still be fractional).
-    score = Math.round(score * 100) / 100;
+    var bonus = 0;
+    for (var i = 0; i < wordCount; i++) bonus += wordBonus(chain[i], i, dailyLetter, lists).total;
+    var base = Math.round(score * 100) / 100;
+    score = Math.round((score + bonus) * 100) / 100;
     return {
+      base: base,
+      bonus: bonus,
       wordCount: wordCount,
       averageWordLength: avg,
       longestWordLength: longest,
@@ -132,6 +158,7 @@
     averageWordLength: averageWordLength,
     longestWordLength: longestWordLength,
     scoreFromChain: scoreFromChain,
+    wordBonus: wordBonus,
   };
   root.WordChainScoring = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

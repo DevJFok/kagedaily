@@ -199,9 +199,9 @@
     $('endStreak').textContent = 'Streak ' + (streak.count || 0);
     $('endHigh').textContent = 'High score ' + high;
     if (state.mode === 'daily' && !roomCode) {
-      try {
-        if (root.postScore) root.postScore(state.date, 'madehere', 'daily', state.total, 'daily', '00001', 'madehere');
-      } catch (e) { /* never stops the results card */ }
+      root.ScoreCurve.show({ game: 'madehere', date: state.date, a: 'madehere', b: 'daily', score: state.total });
+    } else {
+      root.ScoreCurve.hide();
     }
     $('saveNote').hidden = !(roomCode || (state.mode === 'daily' && root.postScore));
     $('saveNote').textContent = roomCode
@@ -213,37 +213,11 @@
     if (roomCode && root.MadeHereRooms) root.MadeHereRooms.finished(state.total, {});
   }
 
-  function drawShareCard() {
-    var c = $('shareCard');
-    var ctx = c.getContext('2d');
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, c.width, c.height);
-    ctx.fillStyle = '#f0c56a';
-    ctx.font = '700 28px Outfit, sans-serif';
-    ctx.fillText('Kage Daily · MadeHere', 40, 70);
-    ctx.fillStyle = '#f4efe6';
-    ctx.font = '700 84px Outfit, sans-serif';
-    ctx.fillText(String(state.total), 40, 180);
-    ctx.font = '500 24px Outfit, sans-serif';
-    ctx.fillStyle = '#b7c0cc';
-    ctx.fillText((state.mode === 'practice' ? 'Practice' : state.date) + ' · ' + state.products.length + ' products', 40, 220);
-    (state.results || []).forEach(function (r, i) {
-      var y = 290 + i * 90;
-      ctx.fillStyle = '#f4efe6';
-      ctx.font = '650 26px Outfit, sans-serif';
-      ctx.fillText(r.name, 40, y);
-      ctx.fillStyle = '#f0c56a';
-      ctx.font = '600 22px Outfit, sans-serif';
-      ctx.fillText(Math.round(r.km) + ' km  ·  ' + r.score, 40, y + 34);
-    });
-    return c;
-  }
-
   function shareText() {
     var lines = ['MadeHere ' + (state.mode === 'practice' ? 'practice' : state.date), 'Score ' + state.total];
     (state.results || []).forEach(function (r) {
       var blocks = Math.max(0, Math.min(5, Math.round(r.score / 1000)));
-      lines.push('█'.repeat(blocks) + '░'.repeat(5 - blocks) + ' ' + r.name);
+      lines.push('🟩'.repeat(blocks) + '⬜'.repeat(5 - blocks) + ' ' + Math.round(r.km) + ' km · ' + r.name);
     });
     lines.push(siteUrl());
     return lines.join('\n');
@@ -251,14 +225,9 @@
 
   function share() {
     var text = shareText();
-    drawShareCard();
-    var canvas = $('shareCard');
     if (navigator.share) {
-      canvas.toBlob(function (blob) {
-        var file = blob ? new File([blob], 'madehere.png', { type: 'image/png' }) : null;
-        var payload = { title: 'MadeHere', text: text };
-        if (file && navigator.canShare && navigator.canShare({ files: [file] })) payload.files = [file];
-        navigator.share(payload).catch(function () { copyText(text); });
+      navigator.share({ text: text }).catch(function (err) {
+        if (!err || err.name !== 'AbortError') copyText(text);
       });
       return;
     }
@@ -343,7 +312,18 @@
   }
 
   function boot() {
-    globe = root.MadeHereGlobe.create($('globe'), $('overlay'), {
+    var mapOpts = {
+      onPin: onPin,
+    };
+    if (root.MadeHereMap && root.maplibregl) {
+      try {
+        globe = root.MadeHereMap.create($('map'), mapOpts);
+        $('globe').hidden = $('overlay').hidden = true;
+      } catch (e) {
+        $('map').hidden = true;
+      }
+    }
+    if (!globe) globe = root.MadeHereGlobe.create($('globe'), $('overlay'), {
       textureUrl: 'textures/earth-day.jpg',
       onPin: onPin,
     });

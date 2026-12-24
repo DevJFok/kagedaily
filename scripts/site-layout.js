@@ -189,52 +189,6 @@ function currentGamesHome(s) {
   return s;
 }
 
-// Publish a finished game under /archive/<game>/ with root-absolute asset URLs so
-// CSS, JS, puzzles.json, and images load even without a trailing slash.
-function publishArchiveGame(game, requiredFiles) {
-  const dest = path.join(OUT, 'archive', game);
-  copyDir(path.join(OUT, game), dest);
-  for (const file of requiredFiles) {
-    if (!fs.existsSync(path.join(dest, file))) {
-      throw new Error('site build did not publish archive ' + game + ' file ' + file);
-    }
-  }
-  edit('archive/' + game + '/index.html', (s) => {
-    s = s.split('href="../assets/').join('href="/assets/');
-    s = s.split('href="../index.html"').join('href="/index.html"');
-    s = s.split('href="../leaderboard.html"').join('href="/leaderboard.html"');
-    s = s.split('src="../entendre/').join('src="/entendre/');
-    s = s.split('src="../assets/').join('src="/assets/');
-    s = mustReplace(s, 'href="style.css"', 'href="/archive/' + game + '/style.css"',
-      'point the archive ' + game + ' stylesheet at the archive path');
-    return s.replace(/\bsrc="(?!https?:|\/)([^"]+)"/g, 'src="/archive/' + game + '/$1"');
-  });
-  const prefix = '/archive/' + game + '/';
-  for (const file of ['puzzles.js', 'puzzles.json', 'app.js']) {
-    const p = path.join(dest, file);
-    if (!fs.existsSync(p)) continue;
-    let text = fs.readFileSync(p, 'utf8');
-    text = text.split("fetch('puzzles.json'").join("fetch('" + prefix + "puzzles.json'");
-    text = text.split('"src": "images/').join('"src": "' + prefix + 'images/');
-    text = text.split("src: 'images/").join("src: '" + prefix + 'images/');
-    text = text.split("location.href = '../'").join("location.href = '/'");
-    text = text.split("location.href = '../index.html'").join("location.href = '/index.html'");
-    text = text.split("root.location.href = '../'").join("root.location.href = '/'");
-    fs.writeFileSync(p, text);
-  }
-  const archiveGame = fs.readFileSync(path.join(dest, 'index.html'), 'utf8');
-  if (!archiveGame.includes('href="/archive/' + game + '/style.css"')
-    || !archiveGame.includes('src="/archive/' + game + '/app.js"')
-    || !archiveGame.includes('src="/entendre/appcheck.js"')
-    || !archiveGame.includes('Play today')) {
-    throw new Error('archive ' + game + ' page is missing archive asset paths or Play today');
-  }
-  if (archiveGame.includes('src="app.js"') || archiveGame.includes('href="style.css"')
-    || archiveGame.includes('href="../assets/') || archiveGame.includes('src="../')) {
-    throw new Error('archive ' + game + ' page still has relative asset paths');
-  }
-}
-
 // MadeHere leaderboard tab.
 function addMadeHereBoard() {
   return edit('leaderboard.html', (s) => {
@@ -247,10 +201,6 @@ function addMadeHereBoard() {
     "      { id: 'word-chain', label: 'Word Chain', short: 'Chain' },",
     "      { id: 'word-chain', label: 'Word Chain', short: 'Chain' },\n      { id: 'madehere', label: 'MadeHere', short: 'Here' },",
     'add MadeHere to the leaderboard games');
-  out = mustReplace(out,
-    '.board-scroll .board-table.board-overall { min-width: 36rem; }',
-    '.board-scroll .board-table.board-overall { min-width: 42rem; }',
-    'widen the overall leaderboard for MadeHere');
   if (!out.includes('data-view="madehere"') || !out.includes("id: 'madehere'")) {
     throw new Error('site build could not add MadeHere to the leaderboard');
   }
@@ -314,42 +264,5 @@ function addArchiveMenuLinks() {
     'add the Entendre Archive menu link'));
 }
 
-// Run last: copies the finished game files under /archive, so App Check and config edits are already in.
-function publishArchive() {
-  // Hosting rewrites cannot copy a captured path onto another folder, so /archive/entendre/style.css
-  // does not become /entendre/style.css. Publish the finished Entendre files at the archive path.
-  // Relative CSS and JS on /archive/entendre/ then resolve as real static files.
-  const archiveEntendreDir = path.join(OUT, 'archive', 'entendre');
-  copyDir(path.join(OUT, 'entendre'), archiveEntendreDir);
-  for (const file of ['index.html', 'style.css', 'app.js', 'scoring.js', 'words.js', 'puzzles.js', 'remote.js',
-    'review-queue.js', 'appcheck.js', 'share.js', 'rooms-logic.js', 'firebase-config.js', 'account.js', 'rooms.js']) {
-    if (!fs.existsSync(path.join(archiveEntendreDir, file))) {
-      throw new Error('site build did not publish archive Entendre file ' + file);
-    }
-  }
-  // cleanUrls can serve the game at /archive/entendre without a trailing slash.
-  // Root-absolute asset URLs still load in that case. /entendre/ keeps its relative tags.
-  edit('archive/entendre/index.html', (s) => {
-    s = mustReplace(s, 'href="style.css"', 'href="/archive/entendre/style.css"',
-      'point the archive Entendre stylesheet at the archive path');
-    return s.replace(/\bsrc="(?!https?:|\/)([^"]+)"/g, 'src="/archive/entendre/$1"');
-  });
-  {
-    const archiveGame = fs.readFileSync(path.join(archiveEntendreDir, 'index.html'), 'utf8');
-    if (!archiveGame.includes('href="/archive/entendre/style.css"') || !archiveGame.includes('src="/archive/entendre/app.js"')
-      || !archiveGame.includes('src="/archive/entendre/appcheck.js"') || !archiveGame.includes('Play today')) {
-      throw new Error('archive Entendre page is missing archive asset paths or Play today');
-    }
-    if (archiveGame.includes('src="app.js"') || archiveGame.includes('href="style.css"')) {
-      throw new Error('archive Entendre page still has relative asset paths');
-    }
-  }
-
-  publishArchiveGame('gallery', ['index.html', 'style.css', 'app.js', 'scoring.js', 'puzzles.js', 'puzzles.json',
-    'daily.js', 'image-library.js']);
-  publishArchiveGame('which-first', ['index.html', 'style.css', 'app.js', 'scoring.js', 'puzzles.js', 'puzzles.json',
-    'daily.js']);
-}
-
-return { currentGamesHome, addMadeHereHome, addMadeHereBoard, addArchiveMenuLinks, publishArchive };
+return { currentGamesHome, addMadeHereHome, addMadeHereBoard, addArchiveMenuLinks };
 };

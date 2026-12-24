@@ -1,6 +1,6 @@
 // Firestore adapter for the score service. Uses the Admin SDK with the function's own identity.
 const admin = require('firebase-admin');
-const { applyScore } = require('./statsService');
+const { applyScore, bucketSizeFor } = require('./statsService');
 const { scoreOf } = require('./leaderboardService');
 
 if (!admin.apps.length) admin.initializeApp();
@@ -44,7 +44,7 @@ function createFirestoreStore() {
 
         tx.set(firestore.doc(ledgerPath), ledgerDoc);
         tx.set(firestore.doc(dailyPath || scorePath), scoreDoc);
-        if (statsRef) tx.set(statsRef, applyScore(statsSnap.exists ? statsSnap.data() : null, score));
+        if (statsRef) tx.set(statsRef, applyScore(statsSnap.exists ? statsSnap.data() : null, score, bucketSizeFor(String(statsPath).split('/')[1])));
         if (lbRef) {
           const otherScores = {};
           otherSnaps.forEach((o) => {

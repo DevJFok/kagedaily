@@ -108,10 +108,7 @@
       </div>
       <div class="board-tabs" role="tablist" aria-label="Leaderboard views">
         <button type="button" class="board-tab" role="tab" id="tab-overall" data-view="overall" aria-selected="true">Overall</button>
-        <button type="button" class="board-tab" role="tab" id="tab-entendre" data-view="entendre" aria-selected="false">Entendre</button>
         <button type="button" class="board-tab" role="tab" id="tab-staircase" data-view="staircase" aria-selected="false">Staircase</button>
-        <button type="button" class="board-tab" role="tab" id="tab-gallery" data-view="gallery" aria-selected="false">Gallery</button>
-        <button type="button" class="board-tab" role="tab" id="tab-which-first" data-view="which-first" aria-selected="false">Which First</button>
         <button type="button" class="board-tab" role="tab" id="tab-word-chain" data-view="word-chain" aria-selected="false">Word Chain</button>
       </div>
       <div class="board-handle" id="handle-row" hidden>
@@ -146,10 +143,7 @@
     var boardView = 'overall';
     // Same order as the homepage tiles.
     var GAMES = [
-      { id: 'entendre', label: 'Entendre', short: 'Ent' },
       { id: 'staircase', label: 'Staircase', short: 'Str' },
-      { id: 'gallery', label: 'Gallery', short: 'Gal' },
-      { id: 'which-first', label: 'Which First', short: '1st' },
       { id: 'word-chain', label: 'Word Chain', short: 'Chain' },
     ];
     var GAME_IDS = GAMES.map(function (g) { return g.id; });
