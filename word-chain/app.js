@@ -157,8 +157,8 @@
     });
   }
 
-  // Links alternate blue and orange. The last letter of a word and the first letter of the next one share a colour.
-  var LINKS = ['#4da3ff', '#ff9f43'];
+  // Each link gets the next of ten colours. The last letter of a word and the first letter of the next one share a colour.
+  var LINKS = ['#4da3ff', '#ff9f43', '#3ed66b', '#c58bff', '#ff7ab6', '#35d0c5', '#ff6b6b', '#ffd54a', '#b5e34a', '#9aa5ff'];
   function linkColour(i) { return LINKS[i % LINKS.length]; }
 
   // The chain is a trail: words zigzag down the board on a dotted path that ends at the next letter.

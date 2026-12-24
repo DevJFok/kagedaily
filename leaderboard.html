@@ -40,36 +40,32 @@
   .board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
   .board-head h1 { font-size: 18px; font-weight: 500; margin: 0; }
   .board-note { font-size: 13px; color: var(--muted); margin: 0; }
-  .board-tabs { display: flex; gap: 6px; margin: 0 0 12px; flex-wrap: wrap; }
-  .board-tab { min-height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
-  .board-tab[aria-selected="true"] { border-color: var(--accent-text); color: var(--cream); }
-  .board-tab:hover, .board-tab:focus-visible { border-color: var(--cream); color: var(--cream); outline: none; }
+  .board-tabs { display: flex; gap: 7px; margin: 0 0 12px; overflow-x: auto; scrollbar-width: none; }
+  .board-tabs::-webkit-scrollbar { display: none; }
+  .board-tab { flex: none; min-height: 36px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
+  .board-tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #1c160a; font-weight: 700; }
+  .board-tab:focus-visible { border-color: var(--cream); outline: none; }
   .board-handle { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; font-size: 13px; color: var(--muted); }
   .board-handle[hidden] { display: none !important; }
   .board-handle label { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .board-handle input { min-height: 32px; min-width: 10ch; max-width: 16ch; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--cream); font: inherit; font-size: 13px; }
   .board-handle button { min-height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--muted); background: transparent; color: var(--cream); font: inherit; font-size: 13px; cursor: pointer; }
   .board-handle button:hover, .board-handle button:focus-visible { border-color: var(--cream); outline: none; }
-  .board-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
-  .board-table th { font-weight: 500; color: var(--muted); text-align: right; padding: 0 0 8px; border-bottom: 0.5px solid var(--line); }
-  .board-table th:first-child, .board-table th:nth-child(2) { text-align: left; }
-  .board-table td { padding: 8px 0; border-bottom: 0.5px solid var(--line); text-align: right; color: var(--cream); }
-  .board-table td:first-child, .board-table td:nth-child(2) { text-align: left; }
-  .board-table tr:last-child td { border-bottom: 0; }
-  .board-rank { color: var(--accent-text); width: 2ch; }
-  .board-empty { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
-  .board-frame { display: flex; flex-direction: column; max-height: min(70vh, 520px); border: 0.5px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg); }
-  .board-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; -webkit-overflow-scrolling: touch; }
-  .board-scroll .board-table { margin: 0; min-width: 100%; }
-  .board-scroll .board-table.board-overall { min-width: 40rem; }
-  .board-overall th { white-space: nowrap; }
-  .board-scroll .board-table thead th { position: sticky; top: 0; background: var(--bg); z-index: 1; padding-top: 8px; padding-left: 10px; padding-right: 10px; }
-  .board-scroll .board-table td { padding-left: 10px; padding-right: 10px; }
-  .board-you { flex: 0 0 auto; border-top: 1px solid var(--accent-text); background: var(--panel); overflow-x: auto; }
-  .board-you .board-table { margin: 0; }
-  .board-you .board-table td { padding: 10px; border-bottom: 0; font-weight: 500; }
-  .board-you .board-you-label { color: var(--accent-text); font-size: 12px; font-weight: 500; }
-  .board-you-empty td { color: var(--muted); font-weight: 400; text-align: left; }
+  .board-card, .board-tab { -webkit-tap-highlight-color: transparent; }
+  .board-card { display: block; width: 100%; margin: 0 0 8px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: #221f1c; color: var(--cream); font: inherit; font-size: 14px; text-align: left; font-variant-numeric: tabular-nums; }
+  button.board-card { cursor: pointer; }
+  .board-line { display: flex; align-items: center; gap: 10px; }
+  .board-rank { min-width: 2ch; color: var(--muted); }
+  .board-name { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+  .board-line b { font-size: 17px; }
+  .board-parts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12.5px; }
+  .board-parts[hidden] { display: none; }
+  .board-parts > span { display: flex; justify-content: space-between; gap: 8px; }
+  .board-mine { border-color: var(--accent-text); }
+  .board-you-label { color: var(--accent-text); font-size: 12px; font-weight: 500; }
+  .board-myrank { text-align: center; color: var(--muted); }
+  .board-myrank b { display: block; color: var(--accent); font-size: 30px; }
+  .board-empty { margin: 8px 0; font-size: 13px; color: var(--muted); }
   .foot { margin-top: 32px; font-size: 13px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
   .foot a:hover, .foot a:focus-visible { color: var(--cream); }
 
@@ -77,7 +73,6 @@
     .wrap { padding: 12px 24px 40px; }
     .board { padding: 18px 20px; }
     .board-head h1 { font-size: 22px; }
-    .board-table { font-size: 14px; }
   }
 </style>
 </head>
@@ -108,7 +103,7 @@
         <p class="board-note" id="board-note">Equal-weight Overall · NY day</p>
       </div>
       <div class="board-tabs" role="tablist" aria-label="Leaderboard views">
-        <button type="button" class="board-tab" role="tab" id="tab-overall" data-view="overall" aria-selected="true">Overall</button>
+        <button type="button" class="board-tab" role="tab" id="tab-overall" data-view="overall" aria-selected="true">All</button>
         <button type="button" class="board-tab" role="tab" id="tab-staircase" data-view="staircase" aria-selected="false">Staircase</button>
         <button type="button" class="board-tab" role="tab" id="tab-word-chain" data-view="word-chain" aria-selected="false">Word Chain</button>
       </div>
@@ -166,18 +161,14 @@
       return 'Overall';
     }
 
-    function th(label) {
-      var el = document.createElement('th');
-      el.scope = 'col';
-      el.textContent = label;
-      return el;
-    }
+    var COLOURS = { staircase: '#3ed66b', 'word-chain': '#ff7ab6', madehere: '#4da3ff', orderup: '#ffd54a' };
+    var openName = null; // player whose breakdown is showing on the All tab
 
-    function td(text, className) {
-      var el = document.createElement('td');
-      if (className) el.className = className;
-      el.textContent = text;
-      return el;
+    function el(tag, className, text) {
+      var n = document.createElement(tag);
+      if (className) n.className = className;
+      if (text != null) n.textContent = text;
+      return n;
     }
 
     function setBoardTabs() {
@@ -186,62 +177,42 @@
       });
     }
 
-    function boardColumns(view) {
-      if (view !== 'overall') return ['#', 'Player', 'Score'];
-      var cols = ['#', 'Player'];
-      GAMES.forEach(function (g) { cols.push(g.label); });
-      cols.push('Overall');
-      return cols;
-    }
-
-    function fillScoreCells(row, e, view) {
-      if (view === 'overall') {
-        GAMES.forEach(function (g) { row.appendChild(td(fmtScore(e[g.id]))); });
-        row.appendChild(td(fmtScore(e.overall)));
-      } else {
-        row.appendChild(td(fmtScore(typeof e.score === 'number' ? e.score : e[view])));
-      }
-    }
-
-    function buildBoardTable(view, entries, opts) {
-      opts = opts || {};
-      var table = document.createElement('table');
-      table.className = 'board-table' + (view === 'overall' ? ' board-overall' : '');
-      if (opts.withHead) {
-        var head = document.createElement('thead');
-        var headRow = document.createElement('tr');
-        boardColumns(view).forEach(function (label) { headRow.appendChild(th(label)); });
-        head.appendChild(headRow);
-        table.appendChild(head);
-      }
-      var tbody = document.createElement('tbody');
-      if (opts.emptyMessage) {
-        var emptyRow = document.createElement('tr');
-        emptyRow.className = 'board-you-empty';
-        var emptyCell = document.createElement('td');
-        emptyCell.colSpan = boardColumns(view).length;
-        emptyCell.textContent = opts.emptyMessage;
-        emptyRow.appendChild(emptyCell);
-        tbody.appendChild(emptyRow);
-      } else {
-        (entries || []).forEach(function (e) {
-          var row = document.createElement('tr');
-          if (opts.you) row.className = 'board-you-row';
-          row.appendChild(td(e.rank != null ? String(e.rank) : '—', 'board-rank'));
-          var nameCell = td(e.name || 'Player');
-          if (opts.you) {
-            var you = document.createElement('span');
-            you.className = 'board-you-label';
-            you.textContent = ' · you';
-            nameCell.appendChild(you);
-          }
-          row.appendChild(nameCell);
-          fillScoreCells(row, e, view);
-          tbody.appendChild(row);
+    function playerCard(view, e, you) {
+      var all = view === 'overall';
+      var card = el(all ? 'button' : 'div', 'board-card' + (you ? ' board-mine' : ''));
+      var row = el('span', 'board-line');
+      row.appendChild(el('span', 'board-rank', e.rank != null ? String(e.rank) : '—'));
+      var name = el('span', 'board-name', e.name || 'Player');
+      if (you) name.appendChild(el('span', 'board-you-label', ' · you'));
+      row.appendChild(name);
+      var score = all ? e.overall : (typeof e.score === 'number' ? e.score : e[view]);
+      row.appendChild(el('b', '', all && typeof score === 'number' ? score.toFixed(2) : fmtScore(score)));
+      card.appendChild(row);
+      if (!all) return card;
+      var parts = el('span', 'board-parts');
+      GAMES.forEach(function (g) {
+        var part = el('span');
+        var label = el('span', '', g.label);
+        label.style.color = COLOURS[g.id];
+        part.appendChild(label);
+        part.appendChild(el('b', '', fmtScore(e[g.id])));
+        parts.appendChild(part);
+      });
+      var key = (you ? 'you:' : '') + (e.name || '');
+      parts.hidden = openName !== key;
+      card.appendChild(parts);
+      card.type = 'button';
+      card.setAttribute('aria-expanded', String(!parts.hidden));
+      card.onclick = function () {
+        openName = parts.hidden ? key : null;
+        document.querySelectorAll('.board-parts').forEach(function (p) {
+          p.hidden = true;
+          p.parentNode.setAttribute('aria-expanded', 'false');
         });
-      }
-      table.appendChild(tbody);
-      return table;
+        parts.hidden = openName !== key;
+        card.setAttribute('aria-expanded', String(!parts.hidden));
+      };
+      return card;
     }
 
     function renderLeaderboard(payload) {
@@ -251,38 +222,22 @@
       var entries = payload && Array.isArray(payload.entries) ? payload.entries : [];
       var me = payload && payload.me ? payload.me : null;
       var dateLabel = payload && payload.date ? payload.date + ' (NY)' : 'today (NY)';
-      if (GAME_IDS.indexOf(view) >= 0) note.textContent = gameLabel(view) + ' only · ' + dateLabel;
-      else note.textContent = 'Equal-weight Overall · ' + dateLabel;
+      var oneGame = GAME_IDS.indexOf(view) >= 0;
+      note.textContent = (oneGame ? gameLabel(view) + ' only · ' : 'All games, weighted equally · tap a name · ') + dateLabel;
       body.textContent = '';
 
-      var frame = document.createElement('div');
-      frame.className = 'board-frame';
-
-      var scroll = document.createElement('div');
-      scroll.className = 'board-scroll';
+      if (oneGame && me && me.rank != null) {
+        var rank = el('div', 'board-card board-myrank');
+        rank.appendChild(el('span', '', 'Your ' + gameLabel(view) + ' rank'));
+        rank.appendChild(el('b', '', '#' + me.rank));
+        body.appendChild(rank);
+      }
       if (!entries.length) {
-        var empty = document.createElement('p');
-        empty.className = 'board-empty';
-        empty.style.padding = '10px';
-        empty.textContent = 'No scores yet today. Finish a daily game to appear here (anonymous players get a random name).';
-        scroll.appendChild(empty);
-      } else {
-        scroll.appendChild(buildBoardTable(view, entries, { withHead: true }));
+        body.appendChild(el('p', 'board-empty', 'No scores yet today. Finish a daily game to appear here (anonymous players get a random name).'));
       }
-      frame.appendChild(scroll);
-
-      var youWrap = document.createElement('div');
-      youWrap.className = 'board-you';
-      youWrap.setAttribute('aria-label', 'Your rank');
-      if (me) {
-        youWrap.appendChild(buildBoardTable(view, [me], { you: true }));
-      } else {
-        youWrap.appendChild(buildBoardTable(view, [], {
-          emptyMessage: 'Your rank shows here after you finish today’s game.',
-        }));
-      }
-      frame.appendChild(youWrap);
-      body.appendChild(frame);
+      entries.forEach(function (e) { body.appendChild(playerCard(view, e, false)); });
+      if (me) body.appendChild(playerCard(view, me, true));
+      else body.appendChild(el('p', 'board-empty', 'Your rank shows here after you finish today’s game.'));
     }
 
     function loadLeaderboard() {
