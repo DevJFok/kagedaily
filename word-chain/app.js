@@ -157,29 +157,81 @@
     });
   }
 
-  function renderChain() {
+  // Each link gets the next of ten colours. The last letter of a word and the first letter of the next one share a colour.
+  var LINKS = ['#4da3ff', '#ff9f43', '#3ed66b', '#c58bff', '#ff7ab6', '#35d0c5', '#ff6b6b', '#ffd54a', '#b5e34a', '#9aa5ff'];
+  function linkColour(i) { return LINKS[i % LINKS.length]; }
+
+  // The chain is a trail: words zigzag down the board on a dotted path that ends at the next letter.
+  var needEl = null;
+  function renderChain(fresh) {
     var host = $('chain');
+    needEl = needEl || $('needLetter');
+    var need = needEl;
     host.textContent = '';
-    if (!state.chain.length) {
-      var empty = document.createElement('p');
-      empty.className = 'chain-empty';
-      empty.textContent = 'Your chain will grow here.';
-      host.appendChild(empty);
-      return;
-    }
-    state.chain.forEach(function (word) {
+    need.style.background = state.chain.length ? linkColour(state.chain.length - 1) : '';
+    var trail = document.createElement('div');
+    trail.className = 'trail';
+    var nodes = state.chain.map(function (word, i) {
       var pill = document.createElement('div');
-      pill.className = 'chain-word';
-      var label = document.createElement('span');
-      label.textContent = word;
-      var last = document.createElement('span');
-      last.className = 'chain-last';
-      last.textContent = word.slice(-1);
-      pill.appendChild(label);
-      pill.appendChild(last);
-      host.appendChild(pill);
+      pill.className = 'chain-word ' + (i % 2 ? 'right' : 'left') + (fresh && i === state.chain.length - 1 ? ' fresh' : '');
+      pill.setAttribute('aria-label', word);
+      word.split('').forEach(function (ch, j) {
+        var letter = document.createElement('span');
+        letter.textContent = ch;
+        var colour = j === word.length - 1 ? linkColour(i) : (j === 0 && i > 0 ? linkColour(i - 1) : '');
+        if (colour) { letter.className = 'link'; letter.style.background = colour; }
+        pill.appendChild(letter);
+      });
+      trail.appendChild(pill);
+      return pill;
     });
+    var end = document.createElement('div');
+    end.className = 'trail-end ' + (!state.chain.length ? 'first' : (state.chain.length % 2 ? 'right' : 'left'));
+    end.appendChild(need);
+    trail.appendChild(end);
+    nodes.push(need);
+    host.appendChild(trail);
+    drawPath(trail, nodes);
+    // A resumed chain is built while the board is still hidden, so draw again once it has a size.
+    if (root.ResizeObserver) new root.ResizeObserver(function () { drawPath(trail, nodes); }).observe(trail);
     host.scrollTop = host.scrollHeight;
+  }
+
+  function drawPath(trail, nodes) {
+    if (nodes.length < 2 || !trail.offsetWidth) return;
+    var old = trail.querySelector('.trail-path');
+    if (old) trail.removeChild(old);
+    var base = trail.getBoundingClientRect();
+    var d = '';
+    for (var i = 1; i < nodes.length; i++) {
+      var from = nodes[i - 1];
+      var to = nodes[i] === needEl ? needEl.parentNode : nodes[i];
+      var x = from.offsetLeft + ((i - 1) % 2 ? 0 : from.offsetWidth);
+      var y = from.offsetTop + from.offsetHeight / 2;
+      var endX = to.offsetLeft + to.offsetWidth / 2;
+      d += 'M' + x + ' ' + y + 'Q' + endX + ' ' + y + ' ' + endX + ' ' + (to.offsetTop + 4);
+    }
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'trail-path');
+    svg.setAttribute('width', base.width);
+    svg.setAttribute('height', trail.offsetHeight);
+    var path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', d);
+    svg.appendChild(path);
+    trail.insertBefore(svg, trail.firstChild);
+  }
+
+  function replay(el, cls) {
+    if (!el) return;
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+  }
+
+  function setLive(on) {
+    document.body.classList.toggle('kd-live', on && !!(root.KageKeys && root.KageKeys.isTouch()));
+    document.body.classList.remove('kd-chrome');
   }
 
   function persistChain() {
@@ -234,6 +286,7 @@
     var res = root.WordChainScoring.validateCandidate(raw, need, state.used, dictionarySet());
     if (!res.ok) {
       say(res.message, 'bad');
+      replay(document.querySelector('.entry'), 'shake');
       if (res.reason === 'unknown' && root.ReviewQueue) {
         root.ReviewQueue.add(root.WordChainScoring.norm(raw), 'word-chain:' + need, 'word-chain');
       }
@@ -247,10 +300,11 @@
     if (b.length) why.push('long +' + b.length);
     if (b.rarity) why.push('rare +' + b.rarity);
     if (b.letter) why.push('today’s letter +' + b.letter);
-    say('chain ' + state.chain.length + (why.length ? ' · ' + why.join(' · ') : ''), 'ok');
+    say((state.chain.length >= 3 ? '🔥 ' : '') + 'chain ' + state.chain.length + (why.length ? ' · ' + why.join(' · ') : ''), 'ok');
     updateLiveStats();
     updateRequired();
-    renderChain();
+    renderChain(true);
+    replay($('needLetter'), 'jump');
     $('input').value = '';
     updateLenCounter();
     $('input').focus();
@@ -274,6 +328,7 @@
 
   function lockPlay() {
     stopTimer();
+    setLive(false);
     $('input').disabled = true;
     $('enter').disabled = true;
     $('finish').hidden = true;
@@ -287,6 +342,7 @@
   function unlockPlay() {
     state.finished = false;
     endedByTimer = false;
+    setLive(true);
     $('input').disabled = false;
     $('enter').disabled = false;
     $('finish').hidden = false;
@@ -537,6 +593,10 @@
   $('startBtn').onclick = function () { beginPlay(); };
 
   bindViewport();
+
+  $('kdMenu').onclick = function () { document.body.classList.toggle('kd-chrome'); };
+  $('kdFinish').onclick = function () { $('finish').click(); };
+  if (root.KageKeys) root.KageKeys.mount($('playArea'), $('input'), function () { tryWord($('input').value); });
 
   var ready = root.EntendreReady || Promise.resolve();
   ready.then(function () {

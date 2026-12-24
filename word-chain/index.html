@@ -10,7 +10,9 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site-chrome.css">
 <link rel="stylesheet" href="../assets/private-rooms.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../assets/game-keys.css">
 </head>
 <body class="has-site-chrome ui-arcade">
 <header class="site-chrome" data-chrome>
@@ -33,6 +35,9 @@
 <p class="site-auth-error" id="auth-error" role="status" hidden></p>
 <div class="wrap" id="app">
   <header class="top">
+    <button type="button" class="kd-menu" id="kdMenu" aria-label="Show menu">≡</button>
+    <button type="button" class="kd-finish" id="kdFinish">Finish</button>
+    <h1 class="wc-title">Word Chain</h1>
     <div class="hud">
       <div class="timer" id="timer" aria-live="off">1:00</div>
       <div class="score" id="score" aria-label="Score">
@@ -66,7 +71,7 @@
           </div>
           <div class="stat">
             <span class="stat-num" id="statAvg">—</span>
-            <span class="stat-label">Avg len</span>
+            <span class="stat-label">Avg</span>
           </div>
           <div class="stat">
             <span class="stat-num" id="statLong">—</span>
@@ -111,7 +116,7 @@
       </div>
       <div class="stat">
         <span class="stat-num" id="endAvg">0.00</span>
-        <span class="stat-label">Avg len</span>
+        <span class="stat-label">Avg</span>
       </div>
       <div class="stat">
         <span class="stat-num" id="endLong">0</span>
@@ -195,6 +200,7 @@
 <script src="../entendre/words.js"></script>
 <script src="../entendre/rooms-logic.js"></script>
 <script src="../assets/private-rooms.js"></script>
+<script src="../assets/game-keys.js"></script>
 <script src="daily.js"></script>
 <script src="common-words.js"></script>
 <script src="scoring.js"></script>

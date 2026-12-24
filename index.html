@@ -87,6 +87,18 @@
   .foot a:hover, .rank:hover { color: var(--cream); }
   [hidden] { display: none !important; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .chart { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; padding: 12px 10px; border: 1px solid rgba(244, 239, 230, 0.12); border-radius: 14px; background: #211e1b; }
+  .chart .col { -webkit-tap-highlight-color: transparent; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 172px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .chart .val { margin-bottom: 4px; font-size: 12px; font-weight: 700; }
+  .chart .bar { width: 100%; border-radius: 8px; background: #4b463f; transition: height 0.25s ease; }
+  .chart .lab { width: 100%; margin-top: 8px; padding: 4px 0; border-radius: 9px; font-size: 13px; color: #b7b1a6; }
+  .chart .col.sel .lab { background: #f0c56a; color: #1c160a; font-weight: 700; }
+  .daylist-title { margin: 12px 0 8px; font-size: 13px; color: #b7b1a6; }
+  .dayrow { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; padding: 12px; border: 1px solid rgba(244, 239, 230, 0.12); border-radius: 14px; background: #211e1b; font-weight: 600; }
+  .dayrow .dot { width: 14px; height: 14px; border-radius: 5px; }
+  .dayrow .nm { flex: 1; }
+  .dayrow b { font-size: 18px; }
+  .dayrow .go { padding: 5px 16px; border-radius: 9px; background: #f0c56a; color: #1c160a; font-size: 13px; font-weight: 700; text-decoration: none; }
 </style>
 </head>
 <body class="ui-arcade">
@@ -241,39 +253,63 @@
       return box;
     }
 
-    function weekTable(days) {
-      var table = el('table');
-      var head = table.insertRow();
-      head.appendChild(el('th'));
-      // The week ends today, so the last column is always the current day.
-      var now = days.length - 1;
-      days.forEach(function (d, i) { head.appendChild(el('th', i === now ? 'today' : '', letter(d))); });
-      var totals = days.map(function () { return null; });
-      function row(name, values, cls) {
-        var tr = table.insertRow();
-        if (cls) tr.className = cls;
-        var th = el('th', '', name);
-        th.scope = 'row';
-        tr.appendChild(th);
-        values.forEach(function (v, i) { tr.appendChild(el('td', i === now ? 'today' : '', fmt(v))); });
-      }
-      GAMES.forEach(function (g) {
-        var values = days.map(function (d) { return scoreOn(g, d); });
-        values.forEach(function (v, i) { if (v != null) totals[i] = (totals[i] || 0) + v; });
-        row(g.name, values);
+    var COLOURS = { staircase: '#3ed66b', 'word-chain': '#ff7ab6', madehere: '#4da3ff', orderup: '#ffd54a' };
+    var picked = null; // day tapped in the chart; null means today
+
+    function dayScore(shown, day) {
+      var sum = null;
+      (shown ? [shown] : GAMES).forEach(function (g) {
+        var v = scoreOn(g, day);
+        if (v != null) sum = (sum || 0) + v;
       });
-      row('Total', totals, 'total');
-      return table;
+      return sum;
     }
 
-    function dayBoxes(g, days) {
-      var wrap = el('div', 'days');
+    // One bar per day; tapping a day lists its scores underneath.
+    function chart(shown, days, sel) {
+      var values = days.map(function (d) { return dayScore(shown, d); });
+      var max = Math.max.apply(null, values.map(function (v) { return v || 0; }).concat(1));
+      var wrap = el('div', 'chart');
       days.forEach(function (d, i) {
-        var cell = el('div', 'day' + (i === days.length - 1 ? ' today' : ''), letter(d));
-        cell.appendChild(el('b', '', fmt(scoreOn(g, d))));
-        wrap.appendChild(cell);
+        var col = el('button', 'col' + (d === sel ? ' sel' : ''));
+        col.type = 'button';
+        col.setAttribute('aria-pressed', String(d === sel));
+        col.setAttribute('aria-label', d + (values[i] == null ? ', no score' : ', score ' + values[i]));
+        col.appendChild(el('span', 'val', values[i] == null ? '' : fmt(values[i])));
+        var bar = el('span', 'bar');
+        bar.style.height = (values[i] ? Math.max(5, Math.round(values[i] / max * 110)) : 5) + 'px';
+        if (d === sel) bar.style.background = shown ? COLOURS[shown.id] : '#f0c56a';
+        col.appendChild(bar);
+        col.appendChild(el('span', 'lab', letter(d)));
+        col.onclick = function () { picked = d; render(); };
+        wrap.appendChild(col);
       });
       return wrap;
+    }
+
+    function dayList(shown, day, today) {
+      var list = el('div', 'daylist');
+      var games = shown ? [shown] : GAMES;
+      var name = day === today ? 'Today' : new Date(day + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' });
+      var played = games.filter(function (g) { return doneOn(g, day); }).length;
+      list.appendChild(el('p', 'daylist-title', shown ? name : name + ' · ' + played + ' of ' + games.length + ' played'));
+      games.forEach(function (g) {
+        var row = el('div', 'dayrow');
+        var dot = el('span', 'dot');
+        dot.style.background = COLOURS[g.id];
+        row.appendChild(dot);
+        row.appendChild(el('span', 'nm', g.name));
+        var v = scoreOn(g, day);
+        if (day === today && !doneOn(g, day)) {
+          var go = el('a', 'go', 'Play');
+          go.href = g.id + '/';
+          row.appendChild(go);
+        } else {
+          row.appendChild(el('b', '', v == null && doneOn(g, day) ? 'Done' : fmt(v)));
+        }
+        list.appendChild(row);
+      });
+      return list;
     }
 
     function render() {
@@ -305,7 +341,9 @@
       var scores = document.getElementById('scores');
       scores.innerHTML = '';
       var shown = GAMES.filter(function (g) { return g.id === tab; })[0];
-      scores.appendChild(shown ? dayBoxes(shown, days) : weekTable(days));
+      var sel = days.indexOf(picked) >= 0 ? picked : today;
+      scores.appendChild(chart(shown, days, sel));
+      scores.appendChild(dayList(shown, sel, today));
       document.getElementById('rank').href = 'leaderboard.html' + (shown ? '?view=' + shown.id : '');
       Array.prototype.forEach.call(document.querySelectorAll('[data-how]'), function (n) {
         n.hidden = n.getAttribute('data-how') !== tab;

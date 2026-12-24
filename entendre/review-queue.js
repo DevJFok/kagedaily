@@ -145,7 +145,11 @@
       return tokenReady.then(function (token) {
         var headers = { 'Content-Type': 'text/plain;charset=utf-8' };
         if (token) headers.Authorization = 'Bearer ' + token;
-        return root.fetch(target, { method: 'POST', headers: headers, body: body, keepalive: true });
+        return root.fetch(target, { method: 'POST', headers: headers, body: body, keepalive: true }).then(function (res) {
+          // Tell a guest which name their score went up under.
+          if (isDaily && user && user.isAnonymous && token && res && res.ok && root.KageGuest) root.KageGuest.announce(handle);
+          return res;
+        });
       });
     }
 
@@ -157,6 +161,39 @@
       else if (acct && acct.current) ready = Promise.resolve(acct.current());
     } catch (e) { ready = Promise.resolve(null); }
     ready.then(sendWithUser, function () { return sendWithUser(null); }).catch(function () {});
+  };
+
+  // One popup per device: the random leaderboard name a guest was given.
+  var NAMED_KEY = 'kagedaily_named';
+  root.KageGuest = {
+    announce: function (handle) {
+      var doc = root.document;
+      if (!handle || !doc || !doc.body) return;
+      try {
+        if (root.localStorage.getItem(NAMED_KEY)) return;
+        root.localStorage.setItem(NAMED_KEY, '1');
+      } catch (e) { /* private mode: show it anyway */ }
+      var box = doc.createElement('div');
+      box.setAttribute('role', 'status');
+      box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:420px;margin:0 auto;z-index:60;background:#fbf1e0;color:#1a1408;border-radius:16px;padding:16px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5);font:16px/1.4 system-ui,sans-serif';
+      var text = doc.createElement('p');
+      text.style.cssText = 'margin:0 0 12px';
+      text.appendChild(doc.createTextNode('You’re on today’s leaderboard as '));
+      var name = doc.createElement('strong');
+      name.textContent = handle;
+      text.appendChild(name);
+      var link = doc.createElement('a');
+      link.href = '../leaderboard.html';
+      link.textContent = 'See leaderboard or change name';
+      link.style.cssText = 'display:block;margin-bottom:10px;color:#7a4a00;font-weight:700';
+      var ok = doc.createElement('button');
+      ok.type = 'button';
+      ok.textContent = 'OK';
+      ok.style.cssText = 'border:0;border-radius:999px;background:#1a1408;color:#fbf1e0;font:inherit;font-weight:700;padding:8px 34px';
+      ok.onclick = function () { box.remove(); };
+      box.appendChild(text); box.appendChild(link); box.appendChild(ok);
+      doc.body.appendChild(box);
+    }
   };
 
   function newRequestId() {

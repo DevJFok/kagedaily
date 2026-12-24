@@ -19,8 +19,8 @@ function addMadeHereBoard() {
     '<button type="button" class="board-tab" role="tab" id="tab-word-chain" data-view="word-chain" aria-selected="false">Word Chain</button>\n        <button type="button" class="board-tab" role="tab" id="tab-madehere" data-view="madehere" aria-selected="false">MadeHere</button>',
     'add the MadeHere leaderboard tab');
   out = mustReplace(out,
-    "      { id: 'word-chain', label: 'Word Chain', short: 'Chain' },",
-    "      { id: 'word-chain', label: 'Word Chain', short: 'Chain' },\n      { id: 'madehere', label: 'MadeHere', short: 'Here' },",
+    "      { id: 'word-chain', label: 'Word Chain' },",
+    "      { id: 'word-chain', label: 'Word Chain' },\n      { id: 'madehere', label: 'MadeHere' },",
     'add MadeHere to the leaderboard games');
   if (!out.includes('data-view="madehere"') || !out.includes("id: 'madehere'")) {
     throw new Error('site build could not add MadeHere to the leaderboard');

@@ -22,60 +22,95 @@
     "cleanUrls": true,
     "headers": [
       {
-        "source": "/staircase/**/*.@(js|css)",
-        "headers": [{ "key": "Cache-Control", "value": "public, max-age=60, must-revalidate" }]
+        "source": "**/*.@(html|js|css|json)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
       },
       {
-        "source": "/gallery/**/*.@(js|css|json)",
-        "headers": [{ "key": "Cache-Control", "value": "public, max-age=60, must-revalidate" }]
-      },
-      {
-        "source": "/which-first/**/*.@(js|css|json)",
-        "headers": [{ "key": "Cache-Control", "value": "public, max-age=60, must-revalidate" }]
-      },
-      {
-        "source": "/archive/gallery/**/*.@(js|css|json)",
-        "headers": [{ "key": "Cache-Control", "value": "public, max-age=60, must-revalidate" }]
-      },
-      {
-        "source": "/archive/which-first/**/*.@(js|css|json)",
-        "headers": [{ "key": "Cache-Control", "value": "public, max-age=60, must-revalidate" }]
-      },
-      {
-        "source": "/word-chain/**/*.@(js|css)",
-        "headers": [{ "key": "Cache-Control", "value": "public, max-age=60, must-revalidate" }]
-      },
-      {
-        "source": "/madehere/**/*.@(js|css|json|jpg)",
-        "headers": [{ "key": "Cache-Control", "value": "public, max-age=60, must-revalidate" }]
+        "regex": "^(/|/(about|contact|privacy|leaderboard|staircase|word-chain|madehere|orderup|entendre|gallery|which-first|archive|admin)/?)$",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
       },
       {
         "source": "/api/words",
-        "headers": [{ "key": "Cache-Control", "value": "public, max-age=300, must-revalidate" }]
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=300, must-revalidate"
+          }
+        ]
       },
       {
         "source": "/dict/**",
-        "headers": [{ "key": "Cache-Control", "value": "public, max-age=300, must-revalidate" }]
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=300, must-revalidate"
+          }
+        ]
       },
       {
         "source": "/dict/words.meta.json",
-        "headers": [{ "key": "Cache-Control", "value": "public, max-age=60, must-revalidate" }]
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=60, must-revalidate"
+          }
+        ]
       },
       {
         "source": "/dict/words.*.json.gz",
         "headers": [
-          { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" },
-          { "key": "Content-Type", "value": "application/gzip" }
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/gzip"
+          }
         ]
       }
     ],
     "redirects": [
-      { "source": "/archive/entendre", "destination": "/entendre/", "type": 301 },
-      { "source": "/archive/entendre/**", "destination": "/entendre/", "type": 301 },
-      { "source": "/archive/gallery", "destination": "/gallery/", "type": 301 },
-      { "source": "/archive/gallery/**", "destination": "/gallery/", "type": 301 },
-      { "source": "/archive/which-first", "destination": "/which-first/", "type": 301 },
-      { "source": "/archive/which-first/**", "destination": "/which-first/", "type": 301 },
+      {
+        "source": "/archive/entendre",
+        "destination": "/entendre/",
+        "type": 301
+      },
+      {
+        "source": "/archive/entendre/**",
+        "destination": "/entendre/",
+        "type": 301
+      },
+      {
+        "source": "/archive/gallery",
+        "destination": "/gallery/",
+        "type": 301
+      },
+      {
+        "source": "/archive/gallery/**",
+        "destination": "/gallery/",
+        "type": 301
+      },
+      {
+        "source": "/archive/which-first",
+        "destination": "/which-first/",
+        "type": 301
+      },
+      {
+        "source": "/archive/which-first/**",
+        "destination": "/which-first/",
+        "type": 301
+      },
       {
         "source": "/portrait",
         "destination": "/gallery",
@@ -88,33 +123,181 @@
       }
     ],
     "rewrites": [
-      { "source": "/archive/entendre", "destination": "/entendre/index.html" },
-      { "source": "/archive/entendre/", "destination": "/entendre/index.html" },
-      { "source": "/archive/gallery", "destination": "/gallery/index.html" },
-      { "source": "/archive/gallery/", "destination": "/gallery/index.html" },
-      { "source": "/archive/which-first", "destination": "/which-first/index.html" },
-      { "source": "/archive/which-first/", "destination": "/which-first/index.html" },
-      { "source": "/api/words", "destination": "/dict/words.json" },
-      { "source": "/api/gallery-images", "function": { "functionId": "galleryImages", "region": "us-central1" } },
-      { "source": "/api/archive", "function": { "functionId": "archive", "region": "us-central1" } },
-      { "source": "/api/madehere-products", "function": { "functionId": "madeHereProducts", "region": "us-central1" } },
-      { "source": "/api/score", "function": { "functionId": "score", "region": "us-central1" } },
-      { "source": "/api/my-scores", "function": { "functionId": "myScores", "region": "us-central1" } },
-      { "source": "/api/leaderboard", "function": { "functionId": "leaderboard", "region": "us-central1" } },
-      { "source": "/api/profile", "function": { "functionId": "profile", "region": "us-central1" } },
-      { "source": "/api/submit-words", "function": { "functionId": "submitWord", "region": "us-central1" } },
-      { "source": "/api/stats", "function": { "functionId": "stats", "region": "us-central1" } },
-      { "source": "/api/staircase-word", "function": { "functionId": "staircaseWord", "region": "us-central1" } },
-      { "source": "/api/staircase-popularity", "function": { "functionId": "staircasePopularity", "region": "us-central1" } },
-      { "source": "/api/admin/reviews", "function": { "functionId": "adminReviews", "region": "us-central1" } },
-      { "source": "/api/admin/decide", "function": { "functionId": "adminDecide", "region": "us-central1" } },
-      { "source": "/api/admin/banned", "function": { "functionId": "adminBanned", "region": "us-central1" } },
-      { "source": "/api/admin/archive", "function": { "functionId": "adminArchive", "region": "us-central1" } },
-      { "source": "/api/admin/archive-set", "function": { "functionId": "adminArchiveSet", "region": "us-central1" } },
-      { "source": "/api/admin/madehere-products", "function": { "functionId": "adminMadeHereProducts", "region": "us-central1" } },
-      { "source": "/api/admin/category-words", "function": { "functionId": "adminCategoryWords", "region": "us-central1" } },
-      { "source": "/api/admin/entendre-answers", "function": { "functionId": "adminEntendreAnswers", "region": "us-central1" } },
-      { "source": "/api/admin/word", "function": { "functionId": "adminWord", "region": "us-central1" } }
+      {
+        "source": "/archive/entendre",
+        "destination": "/entendre/index.html"
+      },
+      {
+        "source": "/archive/entendre/",
+        "destination": "/entendre/index.html"
+      },
+      {
+        "source": "/archive/gallery",
+        "destination": "/gallery/index.html"
+      },
+      {
+        "source": "/archive/gallery/",
+        "destination": "/gallery/index.html"
+      },
+      {
+        "source": "/archive/which-first",
+        "destination": "/which-first/index.html"
+      },
+      {
+        "source": "/archive/which-first/",
+        "destination": "/which-first/index.html"
+      },
+      {
+        "source": "/api/words",
+        "destination": "/dict/words.json"
+      },
+      {
+        "source": "/api/gallery-images",
+        "function": {
+          "functionId": "galleryImages",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/archive",
+        "function": {
+          "functionId": "archive",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/madehere-products",
+        "function": {
+          "functionId": "madeHereProducts",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/orderup",
+        "function": {
+          "functionId": "orderup",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/score",
+        "function": {
+          "functionId": "score",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/my-scores",
+        "function": {
+          "functionId": "myScores",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/leaderboard",
+        "function": {
+          "functionId": "leaderboard",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/profile",
+        "function": {
+          "functionId": "profile",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/submit-words",
+        "function": {
+          "functionId": "submitWord",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/stats",
+        "function": {
+          "functionId": "stats",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/staircase-word",
+        "function": {
+          "functionId": "staircaseWord",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/staircase-popularity",
+        "function": {
+          "functionId": "staircasePopularity",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/admin/reviews",
+        "function": {
+          "functionId": "adminReviews",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/admin/decide",
+        "function": {
+          "functionId": "adminDecide",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/admin/banned",
+        "function": {
+          "functionId": "adminBanned",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/admin/archive",
+        "function": {
+          "functionId": "adminArchive",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/admin/archive-set",
+        "function": {
+          "functionId": "adminArchiveSet",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/admin/madehere-products",
+        "function": {
+          "functionId": "adminMadeHereProducts",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/admin/category-words",
+        "function": {
+          "functionId": "adminCategoryWords",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/admin/entendre-answers",
+        "function": {
+          "functionId": "adminEntendreAnswers",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/admin/word",
+        "function": {
+          "functionId": "adminWord",
+          "region": "us-central1"
+        }
+      }
     ]
   }
 }

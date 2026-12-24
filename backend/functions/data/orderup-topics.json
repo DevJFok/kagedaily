@@ -1,0 +1,2724 @@
+{
+ "topics": [
+  {
+   "id": "tallest-buildings",
+   "title": "Tallest buildings in the world",
+   "value_label": "Height",
+   "as_of": "Dec 2026",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+   "status": "approved",
+   "items": [
+    {
+     "id": "b01",
+     "name": "Burj Khalifa",
+     "value": 828.0,
+     "display": "828 m"
+    },
+    {
+     "id": "b02",
+     "name": "Merdeka 118",
+     "value": 678.9,
+     "display": "678.9 m"
+    },
+    {
+     "id": "b03",
+     "name": "Shanghai Tower",
+     "value": 632.0,
+     "display": "632 m"
+    },
+    {
+     "id": "b04",
+     "name": "Mecca Royal Clock Tower",
+     "value": 601.0,
+     "display": "601 m"
+    },
+    {
+     "id": "b05",
+     "name": "Ping An Finance Centre",
+     "value": 599.1,
+     "display": "599.1 m"
+    },
+    {
+     "id": "b06",
+     "name": "Lotte World Tower",
+     "value": 554.5,
+     "display": "554.5 m"
+    },
+    {
+     "id": "b07",
+     "name": "One World Trade Center",
+     "value": 541.3,
+     "display": "541.3 m"
+    },
+    {
+     "id": "b08",
+     "name": "Guangzhou CTF Finance Centre",
+     "value": 530.0,
+     "display": "530 m"
+    },
+    {
+     "id": "b09",
+     "name": "CITIC Tower",
+     "value": 527.7,
+     "display": "527.7 m"
+    },
+    {
+     "id": "b10",
+     "name": "Taipei 101",
+     "value": 508.0,
+     "display": "508 m"
+    },
+    {
+     "id": "b11",
+     "name": "Shanghai World Financial Center",
+     "value": 492.0,
+     "display": "492 m"
+    },
+    {
+     "id": "b12",
+     "name": "International Commerce Centre",
+     "value": 484.0,
+     "display": "484 m"
+    },
+    {
+     "id": "b13",
+     "name": "Wuhan Greenland Center",
+     "value": 475.6,
+     "display": "475.6 m"
+    },
+    {
+     "id": "b14",
+     "name": "Central Park Tower",
+     "value": 472.4,
+     "display": "472.4 m"
+    },
+    {
+     "id": "b15",
+     "name": "Lakhta Center",
+     "value": 462.0,
+     "display": "462 m"
+    },
+    {
+     "id": "b16",
+     "name": "Landmark 81",
+     "value": 461.2,
+     "display": "461.2 m"
+    },
+    {
+     "id": "b17",
+     "name": "Chongqing International Land-Sea Center",
+     "value": 458.0,
+     "display": "458 m"
+    },
+    {
+     "id": "b18",
+     "name": "The Exchange 106",
+     "value": 453.6,
+     "display": "453.6 m"
+    },
+    {
+     "id": "b19",
+     "name": "Changsha IFS Tower 1",
+     "value": 452.1,
+     "display": "452.1 m"
+    },
+    {
+     "id": "b20",
+     "name": "Petronas Towers",
+     "value": 451.9,
+     "display": "451.9 m"
+    },
+    {
+     "id": "b21",
+     "name": "Zifeng Tower",
+     "value": 450.0,
+     "display": "450 m"
+    }
+   ]
+  },
+  {
+   "id": "highest-grossing-films",
+   "title": "Highest-grossing films worldwide",
+   "value_label": "Gross",
+   "as_of": "Sep 2026",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_highest-grossing_films",
+   "status": "approved",
+   "items": [
+    {
+     "id": "b01",
+     "name": "Avatar",
+     "value": 2923710708.0,
+     "display": "$2,923,710,708"
+    },
+    {
+     "id": "b02",
+     "name": "Avengers: Endgame",
+     "value": 2883501328.0,
+     "display": "$2,883,501,328"
+    },
+    {
+     "id": "b03",
+     "name": "Spider-Man: Brand New Day",
+     "value": 2495682822.0,
+     "display": "$2,495,682,822"
+    },
+    {
+     "id": "b04",
+     "name": "Avatar: The Way of Water",
+     "value": 2334484620.0,
+     "display": "$2,334,484,620"
+    },
+    {
+     "id": "b05",
+     "name": "Titanic",
+     "value": 2257906828.0,
+     "display": "$2,257,906,828"
+    },
+    {
+     "id": "b06",
+     "name": "Ne Zha 2",
+     "value": 2217758382.0,
+     "display": "$2,217,758,382"
+    },
+    {
+     "id": "b07",
+     "name": "Star Wars: The Force Awakens",
+     "value": 2068223624.0,
+     "display": "$2,068,223,624"
+    },
+    {
+     "id": "b08",
+     "name": "Avengers: Infinity War",
+     "value": 2048359754.0,
+     "display": "$2,048,359,754"
+    },
+    {
+     "id": "b09",
+     "name": "Spider-Man: No Way Home",
+     "value": 1922598800.0,
+     "display": "$1,922,598,800"
+    },
+    {
+     "id": "b10",
+     "name": "Zootopia 2",
+     "value": 1866647950.0,
+     "display": "$1,866,647,950"
+    },
+    {
+     "id": "b11",
+     "name": "The Odyssey",
+     "value": 1751247645.0,
+     "display": "$1,751,247,645"
+    },
+    {
+     "id": "b12",
+     "name": "Inside Out 2",
+     "value": 1698863816.0,
+     "display": "$1,698,863,816"
+    },
+    {
+     "id": "b13",
+     "name": "Jurassic World",
+     "value": 1671537444.0,
+     "display": "$1,671,537,444"
+    },
+    {
+     "id": "b14",
+     "name": "The Lion King (2019)",
+     "value": 1656943394.0,
+     "display": "$1,656,943,394"
+    },
+    {
+     "id": "b15",
+     "name": "The Avengers",
+     "value": 1518815515.0,
+     "display": "$1,518,815,515"
+    },
+    {
+     "id": "b16",
+     "name": "Furious 7",
+     "value": 1515341399.0,
+     "display": "$1,515,341,399"
+    },
+    {
+     "id": "b17",
+     "name": "Top Gun: Maverick",
+     "value": 1503260455.0,
+     "display": "$1,503,260,455"
+    },
+    {
+     "id": "b18",
+     "name": "Avatar: Fire and Ash",
+     "value": 1485999890.0,
+     "display": "$1,485,999,890"
+    },
+    {
+     "id": "b19",
+     "name": "Frozen 2",
+     "value": 1450026933.0,
+     "display": "$1,450,026,933"
+    },
+    {
+     "id": "b20",
+     "name": "Barbie",
+     "value": 1447138421.0,
+     "display": "$1,447,138,421"
+    },
+    {
+     "id": "b21",
+     "name": "Avengers: Age of Ultron",
+     "value": 1402809540.0,
+     "display": "$1,402,809,540"
+    }
+   ]
+  },
+  {
+   "id": "richest-people",
+   "title": "Richest people in the world",
+   "value_label": "Net worth",
+   "as_of": "Forbes, Mar 2026",
+   "source_url": "https://finance.yahoo.com/news/forbes-reveals-worlds-richest-people-223008937.html",
+   "status": "approved",
+   "items": [
+    {
+     "id": "b01",
+     "name": "Elon Musk",
+     "value": 839.0,
+     "display": "$839 billion"
+    },
+    {
+     "id": "b02",
+     "name": "Larry Page",
+     "value": 257.0,
+     "display": "$257 billion"
+    },
+    {
+     "id": "b03",
+     "name": "Sergey Brin",
+     "value": 237.0,
+     "display": "$237 billion"
+    },
+    {
+     "id": "b04",
+     "name": "Jeff Bezos",
+     "value": 224.0,
+     "display": "$224 billion"
+    },
+    {
+     "id": "b05",
+     "name": "Mark Zuckerberg",
+     "value": 222.0,
+     "display": "$222 billion"
+    },
+    {
+     "id": "b06",
+     "name": "Larry Ellison",
+     "value": 190.0,
+     "display": "$190 billion"
+    },
+    {
+     "id": "b07",
+     "name": "Bernard Arnault & family",
+     "value": 171.0,
+     "display": "$171 billion"
+    },
+    {
+     "id": "b08",
+     "name": "Jensen Huang",
+     "value": 154.0,
+     "display": "$154 billion"
+    },
+    {
+     "id": "b09",
+     "name": "Warren Buffett",
+     "value": 149.0,
+     "display": "$149 billion"
+    },
+    {
+     "id": "b10",
+     "name": "Amancio Ortega",
+     "value": 148.0,
+     "display": "$148 billion"
+    },
+    {
+     "id": "b11",
+     "name": "Rob Walton & family",
+     "value": 146.0,
+     "display": "$146 billion"
+    },
+    {
+     "id": "b12",
+     "name": "Jim Walton & family",
+     "value": 143.0,
+     "display": "$143 billion"
+    },
+    {
+     "id": "b13",
+     "name": "Michael Dell",
+     "value": 141.0,
+     "display": "$141 billion"
+    },
+    {
+     "id": "b14",
+     "name": "Alice Walton",
+     "value": 134.0,
+     "display": "$134 billion"
+    },
+    {
+     "id": "b15",
+     "name": "Steve Ballmer",
+     "value": 126.0,
+     "display": "$126 billion"
+    },
+    {
+     "id": "b16",
+     "name": "Carlos Slim & family",
+     "value": 125.0,
+     "display": "$125 billion"
+    },
+    {
+     "id": "b17",
+     "name": "Changpeng Zhao",
+     "value": 110.0,
+     "display": "$110 billion"
+    },
+    {
+     "id": "b18",
+     "name": "Michael Bloomberg",
+     "value": 109.0,
+     "display": "$109 billion"
+    },
+    {
+     "id": "b19",
+     "name": "Bill Gates",
+     "value": 108.0,
+     "display": "$108 billion"
+    },
+    {
+     "id": "b20",
+     "name": "Françoise Bettencourt Meyers & family",
+     "value": 100.0,
+     "display": "$100 billion"
+    },
+    {
+     "id": "b21",
+     "name": "Mukesh Ambani",
+     "value": 99.7,
+     "display": "$99.7 billion"
+    }
+   ]
+  },
+  {
+   "id": "largest-cities",
+   "title": "Most populous cities",
+   "value_label": "Population",
+   "as_of": "UN 2025 estimate",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_largest_cities",
+   "status": "approved",
+   "items": [
+    {
+     "id": "b01",
+     "name": "Jakarta",
+     "value": 41913860.0,
+     "display": "41,913,860"
+    },
+    {
+     "id": "b02",
+     "name": "Dhaka",
+     "value": 36585479.0,
+     "display": "36,585,479"
+    },
+    {
+     "id": "b03",
+     "name": "Tokyo",
+     "value": 33412512.0,
+     "display": "33,412,512"
+    },
+    {
+     "id": "b04",
+     "name": "Delhi",
+     "value": 30222405.0,
+     "display": "30,222,405"
+    },
+    {
+     "id": "b05",
+     "name": "Shanghai",
+     "value": 29558908.0,
+     "display": "29,558,908"
+    },
+    {
+     "id": "b06",
+     "name": "Guangzhou",
+     "value": 27563372.0,
+     "display": "27,563,372"
+    },
+    {
+     "id": "b07",
+     "name": "Cairo",
+     "value": 25566102.0,
+     "display": "25,566,102"
+    },
+    {
+     "id": "b08",
+     "name": "Manila",
+     "value": 24735305.0,
+     "display": "24,735,305"
+    },
+    {
+     "id": "b09",
+     "name": "Kolkata",
+     "value": 22549738.0,
+     "display": "22,549,738"
+    },
+    {
+     "id": "b10",
+     "name": "Seoul",
+     "value": 22490482.0,
+     "display": "22,490,482"
+    },
+    {
+     "id": "b11",
+     "name": "Karachi",
+     "value": 21422590.0,
+     "display": "21,422,590"
+    },
+    {
+     "id": "b12",
+     "name": "Mumbai",
+     "value": 20203056.0,
+     "display": "20,203,056"
+    },
+    {
+     "id": "b13",
+     "name": "São Paulo",
+     "value": 18949790.0,
+     "display": "18,949,790"
+    },
+    {
+     "id": "b14",
+     "name": "Bangkok",
+     "value": 18180280.0,
+     "display": "18,180,280"
+    },
+    {
+     "id": "b15",
+     "name": "Mexico City",
+     "value": 17734212.0,
+     "display": "17,734,212"
+    },
+    {
+     "id": "b16",
+     "name": "Beijing",
+     "value": 17013303.0,
+     "display": "17,013,303"
+    },
+    {
+     "id": "b17",
+     "name": "Lahore",
+     "value": 15156430.0,
+     "display": "15,156,430"
+    },
+    {
+     "id": "b18",
+     "name": "Istanbul",
+     "value": 15014763.0,
+     "display": "15,014,763"
+    },
+    {
+     "id": "b19",
+     "name": "Moscow",
+     "value": 14524753.0,
+     "display": "14,524,753"
+    },
+    {
+     "id": "b20",
+     "name": "Ho Chi Minh City",
+     "value": 14052713.0,
+     "display": "14,052,713"
+    },
+    {
+     "id": "b21",
+     "name": "Buenos Aires",
+     "value": 14017736.0,
+     "display": "14,017,736"
+    }
+   ]
+  },
+  {
+   "id": "country-population",
+   "title": "Most populous countries",
+   "value_label": "Population",
+   "as_of": "2025–2026 estimates",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population",
+   "status": "approved",
+   "items": [
+    {
+     "id": "b01",
+     "name": "India",
+     "value": 1429404000.0,
+     "display": "1,429,404,000"
+    },
+    {
+     "id": "b02",
+     "name": "China",
+     "value": 1404890000.0,
+     "display": "1,404,890,000"
+    },
+    {
+     "id": "b03",
+     "name": "United States",
+     "value": 341784857.0,
+     "display": "341,784,857"
+    },
+    {
+     "id": "b04",
+     "name": "Indonesia",
+     "value": 288315089.0,
+     "display": "288,315,089"
+    },
+    {
+     "id": "b05",
+     "name": "Pakistan",
+     "value": 241499431.0,
+     "display": "241,499,431"
+    },
+    {
+     "id": "b06",
+     "name": "Nigeria",
+     "value": 223800000.0,
+     "display": "223,800,000"
+    },
+    {
+     "id": "b07",
+     "name": "Brazil",
+     "value": 214211951.0,
+     "display": "214,211,951"
+    },
+    {
+     "id": "b08",
+     "name": "Bangladesh",
+     "value": 169828911.0,
+     "display": "169,828,911"
+    },
+    {
+     "id": "b09",
+     "name": "Russia",
+     "value": 146028325.0,
+     "display": "146,028,325"
+    },
+    {
+     "id": "b10",
+     "name": "Mexico",
+     "value": 131231919.0,
+     "display": "131,231,919"
+    },
+    {
+     "id": "b11",
+     "name": "Japan",
+     "value": 122650000.0,
+     "display": "122,650,000"
+    },
+    {
+     "id": "b12",
+     "name": "DR Congo",
+     "value": 116452162.0,
+     "display": "116,452,162"
+    },
+    {
+     "id": "b13",
+     "name": "Philippines",
+     "value": 114849400.0,
+     "display": "114,849,400"
+    },
+    {
+     "id": "b14",
+     "name": "Ethiopia",
+     "value": 111652998.0,
+     "display": "111,652,998"
+    },
+    {
+     "id": "b15",
+     "name": "Egypt",
+     "value": 108613296.0,
+     "display": "108,613,296"
+    },
+    {
+     "id": "b16",
+     "name": "Vietnam",
+     "value": 102300000.0,
+     "display": "102,300,000"
+    },
+    {
+     "id": "b17",
+     "name": "Iran",
+     "value": 87134000.0,
+     "display": "87,134,000"
+    },
+    {
+     "id": "b18",
+     "name": "Turkey",
+     "value": 86092168.0,
+     "display": "86,092,168"
+    },
+    {
+     "id": "b19",
+     "name": "Germany",
+     "value": 83298787.0,
+     "display": "83,298,787"
+    },
+    {
+     "id": "b20",
+     "name": "Thailand",
+     "value": 70250751.0,
+     "display": "70,250,751"
+    },
+    {
+     "id": "b21",
+     "name": "Tanzania",
+     "value": 70038850.0,
+     "display": "70,038,850"
+    }
+   ]
+  },
+  {
+   "id": "country-area",
+   "title": "Largest countries by area",
+   "value_label": "Total area",
+   "as_of": "Dec 2026",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
+   "status": "approved",
+   "items": [
+    {
+     "id": "b01",
+     "name": "Russia",
+     "value": 17098246.0,
+     "display": "17,098,246 km²"
+    },
+    {
+     "id": "b02",
+     "name": "Canada",
+     "value": 9984670.0,
+     "display": "9,984,670 km²"
+    },
+    {
+     "id": "b03",
+     "name": "China",
+     "value": 9596960.0,
+     "display": "9,596,960 km²"
+    },
+    {
+     "id": "b04",
+     "name": "United States",
+     "value": 9525067.0,
+     "display": "9,525,067 km²"
+    },
+    {
+     "id": "b05",
+     "name": "Brazil",
+     "value": 8510346.0,
+     "display": "8,510,346 km²"
+    },
+    {
+     "id": "b06",
+     "name": "Australia",
+     "value": 7741220.0,
+     "display": "7,741,220 km²"
+    },
+    {
+     "id": "b07",
+     "name": "India",
+     "value": 3287263.0,
+     "display": "3,287,263 km²"
+    },
+    {
+     "id": "b08",
+     "name": "Argentina",
+     "value": 2780400.0,
+     "display": "2,780,400 km²"
+    },
+    {
+     "id": "b09",
+     "name": "Kazakhstan",
+     "value": 2724910.0,
+     "display": "2,724,910 km²"
+    },
+    {
+     "id": "b10",
+     "name": "Algeria",
+     "value": 2381741.0,
+     "display": "2,381,741 km²"
+    },
+    {
+     "id": "b11",
+     "name": "DR Congo",
+     "value": 2344858.0,
+     "display": "2,344,858 km²"
+    },
+    {
+     "id": "b12",
+     "name": "Saudi Arabia",
+     "value": 2149690.0,
+     "display": "2,149,690 km²"
+    },
+    {
+     "id": "b13",
+     "name": "Mexico",
+     "value": 1964375.0,
+     "display": "1,964,375 km²"
+    },
+    {
+     "id": "b14",
+     "name": "Indonesia",
+     "value": 1904569.0,
+     "display": "1,904,569 km²"
+    },
+    {
+     "id": "b15",
+     "name": "Sudan",
+     "value": 1878000.0,
+     "display": "1,878,000 km²"
+    },
+    {
+     "id": "b16",
+     "name": "Libya",
+     "value": 1759540.0,
+     "display": "1,759,540 km²"
+    },
+    {
+     "id": "b17",
+     "name": "Iran",
+     "value": 1648195.0,
+     "display": "1,648,195 km²"
+    },
+    {
+     "id": "b18",
+     "name": "Mongolia",
+     "value": 1564116.0,
+     "display": "1,564,116 km²"
+    },
+    {
+     "id": "b19",
+     "name": "Peru",
+     "value": 1285216.0,
+     "display": "1,285,216 km²"
+    },
+    {
+     "id": "b20",
+     "name": "Chad",
+     "value": 1284000.0,
+     "display": "1,284,000 km²"
+    },
+    {
+     "id": "b21",
+     "name": "Niger",
+     "value": 1267000.0,
+     "display": "1,267,000 km²"
+    }
+   ]
+  },
+  {
+   "id": "longest-rivers",
+   "title": "Longest river systems",
+   "value_label": "Length",
+   "as_of": "Nov 2026",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_river_systems_by_length",
+   "status": "approved",
+   "items": [
+    {
+     "id": "b01",
+     "name": "Nile",
+     "value": 6650.0,
+     "display": "6,650 km"
+    },
+    {
+     "id": "b02",
+     "name": "Amazon",
+     "value": 6400.0,
+     "display": "6,400 km"
+    },
+    {
+     "id": "b03",
+     "name": "Yangtze",
+     "value": 6300.0,
+     "display": "6,300 km"
+    },
+    {
+     "id": "b04",
+     "name": "Mississippi–Missouri",
+     "value": 6275.0,
+     "display": "6,275 km"
+    },
+    {
+     "id": "b05",
+     "name": "Yenisey–Angara",
+     "value": 5539.0,
+     "display": "5,539 km"
+    },
+    {
+     "id": "b06",
+     "name": "Yellow River",
+     "value": 5464.0,
+     "display": "5,464 km"
+    },
+    {
+     "id": "b07",
+     "name": "Ob–Irtysh",
+     "value": 5410.0,
+     "display": "5,410 km"
+    },
+    {
+     "id": "b08",
+     "name": "Paraná–Río de la Plata",
+     "value": 4880.0,
+     "display": "4,880 km"
+    },
+    {
+     "id": "b09",
+     "name": "Congo",
+     "value": 4700.0,
+     "display": "4,700 km"
+    },
+    {
+     "id": "b10",
+     "name": "Amur",
+     "value": 4444.0,
+     "display": "4,444 km"
+    },
+    {
+     "id": "b11",
+     "name": "Lena",
+     "value": 4400.0,
+     "display": "4,400 km"
+    },
+    {
+     "id": "b12",
+     "name": "Mekong",
+     "value": 4350.0,
+     "display": "4,350 km"
+    },
+    {
+     "id": "b13",
+     "name": "Mackenzie",
+     "value": 4241.0,
+     "display": "4,241 km"
+    },
+    {
+     "id": "b14",
+     "name": "Niger",
+     "value": 4200.0,
+     "display": "4,200 km"
+    },
+    {
+     "id": "b15",
+     "name": "Brahmaputra",
+     "value": 3969.0,
+     "display": "3,969 km"
+    },
+    {
+     "id": "b16",
+     "name": "Murray–Darling",
+     "value": 3672.0,
+     "display": "3,672 km"
+    },
+    {
+     "id": "b17",
+     "name": "Tocantins–Araguaia",
+     "value": 3650.0,
+     "display": "3,650 km"
+    },
+    {
+     "id": "b18",
+     "name": "Volga",
+     "value": 3645.0,
+     "display": "3,645 km"
+    },
+    {
+     "id": "b19",
+     "name": "Euphrates (Shatt al-Arab)",
+     "value": 3596.0,
+     "display": "3,596 km"
+    },
+    {
+     "id": "b20",
+     "name": "Madeira",
+     "value": 3380.0,
+     "display": "3,380 km"
+    },
+    {
+     "id": "b21",
+     "name": "Purús",
+     "value": 3211.0,
+     "display": "3,211 km"
+    }
+   ]
+  },
+  {
+   "id": "highest-mountains",
+   "title": "Highest mountains on Earth",
+   "value_label": "Height",
+   "as_of": "Dec 2026",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_highest_mountains_on_Earth",
+   "status": "approved",
+   "items": [
+    {
+     "id": "b01",
+     "name": "Mount Everest",
+     "value": 8849.0,
+     "display": "8,849 m"
+    },
+    {
+     "id": "b02",
+     "name": "K2",
+     "value": 8611.0,
+     "display": "8,611 m"
+    },
+    {
+     "id": "b03",
+     "name": "Kangchenjunga",
+     "value": 8586.0,
+     "display": "8,586 m"
+    },
+    {
+     "id": "b04",
+     "name": "Lhotse",
+     "value": 8516.0,
+     "display": "8,516 m"
+    },
+    {
+     "id": "b05",
+     "name": "Makalu",
+     "value": 8485.0,
+     "display": "8,485 m"
+    },
+    {
+     "id": "b06",
+     "name": "Cho Oyu",
+     "value": 8188.0,
+     "display": "8,188 m"
+    },
+    {
+     "id": "b07",
+     "name": "Dhaulagiri I",
+     "value": 8167.0,
+     "display": "8,167 m"
+    },
+    {
+     "id": "b08",
+     "name": "Manaslu",
+     "value": 8163.0,
+     "display": "8,163 m"
+    },
+    {
+     "id": "b09",
+     "name": "Nanga Parbat",
+     "value": 8126.0,
+     "display": "8,126 m"
+    },
+    {
+     "id": "b10",
+     "name": "Annapurna I",
+     "value": 8091.0,
+     "display": "8,091 m"
+    },
+    {
+     "id": "b11",
+     "name": "Gasherbrum I",
+     "value": 8080.0,
+     "display": "8,080 m"
+    },
+    {
+     "id": "b12",
+     "name": "Broad Peak",
+     "value": 8051.0,
+     "display": "8,051 m"
+    },
+    {
+     "id": "b13",
+     "name": "Gasherbrum II",
+     "value": 8035.0,
+     "display": "8,035 m"
+    },
+    {
+     "id": "b14",
+     "name": "Shishapangma",
+     "value": 8027.0,
+     "display": "8,027 m"
+    },
+    {
+     "id": "b15",
+     "name": "Gyachung Kang",
+     "value": 7952.0,
+     "display": "7,952 m"
+    },
+    {
+     "id": "b16",
+     "name": "Annapurna II",
+     "value": 7937.0,
+     "display": "7,937 m"
+    },
+    {
+     "id": "b17",
+     "name": "Gasherbrum IV",
+     "value": 7932.0,
+     "display": "7,932 m"
+    },
+    {
+     "id": "b18",
+     "name": "Himalchuli",
+     "value": 7893.0,
+     "display": "7,893 m"
+    },
+    {
+     "id": "b19",
+     "name": "Distaghil Sar",
+     "value": 7884.0,
+     "display": "7,884 m"
+    },
+    {
+     "id": "b20",
+     "name": "Ngadi Chuli",
+     "value": 7871.0,
+     "display": "7,871 m"
+    },
+    {
+     "id": "b21",
+     "name": "Khunyang Chhish",
+     "value": 7823.0,
+     "display": "7,823 m"
+    }
+   ]
+  },
+  {
+   "id": "largest-islands",
+   "title": "Largest islands",
+   "value_label": "Area",
+   "as_of": "Dec 2026",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
+   "status": "approved",
+   "items": [
+    {
+     "id": "b01",
+     "name": "Greenland",
+     "value": 2108459.0,
+     "display": "2,108,459 km²"
+    },
+    {
+     "id": "b02",
+     "name": "New Guinea",
+     "value": 773751.0,
+     "display": "773,751 km²"
+    },
+    {
+     "id": "b03",
+     "name": "Borneo",
+     "value": 723154.0,
+     "display": "723,154 km²"
+    },
+    {
+     "id": "b04",
+     "name": "Madagascar",
+     "value": 592521.0,
+     "display": "592,521 km²"
+    },
+    {
+     "id": "b05",
+     "name": "Baffin Island",
+     "value": 507205.0,
+     "display": "507,205 km²"
+    },
+    {
+     "id": "b06",
+     "name": "Sumatra",
+     "value": 428134.0,
+     "display": "428,134 km²"
+    },
+    {
+     "id": "b07",
+     "name": "Honshu",
+     "value": 228296.0,
+     "display": "228,296 km²"
+    },
+    {
+     "id": "b08",
+     "name": "Victoria Island",
+     "value": 219191.0,
+     "display": "219,191 km²"
+    },
+    {
+     "id": "b09",
+     "name": "Great Britain",
+     "value": 218635.0,
+     "display": "218,635 km²"
+    },
+    {
+     "id": "b10",
+     "name": "Ellesmere Island",
+     "value": 197790.0,
+     "display": "197,790 km²"
+    },
+    {
+     "id": "b11",
+     "name": "Sulawesi",
+     "value": 169981.0,
+     "display": "169,981 km²"
+    },
+    {
+     "id": "b12",
+     "name": "South Island (New Zealand)",
+     "value": 150683.0,
+     "display": "150,683 km²"
+    },
+    {
+     "id": "b13",
+     "name": "Java",
+     "value": 127467.0,
+     "display": "127,467 km²"
+    },
+    {
+     "id": "b14",
+     "name": "North Island (New Zealand)",
+     "value": 114573.0,
+     "display": "114,573 km²"
+    },
+    {
+     "id": "b15",
+     "name": "Newfoundland",
+     "value": 108878.0,
+     "display": "108,878 km²"
+    },
+    {
+     "id": "b16",
+     "name": "Cuba",
+     "value": 105468.0,
+     "display": "105,468 km²"
+    },
+    {
+     "id": "b17",
+     "name": "Luzon",
+     "value": 104835.0,
+     "display": "104,835 km²"
+    },
+    {
+     "id": "b18",
+     "name": "Iceland",
+     "value": 100261.0,
+     "display": "100,261 km²"
+    },
+    {
+     "id": "b19",
+     "name": "Mindanao",
+     "value": 94469.0,
+     "display": "94,469 km²"
+    },
+    {
+     "id": "b20",
+     "name": "Ireland",
+     "value": 83721.0,
+     "display": "83,721 km²"
+    },
+    {
+     "id": "b21",
+     "name": "Hokkaido",
+     "value": 77659.0,
+     "display": "77,659 km²"
+    }
+   ]
+  },
+  {
+   "id": "largest-lakes",
+   "title": "Largest lakes by area",
+   "value_label": "Area",
+   "as_of": "Dec 2026",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_lakes_by_area",
+   "status": "approved",
+   "items": [
+    {
+     "id": "b01",
+     "name": "Caspian Sea",
+     "value": 389000.0,
+     "display": "389,000 km²"
+    },
+    {
+     "id": "b02",
+     "name": "Lake Superior",
+     "value": 82100.0,
+     "display": "82,100 km²"
+    },
+    {
+     "id": "b03",
+     "name": "Lake Victoria",
+     "value": 59940.0,
+     "display": "59,940 km²"
+    },
+    {
+     "id": "b04",
+     "name": "Lake Huron",
+     "value": 59570.0,
+     "display": "59,570 km²"
+    },
+    {
+     "id": "b05",
+     "name": "Lake Michigan",
+     "value": 57800.0,
+     "display": "57,800 km²"
+    },
+    {
+     "id": "b06",
+     "name": "Lake Tanganyika",
+     "value": 32900.0,
+     "display": "32,900 km²"
+    },
+    {
+     "id": "b07",
+     "name": "Lake Baikal",
+     "value": 31722.0,
+     "display": "31,722 km²"
+    },
+    {
+     "id": "b08",
+     "name": "Great Bear Lake",
+     "value": 31153.0,
+     "display": "31,153 km²"
+    },
+    {
+     "id": "b09",
+     "name": "Lake Malawi",
+     "value": 29600.0,
+     "display": "29,600 km²"
+    },
+    {
+     "id": "b10",
+     "name": "Great Slave Lake",
+     "value": 27200.0,
+     "display": "27,200 km²"
+    },
+    {
+     "id": "b11",
+     "name": "Lake Erie",
+     "value": 25667.0,
+     "display": "25,667 km²"
+    },
+    {
+     "id": "b12",
+     "name": "Lake Winnipeg",
+     "value": 24514.0,
+     "display": "24,514 km²"
+    },
+    {
+     "id": "b13",
+     "name": "Lake Ontario",
+     "value": 19011.0,
+     "display": "19,011 km²"
+    },
+    {
+     "id": "b14",
+     "name": "Lake Ladoga",
+     "value": 17700.0,
+     "display": "17,700 km²"
+    },
+    {
+     "id": "b15",
+     "name": "Lake Balkhash",
+     "value": 16400.0,
+     "display": "16,400 km²"
+    },
+    {
+     "id": "b16",
+     "name": "Lake Vostok",
+     "value": 12500.0,
+     "display": "12,500 km²"
+    },
+    {
+     "id": "b17",
+     "name": "Lake Onega",
+     "value": 9700.0,
+     "display": "9,700 km²"
+    },
+    {
+     "id": "b18",
+     "name": "Lake Titicaca",
+     "value": 8372.0,
+     "display": "8,372 km²"
+    },
+    {
+     "id": "b19",
+     "name": "Lake Nicaragua",
+     "value": 8264.0,
+     "display": "8,264 km²"
+    },
+    {
+     "id": "b20",
+     "name": "Lake Athabasca",
+     "value": 7850.0,
+     "display": "7,850 km²"
+    },
+    {
+     "id": "b21",
+     "name": "Reindeer Lake",
+     "value": 6650.0,
+     "display": "6,650 km²"
+    }
+   ]
+  },
+  {
+   "id": "company-revenue",
+   "title": "Largest companies by revenue",
+   "value_label": "Revenue",
+   "as_of": "Fortune Global 500, 2026",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_largest_companies_by_revenue",
+   "status": "approved",
+   "items": [
+    {
+     "id": "b01",
+     "name": "Amazon",
+     "value": 717.0,
+     "display": "$717 billion"
+    },
+    {
+     "id": "b02",
+     "name": "Walmart",
+     "value": 713.0,
+     "display": "$713 billion"
+    },
+    {
+     "id": "b03",
+     "name": "State Grid (China)",
+     "value": 555.0,
+     "display": "$555 billion"
+    },
+    {
+     "id": "b04",
+     "name": "UnitedHealth Group",
+     "value": 448.0,
+     "display": "$448 billion"
+    },
+    {
+     "id": "b05",
+     "name": "Saudi Aramco",
+     "value": 446.0,
+     "display": "$446 billion"
+    },
+    {
+     "id": "b06",
+     "name": "Apple",
+     "value": 416.0,
+     "display": "$416 billion"
+    },
+    {
+     "id": "b07",
+     "name": "McKesson",
+     "value": 403.0,
+     "display": "$403 billion"
+    },
+    {
+     "id": "b08",
+     "name": "CVS Health",
+     "value": 402.0,
+     "display": "$402 billion"
+    },
+    {
+     "id": "b09",
+     "name": "Berkshire Hathaway",
+     "value": 371.0,
+     "display": "$371 billion"
+    },
+    {
+     "id": "b10",
+     "name": "Sinopec Group",
+     "value": 364.0,
+     "display": "$364 billion"
+    },
+    {
+     "id": "b11",
+     "name": "Volkswagen Group",
+     "value": 363.0,
+     "display": "$363 billion"
+    },
+    {
+     "id": "b12",
+     "name": "Toyota",
+     "value": 336.0,
+     "display": "$336 billion"
+    },
+    {
+     "id": "b13",
+     "name": "ExxonMobil",
+     "value": 332.0,
+     "display": "$332 billion"
+    },
+    {
+     "id": "b14",
+     "name": "Cencora",
+     "value": 321.0,
+     "display": "$321 billion"
+    },
+    {
+     "id": "b15",
+     "name": "China State Construction",
+     "value": 290.0,
+     "display": "$290 billion"
+    },
+    {
+     "id": "b16",
+     "name": "Microsoft",
+     "value": 282.0,
+     "display": "$282 billion"
+    },
+    {
+     "id": "b17",
+     "name": "JPMorgan Chase",
+     "value": 280.0,
+     "display": "$280 billion"
+    },
+    {
+     "id": "b18",
+     "name": "Costco",
+     "value": 275.0,
+     "display": "$275 billion"
+    },
+    {
+     "id": "b19",
+     "name": "Shell",
+     "value": 274.0,
+     "display": "$274 billion"
+    },
+    {
+     "id": "b20",
+     "name": "Foxconn",
+     "value": 260.0,
+     "display": "$260 billion"
+    },
+    {
+     "id": "b21",
+     "name": "Glencore",
+     "value": 248.0,
+     "display": "$248 billion"
+    }
+   ]
+  },
+  {
+   "id": "busiest-airports",
+   "title": "Busiest airports by passengers",
+   "value_label": "Passengers",
+   "as_of": "2025",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_busiest_airports_by_passenger_traffic",
+   "status": "approved",
+   "items": [
+    {
+     "id": "b01",
+     "name": "Atlanta (ATL)",
+     "value": 106302208.0,
+     "display": "106,302,208"
+    },
+    {
+     "id": "b02",
+     "name": "Dubai (DXB)",
+     "value": 95192160.0,
+     "display": "95,192,160"
+    },
+    {
+     "id": "b03",
+     "name": "Tokyo Haneda (HND)",
+     "value": 91679814.0,
+     "display": "91,679,814"
+    },
+    {
+     "id": "b04",
+     "name": "Dallas Fort Worth (DFW)",
+     "value": 85660127.0,
+     "display": "85,660,127"
+    },
+    {
+     "id": "b05",
+     "name": "Shanghai Pudong (PVG)",
+     "value": 84994548.0,
+     "display": "84,994,548"
+    },
+    {
+     "id": "b06",
+     "name": "Chicago O'Hare (ORD)",
+     "value": 84856018.0,
+     "display": "84,856,018"
+    },
+    {
+     "id": "b07",
+     "name": "London Heathrow (LHR)",
+     "value": 84482126.0,
+     "display": "84,482,126"
+    },
+    {
+     "id": "b08",
+     "name": "Istanbul (IST)",
+     "value": 84437710.0,
+     "display": "84,437,710"
+    },
+    {
+     "id": "b09",
+     "name": "Guangzhou (CAN)",
+     "value": 83582952.0,
+     "display": "83,582,952"
+    },
+    {
+     "id": "b10",
+     "name": "Denver (DEN)",
+     "value": 82427962.0,
+     "display": "82,427,962"
+    },
+    {
+     "id": "b11",
+     "name": "Delhi (DEL)",
+     "value": 78148081.0,
+     "display": "78,148,081"
+    },
+    {
+     "id": "b12",
+     "name": "Seoul Incheon (ICN)",
+     "value": 74126912.0,
+     "display": "74,126,912"
+    },
+    {
+     "id": "b13",
+     "name": "Los Angeles (LAX)",
+     "value": 73709594.0,
+     "display": "73,709,594"
+    },
+    {
+     "id": "b14",
+     "name": "Paris Charles de Gaulle (CDG)",
+     "value": 72029407.0,
+     "display": "72,029,407"
+    },
+    {
+     "id": "b15",
+     "name": "Beijing Capital (PEK)",
+     "value": 70742712.0,
+     "display": "70,742,712"
+    },
+    {
+     "id": "b16",
+     "name": "Singapore Changi (SIN)",
+     "value": 69982000.0,
+     "display": "69,982,000"
+    },
+    {
+     "id": "b17",
+     "name": "Amsterdam Schiphol (AMS)",
+     "value": 68771592.0,
+     "display": "68,771,592"
+    },
+    {
+     "id": "b18",
+     "name": "Madrid (MAD)",
+     "value": 68118754.0,
+     "display": "68,118,754"
+    },
+    {
+     "id": "b19",
+     "name": "Shenzhen (SZX)",
+     "value": 66485213.0,
+     "display": "66,485,213"
+    },
+    {
+     "id": "b20",
+     "name": "Kuala Lumpur (KUL)",
+     "value": 63409501.0,
+     "display": "63,409,501"
+    },
+    {
+     "id": "b21",
+     "name": "Frankfurt (FRA)",
+     "value": 63189666.0,
+     "display": "63,189,666"
+    }
+   ]
+  },
+  {
+   "id": "instagram-followers",
+   "title": "Most-followed Instagram accounts",
+   "value_label": "Followers",
+   "as_of": "Nov 2026",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_most-followed_Instagram_accounts",
+   "status": "approved",
+   "items": [
+    {
+     "id": "b01",
+     "name": "Instagram",
+     "value": 686.0,
+     "display": "686 million"
+    },
+    {
+     "id": "b02",
+     "name": "Cristiano Ronaldo",
+     "value": 681.0,
+     "display": "681 million"
+    },
+    {
+     "id": "b03",
+     "name": "Lionel Messi",
+     "value": 515.0,
+     "display": "515 million"
+    },
+    {
+     "id": "b04",
+     "name": "Selena Gomez",
+     "value": 402.0,
+     "display": "402 million"
+    },
+    {
+     "id": "b05",
+     "name": "Kylie Jenner",
+     "value": 381.0,
+     "display": "381 million"
+    },
+    {
+     "id": "b06",
+     "name": "Dwayne Johnson",
+     "value": 380.0,
+     "display": "380 million"
+    },
+    {
+     "id": "b07",
+     "name": "Ariana Grande",
+     "value": 360.0,
+     "display": "360 million"
+    },
+    {
+     "id": "b08",
+     "name": "Kim Kardashian",
+     "value": 343.0,
+     "display": "343 million"
+    },
+    {
+     "id": "b09",
+     "name": "Beyoncé",
+     "value": 298.0,
+     "display": "298 million"
+    },
+    {
+     "id": "b10",
+     "name": "Khloé Kardashian",
+     "value": 291.0,
+     "display": "291 million"
+    },
+    {
+     "id": "b11",
+     "name": "Nike",
+     "value": 290.0,
+     "display": "290 million"
+    },
+    {
+     "id": "b12",
+     "name": "Justin Bieber",
+     "value": 285.0,
+     "display": "285 million"
+    },
+    {
+     "id": "b13",
+     "name": "Kendall Jenner",
+     "value": 277.0,
+     "display": "277 million"
+    },
+    {
+     "id": "b14",
+     "name": "Taylor Swift",
+     "value": 272.0,
+     "display": "272 million"
+    },
+    {
+     "id": "b15",
+     "name": "Virat Kohli",
+     "value": 271.0,
+     "display": "271 million"
+    },
+    {
+     "id": "b16",
+     "name": "National Geographic",
+     "value": 268.0,
+     "display": "268 million"
+    },
+    {
+     "id": "b17",
+     "name": "Neymar",
+     "value": 241.0,
+     "display": "241 million"
+    },
+    {
+     "id": "b18",
+     "name": "Jennifer Lopez",
+     "value": 239.0,
+     "display": "239 million"
+    },
+    {
+     "id": "b19",
+     "name": "Kourtney Kardashian",
+     "value": 208.0,
+     "display": "208 million"
+    },
+    {
+     "id": "b20",
+     "name": "Miley Cyrus",
+     "value": 205.0,
+     "display": "205 million"
+    },
+    {
+     "id": "b21",
+     "name": "Katy Perry",
+     "value": 195.0,
+     "display": "195 million"
+    }
+   ]
+  },
+  {
+   "id": "youtube-subscribers",
+   "title": "Most-subscribed YouTube channels",
+   "value_label": "Subscribers",
+   "as_of": "2026",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_most-subscribed_YouTube_channels",
+   "status": "approved",
+   "items": [
+    {
+     "id": "b01",
+     "name": "MrBeast",
+     "value": 527.0,
+     "display": "527 million"
+    },
+    {
+     "id": "b02",
+     "name": "T-Series",
+     "value": 316.0,
+     "display": "316 million"
+    },
+    {
+     "id": "b03",
+     "name": "Cocomelon",
+     "value": 203.0,
+     "display": "203 million"
+    },
+    {
+     "id": "b04",
+     "name": "SET India",
+     "value": 190.0,
+     "display": "190 million"
+    },
+    {
+     "id": "b05",
+     "name": "Vlad and Niki",
+     "value": 151.0,
+     "display": "151 million"
+    },
+    {
+     "id": "b06",
+     "name": "Stokes Twins",
+     "value": 150.0,
+     "display": "150 million"
+    },
+    {
+     "id": "b07",
+     "name": "Kids Diana Show",
+     "value": 138.0,
+     "display": "138 million"
+    },
+    {
+     "id": "b08",
+     "name": "KIMPRO",
+     "value": 135.0,
+     "display": "135 million"
+    },
+    {
+     "id": "b09",
+     "name": "Like Nastya",
+     "value": 134.0,
+     "display": "134 million"
+    },
+    {
+     "id": "b10",
+     "name": "Alejo Igoa",
+     "value": 126.0,
+     "display": "126 million"
+    },
+    {
+     "id": "b11",
+     "name": "Zee Music Company",
+     "value": 123.0,
+     "display": "123 million"
+    },
+    {
+     "id": "b12",
+     "name": "WWE",
+     "value": 114.0,
+     "display": "114 million"
+    },
+    {
+     "id": "b13",
+     "name": "Goldmines",
+     "value": 111.0,
+     "display": "111 million"
+    },
+    {
+     "id": "b14",
+     "name": "PewDiePie",
+     "value": 109.0,
+     "display": "109 million"
+    },
+    {
+     "id": "b15",
+     "name": "Sony SAB",
+     "value": 106.0,
+     "display": "106 million"
+    },
+    {
+     "id": "b16",
+     "name": "Alan's Universe",
+     "value": 104.0,
+     "display": "104 million"
+    },
+    {
+     "id": "b17",
+     "name": "Blackpink",
+     "value": 102.0,
+     "display": "102 million"
+    },
+    {
+     "id": "b18",
+     "name": "Zee TV",
+     "value": 99.5,
+     "display": "99.5 million"
+    },
+    {
+     "id": "b19",
+     "name": "ChuChu TV",
+     "value": 98.2,
+     "display": "98.2 million"
+    },
+    {
+     "id": "b20",
+     "name": "Topper Guild",
+     "value": 96.0,
+     "display": "96 million"
+    },
+    {
+     "id": "b21",
+     "name": "A4",
+     "value": 92.9,
+     "display": "92.9 million"
+    }
+   ]
+  },
+  {
+   "id": "spotify-streams",
+   "title": "Most-streamed songs on Spotify",
+   "value_label": "Streams",
+   "as_of": "24 Oct 2026",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_Spotify_streaming_records",
+   "status": "approved",
+   "items": [
+    {
+     "id": "b01",
+     "name": "Blinding Lights",
+     "value": 5.649,
+     "display": "5.649 billion"
+    },
+    {
+     "id": "b02",
+     "name": "Shape of You",
+     "value": 5.157,
+     "display": "5.157 billion"
+    },
+    {
+     "id": "b03",
+     "name": "Sweater Weather",
+     "value": 4.978,
+     "display": "4.978 billion"
+    },
+    {
+     "id": "b04",
+     "name": "Starboy",
+     "value": 4.829,
+     "display": "4.829 billion"
+    },
+    {
+     "id": "b05",
+     "name": "As It Was",
+     "value": 4.685,
+     "display": "4.685 billion"
+    },
+    {
+     "id": "b06",
+     "name": "One Dance",
+     "value": 4.532,
+     "display": "4.532 billion"
+    },
+    {
+     "id": "b07",
+     "name": "Sunflower",
+     "value": 4.527,
+     "display": "4.527 billion"
+    },
+    {
+     "id": "b08",
+     "name": "Someone You Loved",
+     "value": 4.478,
+     "display": "4.478 billion"
+    },
+    {
+     "id": "b09",
+     "name": "Perfect",
+     "value": 4.159,
+     "display": "4.159 billion"
+    },
+    {
+     "id": "b10",
+     "name": "Stay",
+     "value": 4.116,
+     "display": "4.116 billion"
+    },
+    {
+     "id": "b11",
+     "name": "Die With a Smile",
+     "value": 4.091,
+     "display": "4.091 billion"
+    },
+    {
+     "id": "b12",
+     "name": "I Wanna Be Yours",
+     "value": 4.072,
+     "display": "4.072 billion"
+    },
+    {
+     "id": "b13",
+     "name": "Birds of a Feather",
+     "value": 4.063,
+     "display": "4.063 billion"
+    },
+    {
+     "id": "b14",
+     "name": "Yellow",
+     "value": 4.052,
+     "display": "4.052 billion"
+    },
+    {
+     "id": "b15",
+     "name": "The Night We Met",
+     "value": 4.002,
+     "display": "4.002 billion"
+    },
+    {
+     "id": "b16",
+     "name": "Believer",
+     "value": 3.996,
+     "display": "3.996 billion"
+    },
+    {
+     "id": "b17",
+     "name": "Riptide",
+     "value": 3.979,
+     "display": "3.979 billion"
+    },
+    {
+     "id": "b18",
+     "name": "Heat Waves",
+     "value": 3.973,
+     "display": "3.973 billion"
+    },
+    {
+     "id": "b19",
+     "name": "Closer",
+     "value": 3.93,
+     "display": "3.930 billion"
+    },
+    {
+     "id": "b20",
+     "name": "Lovely",
+     "value": 3.917,
+     "display": "3.917 billion"
+    },
+    {
+     "id": "b21",
+     "name": "Every Breath You Take",
+     "value": 3.835,
+     "display": "3.835 billion"
+    }
+   ]
+  },
+  {
+   "id": "youtube-views",
+   "title": "Most-viewed YouTube videos",
+   "value_label": "Views",
+   "as_of": "30 Aug 2026",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_most-viewed_YouTube_videos",
+   "status": "approved",
+   "items": [
+    {
+     "id": "b01",
+     "name": "Baby Shark Dance",
+     "value": 17.28,
+     "display": "17.28 billion"
+    },
+    {
+     "id": "b02",
+     "name": "Wheels on the Bus",
+     "value": 9.34,
+     "display": "9.34 billion"
+    },
+    {
+     "id": "b03",
+     "name": "Despacito",
+     "value": 9.11,
+     "display": "9.11 billion"
+    },
+    {
+     "id": "b04",
+     "name": "Bath Song",
+     "value": 7.61,
+     "display": "7.61 billion"
+    },
+    {
+     "id": "b05",
+     "name": "Johny Johny Yes Papa",
+     "value": 7.24,
+     "display": "7.24 billion"
+    },
+    {
+     "id": "b06",
+     "name": "See You Again",
+     "value": 7.08,
+     "display": "7.08 billion"
+    },
+    {
+     "id": "b07",
+     "name": "Shape of You",
+     "value": 6.79,
+     "display": "6.79 billion"
+    },
+    {
+     "id": "b08",
+     "name": "Axel F (Crazy Frog)",
+     "value": 6.14,
+     "display": "6.14 billion"
+    },
+    {
+     "id": "b09",
+     "name": "Gangnam Style",
+     "value": 6.05,
+     "display": "6.05 billion"
+    },
+    {
+     "id": "b10",
+     "name": "Uptown Funk",
+     "value": 5.89,
+     "display": "5.89 billion"
+    },
+    {
+     "id": "b11",
+     "name": "Shree Hanuman Chalisa",
+     "value": 5.67,
+     "display": "5.67 billion"
+    },
+    {
+     "id": "b12",
+     "name": "Dame Tu Cosita",
+     "value": 5.6,
+     "display": "5.60 billion"
+    },
+    {
+     "id": "b13",
+     "name": "Learning Colors – Colorful Eggs on a Farm",
+     "value": 5.51,
+     "display": "5.51 billion"
+    },
+    {
+     "id": "b14",
+     "name": "Baa Baa Black Sheep",
+     "value": 4.92,
+     "display": "4.92 billion"
+    },
+    {
+     "id": "b15",
+     "name": "Waka Waka",
+     "value": 4.73,
+     "display": "4.73 billion"
+    },
+    {
+     "id": "b16",
+     "name": "Masha and the Bear: Recipe for Disaster",
+     "value": 4.67,
+     "display": "4.67 billion"
+    },
+    {
+     "id": "b17",
+     "name": "Lakdi Ki Kathi",
+     "value": 4.65,
+     "display": "4.65 billion"
+    },
+    {
+     "id": "b18",
+     "name": "Humpty the Train on a Fruits Ride",
+     "value": 4.41,
+     "display": "4.41 billion"
+    },
+    {
+     "id": "b19",
+     "name": "Counting Stars",
+     "value": 4.4,
+     "display": "4.40 billion"
+    },
+    {
+     "id": "b20",
+     "name": "Sugar (Maroon 5)",
+     "value": 4.37,
+     "display": "4.37 billion"
+    },
+    {
+     "id": "b21",
+     "name": "Roar",
+     "value": 4.3,
+     "display": "4.30 billion"
+    }
+   ]
+  },
+  {
+   "id": "video-games",
+   "title": "Best-selling video games",
+   "value_label": "Copies sold",
+   "as_of": "Dec 2026",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
+   "status": "approved",
+   "items": [
+    {
+     "id": "b01",
+     "name": "Tetris",
+     "value": 520.0,
+     "display": "520 million"
+    },
+    {
+     "id": "b02",
+     "name": "Minecraft",
+     "value": 425.0,
+     "display": "425 million"
+    },
+    {
+     "id": "b03",
+     "name": "Grand Theft Auto V",
+     "value": 235.0,
+     "display": "235 million"
+    },
+    {
+     "id": "b04",
+     "name": "Red Dead Redemption 2",
+     "value": 89.0,
+     "display": "89 million"
+    },
+    {
+     "id": "b05",
+     "name": "Wii Sports",
+     "value": 82.9,
+     "display": "82.9 million"
+    },
+    {
+     "id": "b06",
+     "name": "Mario Kart 8 / Deluxe",
+     "value": 80.46,
+     "display": "80.46 million"
+    },
+    {
+     "id": "b07",
+     "name": "PUBG: Battlegrounds",
+     "value": 80.0,
+     "display": "80 million"
+    },
+    {
+     "id": "b08",
+     "name": "Terraria",
+     "value": 70.0,
+     "display": "70 million"
+    },
+    {
+     "id": "b09",
+     "name": "Skyrim",
+     "value": 65.0,
+     "display": "65 million"
+    },
+    {
+     "id": "b10",
+     "name": "Super Mario Bros.",
+     "value": 58.0,
+     "display": "58 million"
+    },
+    {
+     "id": "b11",
+     "name": "Animal Crossing: New Horizons",
+     "value": 50.63,
+     "display": "50.63 million"
+    },
+    {
+     "id": "b12",
+     "name": "Stardew Valley",
+     "value": 50.0,
+     "display": "50 million"
+    },
+    {
+     "id": "b13",
+     "name": "Pokémon Red / Blue / Yellow",
+     "value": 47.44,
+     "display": "47.44 million"
+    },
+    {
+     "id": "b14",
+     "name": "Wii Fit / Plus",
+     "value": 43.8,
+     "display": "43.8 million"
+    },
+    {
+     "id": "b15",
+     "name": "Call of Duty: Black Ops III",
+     "value": 43.0,
+     "display": "43 million"
+    },
+    {
+     "id": "b16",
+     "name": "Call of Duty: Modern Warfare",
+     "value": 41.0,
+     "display": "41 million"
+    },
+    {
+     "id": "b17",
+     "name": "Sonic the Hedgehog",
+     "value": 40.0,
+     "display": "40 million"
+    },
+    {
+     "id": "b18",
+     "name": "Super Smash Bros. Ultimate",
+     "value": 38.5,
+     "display": "38.5 million"
+    },
+    {
+     "id": "b19",
+     "name": "Mario Kart Wii",
+     "value": 37.38,
+     "display": "37.38 million"
+    },
+    {
+     "id": "b20",
+     "name": "Zelda: Breath of the Wild",
+     "value": 35.98,
+     "display": "35.98 million"
+    },
+    {
+     "id": "b21",
+     "name": "Fallout 4",
+     "value": 35.0,
+     "display": "35 million"
+    }
+   ]
+  },
+  {
+   "id": "game-consoles",
+   "title": "Best-selling game consoles",
+   "value_label": "Units sold",
+   "as_of": "Nov 2026",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_best-selling_game_consoles",
+   "status": "approved",
+   "items": [
+    {
+     "id": "b01",
+     "name": "PlayStation 2",
+     "value": 160.0,
+     "display": "160 million"
+    },
+    {
+     "id": "b02",
+     "name": "Nintendo Switch",
+     "value": 156.59,
+     "display": "156.59 million"
+    },
+    {
+     "id": "b03",
+     "name": "Nintendo DS",
+     "value": 154.02,
+     "display": "154.02 million"
+    },
+    {
+     "id": "b04",
+     "name": "Game Boy / Game Boy Color",
+     "value": 118.69,
+     "display": "118.69 million"
+    },
+    {
+     "id": "b05",
+     "name": "PlayStation 4",
+     "value": 117.2,
+     "display": "117.2 million"
+    },
+    {
+     "id": "b06",
+     "name": "PlayStation",
+     "value": 102.49,
+     "display": "102.49 million"
+    },
+    {
+     "id": "b07",
+     "name": "Wii",
+     "value": 101.63,
+     "display": "101.63 million"
+    },
+    {
+     "id": "b08",
+     "name": "PlayStation 5",
+     "value": 95.3,
+     "display": "95.3 million"
+    },
+    {
+     "id": "b09",
+     "name": "PlayStation 3",
+     "value": 87.4,
+     "display": "87.4 million"
+    },
+    {
+     "id": "b10",
+     "name": "Xbox 360",
+     "value": 84.0,
+     "display": "84 million"
+    },
+    {
+     "id": "b11",
+     "name": "Game Boy Advance",
+     "value": 81.51,
+     "display": "81.51 million"
+    },
+    {
+     "id": "b12",
+     "name": "PlayStation Portable",
+     "value": 80.0,
+     "display": "80 million"
+    },
+    {
+     "id": "b13",
+     "name": "Nintendo 3DS",
+     "value": 75.94,
+     "display": "75.94 million"
+    },
+    {
+     "id": "b14",
+     "name": "NES / Famicom",
+     "value": 61.91,
+     "display": "61.91 million"
+    },
+    {
+     "id": "b15",
+     "name": "Xbox One",
+     "value": 58.0,
+     "display": "58 million"
+    },
+    {
+     "id": "b16",
+     "name": "Super Nintendo",
+     "value": 49.1,
+     "display": "49.1 million"
+    },
+    {
+     "id": "b17",
+     "name": "Xbox Series X/S",
+     "value": 35.0,
+     "display": "35 million"
+    },
+    {
+     "id": "b18",
+     "name": "Nintendo 64",
+     "value": 32.93,
+     "display": "32.93 million"
+    },
+    {
+     "id": "b19",
+     "name": "Sega Genesis / Mega Drive",
+     "value": 30.75,
+     "display": "30.75 million"
+    },
+    {
+     "id": "b20",
+     "name": "Atari 2600",
+     "value": 30.0,
+     "display": "30 million"
+    },
+    {
+     "id": "b21",
+     "name": "Xbox",
+     "value": 24.0,
+     "display": "24 million"
+    }
+   ]
+  },
+  {
+   "id": "nba-points",
+   "title": "NBA career scoring leaders",
+   "value_label": "Points",
+   "as_of": "28 Nov 2026",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_NBA_career_scoring_leaders",
+   "status": "approved",
+   "items": [
+    {
+     "id": "b01",
+     "name": "LeBron James",
+     "value": 43718.0,
+     "display": "43,718 points"
+    },
+    {
+     "id": "b02",
+     "name": "Kareem Abdul-Jabbar",
+     "value": 38387.0,
+     "display": "38,387 points"
+    },
+    {
+     "id": "b03",
+     "name": "Karl Malone",
+     "value": 36928.0,
+     "display": "36,928 points"
+    },
+    {
+     "id": "b04",
+     "name": "Kobe Bryant",
+     "value": 33643.0,
+     "display": "33,643 points"
+    },
+    {
+     "id": "b05",
+     "name": "Kevin Durant",
+     "value": 33022.0,
+     "display": "33,022 points"
+    },
+    {
+     "id": "b06",
+     "name": "Michael Jordan",
+     "value": 32292.0,
+     "display": "32,292 points"
+    },
+    {
+     "id": "b07",
+     "name": "Dirk Nowitzki",
+     "value": 31560.0,
+     "display": "31,560 points"
+    },
+    {
+     "id": "b08",
+     "name": "Wilt Chamberlain",
+     "value": 31419.0,
+     "display": "31,419 points"
+    },
+    {
+     "id": "b09",
+     "name": "James Harden",
+     "value": 29682.0,
+     "display": "29,682 points"
+    },
+    {
+     "id": "b10",
+     "name": "Shaquille O'Neal",
+     "value": 28596.0,
+     "display": "28,596 points"
+    },
+    {
+     "id": "b11",
+     "name": "Carmelo Anthony",
+     "value": 28289.0,
+     "display": "28,289 points"
+    },
+    {
+     "id": "b12",
+     "name": "Moses Malone",
+     "value": 27409.0,
+     "display": "27,409 points"
+    },
+    {
+     "id": "b13",
+     "name": "Elvin Hayes",
+     "value": 27313.0,
+     "display": "27,313 points"
+    },
+    {
+     "id": "b14",
+     "name": "Russell Westbrook",
+     "value": 27176.0,
+     "display": "27,176 points"
+    },
+    {
+     "id": "b15",
+     "name": "Hakeem Olajuwon",
+     "value": 26946.0,
+     "display": "26,946 points"
+    },
+    {
+     "id": "b16",
+     "name": "DeMar DeRozan",
+     "value": 26868.0,
+     "display": "26,868 points"
+    },
+    {
+     "id": "b17",
+     "name": "Stephen Curry",
+     "value": 26806.0,
+     "display": "26,806 points"
+    },
+    {
+     "id": "b18",
+     "name": "Oscar Robertson",
+     "value": 26710.0,
+     "display": "26,710 points"
+    },
+    {
+     "id": "b19",
+     "name": "Dominique Wilkins",
+     "value": 26668.0,
+     "display": "26,668 points"
+    },
+    {
+     "id": "b20",
+     "name": "Tim Duncan",
+     "value": 26496.0,
+     "display": "26,496 points"
+    },
+    {
+     "id": "b21",
+     "name": "Paul Pierce",
+     "value": 26397.0,
+     "display": "26,397 points"
+    }
+   ]
+  },
+  {
+   "id": "nfl-passing",
+   "title": "NFL career passing yards",
+   "value_label": "Passing yards",
+   "as_of": "early 2026 season",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_NFL_career_passing_yards_leaders",
+   "status": "approved",
+   "items": [
+    {
+     "id": "b01",
+     "name": "Tom Brady",
+     "value": 89214.0,
+     "display": "89,214 yds"
+    },
+    {
+     "id": "b02",
+     "name": "Drew Brees",
+     "value": 80358.0,
+     "display": "80,358 yds"
+    },
+    {
+     "id": "b03",
+     "name": "Peyton Manning",
+     "value": 71940.0,
+     "display": "71,940 yds"
+    },
+    {
+     "id": "b04",
+     "name": "Brett Favre",
+     "value": 71838.0,
+     "display": "71,838 yds"
+    },
+    {
+     "id": "b05",
+     "name": "Aaron Rodgers",
+     "value": 66682.0,
+     "display": "66,682 yds"
+    },
+    {
+     "id": "b06",
+     "name": "Matthew Stafford",
+     "value": 64671.0,
+     "display": "64,671 yds"
+    },
+    {
+     "id": "b07",
+     "name": "Ben Roethlisberger",
+     "value": 64088.0,
+     "display": "64,088 yds"
+    },
+    {
+     "id": "b08",
+     "name": "Philip Rivers",
+     "value": 63984.0,
+     "display": "63,984 yds"
+    },
+    {
+     "id": "b09",
+     "name": "Matt Ryan",
+     "value": 62792.0,
+     "display": "62,792 yds"
+    },
+    {
+     "id": "b10",
+     "name": "Dan Marino",
+     "value": 61361.0,
+     "display": "61,361 yds"
+    },
+    {
+     "id": "b11",
+     "name": "Eli Manning",
+     "value": 57023.0,
+     "display": "57,023 yds"
+    },
+    {
+     "id": "b12",
+     "name": "John Elway",
+     "value": 51475.0,
+     "display": "51,475 yds"
+    },
+    {
+     "id": "b13",
+     "name": "Warren Moon",
+     "value": 49325.0,
+     "display": "49,325 yds"
+    },
+    {
+     "id": "b14",
+     "name": "Joe Flacco",
+     "value": 48176.0,
+     "display": "48,176 yds"
+    },
+    {
+     "id": "b15",
+     "name": "Fran Tarkenton",
+     "value": 47003.0,
+     "display": "47,003 yds"
+    },
+    {
+     "id": "b16",
+     "name": "Russell Wilson",
+     "value": 46966.0,
+     "display": "46,966 yds"
+    },
+    {
+     "id": "b17",
+     "name": "Carson Palmer",
+     "value": 46247.0,
+     "display": "46,247 yds"
+    },
+    {
+     "id": "b18",
+     "name": "Vinny Testaverde",
+     "value": 46233.0,
+     "display": "46,233 yds"
+    },
+    {
+     "id": "b19",
+     "name": "Kirk Cousins",
+     "value": 44860.0,
+     "display": "44,860 yds"
+    },
+    {
+     "id": "b20",
+     "name": "Drew Bledsoe",
+     "value": 44611.0,
+     "display": "44,611 yds"
+    },
+    {
+     "id": "b21",
+     "name": "Dan Fouts",
+     "value": 43040.0,
+     "display": "43,040 yds"
+    }
+   ]
+  }
+ ]
+}

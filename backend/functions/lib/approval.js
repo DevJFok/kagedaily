@@ -69,7 +69,10 @@ function processReviewRows(rows, { tree, words, banned }) {
     const word = norm(r[0]);
     const status = norm(r[2]);
     const toAdd = norm(r[3]);
-    const unknown = toAdd ? toAdd.split(',').map(norm).filter((c) => c && !validCats[c]) : [];
+    // Word Chain queues a word as "word-chain:<letter>". That records where it came from and is not a
+    // category: approving it adds the word to the shared dictionary.
+    const picked = toAdd.split(',').map(norm).filter((c) => c && !/^word-chain:[a-z]$/.test(c));
+    const unknown = picked.filter((c) => !validCats[c]);
 
     if (word && status === 'approve' && unknown.length) {
       keep.push(r); // typo or unknown category: stays in review for the reviewer to fix
@@ -84,7 +87,7 @@ function processReviewRows(rows, { tree, words, banned }) {
       return;
     }
     if (word && status === 'approve' && toAdd) {
-      const cats = expandCategories(toAdd.split(','), ancestors);
+      const cats = expandCategories(picked, ancestors);
       const forms = [word];
       if (norm(r[4])) forms.push(norm(r[4]));
       if (norm(r[5])) forms.push(norm(r[5]));

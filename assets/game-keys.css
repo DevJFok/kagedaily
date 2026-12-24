@@ -1,0 +1,53 @@
+/* Phone play: our own keyboard, styled after the iPhone's, plus shared round effects. */
+.entry.shake { animation: kd-shake 0.35s ease; }
+@keyframes kd-shake { 20%, 60% { transform: translateX(-9px); } 40%, 80% { transform: translateX(9px); } }
+.timer.low { animation: kd-pulse 1s ease infinite; }
+@keyframes kd-pulse { 50% { transform: scale(1.18); } }
+@media (prefers-reduced-motion: reduce) { .entry.shake, .timer.low { animation: none; } }
+
+.kd-menu, .kd-finish { display: none; }
+body.kd-live .site-chrome { display: none; }
+body.kd-live.kd-chrome .site-chrome { display: flex; }
+body.kd-live .kd-menu, body.kd-live .kd-finish { display: block; border: 0; border-radius: 10px; background: rgba(0, 0, 0, 0.32); color: var(--ink); font: inherit; font-weight: 700; padding: 5px 12px; }
+body.kd-live .kd-finish { margin-right: auto; font-size: 0.85rem; }
+body.kd-live .top { margin-bottom: 4px; }
+body.kd-live .actions { display: none; }
+body.kd-live .wrap { padding-bottom: 0; }
+body.kd-live .entry-field input { text-transform: uppercase; font-weight: 700; letter-spacing: 1px; }
+
+.kd-keys { display: none; }
+body.kd-live .kd-keys {
+  --kb-bg: #2b2b2d; --kb-key: #6b6b6e; --kb-fn: #48484a; --kb-ink: #fff;
+  display: block; flex: none; margin: 8px -16px 0; padding: 9px 3px calc(8px + env(safe-area-inset-bottom));
+  background: var(--kb-bg); border-radius: 14px 14px 0 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+@media (prefers-color-scheme: light) {
+  body.kd-live .kd-keys { --kb-bg: #d1d4db; --kb-key: #fff; --kb-fn: #adb3bd; --kb-ink: #000; }
+}
+.kd-row { display: flex; justify-content: center; gap: 6px; margin-bottom: 11px; }
+.kd-row:last-child { margin-bottom: 0; }
+.kd-key {
+  position: relative; flex: 0 0 calc((100% - 54px) / 10); height: 42px; padding: 0; border: 0; border-radius: 5.5px;
+  background: var(--kb-key); color: var(--kb-ink); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+  font: inherit; font-size: 22px; font-weight: 300; line-height: 1; -webkit-tap-highlight-color: transparent;
+}
+.kd-gap { flex: 0 0 calc((100% - 54px) / 10 * 1.3); }
+.kd-back { flex: 0 0 calc((100% - 54px) / 10 * 1.3); margin-left: 8px; background: var(--kb-fn); font-size: 19px; }
+.kd-row .kd-gap:first-child { margin-right: 8px; }
+.kd-space { flex: 0 0 58%; font-size: 16px; font-weight: 400; }
+.kd-return { flex: 0 0 24%; background: #0a84ff; color: #fff; font-size: 20px; }
+.kd-side { flex: 0 0 14%; }
+/* The enlarged letter the iPhone shows above a pressed key. */
+.kd-key.down[data-pop]::after {
+  content: attr(data-pop); position: absolute; left: -7px; right: -7px; bottom: 100%; height: 52px; border-radius: 9px;
+  background: var(--kb-key); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); font-size: 32px; line-height: 50px; z-index: 5;
+}
+.kd-space.down, .kd-back.down { filter: brightness(1.4); }
+/* Short phones: tighter keys so the board still fits. */
+@media (max-height: 620px) {
+  body.kd-live .kd-keys { margin-top: 4px; padding-top: 6px; padding-bottom: 6px; }
+  .kd-row { margin-bottom: 7px; }
+  .kd-key { height: 35px; font-size: 20px; }
+}

@@ -18,6 +18,7 @@ html {
   overscroll-behavior: none;
   position: fixed;
   inset: 0;
+  background-color: #10282e;
 }
 body {
   margin: 0;
@@ -29,7 +30,8 @@ body {
   max-height: var(--vvh, 100dvh);
   background:
     radial-gradient(ellipse 90% 55% at 50% -10%, rgba(212, 160, 90, 0.12), transparent 55%),
-    linear-gradient(180deg, #0d2228 0%, var(--bg) 48%, #0c242a 100%);
+    linear-gradient(180deg, #0d2228 0%, var(--bg) 48%, #0c242a 100%),
+    var(--bg);
   color: var(--ink);
   font-family: Newsreader, "Palatino Linotype", Palatino, Georgia, serif;
   overflow: hidden;
@@ -324,7 +326,7 @@ body.input-focused #again { display: none !important; }
   background: var(--panel); border-radius: 16px; padding: 22px 18px; text-align: center; position: relative;
 }
 .card h2 { margin: 0 0 8px; }
-.final { font-size: 2.6rem; font-weight: 800; color: var(--good); line-height: 1; }
+.final { font-size: 2.1rem; font-weight: 800; color: var(--good); line-height: 1; }
 .label { color: var(--muted); margin-bottom: 12px; }
 .end-breakdown {
   display: grid;
@@ -350,3 +352,39 @@ body.input-focused #again { display: none !important; }
   .wrap { max-width: 560px; }
   .stat-num { font-size: 1.3rem; }
 }
+
+/* Maroon board with letter tiles. */
+:root { --bg: #4a0e1d; --panel: #5c1426; --muted: #f0c3c9; --accent: #ffd54a; --good: #8ff0a6; --bad: #ffb4a8; }
+html { background-color: #3f0b18; }
+body { background: radial-gradient(circle at 50% 20%, #7a1c33, #3f0b18 75%), #3f0b18; }
+.stat { background: rgba(255, 255, 255, 0.09); }
+.wc-title { margin: 0 auto 0 0; font-size: 1.1rem; white-space: nowrap; }
+/* One line of running numbers: "3 words · avg 6.0 · longest 7". */
+.need-stats-row { justify-content: center; }
+.need-stats-row .stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 0; flex: 1 1 auto; }
+.need-stats-row .stat { display: flex; flex-direction: row; align-items: baseline; gap: 4px; flex: 0 0 auto; padding: 0; background: none; border: 0; font-size: 0.95rem; color: var(--muted); }
+.need-stats-row .stat + .stat::before { content: "·"; order: -2; margin: 0 4px; }
+.need-stats-row .stat-num { font-size: 0.95rem; color: var(--muted); }
+.need-stats-row .stat-label { font-size: 0.95rem; text-transform: lowercase; letter-spacing: 0; }
+.need-stats-row .stat:nth-child(n+2) .stat-label { order: -1; }
+.need-hint { display: none; }
+.trail { position: relative; display: flex; flex-direction: column; flex: none; width: 100%; padding: 4px 0 10px; }
+.trail-path { position: absolute; left: 0; top: 0; pointer-events: none; }
+.trail-path path { fill: none; stroke: #ffd54a; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 3 10; }
+.chain-word { position: relative; display: flex; align-items: center; justify-content: center; flex: none; width: auto; min-width: 46%; max-width: 92%; min-height: 40px; margin: 0 0 8px; padding: 3px 18px; border: 0; border-radius: 999px; background: #fbf1e0; color: #3a0914; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35); font-size: 1.2rem; font-weight: 700; animation: none; }
+.chain-word.left { align-self: flex-start; }
+.chain-word.right { align-self: flex-end; }
+.chain-word span { padding: 1px 0; text-align: center; }
+.chain-word span.link { min-width: 1.15em; margin: 0 1px; border-radius: 6px; }
+.chain-word.fresh { animation: snap 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+@keyframes snap { from { opacity: 0; transform: translateY(-14px) scale(0.6); } to { opacity: 1; transform: none; } }
+.trail-end { display: flex; align-self: flex-end; margin: 0 14% 0 0; }
+.trail-end.left { align-self: flex-start; margin: 0 0 0 14%; }
+.trail-end.first { align-self: center; margin: 14px 0 0; }
+.trail .need-letter, body.keyboard-open .trail .need-letter { position: relative; display: flex; align-items: center; justify-content: center; flex: none; width: 62px; min-width: 62px; max-width: 62px; height: 62px; min-height: 62px; border: 0; border-radius: 50%; background: #ffd54a; color: #3a0914; font-size: 2.1rem; font-weight: 800; box-shadow: 0 0 26px rgba(255, 213, 74, 0.45); }
+.need-letter.jump { animation: jump 0.45s ease; }
+@keyframes jump { 0% { transform: scale(0.6); } 60% { transform: scale(1.14); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .chain-word.fresh, .need-letter.jump { animation: none; } }
+.chain { -webkit-mask-image: linear-gradient(#0000, #000 18px); mask-image: linear-gradient(#0000, #000 18px); }
+.trail { padding-top: 14px; }
+.wc-title, .chain-word, .trail .need-letter { font-family: Fredoka, "IBM Plex Sans", system-ui, sans-serif; }

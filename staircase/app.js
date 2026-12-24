@@ -191,8 +191,68 @@
     var gap = 6;
     var tile = Math.floor((avail - gap * Math.max(0, maxLen - 1)) / maxLen);
     tile = Math.max(16, Math.min(42, tile));
+    // Every step has to be visible at once, so rows also shrink to fit the height.
+    var rows = state.daily.lengths.length;
+    var tileH = tile;
+    if (host && host.clientHeight) {
+      tileH = Math.floor((host.clientHeight - 4 - (parseFloat(getComputedStyle(host).rowGap) || 4) * (rows - 1)) / rows);
+      tileH = Math.max(12, Math.min(tile, tileH));
+    }
     document.documentElement.style.setProperty('--tile', tile + 'px');
+    document.documentElement.style.setProperty('--tile-h', tileH + 'px');
     document.documentElement.style.setProperty('--slot-gap', gap + 'px');
+  }
+
+  // While typing, the letters show up in the step that matches their length.
+  function preview() {
+    if (!state.daily) return;
+    var typed = state.finished ? '' : String($('input').value || '').trim();
+    var rungs = document.querySelectorAll('#stairs .rung');
+    for (var i = 0; i < rungs.length; i++) {
+      var len = Number(rungs[i].dataset.len);
+      if (state.fills[len]) continue;
+      var on = typed.length === len;
+      rungs[i].classList.toggle('typing', on);
+      var slots = rungs[i].querySelectorAll('.slot');
+      for (var j = 0; j < slots.length; j++) slots[j].textContent = on ? typed.charAt(j) : '';
+    }
+  }
+
+  function setLive(on) {
+    document.body.classList.toggle('kd-live', on && !!(root.KageKeys && root.KageKeys.isTouch()));
+    document.body.classList.remove('kd-chrome');
+    sizeTiles();
+  }
+
+  function shake() {
+    var el = document.querySelector('.entry');
+    if (!el || preferReducedMotion()) return;
+    el.classList.remove('shake');
+    void el.offsetWidth;
+    el.classList.add('shake');
+  }
+
+  function floatPoints(len) {
+    var rung = document.querySelector('#stairs .rung[data-len="' + len + '"]');
+    if (!rung) return;
+    var tag = document.createElement('span');
+    tag.className = 'plus';
+    tag.textContent = '+' + (10 + len);
+    rung.appendChild(tag);
+  }
+
+  function confetti() {
+    if (preferReducedMotion()) return;
+    var colours = ['#3ed66b', '#ffd54a', '#ff6b81', '#2ec5ff', '#d27bff'];
+    for (var i = 0; i < 40; i++) {
+      var bit = document.createElement('i');
+      bit.className = 'bit';
+      bit.style.left = Math.random() * 100 + 'vw';
+      bit.style.background = colours[i % colours.length];
+      bit.style.animationDelay = Math.random() * 0.4 + 's';
+      document.body.appendChild(bit);
+      setTimeout(function (el) { el.remove(); }, 2200, bit);
+    }
   }
 
   // opts.flipLen: Wordle-like flip for that newly accepted rung only.
@@ -287,14 +347,17 @@
     var len = word.length;
     if (state.daily.lengths.indexOf(len) < 0) {
       say('No ' + len + '-letter rung today.');
+      shake();
       return;
     }
     if (state.fills[len]) {
       say('That rung is already filled.');
+      shake();
       return;
     }
     if (!root.StaircaseScoring.isValidWord(word, state.daily.words, len)) {
       say('Not in this category.');
+      shake();
       if (root.ReviewQueue) root.ReviewQueue.add(word, state.daily.category, 'staircase');
       return;
     }
@@ -305,6 +368,8 @@
     renderStairs({ flipLen: len });
     $('input').value = '';
     flashLenSuccess(len);
+    floatPoints(len);
+    if (len === Math.max.apply(null, state.daily.lengths) || Object.keys(state.fills).length === state.daily.lengths.length) confetti();
     $('input').focus();
     try {
       if (root.recordStaircaseWord) {
@@ -327,6 +392,7 @@
 
   function lockPlay() {
     stopTimer();
+    setLive(false);
     $('input').disabled = true;
     $('enter').disabled = true;
     $('finish').hidden = true;
@@ -339,6 +405,7 @@
   function unlockPlay() {
     state.finished = false;
     endedByTimer = false;
+    setLive(true);
     $('input').disabled = false;
     $('enter').disabled = false;
     $('finish').hidden = false;
@@ -514,7 +581,10 @@
   }
 
   $('enter').onclick = function () { tryWord($('input').value); };
-  $('input').addEventListener('input', function () { updateLenCounter(); });
+  $('input').addEventListener('input', function () { updateLenCounter(); preview(); });
+  $('kdMenu').onclick = function () { document.body.classList.toggle('kd-chrome'); sizeTiles(); };
+  $('kdFinish').onclick = function () { endedByTimer = false; finish(); };
+  if (root.KageKeys) root.KageKeys.mount($('game'), $('input'), function () { tryWord($('input').value); });
   $('input').addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); tryWord($('input').value); }
   });
