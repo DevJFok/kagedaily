@@ -642,7 +642,7 @@ const {
   buildCategoryBrowser, categoryDetail, wordMembershipRows,
 } = require('./lib/adminCategoryBrowser');
 const { loadWordRows, loadWordsInCategory, EDITOR_FIELDS } = require('./lib/wordLoad');
-const { loadWordDocsFromSnapshot, stagingWordsUrl } = require('./lib/playableSnapshot');
+const { loadWordDocsFromSnapshot, wordsSnapshotUrl } = require('./lib/playableSnapshot');
 
 function wordLoadOptions(fields) {
   return {
@@ -666,13 +666,14 @@ async function playableMap() {
   const now = Date.now();
   if (playableCache && now - playableCacheAt < PLAYABLE_TTL_MS) return playableCache;
   let rows;
-  // Staging Hosting cuts rewritten function calls off at 60s. The published snapshot is the
+  // Hosting cuts rewritten function calls off at 60s. The published snapshot is the
   // same list Staircase plays, and it builds the category map in well under that limit.
-  if (projectId(process.env) === STAGING_PROJECT) {
+  const snapshotUrl = wordsSnapshotUrl(projectId(process.env));
+  if (snapshotUrl) {
     try {
-      rows = await loadWordDocsFromSnapshot(stagingWordsUrl());
+      rows = await loadWordDocsFromSnapshot(snapshotUrl);
     } catch (err) {
-      console.error('staging word snapshot unavailable, scanning Firestore', err && err.message);
+      console.error('word snapshot unavailable, scanning Firestore', err && err.message);
     }
   }
   if (!rows) rows = await loadWordRows(admin.firestore(), wordLoadOptions(['word', 'categories']));

@@ -1,16 +1,17 @@
-// Replaces production's word and ban collections with the staging copy.
-//   Source: staging project (read only), credentials from --source-creds.
-//   Target: production project kagedaily, credentials from --target-creds.
-// Always writes a backup of the target first. Without --apply it only prints the plan.
-// Usage:
-//   node scripts/replace-words.js --source-creds a.json --target-creds b.json --backup backup.json [--apply]
+// Replaces production's word and ban collections with the staging copy, in two steps,
+// because each cloud login only accepts its own branch.
+//   Export (staging-platform): node scripts/replace-words.js --export words.json
+//   Preview or apply (production): node scripts/replace-words.js --source words.json --backup backup.json [--apply]
+// The backup of production is written before any change. Without --apply nothing is written.
 const fs = require('fs');
-const { Firestore } = require('@google-cloud/firestore');
+const { Firestore, Timestamp } = require('@google-cloud/firestore');
 const { planReplace } = require('../lib/replacePlan');
+const { encode, decode } = require('../lib/firestoreJson');
 
 const SOURCE_PROJECT = 'swift-implement-516522-s8';
 const TARGET_PROJECT = 'kagedaily';
 const COLLECTIONS = ['kagedaily_words', 'kagedaily_banned'];
+const MIN_WORDS = 60000;
 const BATCH = 400;
 
 function arg(name) {
@@ -20,56 +21,66 @@ function arg(name) {
 
 async function readAll(db, name) {
   const snap = await db.collection(name).get();
-  return snap.docs.map((d) => ({ id: d.id, data: d.data() }));
+  return snap.docs.map((d) => ({ id: d.id, data: encode(d.data()) }));
 }
 
-async function commitInBatches(db, ops) {
-  for (let i = 0; i < ops.length; i += BATCH) {
-    const batch = db.batch();
-    ops.slice(i, i + BATCH).forEach((op) => {
-      const ref = db.collection(op.collection).doc(op.id);
-      if (op.delete) batch.delete(ref);
-      else batch.set(ref, op.data);
-    });
-    await batch.commit();
+async function exportSource(outPath) {
+  const source = new Firestore({ projectId: SOURCE_PROJECT });
+  const collections = {};
+  for (const name of COLLECTIONS) {
+    collections[name] = await readAll(source, name);
+    const fields = [...new Set(collections[name].flatMap((d) => Object.keys(d.data)))];
+    console.log(JSON.stringify({ collection: name, docs: collections[name].length, fields }));
   }
+  fs.writeFileSync(outPath, JSON.stringify({ project: SOURCE_PROJECT, taken_at: new Date().toISOString(), collections }));
 }
+
+const cats = (d) => [].concat(d.categories || []).join(',').split(',').map((c) => c.trim().toLowerCase()).filter(Boolean);
 
 async function main() {
-  const sourceCreds = arg('--source-creds');
-  const targetCreds = arg('--target-creds');
+  if (arg('--export')) return exportSource(arg('--export'));
+  const sourcePath = arg('--source');
   const backupPath = arg('--backup');
   const apply = process.argv.includes('--apply');
-  if (!sourceCreds || !targetCreds || !backupPath) throw new Error('need --source-creds, --target-creds and --backup');
+  if (!sourcePath || !backupPath) throw new Error('need --export, or --source and --backup');
+  const file = JSON.parse(fs.readFileSync(sourcePath, 'utf8'));
+  if (file.project !== SOURCE_PROJECT) throw new Error('source file is not a staging export');
+  if (file.collections.kagedaily_words.length < MIN_WORDS) throw new Error('source has too few words');
 
-  const source = new Firestore({ projectId: SOURCE_PROJECT, keyFilename: sourceCreds });
-  const target = new Firestore({ projectId: TARGET_PROJECT, keyFilename: targetCreds });
-  if (source.projectId !== SOURCE_PROJECT || target.projectId !== TARGET_PROJECT) {
-    throw new Error('project check failed');
-  }
-
+  const target = new Firestore({ projectId: TARGET_PROJECT });
   const backup = {};
   const ops = [];
   for (const name of COLLECTIONS) {
-    const sourceDocs = await readAll(source, name);
+    const sourceDocs = file.collections[name];
     const targetDocs = await readAll(target, name);
     backup[name] = targetDocs;
     const plan = planReplace(sourceDocs, targetDocs);
+    const before = new Map(targetDocs.map((d) => [d.id, d.data]));
+    const losing = plan.toWrite.filter((d) => before.has(d.id) && cats(before.get(d.id)).some((c) => !cats(d.data).includes(c)));
     console.log(JSON.stringify({ collection: name, source: sourceDocs.length, target_before: targetDocs.length,
-      write: plan.toWrite.length, delete: plan.toDelete.length, unchanged: plan.unchanged }));
+      added: plan.toWrite.filter((d) => !before.has(d.id)).length, changed: plan.toWrite.filter((d) => before.has(d.id)).length,
+      deleted: plan.toDelete.length, unchanged: plan.unchanged, words_losing_a_category: losing.length }));
+    console.log(JSON.stringify({ collection: name, deleted_sample: plan.toDelete.slice(0, 60),
+      losing_sample: losing.slice(0, 25).map((d) => ({ id: d.id, was: cats(before.get(d.id)), now: cats(d.data) })) }));
     plan.toWrite.forEach((d) => ops.push({ collection: name, id: d.id, data: d.data }));
     plan.toDelete.forEach((id) => ops.push({ collection: name, id, delete: true }));
   }
 
-  // The backup is written before any change, so the old production data can be restored.
   fs.writeFileSync(backupPath, JSON.stringify({ taken_at: new Date().toISOString(), project: TARGET_PROJECT, collections: backup }));
   console.log(JSON.stringify({ backup: backupPath, backed_up_docs: Object.values(backup).reduce((n, a) => n + a.length, 0) }));
-
   if (!apply) {
-    console.log('dry run: nothing written. Re-run with --apply to replace.');
+    console.log('preview: nothing written.');
     return;
   }
-  await commitInBatches(target, ops);
+  for (let i = 0; i < ops.length; i += BATCH) {
+    const batch = target.batch();
+    ops.slice(i, i + BATCH).forEach((op) => {
+      const ref = target.collection(op.collection).doc(op.id);
+      if (op.delete) batch.delete(ref);
+      else batch.set(ref, decode(op.data, Timestamp));
+    });
+    await batch.commit();
+  }
   console.log(JSON.stringify({ applied_ops: ops.length }));
 }
 

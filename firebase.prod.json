@@ -21,27 +21,192 @@
     ],
     "cleanUrls": true,
     "rewrites": [
-      { "source": "/api/words", "function": { "functionId": "words", "region": "us-central1" } },
-      { "source": "/api/gallery-images", "function": { "functionId": "galleryImages", "region": "us-central1" } },
-      { "source": "/api/archive", "function": { "functionId": "archive", "region": "us-central1" } },
-      { "source": "/api/score", "function": { "functionId": "score", "region": "us-central1" } },
-      { "source": "/api/my-scores", "function": { "functionId": "myScores", "region": "us-central1" } },
-      { "source": "/api/leaderboard", "function": { "functionId": "leaderboard", "region": "us-central1" } },
-      { "source": "/api/madehere-products", "function": { "functionId": "madeHereProducts", "region": "us-central1" } },
-      { "source": "/api/profile", "function": { "functionId": "profile", "region": "us-central1" } },
-      { "source": "/api/submit-words", "function": { "functionId": "submitWord", "region": "us-central1" } },
-      { "source": "/api/stats", "function": { "functionId": "stats", "region": "us-central1" } },
-      { "source": "/api/staircase-word", "function": { "functionId": "staircaseWord", "region": "us-central1" } },
-      { "source": "/api/staircase-popularity", "function": { "functionId": "staircasePopularity", "region": "us-central1" } },
-      { "source": "/api/admin/reviews", "function": { "functionId": "adminReviews", "region": "us-central1" } },
-      { "source": "/api/admin/decide", "function": { "functionId": "adminDecide", "region": "us-central1" } },
-      { "source": "/api/admin/banned", "function": { "functionId": "adminBanned", "region": "us-central1" } },
-      { "source": "/api/admin/archive", "function": { "functionId": "adminArchive", "region": "us-central1" } },
-      { "source": "/api/admin/archive-set", "function": { "functionId": "adminArchiveSet", "region": "us-central1" } },
-      { "source": "/api/admin/category-words", "function": { "functionId": "adminCategoryWords", "region": "us-central1" } },
-      { "source": "/api/admin/entendre-answers", "function": { "functionId": "adminEntendreAnswers", "region": "us-central1" } },
-      { "source": "/api/admin/madehere-products", "function": { "functionId": "adminMadeHereProducts", "region": "us-central1" } },
-      { "source": "/api/admin/word", "function": { "functionId": "adminWord", "region": "us-central1" } }
+      {
+        "source": "/api/words",
+        "destination": "/dict/words.json"
+      },
+      {
+        "source": "/api/gallery-images",
+        "function": {
+          "functionId": "galleryImages",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/archive",
+        "function": {
+          "functionId": "archive",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/score",
+        "function": {
+          "functionId": "score",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/my-scores",
+        "function": {
+          "functionId": "myScores",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/leaderboard",
+        "function": {
+          "functionId": "leaderboard",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/madehere-products",
+        "function": {
+          "functionId": "madeHereProducts",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/profile",
+        "function": {
+          "functionId": "profile",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/submit-words",
+        "function": {
+          "functionId": "submitWord",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/stats",
+        "function": {
+          "functionId": "stats",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/staircase-word",
+        "function": {
+          "functionId": "staircaseWord",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/staircase-popularity",
+        "function": {
+          "functionId": "staircasePopularity",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/admin/reviews",
+        "function": {
+          "functionId": "adminReviews",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/admin/decide",
+        "function": {
+          "functionId": "adminDecide",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/admin/banned",
+        "function": {
+          "functionId": "adminBanned",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/admin/archive",
+        "function": {
+          "functionId": "adminArchive",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/admin/archive-set",
+        "function": {
+          "functionId": "adminArchiveSet",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/admin/category-words",
+        "function": {
+          "functionId": "adminCategoryWords",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/admin/entendre-answers",
+        "function": {
+          "functionId": "adminEntendreAnswers",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/admin/madehere-products",
+        "function": {
+          "functionId": "adminMadeHereProducts",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/admin/word",
+        "function": {
+          "functionId": "adminWord",
+          "region": "us-central1"
+        }
+      }
+    ],
+    "headers": [
+      {
+        "source": "/api/words",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=300, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/dict/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=300, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/dict/words.meta.json",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=60, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/dict/words.*.json.gz",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/gzip"
+          }
+        ]
+      }
     ]
   }
 }

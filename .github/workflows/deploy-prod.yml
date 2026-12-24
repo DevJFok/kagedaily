@@ -42,11 +42,20 @@ jobs:
         run: node scripts/build-prod-site.js
 
       - name: Authenticate to Google Cloud
+        id: auth
         uses: google-github-actions/auth@v2
         with:
           workload_identity_provider: ${{ vars.GCP_PROD_WIF_PROVIDER }}
           service_account: ${{ vars.GCP_PROD_DEPLOY_SA }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/datastore
 
       # Mirror staging: skip Firebase Storage rules until that API is intentionally enabled.
+      - name: Export production words snapshot
+        env:
+          SEED_TOKEN: ${{ steps.auth.outputs.access_token }}
+        working-directory: backend/functions
+        run: node scripts/export-words-snapshot.js --project "$FIREBASE_PROJECT" --i-understand-production --out ../../prod-site/dict/words.json
+
       - name: Deploy functions, hosting, Firestore rules and Realtime Database rules
         run: npx --yes firebase-tools@latest deploy --config firebase.prod.json --only functions,hosting,firestore:rules,database --project "$FIREBASE_PROJECT" --non-interactive --force
