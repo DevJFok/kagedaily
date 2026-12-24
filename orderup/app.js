@@ -297,6 +297,10 @@
       state = data;
       remember();
       render(data.correct === false ? index : null);
+      if (data.over && window.KageGuest) {
+        var player = window.EntendreAccount.session && window.EntendreAccount.session();
+        if (player && player.isAnonymous) window.KageGuest.announce(handle);
+      }
       if (data.correct) celebrate(placedName, gained);
       if (data.correct === false) {
         message('Not quite. ' + data.missed.name + ': ' + data.missed.display);
