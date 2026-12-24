@@ -163,6 +163,8 @@
       { id: 'madehere', name: 'MadeHere', blurb: 'Five products. Pin on the globe where each one is made.', short: 'Pin the factory', logo: 'assets/madehere-logo.svg', played: 'madehere_played', scores: 'madehere_scores' }
     ];
     var tab = 'all';
+    var account = {}; // signed-in player's saved history, per game id: { 'YYYY-MM-DD': score }
+    var loadRun = 0;
 
     function nyDate(d) {
       return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
@@ -185,13 +187,32 @@
       return n;
     }
     function scoreOn(g, day) {
-      var v = read(g.scores, {})[day];
+      // The account's saved score wins over this browser's copy.
+      var v = (account[g.id] || {})[day];
+      if (typeof v !== 'number') v = read(g.scores, {})[day];
       if (typeof v !== 'number') return null;
       // MadeHere scores saved on the old scale (thousands) are shown on the 200-point scale.
       if (g.id === 'madehere' && v > 200) v = Math.min(200, Math.round(v * 200 / 26200));
       return Math.round(v);
     }
-    function doneOn(g, day) { return read(g.played, []).indexOf(day) >= 0; }
+    function playedList(g) { return read(g.played, []).concat(Object.keys(account[g.id] || {})); }
+    function doneOn(g, day) { return playedList(g).indexOf(day) >= 0; }
+
+    function loadAccount() {
+      var run = ++loadRun;
+      account = {};
+      render();
+      var acct = window.EntendreAccount;
+      if (!acct || !acct.current()) return;
+      GAMES.forEach(function (g) {
+        acct.loadScores(g.id).then(function (scores) {
+          if (run !== loadRun || !scores) return;
+          account[g.id] = scores;
+          document.getElementById('intro').hidden = true;
+          render();
+        });
+      });
+    }
     function fmt(v) { return v == null ? '—' : v >= 1000 ? (v / 1000).toFixed(1) + 'k' : String(v); }
 
     function card(g, today, featured) {
@@ -286,7 +307,7 @@
       });
 
       // Streak: days in a row with at least one of the selected games played.
-      var lists = (shown ? [shown] : GAMES).map(function (g) { return read(g.played, []); });
+      var lists = (shown ? [shown] : GAMES).map(playedList);
       function any(day) { return lists.some(function (l) { return l.indexOf(day) >= 0; }); }
       var streak = 0;
       for (var j = any(today) ? 0 : 1; any(shift(today, -j)); j++) streak++;
@@ -300,7 +321,7 @@
     document.getElementById('intro').hidden = !!returning;
     try { localStorage.setItem('kd_visited', '1'); } catch (e) { /* private mode */ }
 
-    if (window.SiteChrome) window.SiteChrome.init({ onAuthChange: render });
+    if (window.SiteChrome) window.SiteChrome.init({ onAuthChange: loadAccount });
     render();
     // Coming back from a game (back button or another tab) must show the new score.
     window.addEventListener('pageshow', render);

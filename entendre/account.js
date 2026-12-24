@@ -194,9 +194,10 @@
   }
 
   // Staging: the account's scores from the score API, using the player's sign-in token.
-  function loadScoresFromApi(u) {
+  function loadScoresFromApi(u, gameId) {
+    var url = MY_SCORES_API + (gameId ? '?game=' + encodeURIComponent(gameId) : '');
     return u.getIdToken().then(function (idToken) {
-      return root.fetch(MY_SCORES_API, { headers: { Authorization: 'Bearer ' + idToken } });
+      return root.fetch(url, { headers: { Authorization: 'Bearer ' + idToken } });
     }).then(function (res) {
       return res.ok ? res.json() : null;
     }).then(function (body) {
@@ -205,10 +206,12 @@
   }
 
   // Resolves with { 'YYYY-MM-DD': score } for the signed-in user, or null if nobody is signed in or the read fails.
-  function loadScores() {
+  // gameId picks another game's history (score API only); without it this reads Entendre.
+  function loadScores(gameId) {
     var u = current();
     if (!u || !init()) return Promise.resolve(null);
-    if (scoresFromApi()) return loadScoresFromApi(u);
+    if (scoresFromApi()) return loadScoresFromApi(u, gameId);
+    if (gameId) return Promise.resolve(null); // the database copy only holds Entendre
     if (!db) return Promise.resolve(null);
     return db.ref('scores/' + u.uid).once('value').then(function (snap) {
       var v = snap.val() || {}, out = {};
