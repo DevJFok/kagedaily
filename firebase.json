@@ -70,6 +70,12 @@
       }
     ],
     "redirects": [
+      { "source": "/archive/entendre", "destination": "/entendre/", "type": 301 },
+      { "source": "/archive/entendre/**", "destination": "/entendre/", "type": 301 },
+      { "source": "/archive/gallery", "destination": "/gallery/", "type": 301 },
+      { "source": "/archive/gallery/**", "destination": "/gallery/", "type": 301 },
+      { "source": "/archive/which-first", "destination": "/which-first/", "type": 301 },
+      { "source": "/archive/which-first/**", "destination": "/which-first/", "type": 301 },
       {
         "source": "/portrait",
         "destination": "/gallery",

@@ -81,7 +81,6 @@ fs.rmSync(path.join(OUT, 'CNAME'), { force: true }); // staging is not a custom 
 
 for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html', 'contact.html', 'archive/index.html', 'entendre/index.html', 'staircase/index.html', 'gallery/index.html', 'which-first/index.html', 'word-chain/index.html', 'madehere/index.html']) edit(f, htmlStaging);
 const layout = require('./site-layout')({ OUT, edit, copyDir });
-const { publishArchive } = layout;
 edit('index.html', layout.currentGamesHome);
 layout.addArchiveMenuLinks();
 const madeHereBoardAdded = layout.addMadeHereBoard();
@@ -179,7 +178,6 @@ eachSiteFile(OUT, (p) => {
   const before = fs.readFileSync(p, 'utf8');
   let after = before;
   for (const origin of PROD_ORIGINS) after = after.split(origin).join(STAGING_ORIGIN);
-  after = after.split(STAGING_ORIGIN + '/entendre/').join(STAGING_ORIGIN + '/archive/entendre/');
   if (after !== before) { fs.writeFileSync(p, after); linksRepointed++; }
 });
 
@@ -193,7 +191,6 @@ eachSiteFile(OUT, (p) => {
 });
 if (leftovers.length) throw new Error('Production identifier left in: ' + leftovers.join(', '));
 
-publishArchive();
 
 console.log(JSON.stringify({ built: OUT, reviewEndpointSet: reviewChanged, firebaseConfigRemoved: firebaseChanged,
   sheetsRepointed: remoteChanged, roomDatabase: STAGING_DB_URL, prodLinksRepointed: linksRepointed, appCheckAdded,

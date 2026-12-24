@@ -21,6 +21,7 @@
     <nav class="site-menu" id="site-menu" hidden aria-label="Site">
       <a href="../index.html">Home</a>
       <a href="../leaderboard.html">Leaderboard</a>
+      <button type="button" class="site-menu-howto" onclick="document.getElementById('site-menu').hidden=true;document.getElementById('howto').showModal()">How to play</button>
     </nav>
   </div>
   <a class="site-chrome-brand" href="../index.html">Kage Daily</a>
@@ -170,6 +171,15 @@
     </div>
   </div>
 </div>
+
+<dialog class="howto-dialog" id="howto" aria-labelledby="howto-title">
+  <h2 id="howto-title">How to play Word Chain</h2>
+  <p>Each day has one starting letter. Your first word must begin with it, and every word after that must begin with the last letter of the word before. For example, apple, then eagle, then engine.</p>
+  <p>You have one minute. Words must be in the game’s word list, use letters only, and cannot be repeated in the same run.</p>
+  <p>Your score is the number of words, multiplied by your average word length, multiplied by the length of your longest word. A long chain matters, and so does stretching for one big word.</p>
+  <p>The letter changes daily at midnight New York time. Share your result, or open a private room and play the same letter with friends.</p>
+  <form method="dialog"><button>Got it</button></form>
+</dialog>
 
 <script src="../entendre/remote.js"></script>
 <script src="../entendre/review-queue.js"></script>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kagedaily.com/sitemap.xml

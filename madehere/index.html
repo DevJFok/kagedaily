@@ -21,6 +21,7 @@
     <nav class="site-menu" id="site-menu" hidden aria-label="Site">
       <a href="../index.html">Home</a>
       <a href="../leaderboard.html">Leaderboard</a>
+      <button type="button" class="site-menu-howto" onclick="document.getElementById('site-menu').hidden=true;document.getElementById('howto').showModal()">How to play</button>
     </nav>
   </div>
   <a class="site-chrome-brand" href="../index.html">Kage Daily</a>
@@ -140,6 +141,15 @@
     </div>
   </div>
 </div>
+
+<dialog class="howto-dialog" id="howto" aria-labelledby="howto-title">
+  <h2 id="howto-title">How to play MadeHere</h2>
+  <p>MadeHere is a geography game about where things come from. Each day you see five finished products, one at a time, and pin on a 3D globe the place where each is manufactured or assembled.</p>
+  <p>Drag to rotate the globe, pinch or scroll to zoom, and tap to drop your pin. Move it as often as you like, then press Lock in. The answer shows how far off you were and where the product is made.</p>
+  <p>The closer your pin is to a valid site, the higher you score, up to 5,000 points for distance. Picking the right continent adds a bonus, and landing within 400 km of the site adds a bigger one.</p>
+  <p>A new set of products arrives daily at midnight New York time. Practice mode lets you play extra rounds without waiting.</p>
+  <form method="dialog"><button>Got it</button></form>
+</dialog>
 
 <script src="../entendre/firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>

@@ -21,6 +21,7 @@
     <nav class="site-menu" id="site-menu" hidden aria-label="Site">
       <a href="../index.html">Home</a>
       <a href="../leaderboard.html">Leaderboard</a>
+      <button type="button" class="site-menu-howto" onclick="document.getElementById('site-menu').hidden=true;document.getElementById('howto').showModal()">How to play</button>
     </nav>
   </div>
   <a class="site-chrome-brand" href="../index.html">Kage Daily</a>
@@ -133,6 +134,15 @@
     </div>
   </div>
 </div>
+
+<dialog class="howto-dialog" id="howto" aria-labelledby="howto-title">
+  <h2 id="howto-title">How to play Staircase</h2>
+  <p>Every day Staircase picks one category. Your job is to climb it: each step of the staircase asks for a word of a particular length that belongs to that category, from short words up to long ones.</p>
+  <p>You have one minute. Type any word that fits and it drops onto the step matching its length, so you can fill the steps in any order. A step can only be filled once.</p>
+  <p>Each filled step scores 10 points plus the number of letters in your word, so a three-letter word is worth 13 and a ten-letter word is worth 20. Fill the long steps when you can, but never stall on one while easy steps are open.</p>
+  <p>The category changes daily at midnight New York time. Share your result, or open a private room and climb the same staircase with friends.</p>
+  <form method="dialog"><button>Got it</button></form>
+</dialog>
 
 <script src="../entendre/remote.js"></script>
 <script src="../entendre/review-queue.js"></script>
