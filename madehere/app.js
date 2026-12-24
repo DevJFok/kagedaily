@@ -131,6 +131,7 @@
       id: product.id,
       name: product.name,
       km: result.km,
+      base: result.base,
       score: result.score,
       site: result.site,
     });
@@ -214,13 +215,14 @@
   }
 
   function shareText() {
-    var lines = ['MadeHere ' + (state.mode === 'practice' ? 'practice' : state.date), 'Score ' + state.total];
-    (state.results || []).forEach(function (r) {
-      var blocks = Math.max(0, Math.min(5, Math.round(r.score / 1000)));
-      lines.push('🟩'.repeat(blocks) + '⬜'.repeat(5 - blocks) + ' ' + Math.round(r.km) + ' km · ' + r.name);
-    });
-    lines.push(siteUrl());
-    return lines.join('\n');
+    var S = window.MadeHereScoring;
+    var day = state.mode === 'practice' ? 'practice' : new Date(state.date + 'T12:00:00Z')
+      .toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+    var rounds = (state.results || []).map(function (r) {
+      var points = S.outOf100(typeof r.base === 'number' ? r.base : S.distanceScore(r.km));
+      return points + S.emojiFor(points);
+    }).join(' ');
+    return ['MadeHere · ' + day, rounds, 'Final score: ' + Number(state.total).toLocaleString('en-US'), siteUrl()].join('\n');
   }
 
   function share() {

@@ -133,9 +133,9 @@ function currentGamesHome(s) {
       var played = playedDates();
       var scores = scoresForView();`,
     `      var today = nyDateString(new Date());
-      var featured = featuredGame(today);
-      var played = playedDates(featured);
-      var scores = scoresForView(featured);`,
+      var shown = shownGame();
+      var played = playedDates(shown);
+      var scores = scoresForView(shown);`,
     'retarget homepage Your week to the featured current game');
   s = mustReplace(s,
     `    function refreshScores() {

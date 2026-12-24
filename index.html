@@ -194,6 +194,11 @@
   a.tile.live.theme-gallery { background: linear-gradient(165deg, #3a2c22, #241c16); border-color: rgba(212, 176, 122, 0.28); }
   a.tile.live.theme-which-first { background: linear-gradient(165deg, #2c3a5c, #1c2438); border-color: rgba(168, 184, 216, 0.28); }
   a.tile.live.theme-word-chain { background: linear-gradient(165deg, #1d4a56, #123038); border-color: rgba(126, 200, 212, 0.28); }
+  /* Tiles carry a Play pill, so they grow with their content instead of staying near-square. */
+  .banner, a.tile.live { cursor: pointer; }
+  .tile.live { aspect-ratio: auto; }
+  .banner.picked, a.tile.live.picked { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .tile-play { align-self: stretch; margin-top: 8px; padding: 7px; border-radius: 99px; background: var(--accent); color: #1b1710; font-weight: 700; font-size: 0.85rem; text-align: center; }
   a.tile.live.done { filter: saturate(0.4); border-color: rgba(125, 190, 150, 0.4); }
   a.tile.live:hover, a.tile.live:focus-visible { border-color: var(--accent); color: #fff; outline: none; }
   a.tile.live:active { transform: scale(0.98); }
@@ -221,6 +226,7 @@
     a.tile.live span { font-size: 10px; }
   }
 
+  a.tile.live .tile-play { display: block; -webkit-line-clamp: none; background: var(--accent); color: #1b1710; font-size: 0.85rem; padding: 7px; max-width: none; flex: none; }
   @media (min-width: 640px) {
     .wrap { padding: 12px 24px 40px; }
     .banner { padding: 32px 28px 24px; min-height: 320px; }
@@ -370,6 +376,8 @@
     ];
     var remote = null; // scores from the signed-in account; null until loaded, when signed out, or when the account has no list
     var acct = window.EntendreAccount;
+    var pickedId = null; // game card the player tapped; its scores fill "Your week"
+    var featuredId = null;
 
     function nyDateString(d) {
       return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
@@ -426,6 +434,7 @@
       var today = nyDateString(new Date());
       var ordered = orderedGames(today);
       var featured = ordered[0] || GAMES[0];
+      featuredId = featured.id;
       var rest = ordered.slice(1);
       var box = document.getElementById('today-box');
       var status = document.getElementById('today-status');
@@ -438,6 +447,7 @@
       logo.src = featured.logo;
       logo.alt = '';
       document.getElementById('today-title').textContent = featured.name;
+      box.classList.toggle('picked', shownId() === featured.id);
       document.getElementById('today-desc').textContent = featured.blurb;
       var play = document.getElementById('today-play');
       play.href = featured.href;
@@ -450,6 +460,13 @@
         var a = document.createElement('a');
         a.className = 'tile live ' + g.theme + (done ? ' done' : '');
         a.href = g.href;
+        if (shownId() === g.id) a.className += ' picked';
+        a.onclick = function (e) {
+          // Only the Play pill opens the game; the rest of the card shows its week.
+          if (e.target.className === 'tile-play' || e.metaKey || e.ctrlKey) return;
+          e.preventDefault();
+          pick(g.id);
+        };
         var mark = document.createElement('img');
         mark.className = 'tile-logo';
         mark.src = g.logo;
@@ -469,6 +486,10 @@
           doneLabel.textContent = 'Done';
           a.appendChild(doneLabel);
         }
+        var go = document.createElement('span');
+        go.className = 'tile-play';
+        go.textContent = done ? 'Play again' : 'Play';
+        a.appendChild(go);
         grid.appendChild(a);
       });
       for (var i = 0; i < COMING_SOON_SLOTS; i++) {
@@ -481,12 +502,32 @@
       document.getElementById('more-title').textContent = rest.length ? 'More games' : 'Coming soon';
     }
 
+    // The tapped card, else the last unfinished-order game finished today, else the featured one.
+    function shownId() {
+      if (pickedId) return pickedId;
+      var today = nyDateString(new Date());
+      var done = GAMES.filter(function (g) { return gameFinishedToday(g, today); });
+      return done.length ? done[done.length - 1].id : featuredId;
+    }
+
+    function shownGame() {
+      var id = shownId();
+      return GAMES.filter(function (g) { return g.id === id; })[0] || GAMES[0];
+    }
+
+    function pick(id) {
+      pickedId = id;
+      renderGameBoxes();
+      renderWeek();
+    }
+
     function renderWeek() {
       var today = nyDateString(new Date());
       var played = playedDates();
       var scores = scoresForView();
       var days = document.getElementById('days');
       days.innerHTML = '';
+      document.getElementById('streak-title').textContent = 'Your week · ' + shownGame().name;
       for (var i = 6; i >= 0; i--) {
         var ds = shiftDate(today, -i);
         var isPlayed = played.indexOf(ds) >= 0;
@@ -540,8 +581,11 @@
     }
 
     if (window.SiteChrome) window.SiteChrome.init({ onAuthChange: refreshScores });
-    renderWeek();
+    document.getElementById('today-box').onclick = function (e) {
+      if (!e.target.closest('a')) pick(featuredId);
+    };
     renderGameBoxes();
+    renderWeek();
     tick();
     setInterval(tick, 1000);
   })();

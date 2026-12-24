@@ -10,10 +10,13 @@ assert.ok(km > 5500 && km < 5700, 'NYC-London ~5570 km, got ' + km);
 
 assert.strictEqual(scoring.distanceScore(0), scoring.MAX_ROUND);
 assert.strictEqual(scoring.distanceScore(25), scoring.MAX_ROUND);
-assert.strictEqual(scoring.distanceScore(15000), 0);
-assert.strictEqual(scoring.distanceScore(20000), 0);
-var mid = scoring.distanceScore(7512.5);
-assert.ok(mid > 2400 && mid < 2600, 'mid decay, got ' + mid);
+assert.ok(scoring.outOf100(scoring.distanceScore(500)) === 82);
+assert.ok(scoring.outOf100(scoring.distanceScore(1500)) === 55);
+assert.ok(scoring.outOf100(scoring.distanceScore(3000)) === 30);
+assert.ok(scoring.distanceScore(20000) < 5);
+[[100, '🎯'], [99, '🔥'], [95, '🔥'], [94, '👑'], [85, '👑'], [84, '👏'], [70, '👏'], [69, '👍'], [50, '👍'], [49, '😐'], [25, '😐'], [24, '😬'], [0, '😬']]
+  .forEach(function (c) { assert.strictEqual(scoring.emojiFor(c[0]), c[1], 'emoji for ' + c[0]); });
+assert.strictEqual(scoring.outOf100(4999), 99);
 
 var product = {
   locations: [
