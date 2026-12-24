@@ -347,7 +347,7 @@
     var box = $('result');
     var done = state.day_over;
     $('result-title').textContent = done ? 'Today’s OrderUp' : state.won ? 'Perfect stack!' : 'Topic over';
-    $('resultCount').textContent = done ? state.day_score + ' points' : state.placed + ' / ' + state.total;
+    $('resultCount').textContent = done ? state.day_score + (state.day_score === 1 ? ' point' : ' points') : state.placed + ' / ' + state.total;
     $('resultScore').textContent = done ? '' : '+' + state.score + ' points · ' + state.day_score + ' so far';
     var list = $('resultTopics');
     list.textContent = '';
@@ -369,7 +369,7 @@
     var lines = state.rounds.map(function (r) {
       return new Array(r.placed + 1).join('🟩') + (r.won ? '' : '🟥') + ' ' + r.placed + '/' + state.total;
     });
-    return ['OrderUp · ' + day + ' · ' + state.day_score + ' points'].concat(lines, root.location.origin + '/orderup/').join('\n');
+    return ['OrderUp · ' + day + ' · ' + state.day_score + (state.day_score === 1 ? ' point' : ' points')].concat(lines, root.location.origin + '/orderup/').join('\n');
   }
 
   function copyText(text) {
