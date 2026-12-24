@@ -168,6 +168,24 @@
     ],
     "headers": [
       {
+        "source": "**/*.@(html|js|css|json)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "regex": "^(/|/(about|contact|privacy|leaderboard|staircase|word-chain|madehere|entendre|gallery|which-first|archive|admin)/?)$",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
         "source": "/api/words",
         "headers": [
           {
