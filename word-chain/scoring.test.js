@@ -73,6 +73,8 @@ test('score = wordCount * avg(2dp) * longest', () => {
 test('empty chain scores zero', () => {
   const s = scoring.scoreFromChain([]);
   assert.deepEqual(s, {
+    base: 0,
+    bonus: 0,
     wordCount: 0,
     averageWordLength: 0,
     longestWordLength: 0,
