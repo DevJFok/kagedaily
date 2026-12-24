@@ -388,3 +388,14 @@ body { background: radial-gradient(circle at 50% 20%, #7a1c33, #3f0b18 75%), #3f
 .chain { -webkit-mask-image: linear-gradient(#0000, #000 18px); mask-image: linear-gradient(#0000, #000 18px); }
 .trail { padding-top: 14px; }
 .wc-title, .chain-word, .trail .need-letter { font-family: Fredoka, "IBM Plex Sans", system-ui, sans-serif; }
+/* Keep menu, finish, title, timer and a long score on one line while the game keyboard is up. */
+@media (max-width: 420px) {
+  body.kd-live .top { gap: 5px; }
+  body.kd-live .top .hud { gap: 5px; }
+  body.kd-live .kd-menu, body.kd-live .kd-finish { flex: 0 0 auto; padding-left: 8px; padding-right: 8px; }
+  body.kd-live .wc-title { font-size: 0.9rem; }
+  body.kd-live .score { min-width: 0; padding-left: 7px; padding-right: 7px; font-size: 0.95rem; }
+}
+@media (max-width: 345px) {
+  body.kd-live .wc-title { display: none; }
+}
