@@ -387,3 +387,4 @@ body { background: radial-gradient(circle at 50% 20%, #7a1c33, #3f0b18 75%), #3f
 @media (prefers-reduced-motion: reduce) { .chain-word.fresh, .need-letter.jump { animation: none; } }
 .chain { -webkit-mask-image: linear-gradient(#0000, #000 18px); mask-image: linear-gradient(#0000, #000 18px); }
 .trail { padding-top: 14px; }
+.wc-title, .chain-word, .trail .need-letter { font-family: Fredoka, "IBM Plex Sans", system-ui, sans-serif; }

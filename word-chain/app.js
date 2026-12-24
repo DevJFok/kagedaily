@@ -192,11 +192,15 @@
     nodes.push(need);
     host.appendChild(trail);
     drawPath(trail, nodes);
+    // A resumed chain is built while the board is still hidden, so draw again once it has a size.
+    if (root.ResizeObserver) new root.ResizeObserver(function () { drawPath(trail, nodes); }).observe(trail);
     host.scrollTop = host.scrollHeight;
   }
 
   function drawPath(trail, nodes) {
     if (nodes.length < 2 || !trail.offsetWidth) return;
+    var old = trail.querySelector('.trail-path');
+    if (old) trail.removeChild(old);
     var base = trail.getBoundingClientRect();
     var d = '';
     for (var i = 1; i < nodes.length; i++) {
