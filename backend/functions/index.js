@@ -12,9 +12,9 @@ const {
   BOARD_GAMES, formatBoard, normalizeLimit, normalizeView, publicHandle,
 } = require('./lib/leaderboardService');
 const {
-  seedProducts, validateProduct, publicProduct, dailyIds,
+  seedProducts, validateProduct, dailyIds, liveProducts,
 } = require('./lib/madeHereCatalog');
-const { orderUpEnabled, scoreFor, view } = require('./lib/orderupService');
+const { orderUpEnabled, view, dayOver, totalScore, readyTopics, checkTopic, PER_DAY } = require('./lib/orderupService');
 const { createOrderUpStore } = require('./lib/orderupStore');
 
 if (!admin.apps.length) admin.initializeApp();
@@ -279,8 +279,7 @@ async function loadMadeHereCatalog() {
     await batch.commit();
   }
   const fresh = missing.length ? await col.get() : snap;
-  return fresh.docs.map((d) => publicProduct({ id: d.id, ...d.data() })).filter(Boolean)
-    .sort((a, b) => (a.id < b.id ? -1 : 1));
+  return liveProducts(fresh.docs.map((d) => ({ id: d.id, ...d.data() })));
 }
 
 exports.madeHereProducts = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(3) }, async (req, res) => {
@@ -1073,7 +1072,7 @@ exports.adminWord = onRequest({ region: 'us-central1', cors: false, maxInstances
   }
 });
 
-// OrderUp (staging only). GET /api/orderup returns today's run; POST judges one placement { step, index }.
+// OrderUp (staging only). GET /api/orderup returns today's run; POST judges one placement { round, step, index }.
 // The player is identified by their ID token (Google or anonymous): one run per player per day.
 if (orderUpEnabled(process.env)) {
   exports.orderup = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(10) }, async (req, res) => {
@@ -1096,19 +1095,21 @@ if (orderUpEnabled(process.env)) {
       let correct = null;
       let status = 200;
       let handle = '';
+      let round;
       if (req.method === 'POST') {
         const body = bodyOf(req);
         if (body.date !== today) return res.status(409).json({ ok: false, error: 'new day' });
         handle = publicHandle(body.display_name);
-        ({ run, correct, status } = await store.place(day, uid, Number(body.step), Number(body.index)));
+        round = Number(body.round);
+        ({ run, correct, status } = await store.place(day, uid, round, Number(body.step), Number(body.index)));
         if (status === 400) return res.status(400).json({ ok: false, error: 'bad placement' });
       } else {
         run = await store.run(today, uid);
       }
-      if (run.over && !run.recorded) {
+      if (dayOver(run) && !run.recorded) {
         try {
           const saved = await submitScore(createFirestoreStore(), {
-            game_id: 'orderup', date: today, category_a: 'orderup', category_b: 'daily', score: scoreFor(run.placed),
+            game_id: 'orderup', date: today, category_a: 'orderup', category_b: 'daily', score: totalScore(run),
             mode: 'daily', uid, request_id: `orderup-${today}-${uid}`.slice(0, 64), display_name: handle,
           }, new Date(), { server: true });
           if (saved.status === 200) await store.markRecorded(today, uid);
@@ -1116,9 +1117,54 @@ if (orderUpEnabled(process.env)) {
           console.error('orderup score save failed', err && err.message);
         }
       }
-      return res.status(status).json({ ...view(day, run), correct });
+      // After a placement, show the topic just played, even if it has ended.
+      return res.status(status).json({ ...view(day, run, status === 200 ? round : undefined), correct });
     } catch (err) {
       console.error('orderup failed', err && err.message);
+      return res.status(500).json({ ok: false, error: 'server error' });
+    }
+  });
+
+  // Admin: list and edit topics, and pick each day's three.
+  exports.adminOrderUp = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(2) }, async (req, res) => {
+    if (req.method !== 'GET' && req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+    const uid = await adminUid(req);
+    if (!uid) return res.status(403).json({ ok: false, error: 'admin only' });
+    res.set('Cache-Control', 'no-store');
+    try {
+      const store = createOrderUpStore(admin.firestore());
+      const today = gameDate(new Date());
+      if (req.method === 'GET') {
+        const dates = Array.from({ length: 14 }, (_, i) => new Date(Date.parse(today + 'T12:00:00Z') + i * 86400000).toISOString().slice(0, 10));
+        const topics = (await store.topics()).sort((a, b) => a.seq - b.seq).map(({ updated_at, ...t }) => t);
+        return res.json({ ok: true, today, topics, days: await store.schedule(dates) });
+      }
+      const body = bodyOf(req);
+      if (body.action === 'save_topic') {
+        const checked = checkTopic(body.topic);
+        if (!checked.ok) return res.status(400).json(checked);
+        if (body.create === true && (await store.topics()).some((t) => t.id === checked.topic.id)) {
+          return res.status(400).json({ ok: false, error: 'a topic with that title already exists' });
+        }
+        return res.json({ ok: true, topic: await store.saveTopic(checked.topic) });
+      }
+      if (body.action === 'set_day') {
+        const date = String(body.date || '');
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < today) return res.status(400).json({ ok: false, error: 'pick today or a later date' });
+        let ids = null;
+        if (!body.clear) {
+          ids = Array.isArray(body.topic_ids) ? body.topic_ids.map(String) : [];
+          const ready = new Set(readyTopics(await store.topics()).map((t) => t.id));
+          if (ids.length !== PER_DAY || new Set(ids).size !== PER_DAY || !ids.every((id) => ready.has(id))) {
+            return res.status(400).json({ ok: false, error: 'choose three different approved topics' });
+          }
+        }
+        if (!(await store.setDay(date, ids))) return res.status(409).json({ ok: false, error: 'someone has already opened that day, so it can’t change' });
+        return res.json({ ok: true });
+      }
+      return res.status(400).json({ ok: false, error: 'unknown action' });
+    } catch (err) {
+      console.error('adminOrderUp failed', err && err.message);
       return res.status(500).json({ ok: false, error: 'server error' });
     }
   });

@@ -26,6 +26,9 @@
   .madehere-picks { display: grid; grid-template-columns: repeat(5, minmax(110px, 1fr)); gap: 6px; }
   details { margin-top: 12px; }
   .picker { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 8px; }
+  .picker[hidden], .picker button[hidden] { display: none; }
+  #orderUpAdmin td select { width: 100%; max-width: 420px; display: block; margin-bottom: 4px; }
+  #orderUpAdmin td:nth-child(2) { width: 100%; }
   .picker button {
     min-width: 160px; padding: 16px 20px; font-size: 16px; font-weight: 600;
     background: #fff; border: 1px solid #bbb; border-radius: 6px; cursor: pointer;
@@ -116,13 +119,17 @@
   <h1>Choose a tool</h1>
   <p class="note">Each game has a daily schedule (categories, theme packs, letter, or MadeHere products). Entendre, Staircase, and Word Chain also have pending word reviews. Word DB tools browse the shared word database.</p>
   <div class="picker">
-    <button id="pickEntendre" type="button">Entendre</button>
     <button id="pickStaircase" type="button">Staircase</button>
-    <button id="pickGallery" type="button">Gallery</button>
-    <button id="pickWhichFirst" type="button">Which First</button>
     <button id="pickWordChain" type="button">Word Chain</button>
     <button id="pickMadeHere" type="button">MadeHere</button>
+    <button id="pickOrderUp" type="button" hidden>OrderUp</button>
     <button id="pickWords" type="button">Word DB</button>
+    <button id="pickArchive" type="button" aria-expanded="false" aria-controls="archivePicker">Archive</button>
+  </div>
+  <div class="picker" id="archivePicker" hidden>
+    <button id="pickEntendre" type="button">Entendre</button>
+    <button id="pickGallery" type="button">Gallery</button>
+    <button id="pickWhichFirst" type="button">Which First</button>
   </div>
 
   <section id="bannedSection">
@@ -389,6 +396,9 @@
     <label>Emoji <input id="madeHereEmoji" autocomplete="off"></label>
     <label>Practice only <input id="madeHerePractice" type="checkbox"></label>
     <label style="grid-column: 1 / -1">Fact <input id="madeHereFact" autocomplete="off"></label>
+    <label style="grid-column: 1 / -1">Photo address (Wikimedia Commons) <input id="madeHereImage" autocomplete="off"></label>
+    <label>Photo credit (author · licence) <input id="madeHereImageCredit" autocomplete="off"></label>
+    <label>Photo page (optional) <input id="madeHereImagePage" autocomplete="off"></label>
   </div>
   <table id="madeHereSites">
     <thead><tr><th>Latitude</th><th>Longitude</th><th>City</th><th>Country</th><th>Continent</th></tr></thead>
@@ -420,6 +430,29 @@
   </section>
 </section>
 
+<section id="orderUpAdmin" hidden>
+  <button id="backOrderUp" class="back" type="button">← Games</button>
+  <h1>OrderUp — topics and days</h1>
+  <p class="note">Players get three topics a day. A day can be changed until the first player opens it. Days you don’t set take topics in turn.</p>
+  <div class="msg" id="orderUpMsg"></div>
+  <h2>Next 14 days</h2>
+  <table><thead><tr><th>Date</th><th>Three topics</th><th></th></tr></thead><tbody id="orderUpDays"></tbody></table>
+  <h2 id="orderUpFormTitle">New topic</h2>
+  <div class="add-form">
+    <label>Title <input id="ouTitle" autocomplete="off"></label>
+    <label>Value label <input id="ouLabel" placeholder="Height" autocomplete="off"></label>
+    <label>Data as of <input id="ouAsOf" placeholder="Dec 2026" autocomplete="off"></label>
+    <label>Source link <input id="ouSource" autocomplete="off"></label>
+    <label>Status <select id="ouStatus"><option value="draft">Draft (not played)</option><option value="approved">Approved</option></select></label>
+  </div>
+  <p class="note">21 lines, one item each: name | number | how the number is shown. Example: Burj Khalifa | 828 | 828 m</p>
+  <textarea id="ouItems" rows="22" style="width:100%;box-sizing:border-box;font:14px/1.5 ui-monospace,monospace" spellcheck="false"></textarea>
+  <p><button id="ouSave" type="button">Save topic</button> <button id="ouNew" type="button">New topic</button></p>
+  <div class="msg" id="orderUpSaveMsg"></div>
+  <h2>All topics</h2>
+  <table><thead><tr><th>Title</th><th>Status</th><th></th></tr></thead><tbody id="orderUpTopics"></tbody></table>
+</section>
+
 <script src="../entendre/firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -439,7 +472,7 @@
   var galleryPacks = []; // [{ id, theme, subjects }]
   var whichFirstPacks = []; // [{ id, theme, pairs }]
   var madeHereProducts = []; // daily products [{ id, name }]
-  var ADMIN_VIEWS = ['picker', 'entendre', 'staircase', 'gallery', 'which-first', 'word-chain', 'madehere', 'words'];
+  var ADMIN_VIEWS = ['picker', 'entendre', 'staircase', 'gallery', 'which-first', 'word-chain', 'madehere', 'orderup', 'words'];
 
   function say(text) { $('msg').textContent = text || ''; }
   function sayArchive(id, text) { $(id).textContent = text || ''; }
@@ -474,6 +507,7 @@
     $('whichFirstAdmin').hidden = next !== 'which-first';
     $('wordChainAdmin').hidden = next !== 'word-chain';
     $('madeHereAdmin').hidden = next !== 'madehere';
+    $('orderUpAdmin').hidden = next !== 'orderup';
     $('wordsAdmin').hidden = next !== 'words';
   }
 
@@ -1443,6 +1477,9 @@
     $('madeHereName').value = product.name || '';
     $('madeHereEmoji').value = product.emoji || '';
     $('madeHereFact').value = product.fact || '';
+    $('madeHereImage').value = product.image || '';
+    $('madeHereImageCredit').value = product.image_credit || '';
+    $('madeHereImagePage').value = product.image_page || '';
     $('madeHerePractice').checked = !!product.practiceOnly;
     var rows = $('madeHereSiteRows');
     rows.textContent = '';
@@ -1465,6 +1502,9 @@
       name: $('madeHereName').value,
       emoji: $('madeHereEmoji').value,
       fact: $('madeHereFact').value,
+      image: $('madeHereImage').value,
+      image_credit: $('madeHereImageCredit').value,
+      image_page: $('madeHereImagePage').value,
       practiceOnly: $('madeHerePractice').checked,
       locations: locations,
     };
@@ -1664,6 +1704,7 @@
       else if (view === 'which-first') openWhichFirst();
       else if (view === 'word-chain') openWordChain();
       else if (view === 'madehere') openMadeHere();
+      else if (view === 'orderup') openOrderUp();
       else if (view === 'words') openWords();
       else {
         say('Pick a tool to continue.');
@@ -1677,6 +1718,7 @@
       $('whichFirstAdmin').hidden = true;
       $('wordChainAdmin').hidden = true;
       $('madeHereAdmin').hidden = true;
+      $('orderUpAdmin').hidden = true;
       $('wordsAdmin').hidden = true;
       view = 'picker';
       say('Sign in with the admin account.');
@@ -1691,6 +1733,94 @@
   $('pickWordChain').onclick = openWordChain;
   $('pickMadeHere').onclick = openMadeHere;
   $('pickWords').onclick = openWords;
+  $('pickArchive').onclick = function () {
+    var open = $('archivePicker').hidden;
+    $('archivePicker').hidden = !open;
+    $('pickArchive').setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  $('pickOrderUp').onclick = openOrderUp;
+  $('backOrderUp').onclick = backToPicker;
+  $('ouNew').onclick = function () { fillTopic(null); };
+  $('ouSave').onclick = saveTopic;
+
+  // ----- OrderUp topics and days -----
+  var ouTopics = [];
+  var ouId = '';
+  function openOrderUp() {
+    showView('orderup');
+    say('');
+    fillTopic(null);
+    loadOrderUp();
+  }
+  function button(text, fn) { var b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.onclick = fn; return b; }
+  function topicSelect(value) {
+    var s = document.createElement('select');
+    ouTopics.filter(function (t) { return t.status === 'approved' || t.id === value; }).forEach(function (t) {
+      var o = document.createElement('option'); o.value = t.id; o.textContent = t.title; o.selected = t.id === value; s.appendChild(o);
+    });
+    return s;
+  }
+  function setDay(body) {
+    sayGame('orderUpMsg', 'Saving…');
+    api('/api/admin/orderup', { method: 'POST', body: JSON.stringify(body) })
+      .then(function () { return loadOrderUp(); })
+      .catch(function (e) { sayGame('orderUpMsg', 'Could not save: ' + e.message); });
+  }
+  function loadOrderUp() {
+    sayGame('orderUpMsg', 'Loading…');
+    return api('/api/admin/orderup').then(function (j) {
+      ouTopics = j.topics;
+      var days = $('orderUpDays'); days.textContent = '';
+      j.days.forEach(function (d) {
+        var tr = document.createElement('tr');
+        tr.appendChild(cell(d.date + (d.locked ? ' (in play)' : d.picked ? ' (set by you)' : ' (automatic)')));
+        var picks = document.createElement('td');
+        var selects = d.topic_ids.map(function (id) { var s = topicSelect(id); s.disabled = d.locked; s.style.display = 'block'; picks.appendChild(s); return s; });
+        tr.appendChild(picks);
+        var act = document.createElement('td');
+        if (!d.locked) {
+          act.appendChild(button('Save', function () { setDay({ action: 'set_day', date: d.date, topic_ids: selects.map(function (s) { return s.value; }) }); }));
+          if (d.picked) act.appendChild(button('Automatic', function () { setDay({ action: 'set_day', date: d.date, clear: true }); }));
+        }
+        tr.appendChild(act);
+        days.appendChild(tr);
+      });
+      var rows = $('orderUpTopics'); rows.textContent = '';
+      ouTopics.forEach(function (t) {
+        var tr = document.createElement('tr');
+        tr.appendChild(cell(t.title));
+        tr.appendChild(cell(t.status));
+        var act = document.createElement('td');
+        act.appendChild(button('Edit', function () { fillTopic(t); $('orderUpFormTitle').scrollIntoView(); }));
+        tr.appendChild(act);
+        rows.appendChild(tr);
+      });
+      sayGame('orderUpMsg', ouTopics.length + ' topics.');
+    }).catch(function (e) { sayGame('orderUpMsg', 'Could not load: ' + e.message); });
+  }
+  function fillTopic(t) {
+    ouId = t ? t.id : '';
+    $('orderUpFormTitle').textContent = t ? 'Edit: ' + t.title : 'New topic';
+    $('ouTitle').value = t ? t.title : '';
+    $('ouLabel').value = t ? t.value_label : '';
+    $('ouAsOf').value = t ? t.as_of || '' : '';
+    $('ouSource').value = t ? t.source_url || '' : '';
+    $('ouStatus').value = t ? t.status : 'draft';
+    $('ouItems').value = t ? t.items.map(function (i) { return [i.name, i.value, i.display].join(' | '); }).join('\n') : '';
+    sayGame('orderUpSaveMsg', '');
+  }
+  function saveTopic() {
+    var items = $('ouItems').value.split('\n').filter(function (l) { return l.trim(); }).map(function (l) {
+      var p = l.split('|').map(function (x) { return x.trim(); });
+      return { name: p[0], value: p[1], display: p[2] || p[1] };
+    });
+    var topic = { id: ouId, title: $('ouTitle').value, value_label: $('ouLabel').value, as_of: $('ouAsOf').value,
+      source_url: $('ouSource').value, status: $('ouStatus').value, items: items };
+    sayGame('orderUpSaveMsg', 'Saving…');
+    api('/api/admin/orderup', { method: 'POST', body: JSON.stringify({ action: 'save_topic', topic: topic, create: !ouId }) })
+      .then(function (j) { fillTopic(j.topic); sayGame('orderUpSaveMsg', 'Saved ' + j.topic.title + '.'); return loadOrderUp(); })
+      .catch(function (e) { sayGame('orderUpSaveMsg', 'Could not save: ' + e.message); });
+  }
   $('backEntendre').onclick = backToPicker;
   $('backStaircase').onclick = backToPicker;
   $('backGallery').onclick = backToPicker;

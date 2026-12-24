@@ -95,6 +95,16 @@
       state.round = saved.round;
       state.total = saved.total;
       state.results = saved.results;
+      // A round that was already locked in is not played again after a reload.
+      if (state.results.length > state.round) {
+        state.round = state.results.length;
+        if (state.round >= state.products.length) {
+          state.round = state.products.length - 1;
+          show('start', false);
+          finish();
+          return;
+        }
+      }
     } else if (saved && saved.date === date && saved.done) {
       state.results = saved.results || [];
       state.total = saved.total || 0;
@@ -143,7 +153,7 @@
     globe.lockReveal(pin, product.locations, result.site);
     $('lockBtn').hidden = true;
     $('clearPin').hidden = true;
-    $('nextBtn').hidden = false;
+    $('nextBtn').hidden = true;
     $('scoreLabel').textContent = String(state.total);
     $('revealKicker').textContent = product.name;
     $('revealTitle').textContent = result.site
@@ -152,6 +162,7 @@
     $('revealDistance').textContent = scoring.formatKm(result.km) + ' km from nearest valid site';
     $('revealScore').textContent = '+' + result.score;
     $('revealFact').textContent = product.fact;
+    showPhoto(product);
     var list = $('revealSites');
     list.innerHTML = '';
     product.locations.forEach(function (loc) {
@@ -162,6 +173,37 @@
     show('reveal', true);
     if (result.site && globe.revealFocus) globe.revealFocus(result.site);
     persist();
+  }
+
+  function showPhoto(product) {
+    var figure = $('revealFigure');
+    var emoji = $('revealEmoji');
+    var img = $('revealPhoto');
+    function fallback() {
+      figure.hidden = true;
+      emoji.textContent = product.emoji || '';
+      emoji.hidden = !product.emoji;
+    }
+    img.onerror = fallback;
+    if (!product.image) {
+      img.removeAttribute('src');
+      fallback();
+      return;
+    }
+    emoji.hidden = true;
+    figure.hidden = false;
+    img.alt = product.name;
+    img.src = product.image;
+    var credit = $('revealCredit');
+    credit.textContent = 'Photo: ' + product.image_credit;
+    if (product.image_page) credit.href = product.image_page;
+    else credit.removeAttribute('href');
+  }
+
+  // Closing the card shows the map with the answer pins and the Next button.
+  function closeReveal() {
+    show('reveal', false);
+    if (state && !state.done && state.results.length > state.round) $('nextBtn').hidden = false;
   }
 
   function nextRound() {
@@ -271,8 +313,9 @@
     });
     $('shareBtn').addEventListener('click', share);
     $('practiceAgain').addEventListener('click', function () { whenReady(function () { startMode('practice'); }); });
+    $('revealClose').addEventListener('click', closeReveal);
     $('reveal').addEventListener('click', function (e) {
-      if (e.target === $('reveal')) show('reveal', false);
+      if (e.target === $('reveal')) closeReveal();
     });
   }
 

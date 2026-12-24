@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {
-  seedProducts, validateProduct, dailyIds,
+  seedProducts, validateProduct, liveProducts, dailyIds,
 } = require('../lib/madeHereCatalog');
 
 const liveSeed = JSON.parse(fs.readFileSync(path.join(__dirname, '../../../madehere/products.json'), 'utf8'));
@@ -47,6 +47,22 @@ test('product authoring requires id, name, fact, and real site coordinates', () 
 
 test('daily schedule ids come from non-practice catalog products', () => {
   const ids = dailyIds(seedProducts());
-  assert.ok(ids.has('iphone'));
+  assert.ok(ids.has('iphone-17'));
   assert.equal(ids.has('brompton'), false);
+});
+
+test('retired broad products are not served and old records get the seed photo', () => {
+  const seedPhone = seedProducts().find((p) => p.id === 'iphone-17');
+  const oldLego = { ...seedProducts().find((p) => p.id === 'lego') };
+  delete oldLego.image;
+  const live = liveProducts([{ ...seedPhone, id: 'iphone' }, seedPhone, oldLego]);
+  assert.deepEqual(live.map((p) => p.id), ['iphone-17', 'lego']);
+  assert.match(live[1].image, /^https:\/\/commons\.wikimedia\.org\//);
+});
+
+test('product photos must come from Wikimedia and carry a credit', () => {
+  const base = seedProducts().find((p) => p.id === 'lego');
+  assert.equal(validateProduct({ ...base, image: 'https://example.com/a.jpg' }).ok, false);
+  assert.equal(validateProduct({ ...base, image_credit: '' }).ok, false);
+  assert.equal(validateProduct(base).value.image, base.image);
 });

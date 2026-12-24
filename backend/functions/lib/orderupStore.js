@@ -1,13 +1,19 @@
 // Firestore side of OrderUp.
 //   kagedaily_orderup_topics/{id}       title, value_label, as_of, source_url, status (draft|approved), seq, items[21]
-//   kagedaily_orderup_schedule/{date}   the day's topic and the order its blocks appear, the same for everyone
+//   kagedaily_orderup_picks/{date}      the admin's three topics for a date (optional)
+//   kagedaily_orderup_schedule/{date}   the day's three topics and block order, fixed once the first player arrives
 //   kagedaily_orderup_runs/{date_uid}   how far one player got (one run per player per day)
 // Finished scores are saved like every other game, under scores/orderup/{uid}/{date}.
-const { topicForDate, buildDay, freshRun, judge } = require('./orderupService');
+const { topicsForDate, buildDay, freshRun, judge } = require('./orderupService');
 
 const TOPICS = 'kagedaily_orderup_topics';
 const SCHEDULE = 'kagedaily_orderup_schedule';
 const RUNS = 'kagedaily_orderup_runs';
+const PICKS = 'kagedaily_orderup_picks';
+
+// Days and runs saved by the old one-topic version are treated as not there.
+const runOf = (snap) => (snap.exists && Array.isArray(snap.data().rounds) ? snap.data() : freshRun());
+const isDay = (snap) => snap.exists && Array.isArray(snap.data().topics);
 
 function createOrderUpStore(db) {
   const runRef = (date, uid) => db.doc(`${RUNS}/${date}_${uid}`);
@@ -31,28 +37,27 @@ function createOrderUpStore(db) {
   async function day(date) {
     const ref = db.doc(`${SCHEDULE}/${date}`);
     const found = await ref.get();
-    if (found.exists) return found.data();
-    const topic = topicForDate(await topics(), date);
-    if (!topic) return null;
-    const built = buildDay(topic, date);
+    if (isDay(found)) return found.data();
+    const [all, picked] = await Promise.all([topics(), db.doc(`${PICKS}/${date}`).get()]);
+    const chosen = topicsForDate(all, date, picked.exists ? picked.data().topic_ids : null);
+    if (!chosen) return null;
+    const built = buildDay(chosen, date);
     return db.runTransaction(async (tx) => {
       const snap = await tx.get(ref);
-      if (snap.exists) return snap.data();
+      if (isDay(snap)) return snap.data();
       tx.set(ref, built);
       return built;
     });
   }
 
   async function run(date, uid) {
-    const snap = await runRef(date, uid).get();
-    return snap.exists ? snap.data() : freshRun();
+    return runOf(await runRef(date, uid).get());
   }
 
-  async function place(today, uid, step, index) {
+  async function place(today, uid, round, step, index) {
     const ref = runRef(today.date, uid);
     return db.runTransaction(async (tx) => {
-      const snap = await tx.get(ref);
-      const result = judge(today, snap.exists ? snap.data() : freshRun(), step, index);
+      const result = judge(today, runOf(await tx.get(ref)), round, step, index);
       if (result.correct !== null) tx.set(ref, { ...result.run, date: today.date, uid, updated_at: new Date() });
       return result;
     });
@@ -62,7 +67,36 @@ function createOrderUpStore(db) {
     await runRef(date, uid).set({ recorded: true }, { merge: true });
   }
 
-  return { day, run, place, markRecorded };
+  async function saveTopic(topic) {
+    const all = await topics();
+    const old = all.find((t) => t.id === topic.id);
+    const seq = old ? old.seq : all.reduce((max, t) => Math.max(max, t.seq || 0), 0) + 1;
+    await db.doc(`${TOPICS}/${topic.id}`).set({ ...topic, seq, updated_at: new Date() });
+    return { ...topic, seq };
+  }
+
+  // What the admin page shows for each date: the three picks, and whether the day is already fixed.
+  async function schedule(dates) {
+    const all = await topics();
+    return Promise.all(dates.map(async (date) => {
+      const [fixed, picked] = await Promise.all([db.doc(`${SCHEDULE}/${date}`).get(), db.doc(`${PICKS}/${date}`).get()]);
+      const ids = picked.exists ? picked.data().topic_ids : null;
+      if (isDay(fixed)) return { date, topic_ids: fixed.data().topics.map((t) => t.topic_id), picked: !!ids, locked: true };
+      const chosen = topicsForDate(all, date, ids) || [];
+      return { date, topic_ids: chosen.map((t) => t.id), picked: !!ids, locked: false };
+    }));
+  }
+
+  // ids = null goes back to the automatic pick. A day someone has already opened cannot change.
+  async function setDay(date, ids) {
+    if (isDay(await db.doc(`${SCHEDULE}/${date}`).get())) return false;
+    const ref = db.doc(`${PICKS}/${date}`);
+    if (ids) await ref.set({ date, topic_ids: ids, updated_at: new Date() });
+    else await ref.delete();
+    return true;
+  }
+
+  return { topics, day, run, place, markRecorded, saveTopic, schedule, setDay };
 }
 
 module.exports = { createOrderUpStore };

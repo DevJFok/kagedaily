@@ -271,6 +271,13 @@
         }
       },
       {
+        "source": "/api/admin/orderup",
+        "function": {
+          "functionId": "adminOrderUp",
+          "region": "us-central1"
+        }
+      },
+      {
         "source": "/api/admin/madehere-products",
         "function": {
           "functionId": "adminMadeHereProducts",

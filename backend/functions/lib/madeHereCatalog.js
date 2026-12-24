@@ -26,6 +26,11 @@ function seedProducts() {
   return (seed.products || []).map(normalizeStored).filter(Boolean);
 }
 
+// Ids replaced by a specific model (iphone -> iphone-17). Old Firestore docs stay but are not served.
+const RETIRED_IDS = new Set(seed.retired || []);
+
+const IMAGE_HOSTS = /^https:\/\/(commons\.wikimedia\.org|upload\.wikimedia\.org|thumb\.wikimedia\.org)\//;
+
 function normalizeStored(raw) {
   const checked = validateProduct(raw, { requireId: true });
   return checked.ok ? checked.value : null;
@@ -96,6 +101,18 @@ function validateProduct(body, opts) {
     practiceOnly: src.practiceOnly === true,
   };
   if (emoji) value.emoji = emoji.slice(0, 8);
+  const image = String(src.image || '').trim();
+  if (image) {
+    if (image.length > 600 || !IMAGE_HOSTS.test(image)) {
+      return { ok: false, error: 'photo must be a Wikimedia Commons address' };
+    }
+    const credit = String(src.image_credit || '').trim();
+    if (!credit) return { ok: false, error: 'add the photo credit (author and licence)' };
+    value.image = image;
+    value.image_credit = credit.slice(0, 160);
+    const page = String(src.image_page || '').trim();
+    if (page && page.length <= 600 && IMAGE_HOSTS.test(page)) value.image_page = page;
+  }
   if (opts.requireId && !value.id) return { ok: false, error: 'id is required' };
   return { ok: true, value };
 }
@@ -110,7 +127,24 @@ function publicProduct(doc) {
   };
   if (doc.emoji) out.emoji = doc.emoji;
   if (doc.practiceOnly) out.practiceOnly = true;
+  if (doc.image) {
+    out.image = doc.image;
+    out.image_credit = doc.image_credit || '';
+    if (doc.image_page) out.image_page = doc.image_page;
+  }
   return out;
+}
+
+// Catalog as served: retired ids are dropped, and records saved before photos
+// existed pick up the seed photo.
+function liveProducts(docs) {
+  const seedById = new Map(seedProducts().map((p) => [p.id, p]));
+  return (docs || []).filter((d) => d && !RETIRED_IDS.has(d.id)).map((d) => {
+    const s = seedById.get(d.id);
+    const photo = !d.image && s && s.image
+      ? { image: s.image, image_credit: s.image_credit, image_page: s.image_page } : {};
+    return publicProduct({ ...d, ...photo });
+  }).filter(Boolean).sort((a, b) => (a.id < b.id ? -1 : 1));
 }
 
 function dailyIds(products) {
@@ -130,5 +164,7 @@ module.exports = {
   seedProducts,
   validateProduct,
   publicProduct,
+  liveProducts,
+  RETIRED_IDS,
   dailyIds,
 };
