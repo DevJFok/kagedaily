@@ -75,8 +75,81 @@
     write('orderup_scores', scores);
   }
 
+  var motion = !(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function play(node, frames, opts) { if (motion && node && node.animate) node.animate(frames, opts); }
+
+  // Each block keeps its own candy colour wherever it sits in the stack.
+  function colour(name) {
+    for (var i = 0, h = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+    return 'c' + (h % 7);
+  }
+  function number(display) { return parseFloat(String(display).replace(/[^0-9.]/g, '')); }
+
+  // Bar length shows the gaps: the smallest value on screen is short, the largest fills the block.
+  function setBars() {
+    var nodes = [].slice.call($('stack').querySelectorAll('[data-value]'));
+    var values = nodes.map(function (n) { return +n.getAttribute('data-value'); });
+    var min = Math.min.apply(null, values), max = Math.max.apply(null, values);
+    nodes.forEach(function (n, i) {
+      n.style.setProperty('--pct', (max > min ? 22 + 78 * (values[i] - min) / (max - min) : 70).toFixed(1) + '%');
+    });
+  }
+
+  function confetti(x, y, count) {
+    if (!motion || !document.body.animate) return;
+    var colours = ['#ffd23f', '#ff5d73', '#2ec5ff', '#4cd964', '#c86bff'];
+    var host = $('result').open ? $('result') : document.body;
+    for (var i = 0; i < count; i++) {
+      var bit = el('i', 'confetti');
+      bit.style.left = x + 'px';
+      bit.style.top = y + 'px';
+      bit.style.background = colours[i % colours.length];
+      host.appendChild(bit);
+      var dx = (Math.random() - 0.5) * 300, up = -60 - Math.random() * 140, spin = Math.random() * 720 - 360;
+      bit.animate([
+        { transform: 'translate(0,0) rotate(0)', opacity: 1 },
+        { transform: 'translate(' + dx * 0.6 + 'px,' + up + 'px) rotate(' + spin / 2 + 'deg)', opacity: 1, offset: 0.4 },
+        { transform: 'translate(' + dx + 'px,' + (up + 260) + 'px) rotate(' + spin + 'deg)', opacity: 0 }
+      ], { duration: 900 + Math.random() * 400, easing: 'cubic-bezier(.2,.6,.6,1)', fill: 'forwards' });
+      setTimeout(bit.remove.bind(bit), 1400);
+    }
+  }
+
+  // The new block lands with a squash, flashes green, bursts confetti and shows what it was worth.
+  function celebrate(name, gained) {
+    var node = [].filter.call($('stack').children, function (n) { return n.getAttribute('data-name') === name; })[0];
+    if (!node) return;
+    node.classList.add('fresh');
+    play(node, [
+      { transform: 'scale(1.08, 0.7)' }, { transform: 'scale(0.96, 1.12)' },
+      { transform: 'scale(1.03, 0.95)' }, { transform: 'scale(1)' }
+    ], { duration: 520, easing: 'ease-out' });
+    var box = node.getBoundingClientRect();
+    confetti(box.left + box.width / 2, box.top + box.height / 2, 28);
+    var pop = el('span', 'pop', '+' + gained + '!');
+    node.appendChild(pop);
+    setTimeout(function () { pop.remove(); node.classList.remove('fresh'); }, 1100);
+    play($('fire'), [{ transform: 'scale(1)' }, { transform: 'scale(1.18) rotate(-4deg)' }, { transform: 'scale(1)' }], { duration: 420 });
+  }
+
+  // Runs a change to the stack, then slides every block that moved from its old spot to its new one.
+  function slide(change) {
+    var nodes = [].slice.call($('stack').children);
+    var before = nodes.map(function (n) { return n.offsetTop; });
+    change();
+    nodes.forEach(function (n, i) {
+      var d = before[i] - n.offsetTop;
+      if (d && n.id !== 'active') play(n, [{ transform: 'translateY(' + d + 'px)' }, { transform: 'none' }], { duration: 190, easing: 'cubic-bezier(.3,1.5,.6,1)' });
+    });
+  }
+
   function blockNode(b, cls) {
     var li = el('li', 'block ' + cls);
+    li.setAttribute('data-name', b.name);
+    if (b.display) {
+      li.setAttribute('data-value', number(b.display));
+      li.appendChild(el('i', 'bar'));
+    }
     li.appendChild(el('span', 'name', b.name));
     if (b.display) li.appendChild(el('span', 'value', b.display));
     return li;
@@ -113,7 +186,12 @@
 
   function render(missedAt) {
     $('title').textContent = state.title;
-    $('meta').textContent = state.placed + ' / ' + state.total + ' placed · ' + state.score + ' points · data: ' + state.as_of;
+    $('stats').hidden = false;
+    $('placedCount').textContent = state.placed + '/' + state.total;
+    $('points').textContent = state.score;
+    $('combo').textContent = '🔥 ' + state.placed;
+    $('nextWorth').textContent = state.over ? 'combo' : 'next +' + (state.placed + 1);
+    $('meta').textContent = 'data: ' + state.as_of;
     var label = String(state.value_label || 'value').toLowerCase();
     $('topLabel').textContent = '▲ Highest ' + label;
     $('bottomLabel').textContent = '▼ Lowest ' + label;
@@ -121,7 +199,7 @@
     list.innerHTML = '';
     state.stack.forEach(function (b) {
       // The free starting block stays beige: the player did not place it.
-      list.appendChild(blockNode(b, b.given ? '' : 'placed'));
+      list.appendChild(blockNode(b, b.given ? 'given' : colour(b.name)));
     });
     if (state.missed) {
       var wrong = blockNode(state.missed, 'wrong');
@@ -133,6 +211,7 @@
     $('placeBtn').hidden = state.over;
     $('placeBtn').disabled = false;
     $('resultsBtn').hidden = !state.over;
+    setBars();
     arrowState();
   }
 
@@ -150,8 +229,10 @@
     var a = $('active');
     if (!a || busy) return;
     var list = $('stack');
-    if (dir < 0 && a.previousElementSibling) list.insertBefore(a.previousElementSibling, a.nextElementSibling);
-    if (dir > 0 && a.nextElementSibling) list.insertBefore(a.nextElementSibling, a);
+    slide(function () {
+      if (dir < 0 && a.previousElementSibling) list.insertBefore(a.previousElementSibling, a.nextElementSibling);
+      if (dir > 0 && a.nextElementSibling) list.insertBefore(a.nextElementSibling, a);
+    });
     arrowState();
     a.scrollIntoView({ block: 'nearest' });
   }
@@ -160,6 +241,7 @@
     if (busy || e.button > 0 || (e.target.closest && e.target.closest('button'))) return;
     var a = e.currentTarget, list = $('stack');
     e.preventDefault();
+    if (a.getAnimations) a.getAnimations().forEach(function (x) { x.cancel(); });
     var grab = e.clientY - a.getBoundingClientRect().top;
     var y = e.clientY, frame = 0;
     a.classList.add('dragging');
@@ -169,10 +251,10 @@
       var want = y - grab - list.getBoundingClientRect().top;
       var mid = want + a.offsetHeight / 2;
       var p, n;
-      while ((p = a.previousElementSibling) && mid < p.offsetTop + p.offsetHeight / 2) list.insertBefore(p, a.nextElementSibling);
-      while ((n = a.nextElementSibling) && mid > n.offsetTop + n.offsetHeight / 2) list.insertBefore(n, a);
+      while ((p = a.previousElementSibling) && mid < p.offsetTop + p.offsetHeight / 2) slide(function () { list.insertBefore(p, a.nextElementSibling); });
+      while ((n = a.nextElementSibling) && mid > n.offsetTop + n.offsetHeight / 2) slide(function () { list.insertBefore(n, a); });
       var max = list.offsetHeight - a.offsetHeight;
-      a.style.transform = 'translateY(' + (Math.max(0, Math.min(max, want)) - a.offsetTop) + 'px)';
+      a.style.transform = 'translateY(' + (Math.max(0, Math.min(max, want)) - a.offsetTop) + 'px)' + (motion ? ' rotate(2.5deg) scale(1.03)' : '');
     }
     // Scroll the page when the finger is near the top or bottom edge, so tall stacks can be reached.
     function tick() {
@@ -189,7 +271,9 @@
       root.removeEventListener('pointerup', end);
       root.removeEventListener('pointercancel', end);
       a.classList.remove('dragging');
+      var from = a.style.transform;
       a.style.transform = '';
+      play(a, [{ transform: from }, { transform: 'none' }], { duration: 180, easing: 'cubic-bezier(.3,1.5,.6,1)' });
       arrowState();
     }
     root.addEventListener('pointermove', move);
@@ -212,12 +296,18 @@
         if (data.error === 'new day') { message('A new ranking is up.'); load(); return; }
         throw new Error(data.error);
       }
+      var placedName = state.next && state.next.name;
+      var gained = data.score - state.score;
       state = data;
       remember();
       render(data.correct === false ? index : null);
+      if (data.correct) celebrate(placedName, gained);
       if (data.correct === false) {
         message('Not quite. ' + data.missed.name + ': ' + data.missed.display);
-        document.querySelector('.block.wrong').scrollIntoView({ block: 'center' });
+        var wrong = document.querySelector('.block.wrong');
+        wrong.scrollIntoView({ block: 'center' });
+        play(wrong, [0, -14, 12, -10, 8, -5, 0].map(function (x) { return { transform: 'translateX(' + x + 'px)' }; }), { duration: 550 });
+        play($('board'), [{ transform: 'translateY(0)' }, { transform: 'translateY(6px)' }, { transform: 'translateY(0)' }], { duration: 220 });
         setTimeout(showResult, PAUSE_MS);
       } else if (data.over) {
         message(data.correct ? 'All ' + data.total + ' placed!' : '');
@@ -225,6 +315,7 @@
       } else if (data.correct) {
         message('Correct. Next block is at the bottom.');
         $('active').scrollIntoView({ block: 'nearest' });
+        play($('active'), [{ transform: 'translateY(70px) scale(0.8)', opacity: 0 }, { transform: 'translateY(-8px) scale(1.04)', opacity: 1 }, { transform: 'none' }], { duration: 420, delay: 250, fill: 'backwards', easing: 'ease-out' });
       } else {
         message('');
       }
@@ -241,7 +332,11 @@
     $('resultCount').textContent = state.placed + ' / ' + state.total;
     $('resultScore').textContent = state.score + ' points';
     $('resultNote').textContent = state.title + ' · a new ranking arrives at midnight New York time.';
-    if (!box.open) box.showModal();
+    if (!box.open) {
+      box.showModal();
+      play(box, [{ transform: 'scale(0.7)', opacity: 0 }, { transform: 'scale(1.04)', opacity: 1 }, { transform: 'scale(1)' }], { duration: 360, easing: 'ease-out' });
+      if (state.won) [0, 350, 700].forEach(function (t) { setTimeout(function () { confetti(root.innerWidth / 2, root.innerHeight / 3, 45); }, t); });
+    }
     if (root.ScoreCurve) root.ScoreCurve.show({ game: 'orderup', date: state.date, a: 'orderup', b: 'daily', score: state.score });
   }
 

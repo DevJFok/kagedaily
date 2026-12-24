@@ -7,7 +7,7 @@
 <meta name="description" content="Put 20 blocks in order, highest to lowest. A new ranking every day.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site-chrome.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -34,6 +34,11 @@
 <main class="wrap">
   <p class="kicker">OrderUp · highest to lowest</p>
   <h1 id="title">Loading today’s ranking…</h1>
+  <div class="stats" id="stats" hidden>
+    <div class="stat"><b id="placedCount">0/20</b><small>placed</small></div>
+    <div class="stat"><b id="points">0</b><small>points</small></div>
+    <div class="stat fire" id="fire"><b id="combo">🔥 0</b><small id="nextWorth">next +1</small></div>
+  </div>
   <p class="meta" id="meta"></p>
   <p class="status" id="status" role="status"></p>
   <button type="button" class="btn" id="retry" hidden>Try again</button>
