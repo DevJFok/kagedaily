@@ -77,3 +77,12 @@ test('expandCategories adds ancestors from the tree', () => {
   const anc = buildAncestors([['food', 'fruit', '']]);
   assert.deepEqual(expandCategories(['fruit'], anc), ['food', 'fruit']);
 });
+
+test('a Word Chain approval adds the word although word-chain:x is not a category', () => {
+  const { processReviewRows: run } = require('../lib/approval');
+  const out = run([['mother', '', 'approve', 'word-chain:m', '', '']], { tree: [['food', '', '']], words: {}, banned: {} });
+  assert.equal(out.keep.length, 0);
+  assert.deepEqual(out.add, [{ word: 'mother', categories: [], type: 'dictionary' }]);
+  const kept = run([['rose', '', 'approve', 'word-chain:r, fodo', '', '']], { tree: [['food', '', '']], words: {}, banned: {} });
+  assert.equal(kept.keep.length, 1);
+});

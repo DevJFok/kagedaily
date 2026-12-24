@@ -157,48 +157,65 @@
     });
   }
 
-  // Each link has its own colour: the last letter of a word and the first letter of the next one match.
-  var LINKS = ['#4da3ff', '#ff9f43', '#3ed66b', '#c58bff', '#ff7ab6', '#35d0c5'];
+  // Links alternate blue and orange. The last letter of a word and the first letter of the next one share a colour.
+  var LINKS = ['#4da3ff', '#ff9f43'];
   function linkColour(i) { return LINKS[i % LINKS.length]; }
 
+  // The chain is a trail: words zigzag down the board on a dotted path that ends at the next letter.
+  var needEl = null;
   function renderChain(fresh) {
     var host = $('chain');
+    needEl = needEl || $('needLetter');
+    var need = needEl;
     host.textContent = '';
-    var need = $('needLetter');
     need.style.background = state.chain.length ? linkColour(state.chain.length - 1) : '';
-    if (!state.chain.length) {
-      var empty = document.createElement('p');
-      empty.className = 'chain-empty';
-      empty.textContent = 'Your chain will grow here.';
-      host.appendChild(empty);
-      return;
-    }
-    var width = (host.clientWidth || 340) - 4;
-    var step = 28;
-    var offset = 0;
-    state.chain.forEach(function (word, i) {
-      var row = document.createElement('div');
-      row.className = 'chain-word' + (fresh && i === state.chain.length - 1 ? ' fresh' : '');
-      row.setAttribute('aria-label', word);
-      // A row sits so its first letter is under the letter it links from.
-      var rowWidth = word.length * step - 3;
-      if (offset + rowWidth > width) offset = 0;
-      row.style.marginLeft = offset + 'px';
-      var size = rowWidth > width ? Math.floor((width - 3 * (word.length - 1)) / word.length) : 25;
+    var trail = document.createElement('div');
+    trail.className = 'trail';
+    var nodes = state.chain.map(function (word, i) {
+      var pill = document.createElement('div');
+      pill.className = 'chain-word ' + (i % 2 ? 'right' : 'left') + (fresh && i === state.chain.length - 1 ? ' fresh' : '');
+      pill.setAttribute('aria-label', word);
       word.split('').forEach(function (ch, j) {
-        var tile = document.createElement('span');
-        tile.className = 'tile';
-        tile.textContent = ch;
-        tile.style.width = size + 'px';
-        tile.style.animationDelay = (j * 0.04) + 's';
+        var letter = document.createElement('span');
+        letter.textContent = ch;
         var colour = j === word.length - 1 ? linkColour(i) : (j === 0 && i > 0 ? linkColour(i - 1) : '');
-        if (colour) tile.style.background = colour;
-        row.appendChild(tile);
+        if (colour) { letter.className = 'link'; letter.style.background = colour; }
+        pill.appendChild(letter);
       });
-      host.appendChild(row);
-      offset += (word.length - 1) * step;
+      trail.appendChild(pill);
+      return pill;
     });
+    var end = document.createElement('div');
+    end.className = 'trail-end ' + (!state.chain.length ? 'first' : (state.chain.length % 2 ? 'right' : 'left'));
+    end.appendChild(need);
+    trail.appendChild(end);
+    nodes.push(need);
+    host.appendChild(trail);
+    drawPath(trail, nodes);
     host.scrollTop = host.scrollHeight;
+  }
+
+  function drawPath(trail, nodes) {
+    if (nodes.length < 2 || !trail.offsetWidth) return;
+    var base = trail.getBoundingClientRect();
+    var d = '';
+    for (var i = 1; i < nodes.length; i++) {
+      var from = nodes[i - 1];
+      var to = nodes[i] === needEl ? needEl.parentNode : nodes[i];
+      var x = from.offsetLeft + ((i - 1) % 2 ? 0 : from.offsetWidth);
+      var y = from.offsetTop + from.offsetHeight / 2;
+      var endX = to.offsetLeft + to.offsetWidth / 2;
+      d += 'M' + x + ' ' + y + 'Q' + endX + ' ' + y + ' ' + endX + ' ' + (to.offsetTop + 4);
+    }
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'trail-path');
+    svg.setAttribute('width', base.width);
+    svg.setAttribute('height', trail.offsetHeight);
+    var path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', d);
+    svg.appendChild(path);
+    trail.insertBefore(svg, trail.firstChild);
   }
 
   function replay(el, cls) {
