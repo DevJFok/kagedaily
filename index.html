@@ -74,6 +74,9 @@
   td { border: 1px solid var(--line); border-radius: 7px; padding: 6px 0; font-variant-numeric: tabular-nums; }
   tr.total td { border-color: rgba(240, 197, 106, 0.5); color: var(--accent); font-weight: 700; }
   tr.total th[scope="row"] { color: var(--accent); }
+  th.today { color: var(--accent); font-weight: 700; background: rgba(240, 197, 106, 0.2); border-radius: 7px; }
+  td.today, tr.total td.today, .day.today { background: rgba(240, 197, 106, 0.2); border-color: var(--accent); }
+  .day.today { color: var(--accent); }
   .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
   .day { text-align: center; font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 7px 0; }
   .day b { display: block; margin-top: 3px; color: var(--cream); font-variant-numeric: tabular-nums; }
@@ -221,7 +224,9 @@
       var table = el('table');
       var head = table.insertRow();
       head.appendChild(el('th'));
-      days.forEach(function (d) { head.appendChild(el('th', '', letter(d))); });
+      // The week ends today, so the last column is always the current day.
+      var now = days.length - 1;
+      days.forEach(function (d, i) { head.appendChild(el('th', i === now ? 'today' : '', letter(d))); });
       var totals = days.map(function () { return null; });
       function row(name, values, cls) {
         var tr = table.insertRow();
@@ -229,7 +234,7 @@
         var th = el('th', '', name);
         th.scope = 'row';
         tr.appendChild(th);
-        values.forEach(function (v) { tr.appendChild(el('td', '', fmt(v))); });
+        values.forEach(function (v, i) { tr.appendChild(el('td', i === now ? 'today' : '', fmt(v))); });
       }
       GAMES.forEach(function (g) {
         var values = days.map(function (d) { return scoreOn(g, d); });
@@ -242,8 +247,8 @@
 
     function dayBoxes(g, days) {
       var wrap = el('div', 'days');
-      days.forEach(function (d) {
-        var cell = el('div', 'day', letter(d));
+      days.forEach(function (d, i) {
+        var cell = el('div', 'day' + (i === days.length - 1 ? ' today' : ''), letter(d));
         cell.appendChild(el('b', '', fmt(scoreOn(g, d))));
         wrap.appendChild(cell);
       });
