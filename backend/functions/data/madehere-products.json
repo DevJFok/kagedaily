@@ -1813,6 +1813,13 @@
           "city": "Kutno",
           "country": "Poland",
           "continent": "Europe"
+        },
+        {
+          "lat": 2.77,
+          "lon": 101.76,
+          "city": "Enstek",
+          "country": "Malaysia",
+          "continent": "Asia"
         }
       ]
     },
@@ -1835,6 +1842,13 @@
           "city": "Reggio Emilia",
           "country": "Italy",
           "continent": "Europe"
+        },
+        {
+          "lat": 44.65,
+          "lon": 10.93,
+          "city": "Modena",
+          "country": "Italy",
+          "continent": "Europe"
         }
       ]
     },
@@ -1842,7 +1856,7 @@
       "id": "haribo-goldbears",
       "name": "Haribo Goldbears",
       "emoji": "🐻",
-      "fact": "Haribo started in Bonn, and its name comes from HAns RIegel BOnn.",
+      "fact": "Haribo comes from HAns RIegel BOnn. Goldbears are made in Germany and also in Wisconsin, among other places.",
       "locations": [
         {
           "lat": 50.71,
@@ -1857,6 +1871,20 @@
           "city": "Solingen",
           "country": "Germany",
           "continent": "Europe"
+        },
+        {
+          "lat": 50.57,
+          "lon": 7.09,
+          "city": "Grafschaft",
+          "country": "Germany",
+          "continent": "Europe"
+        },
+        {
+          "lat": 42.55,
+          "lon": -87.93,
+          "city": "Pleasant Prairie",
+          "country": "United States",
+          "continent": "North America"
         }
       ]
     },
@@ -1885,6 +1913,13 @@
           "lon": 74.58,
           "city": "Baramati",
           "country": "India",
+          "continent": "Asia"
+        },
+        {
+          "lat": -6.2,
+          "lon": 106.85,
+          "city": "Jakarta",
+          "country": "Indonesia",
           "continent": "Asia"
         }
       ]
@@ -1953,12 +1988,19 @@
       "id": "havaianas",
       "name": "Havaianas flip-flops",
       "emoji": "🩴",
-      "fact": "Havaianas are made in Campina Grande, in north-eastern Brazil.",
+      "fact": "Havaianas are made in Brazil, at Campina Grande in the north-east and Montes Claros in Minas Gerais.",
       "locations": [
         {
           "lat": -7.23,
           "lon": -35.88,
           "city": "Campina Grande",
+          "country": "Brazil",
+          "continent": "South America"
+        },
+        {
+          "lat": -16.73,
+          "lon": -43.86,
+          "city": "Montes Claros",
           "country": "Brazil",
           "continent": "South America"
         }
@@ -1990,7 +2032,7 @@
       "id": "waterford-crystal",
       "name": "Waterford crystal",
       "emoji": "🥂",
-      "fact": "The House of Waterford Crystal still melts and cuts glass in the city of Waterford.",
+      "fact": "Much Waterford is now made elsewhere; this round counts the crystal works that still operates in the city of Waterford.",
       "locations": [
         {
           "lat": 52.26,
@@ -2056,13 +2098,6 @@
           "lat": 47.81,
           "lon": 16.25,
           "city": "Wiener Neustadt",
-          "country": "Austria",
-          "continent": "Europe"
-        },
-        {
-          "lat": 48.2,
-          "lon": 16.37,
-          "city": "Vienna",
           "country": "Austria",
           "continent": "Europe"
         }
