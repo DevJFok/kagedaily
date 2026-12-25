@@ -483,7 +483,7 @@
       play(box, [{ transform: 'scale(0.7)', opacity: 0 }, { transform: 'scale(1.04)', opacity: 1 }, { transform: 'scale(1)' }], { duration: 360, easing: 'ease-out' });
       if (state.won) [0, 350, 700].forEach(function (t) { setTimeout(function () { confetti(root.innerWidth / 2, root.innerHeight / 3, 45); }, t); });
     }
-    if (done && root.ScoreCurve) root.ScoreCurve.show({ game: 'orderup', date: state.date, a: 'orderup', b: 'daily', score: state.day_score });
+    if (done && root.ScoreCurve) root.ScoreCurve.show({ game: 'orderup', date: state.date, a: 'orderup', b: 'daily', score: state.day_score, post: false });
   }
 
   function shareText() {

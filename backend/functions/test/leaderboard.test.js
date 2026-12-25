@@ -226,3 +226,13 @@ test('each game is worth 0-100 against the higher of par and the day’s best', 
   assert.equal(gamePoints(0, 0, 100), 0);
   assert.equal(gamePoints(null, 50, 100), 0);
 });
+
+test('the labels the games post scores under pass score validation', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const { isValidCategoryName } = require('../lib/validateScore');
+  const src = fs.readFileSync(path.join(__dirname, '../../../madehere/app.js'), 'utf8');
+  const [, a, b] = src.match(/game: 'madehere', date: state\.date, a: '([^']+)', b: '([^']+)'/);
+  assert.ok(isValidCategoryName(a), a);
+  assert.ok(isValidCategoryName(b), b);
+});

@@ -93,8 +93,8 @@
     var get = root.scoreStats ? root.scoreStats(o.date, o.a, o.b, o.score, 'daily', o.game) : Promise.resolve(null);
     return get.catch(function () { return null; }).then(function (stats) {
       draw(stats, o.score);
-      if (o.post === false) return;
       if (stats) write(key, { date: o.date, score: o.score, stats: stats });
+      if (o.post === false) return;
       post(stats);
     });
   }
