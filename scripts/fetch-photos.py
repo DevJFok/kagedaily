@@ -137,8 +137,11 @@ def main():
     listing = {}
     for pid, query in requests.get('review', {}).items():
         os.makedirs(REVIEW, exist_ok=True)
-        pages = api(generator='search', gsrsearch=query + ' filetype:bitmap', gsrnamespace='6', gsrlimit='12',
-                    prop='imageinfo', iiprop='url|extmetadata|mime', iiurlwidth='500').get('query', {}).get('pages', [])
+        answer = api(generator='search', gsrsearch=query, gsrnamespace='6', gsrlimit='20',
+                     prop='imageinfo', iiprop='url|extmetadata|mime', iiurlwidth='500')
+        pages = answer.get('query', {}).get('pages', [])
+        pages = [x for x in pages if x.get('imageinfo') and x['imageinfo'][0].get('mime') == 'image/jpeg']
+        print('review', pid, len(pages), answer.get('error') or answer.get('warnings') or '')
         listing[pid] = []
         for n, page in enumerate(sorted(pages, key=lambda x: x.get('index', 0))):
             ii = page['imageinfo'][0]
