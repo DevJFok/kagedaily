@@ -16,6 +16,8 @@ const {
 } = require('./lib/madeHereCatalog');
 const { orderUpEnabled, view, dayOver, totalScore, readyTopics, checkTopic, PER_DAY } = require('./lib/orderupService');
 const { createOrderUpStore } = require('./lib/orderupStore');
+const breach = require('./lib/breachService');
+const { createBreachStore } = require('./lib/breachStore');
 const photos = require('./lib/madeHerePhotos');
 const media = require('./lib/media');
 const items = require('./lib/items');
@@ -1256,6 +1258,112 @@ if (orderUpEnabled(process.env)) {
       return res.status(400).json({ ok: false, error: 'unknown action' });
     } catch (err) {
       console.error('adminOrderUp failed', err && err.message);
+      return res.status(500).json({ ok: false, error: 'server error' });
+    }
+  });
+}
+
+// Breach (staging only). GET /api/breach returns today's run; POST locks one round's code { date, round, code }.
+// The player is identified by their ID token (Google or anonymous): one run per player per day.
+if (breach.breachEnabled(process.env)) {
+  const reports = new Map(); // yesterday cannot change, so each instance reads it once
+
+  exports.breach = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(10) }, async (req, res) => {
+    cors(req, res);
+    if (req.method === 'OPTIONS') return res.status(204).end();
+    if (req.method !== 'GET' && req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+    res.set('Cache-Control', 'no-store');
+    if (!(await appCheckAllows(req, 'breach'))) return res.status(401).json({ ok: false, error: 'app check failed' });
+    if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'breach', limit: 120, now: new Date() }))) {
+      return res.status(429).json({ ok: false, error: 'too many requests' });
+    }
+    const uid = await verifiedUid(req);
+    if (!uid) return res.status(401).json({ ok: false, error: 'sign-in token required' });
+    try {
+      const store = createBreachStore(admin.firestore());
+      const today = gameDate(new Date());
+      const day = await store.day(today);
+      if (!day) return res.status(503).json({ ok: false, error: 'no puzzle today' });
+      let run;
+      let replay = null;
+      let status = 200;
+      let handle = '';
+      if (req.method === 'POST') {
+        const body = bodyOf(req);
+        if (body.date !== today) return res.status(409).json({ ok: false, error: 'new day' });
+        handle = publicHandle(body.display_name);
+        ({ run, status, replay = null } = await store.lock(day, uid, Number(body.round), body.code));
+        if (status === 400) return res.status(400).json({ ok: false, error: 'bad code' });
+      } else {
+        run = await store.run(today, uid);
+      }
+      const seen = breach.view(day, run);
+      if (seen.over && !run.recorded) {
+        try {
+          const saved = await submitScore(createFirestoreStore(), {
+            game_id: 'breach', date: today, category_a: 'breach', category_b: 'daily', score: seen.total,
+            mode: 'daily', uid, request_id: `breach-${today}-${uid}`.slice(0, 64), display_name: handle,
+          }, new Date(), { server: true });
+          if (saved.status === 200) await store.markRecorded(today, uid);
+        } catch (err) {
+          console.error('breach score save failed', err && err.message);
+        }
+      }
+      let report = null;
+      if (req.method === 'GET') {
+        const last = breach.shiftDate(today, -1);
+        if (!reports.has(last)) {
+          const built = await store.report(last);
+          if (built) reports.set(last, built);
+        }
+        if (reports.has(last)) {
+          const mine = (await store.run(last, uid)).rounds || [];
+          report = { ...reports.get(last), mine: mine.map((r) => ({ rank: Math.max(1, Math.round(r.rank)), total: r.total })) };
+        }
+      }
+      return res.status(status).json({ ...seen, replay, report });
+    } catch (err) {
+      console.error('breach failed', err && err.message);
+      return res.status(500).json({ ok: false, error: 'server error' });
+    }
+  });
+
+  // Admin: list and edit days, and pick which one runs on each date.
+  exports.adminBreach = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(2) }, async (req, res) => {
+    if (req.method !== 'GET' && req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+    const uid = await adminUid(req);
+    if (!uid) return res.status(403).json({ ok: false, error: 'admin only' });
+    res.set('Cache-Control', 'no-store');
+    try {
+      const store = createBreachStore(admin.firestore());
+      const today = gameDate(new Date());
+      if (req.method === 'GET') {
+        const dates = Array.from({ length: 14 }, (_, i) => breach.shiftDate(today, i));
+        const sets = (await store.sets()).sort((a, b) => a.seq - b.seq).map(({ updated_at, ...s }) => s);
+        return res.json({ ok: true, today, sets, days: await store.schedule(dates) });
+      }
+      const body = bodyOf(req);
+      if (body.action === 'save_set') {
+        const checked = breach.checkSet(body.set);
+        if (!checked.ok) return res.status(400).json(checked);
+        if (body.create === true && (await store.sets()).some((s) => s.id === checked.set.id)) {
+          return res.status(400).json({ ok: false, error: 'a day with that theme already exists' });
+        }
+        return res.json({ ok: true, set: await store.saveSet(checked.set) });
+      }
+      if (body.action === 'set_day') {
+        const date = String(body.date || '');
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < today) return res.status(400).json({ ok: false, error: 'pick today or a later date' });
+        const id = body.clear ? null : String(body.set_id || '');
+        if (id && !breach.readySets(await store.sets()).some((s) => s.id === id)) {
+          return res.status(400).json({ ok: false, error: 'choose an approved day' });
+        }
+        if (!(await store.setDay(date, id))) return res.status(409).json({ ok: false, error: 'someone has already opened that day, so it can’t change' });
+        return res.json({ ok: true });
+      }
+      return res.status(400).json({ ok: false, error: 'unknown action' });
+    } catch (err) {
+      console.error('adminBreach failed', err && err.message);
       return res.status(500).json({ ok: false, error: 'server error' });
     }
   });

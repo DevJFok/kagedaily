@@ -13,7 +13,8 @@ const APP_CHECK_SDK = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-c
 // Anything from staging or the old Firebase project must not reach production.
 const FORBIDDEN = ['swift-implement-516522-s8', '1iazJdPIEY1HSpf_B42T3hM9N1m7B0n2Dw6lwIp4ssPM',
   '1VMeVhQK16GwzaQ_x_raqZWczSsoxmfoB-3gqds3Gtzo', 'staging.kagedaily.com', 'STAGING: not the live site',
-  STAGING_APP_CHECK_KEY, 'entendre-cbf01', 'AIzaSyBZnIrwXTg7mcRBxwngL3YTa9gRjaBXmfc'];
+  STAGING_APP_CHECK_KEY, 'entendre-cbf01', 'AIzaSyBZnIrwXTg7mcRBxwngL3YTa9gRjaBXmfc',
+  '/api/breach', '/api/admin/breach', 'data-how="breach"'];
 
 function readJson(rel) {
   const p = path.join(ROOT, rel);
@@ -94,7 +95,10 @@ function mustReplace(s, from, to, label) {
   if (!s.includes(from)) throw new Error('production build could not ' + label);
   return s.replace(from, to);
 }
-require('fs').writeFileSync(path.join(OUT, 'assets', 'games.js'), require('./build-games').text());
+require('fs').writeFileSync(path.join(OUT, 'assets', 'games.js'), require('./build-games').text((g) => !g.staging_only));
+// Staging-only games are not copied above; this also takes their tile, help text and admin button out of shared pages.
+for (const page of ['index.html', 'admin/index.html']) edit(page, (s) =>
+  s.replace(/[ \t]*(<!--|\/\*) breach:start (-->|\*\/)[\s\S]*?(<!--|\/\*) breach:end (-->|\*\/)\n?/g, ''));
 // App Check for the two newer game pages.
 for (const page of ['orderup/index.html', 'stock/index.html']) edit(page, (s) => {
   const queueTag = '<script src="../entendre/review-queue.js"></script>';

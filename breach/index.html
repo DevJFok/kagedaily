@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Breach · Kage Daily</title>
+<meta name="description" content="Build codes the Breach bot will guess last. A new target every day.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kage Daily">
+<meta property="og:title" content="Breach · Kage Daily">
+<meta property="og:description" content="Build codes the Breach bot will guess last. A new target every day.">
+<meta property="og:url" content="https://kagedaily.com/breach/">
+<meta property="og:image" content="https://kagedaily.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kage Daily">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Breach · Kage Daily">
+<meta name="twitter:description" content="Build codes the Breach bot will guess last. A new target every day.">
+<meta name="twitter:image" content="https://kagedaily.com/assets/og-image.png">
+<link rel="stylesheet" href="../assets/site-chrome.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="has-site-chrome">
+<header class="site-chrome" data-chrome>
+  <div class="site-chrome-left">
+    <button type="button" class="site-menu-btn" id="site-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-menu" id="site-menu" hidden aria-label="Site">
+      <a href="../index.html">Home</a>
+      <a href="../leaderboard.html?view=breach">Leaderboard</a>
+      <button type="button" class="site-menu-howto" onclick="document.getElementById('site-menu').hidden=true;document.getElementById('howto').showModal()">How to play</button>
+    </nav>
+  </div>
+  <a class="site-chrome-brand" href="../index.html">Kage Daily</a>
+  <div class="site-chrome-right">
+    <span class="site-auth-status" id="auth-status" hidden></span>
+    <button type="button" class="site-auth-btn" id="auth-btn" hidden>Sign in with Google</button>
+  </div>
+</header>
+<p class="site-auth-error" id="auth-error" role="status" hidden></p>
+
+<main class="wrap">
+  <p class="kicker" id="kicker">Breach</p>
+  <h1 id="title">Loading today’s target…</h1>
+  <p class="status" id="status" role="status"></p>
+  <button type="button" class="btn" id="retry" hidden>Try again</button>
+
+  <section id="play" hidden>
+    <div class="slots" id="slots" aria-label="Your code"></div>
+    <p class="warn">Game codes only. Never use a real password.</p>
+    <div id="trays"></div>
+    <div class="dock"><button type="button" class="btn primary" id="lockBtn" disabled>Lock code</button></div>
+  </section>
+
+  <section id="done" hidden>
+    <p class="total" id="total"></p>
+    <ol class="rows" id="rows"></ol>
+    <button type="button" class="btn primary" id="shareBtn">Share result</button>
+    <p class="status" id="shareMsg" role="status"></p>
+    <a class="btn" id="nextGameBtn" hidden>Next game</a>
+    <p class="warn">Game codes only. Never use a real password.</p>
+  </section>
+
+  <details id="report" hidden>
+    <summary>Yesterday’s breach report</summary>
+    <div id="reportBody"></div>
+  </details>
+</main>
+
+<dialog class="howto-dialog" id="replay" aria-labelledby="replay-title">
+  <p class="kicker" id="replay-title">Breach bot</p>
+  <p class="counter" id="counter">#0</p>
+  <ul class="guesses" id="guesses" aria-hidden="true"></ul>
+  <p class="verdict" id="verdict" role="status"></p>
+  <p class="meta" id="points"></p>
+  <p class="meta" id="tip"></p>
+  <button type="button" class="btn primary" id="replayBtn">Skip</button>
+</dialog>
+
+<dialog class="howto-dialog" id="howto" aria-labelledby="howto-title">
+  <h2 id="howto-title">How to play Breach</h2>
+  <p>The Breach bot cracks codes by trying the most predictable ones first. It is a game script, not a live AI. Think differently from the crowd to survive.</p>
+  <p>Rounds 1 to 3: tap one chip for each slot and lock your code. The later the bot reaches it, the more you score, up to 100.</p>
+  <p>Round 4 is the hack: with a new target, guess the most popular code. The closer to the top, the more you score.</p>
+  <p>What counts as popular comes from the other players and from the obvious choices for the day’s theme. Your score is fixed when you lock. One run a day, new at midnight New York time.</p>
+  <p><b>Game codes only. Never use a real password.</b></p>
+  <form method="dialog"><button>Got it</button></form>
+</dialog>
+
+<script src="../entendre/firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="../entendre/review-queue.js"></script>
+<script src="../entendre/account.js"></script>
+<script src="../assets/games.js"></script>
+<script src="../assets/site-chrome.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

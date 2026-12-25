@@ -129,6 +129,30 @@ Play reads via `GET /api/gallery-images` (not direct client Firestore). Multi-su
 | `kagedaily_orderup_runs/{date_uid}` | one player's progress |
 | `kagedaily_stock_schedule/{date}`, `kagedaily_stock_runs/{date_uid}` | archived stock game |
 
+## Breach (current, staging only)
+
+A game bot "cracks" codes by guessing the most predictable first. No AI model is involved. The functions `breach` and
+`adminBreach` exist only in the staging project; production gets no page, tile, leaderboard tab or route.
+
+| Path | Holds |
+|---|---|
+| `kagedaily_breach_sets/{id}` | theme, 12 words, 6 emoji, seed weights per chip, hack theme and emoji, status (draft/approved), seq |
+| `kagedaily_breach_picks/{date}` | admin's day for a date (`set_id`) |
+| `kagedaily_breach_schedule/{date}` | the day's content, saved on first play and never recomputed |
+| `kagedaily_breach_counts/{date_round}` | `players`, `picks[slot][chip]`, `codes[a_b_c]` for players who locked that round |
+| `kagedaily_breach_runs/{date_uid}` | locked rounds (`code`, `rank`, `total`, `points`); one run per player per day |
+
+- Chip share = (seed weight + player picks) / total for that slot in that round.
+- Code weight = 200 x product of its chip shares + players who locked that exact code.
+- Codes rank by weight, most predictable first; tied codes share the middle rank of their group.
+- Defence points = 100 x (rank - 1) / (codes - 1), rounded. Hack points = 100 minus that. 400 a day.
+- A score uses the counts from before that player's lock and never changes.
+- The browser gets no weights or counts; guesses and ranks are sent only for a round the player has locked.
+  The next day's report shows yesterday's top 5 codes per round.
+- Admin picks without one fall back to the approved days in turn.
+- Known limits: a new anonymous identity gets a new run (as in OrderUp); every lock writes one counts document per
+  round, which suits staging traffic but would need sharding for heavy use.
+
 ## Other daily schedules (current)
 `kagedaily_staircase_archive`, `kagedaily_word_chain_archive`, `kagedaily_gallery_archive`, `kagedaily_which_first_archive`, each `/{date}`.
 

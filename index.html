@@ -113,6 +113,10 @@
   .dayrow b { font-size: 18px; }
   .dayrow .go { padding: 5px 16px; border-radius: 9px; background: #f0c56a; color: #1c160a; font-size: 13px; font-weight: 700; text-decoration: none; }
   .theme-orderup { background: linear-gradient(165deg, #3b2a52, #231931); }
+  /* breach:start */
+  .theme-breach { background: linear-gradient(165deg, #12402f, #0a1f17); }
+  .pair:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* breach:end */
   .pair { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .pair .card { padding: 10px 8px; }
   .pair .card h3 { font-size: 14px; }
@@ -173,6 +177,12 @@
         <h2 class="label">How to play OrderUp</h2>
         <p>Two rankings a day. Drag each new block to its place, highest at the top. A mistake ends that topic only, except on a topic’s first block: it is moved into place for no points. Later blocks are worth more, up to 420 points a day.</p>
       </div>
+      <!-- breach:start -->
+      <div class="how" data-how="breach" hidden>
+        <h2 class="label">How to play Breach</h2>
+        <p>A game bot guesses the most predictable codes first. Build three codes it will reach late, then guess the most popular one. Game codes only: never use a real password.</p>
+      </div>
+      <!-- breach:end -->
       <div class="how" data-how="madehere" hidden>
         <h2 class="label">How to play MadeHere</h2>
         <p>Five products a day. Pin on the globe where each one is made. Each is worth up to 35 points, the right country or continent helps, and a perfect pin earns 5 extra, for 200 in all.</p>

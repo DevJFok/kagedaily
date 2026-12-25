@@ -122,6 +122,26 @@ window.KD_GAMES = [
     "scores_key": "orderup_scores"
   },
   {
+    "short_name": "Breach",
+    "path": "breach/",
+    "logo": "breach/logo.svg",
+    "colour": "#39ffb0",
+    "status": "live",
+    "on_leaderboard": true,
+    "max_score": 400,
+    "stats_bucket": 10,
+    "next_game": null,
+    "item_type": null,
+    "items_per_day": 4,
+    "id": "breach",
+    "name": "Breach",
+    "tagline": "Outthink the crowd",
+    "blurb": "Build codes the Breach bot will guess last. Predictable picks fall first.",
+    "played_key": "breach_played",
+    "scores_key": "breach_scores",
+    "staging_only": true
+  },
+  {
     "short_name": "Call the Close",
     "path": "stock/",
     "logo": null,

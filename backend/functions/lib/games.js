@@ -33,6 +33,13 @@ const REGISTRY = [
     blurb: 'Two rankings a day. Stack the blocks in order, highest to lowest.',
     played_key: 'orderup_played', scores_key: 'orderup_scores', item_type: 'topic', items_per_day: 2,
   }),
+  g({
+    id: 'breach', name: 'Breach', on_leaderboard: true, stats_bucket: 10, colour: '#39ffb0', max_score: 400,
+    logo: 'breach/logo.svg', tagline: 'Outthink the crowd',
+    blurb: 'Build codes the Breach bot will guess last. Predictable picks fall first.',
+    played_key: 'breach_played', scores_key: 'breach_scores', items_per_day: 4,
+    staging_only: true,
+  }),
   g({ id: 'stock', name: 'Call the Close', status: 'archived', stats_bucket: 10 }),
 ];
 

@@ -19,7 +19,7 @@ test('MadeHere joins the leaderboard on both projects', () => {
   assert.deepEqual(gamesFor({}), GAMES.concat(['madehere']));
   assert.deepEqual(
     gamesFor({ GCLOUD_PROJECT: 'swift-implement-516522-s8' }),
-    GAMES.concat(['madehere', 'orderup', 'stock']),
+    GAMES.concat(['madehere', 'orderup', 'breach', 'stock']),
   );
 });
 

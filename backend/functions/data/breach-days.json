@@ -1,0 +1,1376 @@
+{
+ "sets": [
+  {
+   "id": "golf-ceo",
+   "status": "approved",
+   "theme": "The CEO loves golf",
+   "words": [
+    "GREEN",
+    "PUTTS",
+    "BOGEY",
+    "EAGLE",
+    "TIGER",
+    "LINKS",
+    "SWING",
+    "DRIVE",
+    "IRONS",
+    "WEDGE",
+    "CADDY",
+    "ROUGH"
+   ],
+   "word_seeds": [
+    18,
+    8,
+    9,
+    14,
+    16,
+    6,
+    12,
+    8,
+    4,
+    3,
+    7,
+    2
+   ],
+   "emoji": [
+    "⛳",
+    "🏌️",
+    "🏆",
+    "🦅",
+    "🧢",
+    "☀️"
+   ],
+   "emoji_seeds": [
+    30,
+    20,
+    12,
+    8,
+    3,
+    4
+   ],
+   "number_seeds": [
+    5,
+    26,
+    8,
+    10,
+    4,
+    6,
+    3,
+    20,
+    5,
+    4
+   ],
+   "symbol_seeds": [
+    30,
+    8,
+    10,
+    7,
+    6,
+    5
+   ],
+   "hack_theme": "The intern is obsessed with pizza",
+   "hack_emoji": [
+    "🍕",
+    "🧀",
+    "🍅",
+    "🔥",
+    "🍄",
+    "🛵"
+   ],
+   "hack_emoji_seeds": [
+    30,
+    10,
+    6,
+    9,
+    4,
+    3
+   ],
+   "hack_number_seeds": [
+    5,
+    14,
+    8,
+    10,
+    4,
+    6,
+    3,
+    20,
+    16,
+    4
+   ]
+  },
+  {
+   "id": "space-lab",
+   "status": "approved",
+   "theme": "The lab director is a space nerd",
+   "words": [
+    "ORBIT",
+    "COMET",
+    "LUNAR",
+    "SOLAR",
+    "TITAN",
+    "PLUTO",
+    "VENUS",
+    "ORION",
+    "STARS",
+    "ROVER",
+    "ALIEN",
+    "EARTH"
+   ],
+   "word_seeds": [
+    14,
+    10,
+    8,
+    8,
+    0,
+    12,
+    7,
+    2,
+    18,
+    9,
+    11,
+    9
+   ],
+   "emoji": [
+    "🚀",
+    "🌕",
+    "⭐",
+    "👽",
+    "🪐",
+    "🛰️"
+   ],
+   "emoji_seeds": [
+    30,
+    14,
+    12,
+    11,
+    9,
+    4
+   ],
+   "number_seeds": [
+    5,
+    18,
+    8,
+    12,
+    4,
+    6,
+    3,
+    20,
+    5,
+    14
+   ],
+   "symbol_seeds": [
+    30,
+    8,
+    10,
+    7,
+    14,
+    5
+   ],
+   "hack_theme": "The new hire loves cats",
+   "hack_emoji": [
+    "🐱",
+    "🐟",
+    "🧶",
+    "😺",
+    "🐾",
+    "📦"
+   ],
+   "hack_emoji_seeds": [
+    30,
+    8,
+    9,
+    12,
+    14,
+    4
+   ],
+   "hack_number_seeds": [
+    5,
+    18,
+    8,
+    10,
+    4,
+    6,
+    3,
+    20,
+    5,
+    14
+   ]
+  },
+  {
+   "id": "coffee-office",
+   "status": "approved",
+   "theme": "The office runs on coffee",
+   "words": [
+    "LATTE",
+    "MOCHA",
+    "BEANS",
+    "BREWS",
+    "CREAM",
+    "SUGAR",
+    "STEAM",
+    "ROAST",
+    "CUPPA",
+    "DECAF",
+    "GRIND",
+    "FOAMY"
+   ],
+   "word_seeds": [
+    16,
+    12,
+    14,
+    8,
+    6,
+    8,
+    4,
+    7,
+    5,
+    9,
+    6,
+    2
+   ],
+   "emoji": [
+    "☕",
+    "🥐",
+    "⚡",
+    "😴",
+    "🍩",
+    "🌅"
+   ],
+   "emoji_seeds": [
+    34,
+    8,
+    10,
+    6,
+    7,
+    3
+   ],
+   "number_seeds": [
+    5,
+    18,
+    14,
+    12,
+    4,
+    6,
+    3,
+    20,
+    5,
+    4
+   ],
+   "symbol_seeds": [
+    30,
+    8,
+    10,
+    7,
+    6,
+    5
+   ],
+   "hack_theme": "Accounting is a fan of dogs",
+   "hack_emoji": [
+    "🐶",
+    "🦴",
+    "🐾",
+    "🎾",
+    "🐕",
+    "🌭"
+   ],
+   "hack_emoji_seeds": [
+    28,
+    14,
+    12,
+    8,
+    9,
+    3
+   ],
+   "hack_number_seeds": [
+    5,
+    18,
+    8,
+    10,
+    4,
+    6,
+    3,
+    20,
+    5,
+    4
+   ]
+  },
+  {
+   "id": "beach-boss",
+   "status": "approved",
+   "theme": "The boss is always at the beach",
+   "words": [
+    "WAVES",
+    "SANDY",
+    "SHELL",
+    "SURFS",
+    "CORAL",
+    "OCEAN",
+    "TIDES",
+    "SHARK",
+    "PALMS",
+    "SUNNY",
+    "SHORE",
+    "CRABS"
+   ],
+   "word_seeds": [
+    16,
+    14,
+    9,
+    10,
+    6,
+    20,
+    5,
+    12,
+    8,
+    15,
+    6,
+    4
+   ],
+   "emoji": [
+    "🏖️",
+    "🌊",
+    "☀️",
+    "🌴",
+    "🦈",
+    "🐚"
+   ],
+   "emoji_seeds": [
+    28,
+    20,
+    16,
+    10,
+    6,
+    5
+   ],
+   "number_seeds": [
+    5,
+    18,
+    8,
+    10,
+    4,
+    6,
+    3,
+    20,
+    5,
+    4
+   ],
+   "symbol_seeds": [
+    30,
+    8,
+    10,
+    7,
+    6,
+    5
+   ],
+   "hack_theme": "The receptionist loves birthdays",
+   "hack_emoji": [
+    "🎂",
+    "🎉",
+    "🎁",
+    "🎈",
+    "🕯️",
+    "🥳"
+   ],
+   "hack_emoji_seeds": [
+    30,
+    16,
+    12,
+    14,
+    4,
+    8
+   ],
+   "hack_number_seeds": [
+    5,
+    22,
+    8,
+    10,
+    4,
+    6,
+    3,
+    20,
+    8,
+    4
+   ]
+  },
+  {
+   "id": "pirate-it",
+   "status": "approved",
+   "theme": "The IT manager talks like a pirate",
+   "words": [
+    "PLANK",
+    "BRIGS",
+    "BOOTY",
+    "MATEY",
+    "CHEST",
+    "HOOKS",
+    "SAILS",
+    "SKULL",
+    "RUMMY",
+    "PEARL",
+    "SWORD",
+    "CREWS"
+   ],
+   "word_seeds": [
+    9,
+    0,
+    14,
+    14,
+    10,
+    5,
+    6,
+    11,
+    3,
+    8,
+    6,
+    4
+   ],
+   "emoji": [
+    "🏴‍☠️",
+    "🦜",
+    "⚓",
+    "💰",
+    "🗡️",
+    "🏝️"
+   ],
+   "emoji_seeds": [
+    30,
+    14,
+    12,
+    12,
+    5,
+    5
+   ],
+   "number_seeds": [
+    5,
+    18,
+    8,
+    10,
+    4,
+    6,
+    3,
+    20,
+    14,
+    4
+   ],
+   "symbol_seeds": [
+    30,
+    8,
+    10,
+    18,
+    6,
+    5
+   ],
+   "hack_theme": "The CFO cannot stop thinking about money",
+   "hack_emoji": [
+    "💰",
+    "💵",
+    "🤑",
+    "🏦",
+    "💎",
+    "📈"
+   ],
+   "hack_emoji_seeds": [
+    26,
+    18,
+    12,
+    6,
+    9,
+    8
+   ],
+   "hack_number_seeds": [
+    14,
+    18,
+    8,
+    10,
+    4,
+    6,
+    3,
+    18,
+    5,
+    4
+   ]
+  },
+  {
+   "id": "wizard-dev",
+   "status": "approved",
+   "theme": "The senior developer is a wizard fan",
+   "words": [
+    "MAGIC",
+    "SPELL",
+    "WANDS",
+    "CLOAK",
+    "ROBES",
+    "BROOM",
+    "ELVES",
+    "RUNES",
+    "MAGES",
+    "TOWER",
+    "CHARM",
+    "WITCH"
+   ],
+   "word_seeds": [
+    20,
+    12,
+    14,
+    4,
+    3,
+    8,
+    6,
+    5,
+    5,
+    4,
+    7,
+    11
+   ],
+   "emoji": [
+    "🧙",
+    "🪄",
+    "🦉",
+    "🔮",
+    "🐉",
+    "📜"
+   ],
+   "emoji_seeds": [
+    28,
+    22,
+    12,
+    9,
+    11,
+    3
+   ],
+   "number_seeds": [
+    5,
+    18,
+    8,
+    14,
+    4,
+    6,
+    3,
+    28,
+    5,
+    4
+   ],
+   "symbol_seeds": [
+    30,
+    8,
+    10,
+    7,
+    12,
+    5
+   ],
+   "hack_theme": "Marketing lives for sushi",
+   "hack_emoji": [
+    "🍣",
+    "🥢",
+    "🐟",
+    "🍤",
+    "🍙",
+    "🌿"
+   ],
+   "hack_emoji_seeds": [
+    30,
+    14,
+    9,
+    6,
+    5,
+    4
+   ],
+   "hack_number_seeds": [
+    5,
+    18,
+    8,
+    10,
+    4,
+    6,
+    3,
+    20,
+    5,
+    4
+   ]
+  },
+  {
+   "id": "soccer-hr",
+   "status": "approved",
+   "theme": "HR coaches a soccer team",
+   "words": [
+    "GOALS",
+    "PITCH",
+    "KICKS",
+    "SCORE",
+    "BALLS",
+    "FIELD",
+    "CHAMP",
+    "MESSI",
+    "WORLD",
+    "DERBY",
+    "BOOTS",
+    "SAVES"
+   ],
+   "word_seeds": [
+    22,
+    8,
+    10,
+    12,
+    10,
+    8,
+    7,
+    14,
+    5,
+    3,
+    4,
+    3
+   ],
+   "emoji": [
+    "⚽",
+    "🥅",
+    "🏆",
+    "👟",
+    "🧤",
+    "📣"
+   ],
+   "emoji_seeds": [
+    36,
+    12,
+    14,
+    6,
+    5,
+    3
+   ],
+   "number_seeds": [
+    12,
+    24,
+    8,
+    10,
+    4,
+    6,
+    3,
+    20,
+    5,
+    4
+   ],
+   "symbol_seeds": [
+    30,
+    8,
+    10,
+    7,
+    6,
+    5
+   ],
+   "hack_theme": "The night guard watches horror films",
+   "hack_emoji": [
+    "👻",
+    "🎃",
+    "💀",
+    "🧟",
+    "🔪",
+    "🦇"
+   ],
+   "hack_emoji_seeds": [
+    24,
+    16,
+    14,
+    9,
+    6,
+    8
+   ],
+   "hack_number_seeds": [
+    5,
+    18,
+    8,
+    14,
+    4,
+    6,
+    16,
+    20,
+    5,
+    4
+   ]
+  },
+  {
+   "id": "garden-exec",
+   "status": "approved",
+   "theme": "The COO grows tomatoes",
+   "words": [
+    "PLANT",
+    "SEEDS",
+    "ROSES",
+    "SOILS",
+    "WATER",
+    "BLOOM",
+    "TULIP",
+    "LEAFY",
+    "HERBS",
+    "VINES",
+    "SPADE",
+    "GROWS"
+   ],
+   "word_seeds": [
+    16,
+    16,
+    12,
+    4,
+    12,
+    10,
+    8,
+    4,
+    6,
+    5,
+    4,
+    5
+   ],
+   "emoji": [
+    "🌱",
+    "🍅",
+    "🌻",
+    "🌹",
+    "🐝",
+    "🪴"
+   ],
+   "emoji_seeds": [
+    28,
+    20,
+    12,
+    8,
+    7,
+    6
+   ],
+   "number_seeds": [
+    5,
+    18,
+    8,
+    10,
+    4,
+    6,
+    3,
+    20,
+    5,
+    4
+   ],
+   "symbol_seeds": [
+    30,
+    8,
+    10,
+    7,
+    6,
+    5
+   ],
+   "hack_theme": "The designer adores ice cream",
+   "hack_emoji": [
+    "🍦",
+    "🍨",
+    "🍓",
+    "🍫",
+    "🍒",
+    "🥄"
+   ],
+   "hack_emoji_seeds": [
+    30,
+    14,
+    9,
+    11,
+    6,
+    2
+   ],
+   "hack_number_seeds": [
+    5,
+    18,
+    8,
+    16,
+    4,
+    6,
+    3,
+    20,
+    5,
+    4
+   ]
+  },
+  {
+   "id": "gamer-team",
+   "status": "approved",
+   "theme": "The whole team plays video games",
+   "words": [
+    "LEVEL",
+    "BONUS",
+    "PIXEL",
+    "GAMER",
+    "QUEST",
+    "SPAWN",
+    "ITEMS",
+    "COMBO",
+    "MARIO",
+    "ARENA",
+    "NOOBS",
+    "POWER"
+   ],
+   "word_seeds": [
+    14,
+    0,
+    12,
+    20,
+    10,
+    5,
+    6,
+    6,
+    14,
+    4,
+    5,
+    9
+   ],
+   "emoji": [
+    "🎮",
+    "👾",
+    "🕹️",
+    "🏆",
+    "💣",
+    "❤️"
+   ],
+   "emoji_seeds": [
+    34,
+    16,
+    10,
+    10,
+    4,
+    6
+   ],
+   "number_seeds": [
+    5,
+    24,
+    8,
+    10,
+    4,
+    6,
+    3,
+    20,
+    5,
+    10
+   ],
+   "symbol_seeds": [
+    30,
+    8,
+    10,
+    7,
+    6,
+    5
+   ],
+   "hack_theme": "The chef is a taco fanatic",
+   "hack_emoji": [
+    "🌮",
+    "🌶️",
+    "🥑",
+    "🧅",
+    "🍋",
+    "🔥"
+   ],
+   "hack_emoji_seeds": [
+    32,
+    14,
+    12,
+    3,
+    5,
+    9
+   ],
+   "hack_number_seeds": [
+    5,
+    18,
+    16,
+    14,
+    4,
+    6,
+    3,
+    20,
+    5,
+    4
+   ]
+  },
+  {
+   "id": "rocker-ceo",
+   "status": "approved",
+   "theme": "The founder still plays in a rock band",
+   "words": [
+    "ROCKS",
+    "DRUMS",
+    "METAL",
+    "RIFFS",
+    "AMPED",
+    "SOLOS",
+    "BANDS",
+    "STAGE",
+    "CHORD",
+    "PIANO",
+    "SONGS",
+    "TEMPO"
+   ],
+   "word_seeds": [
+    22,
+    12,
+    14,
+    6,
+    4,
+    5,
+    9,
+    6,
+    8,
+    5,
+    8,
+    0
+   ],
+   "emoji": [
+    "🎸",
+    "🤘",
+    "🥁",
+    "🎤",
+    "🎵",
+    "🔊"
+   ],
+   "emoji_seeds": [
+    34,
+    18,
+    9,
+    12,
+    8,
+    4
+   ],
+   "number_seeds": [
+    5,
+    18,
+    8,
+    10,
+    4,
+    6,
+    3,
+    20,
+    5,
+    4
+   ],
+   "symbol_seeds": [
+    30,
+    8,
+    16,
+    7,
+    6,
+    5
+   ],
+   "hack_theme": "The analyst is a chess addict",
+   "hack_emoji": [
+    "♟️",
+    "👑",
+    "🐴",
+    "🏰",
+    "🧠",
+    "⏱️"
+   ],
+   "hack_emoji_seeds": [
+    22,
+    22,
+    12,
+    9,
+    6,
+    4
+   ],
+   "hack_number_seeds": [
+    5,
+    14,
+    8,
+    10,
+    10,
+    6,
+    3,
+    20,
+    12,
+    4
+   ]
+  },
+  {
+   "id": "winter-ops",
+   "status": "approved",
+   "theme": "Operations is ready for snow",
+   "words": [
+    "SNOWY",
+    "FROST",
+    "SKIES",
+    "SLEDS",
+    "BOOTS",
+    "COLDS",
+    "FLAKE",
+    "CHILL",
+    "PINES",
+    "SKATE",
+    "PARKA",
+    "COCOA"
+   ],
+   "word_seeds": [
+    18,
+    14,
+    6,
+    7,
+    0,
+    5,
+    12,
+    12,
+    5,
+    7,
+    2,
+    12
+   ],
+   "emoji": [
+    "❄️",
+    "⛄",
+    "🎿",
+    "🧣",
+    "🎄",
+    "☕"
+   ],
+   "emoji_seeds": [
+    30,
+    20,
+    9,
+    6,
+    14,
+    6
+   ],
+   "number_seeds": [
+    5,
+    18,
+    8,
+    10,
+    4,
+    6,
+    3,
+    20,
+    5,
+    4
+   ],
+   "symbol_seeds": [
+    30,
+    8,
+    10,
+    7,
+    6,
+    5
+   ],
+   "hack_theme": "The CTO is a robot collector",
+   "hack_emoji": [
+    "🤖",
+    "⚙️",
+    "🔋",
+    "🦾",
+    "💡",
+    "🛠️"
+   ],
+   "hack_emoji_seeds": [
+    34,
+    14,
+    9,
+    8,
+    6,
+    4
+   ],
+   "hack_number_seeds": [
+    14,
+    24,
+    8,
+    10,
+    4,
+    6,
+    3,
+    20,
+    5,
+    4
+   ]
+  },
+  {
+   "id": "bakery-floor",
+   "status": "approved",
+   "theme": "Someone in sales bakes every weekend",
+   "words": [
+    "BREAD",
+    "CAKES",
+    "DOUGH",
+    "FLOUR",
+    "CRUST",
+    "SWEET",
+    "TARTS",
+    "ICING",
+    "YEAST",
+    "BAKER",
+    "SCONE",
+    "CRUMB"
+   ],
+   "word_seeds": [
+    16,
+    18,
+    12,
+    10,
+    6,
+    12,
+    5,
+    7,
+    4,
+    9,
+    4,
+    3
+   ],
+   "emoji": [
+    "🧁",
+    "🍞",
+    "🎂",
+    "🥐",
+    "🍪",
+    "🥧"
+   ],
+   "emoji_seeds": [
+    22,
+    14,
+    14,
+    12,
+    16,
+    6
+   ],
+   "number_seeds": [
+    5,
+    18,
+    8,
+    10,
+    4,
+    6,
+    3,
+    20,
+    5,
+    4
+   ],
+   "symbol_seeds": [
+    30,
+    8,
+    10,
+    7,
+    6,
+    5
+   ],
+   "hack_theme": "Legal is planning a safari",
+   "hack_emoji": [
+    "🦁",
+    "🐘",
+    "🦒",
+    "🦓",
+    "📷",
+    "🌍"
+   ],
+   "hack_emoji_seeds": [
+    30,
+    16,
+    12,
+    8,
+    7,
+    5
+   ],
+   "hack_number_seeds": [
+    5,
+    18,
+    8,
+    10,
+    4,
+    6,
+    3,
+    20,
+    5,
+    4
+   ]
+  },
+  {
+   "id": "racing-vp",
+   "status": "approved",
+   "theme": "The VP is a racing fan",
+   "words": [
+    "SPEED",
+    "TURBO",
+    "RACER",
+    "TRACK",
+    "PEDAL",
+    "MOTOR",
+    "NITRO",
+    "BRAKE",
+    "WHEEL",
+    "GRAND",
+    "FLAGS",
+    "ROADS"
+   ],
+   "word_seeds": [
+    20,
+    14,
+    14,
+    8,
+    0,
+    6,
+    10,
+    4,
+    5,
+    3,
+    4,
+    2
+   ],
+   "emoji": [
+    "🏎️",
+    "🏁",
+    "🚗",
+    "⛽",
+    "🏆",
+    "🔥"
+   ],
+   "emoji_seeds": [
+    32,
+    22,
+    8,
+    5,
+    12,
+    8
+   ],
+   "number_seeds": [
+    5,
+    28,
+    8,
+    10,
+    9,
+    6,
+    3,
+    20,
+    5,
+    4
+   ],
+   "symbol_seeds": [
+    30,
+    8,
+    10,
+    7,
+    6,
+    5
+   ],
+   "hack_theme": "The librarian dreams of dragons",
+   "hack_emoji": [
+    "🐉",
+    "🔥",
+    "🏰",
+    "🗡️",
+    "💎",
+    "🥚"
+   ],
+   "hack_emoji_seeds": [
+    32,
+    18,
+    9,
+    7,
+    6,
+    5
+   ],
+   "hack_number_seeds": [
+    5,
+    18,
+    8,
+    10,
+    4,
+    6,
+    3,
+    20,
+    5,
+    4
+   ]
+  },
+  {
+   "id": "fruit-standup",
+   "status": "approved",
+   "theme": "Every stand-up starts with fruit",
+   "words": [
+    "APPLE",
+    "MANGO",
+    "GRAPE",
+    "PEACH",
+    "LEMON",
+    "BERRY",
+    "MELON",
+    "GUAVA",
+    "OLIVE",
+    "PLUMS",
+    "KIWIS",
+    "DATES"
+   ],
+   "word_seeds": [
+    24,
+    14,
+    12,
+    10,
+    9,
+    8,
+    7,
+    2,
+    2,
+    3,
+    4,
+    2
+   ],
+   "emoji": [
+    "🍎",
+    "🍌",
+    "🍓",
+    "🍍",
+    "🍉",
+    "🍑"
+   ],
+   "emoji_seeds": [
+    22,
+    20,
+    14,
+    8,
+    10,
+    5
+   ],
+   "number_seeds": [
+    5,
+    18,
+    8,
+    10,
+    4,
+    14,
+    3,
+    20,
+    5,
+    4
+   ],
+   "symbol_seeds": [
+    30,
+    8,
+    10,
+    7,
+    6,
+    5
+   ],
+   "hack_theme": "The security team loves locks",
+   "hack_emoji": [
+    "🔒",
+    "🔑",
+    "🛡️",
+    "🚨",
+    "👮",
+    "🕵️"
+   ],
+   "hack_emoji_seeds": [
+    28,
+    22,
+    12,
+    6,
+    3,
+    8
+   ],
+   "hack_number_seeds": [
+    12,
+    18,
+    8,
+    10,
+    4,
+    6,
+    3,
+    22,
+    5,
+    4
+   ]
+  }
+ ]
+}

@@ -76,6 +76,7 @@ copyDir(path.join(ROOT, 'word-chain'), path.join(OUT, 'word-chain'));
 copyDir(path.join(ROOT, 'madehere'), path.join(OUT, 'madehere'));
 copyDir(path.join(ROOT, 'orderup'), path.join(OUT, 'orderup'));
 copyDir(path.join(ROOT, 'stock'), path.join(OUT, 'stock'));
+copyDir(path.join(ROOT, 'breach'), path.join(OUT, 'breach')); // staging only
 // Testing only: staging lets a day be replayed. The live build keeps one round a day.
 for (const f of ['staircase/app.js', 'word-chain/app.js']) {
   edit(f, (s) => mustReplace(s, 'var ALLOW_REPLAY = false;', 'var ALLOW_REPLAY = true;', 'replay on for staging in ' + f));
@@ -83,9 +84,10 @@ for (const f of ['staircase/app.js', 'word-chain/app.js']) {
 // Staging-only review page for admins. It is not part of production and is marked noindex in its own source.
 fs.mkdirSync(path.join(OUT, 'admin'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'staging-admin', 'index.html'), path.join(OUT, 'admin', 'index.html'));
+fs.copyFileSync(path.join(ROOT, 'staging-admin', 'breach.html'), path.join(OUT, 'admin', 'breach.html'));
 fs.rmSync(path.join(OUT, 'CNAME'), { force: true }); // staging is not a custom domain build
 
-for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html', 'contact.html', 'archive/index.html', 'entendre/index.html', 'staircase/index.html', 'gallery/index.html', 'which-first/index.html', 'word-chain/index.html', 'madehere/index.html', 'orderup/index.html', 'stock/index.html']) edit(f, htmlStaging);
+for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html', 'contact.html', 'archive/index.html', 'entendre/index.html', 'staircase/index.html', 'gallery/index.html', 'which-first/index.html', 'word-chain/index.html', 'madehere/index.html', 'orderup/index.html', 'stock/index.html', 'breach/index.html']) edit(f, htmlStaging);
 require('fs').writeFileSync(path.join(OUT, 'assets', 'games.js'), require('./build-games').text());
 
 fs.rmSync(path.join(OUT, 'entendre', 'ads.js'), { force: true });
@@ -135,7 +137,7 @@ const madeHereAppCheckAdded = edit('madehere/index.html', (s) => {
   return s.replace(queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag)
     .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
 });
-for (const page of ['orderup/index.html', 'stock/index.html']) edit(page, (s) => {
+for (const page of ['orderup/index.html', 'stock/index.html', 'breach/index.html']) edit(page, (s) => {
   const queueTag = '<script src="../entendre/review-queue.js"></script>';
   const accountTag = '<script src="../entendre/account.js"></script>';
   return mustReplace(mustReplace(s, queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag, 'place App Check in ' + page),

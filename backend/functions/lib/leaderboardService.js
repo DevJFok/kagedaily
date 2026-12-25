@@ -4,14 +4,15 @@
 // MadeHere is staging-only and is added only when this process runs in the staging project.
 const registry = require('./games');
 const { orderUpEnabled } = require('./orderupService');
+const { breachEnabled } = require('./breachService');
 const { stockEnabled } = require('./stockService');
-// The list itself is in games.js. These five save scores everywhere; MadeHere, OrderUp and the stock game
-// are added by gamesFor.
-const GAMES = registry.ids((g) => !['madehere', 'orderup', 'stock'].includes(g.id));
+// The list itself is in games.js. These five save scores everywhere; MadeHere, OrderUp, Breach (staging only) and
+// the stock game are added by gamesFor.
+const GAMES = registry.ids((g) => !['madehere', 'orderup', 'breach', 'stock'].includes(g.id));
 
 // OrderUp and the stock game run in the staging and production projects. The stock game is archived.
 function gamesFor(env = process.env) {
-  const on = { orderup: orderUpEnabled(env), stock: stockEnabled(env) };
+  const on = { orderup: orderUpEnabled(env), breach: breachEnabled(env), stock: stockEnabled(env) };
   return GAMES.concat(registry.ids((g) => !GAMES.includes(g.id) && on[g.id] !== false));
 }
 
@@ -20,7 +21,8 @@ function viewsFor(env = process.env) {
 }
 
 // The board shows only the current games. Archived games still save scores.
-const BOARD_GAMES = registry.ids((g) => g.on_leaderboard && (g.id !== 'orderup' || orderUpEnabled(process.env)));
+const BOARD_GAMES = registry.ids((g) => g.on_leaderboard && (g.id !== 'orderup' || orderUpEnabled(process.env))
+  && (!g.staging_only || breachEnabled(process.env)));
 
 const VIEWS = ['overall'].concat(BOARD_GAMES);
 const DEFAULT_LIMIT = 20;

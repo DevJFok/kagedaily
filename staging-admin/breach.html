@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Breach admin (staging)</title>
+<style>
+  body { font: 15px system-ui, sans-serif; margin: 16px auto; max-width: 720px; padding: 0 12px; background: #fafafa; color: #222; }
+  h1 { font-size: 20px; margin: 8px 0; } h2 { font-size: 17px; margin: 24px 0 8px; } h3 { font-size: 14px; margin: 14px 0 4px; }
+  .banner { background: #b00020; color: #fff; padding: 6px 10px; border-radius: 4px; }
+  input, select, button { font: inherit; padding: 6px; box-sizing: border-box; min-width: 0; }
+  button { padding: 8px 14px; }
+  label { display: block; margin: 8px 0 2px; font-size: 13px; color: #555; }
+  label input, label select { display: block; width: 100%; margin-top: 2px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+  .cell { display: grid; grid-template-columns: minmax(0, 1fr) 62px; gap: 4px; align-items: center; }
+  .cell input { width: 100%; }
+  .date { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px; align-items: center; margin-bottom: 6px; font-size: 14px; }
+  .note { font-size: 13px; color: #555; }
+</style>
+</head>
+<body>
+<p class="banner">STAGING review page. Test data only.</p>
+<p><a href="./">← Admin</a></p>
+<h1>Breach: days and schedule</h1>
+<p id="who" class="note">Checking sign-in…</p>
+<button id="signIn" type="button" hidden>Sign in with Google</button>
+<p id="msg" role="status"></p>
+<div id="app" hidden>
+  <h2>Next 14 days</h2>
+  <p class="note">A date is fixed once the first player opens it. “Automatic” takes the approved days in turn.</p>
+  <div id="dates"></div>
+  <h2>Edit a day</h2>
+  <label>Day<select id="setPick"></select></label>
+  <label>Theme (rounds 1 to 3)<input id="theme" maxlength="80"></label>
+  <label>Status<select id="status"><option value="draft">Draft</option><option value="approved">Approved</option></select></label>
+  <p class="note">The number beside a chip is its seed weight: higher means a more obvious choice.</p>
+  <h3>12 words (5 letters each)</h3><div class="grid" id="words"></div>
+  <h3>6 emoji</h3><div class="grid" id="emoji"></div>
+  <h3>Number weights</h3><div class="grid" id="numbers"></div>
+  <h3>Symbol weights</h3><div class="grid" id="symbols"></div>
+  <label>Hack theme (round 4)<input id="hackTheme" maxlength="80"></label>
+  <h3>6 hack emoji</h3><div class="grid" id="hackEmoji"></div>
+  <h3>Hack number weights</h3><div class="grid" id="hackNumbers"></div>
+  <p><button id="save" type="button">Save day</button></p>
+  <p id="saveMsg" role="status"></p>
+</div>
+<script src="../entendre/firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+(function () {
+  'use strict';
+  var API = '/api/admin/breach';
+  var auth = firebase.initializeApp(window.ENTENDRE_FIREBASE).auth();
+  var $ = function (id) { return document.getElementById(id); };
+  var NUMBERS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+  var SYMBOLS = ['!', '@', '#', '$', '*', '?'];
+  var sets = [];
+  var current = '';
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function api(body) {
+    return auth.currentUser.getIdToken().then(function (t) {
+      var init = { headers: { Authorization: 'Bearer ' + t } };
+      if (body) { init.method = 'POST'; init.headers['Content-Type'] = 'text/plain;charset=utf-8'; init.body = JSON.stringify(body); }
+      return fetch(API, init);
+    }).then(function (r) {
+      return r.json().catch(function () { return { error: 'bad response (HTTP ' + r.status + ')' }; }).then(function (j) {
+        if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+        return j;
+      });
+    });
+  }
+
+  // chips = null: the chip itself is fixed and only its weight is edited.
+  function cells(host, fixed, count) {
+    var box = $(host);
+    box.textContent = '';
+    for (var i = 0; i < count; i++) {
+      var cell = el('div', 'cell');
+      var name = fixed ? el('span', '', fixed[i]) : el('input', 'chip');
+      var weight = el('input', 'weight');
+      weight.type = 'number';
+      weight.min = 0;
+      weight.max = 1000;
+      if (!fixed) name.setAttribute('aria-label', host + ' ' + (i + 1));
+      weight.setAttribute('aria-label', host + ' weight ' + (i + 1));
+      cell.appendChild(name);
+      cell.appendChild(weight);
+      box.appendChild(cell);
+    }
+  }
+  cells('words', null, 12);
+  cells('emoji', null, 6);
+  cells('numbers', NUMBERS, 10);
+  cells('symbols', SYMBOLS, 6);
+  cells('hackEmoji', null, 6);
+  cells('hackNumbers', NUMBERS, 10);
+
+  function fill(host, chips, weights) {
+    [].forEach.call($(host).children, function (cell, i) {
+      var chip = cell.querySelector('.chip');
+      if (chip) chip.value = chips ? chips[i] || '' : '';
+      cell.querySelector('.weight').value = weights && weights[i] != null ? weights[i] : 1;
+    });
+  }
+  var chipsOf = function (host) { return [].map.call($(host).querySelectorAll('.chip'), function (i) { return i.value.trim(); }); };
+  var weightsOf = function (host) { return [].map.call($(host).querySelectorAll('.weight'), function (i) { return i.value; }); };
+
+  function edit(id) {
+    current = id;
+    var s = sets.filter(function (x) { return x.id === id; })[0] || {};
+    $('setPick').value = id;
+    $('theme').value = s.theme || '';
+    $('status').value = s.status || 'draft';
+    $('hackTheme').value = s.hack_theme || '';
+    fill('words', s.words, s.word_seeds);
+    fill('emoji', s.emoji, s.emoji_seeds);
+    fill('numbers', null, s.number_seeds);
+    fill('symbols', null, s.symbol_seeds);
+    fill('hackEmoji', s.hack_emoji, s.hack_emoji_seeds);
+    fill('hackNumbers', null, s.hack_number_seeds);
+    $('saveMsg').textContent = '';
+  }
+
+  function renderDates(days) {
+    var host = $('dates');
+    host.textContent = '';
+    days.forEach(function (d) {
+      var row = el('div', 'date');
+      row.appendChild(el('span', '', d.date));
+      if (d.locked) row.appendChild(el('span', '', d.theme + ' (opened)'));
+      else {
+        var select = el('select');
+        select.setAttribute('aria-label', 'Day for ' + d.date);
+        select.appendChild(new Option('Automatic: ' + d.theme, ''));
+        sets.filter(function (s) { return s.status === 'approved'; }).forEach(function (s) { select.appendChild(new Option(s.theme, s.id)); });
+        select.value = d.picked ? d.set_id : '';
+        select.onchange = function () {
+          $('msg').textContent = 'Saving…';
+          api({ action: 'set_day', date: d.date, set_id: select.value, clear: !select.value })
+            .then(function () { $('msg').textContent = 'Saved ' + d.date + '.'; return load(); })
+            .catch(function (e) { $('msg').textContent = e.message; });
+        };
+        row.appendChild(select);
+      }
+      host.appendChild(row);
+    });
+  }
+
+  function load() {
+    return api().then(function (j) {
+      sets = j.sets;
+      var pick = $('setPick');
+      pick.textContent = '';
+      pick.appendChild(new Option('New day…', ''));
+      sets.forEach(function (s) { pick.appendChild(new Option(s.theme + (s.status === 'draft' ? ' (draft)' : ''), s.id)); });
+      renderDates(j.days);
+      edit(current);
+      $('app').hidden = false;
+    });
+  }
+
+  $('setPick').onchange = function () { edit(this.value); };
+  $('save').onclick = function () {
+    var set = {
+      id: current, theme: $('theme').value, status: $('status').value, hack_theme: $('hackTheme').value,
+      words: chipsOf('words'), word_seeds: weightsOf('words'), emoji: chipsOf('emoji'), emoji_seeds: weightsOf('emoji'),
+      number_seeds: weightsOf('numbers'), symbol_seeds: weightsOf('symbols'),
+      hack_emoji: chipsOf('hackEmoji'), hack_emoji_seeds: weightsOf('hackEmoji'), hack_number_seeds: weightsOf('hackNumbers')
+    };
+    $('saveMsg').textContent = 'Saving…';
+    api({ action: 'save_set', set: set, create: !current }).then(function (j) {
+      current = j.set.id;
+      return load().then(function () { $('saveMsg').textContent = 'Saved ' + j.set.theme + '.'; });
+    }).catch(function (e) { $('saveMsg').textContent = e.message; });
+  };
+
+  $('signIn').onclick = function () {
+    auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function (e) { $('msg').textContent = e.message; });
+  };
+  auth.onAuthStateChanged(function (user) {
+    var signedIn = !!(user && !user.isAnonymous);
+    $('signIn').hidden = signedIn;
+    $('who').textContent = signedIn ? 'Signed in as ' + user.email : 'Sign in with an admin account.';
+    $('app').hidden = true;
+    if (signedIn) load().catch(function (e) { $('msg').textContent = e.message; });
+  });
+})();
+</script>
+</body>
+</html>
