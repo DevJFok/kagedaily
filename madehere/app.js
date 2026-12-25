@@ -256,7 +256,7 @@
     $('endStreak').textContent = 'Streak ' + (streak.count || 0);
     $('endHigh').textContent = 'High score ' + high;
     if (state.mode === 'daily' && !roomCode) {
-      root.ScoreCurve.show({ game: 'madehere', date: state.date, a: 'madehere', b: 'daily200', score: state.total });
+      root.ScoreCurve.show({ game: 'madehere', date: state.date, a: 'madehere', b: 'dailyplus', score: state.total });
     } else {
       root.ScoreCurve.hide();
     }
