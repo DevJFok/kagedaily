@@ -27,6 +27,7 @@ const BOARD_GAMES = registry.ids((g) => g.on_leaderboard && (g.id !== 'orderup' 
 const VIEWS = ['overall'].concat(BOARD_GAMES);
 const DEFAULT_LIMIT = 20;
 const MAX_LIMIT = 50;
+const { isOffensive } = require('./nameFilter');
 const HANDLE_RE = /^[A-Za-z][A-Za-z0-9_-]{2,15}$/;
 
 const ADJECTIVES = [
@@ -75,7 +76,7 @@ function otherGameScorePath(gameId, uid, date) {
 // Chosen / random handles: 3–16 chars, letter start, then letters/digits/_/-.
 function publicHandle(raw) {
   const cleaned = String(raw == null ? '' : raw).trim().slice(0, 16);
-  if (HANDLE_RE.test(cleaned)) return cleaned;
+  if (HANDLE_RE.test(cleaned) && !isOffensive(cleaned)) return cleaned;
   return '';
 }
 
