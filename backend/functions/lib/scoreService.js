@@ -7,6 +7,14 @@ const {
   gamesFor, leaderboardEntryPath, otherGameScorePaths, profilePath, buildEntry, publicHandle,
 } = require('./leaderboardService');
 
+// The most a round of each game can plausibly score. A browser posts these scores, so anything higher is refused.
+const CEILING = { madehere: 200, staircase: 900, 'word-chain': 6000 };
+// Daily rounds are dated by the New York game day. One day either side covers a round that spans midnight.
+function nearToday(date, now) {
+  const day = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date(t));
+  return [-1, 0, 1].some((n) => day(now.getTime() + n * 86400000) === date);
+}
+
 function paths(gameId, value) {
   const base = `scores/${gameId}`;
   const ledgerPath = `${base}/requests/${value.request_id || 'none'}`;
@@ -28,6 +36,10 @@ async function submitScore(store, body, now, options = {}) {
   const value = checked.value;
 
   if (!value.request_id) return { status: 400, body: { ok: false, error: 'missing request_id' } };
+  if (!options.server) {
+    if (value.score > (CEILING[gameId] || Infinity)) return { status: 400, body: { ok: false, error: 'score out of range' } };
+    if (value.mode === 'daily' && !nearToday(value.date, now)) return { status: 400, body: { ok: false, error: 'wrong date' } };
+  }
 
   const p = paths(gameId, value);
   const scoreDoc = {

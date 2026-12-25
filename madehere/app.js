@@ -66,12 +66,18 @@
     });
   }
 
+  // Practice never draws today's daily products, so it cannot be used to look up the answers.
+  function notToday(list, date) {
+    var daily = dailyProducts(date).map(function (p) { return p.id; });
+    return list.filter(function (p) { return daily.indexOf(p.id) < 0; });
+  }
+
   function startMode(mode, opts) {
     opts = opts || {};
     if (!opts.room) roomCode = null;
     var date = opts.date || today();
     var products = opts.products || (mode === 'practice'
-      ? dailyApi.pickPractice(catalog, dailyApi.ROUNDS, Date.now())
+      ? dailyApi.pickPractice(notToday(catalog, date), dailyApi.ROUNDS, Date.now())
       : dailyProducts(date));
     var productIds = products.map(function (p) { return p.id; });
     var saved = mode === 'daily' && !roomCode ? readJson(STATE_KEY, null) : null;
