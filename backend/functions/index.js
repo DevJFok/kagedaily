@@ -3,6 +3,7 @@ const { setGlobalOptions } = require('firebase-functions/v2');
 const { onRequest } = require('firebase-functions/v2/https');
 const admin = require('firebase-admin');
 const { submitScore } = require('./lib/scoreService');
+const { verifyScore } = require('./lib/verifyScore');
 const { createFirestoreStore } = require('./lib/firestoreStore');
 const { withinLimit } = require('./lib/rateLimit');
 const { createRateLimitStore } = require('./lib/rateLimitStore');
@@ -92,6 +93,24 @@ async function verifiedUser(req) {
   }
 }
 
+// What the server reads to score a round itself.
+function scoreSources() {
+  const db = admin.firestore();
+  const read = async (ref) => {
+    const snap = await db.doc(ref).get();
+    return snap.exists ? snap.data() : null;
+  };
+  return {
+    // Today's five are chosen here if nobody has loaded the game yet.
+    madeHereDay: (date) => madeHereStore().day(date, gameDate(new Date())),
+    word: (word) => read(`kagedaily_words/${word}`),
+    scheduled: async (game, date) => {
+      if (game === 'staircase') return String(((await read(`kagedaily_staircase_archive/${date}`)) || {}).category || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      return String(((await read(`${LETTER_ARCHIVE}/${date}`)) || {}).letter || '').toLowerCase();
+    },
+  };
+}
+
 exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(10) }, async (req, res) => {
   cors(req, res);
   if (req.method === 'OPTIONS') return res.status(204).end();
@@ -109,7 +128,9 @@ exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: ma
       body.uid = user.uid;
       // Keep client display_name (chosen/random handle). Do not replace with Google account name.
     }
-    const result = await submitScore(createFirestoreStore(), body, new Date());
+    const checked = await verifyScore(body, scoreSources());
+    if (!checked.ok) return res.status(400).json(checked);
+    const result = await submitScore(createFirestoreStore(), checked.body, new Date());
     return res.status(result.status).json(result.body);
   } catch (err) {
     console.error('score submit failed', err && err.message);

@@ -427,6 +427,7 @@
     if (!/^[a-z]$/.test(letter)) letter = 'a';
     root.ScoreCurve.show({
       game: 'word-chain', date: state.daily.date, a: letter, b: 'word chain', score: score, post: post,
+      proof: { chain: state.chain.slice() },
       onSaved: post ? function (ok) { $('saveNote').textContent = ok ? 'Score saved.' : 'Couldn’t save score.'; } : undefined,
     });
   }

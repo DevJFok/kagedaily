@@ -1,0 +1,105 @@
+// Works out a browser's score on the server from what the player did: pins for MadeHere, words for
+// Staircase and Word Chain. The number the browser sends is ignored.
+// The rules are copies of the game's own files in ../shared; a test keeps them identical.
+const fs = require('fs');
+const path = require('path');
+const madeHere = require('../shared/madehere-scoring');
+const staircase = require('../shared/staircase-scoring');
+const wordChain = require('../shared/word-chain-scoring');
+const wordChainDaily = require('../shared/word-chain-daily');
+const { normalizeCategories } = require('./categories');
+
+const VERIFIED = ['madehere', 'staircase', 'word-chain'];
+// More words than anyone types in a 60 second round.
+const MAX_WORDS = 40;
+const WORD = /^[a-z]{1,30}$/;
+
+let lists = null;
+function wordLists() {
+  if (!lists) {
+    const read = (name) => new Set(fs.readFileSync(path.join(__dirname, '../shared', name), 'utf8').split('\n').filter(Boolean));
+    require('../shared/word-chain-extra');
+    lists = { common: read('common.txt'), familiar: read('uncommon.txt'), extra: new Set(globalThis.WordChainExtra) };
+  }
+  return lists;
+}
+
+const refuse = (error) => ({ ok: false, error });
+const clean = (words) => (Array.isArray(words) ? words.slice(0, MAX_WORDS) : [])
+  .map((w) => String(w == null ? '' : w).trim().toLowerCase());
+
+// deps: madeHereDay(date) -> { products } | null, word(w) -> { categories } | null,
+//       scheduled(game, date) -> the admin's category or letter for that date, or ''.
+async function madeHereScore(proof, date, deps) {
+  if (!Array.isArray(proof.pins)) return refuse('missing pins');
+  const day = await deps.madeHereDay(date);
+  if (!day) return refuse('no puzzle for that date');
+  const left = new Map(day.products.map((p) => [p.id, p]));
+  let score = 0;
+  for (const pin of proof.pins.slice(0, 10)) {
+    const product = pin && left.get(pin.id);
+    if (!product || typeof pin.lat !== 'number' || typeof pin.lon !== 'number'
+      || !(Math.abs(pin.lat) <= 90) || !(Math.abs(pin.lon) <= 180)) continue;
+    left.delete(pin.id);
+    const at = { lat: pin.lat, lon: pin.lon, continent: madeHere.continentOf(pin.lat, pin.lon) };
+    score += madeHere.scorePin(at, product).score;
+  }
+  // None of the pins is for this day's products: the page was on a different puzzle, so record nothing.
+  if (proof.pins.length && left.size === day.products.length) return refuse('wrong products');
+  return { ok: true, score: Math.min(score, madeHere.MAX_GAME) };
+}
+
+async function staircaseScore(proof, date, category, deps) {
+  if (!Array.isArray(proof.words)) return refuse('missing words');
+  const scheduled = await deps.scheduled('staircase', date);
+  if (scheduled && scheduled !== category) return refuse('wrong category');
+  const fills = {};
+  for (const word of clean(proof.words)) {
+    if (!WORD.test(word) || word.length < 3 || fills[word.length]) continue;
+    const doc = await deps.word(word);
+    if (doc && normalizeCategories(doc.categories).includes(category)) fills[word.length] = word;
+  }
+  const { common } = wordLists();
+  return { ok: true, score: staircase.scoreForFills(fills, (w) => !common.has(w)) };
+}
+
+async function wordChainScore(proof, date, deps) {
+  if (!Array.isArray(proof.chain)) return refuse('missing words');
+  const letter = (await deps.scheduled('word-chain', date)) || wordChainDaily.letterForDate(date);
+  const { common, familiar, extra } = wordLists();
+  const words = clean(proof.chain);
+  const used = new Set();
+  const counted = [];
+  let need = letter;
+  for (const word of words) {
+    // Each word must link to the one before it. A word the server does not know scores nothing.
+    if (!WORD.test(word) || word.charAt(0) !== need || used.has(word)) break;
+    used.add(word);
+    need = word.charAt(word.length - 1);
+    if (extra.has(word) || (await deps.word(word))) counted.push(word);
+  }
+  return { ok: true, score: wordChain.scoreFromChain(counted, letter, { common, familiar }).score, letter };
+}
+
+// Returns { ok, body } with the score replaced by the server's, or { ok: false, error }.
+async function verifyScore(body, deps) {
+  const game = String((body && body.game_id) || '').trim().toLowerCase();
+  if (!VERIFIED.includes(game)) return { ok: true, body };
+  if (String(body.mode || '').trim().toLowerCase() !== 'daily') return refuse('daily rounds only');
+  const date = String(body.date || '');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return refuse('wrong date');
+  const proof = body.proof && typeof body.proof === 'object' ? body.proof : {};
+  const category = String(body.category_a || '').trim().toLowerCase();
+  const out = game === 'madehere' ? await madeHereScore(proof, date, deps)
+    : game === 'staircase' ? await staircaseScore(proof, date, category, deps)
+      : await wordChainScore(proof, date, deps);
+  if (!out.ok) return out;
+  const next = { ...body, score: out.score };
+  if (out.letter) next.category_a = out.letter;
+  // The results curve is kept per pair, so the pair is fixed by the game too.
+  next.category_b = { madehere: 'dailyplus', staircase: 'staircase', 'word-chain': 'word chain' }[game];
+  if (game === 'madehere') next.category_a = 'madehere';
+  return { ok: true, body: next };
+}
+
+module.exports = { verifyScore, VERIFIED, MAX_WORDS };
