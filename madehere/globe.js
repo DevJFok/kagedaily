@@ -284,6 +284,7 @@
     var pin = null;
     var sites = [];
     var lineTo = null;
+    var lineStyle = null;
     var locked = false;
     var raf = 0;
     var onPin = typeof opts.onPin === 'function' ? opts.onPin : function () {};
@@ -375,9 +376,21 @@
           if (!started) { ctx.moveTo(p.x, p.y); started = true; }
           else ctx.lineTo(p.x, p.y);
         }
-        ctx.strokeStyle = 'rgba(240, 197, 106, 0.95)';
-        ctx.lineWidth = 2.4 * dpr;
+        ctx.strokeStyle = (lineStyle && lineStyle.color) || 'rgba(240, 197, 106, 0.95)';
+        ctx.lineWidth = 3.5 * dpr;
         ctx.stroke();
+        var mid = vecToLatLon(slerp(a, b, 0.7));
+        var at = lineStyle && project(mid.lat, mid.lon, mats);
+        if (at) {
+          ctx.font = '700 ' + Math.round(13 * dpr) + 'px Outfit, system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.lineWidth = 4 * dpr;
+          ctx.strokeStyle = 'rgba(8,12,20,0.85)';
+          ctx.strokeText(lineStyle.label, at.x, at.y - 10 * dpr);
+          ctx.fillStyle = '#fff';
+          ctx.fillText(lineStyle.label, at.x, at.y - 10 * dpr);
+          ctx.textAlign = 'start';
+        }
       }
       sites.forEach(function (s) {
         mark(s.lat, s.lon, '#7dbe96', '#e8ffe8', s.city || '');
@@ -662,7 +675,8 @@
         locked = false;
         draw();
       },
-      lockReveal: function (guess, revealSites, nearest) {
+      lockReveal: function (guess, revealSites, nearest, line, done) {
+        lineStyle = line || null;
         pin = guess;
         sites = revealSites || [];
         lineTo = nearest || null;
@@ -670,6 +684,7 @@
         var focus = nearest || (sites.length ? sites[0] : null);
         if (focus) revealFocus(focus.lat, focus.lon);
         else draw();
+        if (done) setTimeout(done, 700);
       },
       revealFocus: function (site) {
         if (site) revealFocus(site.lat, site.lon);

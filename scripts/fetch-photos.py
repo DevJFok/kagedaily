@@ -180,13 +180,18 @@ def main():
         time.sleep(1.5)
     gallery_records(media)
     listing = {}
+    started = time.time()
     for pid, query in requests.get('review', {}).items():
+        # Commons slows busy clients a lot. Keep what has arrived rather than losing the whole run.
+        if time.time() - started > 15 * 60:
+            print('review stopped at the time limit, before', pid)
+            break
         os.makedirs(REVIEW, exist_ok=True)
         # "Category:Name" lists a Commons category; anything else is a search.
         if query.startswith('Category:'):
             source = dict(generator='categorymembers', gcmtitle=query, gcmtype='file', gcmlimit='24')
         else:
-            source = dict(generator='search', gsrsearch=query, gsrnamespace='6', gsrlimit='20')
+            source = dict(generator='search', gsrsearch=query, gsrnamespace='6', gsrlimit='3')
         answer = api(prop='imageinfo', iiprop='url|extmetadata|mime', iiurlwidth='500', **source)
         pages = answer.get('query', {}).get('pages', [])
         pages = [x for x in pages if x.get('imageinfo') and x['imageinfo'][0].get('mime') == 'image/jpeg']
@@ -202,7 +207,9 @@ def main():
                 listing[pid].append({'n': n, 'file': page['title'], 'author': entry['author'], 'licence': entry['licence']})
             except Exception as err:
                 print('review skip', page['title'], err)
-            time.sleep(1.5)
+            time.sleep(4)
+            if listing[pid]:
+                break
     with open(MEDIA, 'w') as f:
         json.dump(dict(sorted(media.items())), f, indent=1, ensure_ascii=False)
         f.write('\n')

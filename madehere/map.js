@@ -69,7 +69,7 @@
           'circle-opacity': ['interpolate', ['linear'], ['zoom'],
             1, ['case', ['<=', ['get', 'rank'], 3], 0.9, 0], 4, ['case', ['<=', ['get', 'rank'], 6], 0.95, 0.35], 6, 0.95],
           'circle-radius': lightRadius(0.8) } },
-        { id: 'answer-line', type: 'line', source: 'line', paint: { 'line-color': '#7fd8ff', 'line-width': 2.4 } },
+        { id: 'answer-line', type: 'line', source: 'line', paint: { 'line-color': ['coalesce', ['get', 'color'], '#7fd8ff'], 'line-width': 3.5 } },
       ],
     };
   }
@@ -89,7 +89,7 @@
     map.touchZoomRotate.disableRotation();
     map.keyboard.disableRotation();
 
-    var pin = null, pinMarker = null, siteMarkers = [], locked = false, ready = false, lineData = empty();
+    var pin = null, pinMarker = null, labelMarker = null, siteMarkers = [], locked = false, ready = false, lineData = empty();
 
     function dot(cls, label) {
       var el = document.createElement('div');
@@ -109,16 +109,29 @@
       lineData = { type: 'FeatureCollection', features: features };
       if (ready) map.getSource('line').setData(lineData);
     }
+    function setLabel(at, text, color) {
+      if (labelMarker) labelMarker.remove();
+      labelMarker = null;
+      if (!at) return;
+      var el = document.createElement('div');
+      el.className = 'line-label';
+      el.textContent = text;
+      el.style.borderColor = color;
+      labelMarker = new maplibre.Marker({ element: el, offset: [0, -16] }).setLngLat(at).addTo(map);
+    }
     function clearSites() {
       siteMarkers.forEach(function (m) { m.remove(); });
       siteMarkers = [];
     }
     // Keep the answer above the result card that covers the lower part of the map.
-    function focus(site, zoom) {
-      if (!site) return;
+    function focus(site, zoom, done) {
+      if (!site) { if (done) done(); return; }
       var h = container.clientHeight;
+      var called = false;
+      function finish() { if (!called) { called = true; if (done) done(); } }
       map.easeTo({ center: [site.lon, site.lat], zoom: zoom == null ? map.getZoom() : zoom,
-        offset: [0, -h * 0.24], duration: 900 });
+        offset: [0, -h * 0.24], duration: 1100 });
+      if (done) { map.once('moveend', finish); setTimeout(finish, 1600); }
     }
 
     map.on('load', function () { ready = true; map.getSource('line').setData(lineData); });
@@ -138,11 +151,12 @@
         pin = null;
         locked = false;
         setPinMarker(null);
+        setLabel(null);
         clearSites();
         setLine([]);
         map.easeTo({ zoom: 1.4, duration: 600 });
       },
-      lockReveal: function (guess, sites, nearest) {
+      lockReveal: function (guess, sites, nearest, line, done) {
         pin = guess;
         locked = true;
         setPinMarker(guess);
@@ -152,9 +166,21 @@
         });
         var target = nearest || (sites && sites[0]);
         if (guess && target) {
-          setLine([{ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: greatCircle(guess, target) } }]);
-          focus(target, 3);
-        }
+          var path = greatCircle(guess, target);
+          setLine([{ type: 'Feature', properties: { color: line && line.color }, geometry: { type: 'LineString', coordinates: path } }]);
+          focus(target, 3, function () {
+            // Once the camera stops, put the label on the part of the line that is on screen.
+            if (line && locked) {
+              var w = container.clientWidth, h = container.clientHeight, at = path[56];
+              for (var i = 32; i <= 56; i++) {
+                var pt = map.project(path[i]);
+                if (pt.x > 80 && pt.x < w - 80 && pt.y > 40 && pt.y < h * 0.4) { at = path[i]; break; }
+              }
+              setLabel(at, line.label, line.color);
+            }
+            if (done) done();
+          });
+        } else if (done) done();
       },
       revealFocus: function (site) { focus(site, 3); },
       setLocked: function (v) { locked = !!v; },

@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { createMadeHereStore, legacyPick, shiftDate, DAYS } = require('../lib/madeHereDays');
+const { PLAN, createMadeHereStore, legacyPick, shiftDate, DAYS } = require('../lib/madeHereDays');
 const { seedProducts, liveProducts } = require('../lib/madeHereCatalog');
 const browser = require('../../../madehere/daily.js');
 
@@ -30,7 +30,7 @@ function memoryDb() {
     runTransaction: async (fn) => fn({ get: async (ref) => snap(ref.path), set: (ref, v) => docs.set(ref.path, v) }),
   };
 }
-const storeFor = (db, list = () => products) => createMadeHereStore(db, { build: async () => list(), seedKey: 'a' });
+const storeFor = (db, list = () => products, plan = {}) => createMadeHereStore(db, { build: async () => list(), seedKey: 'a', plan });
 
 test('the server copy of the old pick matches the browser', () => {
   for (const date of ['2026-12-24', '2026-12-25', '2027-02-11']) {
@@ -88,4 +88,25 @@ test('a page load reads the catalog once, not every product', async () => {
   assert.equal(built, 1);
   await createMadeHereStore(db, { build: async () => { built++; return products; }, seedKey: 'b' }).catalog();
   assert.equal(built, 2);
+});
+
+test('an admin can replace a day that has started, and it shows at once', async () => {
+  const db = memoryDb();
+  const store = storeFor(db);
+  const first = ids((await store.day('2027-01-05', '2027-01-05')).products);
+  const want = ids(products.filter((p) => !p.practiceOnly && !first.includes(p.id)).slice(0, 5));
+  assert.equal(await store.replace('2027-01-05', want.slice(0, 4)), false);
+  assert.equal(await store.replace('2027-01-05', want), true);
+  assert.deepEqual(ids((await store.day('2027-01-05', '2027-01-05')).products), want);
+});
+
+test('days picked in code are used unless an admin entry replaces them', async () => {
+  for (const [date, want] of Object.entries(PLAN)) {
+    const db = memoryDb();
+    assert.deepEqual(ids((await storeFor(db, () => products, PLAN).day(date, date)).products), want, date);
+  }
+  const db = memoryDb();
+  const own = ids(products.filter((p) => !p.practiceOnly).slice(0, 5));
+  db.docs.set('kagedaily_madehere_archive/2026-12-26', { date: '2026-12-26', product_ids: own });
+  assert.deepEqual(ids((await storeFor(db, () => products, PLAN).day('2026-12-26', '2026-12-26')).products), own);
 });

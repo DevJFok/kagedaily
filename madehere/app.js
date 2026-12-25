@@ -151,7 +151,6 @@
       score: result.score,
       site: result.site,
     });
-    globe.lockReveal(pin, product.locations, result.site);
     $('lockBtn').hidden = true;
     $('clearPin').hidden = true;
     $('nextBtn').hidden = true;
@@ -160,7 +159,7 @@
     $('revealTitle').textContent = result.site
       ? (result.site.city + ', ' + result.site.country)
       : 'No site';
-    $('revealDistance').textContent = scoring.formatKm(result.km) + ' km from nearest valid site';
+    $('revealDistance').textContent = scoring.formatDistance(result.km) + ' from nearest valid site';
     $('revealScore').textContent = '+' + result.score;
     $('revealFact').textContent = product.fact;
     showPhoto(product);
@@ -171,8 +170,14 @@
       li.textContent = loc.city + ', ' + loc.country;
       list.appendChild(li);
     });
-    show('reveal', true);
-    if (result.site && globe.revealFocus) globe.revealFocus(result.site);
+    // Pan to the answer first; the card slides up once the camera has stopped.
+    var shown = state, round = state.round;
+    var line = { color: scoring.lineColor(result.km), label: scoring.formatDistance(result.km) };
+    globe.lockReveal(pin, product.locations, result.site, line, function () {
+      setTimeout(function () {
+        if (state === shown && state.round === round) show('reveal', true);
+      }, 200);
+    });
     persist();
   }
 

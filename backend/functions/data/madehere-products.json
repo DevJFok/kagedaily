@@ -1674,6 +1674,463 @@
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kikkoman_soysauce.jpg?width=500",
       "image_page": "https://commons.wikimedia.org/wiki/File:Kikkoman_soysauce.jpg",
       "image_credit": "Creative Tools · CC BY 2.0"
+    },
+    {
+      "id": "moet-chandon-brut",
+      "name": "Moët & Chandon Champagne",
+      "emoji": "🍾",
+      "fact": "Moët & Chandon was founded in Épernay in 1743, and its cellars run beneath the town.",
+      "locations": [
+        {
+          "lat": 49.043,
+          "lon": 3.959,
+          "city": "Épernay",
+          "country": "France",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "heineken",
+      "name": "Heineken lager",
+      "emoji": "🍺",
+      "fact": "Heineken is brewed in many countries; this round counts its big Dutch breweries at Zoeterwoude and ’s-Hertogenbosch.",
+      "locations": [
+        {
+          "lat": 52.115,
+          "lon": 4.515,
+          "city": "Zoeterwoude",
+          "country": "Netherlands",
+          "continent": "Europe"
+        },
+        {
+          "lat": 51.697,
+          "lon": 5.304,
+          "city": "'s-Hertogenbosch",
+          "country": "Netherlands",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "perrier",
+      "name": "Perrier sparkling water",
+      "emoji": "🫧",
+      "fact": "Perrier is bottled at its spring in Vergèze, in the south of France.",
+      "locations": [
+        {
+          "lat": 43.745,
+          "lon": 4.22,
+          "city": "Vergèze",
+          "country": "France",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "fiji-water",
+      "name": "FIJI Water",
+      "emoji": "💧",
+      "fact": "FIJI Water is bottled at the source in the Yaqara Valley on Fiji’s main island, Viti Levu.",
+      "locations": [
+        {
+          "lat": -17.45,
+          "lon": 177.98,
+          "city": "Yaqara",
+          "country": "Fiji",
+          "continent": "Oceania"
+        }
+      ]
+    },
+    {
+      "id": "angostura-bitters",
+      "name": "Angostura aromatic bitters",
+      "emoji": "🍹",
+      "fact": "Angostura bitters are made in Laventille, on the edge of Port of Spain.",
+      "locations": [
+        {
+          "lat": 10.65,
+          "lon": -61.49,
+          "city": "Port of Spain",
+          "country": "Trinidad and Tobago",
+          "continent": "North America"
+        }
+      ]
+    },
+    {
+      "id": "huy-fong-sriracha",
+      "name": "Huy Fong Sriracha",
+      "emoji": "🌶️",
+      "fact": "The rooster-bottle Sriracha is made by Huy Foods in Irwindale, California.",
+      "locations": [
+        {
+          "lat": 34.107,
+          "lon": -117.935,
+          "city": "Irwindale",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ]
+    },
+    {
+      "id": "vegemite",
+      "name": "Vegemite",
+      "emoji": "🫙",
+      "fact": "Vegemite has been made in Melbourne since the 1920s, today at Port Melbourne.",
+      "locations": [
+        {
+          "lat": -37.83,
+          "lon": 144.92,
+          "city": "Port Melbourne",
+          "country": "Australia",
+          "continent": "Oceania"
+        }
+      ]
+    },
+    {
+      "id": "pringles-original",
+      "name": "Pringles Original",
+      "emoji": "🥔",
+      "fact": "Pringles are made at plants in Tennessee, Belgium and Poland, among others.",
+      "locations": [
+        {
+          "lat": 35.61,
+          "lon": -88.81,
+          "city": "Jackson",
+          "country": "United States",
+          "continent": "North America"
+        },
+        {
+          "lat": 51.02,
+          "lon": 4.48,
+          "city": "Mechelen",
+          "country": "Belgium",
+          "continent": "Europe"
+        },
+        {
+          "lat": 52.23,
+          "lon": 19.36,
+          "city": "Kutno",
+          "country": "Poland",
+          "continent": "Europe"
+        },
+        {
+          "lat": 2.77,
+          "lon": 101.76,
+          "city": "Enstek",
+          "country": "Malaysia",
+          "continent": "Asia"
+        }
+      ]
+    },
+    {
+      "id": "parmigiano-reggiano",
+      "name": "Parmigiano Reggiano",
+      "emoji": "🧀",
+      "fact": "By law Parmigiano Reggiano comes only from a small area of northern Italy around Parma and Reggio Emilia.",
+      "locations": [
+        {
+          "lat": 44.8,
+          "lon": 10.33,
+          "city": "Parma",
+          "country": "Italy",
+          "continent": "Europe"
+        },
+        {
+          "lat": 44.7,
+          "lon": 10.63,
+          "city": "Reggio Emilia",
+          "country": "Italy",
+          "continent": "Europe"
+        },
+        {
+          "lat": 44.65,
+          "lon": 10.93,
+          "city": "Modena",
+          "country": "Italy",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "haribo-goldbears",
+      "name": "Haribo Goldbears",
+      "emoji": "🐻",
+      "fact": "Haribo comes from HAns RIegel BOnn. Goldbears are made in Germany and also in Wisconsin, among other places.",
+      "locations": [
+        {
+          "lat": 50.71,
+          "lon": 7.1,
+          "city": "Bonn",
+          "country": "Germany",
+          "continent": "Europe"
+        },
+        {
+          "lat": 51.17,
+          "lon": 7.08,
+          "city": "Solingen",
+          "country": "Germany",
+          "continent": "Europe"
+        },
+        {
+          "lat": 50.57,
+          "lon": 7.09,
+          "city": "Grafschaft",
+          "country": "Germany",
+          "continent": "Europe"
+        },
+        {
+          "lat": 42.55,
+          "lon": -87.93,
+          "city": "Pleasant Prairie",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ]
+    },
+    {
+      "id": "vespa-primavera",
+      "name": "Vespa Primavera scooter",
+      "emoji": "🛵",
+      "fact": "Vespas come from Piaggio in Pontedera, Italy, with further plants in Vietnam and India.",
+      "locations": [
+        {
+          "lat": 43.66,
+          "lon": 10.63,
+          "city": "Pontedera",
+          "country": "Italy",
+          "continent": "Europe"
+        },
+        {
+          "lat": 21.28,
+          "lon": 105.6,
+          "city": "Vinh Phuc",
+          "country": "Vietnam",
+          "continent": "Asia"
+        },
+        {
+          "lat": 18.15,
+          "lon": 74.58,
+          "city": "Baramati",
+          "country": "India",
+          "continent": "Asia"
+        },
+        {
+          "lat": -6.2,
+          "lon": 106.85,
+          "city": "Jakarta",
+          "country": "Indonesia",
+          "continent": "Asia"
+        }
+      ]
+    },
+    {
+      "id": "royal-enfield-classic-350",
+      "name": "Royal Enfield Classic 350",
+      "emoji": "🏍️",
+      "fact": "Royal Enfield began in England, but its motorcycles are now built around Chennai.",
+      "locations": [
+        {
+          "lat": 12.84,
+          "lon": 79.95,
+          "city": "Chennai",
+          "country": "India",
+          "continent": "Asia"
+        }
+      ]
+    },
+    {
+      "id": "john-deere-8r",
+      "name": "John Deere 8R tractor",
+      "emoji": "🚜",
+      "fact": "John Deere assembles its large 8R tractors in Waterloo, Iowa.",
+      "locations": [
+        {
+          "lat": 42.49,
+          "lon": -92.34,
+          "city": "Waterloo",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ]
+    },
+    {
+      "id": "stetson-hat",
+      "name": "Stetson cowboy hat",
+      "emoji": "🤠",
+      "fact": "Stetson hats are made in Garland, Texas.",
+      "locations": [
+        {
+          "lat": 32.91,
+          "lon": -96.64,
+          "city": "Garland",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ]
+    },
+    {
+      "id": "barbour-wax-jacket",
+      "name": "Barbour wax jacket",
+      "emoji": "🧥",
+      "fact": "Barbour has made and re-waxed its jackets in South Shields, in north-east England, for generations.",
+      "locations": [
+        {
+          "lat": 54.98,
+          "lon": -1.43,
+          "city": "South Shields",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "havaianas",
+      "name": "Havaianas flip-flops",
+      "emoji": "🩴",
+      "fact": "Havaianas are made in Brazil, at Campina Grande in the north-east and Montes Claros in Minas Gerais.",
+      "locations": [
+        {
+          "lat": -7.23,
+          "lon": -35.88,
+          "city": "Campina Grande",
+          "country": "Brazil",
+          "continent": "South America"
+        },
+        {
+          "lat": -16.73,
+          "lon": -43.86,
+          "city": "Montes Claros",
+          "country": "Brazil",
+          "continent": "South America"
+        }
+      ]
+    },
+    {
+      "id": "panama-hat",
+      "name": "Panama hat",
+      "emoji": "👒",
+      "fact": "Despite the name, Panama hats are woven in Ecuador, around Montecristi and Cuenca.",
+      "locations": [
+        {
+          "lat": -1.05,
+          "lon": -80.66,
+          "city": "Montecristi",
+          "country": "Ecuador",
+          "continent": "South America"
+        },
+        {
+          "lat": -2.9,
+          "lon": -79.0,
+          "city": "Cuenca",
+          "country": "Ecuador",
+          "continent": "South America"
+        }
+      ]
+    },
+    {
+      "id": "waterford-crystal",
+      "name": "Waterford crystal",
+      "emoji": "🥂",
+      "fact": "Much Waterford is now made elsewhere; this round counts the crystal works that still operates in the city of Waterford.",
+      "locations": [
+        {
+          "lat": 52.26,
+          "lon": -7.11,
+          "city": "Waterford",
+          "country": "Ireland",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "opinel-knife",
+      "name": "Opinel folding knife",
+      "emoji": "🔪",
+      "fact": "Opinel’s wooden-handled knives are made in Chambéry, in the French Alps.",
+      "locations": [
+        {
+          "lat": 45.57,
+          "lon": 5.92,
+          "city": "Chambéry",
+          "country": "France",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "duralex-picardie",
+      "name": "Duralex Picardie glass",
+      "emoji": "🥛",
+      "fact": "Duralex tempered glasses are made at La Chapelle-Saint-Mesmin, near Orléans.",
+      "locations": [
+        {
+          "lat": 47.89,
+          "lon": 1.84,
+          "city": "La Chapelle-Saint-Mesmin",
+          "country": "France",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "weber-kettle",
+      "name": "Weber kettle grill",
+      "emoji": "🍖",
+      "fact": "Weber builds its kettle grills in Huntley, Illinois, near Chicago.",
+      "locations": [
+        {
+          "lat": 42.17,
+          "lon": -88.43,
+          "city": "Huntley",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ]
+    },
+    {
+      "id": "bosendorfer-grand",
+      "name": "Bösendorfer grand piano",
+      "emoji": "🎹",
+      "fact": "Bösendorfer, founded in Vienna in 1828, builds its pianos in Wiener Neustadt.",
+      "locations": [
+        {
+          "lat": 47.81,
+          "lon": 16.25,
+          "city": "Wiener Neustadt",
+          "country": "Austria",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "corona-extra",
+      "name": "Corona Extra beer",
+      "emoji": "🍻",
+      "fact": "Every bottle of Corona Extra is brewed in Mexico.",
+      "locations": [
+        {
+          "lat": 19.44,
+          "lon": -99.19,
+          "city": "Mexico City",
+          "country": "Mexico",
+          "continent": "North America"
+        },
+        {
+          "lat": 28.42,
+          "lon": -100.77,
+          "city": "Nava",
+          "country": "Mexico",
+          "continent": "North America"
+        },
+        {
+          "lat": 22.88,
+          "lon": -102.62,
+          "city": "Zacatecas",
+          "country": "Mexico",
+          "continent": "North America"
+        }
+      ]
     }
   ],
   "retired": [

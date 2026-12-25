@@ -4,6 +4,10 @@
 // The admin schedule (kagedaily_madehere_archive) wins when a day is first chosen.
 const { dailyIds } = require('./madeHereCatalog');
 
+// Days picked ahead in the code. An admin entry for the same date wins.
+const PLAN = require('../data/madehere-schedule.json');
+const CARS = new Set(['\u{1F697}', '\u{1F699}', '\u{1F698}', '\u{1F695}', '\u{1F3CE}\uFE0F', '\u{1F6FB}', '\u{1F40E}']);
+
 const DAYS = 'kagedaily_madehere_days';
 const ARCHIVE = 'kagedaily_madehere_archive';
 const SNAPSHOT = 'kagedaily_madehere_snapshot/catalog';
@@ -53,14 +57,17 @@ function scheduledPick(products, ids) {
   return ids.map((id) => products.find((p) => p.id === id));
 }
 
-// Five products not used nearby. If the pool is too small for that, the least recently blocked fill in.
+// Five products not used nearby, with at most one car. If the pool is too small for that, the rest fill in.
 function freshPick(products, date, recent) {
   const pool = seededShuffle(products.filter((p) => !p.practiceOnly), hashDate(date));
   const fresh = pool.filter((p) => !recent.has(p.id));
-  return fresh.concat(pool.filter((p) => recent.has(p.id))).slice(0, ROUNDS);
+  const ordered = fresh.concat(pool.filter((p) => recent.has(p.id)));
+  let cars = 0;
+  const picked = ordered.filter((p) => !CARS.has(p.emoji) || ++cars === 1).slice(0, ROUNDS);
+  return picked.concat(ordered.filter((p) => !picked.includes(p))).slice(0, ROUNDS);
 }
 
-function createMadeHereStore(db, { build, seedKey, now = () => Date.now() }) {
+function createMadeHereStore(db, { build, seedKey, plan = PLAN, now = () => Date.now() }) {
   let cached = null;
   const knownDays = new Map();
 
@@ -86,9 +93,13 @@ function createMadeHereStore(db, { build, seedKey, now = () => Date.now() }) {
     return snap.exists ? snap.data() : null;
   };
 
+  // The admin's entry for a date, or the one picked ahead in the code.
+  const planned = async (date) => (await read(ARCHIVE, date)) || (plan[date] ? { date, product_ids: plan[date] } : null);
+
   // Returns the stored day. Only `today` is ever chosen; other dates are returned only if already stored.
   async function day(date, today) {
-    if (knownDays.has(date)) return knownDays.get(date);
+    // Today can still be replaced by an admin, so only past days are remembered.
+    if (date !== today && knownDays.has(date)) return knownDays.get(date);
     let found = await read(DAYS, date);
     if (!found && date === today) found = await choose(date);
     if (found) knownDays.set(date, found);
@@ -99,7 +110,7 @@ function createMadeHereStore(db, { build, seedKey, now = () => Date.now() }) {
     const products = await catalog();
     const first = await db.collection(DAYS).orderBy('date').limit(1).get();
     const firstStored = first.empty ? date : first.docs[0].data().date;
-    const own = await read(ARCHIVE, date);
+    const own = await planned(date);
     let picked = own ? scheduledPick(products, own.product_ids) : null;
     const scheduled = !!picked;
     // With nothing stored yet, today may already have been played with the old pick.
@@ -109,12 +120,12 @@ function createMadeHereStore(db, { build, seedKey, now = () => Date.now() }) {
       const add = (ids) => (ids || []).forEach((id) => recent.add(id));
       for (let i = 1; i < NO_REPEAT_DAYS; i++) {
         const back = shiftDate(date, -i);
-        const [stored, planned, ahead] = await Promise.all([
-          read(DAYS, back), read(ARCHIVE, back), read(ARCHIVE, shiftDate(date, i)),
+        const [stored, before, ahead] = await Promise.all([
+          read(DAYS, back), planned(back), planned(shiftDate(date, i)),
         ]);
         add(ahead && ahead.product_ids);
         if (stored) add(stored.products.map((p) => p.id));
-        else if (planned) add(planned.product_ids);
+        else if (before) add(before.product_ids);
         else if (back < firstStored) add(legacyPick(products, back).map((p) => p.id));
       }
       picked = freshPick(products, date, recent);
@@ -130,8 +141,18 @@ function createMadeHereStore(db, { build, seedKey, now = () => Date.now() }) {
   }
 
   const isStored = async (date) => !!(await read(DAYS, date));
+  const stored = (date) => read(DAYS, date);
 
-  return { rebuild, catalog, day, isStored };
+  // An admin's deliberate change to a day that has already started. False if the ids are not five daily products.
+  async function replace(date, ids) {
+    const picked = scheduledPick(await catalog(), ids);
+    if (!picked) return false;
+    await db.doc(`${DAYS}/${date}`).set({ date, products: picked, scheduled: true, created_at: new Date(now()) });
+    knownDays.delete(date);
+    return true;
+  }
+
+  return { rebuild, catalog, day, isStored, stored, replace };
 }
 
-module.exports = { createMadeHereStore, legacyPick, freshPick, scheduledPick, shiftDate, NO_REPEAT_DAYS, DAYS, SNAPSHOT };
+module.exports = { PLAN, createMadeHereStore, legacyPick, freshPick, scheduledPick, shiftDate, NO_REPEAT_DAYS, DAYS, SNAPSHOT };

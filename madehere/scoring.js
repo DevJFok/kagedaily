@@ -121,7 +121,19 @@
     return String(Math.round(km));
   }
 
+  // The answer line runs green to yellow to red with the points the distance earns.
+  function lineColor(km) {
+    return 'hsl(' + Math.round(closeness(km) * 1.2) + ', 85%, 55%)';
+  }
+
+  function formatDistance(km) {
+    if (!(km >= 0) || !isFinite(km)) return '—';
+    return formatKm(km * 0.621371) + ' miles / ' + formatKm(km) + ' km';
+  }
+
   var api = {
+    lineColor: lineColor,
+    formatDistance: formatDistance,
     EARTH_KM: EARTH_KM,
     FULL_KM: FULL_KM,
     FALLOFF_KM: FALLOFF_KM,
