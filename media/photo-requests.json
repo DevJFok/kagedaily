@@ -1,30 +1,5 @@
 {
-  "review": {
-    "moet-chandon-brut": "Moët Chandon Impérial bottle",
-    "heineken": "Heineken beer bottle",
-    "perrier": "Perrier bottle",
-    "fiji-water": "Fiji Water bottle",
-    "angostura-bitters": "Angostura bitters bottle",
-    "huy-fong-sriracha": "Huy Fong sriracha bottle",
-    "vegemite": "Vegemite jar",
-    "pringles-original": "Pringles can Original",
-    "parmigiano-reggiano": "Parmigiano Reggiano wheel",
-    "haribo-goldbears": "Haribo Goldbären",
-    "vespa-primavera": "Vespa Primavera scooter",
-    "royal-enfield-classic-350": "Royal Enfield Classic 350",
-    "john-deere-8r": "John Deere 8R tractor",
-    "stetson-hat": "Stetson cowboy hat",
-    "barbour-wax-jacket": "Barbour wax jacket",
-    "havaianas": "Havaianas flip flops",
-    "panama-hat": "Panama hat Ecuador",
-    "waterford-crystal": "Waterford crystal glass",
-    "opinel-knife": "Opinel knife No 8",
-    "duralex-picardie": "Duralex Picardie glass",
-    "weber-kettle": "Weber kettle grill",
-    "bosendorfer-grand": "Bösendorfer grand piano",
-    "tim-tam": "Tim Tam biscuits",
-    "corona-extra": "Corona Extra bottle"
-  },
+  "review": {},
   "replace": {
     "iphone-17": "File:Black iPhone 17.jpg",
     "chanel-no5": "File:CHANEL N°5.jpg"
