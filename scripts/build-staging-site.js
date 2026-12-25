@@ -87,7 +87,6 @@ fs.rmSync(path.join(OUT, 'CNAME'), { force: true }); // staging is not a custom 
 
 for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html', 'contact.html', 'archive/index.html', 'entendre/index.html', 'staircase/index.html', 'gallery/index.html', 'which-first/index.html', 'word-chain/index.html', 'madehere/index.html', 'orderup/index.html', 'stock/index.html']) edit(f, htmlStaging);
 const layout = require('./site-layout')({ OUT, edit, copyDir });
-layout.addArchiveMenuLinks();
 const madeHereBoardAdded = layout.addMadeHereBoard();
 require('./add-orderup')({ edit, mustReplace });
 

@@ -1,6 +1,7 @@
 // OrderUp: three rankings a day, played one after another. In each, the player gets one block for free, then places 20 more, highest value at the top.
 // The server holds the day's order and the values, and judges each placement. A value reaches the browser only
-// after its block has been placed (or that topic has ended). A mistake ends only that topic. Staging only for now.
+// after its block has been placed (or that topic has ended). A mistake ends only that topic. 
+// The day runs easy, medium, hard, and each topic opens with blocks that are far apart.
 // No Firebase imports here, so the rules can be tested with an in-memory store.
 const { projectId, STAGING_PROJECT, PROD_PROJECT } = require('./instanceLimits');
 
@@ -36,14 +37,46 @@ function validTopic(t) {
 const readyTopics = (topics) => topics.filter((t) => t.status === 'approved' && validTopic(t))
   .sort((a, b) => (a.seq - b.seq) || (a.id < b.id ? -1 : 1));
 
-// The admin's three picks for a date win. Otherwise topics take turns, three per day, in their listed order.
+// How well people know each ranking: 1 easy, 2 medium, 3 hard. A topic not listed here counts as medium.
+const LEVELS = {
+  'country-population': 1, 'country-area': 1, 'us-state-population': 1, 'us-state-area': 1,
+  'tallest-buildings': 3, 'highest-mountains': 3, 'busiest-airports': 3, 'spotify-streams': 3, 'youtube-views': 3,
+  'nfl-passing': 3, 'nfl-rushing': 3, 'nba-rebounds': 3, 'planet-moons': 3, 'suspension-bridges': 3,
+};
+const levelOf = (topic) => LEVELS[topic.id] || 2;
+const easiestFirst = (list) => list.slice().sort((a, b) => levelOf(a) - levelOf(b));
+
+// The admin's three picks for a date win. Otherwise each day takes one easy, one medium and one hard topic,
+// each level taking turns in its listed order. Either way the day is played easiest first.
 function topicsForDate(topics, date, picks) {
   const ready = readyTopics(topics);
   if (ready.length < PER_DAY) return null;
   const chosen = (picks || []).map((id) => ready.find((t) => t.id === id)).filter(Boolean);
-  if (chosen.length === PER_DAY && new Set(picks).size === PER_DAY) return chosen;
-  const start = (Math.floor(Date.parse(date + 'T00:00:00Z') / 86400000) * PER_DAY) % ready.length;
-  return Array.from({ length: PER_DAY }, (_, i) => ready[(start + i) % ready.length]);
+  if (chosen.length === PER_DAY && new Set(picks).size === PER_DAY) return easiestFirst(chosen);
+  const day = Math.floor(Date.parse(date + 'T00:00:00Z') / 86400000);
+  const byLevel = [1, 2, 3].map((level) => ready.filter((t) => levelOf(t) === level));
+  if (byLevel.every((list) => list.length)) return byLevel.map((list) => list[day % list.length]);
+  const start = (day * PER_DAY) % ready.length;
+  return easiestFirst(Array.from({ length: PER_DAY }, (_, i) => ready[(start + i) % ready.length]));
+}
+
+// The order blocks are dealt in. The free block comes from one end of the ranking and the first placement from
+// the other; each later block is one of those furthest (by rank) from everything dealt, so gaps narrow as you go.
+function rampOrder(items, random = Math.random) {
+  const ranked = items.slice().sort((a, b) => b.value - a.value);
+  const last = ranked.length - 1;
+  const pick = (list) => list[Math.floor(random() * list.length)];
+  const top = random() < 0.5;
+  const dealt = [pick(top ? [0, 1] : [last - 1, last])];
+  dealt.push(pick(top ? [last - 1, last] : [0, 1]));
+  while (dealt.length < ranked.length) {
+    const rest = ranked.map((_, i) => i).filter((i) => !dealt.includes(i));
+    const gap = rest.map((i) => Math.min(...dealt.map((d) => Math.abs(d - i))));
+    const most = Math.max(...gap);
+    // One rank of slack keeps the order from being predictable.
+    dealt.push(pick(rest.filter((i, n) => gap[n] >= Math.max(1, most - 1))));
+  }
+  return dealt.map((i) => ranked[i]);
 }
 
 // A copy of the whole day, so later edits to a topic never change a day people have played.
@@ -56,7 +89,7 @@ function buildDay(topics, date, random) {
       value_label: topic.value_label,
       as_of: topic.as_of,
       source_url: topic.source_url,
-      items: shuffle(topic.items, random).map((i) => ({ name: i.name, value: i.value, display: i.display })),
+      items: rampOrder(topic.items, random).map((i) => ({ name: i.name, value: i.value, display: i.display })),
     })),
   };
 }
@@ -153,6 +186,6 @@ function checkTopic(input) {
 }
 
 module.exports = {
-  PLACEMENTS, BLOCKS, PER_DAY, orderUpEnabled, scoreFor, shuffle, validTopic, readyTopics, topicsForDate, buildDay, freshRun,
+  PLACEMENTS, BLOCKS, PER_DAY, orderUpEnabled, scoreFor, shuffle, validTopic, readyTopics, topicsForDate, levelOf, rampOrder, buildDay, freshRun,
   currentRound, dayOver, totalScore, stackOf, view, judge, checkTopic,
 };
