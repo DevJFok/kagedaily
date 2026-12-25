@@ -198,11 +198,7 @@
         ]
       },
       {
-<<<<<<< HEAD
-        "regex": "^(/|/(about|contact|privacy|leaderboard|staircase|word-chain|madehere|entendre|gallery|which-first|archive|admin)/?)$",
-=======
         "regex": "^(/|/(about|contact|privacy|leaderboard|staircase|word-chain|madehere|orderup|stock|entendre|gallery|which-first|archive|admin)/?)$",
->>>>>>> origin/staging-platform
         "headers": [
           {
             "key": "Cache-Control",
