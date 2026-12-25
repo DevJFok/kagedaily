@@ -1,6 +1,8 @@
 // MadeHere product catalog. Staging admin creates and edits these records.
 // The seed file is the current products.json catalog, so existing ids keep working.
 
+const crypto = require('crypto');
+
 const seed = require('../data/madehere-products.json');
 
 // Factory data that the seed has since corrected. A stored record still holding
@@ -145,6 +147,11 @@ function isSuperseded(doc) {
     && (doc.locations || []).map((l) => l.city).join('|') === old.cities.join('|');
 }
 
+// Names the data the saved catalog copy was built from. A deploy that changes any of it rebuilds the copy.
+function catalogSeedKey(records) {
+  return crypto.createHash('sha1').update(JSON.stringify([seedProducts(), records, superseded])).digest('hex');
+}
+
 // Catalog as served: retired ids are dropped, and records saved before photos
 // existed pick up the seed photo.
 function liveProducts(docs) {
@@ -176,6 +183,7 @@ module.exports = {
   validateProduct,
   publicProduct,
   liveProducts,
+  catalogSeedKey,
   RETIRED_IDS,
   dailyIds,
 };

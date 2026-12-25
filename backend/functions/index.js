@@ -12,7 +12,7 @@ const {
   BOARD_GAMES, formatBoard, normalizeLimit, normalizeView, publicHandle,
 } = require('./lib/leaderboardService');
 const {
-  seedProducts, publicProduct, validateProduct, dailyIds, liveProducts,
+  seedProducts, publicProduct, validateProduct, dailyIds, liveProducts, catalogSeedKey,
 } = require('./lib/madeHereCatalog');
 const { orderUpEnabled, view, dayOver, totalScore, readyTopics, checkTopic, PER_DAY } = require('./lib/orderupService');
 const { createOrderUpStore } = require('./lib/orderupStore');
@@ -295,7 +295,7 @@ let madeHere = null;
 function madeHereStore() {
   if (!madeHere) {
     const db = admin.firestore();
-    const seedKey = require('crypto').createHash('sha1').update(JSON.stringify([seedProducts(), media.records])).digest('hex');
+    const seedKey = catalogSeedKey(media.records);
     madeHere = createMadeHereStore(db, {
       seedKey,
       build: async () => {
