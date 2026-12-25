@@ -262,16 +262,19 @@
     $('endScore').textContent = String(state.total);
     $('endStreak').textContent = 'Streak ' + (streak.count || 0);
     $('endHigh').textContent = 'High score ' + high;
+    $('saveNote').hidden = !(roomCode || (state.mode === 'daily' && root.postScore));
+    $('saveNote').textContent = roomCode
+      ? 'Private room round — score shared with the room.'
+      : (state.mode === 'daily' && root.postScore ? 'Saving score…' : '');
     if (state.mode === 'daily' && !roomCode) {
       root.ScoreCurve.show({ game: 'madehere', date: state.date, a: 'madehere', b: 'dailyplus', score: state.total,
+        // A day finished before pins were kept cannot be sent to the server.
+        post: state.results.every(function (r) { return r.pin; }),
+        onSaved: function (ok) { $('saveNote').textContent = ok ? 'Score saved.' : 'Couldn’t save score.'; },
         proof: { pins: state.results.filter(function (r) { return r.pin; }).map(function (r) { return { id: r.id, lat: r.pin.lat, lon: r.pin.lon }; }) } });
     } else {
       root.ScoreCurve.hide();
     }
-    $('saveNote').hidden = !(roomCode || (state.mode === 'daily' && root.postScore));
-    $('saveNote').textContent = roomCode
-      ? 'Private room round — score shared with the room.'
-      : (state.mode === 'daily' && root.postScore ? 'Score saved.' : '');
     $('privateRoomEnd').hidden = !!roomCode;
     $('practiceAgain').hidden = !!roomCode;
     show('end', true);

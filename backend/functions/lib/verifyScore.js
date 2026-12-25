@@ -31,7 +31,7 @@ const clean = (words) => (Array.isArray(words) ? words.slice(0, MAX_WORDS) : [])
 // deps: madeHereDay(date) -> { products } | null, word(w) -> { categories } | null,
 //       scheduled(game, date) -> the admin's category or letter for that date, or ''.
 async function madeHereScore(proof, date, deps) {
-  if (!Array.isArray(proof.pins)) return refuse('missing pins');
+  if (!Array.isArray(proof.pins) || !proof.pins.length) return refuse('missing pins');
   const day = await deps.madeHereDay(date);
   if (!day) return refuse('no puzzle for that date');
   const left = new Map(day.products.map((p) => [p.id, p]));
