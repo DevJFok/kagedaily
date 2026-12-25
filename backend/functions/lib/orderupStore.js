@@ -1,7 +1,7 @@
 // Firestore side of OrderUp.
 //   kagedaily_orderup_topics/{id}       title, value_label, as_of, source_url, status (draft|approved), seq, items[21]
-//   kagedaily_orderup_picks/{date}      the admin's three topics for a date (optional)
-//   kagedaily_orderup_schedule/{date}   the day's three topics and block order, fixed once the first player arrives
+//   kagedaily_orderup_picks/{date}      the admin's topics for a date (optional)
+//   kagedaily_orderup_schedule/{date}   the day's topics and block order, fixed once the first player arrives
 //   kagedaily_orderup_runs/{date_uid}   how far one player got (one run per player per day)
 // Finished scores are saved like every other game, under scores/orderup/{uid}/{date}.
 const { topicsForDate, buildDay, freshRun, judge } = require('./orderupService');
@@ -12,7 +12,8 @@ const RUNS = 'kagedaily_orderup_runs';
 const PICKS = 'kagedaily_orderup_picks';
 
 // Days and runs saved by the old one-topic version are treated as not there.
-const runOf = (snap) => (snap.exists && Array.isArray(snap.data().rounds) ? snap.data() : freshRun());
+const runOf = (snap, count) => (snap.exists && Array.isArray(snap.data().rounds) && snap.data().rounds.length === count
+  ? snap.data() : freshRun(count));
 const isDay = (snap) => snap.exists && Array.isArray(snap.data().topics);
 
 function createOrderUpStore(db) {
@@ -50,14 +51,14 @@ function createOrderUpStore(db) {
     });
   }
 
-  async function run(date, uid) {
-    return runOf(await runRef(date, uid).get());
+  async function run(date, uid, count) {
+    return runOf(await runRef(date, uid).get(), count);
   }
 
   async function place(today, uid, round, step, index) {
     const ref = runRef(today.date, uid);
     return db.runTransaction(async (tx) => {
-      const result = judge(today, runOf(await tx.get(ref)), round, step, index);
+      const result = judge(today, runOf(await tx.get(ref), today.topics.length), round, step, index);
       if (result.correct !== null) tx.set(ref, { ...result.run, date: today.date, uid, updated_at: new Date() });
       return result;
     });
@@ -75,7 +76,7 @@ function createOrderUpStore(db) {
     return { ...topic, seq };
   }
 
-  // What the admin page shows for each date: the three picks, and whether the day is already fixed.
+  // What the admin page shows for each date: the picks, and whether the day is already fixed.
   async function schedule(dates) {
     const all = await topics();
     return Promise.all(dates.map(async (date) => {

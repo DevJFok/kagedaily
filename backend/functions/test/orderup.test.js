@@ -24,29 +24,29 @@ test('OrderUp runs in the staging and live projects only', () => {
   assert.ok(gamesFor({ GCLOUD_PROJECT: 'kagedaily' }).includes('orderup'));
 });
 
-test('three different topics a day, taken in turn, unless the admin picks', () => {
+test('two different topics a day, taken in turn, unless the admin picks', () => {
   const ids = (d, p) => topicsForDate(topics, d, p).map((t) => t.id);
-  assert.equal(new Set(ids('2026-12-24').concat(ids('2026-12-25'))).size, 6);
-  const picks = [topics[5].id, topics[1].id, topics[9].id];
+  assert.equal(new Set(ids('2026-12-24').concat(ids('2026-12-25'))).size, 4);
+  const picks = [topics[5].id, topics[1].id];
   assert.deepEqual(ids('2026-12-24', picks), picks);
-  assert.deepEqual(ids('2026-12-24', [picks[0], picks[0], picks[1]]), ids('2026-12-24'));
-  assert.equal(topicsForDate(topics.slice(0, 2), '2026-12-24'), null);
+  assert.deepEqual(ids('2026-12-24', [picks[0], picks[0]]), ids('2026-12-24'));
+  assert.equal(topicsForDate(topics.slice(0, 1), '2026-12-24'), null);
 });
 
 test('no value is sent before the first placement, and later topics stay hidden', () => {
   const v = view(day, freshRun());
   assert.deepEqual(v.stack, [{ name: day.topics[0].items[0].name, display: null, given: true }]);
   assert.deepEqual(v.next, { name: day.topics[0].items[1].name });
-  assert.deepEqual(v.rounds.map((r) => r.title), [null, null, null]);
+  assert.deepEqual(v.rounds.map((r) => r.title), [null, null]);
   const text = JSON.stringify(v);
-  assert.ok(!text.includes(day.topics[1].title) && !text.includes(day.topics[2].title));
+  assert.ok(!text.includes(day.topics[1].title));
   const after = judge(day, freshRun(), 0, 1, rightIndex(freshRun())).run;
   assert.ok(view(day, after).stack.every((b) => b.display));
 });
 
-test('three perfect topics score 630', () => {
+test('two perfect topics score 420', () => {
   let run = freshRun();
-  for (let k = 0; k < 3; k++) {
+  for (let k = 0; k < 2; k++) {
     for (let step = 1; step <= 20; step++) {
       const r = judge(day, run, k, step, rightIndex(run, k));
       assert.equal(r.correct, true);
@@ -54,7 +54,7 @@ test('three perfect topics score 630', () => {
     }
   }
   assert.ok(dayOver(run));
-  assert.equal(totalScore(run), 630);
+  assert.equal(totalScore(run), 420);
 });
 
 test('a mistake ends only that topic', () => {
@@ -102,10 +102,12 @@ test('a day runs easy to hard and each topic opens with far-apart blocks', () =>
   const topics = seed.map((t, i) => ({ ...t, seq: i + 1 }));
   for (let d = 1; d <= 28; d++) {
     const date = '2027-01-' + String(d).padStart(2, '0');
-    assert.deepEqual(svc.topicsForDate(topics, date).map(svc.levelOf), [1, 2, 3]);
+    const levels = svc.topicsForDate(topics, date).map(svc.levelOf);
+    assert.equal(levels[0], 1);
+    assert.ok(levels[1] > 1);
   }
-  const picked = svc.topicsForDate(topics, '2027-01-01', ['planet-moons', 'country-area', 'video-games']);
-  assert.deepEqual(picked.map((t) => t.id), ['country-area', 'video-games', 'planet-moons']);
+  const picked = svc.topicsForDate(topics, '2027-01-01', ['planet-moons', 'country-area']);
+  assert.deepEqual(picked.map((t) => t.id), ['country-area', 'planet-moons']);
   for (let n = 0; n < 200; n++) {
     const items = topics[n % topics.length].items;
     const ranked = items.map((i) => i.value).sort((a, b) => b - a);

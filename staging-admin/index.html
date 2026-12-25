@@ -384,7 +384,7 @@
   <button id="backMadeHere" class="back" type="button">← Games</button>
   <h1>MadeHere — daily products</h1>
   <p class="note">MadeHere has no categories and no theme packs. A day’s puzzle is five product ids from the catalog.
-    Create or edit a product here, then pick those ids for a future date. Empty days use the automatic date pick.
+    Create or edit a product here, then pick those ids for a future date. Empty days get an automatic pick with no product from the last 7 days. A day that has been played can’t change.
     Practice-only products stay in the catalog and are left out of the daily schedule.</p>
   <div class="msg" id="madeHereMsg"></div>
 
@@ -449,10 +449,10 @@
 <section id="orderUpAdmin" hidden>
   <button id="backOrderUp" class="back" type="button">← Games</button>
   <h1>OrderUp — topics and days</h1>
-  <p class="note">Players get three topics a day. A day can be changed until the first player opens it. Days you don’t set take topics in turn.</p>
+  <p class="note">Players get two topics a day. A day can be changed until the first player opens it. Days you don’t set take topics in turn.</p>
   <div class="msg" id="orderUpMsg"></div>
   <h2>Next 14 days</h2>
-  <table><thead><tr><th>Date</th><th>Three topics</th><th></th></tr></thead><tbody id="orderUpDays"></tbody></table>
+  <table><thead><tr><th>Date</th><th>Topics</th><th></th></tr></thead><tbody id="orderUpDays"></tbody></table>
   <h2 id="orderUpFormTitle">New topic</h2>
   <div class="add-form">
     <label>Title <input id="ouTitle" autocomplete="off"></label>

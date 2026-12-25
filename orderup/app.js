@@ -352,7 +352,7 @@
     var list = $('resultTopics');
     list.textContent = '';
     if (done) state.rounds.forEach(function (r) { list.appendChild(el('li', '', r.title + ': ' + r.placed + '/' + state.total + ' · ' + r.score)); });
-    $('resultNote').textContent = done ? 'Three new rankings arrive at midnight New York time.' : 'Topic ' + (state.round + 2) + ' of ' + state.topics + ' is next.';
+    $('resultNote').textContent = done ? 'New rankings arrive at midnight New York time.' : 'Topic ' + (state.round + 2) + ' of ' + state.topics + ' is next.';
     $('nextTopicBtn').hidden = done;
     $('shareBtn').hidden = !done;
     $('scoreCurve').hidden = true;
