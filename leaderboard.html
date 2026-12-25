@@ -104,8 +104,6 @@
       </div>
       <div class="board-tabs" role="tablist" aria-label="Leaderboard views">
         <button type="button" class="board-tab" role="tab" id="tab-overall" data-view="overall" aria-selected="true">All</button>
-        <button type="button" class="board-tab" role="tab" id="tab-staircase" data-view="staircase" aria-selected="false">Staircase</button>
-        <button type="button" class="board-tab" role="tab" id="tab-word-chain" data-view="word-chain" aria-selected="false">Word Chain</button>
       </div>
       <div class="board-handle" id="handle-row" hidden>
         <label>Leaderboard name
@@ -132,16 +130,28 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="entendre/account.js"></script>
 <script src="assets/site-chrome.js"></script>
+<script src="assets/games.js"></script>
 <script>
   (function () {
     var TZ = 'America/New_York';
     var acct = window.EntendreAccount;
     var boardView = new URLSearchParams(location.search).get('view') || 'overall';
     // Same order as the homepage tiles.
-    var GAMES = [
-      { id: 'staircase', label: 'Staircase' },
-      { id: 'word-chain', label: 'Word Chain' },
-    ];
+    // From assets/games.js (the shared game list). One tab per game on the board.
+    var GAMES = window.KD_GAMES.filter(function (g) { return g.on_leaderboard; }).map(function (g) {
+      return { id: g.id, label: g.name, colour: g.colour };
+    });
+    GAMES.forEach(function (g) {
+      var tab = document.createElement('button');
+      tab.type = 'button';
+      tab.className = 'board-tab';
+      tab.id = 'tab-' + g.id;
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('data-view', g.id);
+      tab.setAttribute('aria-selected', 'false');
+      tab.textContent = g.label;
+      document.querySelector('.board-tabs').appendChild(tab);
+    });
     var GAME_IDS = GAMES.map(function (g) { return g.id; });
 
     function nyDateString(d) {
@@ -161,7 +171,8 @@
       return 'Overall';
     }
 
-    var COLOURS = { staircase: '#3ed66b', 'word-chain': '#ff7ab6', madehere: '#4da3ff', orderup: '#ffd54a' };
+    var COLOURS = {};
+    GAMES.forEach(function (g) { COLOURS[g.id] = g.colour; });
     var openName = null; // player whose breakdown is showing on the All tab
 
     function el(tag, className, text) {

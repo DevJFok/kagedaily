@@ -1,18 +1,22 @@
 // Firestore side of OrderUp.
 //   kagedaily_orderup_topics/{id}       title, value_label, as_of, source_url, status (draft|approved), seq, items[21]
-//   kagedaily_orderup_picks/{date}      the admin's three topics for a date (optional)
-//   kagedaily_orderup_schedule/{date}   the day's three topics and block order, fixed once the first player arrives
+//   kagedaily_orderup_picks/{date}      the admin's topics for a date (optional)
+//   kagedaily_orderup_schedule/{date}   the day's topics and block order, fixed once the first player arrives
 //   kagedaily_orderup_runs/{date_uid}   how far one player got (one run per player per day)
 // Finished scores are saved like every other game, under scores/orderup/{uid}/{date}.
 const { topicsForDate, buildDay, freshRun, judge } = require('./orderupService');
+const items = require('./items');
 
 const TOPICS = 'kagedaily_orderup_topics';
 const SCHEDULE = 'kagedaily_orderup_schedule';
 const RUNS = 'kagedaily_orderup_runs';
 const PICKS = 'kagedaily_orderup_picks';
+const SYNCED = 'kagedaily_items_sync/orderup';
+let checked = false; // once per running instance
 
 // Days and runs saved by the old one-topic version are treated as not there.
-const runOf = (snap) => (snap.exists && Array.isArray(snap.data().rounds) ? snap.data() : freshRun());
+const runOf = (snap, count) => (snap.exists && Array.isArray(snap.data().rounds) && snap.data().rounds.length === count
+  ? snap.data() : freshRun(count));
 const isDay = (snap) => snap.exists && Array.isArray(snap.data().topics);
 
 function createOrderUpStore(db) {
@@ -50,14 +54,14 @@ function createOrderUpStore(db) {
     });
   }
 
-  async function run(date, uid) {
-    return runOf(await runRef(date, uid).get());
+  async function run(date, uid, count) {
+    return runOf(await runRef(date, uid).get(), count);
   }
 
   async function place(today, uid, round, step, index) {
     const ref = runRef(today.date, uid);
     return db.runTransaction(async (tx) => {
-      const result = judge(today, runOf(await tx.get(ref)), round, step, index);
+      const result = judge(today, runOf(await tx.get(ref), today.topics.length), round, step, index);
       if (result.correct !== null) tx.set(ref, { ...result.run, date: today.date, uid, updated_at: new Date() });
       return result;
     });
@@ -72,10 +76,35 @@ function createOrderUpStore(db) {
     const old = all.find((t) => t.id === topic.id);
     const seq = old ? old.seq : all.reduce((max, t) => Math.max(max, t.seq || 0), 0) + 1;
     await db.doc(`${TOPICS}/${topic.id}`).set({ ...topic, seq, updated_at: new Date() });
+    await copy([{ ...topic, seq }], {});
     return { ...topic, seq };
   }
 
-  // What the admin page shows for each date: the three picks, and whether the day is already fixed.
+  // The shared-format copy. A failure here must not stop the game.
+  async function copy(list, options) {
+    try {
+      await items.syncItems(db, 'orderup', list.map(items.topicItem), options);
+    } catch (err) {
+      console.error('orderup item sync failed', err && err.message);
+    }
+  }
+
+  // First copy of the topics that existed before the shared format, redone when the seed file changes.
+  async function copyOnce() {
+    if (checked) return;
+    checked = true;
+    try {
+      const key = require('crypto').createHash('sha1').update(JSON.stringify(require('../data/orderup-topics.json').topics)).digest('hex');
+      const done = await db.doc(SYNCED).get();
+      if (done.exists && done.data().seed === key) return;
+      await copy((await topics()).map(({ updated_at, ...t }) => t), { full: true });
+      await db.doc(SYNCED).set({ seed: key, at: new Date() });
+    } catch (err) {
+      console.error('orderup first copy failed', err && err.message);
+    }
+  }
+
+  // What the admin page shows for each date: the picks, and whether the day is already fixed.
   async function schedule(dates) {
     const all = await topics();
     return Promise.all(dates.map(async (date) => {
@@ -96,7 +125,7 @@ function createOrderUpStore(db) {
     return true;
   }
 
-  return { topics, day, run, place, markRecorded, saveTopic, schedule, setDay };
+  return { copyOnce, topics, day, run, place, markRecorded, saveTopic, schedule, setDay };
 }
 
 module.exports = { createOrderUpStore };

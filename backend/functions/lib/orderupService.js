@@ -1,13 +1,13 @@
-// OrderUp: three rankings a day, played one after another. In each, the player gets one block for free, then places 20 more, highest value at the top.
+// OrderUp: two rankings a day, played one after another. In each, the player gets one block for free, then places 20 more, highest value at the top.
 // The server holds the day's order and the values, and judges each placement. A value reaches the browser only
 // after its block has been placed (or that topic has ended). A mistake ends only that topic. 
-// The day runs easy, medium, hard, and each topic opens with blocks that are far apart.
+// The day opens with an easy ranking, then a medium or hard one, and each topic opens with blocks that are far apart.
 // No Firebase imports here, so the rules can be tested with an in-memory store.
 const { projectId, STAGING_PROJECT, PROD_PROJECT } = require('./instanceLimits');
 
 const PLACEMENTS = 20;
 const BLOCKS = PLACEMENTS + 1;
-const PER_DAY = 3;
+const PER_DAY = 2;
 
 function orderUpEnabled(env = process.env) {
   return [STAGING_PROJECT, PROD_PROJECT].includes(projectId(env));
@@ -46,16 +46,20 @@ const LEVELS = {
 const levelOf = (topic) => LEVELS[topic.id] || 2;
 const easiestFirst = (list) => list.slice().sort((a, b) => levelOf(a) - levelOf(b));
 
-// The admin's three picks for a date win. Otherwise each day takes one easy, one medium and one hard topic,
-// each level taking turns in its listed order. Either way the day is played easiest first.
+// The admin's picks for a date win. Otherwise each day takes one easy topic, then a medium or a hard one on
+// alternate days, each level taking turns in its listed order. Either way the day is played easiest first.
 function topicsForDate(topics, date, picks) {
   const ready = readyTopics(topics);
   if (ready.length < PER_DAY) return null;
-  const chosen = (picks || []).map((id) => ready.find((t) => t.id === id)).filter(Boolean);
-  if (chosen.length === PER_DAY && new Set(picks).size === PER_DAY) return easiestFirst(chosen);
+  // Picks saved when a day had three topics use the first two.
+  const chosen = [...new Set(picks || [])].map((id) => ready.find((t) => t.id === id)).filter(Boolean).slice(0, PER_DAY);
+  if (chosen.length === PER_DAY) return easiestFirst(chosen);
   const day = Math.floor(Date.parse(date + 'T00:00:00Z') / 86400000);
   const byLevel = [1, 2, 3].map((level) => ready.filter((t) => levelOf(t) === level));
-  if (byLevel.every((list) => list.length)) return byLevel.map((list) => list[day % list.length]);
+  if (byLevel.every((list) => list.length)) {
+    const second = byLevel[1 + (day % 2)];
+    return [byLevel[0][day % byLevel[0].length], second[Math.floor(day / 2) % second.length]];
+  }
   const start = (day * PER_DAY) % ready.length;
   return easiestFirst(Array.from({ length: PER_DAY }, (_, i) => ready[(start + i) % ready.length]));
 }
@@ -94,9 +98,12 @@ function buildDay(topics, date, random) {
   };
 }
 
-const freshRound = () => ({ placed: 0, over: false, won: false });
-function freshRun() {
-  return { rounds: Array.from({ length: PER_DAY }, freshRound), recorded: false };
+const freshRound = () => ({ placed: 0, over: false, won: false, forgiven: false });
+// A forgiven first block counts as placed but earns nothing.
+const roundScore = (r) => scoreFor(r.placed) - (r.forgiven && r.placed > 0 ? 1 : 0);
+// A day already opened keeps the number of topics it was built with.
+function freshRun(count = PER_DAY) {
+  return { rounds: Array.from({ length: count }, freshRound), recorded: false };
 }
 
 // The topic being played: the first unfinished one, or the last once the day is done.
@@ -105,7 +112,7 @@ function currentRound(run) {
   return i < 0 ? run.rounds.length - 1 : i;
 }
 const dayOver = (run) => run.rounds.every((r) => r.over);
-const totalScore = (run) => run.rounds.reduce((sum, r) => sum + scoreFor(r.placed), 0);
+const totalScore = (run) => run.rounds.reduce((sum, r) => sum + roundScore(r), 0);
 
 // The placed blocks, highest first.
 function stackOf(day, placed) {
@@ -119,13 +126,17 @@ function view(day, run, round = currentRound(run)) {
   const reveal = r.placed > 0 || r.over;
   const next = !r.over ? topic.items[r.placed + 1] : null;
   const missed = r.over && !r.won ? topic.items[r.placed + 1] : null;
+  const stack = stackOf(topic, r.placed);
   return {
     ok: true,
     date: day.date,
     round,
     topics: day.topics.length,
     rounds: run.rounds.map((x, i) => ({
-      title: x.over ? day.topics[i].title : null, placed: x.placed, over: x.over, won: x.won, score: scoreFor(x.placed),
+      title: x.over ? day.topics[i].title : null, placed: x.placed, over: x.over, won: x.won, score: roundScore(x),
+      forgiven: !!x.forgiven,
+      // Where the numbers came from, once that topic is finished.
+      source_url: x.over ? day.topics[i].source_url : null, as_of: x.over ? day.topics[i].as_of : null,
     })),
     day_over: dayOver(run),
     day_score: totalScore(run),
@@ -137,10 +148,10 @@ function view(day, run, round = currentRound(run)) {
     placed: r.placed,
     over: r.over,
     won: r.won,
-    score: scoreFor(r.placed),
-    stack: stackOf(topic, r.placed).map((i) => ({ name: i.name, display: reveal ? i.display : null, given: i === topic.items[0] })),
+    score: roundScore(r),
+    stack: stack.map((i) => ({ name: i.name, display: reveal ? i.display : null, given: i === topic.items[0] })),
     next: next ? { name: next.name } : null,
-    missed: missed ? { name: missed.name, display: missed.display } : null,
+    missed: missed ? { name: missed.name, display: missed.display, correct_index: stack.filter((i) => i.value > missed.value).length } : null,
   };
 }
 
@@ -154,11 +165,15 @@ function judge(day, run, round, step, index) {
   const block = topic.items[step];
   const right = stackOf(topic, r.placed).filter((i) => i.value > block.value).length;
   const correct = index === right;
-  const placed = correct ? r.placed + 1 : r.placed;
+  // A miss on a topic's first placement is forgiven: the block goes where it belongs and play continues.
+  const forgiven = !correct && step === 1 && !r.forgiven;
+  const stays = correct || forgiven;
+  const placed = stays ? r.placed + 1 : r.placed;
   const done = placed === PLACEMENTS;
   const rounds = run.rounds.slice();
-  rounds[round] = { placed, over: !correct || done, won: correct && done };
-  return { status: 200, run: { ...run, rounds }, correct };
+  rounds[round] = { placed, over: !stays || done, won: stays && done, forgiven: !!r.forgiven || forgiven };
+  const slip = forgiven ? { name: block.name, display: block.display, correct_index: right } : null;
+  return { status: 200, run: { ...run, rounds }, correct, slip };
 }
 
 const slug = (text) => String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
@@ -187,5 +202,5 @@ function checkTopic(input) {
 
 module.exports = {
   PLACEMENTS, BLOCKS, PER_DAY, orderUpEnabled, scoreFor, shuffle, validTopic, readyTopics, topicsForDate, levelOf, rampOrder, buildDay, freshRun,
-  currentRound, dayOver, totalScore, stackOf, view, judge, checkTopic,
+  currentRound, dayOver, roundScore, totalScore, stackOf, view, judge, checkTopic,
 };

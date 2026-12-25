@@ -23,6 +23,7 @@
   var catalog = [];
   var remoteSchedule = Object.create(null);
   var scheduleReady = null;
+  var serverDay = null;
   var state = null;
   var roomCode = null;
 
@@ -71,7 +72,7 @@
     var date = opts.date || today();
     var products = opts.products || (mode === 'practice'
       ? dailyApi.pickPractice(catalog, dailyApi.ROUNDS, Date.now())
-      : dailyApi.resolveDaily(catalog, date, remoteSchedule).products);
+      : dailyProducts(date));
     var productIds = products.map(function (p) { return p.id; });
     var saved = mode === 'daily' && !roomCode ? readJson(STATE_KEY, null) : null;
     // A round saved on the old scale is converted once, so totals never mix scales.
@@ -198,6 +199,9 @@
     credit.textContent = 'Photo: ' + product.image_credit;
     if (product.image_page) credit.href = product.image_page;
     else credit.removeAttribute('href');
+    var licence = $('revealLicence');
+    licence.hidden = !product.image_licence_url;
+    if (product.image_licence_url) licence.href = product.image_licence_url;
   }
 
   // Closing the card shows the map with the answer pins and the Next button.
@@ -320,7 +324,7 @@
   }
 
   function loadCatalog() {
-    return fetch('/api/madehere-products', { cache: 'no-store' })
+    return fetch('/api/madehere-products?day=' + today(), { cache: 'no-store' })
       .then(function (r) {
         if (!r.ok) throw new Error('catalog ' + r.status);
         return r.json();
@@ -329,6 +333,7 @@
         var products = (j && j.products) || [];
         if (!products.length) throw new Error('empty catalog');
         catalog = products;
+        serverDay = j.day || null;
         return catalog;
       })
       .catch(function () {
@@ -341,6 +346,8 @@
 
   function loadSchedule() {
     var day = today();
+    // With the server's pick in hand there is nothing to look up.
+    if (serverDay && serverDay.date === day) return Promise.resolve(remoteSchedule = remoteSchedule || Object.create(null));
     return fetch('/api/archive?game=madehere&day=' + encodeURIComponent(day), { cache: 'no-store' })
       .then(function (r) {
         if (!r.ok) throw new Error('schedule ' + r.status);
@@ -356,7 +363,15 @@
       });
   }
 
+  // The server chooses each day's five once. The local pick is only a fallback when it can't be reached.
+  function dailyProducts(date) {
+    if (serverDay && serverDay.date === date && serverDay.products.length) return serverDay.products;
+    return dailyApi.resolveDaily(catalog, date, remoteSchedule).products;
+  }
+
   function whenReady(fn) {
+    // A page left open past midnight asks for the new day first.
+    if (serverDay && serverDay.date !== today()) scheduleReady = loadCatalog().then(loadSchedule);
     var ready = scheduleReady || Promise.resolve();
     ready.then(fn).catch(function () { fn(); });
   }
@@ -397,7 +412,7 @@
   function startRoom(code, puzzle) {
     roomCode = code;
     var date = (puzzle && puzzle.date) || today();
-    var products = productsFromIds(puzzle && puzzle.ids) || dailyApi.resolveDaily(catalog, date, remoteSchedule).products;
+    var products = productsFromIds(puzzle && puzzle.ids) || dailyProducts(date);
     startMode('daily', { room: true, date: date, products: products });
   }
 
@@ -412,7 +427,7 @@
       getPuzzle: function () {
         if (!catalog.length) throw new Error('Today’s MadeHere products are not ready yet.');
         var date = today();
-        return { date: date, ids: dailyApi.resolveDaily(catalog, date, remoteSchedule).products.map(function (p) { return p.id; }) };
+        return { date: date, ids: dailyProducts(date).map(function (p) { return p.id; }) };
       },
       startRound: function (code, puzzle) {
         startRoom(code, puzzle);

@@ -110,3 +110,85 @@ Play reads via `GET /api/gallery-images` (not direct client Firestore). Multi-su
 - `categories_list` rows -> `kagedaily_categories`.
 - `Historical_Scores` rows -> `scores/entendre/...`. Rows with the same `request_id` are written once.
 - `Archive` rows -> a `daily` document in `kagedaily_archive/{date}` with `category_a` and `category_b`.
+
+## MadeHere (current)
+| Collection | Holds |
+|---|---|
+| `kagedaily_madehere_products/{id}` | name, fact, emoji, locations[], image, image_credit, image_page, practiceOnly |
+| `kagedaily_madehere_archive/{date}` | admin schedule: `product_ids[5]` |
+| `kagedaily_madehere_days/{date}` | the five products as served, chosen once: `products[]`, `scheduled`, `created_at` |
+| `kagedaily_madehere_snapshot/catalog` | whole catalog as served, rebuilt on admin edits or a seed change |
+| `kagedaily_madehere_photos/{id}`, `kagedaily_madehere_photo_index/all` | our own photo copies and credits |
+
+## OrderUp and Stock (current)
+| Collection | Holds |
+|---|---|
+| `kagedaily_orderup_topics/{id}` | title, value_label, as_of, source_url, status, seq, items[21] |
+| `kagedaily_orderup_picks/{date}` | admin's topics for a date |
+| `kagedaily_orderup_schedule/{date}` | the day's topics and block order, fixed on first play |
+| `kagedaily_orderup_runs/{date_uid}` | one player's progress |
+| `kagedaily_stock_schedule/{date}`, `kagedaily_stock_runs/{date_uid}` | archived stock game |
+
+## Other daily schedules (current)
+`kagedaily_staircase_archive`, `kagedaily_word_chain_archive`, `kagedaily_gallery_archive`, `kagedaily_which_first_archive`, each `/{date}`.
+
+
+## Shared game list, media records and items (built on staging)
+
+- Game registry: `backend/functions/lib/games.js`. `scripts/build-games.js` writes `assets/games.js` for the pages; a test keeps them in step.
+- Media records: `backend/functions/data/media.json` (written by `scripts/fetch-photos.py` through the "Fetch product photos" workflow) and mirrored to `kagedaily_media/{id}`. MadeHere copies are in `madehere/photos/`. A record stands in for the photo address in its `for` field. `media/photo-requests.json` replaces or removes a photo.
+- `kagedaily_items/{game}_{id}`: copies of MadeHere products and OrderUp topics (`lib/items.js`). Games still read the old collections.
+
+## Proposed: one schedule, game registry and item format (schedule format not built)
+
+Written 2026-12-25. Waiting for Jarrett's OK. Free tiers only.
+
+### Target
+
+**Game registry** (a code file, `backend/functions/lib/games.js`, copied to `assets/games.json` at build; no database reads):
+`id, name, short_name, path, logo, colour, status (live|archived), on_leaderboard, max_score, stats_bucket, next_game, item_type, items_per_day`
+It replaces the separate game lists in the homepage, leaderboard page, leaderboardService, statsService and build scripts.
+
+**One schedule** `kagedaily_days/{game}_{date}`:
+`game, date, status (planned|locked), source (admin|auto), item_ids[], params{}, snapshot[], created_at, locked_at, updated_by`
+- `planned` = admin choice, editable. `locked` = first player opened it; `snapshot` holds the items as served and is never recomputed.
+- `params` covers games without items (Word Chain letter, Entendre category pair).
+- One read per page load, cached. No-repeat is checked against earlier days' `item_ids`.
+
+**One item format** `kagedaily_items/{game}_{id}`:
+`game, id, title, status (draft|approved|retired), data{} (game fields), media_ids[], updated_at, updated_by, approved_at, approved_by`
+Only approved items can be scheduled. Words stay in `kagedaily_words` (too many to move, and no gain).
+
+**Media record** `kagedaily_media/{id}`:
+`kind, path (our own copy), width, height, bytes, source (wikimedia|official), source_url, author, licence, licence_url, terms_url, attribution, restrictions (trademark|design), ad_use_ok, date_checked, checked_by`
+An item with a photo cannot be approved unless the record is complete and `ad_use_ok` is true.
+
+### Photos
+- Real photos only: Wikimedia Commons, or an official source whose terms allow use in an ad-supported game. No drawings or imitations.
+- Host our own copies, resized to about 80 KB WebP, in Firebase Hosting. Free: 10 GB stored, 360 MB a day transferred. Five photos a play is about 400 KB, so roughly 900 MadeHere plays a day before the limit (less with other page traffic).
+- Admin uploads keep today's method (stored in Firestore, served by a function) until moved.
+- Known failures today: the iPhone 17 picture is a user drawing; Grand Seiko's uploader needs checking; add a "not affiliated" line.
+
+### Migration (staging first; one game at a time; each step needs tests)
+1. Registry in code. No data change.
+2. Media records and own photo copies for MadeHere, then Gallery. Replace photos that fail the rule.
+3. Copy OrderUp topics and MadeHere products into `kagedaily_items`. Old collections stay; admin writes both.
+4. New schedule: write `kagedaily_days`, read new then old. Copy future planned days only; past days stay where they are. Order: OrderUp, MadeHere, Word Chain, Staircase, then archived games.
+5. Point the admin page at the new shape.
+6. After two clean weeks, stop writing the old collections. Delete them only with your OK.
+
+### Risks
+| Risk | Guard |
+|---|---|
+| Today's puzzle changes during a switch | Locked days are copied as-is; switch only a day that has not been opened, or copy its snapshot first |
+| Saved scores or curves stop matching | Scores, stats and leaderboards are not migrated or renamed |
+| Admin edits lost between old and new | Write both until step 6 |
+| Free quota | Copying is a few hundred writes (limit 20,000 a day); words untouched |
+| Photo transfer limit | Watch Hosting usage; long cache times |
+
+### Rollback
+Each game has a switch back to the old collections, which are not changed or deleted during the move. Before each step a script saves the affected collections to JSON files. Code rollback is a revert and redeploy.
+
+### Decisions for you
+1. OK to build steps 1 and 2 first?
+2. Keep Gallery and Which First (archived) on the old shape?

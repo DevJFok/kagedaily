@@ -12,11 +12,14 @@ const {
   BOARD_GAMES, formatBoard, normalizeLimit, normalizeView, publicHandle,
 } = require('./lib/leaderboardService');
 const {
-  seedProducts, validateProduct, dailyIds, liveProducts,
+  seedProducts, publicProduct, validateProduct, dailyIds, liveProducts,
 } = require('./lib/madeHereCatalog');
 const { orderUpEnabled, view, dayOver, totalScore, readyTopics, checkTopic, PER_DAY } = require('./lib/orderupService');
 const { createOrderUpStore } = require('./lib/orderupStore');
 const photos = require('./lib/madeHerePhotos');
+const media = require('./lib/media');
+const items = require('./lib/items');
+const { createMadeHereStore } = require('./lib/madeHereDays');
 const stock = require('./lib/stockService');
 const { createStockStore } = require('./lib/stockStore');
 
@@ -285,6 +288,30 @@ async function loadMadeHereCatalog() {
   return liveProducts(fresh.docs.map((d) => ({ id: d.id, ...d.data() })));
 }
 
+// Public reads come from one saved copy; admin edits rebuild it.
+let madeHere = null;
+function madeHereStore() {
+  if (!madeHere) {
+    const db = admin.firestore();
+    const seedKey = require('crypto').createHash('sha1').update(JSON.stringify([seedProducts(), media.records])).digest('hex');
+    madeHere = createMadeHereStore(db, {
+      seedKey,
+      build: async () => {
+        const [catalog, own] = await Promise.all([loadMadeHereCatalog(), photos.readIndex(db)]);
+        // Keep the shared-format copy in step. A failure here must not stop the game.
+        try {
+          await items.syncItems(db, 'madehere', catalog.map((p) => items.productItem(p)), { full: true });
+          await items.syncMedia(db);
+        } catch (err) {
+          console.error('madehere item sync failed', err && err.message);
+        }
+        return photos.applyPhotos(media.applyMedia(catalog, own), own);
+      },
+    });
+  }
+  return madeHere;
+}
+
 exports.madeHereProducts = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(3) }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   if (!madeHereScheduleEnabled()) return res.status(400).json({ ok: false, error: 'unknown game' });
@@ -299,9 +326,15 @@ exports.madeHereProducts = onRequest({ region: 'us-central1', cors: false, maxIn
       res.set('Content-Type', photo.type);
       return res.status(200).send(Buffer.from(photo.data, 'base64'));
     }
-    const products = photos.applyPhotos(await loadMadeHereCatalog(), await photos.readIndex(db));
-    res.set('Cache-Control', 'public, max-age=30, must-revalidate');
-    return res.json({ ok: true, products });
+    const store = madeHereStore();
+    const today = gameDate(new Date());
+    const date = String((req.query && req.query.day) || '');
+    const [products, day] = await Promise.all([
+      store.catalog(),
+      /^\d{4}-\d{2}-\d{2}$/.test(date) && date <= today ? store.day(date, today) : null,
+    ]);
+    res.set('Cache-Control', 'public, max-age=60, s-maxage=60');
+    return res.json({ ok: true, products, day: day ? { date: day.date, products: media.withCurrentPhotos(day.products, products) } : null });
   } catch (err) {
     console.error('madehere catalog read failed', err && err.message);
     return res.status(500).json({ ok: false, error: 'server error' });
@@ -839,6 +872,9 @@ exports.adminArchiveSet = onRequest({ ...ADMIN_WORD_SCAN, maxInstances: maxInsta
       const checked = validateMadeHereArchiveChange(body, dailyIds(catalog));
       if (!checked.ok) return res.status(400).json(checked);
       const v = checked.value;
+      if (await madeHereStore().isStored(v.date)) {
+        return res.status(409).json({ ok: false, error: 'that day has already been played, so it can’t change' });
+      }
       const ref = admin.firestore().doc(`${MADEHERE_ARCHIVE}/${v.date}`);
       if (v.clear) {
         await ref.delete();
@@ -908,6 +944,7 @@ exports.adminMadeHereProducts = onRequest({ ...ADMIN_WORD_SCAN, maxInstances: ma
         buf = Buffer.from(String(body.data || ''), 'base64');
       }
       const saved = await photos.savePhoto(admin.firestore(), product, buf, { credit, page }, uid);
+      if (saved.ok) await madeHereStore().rebuild();
       return res.status(saved.ok ? 200 : 400).json(saved);
     }
     const checked = validateProduct(body);
@@ -924,6 +961,9 @@ exports.adminMadeHereProducts = onRequest({ ...ADMIN_WORD_SCAN, maxInstances: ma
       updated_by: uid,
       updated_at: new Date(),
     });
+    await items.syncItems(admin.firestore(), 'madehere', [items.productItem(publicProduct(product))], { by: uid })
+      .catch((err) => console.error('madehere item sync failed', err && err.message));
+    await madeHereStore().rebuild();
     return res.json({ ok: true, product, created: create });
   } catch (err) {
     console.error('madehere product save failed', err && err.message);
@@ -1120,11 +1160,13 @@ if (orderUpEnabled(process.env)) {
     if (!uid) return res.status(401).json({ ok: false, error: 'sign-in token required' });
     try {
       const store = createOrderUpStore(admin.firestore());
+      await store.copyOnce();
       const today = gameDate(new Date());
       const day = await store.day(today);
       if (!day) return res.status(503).json({ ok: false, error: 'no puzzle today' });
       let run;
       let correct = null;
+      let slip = null;
       let status = 200;
       let handle = '';
       let round;
@@ -1133,10 +1175,10 @@ if (orderUpEnabled(process.env)) {
         if (body.date !== today) return res.status(409).json({ ok: false, error: 'new day' });
         handle = publicHandle(body.display_name);
         round = Number(body.round);
-        ({ run, correct, status } = await store.place(day, uid, round, Number(body.step), Number(body.index)));
+        ({ run, correct, status, slip = null } = await store.place(day, uid, round, Number(body.step), Number(body.index)));
         if (status === 400) return res.status(400).json({ ok: false, error: 'bad placement' });
       } else {
-        run = await store.run(today, uid);
+        run = await store.run(today, uid, day.topics.length);
       }
       if (dayOver(run) && !run.recorded) {
         try {
@@ -1150,14 +1192,14 @@ if (orderUpEnabled(process.env)) {
         }
       }
       // After a placement, show the topic just played, even if it has ended.
-      return res.status(status).json({ ...view(day, run, status === 200 ? round : undefined), correct });
+      return res.status(status).json({ ...view(day, run, status === 200 ? round : undefined), correct, slip });
     } catch (err) {
       console.error('orderup failed', err && err.message);
       return res.status(500).json({ ok: false, error: 'server error' });
     }
   });
 
-  // Admin: list and edit topics, and pick each day's three.
+  // Admin: list and edit topics, and pick each day's two.
   exports.adminOrderUp = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(2) }, async (req, res) => {
     if (req.method !== 'GET' && req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
     const uid = await adminUid(req);
@@ -1188,7 +1230,7 @@ if (orderUpEnabled(process.env)) {
           ids = Array.isArray(body.topic_ids) ? body.topic_ids.map(String) : [];
           const ready = new Set(readyTopics(await store.topics()).map((t) => t.id));
           if (ids.length !== PER_DAY || new Set(ids).size !== PER_DAY || !ids.every((id) => ready.has(id))) {
-            return res.status(400).json({ ok: false, error: 'choose three different approved topics' });
+            return res.status(400).json({ ok: false, error: 'choose two different approved topics' });
           }
         }
         if (!(await store.setDay(date, ids))) return res.status(409).json({ ok: false, error: 'someone has already opened that day, so it can’t change' });
