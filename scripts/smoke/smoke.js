@@ -21,17 +21,46 @@ const clean = (s) => (TOKEN ? String(s).split(TOKEN).join('***') : String(s)).re
 const seen = (p, sel) => p.locator(sel).first().isVisible();
 const need = (p, sel, ms = 20000) => p.locator(sel).first().waitFor({ state: 'visible', timeout: ms });
 
+const expect = (ok, what) => { if (!ok) throw new Error(what); };
+
+// Nothing may run off the side of the narrowest phone.
+async function narrow(p) {
+  await p.setViewportSize({ width: 320, height: 568 });
+  await sleep(800);
+  const over = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(over <= 1, 'the page is ' + over + 'px too wide on a 320px phone');
+}
+
 // Staircase and Word Chain: start, try one word, finish early.
 async function wordGame(p) {
   await need(p, '#startBtn');
   if (!PLAY) return;
   await p.click('#startBtn');
   await need(p, '#input');
+  // Break it: junk is refused, a reload does not restart the round, and a second tab closes when this one finishes.
+  for (const junk of ['12345', '<img src=x>', 'a'.repeat(200)]) {
+    await p.fill('#input', junk);
+    await p.press('#input', 'Enter');
+    await sleep(600);
+  }
+  expect((await p.locator('#score').innerText()).replace(/\D/g, '') === '0', 'junk input scored points');
+  await p.reload();
+  await need(p, '#input');
+  expect(!(await seen(p, '#startBtn')), 'a reload offered a fresh start mid-round');
+  const other = await p.context().newPage();
+  await other.goto(p.url(), { waitUntil: 'load' });
+  await need(other, '#input');
   await p.fill('#input', 'apple');
   await p.click('#enter');
   await sleep(1000);
   await p.click((await seen(p, '#finish')) ? '#finish' : '#kdFinish');
   await need(p, '#end');
+  await sleep(500);
+  expect(await other.locator('#input').isDisabled(), 'a second tab could still play after the round finished');
+  await other.close();
+  await p.reload();
+  await sleep(3000);
+  expect(await p.locator('#input').isDisabled(), 'a finished round could be played again after a reload');
 }
 
 async function madeHere(p) {
@@ -41,6 +70,7 @@ async function madeHere(p) {
   for (let round = 0; round < 5; round++) {
     await need(p, '#lockBtn');
     await sleep(1500);
+    expect(await p.locator('#lockBtn').isDisabled(), 'Lock in was live before a pin was placed');
     const box = await p.locator('#globeWrap').boundingBox();
     await p.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
     await p.locator('#lockBtn:not([disabled])').waitFor({ timeout: 10000 });
@@ -51,6 +81,12 @@ async function madeHere(p) {
     else if (await seen(p, '#nextBtn')) await p.click('#nextBtn');
   }
   await need(p, '#end');
+  await p.reload();
+  await need(p, '#playDaily');
+  await sleep(1500);
+  await p.click('#playDaily');
+  await sleep(1500);
+  expect(await seen(p, '#end'), 'a finished day could be played again');
 }
 
 // Drops every block where it starts; a mistake ends that topic, which is fine here.
@@ -122,6 +158,7 @@ const PAGES = [
       await page.goto(BASE + '/' + url, { waitUntil: 'load', timeout: 45000 });
       await check(page);
       await sleep(1500);
+      if (PLAY) await narrow(page);
     } catch (e) {
       problems.push(e.message.split('\n')[0]);
     }
