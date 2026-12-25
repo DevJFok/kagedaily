@@ -399,3 +399,8 @@ body { background: radial-gradient(circle at 50% 20%, #7a1c33, #3f0b18 75%), #3f
 @media (max-width: 345px) {
   body.kd-live .wc-title { display: none; }
 }
+
+/* The letter stays hidden until Play. */
+body.pre-start .letter-block { display: none; }
+#end .card { max-height: 92vh; overflow-y: auto; }
+#end .card #nextGame, #privateRoomDone { background: transparent; color: inherit; border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: none; }

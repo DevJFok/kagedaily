@@ -96,3 +96,22 @@ test('a browser cannot post an OrderUp score', async () => {
     if (before === undefined) delete process.env.GCLOUD_PROJECT; else process.env.GCLOUD_PROJECT = before;
   }
 });
+
+test('a day runs easy to hard and each topic opens with far-apart blocks', () => {
+  const svc = require('../lib/orderupService');
+  const topics = seed.map((t, i) => ({ ...t, seq: i + 1 }));
+  for (let d = 1; d <= 28; d++) {
+    const date = '2027-01-' + String(d).padStart(2, '0');
+    assert.deepEqual(svc.topicsForDate(topics, date).map(svc.levelOf), [1, 2, 3]);
+  }
+  const picked = svc.topicsForDate(topics, '2027-01-01', ['planet-moons', 'country-area', 'video-games']);
+  assert.deepEqual(picked.map((t) => t.id), ['country-area', 'video-games', 'planet-moons']);
+  for (let n = 0; n < 200; n++) {
+    const items = topics[n % topics.length].items;
+    const ranked = items.map((i) => i.value).sort((a, b) => b - a);
+    const order = svc.rampOrder(items).map((i) => ranked.indexOf(i.value));
+    assert.equal(new Set(order).size, 21);
+    assert.ok(Math.abs(order[0] - order[1]) >= 18);
+    assert.ok(Math.min(Math.abs(order[2] - order[0]), Math.abs(order[2] - order[1])) >= 8);
+  }
+});

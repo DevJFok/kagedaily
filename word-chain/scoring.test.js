@@ -67,7 +67,7 @@ test('score = wordCount * avg(2dp) * longest', () => {
   const s2 = scoring.scoreFromChain(['apple', 'eagle', 'lake']);
   assert.equal(s2.averageWordLength, 4.67);
   assert.equal(s2.longestWordLength, 5);
-  assert.equal(s2.score, Math.round(3 * 4.67 * 5 * 100) / 100);
+  assert.equal(s2.score, 70); // 14 letters x 5
 });
 
 test('empty chain scores zero', () => {
@@ -91,4 +91,20 @@ test('word bonuses add length, rarity and today\u2019s letter', () => {
   const s = scoring.scoreFromChain(['cat', 'tonic', 'cabin'], 'c', lists);
   assert.equal(s.bonus, 11);
   assert.equal(s.score, Math.round((s.base + 11) * 100) / 100);
+});
+
+test('scores are whole numbers and words are counted by length', () => {
+  const chain = ['apple', 'engine', 'elephant', 'at'];
+  assert.equal(Number.isInteger(scoring.scoreFromChain(chain).score), true);
+  assert.deepEqual(scoring.lengthCounts(chain), { short: 2, mid: 1, long: 1 });
+  assert.equal(scoring.shareText({ chain, dateLabel: 'Dec 24', score: 470, longest: 9, url: 'https://x/word-chain/' }),
+    'Word Chain · Dec 24\n⬜ 2 · 🟨 1 · 🟩 1\n470 pts · 4 words · longest 9\nhttps://x/word-chain/');
+});
+
+test('two-letter words are never uncommon; unlisted long words are rare', () => {
+  const lists = { common: new Set(['apple']), familiar: new Set(['pangolin']) };
+  assert.equal(scoring.wordBonus('at', 0, 'a', lists).rarity, 0);
+  assert.equal(scoring.wordBonus('apple', 0, 'a', lists).rarity, 0);
+  assert.equal(scoring.wordBonus('pangolin', 0, 'a', lists).rarity, 3);
+  assert.equal(scoring.wordBonus('quokka', 0, 'a', lists).rarity, 6);
 });

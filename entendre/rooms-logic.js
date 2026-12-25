@@ -3,7 +3,7 @@
   'use strict';
   var EXCLUDED_CODE = '00001'; // reserved for the daily game (room_number in Historical_Scores)
   var MAX_PLAYERS = 4, MIN_PLAYERS = 2;
-  var LOBBY_MS = 120000;      // a room that has not started within 2 minutes closes
+  var LOBBY_MS = 300000;      // a room that has not started within 5 minutes closes
   var START_DELAY_MS = 3000;  // gives every phone time to receive the start before the round begins
   var ROUND_MS = 120000;      // the shared round length
   var RESULT_GRACE_MS = 15000; // results show after this even if a player never reported a score

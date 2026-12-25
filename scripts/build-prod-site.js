@@ -83,7 +83,6 @@ copyDir(path.join(ROOT, 'orderup'), path.join(OUT, 'orderup'));
 copyDir(path.join(ROOT, 'stock'), path.join(OUT, 'stock'));
 // Same homepage, MadeHere and archive layout as staging.
 const layout = require('./site-layout')({ OUT, edit, copyDir });
-layout.addArchiveMenuLinks();
 const madeHereBoardAdded = layout.addMadeHereBoard();
 // Admin review page (replaces the Apps Script review path). Only accounts with the admin claim can use it.
 // The source page is labelled for staging; production gets its own labels. It stays noindex.

@@ -89,7 +89,7 @@
     return last.charAt(last.length - 1).toLowerCase();
   }
 
-  // Average length rounded to 2 decimals; that rounded value is used in the product.
+  // Average length rounded to 2 decimals, for display.
   function averageWordLength(chain) {
     if (!chain || !chain.length) return 0;
     var sum = 0;
@@ -109,6 +109,7 @@
 
   // Per-word bonuses on top of the base product.
   // Length: +2 for every letter past five. Rarity: +3 for a less common word, +6 for a rare one.
+  // "Uncommon" and "rare" come from the same wordfreq lists Staircase uses; 1 and 2 letter words are common.
   // Letter: +5 when a later word also starts with today's letter.
   var LENGTH_FREE = 5;
   var LENGTH_STEP = 2;
@@ -120,7 +121,7 @@
     var w = norm(word);
     var length = Math.max(0, w.length - LENGTH_FREE) * LENGTH_STEP;
     var rarity = 0;
-    if (lists && lists.common && !lists.common.has(w)) {
+    if (w.length >= 3 && lists && lists.common && !lists.common.has(w)) {
       rarity = lists.familiar && lists.familiar.has(w) ? UNCOMMON_BONUS : RARE_BONUS;
     }
     var letter = index > 0 && dailyLetter && w.charAt(0) === String(dailyLetter).toLowerCase()
@@ -132,12 +133,13 @@
     var wordCount = chain && chain.length ? chain.length : 0;
     var avg = averageWordLength(chain);
     var longest = longestWordLength(chain);
-    var score = wordCount * avg * longest;
-    // Keep a tidy display number (product of 2-decimal avg can still be fractional).
+    // Words x average length is the number of letters, so this is always a whole number.
+    var letters = 0;
+    for (var n = 0; n < wordCount; n++) letters += String(chain[n]).length;
+    var base = letters * longest;
     var bonus = 0;
     for (var i = 0; i < wordCount; i++) bonus += wordBonus(chain[i], i, dailyLetter, lists).total;
-    var base = Math.round(score * 100) / 100;
-    score = Math.round((score + bonus) * 100) / 100;
+    var score = base + bonus;
     return {
       base: base,
       bonus: bonus,
@@ -148,7 +150,26 @@
     };
   }
 
+  // Words by length for the results and share text: up to 5 letters, 6-7, and 8 or more.
+  function lengthCounts(chain) {
+    var out = { short: 0, mid: 0, long: 0 };
+    (chain || []).forEach(function (w) {
+      var n = String(w).length;
+      out[n >= 8 ? 'long' : (n >= 6 ? 'mid' : 'short')] += 1;
+    });
+    return out;
+  }
+
+  function shareText(o) {
+    var c = lengthCounts(o.chain);
+    var words = o.chain.length;
+    return ['Word Chain · ' + o.dateLabel, '⬜ ' + c.short + ' · 🟨 ' + c.mid + ' · 🟩 ' + c.long,
+      o.score + ' pts · ' + words + (words === 1 ? ' word' : ' words') + ' · longest ' + o.longest, o.url].join('\n');
+  }
+
   var api = {
+    lengthCounts: lengthCounts,
+    shareText: shareText,
     norm: norm,
     isAlphaWord: isAlphaWord,
     isKnownWord: isKnownWord,

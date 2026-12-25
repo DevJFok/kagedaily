@@ -1,4 +1,4 @@
-// Site layout shared by the staging and production builds: the MadeHere leaderboard tab and /archive links.
+// Site layout shared by the staging and production builds: the MadeHere leaderboard tab.
 // Both builds call these so the two sites cannot drift apart.
 const fs = require('fs');
 const path = require('path');
@@ -29,17 +29,5 @@ function addMadeHereBoard() {
 });
 }
 
-// Menu links to /archive on the homepage's sister pages.
-function addArchiveMenuLinks() {
-  edit('leaderboard.html', (s) => mustReplace(s,
-    '<a href="leaderboard.html" aria-current="page">Leaderboard</a>',
-    '<a href="leaderboard.html" aria-current="page">Leaderboard</a>\n        <a href="archive/">Archive</a>',
-    'add the leaderboard Archive menu link'));
-  edit('entendre/index.html', (s) => mustReplace(s,
-    '<a href="/leaderboard.html">Leaderboard</a>',
-    '<a href="/leaderboard.html">Leaderboard</a>\n      <a href="/archive/">Archive</a>',
-    'add the Entendre Archive menu link'));
-}
-
-return { addMadeHereBoard, addArchiveMenuLinks };
+return { addMadeHereBoard };
 };
