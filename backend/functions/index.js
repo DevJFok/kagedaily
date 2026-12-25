@@ -158,6 +158,7 @@ const { decideReview, undoReview } = require('./lib/reviewService');
 const { buildWordPayload } = require('./lib/wordPayload');
 const { buildGalleryImagePayload } = require('./lib/galleryImagePayload');
 const { buildArchivePayload } = require('./lib/archivePayload');
+const { released, cacheSeconds } = require('./lib/releaseGate');
 const { summarize, statsPathFor, endlessStatsPathFor } = require('./lib/statsService');
 const { normCategory, CATEGORY } = require('./lib/validateScore');
 const { incrementWord, readPopularity } = require('./lib/staircasePopularity');
@@ -341,6 +342,13 @@ exports.madeHereProducts = onRequest({ region: 'us-central1', cors: false, maxIn
   }
 });
 
+// Sends a schedule without the days that have not started.
+function sendReleased(res, archiveRows, maxAge) {
+  const now = new Date();
+  res.set('Cache-Control', `public, max-age=${cacheSeconds(now, maxAge)}, must-revalidate`);
+  return res.json({ archiveRows: released(archiveRows, now) });
+}
+
 exports.archive = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(3) }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   try {
@@ -351,10 +359,7 @@ exports.archive = onRequest({ region: 'us-central1', cors: false, maxInstances: 
       snap.docs.map((d) => d.data()).filter((e) => e && e.date && e.category)
         .sort((a, b) => (a.date < b.date ? -1 : 1))
         .forEach((e) => archiveRows.push([e.date, e.category]));
-      // Short cache: admin schedule changes should reach play quickly. Clients also fetch
-      // with cache:'no-store' so a prior empty/400 hit cannot stick as Color forever.
-      res.set('Cache-Control', 'public, max-age=60, must-revalidate');
-      return res.json({ archiveRows });
+      return sendReleased(res, archiveRows, 60);
     }
     if (PACK_ARCHIVE[game]) {
       const snap = await admin.firestore().collection(PACK_ARCHIVE[game]).get();
@@ -362,8 +367,7 @@ exports.archive = onRequest({ region: 'us-central1', cors: false, maxInstances: 
       snap.docs.map((d) => d.data()).filter((e) => e && e.date && e.pack_id)
         .sort((a, b) => (a.date < b.date ? -1 : 1))
         .forEach((e) => archiveRows.push([e.date, e.pack_id]));
-      res.set('Cache-Control', 'public, max-age=60, must-revalidate');
-      return res.json({ archiveRows });
+      return sendReleased(res, archiveRows, 60);
     }
     if (game === 'word-chain') {
       const snap = await admin.firestore().collection(LETTER_ARCHIVE).get();
@@ -371,8 +375,7 @@ exports.archive = onRequest({ region: 'us-central1', cors: false, maxInstances: 
       snap.docs.map((d) => d.data()).filter((e) => e && e.date && e.letter)
         .sort((a, b) => (a.date < b.date ? -1 : 1))
         .forEach((e) => archiveRows.push([e.date, e.letter]));
-      res.set('Cache-Control', 'public, max-age=60, must-revalidate');
-      return res.json({ archiveRows });
+      return sendReleased(res, archiveRows, 60);
     }
     if (game === 'madehere') {
       if (!madeHereScheduleEnabled()) return res.status(400).json({ ok: false, error: 'unknown game' });
@@ -381,13 +384,11 @@ exports.archive = onRequest({ region: 'us-central1', cors: false, maxInstances: 
       snap.docs.map((d) => d.data()).filter((e) => e && e.date && Array.isArray(e.product_ids) && e.product_ids.length)
         .sort((a, b) => (a.date < b.date ? -1 : 1))
         .forEach((e) => archiveRows.push([e.date, e.product_ids.join(',')]));
-      res.set('Cache-Control', 'public, max-age=60, must-revalidate');
-      return res.json({ archiveRows });
+      return sendReleased(res, archiveRows, 60);
     }
     if (game !== 'entendre') return res.status(400).json({ ok: false, error: 'unknown game' });
     const snap = await admin.firestore().collection('kagedaily_archive').get();
-    res.set('Cache-Control', 'public, max-age=300');
-    return res.json(buildArchivePayload(snap.docs.map((d) => d.data())));
+    return sendReleased(res, buildArchivePayload(snap.docs.map((d) => d.data())).archiveRows, 300);
   } catch (err) {
     console.error('archive read failed', err && err.message);
     return res.status(500).json({ ok: false, error: 'server error' });
