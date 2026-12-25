@@ -1,7 +1,7 @@
 // Daily score statistics for the results curve. Kept as running totals, so a read never scans every score.
 // Scores are counted in buckets sized to each game; `beat` is approximate to that size, with ties counted half.
 const BUCKET = 100;
-const GAME_BUCKETS = { staircase: 10, 'word-chain': 25, madehere: 10, orderup: 10, stock: 10 };
+const GAME_BUCKETS = Object.fromEntries(require('./games').REGISTRY.map((g) => [g.id, g.stats_bucket]));
 
 function bucketSizeFor(gameId) {
   return GAME_BUCKETS[gameId] || BUCKET;

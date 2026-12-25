@@ -112,6 +112,15 @@
   .dayrow .nm { flex: 1; }
   .dayrow b { font-size: 18px; }
   .dayrow .go { padding: 5px 16px; border-radius: 9px; background: #f0c56a; color: #1c160a; font-size: 13px; font-weight: 700; text-decoration: none; }
+  .theme-orderup { background: linear-gradient(165deg, #3b2a52, #231931); }
+  .pair { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .pair .card { padding: 10px 8px; }
+  .pair .card h3 { font-size: 14px; }
+  .pair .card p { font-size: 12px; }
+  .pair .pill { padding: 9px 4px; font-size: 14px; }
+  .tabs { gap: 4px; }
+  .tabs button { flex: 1 1 auto; font-size: 11px; }
+  .tabs button:first-child { flex: 0 0 34px; }
 </style>
 </head>
 <body class="ui-arcade">
@@ -160,6 +169,10 @@
         <h2 class="label">How to play Word Chain</h2>
         <p>Start with today’s letter. Each next word begins with the last letter of the one before. You have one minute. Longer and rarer words score more.</p>
       </div>
+      <div class="how" data-how="orderup" hidden>
+        <h2 class="label">How to play OrderUp</h2>
+        <p>Two rankings a day. Drag each new block to its place, highest at the top. A mistake ends that topic only. Later blocks are worth more, up to 420 points a day.</p>
+      </div>
       <div class="how" data-how="madehere" hidden>
         <h2 class="label">How to play MadeHere</h2>
         <p>Five products a day. Pin on the globe where each one is made. Each is worth up to 35 points, the right country or continent helps, and a perfect pin earns 5 extra, for 200 in all.</p>
@@ -180,14 +193,14 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="entendre/account.js"></script>
 <script src="assets/site-chrome.js"></script>
+<script src="assets/games.js"></script>
 <script>
   (function () {
     var TZ = 'America/New_York';
-    var GAMES = [
-      { id: 'staircase', name: 'Staircase', blurb: 'Climb a category by filling words of increasing length.', short: 'Climb the lengths', logo: 'assets/staircase-logo.png', played: 'staircase_played', scores: 'staircase_scores' },
-      { id: 'word-chain', name: 'Word Chain', blurb: 'One minute. Start with today’s letter, then chain each word from the last letter of the one before.', short: 'One minute of words', logo: 'assets/word-chain-logo.svg', played: 'word_chain_played', scores: 'word_chain_scores' },
-      { id: 'madehere', name: 'MadeHere', blurb: 'Five products. Pin on the globe where each one is made.', short: 'Pin the factory', logo: 'assets/madehere-logo.svg', played: 'madehere_played', scores: 'madehere_scores' }
-    ];
+    // From assets/games.js (the shared game list).
+    var GAMES = window.KD_GAMES.filter(function (g) { return g.status === 'live'; }).map(function (g) {
+      return { id: g.id, name: g.name, blurb: g.blurb, short: g.tagline, logo: g.logo, played: g.played_key, scores: g.scores_key, colour: g.colour };
+    });
     var tab = 'all';
     var account = {}; // signed-in player's saved history, per game id: { 'YYYY-MM-DD': score }
     var loadRun = 0;
@@ -264,7 +277,8 @@
       return box;
     }
 
-    var COLOURS = { staircase: '#3ed66b', 'word-chain': '#ff7ab6', madehere: '#4da3ff', orderup: '#ffd54a' };
+    var COLOURS = {};
+    GAMES.forEach(function (g) { COLOURS[g.id] = g.colour; });
     var picked = null; // day tapped in the chart; null means today
 
     function dayScore(shown, day) {

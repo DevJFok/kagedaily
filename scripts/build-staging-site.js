@@ -86,9 +86,7 @@ fs.copyFileSync(path.join(ROOT, 'staging-admin', 'index.html'), path.join(OUT, '
 fs.rmSync(path.join(OUT, 'CNAME'), { force: true }); // staging is not a custom domain build
 
 for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html', 'contact.html', 'archive/index.html', 'entendre/index.html', 'staircase/index.html', 'gallery/index.html', 'which-first/index.html', 'word-chain/index.html', 'madehere/index.html', 'orderup/index.html', 'stock/index.html']) edit(f, htmlStaging);
-const layout = require('./site-layout')({ OUT, edit, copyDir });
-const madeHereBoardAdded = layout.addMadeHereBoard();
-require('./add-orderup')({ edit, mustReplace });
+require('fs').writeFileSync(path.join(OUT, 'assets', 'games.js'), require('./build-games').text());
 
 fs.rmSync(path.join(OUT, 'entendre', 'ads.js'), { force: true });
 
@@ -205,4 +203,4 @@ if (leftovers.length) throw new Error('Production identifier left in: ' + leftov
 console.log(JSON.stringify({ built: OUT, reviewEndpointSet: reviewChanged, firebaseConfigRemoved: firebaseChanged,
   sheetsRepointed: remoteChanged, roomDatabase: STAGING_DB_URL, prodLinksRepointed: linksRepointed, appCheckAdded,
   homeAppCheckAdded, leaderboardAppCheckAdded, archiveAppCheckAdded, staircaseAppCheckAdded, galleryAppCheckAdded, whichFirstAppCheckAdded,
-  wordChainAppCheckAdded, madeHereAppCheckAdded, madeHereBoardAdded }));
+  wordChainAppCheckAdded, madeHereAppCheckAdded }));
