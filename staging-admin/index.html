@@ -1704,10 +1704,10 @@
       var archiveRows = $('madeHereArchiveRows'); archiveRows.textContent = '';
       dates.forEach(function (date) {
         var day = byDate[date];
-        var ids = (day && day.product_ids) || [];
+        var ids = (date === j.today && j.live) || (day && day.product_ids) || [];
         var tr = document.createElement('tr');
         if (date === j.today) tr.className = 'today';
-        tr.appendChild(cell(dayLabel(date) + (date === j.today ? ' (today)' : '')));
+        tr.appendChild(cell(dayLabel(date) + (date === j.today ? (j.live ? ' (today, live now)' : ' (today)') : '')));
         var picks = document.createElement('div');
         picks.className = 'madehere-picks';
         var selects = [];
@@ -1725,7 +1725,12 @@
             sayArchive('madeHereArchiveMsg', 'Pick five products for ' + date + ', or Clear the day.');
             return;
           }
-          setMadeHereDay({ date: date, product_ids: chosen, game: 'madehere' });
+          var body = { date: date, product_ids: chosen, game: 'madehere' };
+          if (date === j.today && j.live) {
+            if (!confirm('Today has already started. Replace it? Anyone who already played keeps their score on the old five.')) return;
+            body.replace_today = true;
+          }
+          setMadeHereDay(body);
         };
         actions.appendChild(save);
         if (day) {

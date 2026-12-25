@@ -186,7 +186,7 @@ def main():
         if query.startswith('Category:'):
             source = dict(generator='categorymembers', gcmtitle=query, gcmtype='file', gcmlimit='24')
         else:
-            source = dict(generator='search', gsrsearch=query, gsrnamespace='6', gsrlimit='20')
+            source = dict(generator='search', gsrsearch=query, gsrnamespace='6', gsrlimit='6')
         answer = api(prop='imageinfo', iiprop='url|extmetadata|mime', iiurlwidth='500', **source)
         pages = answer.get('query', {}).get('pages', [])
         pages = [x for x in pages if x.get('imageinfo') and x['imageinfo'][0].get('mime') == 'image/jpeg']

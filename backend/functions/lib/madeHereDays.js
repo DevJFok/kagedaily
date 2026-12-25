@@ -88,7 +88,8 @@ function createMadeHereStore(db, { build, seedKey, now = () => Date.now() }) {
 
   // Returns the stored day. Only `today` is ever chosen; other dates are returned only if already stored.
   async function day(date, today) {
-    if (knownDays.has(date)) return knownDays.get(date);
+    // Today can still be replaced by an admin, so only past days are remembered.
+    if (date !== today && knownDays.has(date)) return knownDays.get(date);
     let found = await read(DAYS, date);
     if (!found && date === today) found = await choose(date);
     if (found) knownDays.set(date, found);
@@ -130,8 +131,18 @@ function createMadeHereStore(db, { build, seedKey, now = () => Date.now() }) {
   }
 
   const isStored = async (date) => !!(await read(DAYS, date));
+  const stored = (date) => read(DAYS, date);
 
-  return { rebuild, catalog, day, isStored };
+  // An admin's deliberate change to a day that has already started. False if the ids are not five daily products.
+  async function replace(date, ids) {
+    const picked = scheduledPick(await catalog(), ids);
+    if (!picked) return false;
+    await db.doc(`${DAYS}/${date}`).set({ date, products: picked, scheduled: true, created_at: new Date(now()) });
+    knownDays.delete(date);
+    return true;
+  }
+
+  return { rebuild, catalog, day, isStored, stored, replace };
 }
 
 module.exports = { createMadeHereStore, legacyPick, freshPick, scheduledPick, shiftDate, NO_REPEAT_DAYS, DAYS, SNAPSHOT };

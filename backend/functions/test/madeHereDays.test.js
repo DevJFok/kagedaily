@@ -89,3 +89,13 @@ test('a page load reads the catalog once, not every product', async () => {
   await createMadeHereStore(db, { build: async () => { built++; return products; }, seedKey: 'b' }).catalog();
   assert.equal(built, 2);
 });
+
+test('an admin can replace a day that has started, and it shows at once', async () => {
+  const db = memoryDb();
+  const store = storeFor(db);
+  const first = ids((await store.day('2027-01-05', '2027-01-05')).products);
+  const want = ids(products.filter((p) => !p.practiceOnly && !first.includes(p.id)).slice(0, 5));
+  assert.equal(await store.replace('2027-01-05', want.slice(0, 4)), false);
+  assert.equal(await store.replace('2027-01-05', want), true);
+  assert.deepEqual(ids((await store.day('2027-01-05', '2027-01-05')).products), want);
+});

@@ -804,7 +804,10 @@ exports.adminArchive = onRequest({ ...ADMIN_WORD_SCAN, maxInstances: maxInstance
         .map((e) => ({ date: e.date, product_ids: Array.isArray(e.product_ids) ? e.product_ids : [] }))
         .sort((x, y) => (x.date < y.date ? -1 : 1));
       res.set('Cache-Control', 'no-store');
-      return res.json({ ok: true, game: 'madehere', today: gameDate(new Date()), days });
+      const today = gameDate(new Date());
+      // What players are getting today, so the page can show it even when nothing was scheduled.
+      const live = await madeHereStore().stored(today);
+      return res.json({ ok: true, game: 'madehere', today, days, live: live ? live.products.map((p) => p.id) : null });
     }
     if (game !== 'entendre') return res.status(400).json({ ok: false, error: 'unknown game' });
     const [map, snap] = await Promise.all([playableMap(), admin.firestore().collection('kagedaily_archive').get()]);
@@ -873,7 +876,15 @@ exports.adminArchiveSet = onRequest({ ...ADMIN_WORD_SCAN, maxInstances: maxInsta
       if (!checked.ok) return res.status(400).json(checked);
       const v = checked.value;
       if (await madeHereStore().isStored(v.date)) {
-        return res.status(409).json({ ok: false, error: 'that day has already been played, so it can’t change' });
+        // Today can be swapped if the admin confirms; earlier days never change.
+        const today = v.date === gameDate(new Date());
+        if (!today || v.clear || body.replace_today !== true) {
+          return res.status(409).json({ ok: false, today: today && !v.clear,
+            error: 'that day has already been played, so it can’t change' });
+        }
+        if (!(await madeHereStore().replace(v.date, v.product_ids))) {
+          return res.status(400).json({ ok: false, error: 'pick five different daily products' });
+        }
       }
       const ref = admin.firestore().doc(`${MADEHERE_ARCHIVE}/${v.date}`);
       if (v.clear) {
