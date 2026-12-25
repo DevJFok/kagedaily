@@ -36,7 +36,12 @@ def get(url):
 
 def api(**params):
     params.update(action='query', format='json', formatversion='2')
-    return json.loads(get(API + '?' + urllib.parse.urlencode(params)))
+    for attempt in range(6):
+        answer = json.loads(get(API + '?' + urllib.parse.urlencode(params)))
+        if 'too-busy' not in str(answer.get('error', '')):
+            break
+        time.sleep(15 * (attempt + 1))
+    return answer
 
 
 def title_of(url):
@@ -137,8 +142,12 @@ def main():
     listing = {}
     for pid, query in requests.get('review', {}).items():
         os.makedirs(REVIEW, exist_ok=True)
-        answer = api(generator='search', gsrsearch=query, gsrnamespace='6', gsrlimit='20',
-                     prop='imageinfo', iiprop='url|extmetadata|mime', iiurlwidth='500')
+        # "Category:Name" lists a Commons category; anything else is a search.
+        if query.startswith('Category:'):
+            source = dict(generator='categorymembers', gcmtitle=query, gcmtype='file', gcmlimit='24')
+        else:
+            source = dict(generator='search', gsrsearch=query, gsrnamespace='6', gsrlimit='20')
+        answer = api(prop='imageinfo', iiprop='url|extmetadata|mime', iiurlwidth='500', **source)
         pages = answer.get('query', {}).get('pages', [])
         pages = [x for x in pages if x.get('imageinfo') and x['imageinfo'][0].get('mime') == 'image/jpeg']
         print('review', pid, len(pages), answer.get('error') or answer.get('warnings') or '')

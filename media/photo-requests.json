@@ -1,7 +1,8 @@
 {
   "review": {
-    "iphone-17": "iPhone 17",
-    "grand-seiko-snowflake": "Grand Seiko watch",
+    "iphone-17": "Category:IPhone 17",
+    "iphone-17-search": "intitle:\"iPhone 17\"",
+    "grand-seiko-snowflake": "SBGA211",
     "chanel-no5": "Chanel No 5 bottle"
   },
   "replace": {}
