@@ -30,3 +30,18 @@ test('scoreForFills ignores popularity counts (length formula only)', () => {
   // red: 13, blue: 14 — counts argument accepted but unused
   assert.equal(scoring.scoreForFills(fills, counts), 27);
 });
+
+test('an uncommon word earns the bonus', () => {
+  const rare = (w) => w === 'okapi';
+  assert.equal(scoring.pointsForWord('okapi', true), 20);
+  assert.equal(scoring.scoreForFills({ 3: 'cat', 5: 'okapi' }, rare), 13 + 20);
+});
+
+test('the example word is the most played common one, else the commonest', () => {
+  const common = new Map([['horse', 1], ['tiger', 2]]);
+  const words = ['okapi', 'tiger', 'horse'];
+  assert.equal(scoring.exampleWord(words, 5, common, null), 'horse');
+  assert.equal(scoring.exampleWord(words, 5, common, { tiger: 3, okapi: 9 }), 'tiger');
+  assert.equal(scoring.exampleWord(['okapi', 'genet'], 5, common, { okapi: 1 }), 'okapi');
+  assert.equal(scoring.exampleWord(words, 7, common, null), '');
+});

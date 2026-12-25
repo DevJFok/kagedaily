@@ -311,3 +311,21 @@ body.kd-live .category { margin: 0 0 6px; font-size: 1.3rem; }
   body.kd-live .msg { margin: 0; }
   body.kd-live .stairs { gap: 2px; }
 }
+
+/* Start screen */
+.start { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; text-align: center; gap: 8px; padding-bottom: 15vh; }
+.start[hidden] { display: none; }
+.start p { font-size: 1.1rem; margin: 0; }
+body.pre-start .hud, body.pre-start .kd-menu, body.pre-start .kd-finish { visibility: hidden; }
+/* Uncommon words */
+.rung.gold[data-filled="1"] .slot, .rung.gold .slot.flip.reveal { background: #ffc531; border-color: #c48a00; color: #3d2a00; box-shadow: 0 0 8px rgba(255, 197, 49, 0.55); }
+/* Example answers after the round */
+.rung.example .slot { color: #8b8478; opacity: 0.65; }
+/* Long ladders */
+.slot { font-size: var(--tile-font, calc(var(--tile-h, var(--tile)) * 0.55)); }
+.stairs.tiny .slot { border-width: 1px; border-radius: 2px; letter-spacing: 0; box-shadow: none; }
+.rung { position: relative; }
+.plus.over { position: absolute; right: 0; top: -2px; }
+/* Results: Share is the main button. */
+#end .card { max-height: calc(100% - 20px); overflow-y: auto; }
+#end .card .btn:not(.primary) { background: transparent; color: #eef6ef; border: 1px solid rgba(238, 246, 239, 0.35); box-shadow: none; padding-top: 9px; padding-bottom: 9px; }

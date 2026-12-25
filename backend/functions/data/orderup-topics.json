@@ -2719,6 +2719,958 @@
      "display": "43,040 yds"
     }
    ]
+  },
+  {
+   "id": "us-state-area",
+   "title": "Largest US states by total area",
+   "value_label": "Area",
+   "as_of": "Dec 2026",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_U.S._states_and_territories_by_area",
+   "status": "approved",
+   "items": [
+    {
+     "id": "b01",
+     "name": "Alaska",
+     "value": 665384.0,
+     "display": "665,384 sq mi"
+    },
+    {
+     "id": "b02",
+     "name": "Texas",
+     "value": 268596.0,
+     "display": "268,596 sq mi"
+    },
+    {
+     "id": "b03",
+     "name": "California",
+     "value": 163695.0,
+     "display": "163,695 sq mi"
+    },
+    {
+     "id": "b04",
+     "name": "Montana",
+     "value": 147040.0,
+     "display": "147,040 sq mi"
+    },
+    {
+     "id": "b05",
+     "name": "New Mexico",
+     "value": 121590.0,
+     "display": "121,590 sq mi"
+    },
+    {
+     "id": "b06",
+     "name": "Arizona",
+     "value": 113990.0,
+     "display": "113,990 sq mi"
+    },
+    {
+     "id": "b07",
+     "name": "Nevada",
+     "value": 110572.0,
+     "display": "110,572 sq mi"
+    },
+    {
+     "id": "b08",
+     "name": "Colorado",
+     "value": 104094.0,
+     "display": "104,094 sq mi"
+    },
+    {
+     "id": "b09",
+     "name": "Oregon",
+     "value": 98379.0,
+     "display": "98,379 sq mi"
+    },
+    {
+     "id": "b10",
+     "name": "Wyoming",
+     "value": 97813.0,
+     "display": "97,813 sq mi"
+    },
+    {
+     "id": "b11",
+     "name": "Michigan",
+     "value": 96714.0,
+     "display": "96,714 sq mi"
+    },
+    {
+     "id": "b12",
+     "name": "Minnesota",
+     "value": 86936.0,
+     "display": "86,936 sq mi"
+    },
+    {
+     "id": "b13",
+     "name": "Utah",
+     "value": 84897.0,
+     "display": "84,897 sq mi"
+    },
+    {
+     "id": "b14",
+     "name": "Idaho",
+     "value": 83569.0,
+     "display": "83,569 sq mi"
+    },
+    {
+     "id": "b15",
+     "name": "Kansas",
+     "value": 82278.0,
+     "display": "82,278 sq mi"
+    },
+    {
+     "id": "b16",
+     "name": "Nebraska",
+     "value": 77348.0,
+     "display": "77,348 sq mi"
+    },
+    {
+     "id": "b17",
+     "name": "South Dakota",
+     "value": 77116.0,
+     "display": "77,116 sq mi"
+    },
+    {
+     "id": "b18",
+     "name": "Washington",
+     "value": 71298.0,
+     "display": "71,298 sq mi"
+    },
+    {
+     "id": "b19",
+     "name": "North Dakota",
+     "value": 70698.0,
+     "display": "70,698 sq mi"
+    },
+    {
+     "id": "b20",
+     "name": "Oklahoma",
+     "value": 69899.0,
+     "display": "69,899 sq mi"
+    },
+    {
+     "id": "b21",
+     "name": "Missouri",
+     "value": 69707.0,
+     "display": "69,707 sq mi"
+    }
+   ]
+  },
+  {
+   "id": "us-state-population",
+   "title": "Most populous US states (2020 census)",
+   "value_label": "Population",
+   "as_of": "Dec 2026",
+   "source_url": "https://en.wikipedia.org/wiki/2020_United_States_census",
+   "status": "approved",
+   "items": [
+    {
+     "id": "b01",
+     "name": "California",
+     "value": 39538223.0,
+     "display": "39,538,223"
+    },
+    {
+     "id": "b02",
+     "name": "Texas",
+     "value": 29145505.0,
+     "display": "29,145,505"
+    },
+    {
+     "id": "b03",
+     "name": "Florida",
+     "value": 21538187.0,
+     "display": "21,538,187"
+    },
+    {
+     "id": "b04",
+     "name": "New York",
+     "value": 20201249.0,
+     "display": "20,201,249"
+    },
+    {
+     "id": "b05",
+     "name": "Pennsylvania",
+     "value": 13002700.0,
+     "display": "13,002,700"
+    },
+    {
+     "id": "b06",
+     "name": "Illinois",
+     "value": 12812508.0,
+     "display": "12,812,508"
+    },
+    {
+     "id": "b07",
+     "name": "Ohio",
+     "value": 11799448.0,
+     "display": "11,799,448"
+    },
+    {
+     "id": "b08",
+     "name": "Georgia",
+     "value": 10711908.0,
+     "display": "10,711,908"
+    },
+    {
+     "id": "b09",
+     "name": "North Carolina",
+     "value": 10439388.0,
+     "display": "10,439,388"
+    },
+    {
+     "id": "b10",
+     "name": "Michigan",
+     "value": 10077331.0,
+     "display": "10,077,331"
+    },
+    {
+     "id": "b11",
+     "name": "New Jersey",
+     "value": 9288994.0,
+     "display": "9,288,994"
+    },
+    {
+     "id": "b12",
+     "name": "Virginia",
+     "value": 8631393.0,
+     "display": "8,631,393"
+    },
+    {
+     "id": "b13",
+     "name": "Washington",
+     "value": 7705281.0,
+     "display": "7,705,281"
+    },
+    {
+     "id": "b14",
+     "name": "Arizona",
+     "value": 7151502.0,
+     "display": "7,151,502"
+    },
+    {
+     "id": "b15",
+     "name": "Massachusetts",
+     "value": 7029917.0,
+     "display": "7,029,917"
+    },
+    {
+     "id": "b16",
+     "name": "Tennessee",
+     "value": 6910840.0,
+     "display": "6,910,840"
+    },
+    {
+     "id": "b17",
+     "name": "Indiana",
+     "value": 6785528.0,
+     "display": "6,785,528"
+    },
+    {
+     "id": "b18",
+     "name": "Maryland",
+     "value": 6177224.0,
+     "display": "6,177,224"
+    },
+    {
+     "id": "b19",
+     "name": "Missouri",
+     "value": 6154913.0,
+     "display": "6,154,913"
+    },
+    {
+     "id": "b20",
+     "name": "Wisconsin",
+     "value": 5893718.0,
+     "display": "5,893,718"
+    },
+    {
+     "id": "b21",
+     "name": "Colorado",
+     "value": 5773714.0,
+     "display": "5,773,714"
+    }
+   ]
+  },
+  {
+   "id": "nfl-rushing",
+   "title": "NFL career rushing yards (retired players)",
+   "value_label": "Rushing yards",
+   "as_of": "Dec 2026",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_National_Football_League_career_rushing_yards_leaders",
+   "status": "approved",
+   "items": [
+    {
+     "id": "b01",
+     "name": "Emmitt Smith",
+     "value": 18355.0,
+     "display": "18,355 yds"
+    },
+    {
+     "id": "b02",
+     "name": "Walter Payton",
+     "value": 16726.0,
+     "display": "16,726 yds"
+    },
+    {
+     "id": "b03",
+     "name": "Frank Gore",
+     "value": 16000.0,
+     "display": "16,000 yds"
+    },
+    {
+     "id": "b04",
+     "name": "Barry Sanders",
+     "value": 15269.0,
+     "display": "15,269 yds"
+    },
+    {
+     "id": "b05",
+     "name": "Adrian Peterson",
+     "value": 14918.0,
+     "display": "14,918 yds"
+    },
+    {
+     "id": "b06",
+     "name": "Curtis Martin",
+     "value": 14101.0,
+     "display": "14,101 yds"
+    },
+    {
+     "id": "b07",
+     "name": "LaDainian Tomlinson",
+     "value": 13684.0,
+     "display": "13,684 yds"
+    },
+    {
+     "id": "b08",
+     "name": "Jerome Bettis",
+     "value": 13662.0,
+     "display": "13,662 yds"
+    },
+    {
+     "id": "b09",
+     "name": "Eric Dickerson",
+     "value": 13259.0,
+     "display": "13,259 yds"
+    },
+    {
+     "id": "b10",
+     "name": "Tony Dorsett",
+     "value": 12739.0,
+     "display": "12,739 yds"
+    },
+    {
+     "id": "b11",
+     "name": "Jim Brown",
+     "value": 12312.0,
+     "display": "12,312 yds"
+    },
+    {
+     "id": "b12",
+     "name": "Marshall Faulk",
+     "value": 12279.0,
+     "display": "12,279 yds"
+    },
+    {
+     "id": "b13",
+     "name": "Edgerrin James",
+     "value": 12246.0,
+     "display": "12,246 yds"
+    },
+    {
+     "id": "b14",
+     "name": "Marcus Allen",
+     "value": 12243.0,
+     "display": "12,243 yds"
+    },
+    {
+     "id": "b15",
+     "name": "Franco Harris",
+     "value": 12120.0,
+     "display": "12,120 yds"
+    },
+    {
+     "id": "b16",
+     "name": "Thurman Thomas",
+     "value": 12074.0,
+     "display": "12,074 yds"
+    },
+    {
+     "id": "b17",
+     "name": "Fred Taylor",
+     "value": 11695.0,
+     "display": "11,695 yds"
+    },
+    {
+     "id": "b18",
+     "name": "Steven Jackson",
+     "value": 11438.0,
+     "display": "11,438 yds"
+    },
+    {
+     "id": "b19",
+     "name": "John Riggins",
+     "value": 11352.0,
+     "display": "11,352 yds"
+    },
+    {
+     "id": "b20",
+     "name": "Corey Dillon",
+     "value": 11241.0,
+     "display": "11,241 yds"
+    },
+    {
+     "id": "b21",
+     "name": "O. J. Simpson",
+     "value": 11236.0,
+     "display": "11,236 yds"
+    }
+   ]
+  },
+  {
+   "id": "nba-rebounds",
+   "title": "NBA career rebounds (retired players)",
+   "value_label": "Rebounds",
+   "as_of": "Dec 2026",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_National_Basketball_Association_career_rebounding_leaders",
+   "status": "approved",
+   "items": [
+    {
+     "id": "b01",
+     "name": "Wilt Chamberlain",
+     "value": 23924.0,
+     "display": "23,924 rebounds"
+    },
+    {
+     "id": "b02",
+     "name": "Bill Russell",
+     "value": 21620.0,
+     "display": "21,620 rebounds"
+    },
+    {
+     "id": "b03",
+     "name": "Kareem Abdul-Jabbar",
+     "value": 17440.0,
+     "display": "17,440 rebounds"
+    },
+    {
+     "id": "b04",
+     "name": "Elvin Hayes",
+     "value": 16279.0,
+     "display": "16,279 rebounds"
+    },
+    {
+     "id": "b05",
+     "name": "Moses Malone",
+     "value": 16212.0,
+     "display": "16,212 rebounds"
+    },
+    {
+     "id": "b06",
+     "name": "Tim Duncan",
+     "value": 15091.0,
+     "display": "15,091 rebounds"
+    },
+    {
+     "id": "b07",
+     "name": "Karl Malone",
+     "value": 14968.0,
+     "display": "14,968 rebounds"
+    },
+    {
+     "id": "b08",
+     "name": "Robert Parish",
+     "value": 14715.0,
+     "display": "14,715 rebounds"
+    },
+    {
+     "id": "b09",
+     "name": "Kevin Garnett",
+     "value": 14662.0,
+     "display": "14,662 rebounds"
+    },
+    {
+     "id": "b10",
+     "name": "Dwight Howard",
+     "value": 14627.0,
+     "display": "14,627 rebounds"
+    },
+    {
+     "id": "b11",
+     "name": "Nate Thurmond",
+     "value": 14464.0,
+     "display": "14,464 rebounds"
+    },
+    {
+     "id": "b12",
+     "name": "Walt Bellamy",
+     "value": 14241.0,
+     "display": "14,241 rebounds"
+    },
+    {
+     "id": "b13",
+     "name": "Wes Unseld",
+     "value": 13769.0,
+     "display": "13,769 rebounds"
+    },
+    {
+     "id": "b14",
+     "name": "Hakeem Olajuwon",
+     "value": 13748.0,
+     "display": "13,748 rebounds"
+    },
+    {
+     "id": "b15",
+     "name": "Shaquille O'Neal",
+     "value": 13099.0,
+     "display": "13,099 rebounds"
+    },
+    {
+     "id": "b16",
+     "name": "Buck Williams",
+     "value": 13017.0,
+     "display": "13,017 rebounds"
+    },
+    {
+     "id": "b17",
+     "name": "Jerry Lucas",
+     "value": 12942.0,
+     "display": "12,942 rebounds"
+    },
+    {
+     "id": "b18",
+     "name": "Bob Pettit",
+     "value": 12849.0,
+     "display": "12,849 rebounds"
+    },
+    {
+     "id": "b19",
+     "name": "Charles Barkley",
+     "value": 12546.0,
+     "display": "12,546 rebounds"
+    },
+    {
+     "id": "b20",
+     "name": "Dikembe Mutombo",
+     "value": 12359.0,
+     "display": "12,359 rebounds"
+    },
+    {
+     "id": "b21",
+     "name": "Paul Silas",
+     "value": 12357.0,
+     "display": "12,357 rebounds"
+    }
+   ]
+  },
+  {
+   "id": "animated-films",
+   "title": "Highest-grossing animated films (released before 2026)",
+   "value_label": "Worldwide gross",
+   "as_of": "Dec 2026",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_highest-grossing_animated_films",
+   "status": "approved",
+   "items": [
+    {
+     "id": "b01",
+     "name": "Ne Zha 2",
+     "value": 2217758382.0,
+     "display": "$2.218B"
+    },
+    {
+     "id": "b02",
+     "name": "Zootopia 2",
+     "value": 1870309291.0,
+     "display": "$1.870B"
+    },
+    {
+     "id": "b03",
+     "name": "Inside Out 2",
+     "value": 1698863816.0,
+     "display": "$1.699B"
+    },
+    {
+     "id": "b04",
+     "name": "The Lion King (2019)",
+     "value": 1662020819.0,
+     "display": "$1.662B"
+    },
+    {
+     "id": "b05",
+     "name": "Frozen II",
+     "value": 1451651316.0,
+     "display": "$1.452B"
+    },
+    {
+     "id": "b06",
+     "name": "The Super Mario Bros. Movie",
+     "value": 1360783214.0,
+     "display": "$1.361B"
+    },
+    {
+     "id": "b07",
+     "name": "Frozen",
+     "value": 1290000000.0,
+     "display": "$1.290B"
+    },
+    {
+     "id": "b08",
+     "name": "Incredibles 2",
+     "value": 1243225667.0,
+     "display": "$1.243B"
+    },
+    {
+     "id": "b09",
+     "name": "Minions",
+     "value": 1159457503.0,
+     "display": "$1.159B"
+    },
+    {
+     "id": "b10",
+     "name": "Toy Story 4",
+     "value": 1073841394.0,
+     "display": "$1.074B"
+    },
+    {
+     "id": "b11",
+     "name": "Toy Story 3",
+     "value": 1068879522.0,
+     "display": "$1.069B"
+    },
+    {
+     "id": "b12",
+     "name": "Moana 2",
+     "value": 1059269477.0,
+     "display": "$1.059B"
+    },
+    {
+     "id": "b13",
+     "name": "Despicable Me 3",
+     "value": 1034800131.0,
+     "display": "$1.035B"
+    },
+    {
+     "id": "b14",
+     "name": "Finding Dory",
+     "value": 1029266989.0,
+     "display": "$1.029B"
+    },
+    {
+     "id": "b15",
+     "name": "Zootopia",
+     "value": 1023784195.0,
+     "display": "$1.024B"
+    },
+    {
+     "id": "b16",
+     "name": "Despicable Me 4",
+     "value": 986706425.0,
+     "display": "$986.7M"
+    },
+    {
+     "id": "b17",
+     "name": "Despicable Me 2",
+     "value": 975216835.0,
+     "display": "$975.2M"
+    },
+    {
+     "id": "b18",
+     "name": "The Lion King (1994)",
+     "value": 970707763.0,
+     "display": "$970.7M"
+    },
+    {
+     "id": "b19",
+     "name": "Finding Nemo",
+     "value": 941637960.0,
+     "display": "$941.6M"
+    },
+    {
+     "id": "b20",
+     "name": "Minions: The Rise of Gru",
+     "value": 940482695.0,
+     "display": "$940.5M"
+    },
+    {
+     "id": "b21",
+     "name": "Shrek 2",
+     "value": 933848612.0,
+     "display": "$933.8M"
+    }
+   ]
+  },
+  {
+   "id": "planet-moons",
+   "title": "Largest moons of the planets",
+   "value_label": "Diameter",
+   "as_of": "Dec 2026",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_natural_satellites",
+   "status": "approved",
+   "items": [
+    {
+     "id": "b01",
+     "name": "Ganymede",
+     "value": 5268.0,
+     "display": "5,268 km"
+    },
+    {
+     "id": "b02",
+     "name": "Titan",
+     "value": 5150.0,
+     "display": "5,150 km"
+    },
+    {
+     "id": "b03",
+     "name": "Callisto",
+     "value": 4821.0,
+     "display": "4,821 km"
+    },
+    {
+     "id": "b04",
+     "name": "Io",
+     "value": 3643.0,
+     "display": "3,643 km"
+    },
+    {
+     "id": "b05",
+     "name": "The Moon",
+     "value": 3476.0,
+     "display": "3,476 km"
+    },
+    {
+     "id": "b06",
+     "name": "Europa",
+     "value": 3122.0,
+     "display": "3,122 km"
+    },
+    {
+     "id": "b07",
+     "name": "Triton",
+     "value": 2705.0,
+     "display": "2,705 km"
+    },
+    {
+     "id": "b08",
+     "name": "Titania",
+     "value": 1578.0,
+     "display": "1,578 km"
+    },
+    {
+     "id": "b09",
+     "name": "Rhea",
+     "value": 1528.0,
+     "display": "1,528 km"
+    },
+    {
+     "id": "b10",
+     "name": "Oberon",
+     "value": 1523.0,
+     "display": "1,523 km"
+    },
+    {
+     "id": "b11",
+     "name": "Iapetus",
+     "value": 1471.0,
+     "display": "1,471 km"
+    },
+    {
+     "id": "b12",
+     "name": "Umbriel",
+     "value": 1165.0,
+     "display": "1,165 km"
+    },
+    {
+     "id": "b13",
+     "name": "Ariel",
+     "value": 1158.0,
+     "display": "1,158 km"
+    },
+    {
+     "id": "b14",
+     "name": "Dione",
+     "value": 1123.0,
+     "display": "1,123 km"
+    },
+    {
+     "id": "b15",
+     "name": "Tethys",
+     "value": 1066.0,
+     "display": "1,066 km"
+    },
+    {
+     "id": "b16",
+     "name": "Enceladus",
+     "value": 504.0,
+     "display": "504 km"
+    },
+    {
+     "id": "b17",
+     "name": "Miranda",
+     "value": 472.0,
+     "display": "472 km"
+    },
+    {
+     "id": "b18",
+     "name": "Proteus",
+     "value": 420.0,
+     "display": "420 km"
+    },
+    {
+     "id": "b19",
+     "name": "Mimas",
+     "value": 396.0,
+     "display": "396 km"
+    },
+    {
+     "id": "b20",
+     "name": "Nereid",
+     "value": 340.0,
+     "display": "340 km"
+    },
+    {
+     "id": "b21",
+     "name": "Hyperion",
+     "value": 270.0,
+     "display": "270 km"
+    }
+   ]
+  },
+  {
+   "id": "suspension-bridges",
+   "title": "Longest suspension bridge main spans",
+   "value_label": "Main span",
+   "as_of": "Dec 2026",
+   "source_url": "https://en.wikipedia.org/wiki/List_of_longest_suspension_bridge_spans",
+   "status": "approved",
+   "items": [
+    {
+     "id": "b01",
+     "name": "1915 Çanakkale (Turkey)",
+     "value": 2023.0,
+     "display": "2,023 m"
+    },
+    {
+     "id": "b02",
+     "name": "Akashi Kaikyo (Japan)",
+     "value": 1991.0,
+     "display": "1,991 m"
+    },
+    {
+     "id": "b03",
+     "name": "Nanjing Xianxin (China)",
+     "value": 1760.0,
+     "display": "1,760 m"
+    },
+    {
+     "id": "b04",
+     "name": "Yangsigang (China)",
+     "value": 1700.0,
+     "display": "1,700 m"
+    },
+    {
+     "id": "b05",
+     "name": "Nansha East (China)",
+     "value": 1688.0,
+     "display": "1,688 m"
+    },
+    {
+     "id": "b06",
+     "name": "Shenzhen–Zhongshan (China)",
+     "value": 1666.0,
+     "display": "1,666 m"
+    },
+    {
+     "id": "b07",
+     "name": "Xihoumen (China)",
+     "value": 1650.0,
+     "display": "1,650 m"
+    },
+    {
+     "id": "b08",
+     "name": "Great Belt (Denmark)",
+     "value": 1624.0,
+     "display": "1,624 m"
+    },
+    {
+     "id": "b09",
+     "name": "Ningyang (China)",
+     "value": 1560.0,
+     "display": "1,560 m"
+    },
+    {
+     "id": "b10",
+     "name": "Osman Gazi (Turkey)",
+     "value": 1550.0,
+     "display": "1,550 m"
+    },
+    {
+     "id": "b11",
+     "name": "Yi Sun-sin (South Korea)",
+     "value": 1545.0,
+     "display": "1,545 m"
+    },
+    {
+     "id": "b12",
+     "name": "Runyang (China)",
+     "value": 1490.0,
+     "display": "1,490 m"
+    },
+    {
+     "id": "b13",
+     "name": "Second Dongting Lake (China)",
+     "value": 1480.0,
+     "display": "1,480 m"
+    },
+    {
+     "id": "b14",
+     "name": "Shuangliu (China)",
+     "value": 1430.0,
+     "display": "1,430 m"
+    },
+    {
+     "id": "b15",
+     "name": "Huajiang Canyon (China)",
+     "value": 1420.0,
+     "display": "1,420 m"
+    },
+    {
+     "id": "b16",
+     "name": "Qixiashan (China)",
+     "value": 1418.0,
+     "display": "1,418 m"
+    },
+    {
+     "id": "b17",
+     "name": "Humber (UK)",
+     "value": 1410.0,
+     "display": "1,410 m"
+    },
+    {
+     "id": "b18",
+     "name": "Yavuz Sultan Selim (Turkey)",
+     "value": 1408.0,
+     "display": "1,408 m"
+    },
+    {
+     "id": "b19",
+     "name": "Jin'an Jinsha (China)",
+     "value": 1386.0,
+     "display": "1,386 m"
+    },
+    {
+     "id": "b20",
+     "name": "Jiangyin (China)",
+     "value": 1385.0,
+     "display": "1,385 m"
+    },
+    {
+     "id": "b21",
+     "name": "Tsing Ma (Hong Kong)",
+     "value": 1377.0,
+     "display": "1,377 m"
+    }
+   ]
   }
  ]
 }

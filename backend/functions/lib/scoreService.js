@@ -21,7 +21,7 @@ async function submitScore(store, body, now, options = {}) {
   const gameId = String(body.game_id || 'entendre').trim().toLowerCase();
   if (!gamesFor().includes(gameId)) return { status: 400, body: { ok: false, error: 'unknown game' } };
   // OrderUp scores are worked out by the server, so a browser cannot post one.
-  if (gameId === 'orderup' && !options.server) return { status: 400, body: { ok: false, error: 'unknown game' } };
+  if ((gameId === 'orderup' || gameId === 'stock') && !options.server) return { status: 400, body: { ok: false, error: 'unknown game' } };
 
   const checked = validateScore(body);
   if (!checked.ok) return { status: 400, body: checked };

@@ -2,15 +2,43 @@
   "credit": "Earth texture: Solar System Scope (CC BY 4.0).",
   "products": [
     {
-      "id": "iphone",
-      "name": "iPhone",
+      "id": "iphone-17",
+      "name": "iPhone 17",
       "emoji": "📱",
-      "fact": "Foxconn and other partners assemble most iPhones in China, with large finishing lines now running in India and Brazil.",
+      "fact": "For the iPhone 17 launch, Apple built all four models in India as well as China, using Foxconn and Tata factories.",
       "locations": [
-        { "lat": 34.7466, "lon": 113.6254, "city": "Zhengzhou", "country": "China", "continent": "Asia" },
-        { "lat": 12.8406, "lon": 80.1534, "city": "Sriperumbudur", "country": "India", "continent": "Asia" },
-        { "lat": -23.1857, "lon": -46.8978, "city": "Jundiaí", "country": "Brazil", "continent": "South America" }
-      ]
+        {
+          "lat": 34.7466,
+          "lon": 113.6254,
+          "city": "Zhengzhou",
+          "country": "China",
+          "continent": "Asia"
+        },
+        {
+          "lat": 12.8406,
+          "lon": 80.1534,
+          "city": "Sriperumbudur",
+          "country": "India",
+          "continent": "Asia"
+        },
+        {
+          "lat": 13.248,
+          "lon": 77.713,
+          "city": "Devanahalli",
+          "country": "India",
+          "continent": "Asia"
+        },
+        {
+          "lat": 12.736,
+          "lon": 77.833,
+          "city": "Hosur",
+          "country": "India",
+          "continent": "Asia"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/IPhone_17_Vector.svg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:IPhone_17_Vector.svg",
+      "image_credit": "Rafael Fernandez · CC BY-SA 4.0"
     },
     {
       "id": "tesla-model-y",
@@ -18,11 +46,38 @@
       "emoji": "🚗",
       "fact": "Tesla builds the Model Y at its own plants in California, Texas, Shanghai, and near Berlin.",
       "locations": [
-        { "lat": 37.4944, "lon": -121.944, "city": "Fremont", "country": "United States", "continent": "North America" },
-        { "lat": 30.222, "lon": -97.617, "city": "Austin", "country": "United States", "continent": "North America" },
-        { "lat": 30.873, "lon": 121.769, "city": "Shanghai", "country": "China", "continent": "Asia" },
-        { "lat": 52.4, "lon": 13.79, "city": "Grünheide", "country": "Germany", "continent": "Europe" }
-      ]
+        {
+          "lat": 37.4944,
+          "lon": -121.944,
+          "city": "Fremont",
+          "country": "United States",
+          "continent": "North America"
+        },
+        {
+          "lat": 30.222,
+          "lon": -97.617,
+          "city": "Austin",
+          "country": "United States",
+          "continent": "North America"
+        },
+        {
+          "lat": 30.873,
+          "lon": 121.769,
+          "city": "Shanghai",
+          "country": "China",
+          "continent": "Asia"
+        },
+        {
+          "lat": 52.4,
+          "lon": 13.79,
+          "city": "Grünheide",
+          "country": "Germany",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tesla_Model_Y_Premium_%28Facelift%29_%E2%80%93_f_05052026.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_Premium_%28Facelift%29_%E2%80%93_f_05052026.jpg",
+      "image_credit": "M 93 · CC BY-SA 3.0 de"
     },
     {
       "id": "boeing-787",
@@ -30,9 +85,24 @@
       "emoji": "✈️",
       "fact": "Boeing finishes 787s in Everett, Washington, and North Charleston, South Carolina.",
       "locations": [
-        { "lat": 47.923, "lon": -122.272, "city": "Everett", "country": "United States", "continent": "North America" },
-        { "lat": 32.898, "lon": -80.0406, "city": "North Charleston", "country": "United States", "continent": "North America" }
-      ]
+        {
+          "lat": 47.923,
+          "lon": -122.272,
+          "city": "Everett",
+          "country": "United States",
+          "continent": "North America"
+        },
+        {
+          "lat": 32.898,
+          "lon": -80.0406,
+          "city": "North Charleston",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Japan_Airlines_Boeing_787-9_JA867J_after_departing_Runway_33L_Boston_Feb_2025_3.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Japan_Airlines_Boeing_787-9_JA867J_after_departing_Runway_33L_Boston_Feb_2025_3.jpg",
+      "image_credit": "4300streetcar · CC BY 4.0"
     },
     {
       "id": "lego",
@@ -40,11 +110,38 @@
       "emoji": "🧱",
       "fact": "LEGO moulds bricks in Denmark, Hungary, Mexico, and China, among other plants.",
       "locations": [
-        { "lat": 55.733, "lon": 9.12, "city": "Billund", "country": "Denmark", "continent": "Europe" },
-        { "lat": 47.955, "lon": 21.717, "city": "Nyíregyháza", "country": "Hungary", "continent": "Europe" },
-        { "lat": 25.87, "lon": -100.24, "city": "Monterrey", "country": "Mexico", "continent": "North America" },
-        { "lat": 30.75, "lon": 120.76, "city": "Jiaxing", "country": "China", "continent": "Asia" }
-      ]
+        {
+          "lat": 55.733,
+          "lon": 9.12,
+          "city": "Billund",
+          "country": "Denmark",
+          "continent": "Europe"
+        },
+        {
+          "lat": 47.955,
+          "lon": 21.717,
+          "city": "Nyíregyháza",
+          "country": "Hungary",
+          "continent": "Europe"
+        },
+        {
+          "lat": 25.87,
+          "lon": -100.24,
+          "city": "Monterrey",
+          "country": "Mexico",
+          "continent": "North America"
+        },
+        {
+          "lat": 30.75,
+          "lon": 120.76,
+          "city": "Jiaxing",
+          "country": "China",
+          "continent": "Asia"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lego_Color_Bricks.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Lego_Color_Bricks.jpg",
+      "image_credit": "Alan Chia · CC BY-SA 2.0"
     },
     {
       "id": "airbus-a320",
@@ -52,65 +149,177 @@
       "emoji": "🛫",
       "fact": "Airbus final-assembles A320-family jets in Toulouse, Hamburg, Tianjin, and Mobile, Alabama.",
       "locations": [
-        { "lat": 43.629, "lon": 1.364, "city": "Toulouse", "country": "France", "continent": "Europe" },
-        { "lat": 53.535, "lon": 9.836, "city": "Hamburg", "country": "Germany", "continent": "Europe" },
-        { "lat": 39.12, "lon": 117.35, "city": "Tianjin", "country": "China", "continent": "Asia" },
-        { "lat": 30.69, "lon": -88.24, "city": "Mobile", "country": "United States", "continent": "North America" }
-      ]
+        {
+          "lat": 43.629,
+          "lon": 1.364,
+          "city": "Toulouse",
+          "country": "France",
+          "continent": "Europe"
+        },
+        {
+          "lat": 53.535,
+          "lon": 9.836,
+          "city": "Hamburg",
+          "country": "Germany",
+          "continent": "Europe"
+        },
+        {
+          "lat": 39.12,
+          "lon": 117.35,
+          "city": "Tianjin",
+          "country": "China",
+          "continent": "Asia"
+        },
+        {
+          "lat": 30.69,
+          "lon": -88.24,
+          "city": "Mobile",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Airbus_A320-214%2C_Airbus_Industrie_JP7617615.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Airbus_A320-214%2C_Airbus_Industrie_JP7617615.jpg",
+      "image_credit": "Pedro Aragão · CC BY-SA 3.0"
     },
     {
-      "id": "toyota-corolla",
-      "name": "Toyota Corolla",
+      "id": "corolla-sedan-e210",
+      "name": "Toyota Corolla sedan (12th gen)",
       "emoji": "🚙",
-      "fact": "The Corolla is built on several continents, including Japan, the United States, Canada, and the United Kingdom.",
+      "fact": "Toyota Mississippi has built Corollas since 2011, and the 12th-generation sedan since 2019.",
       "locations": [
-        { "lat": 35.083, "lon": 137.156, "city": "Toyota City", "country": "Japan", "continent": "Asia" },
-        { "lat": 34.236, "lon": -88.703, "city": "Blue Springs", "country": "United States", "continent": "North America" },
-        { "lat": 43.22, "lon": -80.43, "city": "Cambridge", "country": "Canada", "continent": "North America" },
-        { "lat": 52.91, "lon": -1.47, "city": "Burnaston", "country": "United Kingdom", "continent": "Europe" }
-      ]
+        {
+          "lat": 34.236,
+          "lon": -88.703,
+          "city": "Blue Springs",
+          "country": "United States",
+          "continent": "North America"
+        },
+        {
+          "lat": 35.083,
+          "lon": 137.156,
+          "city": "Toyota City",
+          "country": "Japan",
+          "continent": "Asia"
+        },
+        {
+          "lat": 40.78,
+          "lon": 30.4,
+          "city": "Sakarya",
+          "country": "Turkey",
+          "continent": "Asia"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Corolla_sedan_E210_hydrid.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Toyota_Corolla_sedan_E210_hydrid.jpg",
+      "image_credit": "Mateusmatsuda · CC BY 4.0"
     },
     {
-      "id": "honda-civic",
-      "name": "Honda Civic",
+      "id": "civic-sedan-11th-gen",
+      "name": "Honda Civic sedan (11th gen)",
       "emoji": "🚘",
-      "fact": "Honda assembles Civics in Japan, Indiana, Ontario, and other regional plants.",
+      "fact": "North America's Civic sedan comes from Alliston, Ontario, while the hatchback is built in Indiana.",
       "locations": [
-        { "lat": 36.0915, "lon": 139.231, "city": "Yorii", "country": "Japan", "continent": "Asia" },
-        { "lat": 39.18, "lon": -85.92, "city": "Greensburg", "country": "United States", "continent": "North America" },
-        { "lat": 44.16, "lon": -79.93, "city": "Alliston", "country": "Canada", "continent": "North America" }
-      ]
+        {
+          "lat": 44.16,
+          "lon": -79.93,
+          "city": "Alliston",
+          "country": "Canada",
+          "continent": "North America"
+        },
+        {
+          "lat": 14.05,
+          "lon": 101.37,
+          "city": "Prachinburi",
+          "country": "Thailand",
+          "continent": "Asia"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2022_Honda_Civic_Touring_in_Lunar_Silver_Metallic%2C_Front_Left%2C_05-10-2022.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:2022_Honda_Civic_Touring_in_Lunar_Silver_Metallic%2C_Front_Left%2C_05-10-2022.jpg",
+      "image_credit": "Elise240SX · CC BY-SA 4.0"
     },
     {
-      "id": "samsung-galaxy",
-      "name": "Samsung Galaxy phone",
+      "id": "galaxy-s26",
+      "name": "Samsung Galaxy S26",
       "emoji": "📲",
-      "fact": "Samsung finishes Galaxy phones in Korea, Vietnam, and India.",
+      "fact": "The S26 is built in several places, including Noida in India, Thai Nguyen in Vietnam and Gumi in Korea.",
       "locations": [
-        { "lat": 36.12, "lon": 128.34, "city": "Gumi", "country": "South Korea", "continent": "Asia" },
-        { "lat": 21.59, "lon": 105.85, "city": "Thai Nguyen", "country": "Vietnam", "continent": "Asia" },
-        { "lat": 28.535, "lon": 77.391, "city": "Noida", "country": "India", "continent": "Asia" }
-      ]
+        {
+          "lat": 36.12,
+          "lon": 128.34,
+          "city": "Gumi",
+          "country": "South Korea",
+          "continent": "Asia"
+        },
+        {
+          "lat": 21.59,
+          "lon": 105.85,
+          "city": "Thai Nguyen",
+          "country": "Vietnam",
+          "continent": "Asia"
+        },
+        {
+          "lat": 28.535,
+          "lon": 77.391,
+          "city": "Noida",
+          "country": "India",
+          "continent": "Asia"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/20260227_%EC%82%BC%EC%84%B1_%EA%B0%A4%EB%9F%AD%EC%8B%9C_S26_%EC%8B%9C%EB%A6%AC%EC%A6%88.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:20260227_%EC%82%BC%EC%84%B1_%EA%B0%A4%EB%9F%AD%EC%8B%9C_S26_%EC%8B%9C%EB%A6%AC%EC%A6%88.jpg",
+      "image_credit": "Striker9498 · CC0"
     },
     {
-      "id": "nintendo-switch",
-      "name": "Nintendo Switch",
+      "id": "nintendo-switch-2",
+      "name": "Nintendo Switch 2",
       "emoji": "🎮",
-      "fact": "Nintendo’s Switch hardware is assembled by contract manufacturers, mainly in China and Vietnam.",
+      "fact": "Switch 2 sold 10.36 million units in its first months, built by contract factories in China and Vietnam.",
       "locations": [
-        { "lat": 22.543, "lon": 114.058, "city": "Shenzhen", "country": "China", "continent": "Asia" },
-        { "lat": 21.03, "lon": 105.85, "city": "Hanoi", "country": "Vietnam", "continent": "Asia" }
-      ]
+        {
+          "lat": 22.543,
+          "lon": 114.058,
+          "city": "Shenzhen",
+          "country": "China",
+          "continent": "Asia"
+        },
+        {
+          "lat": 21.03,
+          "lon": 105.85,
+          "city": "Hanoi",
+          "country": "Vietnam",
+          "continent": "Asia"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Nintendo_Switch_2_in_Docking_Console.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Nintendo_Switch_2_in_Docking_Console.jpg",
+      "image_credit": "Crisco 1492 · CC BY-SA 4.0"
     },
     {
-      "id": "rolex",
-      "name": "Rolex watch",
+      "id": "rolex-submariner",
+      "name": "Rolex Submariner",
       "emoji": "⌚",
-      "fact": "Rolex makes its watches in Switzerland, with movement and case work centred on Geneva and Biel/Bienne.",
+      "fact": "The Submariner is Rolex's best-known dive watch, made entirely in Switzerland.",
       "locations": [
-        { "lat": 46.19, "lon": 6.14, "city": "Plan-les-Ouates", "country": "Switzerland", "continent": "Europe" },
-        { "lat": 47.14, "lon": 7.25, "city": "Biel/Bienne", "country": "Switzerland", "continent": "Europe" }
-      ]
+        {
+          "lat": 46.19,
+          "lon": 6.14,
+          "city": "Plan-les-Ouates",
+          "country": "Switzerland",
+          "continent": "Europe"
+        },
+        {
+          "lat": 47.14,
+          "lon": 7.25,
+          "city": "Biel/Bienne",
+          "country": "Switzerland",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rolex-Submariner.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Rolex-Submariner.jpg",
+      "image_credit": "FrankWilliams · Public domain"
     },
     {
       "id": "nutella",
@@ -118,10 +327,31 @@
       "emoji": "🍫",
       "fact": "Ferrero still makes Nutella in Alba, Italy, and at plants such as Villers-Écalles in France and Brzeg in Poland.",
       "locations": [
-        { "lat": 44.7, "lon": 8.03, "city": "Alba", "country": "Italy", "continent": "Europe" },
-        { "lat": 49.47, "lon": 0.95, "city": "Villers-Écalles", "country": "France", "continent": "Europe" },
-        { "lat": 50.86, "lon": 17.47, "city": "Brzeg", "country": "Poland", "continent": "Europe" }
-      ]
+        {
+          "lat": 44.7,
+          "lon": 8.03,
+          "city": "Alba",
+          "country": "Italy",
+          "continent": "Europe"
+        },
+        {
+          "lat": 49.47,
+          "lon": 0.95,
+          "city": "Villers-Écalles",
+          "country": "France",
+          "continent": "Europe"
+        },
+        {
+          "lat": 50.86,
+          "lon": 17.47,
+          "city": "Brzeg",
+          "country": "Poland",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Nutella_for_breakfast_-_Flickr_-_love.jsc.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Nutella_for_breakfast_-_Flickr_-_love.jsc.jpg",
+      "image_credit": "Janine · CC BY 2.0"
     },
     {
       "id": "toblerone",
@@ -129,19 +359,49 @@
       "emoji": "🔺",
       "fact": "Toblerone began in Bern and is also produced in Bratislava after Mondelēz expanded manufacturing.",
       "locations": [
-        { "lat": 46.948, "lon": 7.447, "city": "Bern", "country": "Switzerland", "continent": "Europe" },
-        { "lat": 48.148, "lon": 17.107, "city": "Bratislava", "country": "Slovakia", "continent": "Europe" }
-      ]
+        {
+          "lat": 46.948,
+          "lon": 7.447,
+          "city": "Bern",
+          "country": "Switzerland",
+          "continent": "Europe"
+        },
+        {
+          "lat": 48.148,
+          "lon": 17.107,
+          "city": "Bratislava",
+          "country": "Slovakia",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Toblerone_3362.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Toblerone_3362.jpg",
+      "image_credit": "Ashley Pomeroy · CC BY 3.0"
     },
     {
-      "id": "steinway",
-      "name": "Steinway grand piano",
+      "id": "steinway-model-d",
+      "name": "Steinway Model D concert grand",
       "emoji": "🎹",
-      "fact": "Steinway & Sons builds grands in Astoria, New York, and in Hamburg, Germany.",
+      "fact": "The Model D is Steinway's nine-foot concert grand, built in both New York and Hamburg.",
       "locations": [
-        { "lat": 40.772, "lon": -73.91, "city": "Astoria", "country": "United States", "continent": "North America" },
-        { "lat": 53.55, "lon": 9.99, "city": "Hamburg", "country": "Germany", "continent": "Europe" }
-      ]
+        {
+          "lat": 40.772,
+          "lon": -73.91,
+          "city": "Astoria",
+          "country": "United States",
+          "continent": "North America"
+        },
+        {
+          "lat": 53.55,
+          "lon": 9.99,
+          "city": "Hamburg",
+          "country": "Germany",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Steinway_%C3%A0_Leipzig_-_cropped.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Steinway_%C3%A0_Leipzig_-_cropped.jpg",
+      "image_credit": "Mypouss · CC BY-SA 2.0"
     },
     {
       "id": "fender-strat",
@@ -149,9 +409,24 @@
       "emoji": "🎸",
       "fact": "Fender builds American Stratocasters in Corona, California, and Mexican models in Ensenada.",
       "locations": [
-        { "lat": 33.875, "lon": -117.566, "city": "Corona", "country": "United States", "continent": "North America" },
-        { "lat": 31.867, "lon": -116.596, "city": "Ensenada", "country": "Mexico", "continent": "North America" }
-      ]
+        {
+          "lat": 33.875,
+          "lon": -117.566,
+          "city": "Corona",
+          "country": "United States",
+          "continent": "North America"
+        },
+        {
+          "lat": 31.867,
+          "lon": -116.596,
+          "city": "Ensenada",
+          "country": "Mexico",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Fender_Stratocaster_004-2.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Fender_Stratocaster_004-2.jpg",
+      "image_credit": "Stra2caster, Atlantictire · Public domain"
     },
     {
       "id": "gibson-les-paul",
@@ -159,20 +434,49 @@
       "emoji": "🎵",
       "fact": "Gibson’s USA Les Pauls come from Nashville, with acoustic work long associated with Bozeman, Montana.",
       "locations": [
-        { "lat": 36.162, "lon": -86.781, "city": "Nashville", "country": "United States", "continent": "North America" },
-        { "lat": 45.677, "lon": -111.043, "city": "Bozeman", "country": "United States", "continent": "North America" }
-      ]
+        {
+          "lat": 36.162,
+          "lon": -86.781,
+          "city": "Nashville",
+          "country": "United States",
+          "continent": "North America"
+        },
+        {
+          "lat": 45.677,
+          "lon": -111.043,
+          "city": "Bozeman",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Full_front_R9_Les_Paul.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Full_front_R9_Les_Paul.jpg",
+      "image_credit": "Lightburst · CC BY-SA 4.0"
     },
     {
-      "id": "new-balance-990",
-      "name": "New Balance 990",
+      "id": "new-balance-990v6",
+      "name": "New Balance 990v6",
       "emoji": "👟",
-      "fact": "New Balance still makes 990-series shoes in New England factories and at Flimby in England.",
+      "fact": "The 990v6 is sold as Made in USA, which New Balance defines as at least 70% domestic value.",
       "locations": [
-        { "lat": 42.525, "lon": -70.896, "city": "Lawrence", "country": "United States", "continent": "North America" },
-        { "lat": 44.8, "lon": -69.72, "city": "Skowhegan", "country": "United States", "continent": "North America" },
-        { "lat": 54.69, "lon": -3.42, "city": "Flimby", "country": "United Kingdom", "continent": "Europe" }
-      ]
+        {
+          "lat": 42.71,
+          "lon": -71.16,
+          "city": "Lawrence",
+          "country": "United States",
+          "continent": "North America"
+        },
+        {
+          "lat": 44.8,
+          "lon": -69.72,
+          "city": "Skowhegan",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/New_Balance_Women%27s_990_Running_Shoes.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:New_Balance_Women%27s_990_Running_Shoes.jpg",
+      "image_credit": "slgckgc · CC BY 2.0"
     },
     {
       "id": "le-creuset",
@@ -180,53 +484,111 @@
       "emoji": "🍲",
       "fact": "Le Creuset still casts its enamelled iron pots at the foundry in Fresnoy-le-Grand, France.",
       "locations": [
-        { "lat": 49.948, "lon": 3.416, "city": "Fresnoy-le-Grand", "country": "France", "continent": "Europe" },
-        { "lat": 49.922, "lon": 3.388, "city": "Fresnoy-le-Grand enameling", "country": "France", "continent": "Europe" }
-      ]
+        {
+          "lat": 49.948,
+          "lon": 3.416,
+          "city": "Fresnoy-le-Grand",
+          "country": "France",
+          "continent": "Europe"
+        },
+        {
+          "lat": 49.922,
+          "lon": 3.388,
+          "city": "Fresnoy-le-Grand enameling",
+          "country": "France",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/20151003%EB%83%84%EB%B9%84RX10DSC03006.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:20151003%EB%83%84%EB%B9%84RX10DSC03006.jpg",
+      "image_credit": "최광모 · CC0"
     },
     {
-      "id": "harley",
-      "name": "Harley-Davidson motorcycle",
+      "id": "harley-fat-boy",
+      "name": "Harley-Davidson Fat Boy",
       "emoji": "🏍️",
-      "fact": "Harley-Davidson builds bikes in York, Pennsylvania, and has run assembly in Thailand for some markets.",
+      "fact": "The Fat Boy, famous for its solid disc wheels, is assembled in York, Pennsylvania.",
       "locations": [
-        { "lat": 39.963, "lon": -76.728, "city": "York", "country": "United States", "continent": "North America" },
-        { "lat": 43.05, "lon": -88.07, "city": "Milwaukee area", "country": "United States", "continent": "North America" },
-        { "lat": 12.68, "lon": 101.28, "city": "Rayong", "country": "Thailand", "continent": "Asia" }
-      ]
+        {
+          "lat": 39.963,
+          "lon": -76.728,
+          "city": "York",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Harley_Davidson_Fat_Boy_2018_FLFBS.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Harley_Davidson_Fat_Boy_2018_FLFBS.jpg",
+      "image_credit": "Nitot · CC BY-SA 4.0"
     },
     {
-      "id": "dyson",
-      "name": "Dyson vacuum",
+      "id": "dyson-v15-detect",
+      "name": "Dyson V15 Detect",
       "emoji": "🧹",
-      "fact": "Dyson designs in the UK and manufactures most machines in Malaysia, with work also in Singapore and the Philippines.",
+      "fact": "Designed in Britain and made in Malaysia, the V15 shines a light on the floor to reveal fine dust.",
       "locations": [
-        { "lat": 1.49, "lon": 103.74, "city": "Johor", "country": "Malaysia", "continent": "Asia" },
-        { "lat": 1.3, "lon": 103.8, "city": "Singapore", "country": "Singapore", "continent": "Asia" },
-        { "lat": 14.55, "lon": 121.02, "city": "Manila area", "country": "Philippines", "continent": "Asia" }
-      ]
+        {
+          "lat": 1.49,
+          "lon": 103.74,
+          "city": "Johor Bahru",
+          "country": "Malaysia",
+          "continent": "Asia"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dyson_Cyclone_V10_Absolute_cordless_stick_vacuum.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Dyson_Cyclone_V10_Absolute_cordless_stick_vacuum.jpg",
+      "image_credit": "MattClayt · CC BY-SA 4.0"
     },
     {
-      "id": "macbook",
-      "name": "MacBook",
+      "id": "macbook-air-m5",
+      "name": "MacBook Air (M5)",
       "emoji": "💻",
-      "fact": "MacBooks are assembled by partners in China, with major lines around Shanghai and Chengdu.",
+      "fact": "Apple's 2026 MacBook Air is assembled in China or Vietnam, depending on the production batch.",
       "locations": [
-        { "lat": 31.23, "lon": 121.47, "city": "Shanghai", "country": "China", "continent": "Asia" },
-        { "lat": 30.67, "lon": 104.06, "city": "Chengdu", "country": "China", "continent": "Asia" }
-      ]
+        {
+          "lat": 31.23,
+          "lon": 121.47,
+          "city": "Shanghai",
+          "country": "China",
+          "continent": "Asia"
+        },
+        {
+          "lat": 21.27,
+          "lon": 106.19,
+          "city": "Bac Giang",
+          "country": "Vietnam",
+          "continent": "Asia"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Macbook_Air_15_inch_-_2_%28blurred%29.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Macbook_Air_15_inch_-_2_%28blurred%29.jpg",
+      "image_credit": "KKPCW · CC BY-SA 4.0"
     },
     {
-      "id": "vw-golf",
-      "name": "Volkswagen Golf",
+      "id": "golf-mk8",
+      "name": "Volkswagen Golf (Mk8)",
       "emoji": "🚕",
       "practiceOnly": true,
-      "fact": "Volkswagen builds Golfs in Wolfsburg and at plants such as Puebla, Mexico.",
+      "fact": "Volkswagen plans to move Mk8 Golf production from Wolfsburg to Puebla, Mexico, in 2027.",
       "locations": [
-        { "lat": 52.43, "lon": 10.79, "city": "Wolfsburg", "country": "Germany", "continent": "Europe" },
-        { "lat": 19.04, "lon": -98.2, "city": "Puebla", "country": "Mexico", "continent": "North America" },
-        { "lat": 23.021, "lon": 113.122, "city": "Foshan", "country": "China", "continent": "Asia" }
-      ]
+        {
+          "lat": 52.43,
+          "lon": 10.79,
+          "city": "Wolfsburg",
+          "country": "Germany",
+          "continent": "Europe"
+        },
+        {
+          "lat": 23.021,
+          "lon": 113.122,
+          "city": "Foshan",
+          "country": "China",
+          "continent": "Asia"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2020_Volkswagen_Golf_Style_1.5_Front.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:2020_Volkswagen_Golf_Style_1.5_Front.jpg",
+      "image_credit": "Vauxford · CC BY-SA 4.0"
     },
     {
       "id": "guinness",
@@ -235,10 +597,31 @@
       "practiceOnly": true,
       "fact": "Guinness is still brewed at St James’s Gate in Dublin and at large overseas breweries such as Lagos.",
       "locations": [
-        { "lat": 53.344, "lon": -6.286, "city": "Dublin", "country": "Ireland", "continent": "Europe" },
-        { "lat": 6.45, "lon": 3.39, "city": "Lagos", "country": "Nigeria", "continent": "Africa" },
-        { "lat": 3.14, "lon": 101.69, "city": "Kuala Lumpur", "country": "Malaysia", "continent": "Asia" }
-      ]
+        {
+          "lat": 53.344,
+          "lon": -6.286,
+          "city": "Dublin",
+          "country": "Ireland",
+          "continent": "Europe"
+        },
+        {
+          "lat": 6.45,
+          "lon": 3.39,
+          "city": "Lagos",
+          "country": "Nigeria",
+          "continent": "Africa"
+        },
+        {
+          "lat": 3.14,
+          "lon": 101.69,
+          "city": "Kuala Lumpur",
+          "country": "Malaysia",
+          "continent": "Asia"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/A_pint_of_Guinness.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:A_pint_of_Guinness.jpg",
+      "image_credit": "PDPhoto.org · CC0"
     },
     {
       "id": "chanel-no5",
@@ -247,21 +630,43 @@
       "practiceOnly": true,
       "fact": "Chanel produces No. 5 in France, including perfume operations tied to Grasse and Compiègne.",
       "locations": [
-        { "lat": 43.66, "lon": 6.92, "city": "Grasse", "country": "France", "continent": "Europe" },
-        { "lat": 49.42, "lon": 2.83, "city": "Compiègne", "country": "France", "continent": "Europe" }
-      ]
+        {
+          "lat": 43.66,
+          "lon": 6.92,
+          "city": "Grasse",
+          "country": "France",
+          "continent": "Europe"
+        },
+        {
+          "lat": 49.42,
+          "lon": 2.83,
+          "city": "Compiègne",
+          "country": "France",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/CHANEL_No5_parfum.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:CHANEL_No5_parfum.jpg",
+      "image_credit": "arz · Public domain"
     },
     {
-      "id": "canon-eos",
-      "name": "Canon EOS camera",
+      "id": "canon-eos-r5-mark-ii",
+      "name": "Canon EOS R5 Mark II",
       "emoji": "📷",
       "practiceOnly": true,
-      "fact": "Canon assembles EOS cameras in Japan and at plants in Taiwan, China, and Malaysia.",
+      "fact": "Canon's 2024 full-frame mirrorless flagship of the R5 line is made in Japan.",
       "locations": [
-        { "lat": 33.08, "lon": 130.44, "city": "Nagasaki area", "country": "Japan", "continent": "Asia" },
-        { "lat": 24.15, "lon": 120.67, "city": "Taichung", "country": "Taiwan", "continent": "Asia" },
-        { "lat": 3.14, "lon": 101.69, "city": "Selangor", "country": "Malaysia", "continent": "Asia" }
-      ]
+        {
+          "lat": 33.48,
+          "lon": 131.73,
+          "city": "Kunisaki",
+          "country": "Japan",
+          "continent": "Asia"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Canon_EOS_R5_Mark_II_%28front%2C_no_body_cap%29.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Canon_EOS_R5_Mark_II_%28front%2C_no_body_cap%29.jpg",
+      "image_credit": "D. Benjamin Miller · CC0"
     },
     {
       "id": "sony-xm5",
@@ -270,9 +675,27 @@
       "practiceOnly": true,
       "fact": "Sony’s flagship noise-cancelling headphones are assembled in Malaysia, China, and Thailand.",
       "locations": [
-        { "lat": 3.07, "lon": 101.52, "city": "Klang", "country": "Malaysia", "continent": "Asia" },
-        { "lat": 31.3, "lon": 120.62, "city": "Suzhou", "country": "China", "continent": "Asia" },
-        { "lat": 13.76, "lon": 100.5, "city": "Bangkok area", "country": "Thailand", "continent": "Asia" }
+        {
+          "lat": 3.07,
+          "lon": 101.52,
+          "city": "Klang",
+          "country": "Malaysia",
+          "continent": "Asia"
+        },
+        {
+          "lat": 31.3,
+          "lon": 120.62,
+          "city": "Suzhou",
+          "country": "China",
+          "continent": "Asia"
+        },
+        {
+          "lat": 13.76,
+          "lon": 100.5,
+          "city": "Bangkok area",
+          "country": "Thailand",
+          "continent": "Asia"
+        }
       ]
     },
     {
@@ -282,9 +705,24 @@
       "practiceOnly": true,
       "fact": "Brompton still brazes and assembles its folding bikes in Greenford, west London.",
       "locations": [
-        { "lat": 51.53, "lon": -0.35, "city": "Greenford", "country": "United Kingdom", "continent": "Europe" },
-        { "lat": 51.51, "lon": -0.13, "city": "London", "country": "United Kingdom", "continent": "Europe" }
-      ]
+        {
+          "lat": 51.53,
+          "lon": -0.35,
+          "city": "Greenford",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        },
+        {
+          "lat": 51.51,
+          "lon": -0.13,
+          "city": "London",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Brompton_bicycle_3.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Brompton_bicycle_3.jpg",
+      "image_credit": "Alicjajoanna · CC BY-SA 4.0"
     },
     {
       "id": "porsche-911-992",
@@ -292,8 +730,17 @@
       "emoji": "🏎️",
       "fact": "The 992-generation 911 is assembled at Porsche's Zuffenhausen plant in Stuttgart.",
       "locations": [
-        { "lat": 48.834, "lon": 9.152, "city": "Stuttgart", "country": "Germany", "continent": "Europe" }
-      ]
+        {
+          "lat": 48.834,
+          "lon": 9.152,
+          "city": "Stuttgart",
+          "country": "Germany",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2025_Porsche_992_Carrera_convertible_DSC_7026.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:2025_Porsche_992_Carrera_convertible_DSC_7026.jpg",
+      "image_credit": "Alexander Migl · CC BY-SA 4.0"
     },
     {
       "id": "chevrolet-corvette-c8",
@@ -301,8 +748,17 @@
       "emoji": "🏎️",
       "fact": "Every mid-engine C8 Corvette is assembled in Bowling Green, Kentucky.",
       "locations": [
-        { "lat": 36.9685, "lon": -86.4808, "city": "Bowling Green", "country": "United States", "continent": "North America" }
-      ]
+        {
+          "lat": 36.9685,
+          "lon": -86.4808,
+          "city": "Bowling Green",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chevrolet_Corvette_C8_IAA_2021_1X7A0156.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Chevrolet_Corvette_C8_IAA_2021_1X7A0156.jpg",
+      "image_credit": "Alexander Migl · CC BY-SA 4.0"
     },
     {
       "id": "ford-f150-2021",
@@ -310,9 +766,24 @@
       "emoji": "🛻",
       "fact": "Gas and hybrid F-150s come from Dearborn, Michigan, and Claycomo, Missouri, outside Kansas City.",
       "locations": [
-        { "lat": 42.3223, "lon": -83.1763, "city": "Dearborn", "country": "United States", "continent": "North America" },
-        { "lat": 39.2008, "lon": -94.4886, "city": "Claycomo", "country": "United States", "continent": "North America" }
-      ]
+        {
+          "lat": 42.3223,
+          "lon": -83.1763,
+          "city": "Dearborn",
+          "country": "United States",
+          "continent": "North America"
+        },
+        {
+          "lat": 39.2008,
+          "lon": -94.4886,
+          "city": "Claycomo",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2021_Ford_F-150_SuperCrew%2C_front_4.28.21.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:2021_Ford_F-150_SuperCrew%2C_front_4.28.21.jpg",
+      "image_credit": "Kevauto · CC BY-SA 4.0"
     },
     {
       "id": "bmw-x5-g05",
@@ -320,9 +791,24 @@
       "emoji": "🚙",
       "fact": "The G05 X5 is built in Spartanburg, South Carolina, with a long-wheelbase version made in Shenyang for China.",
       "locations": [
-        { "lat": 34.9495, "lon": -81.932, "city": "Spartanburg", "country": "United States", "continent": "North America" },
-        { "lat": 41.8057, "lon": 123.4315, "city": "Shenyang", "country": "China", "continent": "Asia" }
-      ]
+        {
+          "lat": 34.9495,
+          "lon": -81.932,
+          "city": "Spartanburg",
+          "country": "United States",
+          "continent": "North America"
+        },
+        {
+          "lat": 41.8057,
+          "lon": 123.4315,
+          "city": "Shenyang",
+          "country": "China",
+          "continent": "Asia"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/BMW_G05_45e_IMG_3714.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:BMW_G05_45e_IMG_3714.jpg",
+      "image_credit": "Alexander Migl · CC BY-SA 4.0"
     },
     {
       "id": "nissan-gtr-r35",
@@ -330,8 +816,17 @@
       "emoji": "🏎️",
       "fact": "The R35 GT-R was built at Nissan's Tochigi plant until the last car left the line in August 2025.",
       "locations": [
-        { "lat": 36.439, "lon": 139.91, "city": "Kaminokawa", "country": "Japan", "continent": "Asia" }
-      ]
+        {
+          "lat": 36.439,
+          "lon": 139.91,
+          "city": "Kaminokawa",
+          "country": "Japan",
+          "continent": "Asia"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2009-2010_Nissan_GT-R_%28R35%29_coupe_01.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:2009-2010_Nissan_GT-R_%28R35%29_coupe_01.jpg",
+      "image_credit": "OSX · Public domain"
     },
     {
       "id": "jeep-wrangler-jl",
@@ -339,8 +834,17 @@
       "emoji": "🚙",
       "fact": "The JL Wrangler is assembled in Toledo, Ohio, the home of Jeep since World War II.",
       "locations": [
-        { "lat": 41.6528, "lon": -83.5379, "city": "Toledo", "country": "United States", "continent": "North America" }
-      ]
+        {
+          "lat": 41.6528,
+          "lon": -83.5379,
+          "city": "Toledo",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Jeep_Wrangler_Unlimited_%28JL%29_PHEV_IMG_5808.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Jeep_Wrangler_Unlimited_%28JL%29_PHEV_IMG_5808.jpg",
+      "image_credit": "Alexander Migl · CC BY-SA 4.0"
     },
     {
       "id": "mercedes-g-class-w463",
@@ -348,8 +852,17 @@
       "emoji": "🚙",
       "fact": "The G-Wagen is hand-assembled by Magna Steyr in Graz.",
       "locations": [
-        { "lat": 47.0707, "lon": 15.4395, "city": "Graz", "country": "Austria", "continent": "Europe" }
-      ]
+        {
+          "lat": 47.0707,
+          "lon": 15.4395,
+          "city": "Graz",
+          "country": "Austria",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes-Benz_W463_G_350_BlueTEC_01_%28cropped%29.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W463_G_350_BlueTEC_01_%28cropped%29.jpg",
+      "image_credit": "Julian Herzog · CC BY 4.0"
     },
     {
       "id": "land-rover-defender-l663",
@@ -357,8 +870,17 @@
       "emoji": "🚙",
       "fact": "The new-generation Defender left Britain: it is built in Nitra, Slovakia.",
       "locations": [
-        { "lat": 48.3069, "lon": 18.0864, "city": "Nitra", "country": "Slovakia", "continent": "Europe" }
-      ]
+        {
+          "lat": 48.3069,
+          "lon": 18.0864,
+          "city": "Nitra",
+          "country": "Slovakia",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Land_Rover_Defender_110_D40_SE_L663_Pangea_Green_%281%29_%28cropped%29.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Land_Rover_Defender_110_D40_SE_L663_Pangea_Green_%281%29_%28cropped%29.jpg",
+      "image_credit": "Damian B Oh · CC BY-SA 4.0"
     },
     {
       "id": "mazda-mx5-nd",
@@ -366,8 +888,17 @@
       "emoji": "🚗",
       "fact": "The fourth-generation Miata is built at Mazda's Ujina plant in Hiroshima.",
       "locations": [
-        { "lat": 34.36, "lon": 132.485, "city": "Hiroshima", "country": "Japan", "continent": "Asia" }
-      ]
+        {
+          "lat": 34.36,
+          "lon": 132.485,
+          "city": "Hiroshima",
+          "country": "Japan",
+          "continent": "Asia"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mazda_MX-5_%28ND%29_1X7A7471.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Mazda_MX-5_%28ND%29_1X7A7471.jpg",
+      "image_credit": "Alexander-93 · CC BY-SA 4.0"
     },
     {
       "id": "ford-mustang-s650",
@@ -375,8 +906,17 @@
       "emoji": "🐎",
       "fact": "The seventh-generation Mustang is assembled in Flat Rock, Michigan.",
       "locations": [
-        { "lat": 42.0964, "lon": -83.2919, "city": "Flat Rock", "country": "United States", "continent": "North America" }
-      ]
+        {
+          "lat": 42.0964,
+          "lon": -83.2919,
+          "city": "Flat Rock",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Seventh_generation_2024_Ford_Mustang_%28cropped%29.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Seventh_generation_2024_Ford_Mustang_%28cropped%29.jpg",
+      "image_credit": "WMrapids · CC0"
     },
     {
       "id": "ferrari-296-gtb",
@@ -384,8 +924,17 @@
       "emoji": "🏎️",
       "fact": "Ferrari builds the V6 hybrid 296 GTB at its Maranello factory.",
       "locations": [
-        { "lat": 44.53, "lon": 10.866, "city": "Maranello", "country": "Italy", "continent": "Europe" }
-      ]
+        {
+          "lat": 44.53,
+          "lon": 10.866,
+          "city": "Maranello",
+          "country": "Italy",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2022_Ferrari_296_%28cropped%29.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:2022_Ferrari_296_%28cropped%29.jpg",
+      "image_credit": "Max Baillie · CC BY-SA 4.0"
     },
     {
       "id": "lamborghini-huracan",
@@ -393,8 +942,17 @@
       "emoji": "🏎️",
       "fact": "The Huracán was built at Lamborghini's factory in Sant'Agata Bolognese.",
       "locations": [
-        { "lat": 44.663, "lon": 11.133, "city": "Sant'Agata Bolognese", "country": "Italy", "continent": "Europe" }
-      ]
+        {
+          "lat": 44.663,
+          "lon": 11.133,
+          "city": "Sant'Agata Bolognese",
+          "country": "Italy",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2017_Lamborghini_Huracan_LP610.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:2017_Lamborghini_Huracan_LP610.jpg",
+      "image_credit": "MrWalkr · CC BY-SA 4.0"
     },
     {
       "id": "tesla-cybertruck",
@@ -402,8 +960,17 @@
       "emoji": "🛻",
       "fact": "The stainless-steel Cybertruck is built at Giga Texas in Austin.",
       "locations": [
-        { "lat": 30.222, "lon": -97.617, "city": "Austin", "country": "United States", "continent": "North America" }
-      ]
+        {
+          "lat": 30.222,
+          "lon": -97.617,
+          "city": "Austin",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2024_Tesla_Cybertruck_Foundation_Series%2C_front_left_%28Greenwich%29.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:2024_Tesla_Cybertruck_Foundation_Series%2C_front_left_%28Greenwich%29.jpg",
+      "image_credit": "Mr.choppers · CC BY-SA 3.0"
     },
     {
       "id": "rivian-r1t",
@@ -411,8 +978,17 @@
       "emoji": "🛻",
       "fact": "Rivian builds the R1T in a former Mitsubishi plant in Normal, Illinois.",
       "locations": [
-        { "lat": 40.5142, "lon": -88.9906, "city": "Normal", "country": "United States", "continent": "North America" }
-      ]
+        {
+          "lat": 40.5142,
+          "lon": -88.9906,
+          "city": "Normal",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2022_Rivian_R1T_%28in_Glacier_White%29%2C_front_6.21.22.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:2022_Rivian_R1T_%28in_Glacier_White%29%2C_front_6.21.22.jpg",
+      "image_credit": "Kevauto · CC BY-SA 4.0"
     },
     {
       "id": "mini-hatch-f56",
@@ -420,9 +996,24 @@
       "emoji": "🚗",
       "fact": "The F56 Mini was built in Oxford, with extra production by VDL Nedcar in Born, Netherlands.",
       "locations": [
-        { "lat": 51.732, "lon": -1.204, "city": "Oxford", "country": "United Kingdom", "continent": "Europe" },
-        { "lat": 51.033, "lon": 5.81, "city": "Born", "country": "Netherlands", "continent": "Europe" }
-      ]
+        {
+          "lat": 51.732,
+          "lon": -1.204,
+          "city": "Oxford",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        },
+        {
+          "lat": 51.033,
+          "lon": 5.81,
+          "city": "Born",
+          "country": "Netherlands",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2021_Mini_Hatch_%28F56%29_John_Cooper_Works_1X7A0150.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:2021_Mini_Hatch_%28F56%29_John_Cooper_Works_1X7A0150.jpg",
+      "image_credit": "Alexander Migl · CC BY-SA 4.0"
     },
     {
       "id": "rolls-royce-phantom-viii",
@@ -430,8 +1021,17 @@
       "emoji": "🚘",
       "fact": "Each Phantom is hand-built at Rolls-Royce's Goodwood headquarters in West Sussex.",
       "locations": [
-        { "lat": 50.859, "lon": -0.758, "city": "Goodwood", "country": "United Kingdom", "continent": "Europe" }
-      ]
+        {
+          "lat": 50.859,
+          "lon": -0.758,
+          "city": "Goodwood",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2019_Rolls-Royce_Phantom_V12_Automatic_6.75.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:2019_Rolls-Royce_Phantom_V12_Automatic_6.75.jpg",
+      "image_credit": "Vauxford · CC BY-SA 4.0"
     },
     {
       "id": "boeing-737-max",
@@ -439,9 +1039,24 @@
       "emoji": "✈️",
       "fact": "The 737 MAX is assembled in Renton, Washington, with an added line in Everett.",
       "locations": [
-        { "lat": 47.493, "lon": -122.217, "city": "Renton", "country": "United States", "continent": "North America" },
-        { "lat": 47.923, "lon": -122.271, "city": "Everett", "country": "United States", "continent": "North America" }
-      ]
+        {
+          "lat": 47.493,
+          "lon": -122.217,
+          "city": "Renton",
+          "country": "United States",
+          "continent": "North America"
+        },
+        {
+          "lat": 47.923,
+          "lon": -122.271,
+          "city": "Everett",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Alaska_737_Max_9.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Alaska_737_Max_9.jpg",
+      "image_credit": "KirkXWB · CC BY-SA 4.0"
     },
     {
       "id": "airbus-a350",
@@ -449,8 +1064,17 @@
       "emoji": "✈️",
       "fact": "All A350 final assembly happens in Toulouse.",
       "locations": [
-        { "lat": 43.629, "lon": 1.3638, "city": "Toulouse", "country": "France", "continent": "Europe" }
-      ]
+        {
+          "lat": 43.629,
+          "lon": 1.3638,
+          "city": "Toulouse",
+          "country": "France",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/EGLF_-_Airbus_A350-941_-_F-WZNW.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:EGLF_-_Airbus_A350-941_-_F-WZNW.jpg",
+      "image_credit": "Steve Lynes · CC BY 2.0"
     },
     {
       "id": "f35-lightning-ii",
@@ -458,10 +1082,31 @@
       "emoji": "✈️",
       "fact": "F-35s are assembled mainly in Fort Worth, Texas, with further lines in Cameri, Italy, and near Nagoya.",
       "locations": [
-        { "lat": 32.769, "lon": -97.441, "city": "Fort Worth", "country": "United States", "continent": "North America" },
-        { "lat": 45.529, "lon": 8.668, "city": "Cameri", "country": "Italy", "continent": "Europe" },
-        { "lat": 35.255, "lon": 136.924, "city": "Komaki", "country": "Japan", "continent": "Asia" }
-      ]
+        {
+          "lat": 32.769,
+          "lon": -97.441,
+          "city": "Fort Worth",
+          "country": "United States",
+          "continent": "North America"
+        },
+        {
+          "lat": 45.529,
+          "lon": 8.668,
+          "city": "Cameri",
+          "country": "Italy",
+          "continent": "Europe"
+        },
+        {
+          "lat": 35.255,
+          "lon": 136.924,
+          "city": "Komaki",
+          "country": "Japan",
+          "continent": "Asia"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/F-35A_flight_%28cropped%29.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:F-35A_flight_%28cropped%29.jpg",
+      "image_credit": "U.S. Air Force, D. R. Allen · Public domain"
     },
     {
       "id": "cessna-172-skyhawk",
@@ -469,7 +1114,13 @@
       "emoji": "🛩️",
       "fact": "Cessna moved 172 production from Wichita to Independence, Kansas, in the 1990s.",
       "locations": [
-        { "lat": 37.158, "lon": -95.778, "city": "Independence", "country": "United States", "continent": "North America" }
+        {
+          "lat": 37.158,
+          "lon": -95.778,
+          "city": "Independence",
+          "country": "United States",
+          "continent": "North America"
+        }
       ]
     },
     {
@@ -478,8 +1129,17 @@
       "emoji": "✈️",
       "fact": "Every 777 has been assembled at Boeing's giant Everett factory in Washington.",
       "locations": [
-        { "lat": 47.923, "lon": -122.271, "city": "Everett", "country": "United States", "continent": "North America" }
-      ]
+        {
+          "lat": 47.923,
+          "lon": -122.271,
+          "city": "Everett",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cathay_Pacific_Boeing_777-200%3B_B-HNL%40HKG.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Cathay_Pacific_Boeing_777-200%3B_B-HNL%40HKG.jpg",
+      "image_credit": "Aero Icarus · CC BY-SA 2.0"
     },
     {
       "id": "omega-speedmaster",
@@ -487,8 +1147,17 @@
       "emoji": "⌚",
       "fact": "Omega makes the Moonwatch at its headquarters in Biel/Bienne.",
       "locations": [
-        { "lat": 47.1368, "lon": 7.2468, "city": "Biel/Bienne", "country": "Switzerland", "continent": "Europe" }
-      ]
+        {
+          "lat": 47.1368,
+          "lon": 7.2468,
+          "city": "Biel/Bienne",
+          "country": "Switzerland",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Vintage_Omega_Speedmaster_%22Pre-moon%22.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Vintage_Omega_Speedmaster_%22Pre-moon%22.jpg",
+      "image_credit": "Shane Lin · CC BY-SA 2.0"
     },
     {
       "id": "grand-seiko-snowflake",
@@ -496,8 +1165,17 @@
       "emoji": "⌚",
       "fact": "The Spring Drive Snowflake is made at the Shinshu Watch Studio in Shiojiri, Nagano.",
       "locations": [
-        { "lat": 36.115, "lon": 137.953, "city": "Shiojiri", "country": "Japan", "continent": "Asia" }
-      ]
+        {
+          "lat": 36.115,
+          "lon": 137.953,
+          "city": "Shiojiri",
+          "country": "Japan",
+          "continent": "Asia"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Seiko_SBGA011.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Grand_Seiko_SBGA011.jpg",
+      "image_credit": "Faustine seiko · CC BY-SA 3.0"
     },
     {
       "id": "leica-m11",
@@ -505,8 +1183,17 @@
       "emoji": "📷",
       "fact": "Leica assembles the M11 rangefinder in Wetzlar.",
       "locations": [
-        { "lat": 50.559, "lon": 8.497, "city": "Wetzlar", "country": "Germany", "continent": "Europe" }
-      ]
+        {
+          "lat": 50.559,
+          "lon": 8.497,
+          "city": "Wetzlar",
+          "country": "Germany",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Leica_M11_with_Summicron-M_50mm_F2_lens.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Leica_M11_with_Summicron-M_50mm_F2_lens.jpg",
+      "image_credit": "Peachyeung316 · CC BY-SA 4.0"
     },
     {
       "id": "hasselblad-x2d",
@@ -514,8 +1201,17 @@
       "emoji": "📷",
       "fact": "Hasselblad's medium-format X2D is handmade in Gothenburg.",
       "locations": [
-        { "lat": 57.7089, "lon": 11.9746, "city": "Gothenburg", "country": "Sweden", "continent": "Europe" }
-      ]
+        {
+          "lat": 57.7089,
+          "lon": 11.9746,
+          "city": "Gothenburg",
+          "country": "Sweden",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hb-x2d-earth-explorer-01.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Hb-x2d-earth-explorer-01.jpg",
+      "image_credit": "Sebastian Nizan · CC0"
     },
     {
       "id": "martin-d28",
@@ -523,8 +1219,17 @@
       "emoji": "🎸",
       "fact": "C. F. Martin has built the D-28 dreadnought in Nazareth, Pennsylvania, for decades.",
       "locations": [
-        { "lat": 40.74, "lon": -75.3096, "city": "Nazareth", "country": "United States", "continent": "North America" }
-      ]
+        {
+          "lat": 40.74,
+          "lon": -75.3096,
+          "city": "Nazareth",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Martin_D-28_body_left_%282011-01-02_by_irish10567%29.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Martin_D-28_body_left_%282011-01-02_by_irish10567%29.jpg",
+      "image_credit": "irish10567 · CC BY 2.0"
     },
     {
       "id": "taylor-814ce",
@@ -532,7 +1237,13 @@
       "emoji": "🎸",
       "fact": "Taylor builds its 800 Series guitars in El Cajon, California.",
       "locations": [
-        { "lat": 32.7948, "lon": -116.9625, "city": "El Cajon", "country": "United States", "continent": "North America" }
+        {
+          "lat": 32.7948,
+          "lon": -116.9625,
+          "city": "El Cajon",
+          "country": "United States",
+          "continent": "North America"
+        }
       ]
     },
     {
@@ -541,8 +1252,17 @@
       "emoji": "🔥",
       "fact": "Zippo lighters have come out of Bradford, Pennsylvania, since 1933.",
       "locations": [
-        { "lat": 41.9559, "lon": -78.6439, "city": "Bradford", "country": "United States", "continent": "North America" }
-      ]
+        {
+          "lat": 41.9559,
+          "lon": -78.6439,
+          "city": "Bradford",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Zippo_001aaa.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Zippo_001aaa.jpg",
+      "image_credit": "Tontonflingueur · CC BY-SA 4.0"
     },
     {
       "id": "kitchenaid-artisan",
@@ -550,8 +1270,17 @@
       "emoji": "🍰",
       "fact": "KitchenAid stand mixers have been made in Greenville, Ohio, since 1941.",
       "locations": [
-        { "lat": 40.1028, "lon": -84.633, "city": "Greenville", "country": "United States", "continent": "North America" }
-      ]
+        {
+          "lat": 40.1028,
+          "lon": -84.633,
+          "city": "Greenville",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Red_KitchenAid_Artisan.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Red_KitchenAid_Artisan.jpg",
+      "image_credit": "BenFrantzDale · CC BY-SA 2.0"
     },
     {
       "id": "lodge-skillet-1025",
@@ -559,8 +1288,17 @@
       "emoji": "🍳",
       "fact": "Lodge has cast its skillets in South Pittsburg, Tennessee, since 1896.",
       "locations": [
-        { "lat": 35.0128, "lon": -85.7058, "city": "South Pittsburg", "country": "United States", "continent": "North America" }
-      ]
+        {
+          "lat": 35.0128,
+          "lon": -85.7058,
+          "city": "South Pittsburg",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lodge_skillet.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Lodge_skillet.jpg",
+      "image_credit": "Cullen328 · CC BY-SA 3.0"
     },
     {
       "id": "vitamix-5200",
@@ -568,8 +1306,17 @@
       "emoji": "🥤",
       "fact": "Vitamix blenders are built in Olmsted Township, outside Cleveland.",
       "locations": [
-        { "lat": 41.375, "lon": -81.936, "city": "Olmsted Township", "country": "United States", "continent": "North America" }
-      ]
+        {
+          "lat": 41.375,
+          "lon": -81.936,
+          "city": "Olmsted Township",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Vitamix_5200_Classic_Blender.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Vitamix_5200_Classic_Blender.jpg",
+      "image_credit": "Anna Powell · CC BY-SA 4.0"
     },
     {
       "id": "crayola-64",
@@ -577,8 +1324,17 @@
       "emoji": "🖍️",
       "fact": "Crayola makes its crayons around Easton, Pennsylvania.",
       "locations": [
-        { "lat": 40.6884, "lon": -75.2207, "city": "Easton", "country": "United States", "continent": "North America" }
-      ]
+        {
+          "lat": 40.6884,
+          "lon": -75.2207,
+          "city": "Easton",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Crayola_1st_No64_open.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Crayola_1st_No64_open.jpg",
+      "image_credit": "Kurt Baty · CC BY-SA 3.0"
     },
     {
       "id": "red-wing-875",
@@ -586,7 +1342,13 @@
       "emoji": "🥾",
       "fact": "The 875 is made by Red Wing in the Minnesota town of the same name.",
       "locations": [
-        { "lat": 44.5625, "lon": -92.5338, "city": "Red Wing", "country": "United States", "continent": "North America" }
+        {
+          "lat": 44.5625,
+          "lon": -92.5338,
+          "city": "Red Wing",
+          "country": "United States",
+          "continent": "North America"
+        }
       ]
     },
     {
@@ -595,8 +1357,17 @@
       "emoji": "⚾",
       "fact": "Louisville Slugger bats are still turned in Louisville, Kentucky.",
       "locations": [
-        { "lat": 38.257, "lon": -85.764, "city": "Louisville", "country": "United States", "continent": "North America" }
-      ]
+        {
+          "lat": 38.257,
+          "lon": -85.764,
+          "city": "Louisville",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Baseball_bat-Louisville_slugger_construction.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Baseball_bat-Louisville_slugger_construction.jpg",
+      "image_credit": "7mike5000 · CC BY-SA 3.0"
     },
     {
       "id": "wilson-the-duke",
@@ -604,8 +1375,17 @@
       "emoji": "🏈",
       "fact": "Every NFL game ball is made at Wilson's factory in Ada, Ohio.",
       "locations": [
-        { "lat": 40.7695, "lon": -83.8227, "city": "Ada", "country": "United States", "continent": "North America" }
-      ]
+        {
+          "lat": 40.7695,
+          "lon": -83.8227,
+          "city": "Ada",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Wilson_The_Duke_NFL_football.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Wilson_The_Duke_NFL_football.jpg",
+      "image_credit": "Jjanhone · CC BY-SA 4.0"
     },
     {
       "id": "pelican-1510",
@@ -613,8 +1393,17 @@
       "emoji": "🧳",
       "fact": "Pelican molds its protector cases in Torrance, California.",
       "locations": [
-        { "lat": 33.8358, "lon": -118.3406, "city": "Torrance", "country": "United States", "continent": "North America" }
-      ]
+        {
+          "lat": 33.8358,
+          "lon": -118.3406,
+          "city": "Torrance",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pelican_Case_1510_Wheel_Replacement._%2825876211163%29.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Pelican_Case_1510_Wheel_Replacement._%2825876211163%29.jpg",
+      "image_credit": "MIKI Yoshihito · CC BY 2.0"
     },
     {
       "id": "maglite-d-cell",
@@ -622,8 +1411,17 @@
       "emoji": "🔦",
       "fact": "Mag Instrument makes its aluminium flashlights in Ontario, California.",
       "locations": [
-        { "lat": 34.0633, "lon": -117.6509, "city": "Ontario", "country": "United States", "continent": "North America" }
-      ]
+        {
+          "lat": 34.0633,
+          "lon": -117.6509,
+          "city": "Ontario",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/MagLiteFlashlight.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:MagLiteFlashlight.jpg",
+      "image_credit": "KMJ, Nordelch · CC BY-SA 3.0"
     },
     {
       "id": "birkenstock-arizona",
@@ -631,8 +1429,17 @@
       "emoji": "🩴",
       "fact": "The Arizona is made in Germany, with Görlitz the company's largest site.",
       "locations": [
-        { "lat": 51.1528, "lon": 14.987, "city": "Görlitz", "country": "Germany", "continent": "Europe" }
-      ]
+        {
+          "lat": 51.1528,
+          "lon": 14.987,
+          "city": "Görlitz",
+          "country": "Germany",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Birkenstock_Arizona.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Birkenstock_Arizona.jpg",
+      "image_credit": "Elmschrat · CC BY-SA 4.0"
     },
     {
       "id": "lamy-safari",
@@ -640,8 +1447,17 @@
       "emoji": "🖊️",
       "fact": "Lamy has made the Safari in Heidelberg since its 1980 launch.",
       "locations": [
-        { "lat": 49.3988, "lon": 8.6724, "city": "Heidelberg", "country": "Germany", "continent": "Europe" }
-      ]
+        {
+          "lat": 49.3988,
+          "lon": 8.6724,
+          "city": "Heidelberg",
+          "country": "Germany",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/LAMY_safari_and_vista_with_a_cartridge_and_a_confertor.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:LAMY_safari_and_vista_with_a_cartridge_and_a_confertor.jpg",
+      "image_credit": "Yhr · CC BY-SA 3.0"
     },
     {
       "id": "victorinox-huntsman",
@@ -649,8 +1465,17 @@
       "emoji": "🔪",
       "fact": "Victorinox makes its Swiss Army knives in Ibach, in the canton of Schwyz.",
       "locations": [
-        { "lat": 47.013, "lon": 8.645, "city": "Ibach", "country": "Switzerland", "continent": "Europe" }
-      ]
+        {
+          "lat": 47.013,
+          "lon": 8.645,
+          "city": "Ibach",
+          "country": "Switzerland",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/My_swiss_army_knife.JPG?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:My_swiss_army_knife.JPG",
+      "image_credit": "Biso · Public domain"
     },
     {
       "id": "faber-castell-9000",
@@ -658,8 +1483,17 @@
       "emoji": "✏️",
       "fact": "The green Castell 9000 has its home at Faber-Castell's works in Stein, near Nuremberg.",
       "locations": [
-        { "lat": 49.415, "lon": 11.018, "city": "Stein", "country": "Germany", "continent": "Europe" }
-      ]
+        {
+          "lat": 49.415,
+          "lon": 11.018,
+          "city": "Stein",
+          "country": "Germany",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lapis_9000.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Lapis_9000.jpg",
+      "image_credit": "Sérgio R. Ferreirinho · CC BY 3.0"
     },
     {
       "id": "la-marzocco-linea-mini",
@@ -667,7 +1501,13 @@
       "emoji": "☕",
       "fact": "La Marzocco hand-builds its espresso machines in Scarperia, outside Florence.",
       "locations": [
-        { "lat": 43.993, "lon": 11.355, "city": "Scarperia", "country": "Italy", "continent": "Europe" }
+        {
+          "lat": 43.993,
+          "lon": 11.355,
+          "city": "Scarperia",
+          "country": "Italy",
+          "continent": "Europe"
+        }
       ]
     },
     {
@@ -676,9 +1516,24 @@
       "emoji": "🧳",
       "fact": "Rimowa's grooved aluminium cases come from Cologne, with a second plant in the Czech Republic.",
       "locations": [
-        { "lat": 50.9375, "lon": 6.9603, "city": "Cologne", "country": "Germany", "continent": "Europe" },
-        { "lat": 49.431, "lon": 15.223, "city": "Pelhřimov", "country": "Czech Republic", "continent": "Europe" }
-      ]
+        {
+          "lat": 50.9375,
+          "lon": 6.9603,
+          "city": "Cologne",
+          "country": "Germany",
+          "continent": "Europe"
+        },
+        {
+          "lat": 49.431,
+          "lon": 15.223,
+          "city": "Pelhřimov",
+          "country": "Czech Republic",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rimowa_Hybrid_Cabin_blue%2C_2019.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Rimowa_Hybrid_Cabin_blue%2C_2019.jpg",
+      "image_credit": "Stefanhaler.wiki · CC BY-SA 4.0"
     },
     {
       "id": "aga-cooker",
@@ -686,8 +1541,17 @@
       "emoji": "🔥",
       "fact": "Though invented in Sweden, the AGA cooker is now made in Telford, England.",
       "locations": [
-        { "lat": 52.678, "lon": -2.449, "city": "Telford", "country": "United Kingdom", "continent": "Europe" }
-      ]
+        {
+          "lat": 52.678,
+          "lon": -2.449,
+          "city": "Telford",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/AGA%2C_Cooker%2C_Ireland_-_August_2014.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:AGA%2C_Cooker%2C_Ireland_-_August_2014.jpg",
+      "image_credit": "WestportWiki · CC BY-SA 3.0"
     },
     {
       "id": "heinz-beanz",
@@ -695,8 +1559,17 @@
       "emoji": "🥫",
       "fact": "Heinz cooks Britain's beans at Kitt Green in Wigan.",
       "locations": [
-        { "lat": 53.539, "lon": -2.69, "city": "Wigan", "country": "United Kingdom", "continent": "Europe" }
-      ]
+        {
+          "lat": 53.539,
+          "lon": -2.69,
+          "city": "Wigan",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Heinz_%22Beanz%22_Baked_Beans_In_a_rich_tomato_sauce.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Heinz_%22Beanz%22_Baked_Beans_In_a_rich_tomato_sauce.jpg",
+      "image_credit": "AhmedMX in · CC0"
     },
     {
       "id": "cadbury-dairy-milk",
@@ -704,8 +1577,17 @@
       "emoji": "🍫",
       "fact": "Dairy Milk was born at Bournville in Birmingham, which still makes it.",
       "locations": [
-        { "lat": 52.43, "lon": -1.934, "city": "Bournville", "country": "United Kingdom", "continent": "Europe" }
-      ]
+        {
+          "lat": 52.43,
+          "lon": -1.934,
+          "city": "Bournville",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cadbury-Dairy-Milk-Caramel-Bar.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Cadbury-Dairy-Milk-Caramel-Bar.jpg",
+      "image_credit": "Evan-Amos · Public domain"
     },
     {
       "id": "marmite",
@@ -713,8 +1595,17 @@
       "emoji": "🫙",
       "fact": "Marmite has been made in Burton upon Trent since 1902, using brewers' yeast.",
       "locations": [
-        { "lat": 52.8019, "lon": -1.6367, "city": "Burton upon Trent", "country": "United Kingdom", "continent": "Europe" }
-      ]
+        {
+          "lat": 52.8019,
+          "lon": -1.6367,
+          "city": "Burton upon Trent",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Marmite_Jars.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Marmite_Jars.jpg",
+      "image_credit": "Dave Dinneen · CC BY-SA 3.0"
     },
     {
       "id": "tabasco-original",
@@ -722,8 +1613,17 @@
       "emoji": "🌶️",
       "fact": "All Tabasco sauce is bottled on Avery Island, Louisiana.",
       "locations": [
-        { "lat": 29.899, "lon": -91.908, "city": "Avery Island", "country": "United States", "continent": "North America" }
-      ]
+        {
+          "lat": 29.899,
+          "lon": -91.908,
+          "city": "Avery Island",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tabasco_sauce.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Tabasco_sauce.jpg",
+      "image_credit": "Andrew Dunn · Public domain"
     },
     {
       "id": "jack-daniels-no7",
@@ -731,8 +1631,17 @@
       "emoji": "🥃",
       "fact": "Every bottle of Old No. 7 is distilled in Lynchburg, Tennessee.",
       "locations": [
-        { "lat": 35.2831, "lon": -86.3742, "city": "Lynchburg", "country": "United States", "continent": "North America" }
-      ]
+        {
+          "lat": 35.2831,
+          "lon": -86.3742,
+          "city": "Lynchburg",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Jack_Daniel%27s_Old_No._7_1%2C14l.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Jack_Daniel%27s_Old_No._7_1%2C14l.jpg",
+      "image_credit": "Imalipusram · CC BY-SA 3.0"
     },
     {
       "id": "kikkoman-soy-sauce",
@@ -740,10 +1649,46 @@
       "emoji": "🍶",
       "fact": "Kikkoman brews in Noda, Japan, and also in Walworth, Wisconsin, and Sappemeer in the Netherlands.",
       "locations": [
-        { "lat": 35.955, "lon": 139.875, "city": "Noda", "country": "Japan", "continent": "Asia" },
-        { "lat": 42.532, "lon": -88.6, "city": "Walworth", "country": "United States", "continent": "North America" },
-        { "lat": 53.162, "lon": 6.794, "city": "Sappemeer", "country": "Netherlands", "continent": "Europe" }
-      ]
+        {
+          "lat": 35.955,
+          "lon": 139.875,
+          "city": "Noda",
+          "country": "Japan",
+          "continent": "Asia"
+        },
+        {
+          "lat": 42.532,
+          "lon": -88.6,
+          "city": "Walworth",
+          "country": "United States",
+          "continent": "North America"
+        },
+        {
+          "lat": 53.162,
+          "lon": 6.794,
+          "city": "Sappemeer",
+          "country": "Netherlands",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kikkoman_soysauce.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Kikkoman_soysauce.jpg",
+      "image_credit": "Creative Tools · CC BY 2.0"
     }
+  ],
+  "retired": [
+    "canon-eos",
+    "dyson",
+    "harley",
+    "honda-civic",
+    "iphone",
+    "macbook",
+    "new-balance-990",
+    "nintendo-switch",
+    "rolex",
+    "samsung-galaxy",
+    "steinway",
+    "toyota-corolla",
+    "vw-golf"
   ]
 }

@@ -47,6 +47,11 @@
 
   <div class="loading" id="loading">Loading today's staircase…</div>
 
+  <div class="start" id="startScreen" hidden>
+    <p>One word per step · 60 seconds · longer scores more</p>
+    <button type="button" class="btn primary" id="startBtn">Start</button>
+  </div>
+
   <main id="game" hidden>
     <h1 class="category" id="category">Category:</h1>
 
@@ -85,8 +90,9 @@
     <div class="score-curve" id="scoreCurve" hidden></div>
     
     <button type="button" class="btn primary" id="share">Share results</button>
+    <button type="button" class="btn" id="nextGame">Next: Word Chain</button>
     <button type="button" class="btn" id="privateRoomEnd">Private room</button>
-    <button type="button" class="btn" id="againEnd">Play again</button>
+    <button type="button" class="btn" id="againEnd" hidden>Play again</button>
     <button type="button" class="btn" id="homeEnd">Back home</button>
   </div>
 </div>
@@ -140,7 +146,7 @@
   <h2 id="howto-title">How to play Staircase</h2>
   <p>Every day Staircase picks one category. Your job is to climb it: each step of the staircase asks for a word of a particular length that belongs to that category, from short words up to long ones.</p>
   <p>You have one minute. Type any word that fits and it drops onto the step matching its length, so you can fill the steps in any order. A step can only be filled once.</p>
-  <p>Each filled step scores 10 points plus the number of letters in your word, so a three-letter word is worth 13 and a ten-letter word is worth 20. Fill the long steps when you can, but never stall on one while easy steps are open.</p>
+  <p>Each filled step scores 10 points plus the number of letters in your word, so a three-letter word is worth 13 and a ten-letter word is worth 20. Fill the long steps when you can, but never stall on one while easy steps are open. An uncommon word turns gold and earns 5 bonus points.</p>
   <p>The category changes daily at midnight New York time. Share your result, or open a private room and climb the same staircase with friends.</p>
   <form method="dialog"><button>Got it</button></form>
 </dialog>

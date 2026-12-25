@@ -31,7 +31,7 @@
         ]
       },
       {
-        "regex": "^(/|/(about|contact|privacy|leaderboard|staircase|word-chain|madehere|orderup|entendre|gallery|which-first|archive|admin)/?)$",
+        "regex": "^(/|/(about|contact|privacy|leaderboard|staircase|word-chain|madehere|orderup|stock|entendre|gallery|which-first|archive|admin)/?)$",
         "headers": [
           {
             "key": "Cache-Control",
@@ -180,6 +180,13 @@
         }
       },
       {
+        "source": "/api/stock",
+        "function": {
+          "functionId": "stock",
+          "region": "us-central1"
+        }
+      },
+      {
         "source": "/api/score",
         "function": {
           "functionId": "score",
@@ -267,6 +274,13 @@
         "source": "/api/admin/archive-set",
         "function": {
           "functionId": "adminArchiveSet",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/admin/orderup",
+        "function": {
+          "functionId": "adminOrderUp",
           "region": "us-central1"
         }
       },

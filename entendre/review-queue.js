@@ -160,7 +160,8 @@
       if (isDaily && acct && acct.ensurePlayer) ready = acct.ensurePlayer();
       else if (acct && acct.current) ready = Promise.resolve(acct.current());
     } catch (e) { ready = Promise.resolve(null); }
-    ready.then(sendWithUser, function () { return sendWithUser(null); }).catch(function () {});
+    // Resolves with the server's reply, or null if it never got there.
+    return ready.then(sendWithUser, function () { return sendWithUser(null); }).catch(function () { return null; });
   };
 
   // One popup per device: the random leaderboard name a guest was given.

@@ -1,0 +1,10 @@
+{
+  "note": "Companies shared between games: a stock ticker and the MadeHere product ids that company makes.",
+  "companies": [
+    { "ticker": "AAPL", "name": "Apple", "products": ["iphone-17", "macbook-air-m5"] },
+    { "ticker": "TSLA", "name": "Tesla", "products": ["tesla-model-y", "tesla-cybertruck"] },
+    { "ticker": "BA", "name": "Boeing", "products": ["boeing-787", "boeing-737-max", "boeing-777"] },
+    { "ticker": "F", "name": "Ford", "products": ["ford-f150-2021", "ford-mustang-s650"] },
+    { "ticker": "RIVN", "name": "Rivian", "products": ["rivian-r1t"] }
+  ]
+}

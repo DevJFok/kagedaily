@@ -75,8 +75,19 @@
     var el = box();
     if (el) { el.hidden = false; el.innerHTML = '<p class="sc-note">checking today’s scores…</p>'; }
     var last = read(key);
+    // onSaved(true/false) hears whether the server took the score.
+    function post(stats) {
+      var sent;
+      try { sent = root.postScore ? root.postScore(o.date, o.a, o.b, o.score, 'daily', '00001', o.game) : null; } catch (e) { sent = null; /* keeps the card up */ }
+      Promise.resolve(sent).then(function (res) {
+        var ok = !!(res && res.ok);
+        if (ok && stats) write(key, { date: o.date, score: o.score, stats: stats, saved: true });
+        if (o.onSaved) o.onSaved(ok);
+      }, function () { if (o.onSaved) o.onSaved(false); });
+    }
     if (last && last.date === o.date && last.score === o.score) {
       draw(last.stats, o.score);
+      if (o.onSaved) { if (last.saved) o.onSaved(true); else post(last.stats); }
       return Promise.resolve();
     }
     var get = root.scoreStats ? root.scoreStats(o.date, o.a, o.b, o.score, 'daily', o.game) : Promise.resolve(null);
@@ -84,7 +95,7 @@
       draw(stats, o.score);
       if (o.post === false) return;
       if (stats) write(key, { date: o.date, score: o.score, stats: stats });
-      try { if (root.postScore) root.postScore(o.date, o.a, o.b, o.score, 'daily', '00001', o.game); } catch (e) { /* keeps the card up */ }
+      post(stats);
     });
   }
 

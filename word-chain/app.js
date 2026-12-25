@@ -9,8 +9,8 @@
   var SCORES_KEY = 'word_chain_scores';
   var CHAIN_KEY = 'word_chain_chain';
   var DURATION_MS = 60000;
-  // Staging testing: allow unlimited replays of the same day.
-  var ALLOW_REPLAY = true;
+  // One round a day. The staging build switches this on for testing.
+  var ALLOW_REPLAY = false;
   var SITE_URL = 'https://kagedaily.com/word-chain/';
 
   var $ = function (id) { return document.getElementById(id); };
@@ -516,7 +516,7 @@
       $('startGate').hidden = true;
       $('playArea').hidden = false;
       unlockPlay();
-      say('Resumed chain from this device. Finish or Play again.');
+      say(ALLOW_REPLAY ? 'Resumed chain from this device. Finish or Play again.' : 'Resumed your chain.');
       if (ALLOW_REPLAY) $('again').hidden = false;
       startTimer();
       syncViewport();

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OrderUp · Kage Daily</title>
-<meta name="description" content="Put 20 blocks in order, highest to lowest. A new ranking every day.">
+<meta name="description" content="Put 20 blocks in order, highest to lowest. Three new rankings every day.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -32,7 +32,7 @@
 <p class="site-auth-error" id="auth-error" role="status" hidden></p>
 
 <main class="wrap">
-  <p class="kicker">OrderUp · highest to lowest</p>
+  <p class="kicker" id="kicker">OrderUp · highest to lowest</p>
   <h1 id="title">Loading today’s ranking…</h1>
   <div class="stats" id="stats" hidden>
     <div class="stat"><b id="placedCount">0/20</b><small>placed</small></div>
@@ -59,8 +59,10 @@
   <h2 id="result-title">Result</h2>
   <p class="final" id="resultCount"></p>
   <p class="meta" id="resultScore"></p>
+  <ul class="meta" id="resultTopics" style="list-style:none;padding:0"></ul>
   <p class="meta" id="resultNote"></p>
   <div class="score-curve" id="scoreCurve" hidden></div>
+  <button type="button" class="btn primary" id="nextTopicBtn" hidden>Next topic</button>
   <button type="button" class="btn primary" id="shareBtn">Share result</button>
   <form method="dialog"><button class="btn">Close</button></form>
   <p class="meta"><a href="../index.html">Back home</a></p>
@@ -68,10 +70,10 @@
 
 <dialog class="howto-dialog" id="howto" aria-labelledby="howto-title">
   <h2 id="howto-title">How to play OrderUp</h2>
-  <p>One ranking a day, such as the tallest buildings. One block is already placed for you. New blocks arrive one at a time at the bottom.</p>
+  <p>Three rankings a day, such as the tallest buildings. In each, one block is already placed for you. New blocks arrive one at a time at the bottom.</p>
   <p>Drag each block to where it belongs, highest value at the top, then press Place it. You can also use the arrows.</p>
-  <p>Right: the block turns green, its value appears and the next one arrives. Wrong: the game ends.</p>
-  <p>Place 20 to finish. The first correct block is worth 1 point, the second 2, and so on, for 210 in all. Everyone gets the same blocks in the same order, new at midnight New York time.</p>
+  <p>Right: the block turns green, its value appears and the next one arrives. Wrong: that topic ends and you move to the next.</p>
+  <p>Place 20 to finish a topic. The first correct block is worth 1 point, the second 2, and so on, for 210 a topic and 630 a day. Everyone gets the same blocks in the same order, new at midnight New York time.</p>
   <form method="dialog"><button>Got it</button></form>
 </dialog>
 

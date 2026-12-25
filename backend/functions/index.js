@@ -12,10 +12,13 @@ const {
   BOARD_GAMES, formatBoard, normalizeLimit, normalizeView, publicHandle,
 } = require('./lib/leaderboardService');
 const {
-  seedProducts, validateProduct, publicProduct, dailyIds,
+  seedProducts, validateProduct, dailyIds, liveProducts,
 } = require('./lib/madeHereCatalog');
-const { orderUpEnabled, scoreFor, view } = require('./lib/orderupService');
+const { orderUpEnabled, view, dayOver, totalScore, readyTopics, checkTopic, PER_DAY } = require('./lib/orderupService');
 const { createOrderUpStore } = require('./lib/orderupStore');
+const photos = require('./lib/madeHerePhotos');
+const stock = require('./lib/stockService');
+const { createStockStore } = require('./lib/stockStore');
 
 if (!admin.apps.length) admin.initializeApp();
 
@@ -279,15 +282,24 @@ async function loadMadeHereCatalog() {
     await batch.commit();
   }
   const fresh = missing.length ? await col.get() : snap;
-  return fresh.docs.map((d) => publicProduct({ id: d.id, ...d.data() })).filter(Boolean)
-    .sort((a, b) => (a.id < b.id ? -1 : 1));
+  return liveProducts(fresh.docs.map((d) => ({ id: d.id, ...d.data() })));
 }
 
 exports.madeHereProducts = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(3) }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   if (!madeHereScheduleEnabled()) return res.status(400).json({ ok: false, error: 'unknown game' });
   try {
-    const products = await loadMadeHereCatalog();
+    const db = admin.firestore();
+    const photoId = String((req.query && req.query.photo) || '');
+    if (photoId) {
+      const photo = /^[a-z0-9-]{1,80}$/.test(photoId) ? await photos.readPhoto(db, photoId) : null;
+      if (!photo) return res.status(404).json({ ok: false, error: 'no photo' });
+      // The address carries a version, so a changed photo gets a new address.
+      res.set('Cache-Control', 'public, max-age=31536000, immutable');
+      res.set('Content-Type', photo.type);
+      return res.status(200).send(Buffer.from(photo.data, 'base64'));
+    }
+    const products = photos.applyPhotos(await loadMadeHereCatalog(), await photos.readIndex(db));
     res.set('Cache-Control', 'public, max-age=30, must-revalidate');
     return res.json({ ok: true, products });
   } catch (err) {
@@ -874,11 +886,30 @@ exports.adminMadeHereProducts = onRequest({ ...ADMIN_WORD_SCAN, maxInstances: ma
   if (!madeHereScheduleEnabled()) return res.status(400).json({ ok: false, error: 'unknown game' });
   try {
     if (req.method === 'GET') {
-      const products = await loadMadeHereCatalog();
+      const products = photos.markPhotos(await loadMadeHereCatalog(), await photos.readIndex(admin.firestore()));
       res.set('Cache-Control', 'no-store');
       return res.json({ ok: true, products });
     }
     const body = bodyOf(req);
+    // Our own copy of a photo: upload a picture file, or copy the current Wikimedia one.
+    if (body.action === 'upload_photo' || body.action === 'copy_photo') {
+      const product = (await loadMadeHereCatalog()).find((p) => p.id === body.id);
+      if (!product) return res.status(400).json({ ok: false, error: 'save the product first' });
+      let buf;
+      let credit = body.credit;
+      let page = body.page;
+      if (body.action === 'copy_photo') {
+        const got = await photos.copyFromWikimedia(product.image);
+        if (!got.ok) return res.status(400).json(got);
+        buf = got.buf;
+        credit = product.image_credit;
+        page = product.image_page;
+      } else {
+        buf = Buffer.from(String(body.data || ''), 'base64');
+      }
+      const saved = await photos.savePhoto(admin.firestore(), product, buf, { credit, page }, uid);
+      return res.status(saved.ok ? 200 : 400).json(saved);
+    }
     const checked = validateProduct(body);
     if (!checked.ok) return res.status(400).json(checked);
     const product = checked.value;
@@ -1073,7 +1104,7 @@ exports.adminWord = onRequest({ region: 'us-central1', cors: false, maxInstances
   }
 });
 
-// OrderUp (staging only). GET /api/orderup returns today's run; POST judges one placement { step, index }.
+// OrderUp (staging only). GET /api/orderup returns today's run; POST judges one placement { round, step, index }.
 // The player is identified by their ID token (Google or anonymous): one run per player per day.
 if (orderUpEnabled(process.env)) {
   exports.orderup = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(10) }, async (req, res) => {
@@ -1096,19 +1127,21 @@ if (orderUpEnabled(process.env)) {
       let correct = null;
       let status = 200;
       let handle = '';
+      let round;
       if (req.method === 'POST') {
         const body = bodyOf(req);
         if (body.date !== today) return res.status(409).json({ ok: false, error: 'new day' });
         handle = publicHandle(body.display_name);
-        ({ run, correct, status } = await store.place(day, uid, Number(body.step), Number(body.index)));
+        round = Number(body.round);
+        ({ run, correct, status } = await store.place(day, uid, round, Number(body.step), Number(body.index)));
         if (status === 400) return res.status(400).json({ ok: false, error: 'bad placement' });
       } else {
         run = await store.run(today, uid);
       }
-      if (run.over && !run.recorded) {
+      if (dayOver(run) && !run.recorded) {
         try {
           const saved = await submitScore(createFirestoreStore(), {
-            game_id: 'orderup', date: today, category_a: 'orderup', category_b: 'daily', score: scoreFor(run.placed),
+            game_id: 'orderup', date: today, category_a: 'orderup', category_b: 'daily', score: totalScore(run),
             mode: 'daily', uid, request_id: `orderup-${today}-${uid}`.slice(0, 64), display_name: handle,
           }, new Date(), { server: true });
           if (saved.status === 200) await store.markRecorded(today, uid);
@@ -1116,9 +1149,102 @@ if (orderUpEnabled(process.env)) {
           console.error('orderup score save failed', err && err.message);
         }
       }
-      return res.status(status).json({ ...view(day, run), correct });
+      // After a placement, show the topic just played, even if it has ended.
+      return res.status(status).json({ ...view(day, run, status === 200 ? round : undefined), correct });
     } catch (err) {
       console.error('orderup failed', err && err.message);
+      return res.status(500).json({ ok: false, error: 'server error' });
+    }
+  });
+
+  // Admin: list and edit topics, and pick each day's three.
+  exports.adminOrderUp = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(2) }, async (req, res) => {
+    if (req.method !== 'GET' && req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+    const uid = await adminUid(req);
+    if (!uid) return res.status(403).json({ ok: false, error: 'admin only' });
+    res.set('Cache-Control', 'no-store');
+    try {
+      const store = createOrderUpStore(admin.firestore());
+      const today = gameDate(new Date());
+      if (req.method === 'GET') {
+        const dates = Array.from({ length: 14 }, (_, i) => new Date(Date.parse(today + 'T12:00:00Z') + i * 86400000).toISOString().slice(0, 10));
+        const topics = (await store.topics()).sort((a, b) => a.seq - b.seq).map(({ updated_at, ...t }) => t);
+        return res.json({ ok: true, today, topics, days: await store.schedule(dates) });
+      }
+      const body = bodyOf(req);
+      if (body.action === 'save_topic') {
+        const checked = checkTopic(body.topic);
+        if (!checked.ok) return res.status(400).json(checked);
+        if (body.create === true && (await store.topics()).some((t) => t.id === checked.topic.id)) {
+          return res.status(400).json({ ok: false, error: 'a topic with that title already exists' });
+        }
+        return res.json({ ok: true, topic: await store.saveTopic(checked.topic) });
+      }
+      if (body.action === 'set_day') {
+        const date = String(body.date || '');
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < today) return res.status(400).json({ ok: false, error: 'pick today or a later date' });
+        let ids = null;
+        if (!body.clear) {
+          ids = Array.isArray(body.topic_ids) ? body.topic_ids.map(String) : [];
+          const ready = new Set(readyTopics(await store.topics()).map((t) => t.id));
+          if (ids.length !== PER_DAY || new Set(ids).size !== PER_DAY || !ids.every((id) => ready.has(id))) {
+            return res.status(400).json({ ok: false, error: 'choose three different approved topics' });
+          }
+        }
+        if (!(await store.setDay(date, ids))) return res.status(409).json({ ok: false, error: 'someone has already opened that day, so it can’t change' });
+        return res.json({ ok: true });
+      }
+      return res.status(400).json({ ok: false, error: 'unknown action' });
+    } catch (err) {
+      console.error('adminOrderUp failed', err && err.message);
+      return res.status(500).json({ ok: false, error: 'server error' });
+    }
+  });
+}
+
+// The stock game (staging only). GET /api/stock returns today's run; POST locks one guess { date, round, guess }.
+if (stock.stockEnabled(process.env)) {
+  exports.stock = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(10) }, async (req, res) => {
+    cors(req, res);
+    if (req.method === 'OPTIONS') return res.status(204).end();
+    if (req.method !== 'GET' && req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+    res.set('Cache-Control', 'no-store');
+    if (!(await appCheckAllows(req, 'stock'))) return res.status(401).json({ ok: false, error: 'app check failed' });
+    if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'stock', limit: 120, now: new Date() }))) {
+      return res.status(429).json({ ok: false, error: 'too many requests' });
+    }
+    const uid = await verifiedUid(req);
+    if (!uid) return res.status(401).json({ ok: false, error: 'sign-in token required' });
+    try {
+      const store = createStockStore(admin.firestore());
+      const today = gameDate(new Date());
+      const day = await store.day(today);
+      let run;
+      let status = 200;
+      let handle = '';
+      if (req.method === 'POST') {
+        const body = bodyOf(req);
+        if (body.date !== today) return res.status(409).json({ ok: false, error: 'new day' });
+        handle = publicHandle(body.display_name);
+        ({ run, status } = await store.guess(day, uid, Number(body.round), Number(body.guess)));
+        if (status === 400) return res.status(400).json({ ok: false, error: 'bad guess' });
+      } else {
+        run = await store.run(today, uid);
+      }
+      if (stock.dayOver(run) && !run.recorded) {
+        try {
+          const saved = await submitScore(createFirestoreStore(), {
+            game_id: 'stock', date: today, category_a: 'stock', category_b: 'daily', score: stock.totalScore(day, run),
+            mode: 'daily', uid, request_id: `stock-${today}-${uid}`.slice(0, 64), display_name: handle,
+          }, new Date(), { server: true });
+          if (saved.status === 200) await store.markRecorded(today, uid);
+        } catch (err) {
+          console.error('stock score save failed', err && err.message);
+        }
+      }
+      return res.status(status).json(stock.view(day, run));
+    } catch (err) {
+      console.error('stock failed', err && err.message);
       return res.status(500).json({ ok: false, error: 'server error' });
     }
   });

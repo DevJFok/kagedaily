@@ -7,6 +7,8 @@
   var GAME_TZ = 'America/New_York';
   var MAX_LEN = 12;
   var MIN_LEN = 3;
+  // Steps above MAX_LEN are a bonus: they carry on while each next length has a word, up to TOP_LEN.
+  var TOP_LEN = 30;
   // Full ladder = one answerable rung for every length from MIN_LEN through MAX_LEN.
   var LADDER_RUNGS = MAX_LEN - MIN_LEN + 1;
   // Stored as category_b on score docs so Staircase stats paths stay distinct from Entendre.
@@ -33,9 +35,16 @@
       var w = String(raw || '').trim().toLowerCase();
       if (!/^[a-z]+$/.test(w)) return;
       var n = w.length;
-      if (n >= MIN_LEN && n <= MAX_LEN) have[n] = true;
+      if (n >= MIN_LEN && n <= TOP_LEN) have[n] = true;
     });
-    return Object.keys(have).map(Number).sort(function (a, b) { return a - b; });
+    var out = [];
+    var full = true;
+    for (var len = MIN_LEN; len <= MAX_LEN; len++) {
+      if (have[len]) out.push(len);
+      else full = false;
+    }
+    for (var up = MAX_LEN + 1; full && have[up]; up++) out.push(up);
+    return out;
   }
 
   // Lengths on the 3–12 ladder that have no valid word yet.

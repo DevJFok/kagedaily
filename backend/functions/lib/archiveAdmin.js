@@ -97,6 +97,8 @@ function validateArchiveChange(body, playable) {
 // Same rule as staircase/daily.js hasFullLadder / missingLadderLengths.
 const STAIR_MIN_LEN = 3;
 const STAIR_MAX_LEN = 12;
+// Bonus steps above 12 carry on while each next length has a word.
+const STAIR_TOP_LEN = 30;
 const STAIR_LADDER_RUNGS = STAIR_MAX_LEN - STAIR_MIN_LEN + 1;
 // Legacy alias: full ladder size (was "at least 3 lengths").
 const STAIR_MIN_RUNGS = STAIR_LADDER_RUNGS;
@@ -107,9 +109,16 @@ function lengthsForWords(words) {
     const w = String(raw || '').trim().toLowerCase();
     if (!/^[a-z]+$/.test(w)) continue;
     const n = w.length;
-    if (n >= STAIR_MIN_LEN && n <= STAIR_MAX_LEN) have[n] = true;
+    if (n >= STAIR_MIN_LEN && n <= STAIR_TOP_LEN) have[n] = true;
   }
-  return Object.keys(have).map(Number).sort((a, b) => a - b);
+  const out = [];
+  let full = true;
+  for (let n = STAIR_MIN_LEN; n <= STAIR_MAX_LEN; n++) {
+    if (have[n]) out.push(n);
+    else full = false;
+  }
+  for (let n = STAIR_MAX_LEN + 1; full && have[n]; n++) out.push(n);
+  return out;
 }
 
 function missingLadderLengths(words) {

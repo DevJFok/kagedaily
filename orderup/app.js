@@ -8,6 +8,7 @@
   var uid = '';
   var busy = false;
   var loadRun = 0;
+  var resultTimer = 0;   // the result popup waits so the player can see the last block
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -68,11 +69,11 @@
 
   // The homepage reads these to mark the game as played.
   function remember() {
-    if (!state.over) return;
+    if (!state.day_over) return;
     var played = read('orderup_played', []);
     if (played.indexOf(state.date) < 0) write('orderup_played', played.concat(state.date));
     var scores = read('orderup_scores', {});
-    scores[state.date] = state.score;
+    scores[state.date] = state.day_score;
     write('orderup_scores', scores);
   }
 
@@ -182,9 +183,10 @@
 
   function render(missedAt) {
     $('title').textContent = state.title;
+    $('kicker').textContent = 'OrderUp · topic ' + (state.round + 1) + ' of ' + state.topics + ' · highest to lowest';
     $('stats').hidden = false;
     $('placedCount').textContent = state.placed + '/' + state.total;
-    $('points').textContent = state.score;
+    $('points').textContent = state.day_score;
     $('combo').textContent = '🔥 ' + state.placed;
     $('nextWorth').textContent = state.over ? 'combo' : 'next +' + (state.placed + 1);
     $('meta').textContent = 'data: ' + state.as_of;
@@ -207,6 +209,7 @@
     $('placeBtn').hidden = state.over;
     $('placeBtn').disabled = false;
     $('resultsBtn').hidden = !state.over;
+    $('resultsBtn').textContent = state.day_over ? 'See result' : 'Next topic';
     setBars();
     arrowState();
   }
@@ -286,7 +289,7 @@
     message('Checking…');
     var handle = '';
     try { handle = root.EntendreAccount.localHandle() || ''; } catch (e) { handle = ''; }
-    call('POST', { date: state.date, step: state.placed + 1, index: index, display_name: handle }).then(function (data) {
+    call('POST', { date: state.date, round: state.round, step: state.placed + 1, index: index, display_name: handle }).then(function (data) {
       busy = false;
       if (!data.stack) {
         if (data.error === 'new day') { message('A new ranking is up.'); load(); return; }
@@ -294,10 +297,12 @@
       }
       var placedName = state.next && state.next.name;
       var gained = data.score - state.score;
+      // Another tab or device moved on: show where the run is now.
+      if (data.status === 409) { state = data; render(); message(''); return; }
       state = data;
       remember();
       render(data.correct === false ? index : null);
-      if (data.over && window.KageGuest) {
+      if (data.day_over && window.KageGuest) {
         var player = window.EntendreAccount.session && window.EntendreAccount.session();
         if (player && player.isAnonymous) window.KageGuest.announce(handle);
       }
@@ -308,10 +313,10 @@
         wrong.scrollIntoView({ block: 'center' });
         play(wrong, [0, -14, 12, -10, 8, -5, 0].map(function (x) { return { transform: 'translateX(' + x + 'px)' }; }), { duration: 550 });
         play($('board'), [{ transform: 'translateY(0)' }, { transform: 'translateY(6px)' }, { transform: 'translateY(0)' }], { duration: 220 });
-        setTimeout(showResult, PAUSE_MS);
+        resultTimer = setTimeout(showResult, PAUSE_MS);
       } else if (data.over) {
         message(data.correct ? 'All ' + data.total + ' placed!' : '');
-        setTimeout(showResult, PAUSE_MS);
+        resultTimer = setTimeout(showResult, PAUSE_MS);
       } else if (data.correct) {
         message('Correct. Next block is at the bottom.');
         $('active').scrollIntoView({ block: 'nearest' });
@@ -326,25 +331,45 @@
     });
   }
 
+  function nextTopic() {
+    clearTimeout(resultTimer);
+    $('result').close();
+    message('Loading the next topic…');
+    $('board').hidden = true;
+    $('dock').hidden = true;
+    load();
+    root.scrollTo(0, 0);
+  }
+
   function showResult() {
+    clearTimeout(resultTimer);
+    if (!state || !state.over) return;
     var box = $('result');
-    $('result-title').textContent = state.won ? 'Perfect stack!' : 'Game over';
-    $('resultCount').textContent = state.placed + ' / ' + state.total;
-    $('resultScore').textContent = state.score + ' points';
-    $('resultNote').textContent = state.title + ' · a new ranking arrives at midnight New York time.';
+    var done = state.day_over;
+    $('result-title').textContent = done ? 'Today’s OrderUp' : state.won ? 'Perfect stack!' : 'Topic over';
+    $('resultCount').textContent = done ? state.day_score + (state.day_score === 1 ? ' point' : ' points') : state.placed + ' / ' + state.total;
+    $('resultScore').textContent = done ? '' : '+' + state.score + ' points · ' + state.day_score + ' so far';
+    var list = $('resultTopics');
+    list.textContent = '';
+    if (done) state.rounds.forEach(function (r) { list.appendChild(el('li', '', r.title + ': ' + r.placed + '/' + state.total + ' · ' + r.score)); });
+    $('resultNote').textContent = done ? 'Three new rankings arrive at midnight New York time.' : 'Topic ' + (state.round + 2) + ' of ' + state.topics + ' is next.';
+    $('nextTopicBtn').hidden = done;
+    $('shareBtn').hidden = !done;
+    $('scoreCurve').hidden = true;
     if (!box.open) {
       box.showModal();
       play(box, [{ transform: 'scale(0.7)', opacity: 0 }, { transform: 'scale(1.04)', opacity: 1 }, { transform: 'scale(1)' }], { duration: 360, easing: 'ease-out' });
       if (state.won) [0, 350, 700].forEach(function (t) { setTimeout(function () { confetti(root.innerWidth / 2, root.innerHeight / 3, 45); }, t); });
     }
-    if (root.ScoreCurve) root.ScoreCurve.show({ game: 'orderup', date: state.date, a: 'orderup', b: 'daily', score: state.score });
+    if (done && root.ScoreCurve) root.ScoreCurve.show({ game: 'orderup', date: state.date, a: 'orderup', b: 'daily', score: state.day_score });
   }
 
   function shareText() {
     var day = new Date(state.date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-    var bar = new Array(state.placed + 1).join('🟩') + (state.won ? '' : '🟥');
-    return ['OrderUp · ' + day + ' · ' + state.title, bar, state.placed + '/' + state.total + ' · ' + state.score + ' points',
-      root.location.origin + '/orderup/'].join('\n');
+    var lines = state.rounds.map(function (r) {
+      return new Array(r.placed + 1).join('🟩') + (r.won ? '' : '🟥') + ' ' + r.placed + '/' + state.total;
+    });
+    return ['OrderUp · ' + day + ' · ' + state.day_score + (state.day_score === 1 ? ' point' : ' points')].concat(lines, root.location.origin + '/orderup/').join('\n');
   }
 
   function copyText(text) {
@@ -367,7 +392,8 @@
     copyText(text);
   };
   $('placeBtn').onclick = submit;
-  $('resultsBtn').onclick = showResult;
+  $('resultsBtn').onclick = function () { if (state.day_over) showResult(); else nextTopic(); };
+  $('nextTopicBtn').onclick = nextTopic;
   $('retry').onclick = load;
 
   // Each account has its own run, so reload when the player signs in or out.
