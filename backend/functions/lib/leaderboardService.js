@@ -154,15 +154,19 @@ function dayMaxes(docs) {
   return maxes;
 }
 
-function normScore(score, max) {
-  if (typeof score !== 'number' || !(max > 0)) return 0;
-  return score / max;
+const PAR = Object.fromEntries(registry.REGISTRY.map((x) => [x.id, x.par]));
+
+// A game is worth 0-100: the score over that game's par, or over the day's best when someone beat par.
+function gamePoints(score, max, par) {
+  const full = Math.max(max || 0, par || 0);
+  if (typeof score !== 'number' || !(full > 0)) return 0;
+  return Math.max(0, Math.min(100, Math.round((100 * score) / full)));
 }
 
-// Equal-weight overall: each game scaled 0–1 by that day's max on the board, then summed (missing = 0).
+// Overall is the points of every game added up (a game not played adds 0).
 function overallScore(row, maxes) {
   const m = maxes && typeof maxes === 'object' ? maxes : {};
-  return BOARD_GAMES.reduce((sum, g) => sum + normScore(row[g], m[g]), 0);
+  return BOARD_GAMES.reduce((sum, g) => sum + gamePoints(row[g], m[g], PAR[g]), 0);
 }
 
 function gamesPlayed(row) {
@@ -197,10 +201,6 @@ function normalizeView(raw) {
   return viewsFor().includes(v) ? v : 'overall';
 }
 
-function roundOverall(n) {
-  return Math.round(n * 1000) / 1000;
-}
-
 function publicRow(row, view, rank, maxes) {
   const base = {
     rank,
@@ -215,7 +215,8 @@ function publicRow(row, view, rank, maxes) {
   }
   return {
     ...base,
-    overall: roundOverall(overallScore(row, maxes)),
+    overall: overallScore(row, maxes),
+    points: Object.fromEntries(BOARD_GAMES.filter((g) => base[g] != null).map((g) => [g, gamePoints(row[g], maxes && maxes[g], PAR[g])])),
     total: typeof row.total === 'number' ? row.total : 0,
   };
 }
@@ -290,7 +291,7 @@ module.exports = {
   buildEntry,
   dayMax,
   dayMaxes,
-  normScore,
+  gamePoints,
   overallScore,
   gamesPlayed,
   compareOverall,

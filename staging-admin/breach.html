@@ -37,12 +37,11 @@
   <label>Status<select id="status"><option value="draft">Draft</option><option value="approved">Approved</option></select></label>
   <p class="note">The number beside a chip is its seed weight: higher means a more obvious choice.</p>
   <h3>12 words (5 letters each)</h3><div class="grid" id="words"></div>
-  <h3>6 emoji</h3><div class="grid" id="emoji"></div>
   <h3>Number weights</h3><div class="grid" id="numbers"></div>
   <h3>Symbol weights</h3><div class="grid" id="symbols"></div>
   <label>Hack theme (round 4)<input id="hackTheme" maxlength="80"></label>
-  <h3>6 hack emoji</h3><div class="grid" id="hackEmoji"></div>
-  <h3>Hack number weights</h3><div class="grid" id="hackNumbers"></div>
+  <h3>12 hack words (5 letters each)</h3><div class="grid" id="hackWords"></div>
+  <h3>Hack symbol weights</h3><div class="grid" id="hackSymbols"></div>
   <p><button id="save" type="button">Save day</button></p>
   <p id="saveMsg" role="status"></p>
 </div>
@@ -56,7 +55,7 @@
   var auth = firebase.initializeApp(window.ENTENDRE_FIREBASE).auth();
   var $ = function (id) { return document.getElementById(id); };
   var NUMBERS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
-  var SYMBOLS = ['!', '@', '#', '$', '*', '?'];
+  var SYMBOLS = ['!', '@', '#', '$', '%', '&', '*', '?', '.', '_'];
   var sets = [];
   var current = '';
 
@@ -98,11 +97,10 @@
     }
   }
   cells('words', null, 12);
-  cells('emoji', null, 6);
   cells('numbers', NUMBERS, 10);
-  cells('symbols', SYMBOLS, 6);
-  cells('hackEmoji', null, 6);
-  cells('hackNumbers', NUMBERS, 10);
+  cells('symbols', SYMBOLS, 10);
+  cells('hackWords', null, 12);
+  cells('hackSymbols', SYMBOLS, 10);
 
   function fill(host, chips, weights) {
     [].forEach.call($(host).children, function (cell, i) {
@@ -122,11 +120,10 @@
     $('status').value = s.status || 'draft';
     $('hackTheme').value = s.hack_theme || '';
     fill('words', s.words, s.word_seeds);
-    fill('emoji', s.emoji, s.emoji_seeds);
     fill('numbers', null, s.number_seeds);
     fill('symbols', null, s.symbol_seeds);
-    fill('hackEmoji', s.hack_emoji, s.hack_emoji_seeds);
-    fill('hackNumbers', null, s.hack_number_seeds);
+    fill('hackWords', s.hack_words, s.hack_word_seeds);
+    fill('hackSymbols', null, s.hack_symbol_seeds);
     $('saveMsg').textContent = '';
   }
 
@@ -172,9 +169,8 @@
   $('save').onclick = function () {
     var set = {
       id: current, theme: $('theme').value, status: $('status').value, hack_theme: $('hackTheme').value,
-      words: chipsOf('words'), word_seeds: weightsOf('words'), emoji: chipsOf('emoji'), emoji_seeds: weightsOf('emoji'),
-      number_seeds: weightsOf('numbers'), symbol_seeds: weightsOf('symbols'),
-      hack_emoji: chipsOf('hackEmoji'), hack_emoji_seeds: weightsOf('hackEmoji'), hack_number_seeds: weightsOf('hackNumbers')
+      words: chipsOf('words'), word_seeds: weightsOf('words'), number_seeds: weightsOf('numbers'), symbol_seeds: weightsOf('symbols'),
+      hack_words: chipsOf('hackWords'), hack_word_seeds: weightsOf('hackWords'), hack_symbol_seeds: weightsOf('hackSymbols')
     };
     $('saveMsg').textContent = 'Saving…';
     api({ action: 'save_set', set: set, create: !current }).then(function (j) {

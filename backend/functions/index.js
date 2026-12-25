@@ -473,7 +473,7 @@ exports.leaderboard = onRequest({ region: 'us-central1', cors: false, maxInstanc
       period: 'daily',
       view,
       games: BOARD_GAMES,
-      metric: view === 'overall' ? 'equal_weight_normalized' : view,
+      metric: view === 'overall' ? 'points_out_of_100_per_game' : view,
       entries: board.entries,
       me: board.me,
     });

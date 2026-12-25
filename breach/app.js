@@ -3,10 +3,10 @@
   'use strict';
   var API = '/api/breach';
   var REPLAY_MS = 3400;
-  var LABEL = { word: 'Word', emoji: 'Emoji', number: 'Number', symbol: 'Symbol' };
+  var LABEL = { word: 'Word', number: 'Number', symbol: 'Symbol' };
   function $(id) { return document.getElementById(id); }
   var state = null;   // what the server last told us
-  var picks = [];     // chip index per slot for the round being played
+  var picks = [];     // chip tokens in the order the player tapped them
   var busy = false;
   var timers = [];
 
@@ -46,8 +46,12 @@
     });
   }
 
+  function chipOf(round, token) {
+    var tray = state.rounds[round].trays.filter(function (t) { return token >= t.first && token < t.first + t.chips.length; })[0];
+    return { type: tray.type, text: tray.chips[token - tray.first], take: tray.take };
+  }
   var codeText = function (round, code) {
-    return code.map(function (chip, i) { return state.rounds[round].slots[i].chips[chip]; }).join(' ');
+    return code.map(function (token) { return chipOf(round, token).text; }).join(' ');
   };
 
   // The homepage reads these to mark the game as played.
@@ -65,43 +69,58 @@
     var hack = round.kind === 'hack';
     $('kicker').textContent = 'Round ' + (state.round + 1) + ' of ' + state.rounds.length + ' · ' + (hack ? 'Hack' : 'Defend') + ' · ' + round.codes.toLocaleString('en-US') + ' codes';
     $('title').textContent = (hack ? 'Guess the most popular code. ' : '') + round.theme;
-    var slots = $('slots');
-    slots.textContent = '';
-    round.slots.forEach(function (slot, i) {
-      var full = picks[i] != null;
-      slots.appendChild(el('div', 'slot ' + slot.type + (full ? ' full' : ''), full ? slot.chips[picks[i]] : LABEL[slot.type]));
-    });
     var trays = $('trays');
     trays.textContent = '';
-    round.slots.forEach(function (slot, i) {
-      var tray = el('div', 'tray ' + slot.type);
-      tray.setAttribute('role', 'group');
-      tray.setAttribute('aria-label', LABEL[slot.type]);
-      slot.chips.forEach(function (chip, c) {
+    round.trays.forEach(function (tray) {
+      var box = el('div', 'tray ' + tray.type);
+      box.setAttribute('role', 'group');
+      box.setAttribute('aria-label', LABEL[tray.type] + (tray.take > 1 ? ', pick ' + tray.take : ''));
+      tray.chips.forEach(function (chip, c) {
         var b = el('button', 'chip', chip);
         b.type = 'button';
-        b.setAttribute('aria-pressed', picks[i] === c ? 'true' : 'false');
-        b.onclick = function () {
-          if (busy) return;
-          picks[i] = c;
-          b.parentNode.querySelectorAll('.chip').forEach(function (x, k) { x.setAttribute('aria-pressed', k === c ? 'true' : 'false'); });
-          var box = slots.children[i];
-          box.textContent = chip;
-          box.classList.add('full');
-          ready();
-        };
-        tray.appendChild(b);
+        b.dataset.token = tray.first + c;
+        b.onclick = function () { if (!busy) add(tray.first + c); };
+        box.appendChild(b);
       });
-      trays.appendChild(tray);
+      trays.appendChild(box);
     });
     $('lockBtn').textContent = hack ? 'Lock guess' : 'Lock code';
+    showPicks();
+  }
+
+  // A tap adds the chip to the next slot. When that kind of chip is already used up, it replaces the last one of its kind.
+  function add(token) {
+    var round = state.round;
+    var chip = chipOf(round, token);
+    var same = picks.filter(function (p) { return chipOf(round, p).type === chip.type; });
+    if (same.length < chip.take) picks.push(token);
+    else picks[picks.lastIndexOf(same[same.length - 1])] = token;
+    showPicks();
+  }
+
+  function showPicks() {
+    var round = state.rounds[state.round];
+    var slots = $('slots');
+    slots.textContent = '';
+    for (var i = 0; i < round.slots; i++) {
+      var token = picks[i];
+      var full = token != null;
+      var chip = full ? chipOf(state.round, token) : null;
+      var slot = el('button', 'slot' + (full ? ' full ' + chip.type : ''), full ? chip.text : String(i + 1));
+      slot.type = 'button';
+      slot.disabled = !full;
+      slot.setAttribute('aria-label', full ? 'Remove ' + chip.text : 'Empty slot ' + (i + 1));
+      slot.onclick = (function (at) { return function () { if (!busy) { picks.splice(at, 1); showPicks(); } }; })(i);
+      slots.appendChild(slot);
+    }
+    $('trays').querySelectorAll('.chip').forEach(function (b) {
+      b.setAttribute('aria-pressed', picks.indexOf(Number(b.dataset.token)) >= 0 ? 'true' : 'false');
+    });
     ready();
   }
 
   function ready() {
-    var need = state.rounds[state.round].slots.length;
-    var have = picks.filter(function (p) { return p != null; }).length;
-    $('lockBtn').disabled = busy || have < need;
+    $('lockBtn').disabled = busy || picks.length < state.rounds[state.round].slots;
   }
 
   function summary(i) {

@@ -197,7 +197,7 @@
       if (you) name.appendChild(el('span', 'board-you-label', ' · you'));
       row.appendChild(name);
       var score = all ? e.overall : (typeof e.score === 'number' ? e.score : e[view]);
-      row.appendChild(el('b', '', all && typeof score === 'number' ? score.toFixed(2) : fmtScore(score)));
+      row.appendChild(el('b', '', fmtScore(score)));
       card.appendChild(row);
       if (!all) return card;
       var parts = el('span', 'board-parts');
@@ -206,7 +206,7 @@
         var label = el('span', '', g.label);
         label.style.color = COLOURS[g.id];
         part.appendChild(label);
-        part.appendChild(el('b', '', fmtScore(e[g.id])));
+        part.appendChild(el('b', '', fmtScore((e.points || {})[g.id])));
         parts.appendChild(part);
       });
       var key = (you ? 'you:' : '') + (e.name || '');
@@ -234,7 +234,7 @@
       var me = payload && payload.me ? payload.me : null;
       var dateLabel = payload && payload.date ? payload.date + ' (NY)' : 'today (NY)';
       var oneGame = GAME_IDS.indexOf(view) >= 0;
-      note.textContent = (oneGame ? gameLabel(view) + ' only · ' : 'All games, weighted equally · tap a name · ') + dateLabel;
+      note.textContent = (oneGame ? gameLabel(view) + ' only · ' : 'Each game out of 100, added up · tap a name · ') + dateLabel;
       body.textContent = '';
 
       if (oneGame && me && me.rank != null) {

@@ -136,14 +136,17 @@ A game bot "cracks" codes by guessing the most predictable first. No AI model is
 
 | Path | Holds |
 |---|---|
-| `kagedaily_breach_sets/{id}` | theme, 12 words, 6 emoji, seed weights per chip, hack theme and emoji, status (draft/approved), seq |
-| `kagedaily_breach_picks/{date}` | admin's day for a date (`set_id`) |
-| `kagedaily_breach_schedule/{date}` | the day's content, saved on first play and never recomputed |
-| `kagedaily_breach_counts/{date_round}` | `players`, `picks[slot][chip]`, `codes[a_b_c]` for players who locked that round |
-| `kagedaily_breach_runs/{date_uid}` | locked rounds (`code`, `rank`, `total`, `points`); one run per player per day |
+| `kagedaily_breach_v2_sets/{id}` | theme, 12 words, hack theme, 12 hack words, seed weights (words, numbers, 10 symbols), status, seq |
+| `kagedaily_breach_v2_picks/{date}` | admin's day for a date (`set_id`) |
+| `kagedaily_breach_v2_schedule/{date}` | the day's content, saved on first play and never recomputed |
+| `kagedaily_breach_v2_counts/{date_round}` | `players`, `order[n]`, `picks[type][chip]`, `codes[a_b_c]` for players who locked that round |
+| `kagedaily_breach_v2_runs/{date_uid}` | locked rounds (`code`, `rank`, `total`, `points`); one run per player per day |
 
-- Chip share = (seed weight + player picks) / total for that slot in that round.
-- Code weight = 200 x product of its chip shares + players who locked that exact code.
+- A code is the chips in the order tapped, as tokens: word 0+, number 100+, symbol 200+. Any order is allowed.
+- Rounds: word+symbol (240 codes), word+number+symbol (7,200), word+number+2 symbols (144,000), hack word+symbol (240).
+- Chip share = (seed weight + player picks) / total for that chip type. Order share works the same way; its seeds are
+  fixed in code (word first and symbol last count as more predictable).
+- Code weight = 200 x order share x product of chip shares + players who locked that exact code.
 - Codes rank by weight, most predictable first; tied codes share the middle rank of their group.
 - Defence points = 100 x (rank - 1) / (codes - 1), rounded. Hack points = 100 minus that. 400 a day.
 - A score uses the counts from before that player's lock and never changes.
@@ -152,6 +155,12 @@ A game bot "cracks" codes by guessing the most predictable first. No AI model is
 - Admin picks without one fall back to the approved days in turn.
 - Known limits: a new anonymous identity gets a new run (as in OrderUp); every lock writes one counts document per
   round, which suits staging traffic but would need sharding for heavy use.
+
+## Overall leaderboard score (current on staging)
+
+Each game is worth 0-100: the score over the larger of the game's `par` (in `games.js`) and the day's best, capped at
+100. Overall is the sum. Par: Staircase 100, Word Chain 900, MadeHere 175, OrderUp 100, Breach 300. The homepage's
+"All" chart uses par only, because it works from the player's own scores.
 
 ## Other daily schedules (current)
 `kagedaily_staircase_archive`, `kagedaily_word_chain_archive`, `kagedaily_gallery_archive`, `kagedaily_which_first_archive`, each `/{date}`.

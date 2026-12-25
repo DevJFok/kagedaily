@@ -1,16 +1,16 @@
 // Firestore side of Breach.
-//   kagedaily_breach_sets/{id}        theme, chips, seed weights, status (draft|approved), seq
-//   kagedaily_breach_picks/{date}     the admin's day for a date (optional)
-//   kagedaily_breach_schedule/{date}  the day's content, saved once and never recomputed
-//   kagedaily_breach_counts/{date_r}  players, chip picks and exact codes locked in round r
-//   kagedaily_breach_runs/{date_uid}  one player's locked rounds (one run per player per day)
+//   kagedaily_breach_v2_sets/{id}        theme, chips, seed weights, status (draft|approved), seq
+//   kagedaily_breach_v2_picks/{date}     the admin's day for a date (optional)
+//   kagedaily_breach_v2_schedule/{date}  the day's content, saved once and never recomputed
+//   kagedaily_breach_v2_counts/{date_r}  players, chip picks and exact codes locked in round r
+//   kagedaily_breach_v2_runs/{date_uid}  one player's locked rounds (one run per player per day)
 const rules = require('./breachService');
 
-const SETS = 'kagedaily_breach_sets';
-const PICKS = 'kagedaily_breach_picks';
-const SCHEDULE = 'kagedaily_breach_schedule';
-const COUNTS = 'kagedaily_breach_counts';
-const RUNS = 'kagedaily_breach_runs';
+const SETS = 'kagedaily_breach_v2_sets';
+const PICKS = 'kagedaily_breach_v2_picks';
+const SCHEDULE = 'kagedaily_breach_v2_schedule';
+const COUNTS = 'kagedaily_breach_v2_counts';
+const RUNS = 'kagedaily_breach_v2_runs';
 const SEED = () => require('../data/breach-days.json').sets;
 
 function createBreachStore(db) {
@@ -66,15 +66,10 @@ function createBreachStore(db) {
       const before = mine.exists ? mine.data() : { rounds: [] };
       if (round !== before.rounds.length) return { status: 409, run: before };
       if (!rules.validCode(today, round, code)) return { status: 400, run: before };
-      const counts = tally.exists ? tally.data() : { players: 0, picks: {}, codes: {} };
+      const counts = tally.exists ? tally.data() : {};
       const result = rules.score(today, round, counts, code);
-      const picks = { ...counts.picks };
-      code.forEach((chip, slot) => {
-        picks[slot] = { ...picks[slot], [chip]: ((picks[slot] || {})[chip] || 0) + 1 };
-      });
-      const key = rules.codeKey(code);
       const after = { rounds: before.rounds.concat({ code, ...result }) };
-      tx.set(countRef(today.date, round), { players: counts.players + 1, picks, codes: { ...counts.codes, [key]: (counts.codes[key] || 0) + 1 } });
+      tx.set(countRef(today.date, round), rules.addCode(counts, round, code));
       tx.set(ref, { ...after, date: today.date, uid, recorded: false, updated_at: new Date() });
       return { status: 200, run: after, result, replay: rules.replay(today, round, counts, code, result.rank) };
     });
@@ -88,12 +83,12 @@ function createBreachStore(db) {
   async function report(date) {
     const past = await savedDay(date);
     if (!past) return null;
-    const rounds = await Promise.all(rules.ROUNDS.map(async (r, i) => {
+    const rounds = await Promise.all(rules.ROUNDS.map(async (_, i) => {
       const snap = await countRef(date, i).get();
       const counts = snap.exists ? snap.data() : {};
       return {
         players: counts.players || 0,
-        top: rules.top(past, i, counts, 5).map((code) => r.slots.map((type, s) => rules.chipsFor(past, i, type)[code[s]])),
+        top: rules.top(past, i, counts, 5).map((code) => code.map((token) => rules.chipText(past, i, token))),
       };
     }));
     return { date, theme: past.theme, hack_theme: past.hack_theme, rounds };

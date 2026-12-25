@@ -7,6 +7,7 @@ name: Deploy staging
 on:
   push:
     branches: [staging-platform]
+    paths-ignore: ['scripts/smoke/run']
   workflow_dispatch:
 
 permissions:
@@ -79,3 +80,10 @@ jobs:
         run: |
           chmod +x scripts/deploy-functions-batched.sh
           scripts/deploy-functions-batched.sh "$FIREBASE_PROJECT"
+
+  robot:
+    needs: deploy
+    uses: ./.github/workflows/smoke.yml
+    with:
+      target: staging
+    secrets: inherit

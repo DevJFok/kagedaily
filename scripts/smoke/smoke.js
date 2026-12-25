@@ -1,0 +1,136 @@
+// Test robot. Opens the real site in a headless browser, passes App Check with a Firebase debug token, and checks
+// the games. On staging it plays each game through. On production it only loads pages, so nothing reaches the board.
+//
+//   TARGET=staging|prod  APPCHECK_DEBUG_TOKEN=...  node scripts/smoke/smoke.js
+//
+// BASE=http://localhost:1234 points it at a local copy instead. The token is never printed or saved.
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require('playwright');
+
+const TARGET = process.env.TARGET === 'prod' ? 'prod' : 'staging';
+const BASE = process.env.BASE || (TARGET === 'prod' ? 'https://kagedaily.com' : 'https://staging.kagedaily.com');
+const PLAY = TARGET === 'staging';
+const TOKEN = process.env.APPCHECK_DEBUG_TOKEN || '';
+const OUT = process.env.OUT || 'smoke-shots';
+const ONLY = (process.env.GAMES || '').split(',').filter(Boolean);
+const host = new URL(BASE).hostname;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const clean = (s) => (TOKEN ? String(s).split(TOKEN).join('***') : String(s)).replace(/\s+/g, ' ').slice(0, 300);
+
+const seen = (p, sel) => p.locator(sel).first().isVisible();
+const need = (p, sel, ms = 20000) => p.locator(sel).first().waitFor({ state: 'visible', timeout: ms });
+
+// Staircase and Word Chain: start, try one word, finish early.
+async function wordGame(p) {
+  await need(p, '#startBtn');
+  if (!PLAY) return;
+  await p.click('#startBtn');
+  await need(p, '#input');
+  await p.fill('#input', 'apple');
+  await p.click('#enter');
+  await sleep(1000);
+  await p.click((await seen(p, '#finish')) ? '#finish' : '#kdFinish');
+  await need(p, '#end');
+}
+
+async function madeHere(p) {
+  await need(p, '#playDaily');
+  if (!PLAY) return;
+  await p.click('#playDaily');
+  for (let round = 0; round < 5; round++) {
+    await need(p, '#lockBtn');
+    await sleep(1500);
+    const box = await p.locator('#globeWrap').boundingBox();
+    await p.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await p.locator('#lockBtn:not([disabled])').waitFor({ timeout: 10000 });
+    await p.click('#lockBtn');
+    await need(p, '#revealClose');
+    await p.click('#revealClose');
+    if (round < 4) await p.click('#nextBtn');
+    else if (await seen(p, '#nextBtn')) await p.click('#nextBtn');
+  }
+  await need(p, '#end');
+}
+
+// Drops every block where it starts; a mistake ends that topic, which is fine here.
+async function orderUp(p) {
+  await need(p, '#active');
+  if (!PLAY) return;
+  for (let i = 0; i < 90; i++) {
+    if (await seen(p, '#nextTopicBtn')) await p.click('#nextTopicBtn');
+    else if (await seen(p, '#resultTopics')) return;
+    else if ((await seen(p, '#placeBtn')) && (await p.locator('#placeBtn').isEnabled())) await p.click('#placeBtn');
+    await sleep(1500);
+  }
+  throw new Error('the day never finished');
+}
+
+async function breach(p) {
+  await need(p, '#lockBtn, #done:not([hidden])');
+  if (!PLAY) return;
+  for (let round = 0; round < 4 && !(await seen(p, '#done')); round++) {
+    const slots = await p.locator('#slots .slot').count();
+    for (const type of ['word', 'symbol', 'number', 'symbol']) {
+      if ((await p.locator('#slots .slot.full').count()) < slots && (await p.locator('.tray.' + type).count())) {
+        await p.locator('.tray.' + type + ' .chip').nth(round).click();
+      }
+    }
+    await p.click('#lockBtn');
+    await need(p, '#replay[open]');
+    await sleep(4200);
+    await p.click('#replayBtn');
+    await sleep(500);
+  }
+  await need(p, '#done');
+  await p.reload();
+  await need(p, '#done');
+}
+
+const PAGES = [
+  ['home', '', async (p) => need(p, '.pill')],
+  ['staircase', 'staircase/', wordGame],
+  ['word-chain', 'word-chain/', wordGame],
+  ['madehere', 'madehere/', madeHere],
+  ['orderup', 'orderup/', orderUp],
+  ['breach', 'breach/', breach, 'staging'],
+  ['leaderboard', 'leaderboard.html', async (p) => need(p, '.board-card, .board-empty')],
+];
+
+(async () => {
+  fs.mkdirSync(OUT, { recursive: true });
+  const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  if (TOKEN) {
+    // Only our own pages get the token, never a third-party frame.
+    await context.addInitScript(([name, token]) => {
+      if (window.location.hostname === name) window.FIREBASE_APPCHECK_DEBUG_TOKEN = token;
+    }, [host, TOKEN]);
+  }
+  let failed = 0;
+  for (const [name, url, check, only] of PAGES) {
+    if ((only && only !== TARGET) || (ONLY.length && !ONLY.includes(name))) continue;
+    const page = await context.newPage();
+    const problems = [];
+    page.on('pageerror', (e) => problems.push('page error: ' + e.message));
+    page.on('response', (r) => {
+      const u = new URL(r.url());
+      if (u.hostname === host && u.pathname.startsWith('/api/') && r.status() >= 400) problems.push(u.pathname + ' answered ' + r.status());
+      if (u.hostname === 'firebaseappcheck.googleapis.com' && r.status() >= 400) problems.push('the App Check debug token was refused (' + r.status() + ')');
+    });
+    try {
+      await page.goto(BASE + '/' + url, { waitUntil: 'load', timeout: 45000 });
+      await check(page);
+      await sleep(1500);
+    } catch (e) {
+      problems.push(e.message.split('\n')[0]);
+    }
+    await page.screenshot({ path: path.join(OUT, name + '.png') }).catch(() => {});
+    await page.close();
+    const real = [...new Set(problems)];
+    if (real.length) failed++;
+    console.log(real.length ? `::error title=${TARGET} ${name}::${clean(real.join(' | '))}` : `::notice title=${TARGET} ${name}::${PLAY ? 'played' : 'loaded'} OK`);
+  }
+  await browser.close();
+  process.exit(failed ? 1 : 0);
+})().catch((e) => { console.log('::error title=robot::' + clean(e.message)); process.exit(1); });

@@ -6,7 +6,10 @@ const seed = require('../data/breach-days.json').sets;
 
 const day = rules.buildDay(seed[0], '2026-12-25');
 const flat = (n) => new Array(n).fill(1);
-const even = { ...day, word_seeds: flat(12), emoji_seeds: flat(6), number_seeds: flat(10), symbol_seeds: flat(6), hack_emoji_seeds: flat(6), hack_number_seeds: flat(10) };
+const even = { ...day, word_seeds: flat(12), number_seeds: flat(10), symbol_seeds: flat(10), hack_word_seeds: flat(12), hack_symbol_seeds: flat(10) };
+const W = (i) => rules.FIRST.word + i;
+const N = (i) => rules.FIRST.number + i;
+const S = (i) => rules.FIRST.symbol + i;
 
 test('there are 14 approved days and every one passes the admin checks', () => {
   assert.strictEqual(seed.length, 14);
@@ -14,23 +17,25 @@ test('there are 14 approved days and every one passes the admin checks', () => {
   seed.forEach((s) => assert.deepStrictEqual([s.id, rules.checkSet(s).error], [s.id, undefined]));
 });
 
-test('code counts are 60, 720, 4320 and 60', () => {
-  assert.deepStrictEqual([0, 1, 2, 3].map((r) => rules.totalCodes(day, r)), [60, 720, 4320, 60]);
+test('code counts are 240, 7200, 144000 and 240 with any order allowed', () => {
+  assert.deepStrictEqual([0, 1, 2, 3].map((r) => rules.totalCodes(day, r)), [240, 7200, 144000, 240]);
+  assert.deepStrictEqual(rules.ORDERS.map((o) => o.length), [2, 6, 12, 2]);
 });
 
 test('with zero players the ranking comes from the seeds alone', () => {
-  // Golf: flag emoji (30) and the number 1 (26) are the heaviest seeds.
-  assert.deepStrictEqual(rules.score(day, 0, {}, [0, 1]), { rank: 1, total: 60, points: 0 });
-  assert.deepStrictEqual(rules.score(day, 0, undefined, [0, 1]), rules.score(day, 0, { players: 0, picks: {}, codes: {} }, [0, 1]));
-  assert.ok(rules.score(day, 0, {}, [5, 4]).points > 80);
+  // Golf: GREEN is the heaviest word and ! the heaviest symbol, word first.
+  assert.deepStrictEqual(rules.score(day, 0, {}, [W(0), S(0)]), { rank: 1, total: 240, points: 0 });
+  assert.deepStrictEqual(rules.score(day, 0, undefined, [W(0), S(0)]), rules.score(day, 0, {}, [W(0), S(0)]));
+  // The same chips the unusual way round are far harder to guess.
+  assert.ok(rules.score(day, 0, {}, [S(0), W(0)]).points > 40);
 });
 
 test('tied codes share the middle rank of their group', () => {
-  // Every code is equal: all 60 sit at rank 30.5 and score 50.
-  assert.deepStrictEqual(rules.score(even, 0, {}, [3, 3]), { rank: 30.5, total: 60, points: 50 });
   assert.strictEqual(rules.rankOf([5, 3, 3, 1], 1), 2.5);
-  assert.strictEqual(rules.rankOf([5, 3, 3, 1], 2), 2.5);
   assert.strictEqual(rules.rankOf([5, 3, 3, 1], 3), 4);
+  // Equal seeds: the 120 word-first codes tie at the top, the 120 symbol-first codes tie below.
+  assert.deepStrictEqual(rules.score(even, 0, {}, [W(3), S(3)]).rank, 60.5);
+  assert.deepStrictEqual(rules.score(even, 0, {}, [S(3), W(3)]).rank, 180.5);
 });
 
 test('defence points run from 0 to 100 and hack points are the reverse', () => {
@@ -40,42 +45,47 @@ test('defence points run from 0 to 100 and hack points are the reverse', () => {
   assert.strictEqual(rules.pointsFor('hack', 60, 60), 0);
 });
 
-test('weight is 200 x chip shares + players on that exact code', () => {
-  const counts = { picks: { 0: { 2: 4 }, 1: { 3: 4 } }, codes: { '2_3': 4 } };
-  const weights = rules.weigh(even, 0, counts);
-  const scale = (6 + 4) * (10 + 4);
-  const at = rules.indexOf(even, 0, [2, 3]);
-  assert.ok(Math.abs(weights[at] / scale - (200 * (5 / 10) * (5 / 14) + 4)) < 1e-9);
-  assert.strictEqual(rules.rankOf(weights, at), 1);
+test('players raise the weight of their chips, their order and their exact code', () => {
+  let counts = {};
+  for (let i = 0; i < 500; i++) counts = rules.addCode(counts, 0, [S(5), W(7)]);
+  assert.strictEqual(counts.players, 500);
+  assert.deepStrictEqual(rules.score(even, 0, counts, [S(5), W(7)]).rank, 1);
+  assert.deepStrictEqual(rules.addCode({}, 2, [S(1), W(0), S(1), N(4)]).picks, { symbol: { 1: 2 }, word: { 0: 1 }, number: { 4: 1 } });
 });
 
 test('codes and their numbers convert both ways', () => {
-  for (const i of [0, 1, 59, 717, 4319]) assert.strictEqual(rules.indexOf(day, 2, rules.codeAt(day, 2, i)), i);
-  assert.ok(!rules.validCode(day, 0, [6, 0]));
-  assert.ok(!rules.validCode(day, 0, [0]));
-  assert.ok(!rules.validCode(day, 0, ['0', 0]));
+  for (const [r, i] of [[0, 0], [0, 239], [1, 7199], [2, 0], [2, 143999], [2, 77777], [3, 5]]) {
+    assert.strictEqual(rules.indexOf(day, r, rules.codeAt(day, r, i)), i);
+  }
+  assert.ok(rules.validCode(day, 2, [S(0), S(0), N(1), W(2)]));
+  assert.ok(!rules.validCode(day, 0, [W(12), S(0)]));
+  assert.ok(!rules.validCode(day, 0, [W(0), W(1)]));
+  assert.ok(!rules.validCode(day, 0, [W(0)]));
+  assert.ok(!rules.validCode(day, 0, [W(0), N(0)]));
+  assert.ok(!rules.validCode(day, 0, [String(W(0)), S(0)]));
 });
 
 test('the replay counts up to the player and ends on their code', () => {
-  const code = [5, 4];
+  const code = [S(4), W(10)];
   const { rank } = rules.score(day, 0, {}, code);
   const frames = rules.replay(day, 0, {}, code, rank);
   assert.deepStrictEqual(frames[frames.length - 1], { n: Math.round(rank), code });
   assert.ok(frames.every((f, i) => !i || f.n >= frames[i - 1].n));
-  assert.strictEqual(rules.replay(day, 0, {}, [0, 1], 1).length, 1);
+  assert.strictEqual(rules.replay(day, 0, {}, [W(0), S(0)], 1).length, 1);
 });
 
 test('the browser view holds no weights, counts or ranking before a lock', () => {
-  const text = JSON.stringify(rules.view(day, { rounds: [] }));
-  assert.ok(!/"(\w*seeds|picks|players|weights?)":/.test(text));
-  assert.deepStrictEqual(rules.view(day, { rounds: [] }).results, []);
+  const view = rules.view(day, { rounds: [] });
+  assert.ok(!/"(\w*seeds|picks|players|weights?)":/.test(JSON.stringify(view)));
+  assert.deepStrictEqual(view.results, []);
+  assert.deepStrictEqual(view.rounds[2].trays.map((t) => [t.type, t.take]), [['word', 1], ['number', 1], ['symbol', 2]]);
 });
 
 test('admin checks reject words that are not 5 letters', () => {
   const bad = { ...seed[0], words: ['PUTT'].concat(seed[0].words.slice(1)) };
   assert.match(rules.checkSet(bad).error, /not exactly 5 letters/);
   assert.match(rules.checkSet({ ...seed[0], number_seeds: [1] }).error, /number weights/);
-  assert.match(rules.checkSet({ ...seed[0], emoji_seeds: [0, 0, 0, 0, 0, 0] }).error, /emoji weights/);
+  assert.match(rules.checkSet({ ...seed[0], symbol_seeds: new Array(10).fill(0) }).error, /symbol weights/);
 });
 
 test('the automatic pick uses approved days only and follows an admin pick', () => {
@@ -123,12 +133,12 @@ test('a day is saved once, each round locks once and the score never changes', a
   assert.strictEqual((await store.day('2026-12-25')).theme, today.theme);
   assert.strictEqual(await store.setDay('2026-12-25', 'golf-ceo'), false);
 
-  const first = await store.lock(today, 'a', 0, [0, 1]);
+  const first = await store.lock(today, 'a', 0, [W(0), S(1)]);
   assert.strictEqual(first.status, 200);
-  assert.strictEqual((await store.lock(today, 'a', 0, [5, 4])).status, 409);
-  assert.strictEqual((await store.lock(today, 'a', 2, [0, 0, 0, 0])).status, 409);
-  assert.strictEqual((await store.lock(today, 'a', 1, [99, 0, 0])).status, 400);
-  for (const uid of ['b', 'c', 'd']) await store.lock(today, uid, 0, [5, 4]);
+  assert.strictEqual((await store.lock(today, 'a', 0, [W(5), S(4)])).status, 409);
+  assert.strictEqual((await store.lock(today, 'a', 2, [W(0), N(0), S(0), S(0)])).status, 409);
+  assert.strictEqual((await store.lock(today, 'a', 1, [W(99), N(0), S(0)])).status, 400);
+  for (const uid of ['b', 'c', 'd']) await store.lock(today, uid, 0, [S(4), W(5)]);
   assert.deepStrictEqual((await store.run('2026-12-25', 'a')).rounds[0].points, first.result.points);
 
   const report = await store.report('2026-12-25');

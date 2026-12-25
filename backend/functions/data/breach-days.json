@@ -32,22 +32,6 @@
     7,
     2
    ],
-   "emoji": [
-    "⛳",
-    "🏌️",
-    "🏆",
-    "🦅",
-    "🧢",
-    "☀️"
-   ],
-   "emoji_seeds": [
-    30,
-    20,
-    12,
-    8,
-    3,
-    4
-   ],
    "number_seeds": [
     5,
     26,
@@ -65,37 +49,53 @@
     8,
     10,
     7,
+    4,
+    3,
     6,
+    5,
+    9,
     5
    ],
    "hack_theme": "The intern is obsessed with pizza",
-   "hack_emoji": [
-    "🍕",
-    "🧀",
-    "🍅",
-    "🔥",
-    "🍄",
-    "🛵"
+   "hack_words": [
+    "PIZZA",
+    "SLICE",
+    "CRUST",
+    "SAUCE",
+    "BASIL",
+    "DOUGH",
+    "OVENS",
+    "OLIVE",
+    "ONION",
+    "SPICY",
+    "CHEFS",
+    "ITALY"
    ],
-   "hack_emoji_seeds": [
-    30,
+   "hack_word_seeds": [
+    18,
+    15,
+    13,
+    11,
     10,
-    6,
-    9,
-    4,
-    3
-   ],
-   "hack_number_seeds": [
-    5,
-    14,
     8,
-    10,
-    4,
+    7,
     6,
+    5,
+    4,
     3,
-    20,
-    16,
-    4
+    2
+   ],
+   "hack_symbol_seeds": [
+    30,
+    7,
+    9,
+    6,
+    4,
+    3,
+    8,
+    6,
+    11,
+    5
    ]
   },
   {
@@ -130,22 +130,6 @@
     11,
     9
    ],
-   "emoji": [
-    "🚀",
-    "🌕",
-    "⭐",
-    "👽",
-    "🪐",
-    "🛰️"
-   ],
-   "emoji_seeds": [
-    30,
-    14,
-    12,
-    11,
-    9,
-    4
-   ],
    "number_seeds": [
     5,
     18,
@@ -163,37 +147,53 @@
     8,
     10,
     7,
+    4,
+    3,
     14,
+    5,
+    9,
     5
    ],
    "hack_theme": "The new hire loves cats",
-   "hack_emoji": [
-    "🐱",
-    "🐟",
-    "🧶",
-    "😺",
-    "🐾",
-    "📦"
+   "hack_words": [
+    "KITTY",
+    "MEOWS",
+    "PURRS",
+    "TABBY",
+    "FELIX",
+    "PAWED",
+    "CLAWS",
+    "MOUSE",
+    "SOCKS",
+    "WHISK",
+    "NAPPY",
+    "CHIRP"
    ],
-   "hack_emoji_seeds": [
-    30,
-    8,
-    9,
-    12,
-    14,
-    4
-   ],
-   "hack_number_seeds": [
-    5,
+   "hack_word_seeds": [
     18,
-    8,
+    15,
+    13,
+    11,
     10,
-    4,
+    8,
+    7,
     6,
-    3,
-    20,
     5,
-    14
+    4,
+    3,
+    2
+   ],
+   "hack_symbol_seeds": [
+    30,
+    7,
+    9,
+    6,
+    4,
+    3,
+    8,
+    6,
+    11,
+    5
    ]
   },
   {
@@ -228,22 +228,6 @@
     6,
     2
    ],
-   "emoji": [
-    "☕",
-    "🥐",
-    "⚡",
-    "😴",
-    "🍩",
-    "🌅"
-   ],
-   "emoji_seeds": [
-    34,
-    8,
-    10,
-    6,
-    7,
-    3
-   ],
    "number_seeds": [
     5,
     18,
@@ -261,37 +245,53 @@
     8,
     10,
     7,
+    4,
+    3,
     6,
+    5,
+    9,
     5
    ],
    "hack_theme": "Accounting is a fan of dogs",
-   "hack_emoji": [
-    "🐶",
-    "🦴",
-    "🐾",
-    "🎾",
-    "🐕",
-    "🌭"
+   "hack_words": [
+    "PUPPY",
+    "BARKS",
+    "BONES",
+    "FETCH",
+    "TREAT",
+    "WOOFS",
+    "LEASH",
+    "CORGI",
+    "HOUND",
+    "BOXER",
+    "PAWED",
+    "WALKS"
    ],
-   "hack_emoji_seeds": [
-    28,
-    14,
-    12,
-    8,
-    9,
-    3
-   ],
-   "hack_number_seeds": [
-    5,
+   "hack_word_seeds": [
     18,
-    8,
+    15,
+    13,
+    11,
     10,
-    4,
+    8,
+    7,
     6,
-    3,
-    20,
     5,
-    4
+    4,
+    3,
+    2
+   ],
+   "hack_symbol_seeds": [
+    30,
+    7,
+    9,
+    6,
+    4,
+    3,
+    8,
+    6,
+    11,
+    5
    ]
   },
   {
@@ -326,22 +326,6 @@
     6,
     4
    ],
-   "emoji": [
-    "🏖️",
-    "🌊",
-    "☀️",
-    "🌴",
-    "🦈",
-    "🐚"
-   ],
-   "emoji_seeds": [
-    28,
-    20,
-    16,
-    10,
-    6,
-    5
-   ],
    "number_seeds": [
     5,
     18,
@@ -359,37 +343,53 @@
     8,
     10,
     7,
+    4,
+    3,
     6,
+    5,
+    9,
     5
    ],
    "hack_theme": "The receptionist loves birthdays",
-   "hack_emoji": [
-    "🎂",
-    "🎉",
-    "🎁",
-    "🎈",
-    "🕯️",
-    "🥳"
+   "hack_words": [
+    "PARTY",
+    "CAKES",
+    "CANDY",
+    "GIFTS",
+    "CARDS",
+    "SWEET",
+    "HAPPY",
+    "SPARK",
+    "TOAST",
+    "CHEER",
+    "MUSIC",
+    "DANCE"
    ],
-   "hack_emoji_seeds": [
-    30,
-    16,
-    12,
-    14,
-    4,
-    8
-   ],
-   "hack_number_seeds": [
-    5,
-    22,
-    8,
+   "hack_word_seeds": [
+    18,
+    15,
+    13,
+    11,
     10,
-    4,
-    6,
-    3,
-    20,
     8,
-    4
+    7,
+    6,
+    5,
+    4,
+    3,
+    2
+   ],
+   "hack_symbol_seeds": [
+    30,
+    7,
+    9,
+    6,
+    4,
+    3,
+    8,
+    6,
+    11,
+    5
    ]
   },
   {
@@ -424,22 +424,6 @@
     6,
     4
    ],
-   "emoji": [
-    "🏴‍☠️",
-    "🦜",
-    "⚓",
-    "💰",
-    "🗡️",
-    "🏝️"
-   ],
-   "emoji_seeds": [
-    30,
-    14,
-    12,
-    12,
-    5,
-    5
-   ],
    "number_seeds": [
     5,
     18,
@@ -457,37 +441,53 @@
     8,
     10,
     18,
+    4,
+    3,
     6,
+    5,
+    9,
     5
    ],
    "hack_theme": "The CFO cannot stop thinking about money",
-   "hack_emoji": [
-    "💰",
-    "💵",
-    "🤑",
-    "🏦",
-    "💎",
-    "📈"
+   "hack_words": [
+    "MONEY",
+    "CENTS",
+    "PURSE",
+    "COINS",
+    "BUCKS",
+    "BANKS",
+    "FUNDS",
+    "WAGES",
+    "ASSET",
+    "BONUS",
+    "TAXES",
+    "AUDIT"
    ],
-   "hack_emoji_seeds": [
-    26,
+   "hack_word_seeds": [
     18,
-    12,
-    6,
-    9,
-    8
-   ],
-   "hack_number_seeds": [
-    14,
-    18,
-    8,
+    15,
+    13,
+    11,
     10,
-    4,
+    8,
+    7,
     6,
-    3,
-    18,
     5,
-    4
+    4,
+    3,
+    2
+   ],
+   "hack_symbol_seeds": [
+    30,
+    7,
+    9,
+    6,
+    4,
+    3,
+    8,
+    6,
+    11,
+    5
    ]
   },
   {
@@ -522,22 +522,6 @@
     7,
     11
    ],
-   "emoji": [
-    "🧙",
-    "🪄",
-    "🦉",
-    "🔮",
-    "🐉",
-    "📜"
-   ],
-   "emoji_seeds": [
-    28,
-    22,
-    12,
-    9,
-    11,
-    3
-   ],
    "number_seeds": [
     5,
     18,
@@ -555,37 +539,53 @@
     8,
     10,
     7,
+    4,
+    3,
     12,
+    5,
+    9,
     5
    ],
    "hack_theme": "Marketing lives for sushi",
-   "hack_emoji": [
-    "🍣",
-    "🥢",
-    "🐟",
-    "🍤",
-    "🍙",
-    "🌿"
+   "hack_words": [
+    "SUSHI",
+    "ROLLS",
+    "RAMEN",
+    "PRAWN",
+    "JAPAN",
+    "GREEN",
+    "CHOPS",
+    "BENTO",
+    "TOKYO",
+    "SAUCE",
+    "BROTH",
+    "PLATE"
    ],
-   "hack_emoji_seeds": [
+   "hack_word_seeds": [
+    18,
+    15,
+    13,
+    11,
+    10,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2
+   ],
+   "hack_symbol_seeds": [
     30,
-    14,
+    7,
     9,
     6,
-    5,
-    4
-   ],
-   "hack_number_seeds": [
-    5,
-    18,
-    8,
-    10,
     4,
-    6,
     3,
-    20,
-    5,
-    4
+    8,
+    6,
+    11,
+    5
    ]
   },
   {
@@ -620,22 +620,6 @@
     4,
     3
    ],
-   "emoji": [
-    "⚽",
-    "🥅",
-    "🏆",
-    "👟",
-    "🧤",
-    "📣"
-   ],
-   "emoji_seeds": [
-    36,
-    12,
-    14,
-    6,
-    5,
-    3
-   ],
    "number_seeds": [
     12,
     24,
@@ -653,37 +637,53 @@
     8,
     10,
     7,
+    4,
+    3,
     6,
+    5,
+    9,
     5
    ],
    "hack_theme": "The night guard watches horror films",
-   "hack_emoji": [
-    "👻",
-    "🎃",
-    "💀",
-    "🧟",
-    "🔪",
-    "🦇"
+   "hack_words": [
+    "BLOOD",
+    "GHOST",
+    "WITCH",
+    "DEMON",
+    "SCARE",
+    "HAUNT",
+    "FEARS",
+    "CREEP",
+    "KNIFE",
+    "CRYPT",
+    "NIGHT",
+    "GHOUL"
    ],
-   "hack_emoji_seeds": [
-    24,
-    16,
-    14,
+   "hack_word_seeds": [
+    18,
+    15,
+    13,
+    11,
+    10,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2
+   ],
+   "hack_symbol_seeds": [
+    30,
+    7,
     9,
     6,
-    8
-   ],
-   "hack_number_seeds": [
-    5,
-    18,
-    8,
-    14,
     4,
+    3,
+    8,
     6,
-    16,
-    20,
-    5,
-    4
+    11,
+    5
    ]
   },
   {
@@ -718,22 +718,6 @@
     4,
     5
    ],
-   "emoji": [
-    "🌱",
-    "🍅",
-    "🌻",
-    "🌹",
-    "🐝",
-    "🪴"
-   ],
-   "emoji_seeds": [
-    28,
-    20,
-    12,
-    8,
-    7,
-    6
-   ],
    "number_seeds": [
     5,
     18,
@@ -751,37 +735,53 @@
     8,
     10,
     7,
+    4,
+    3,
     6,
+    5,
+    9,
     5
    ],
    "hack_theme": "The designer adores ice cream",
-   "hack_emoji": [
-    "🍦",
-    "🍨",
-    "🍓",
-    "🍫",
-    "🍒",
-    "🥄"
+   "hack_words": [
+    "CREAM",
+    "SCOOP",
+    "SWEET",
+    "CONES",
+    "MANGO",
+    "LEMON",
+    "FUDGE",
+    "MINTY",
+    "BERRY",
+    "WAFER",
+    "FROST",
+    "SHAKE"
    ],
-   "hack_emoji_seeds": [
-    30,
-    14,
-    9,
+   "hack_word_seeds": [
+    18,
+    15,
+    13,
     11,
+    10,
+    8,
+    7,
     6,
+    5,
+    4,
+    3,
     2
    ],
-   "hack_number_seeds": [
-    5,
-    18,
-    8,
-    16,
-    4,
+   "hack_symbol_seeds": [
+    30,
+    7,
+    9,
     6,
+    4,
     3,
-    20,
-    5,
-    4
+    8,
+    6,
+    11,
+    5
    ]
   },
   {
@@ -816,22 +816,6 @@
     5,
     9
    ],
-   "emoji": [
-    "🎮",
-    "👾",
-    "🕹️",
-    "🏆",
-    "💣",
-    "❤️"
-   ],
-   "emoji_seeds": [
-    34,
-    16,
-    10,
-    10,
-    4,
-    6
-   ],
    "number_seeds": [
     5,
     24,
@@ -849,37 +833,53 @@
     8,
     10,
     7,
+    4,
+    3,
     6,
+    5,
+    9,
     5
    ],
    "hack_theme": "The chef is a taco fanatic",
-   "hack_emoji": [
-    "🌮",
-    "🌶️",
-    "🥑",
-    "🧅",
-    "🍋",
-    "🔥"
+   "hack_words": [
+    "TACOS",
+    "SALSA",
+    "SPICY",
+    "CUMIN",
+    "BEANS",
+    "NACHO",
+    "CHILI",
+    "LIMES",
+    "BLAZE",
+    "MEATS",
+    "SHELL",
+    "MAYAN"
    ],
-   "hack_emoji_seeds": [
-    32,
-    14,
-    12,
-    3,
-    5,
-    9
-   ],
-   "hack_number_seeds": [
-    5,
+   "hack_word_seeds": [
     18,
-    16,
-    14,
-    4,
+    15,
+    13,
+    11,
+    10,
+    8,
+    7,
     6,
-    3,
-    20,
     5,
-    4
+    4,
+    3,
+    2
+   ],
+   "hack_symbol_seeds": [
+    30,
+    7,
+    9,
+    6,
+    4,
+    3,
+    8,
+    6,
+    11,
+    5
    ]
   },
   {
@@ -914,22 +914,6 @@
     8,
     0
    ],
-   "emoji": [
-    "🎸",
-    "🤘",
-    "🥁",
-    "🎤",
-    "🎵",
-    "🔊"
-   ],
-   "emoji_seeds": [
-    34,
-    18,
-    9,
-    12,
-    8,
-    4
-   ],
    "number_seeds": [
     5,
     18,
@@ -947,37 +931,53 @@
     8,
     16,
     7,
+    4,
+    3,
     6,
+    5,
+    9,
     5
    ],
    "hack_theme": "The analyst is a chess addict",
-   "hack_emoji": [
-    "♟️",
-    "👑",
-    "🐴",
-    "🏰",
-    "🧠",
-    "⏱️"
+   "hack_words": [
+    "CHESS",
+    "KINGS",
+    "QUEEN",
+    "ROOKS",
+    "PAWNS",
+    "CHECK",
+    "MATES",
+    "BOARD",
+    "BLACK",
+    "WHITE",
+    "MOVES",
+    "DRAWS"
    ],
-   "hack_emoji_seeds": [
-    22,
-    22,
-    12,
+   "hack_word_seeds": [
+    18,
+    15,
+    13,
+    11,
+    10,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2
+   ],
+   "hack_symbol_seeds": [
+    30,
+    7,
     9,
     6,
-    4
-   ],
-   "hack_number_seeds": [
-    5,
-    14,
-    8,
-    10,
-    10,
-    6,
+    4,
     3,
-    20,
-    12,
-    4
+    8,
+    6,
+    11,
+    5
    ]
   },
   {
@@ -1012,22 +1012,6 @@
     2,
     12
    ],
-   "emoji": [
-    "❄️",
-    "⛄",
-    "🎿",
-    "🧣",
-    "🎄",
-    "☕"
-   ],
-   "emoji_seeds": [
-    30,
-    20,
-    9,
-    6,
-    14,
-    6
-   ],
    "number_seeds": [
     5,
     18,
@@ -1045,37 +1029,53 @@
     8,
     10,
     7,
+    4,
+    3,
     6,
+    5,
+    9,
     5
    ],
    "hack_theme": "The CTO is a robot collector",
-   "hack_emoji": [
-    "🤖",
-    "⚙️",
-    "🔋",
-    "🦾",
-    "💡",
-    "🛠️"
+   "hack_words": [
+    "ROBOT",
+    "DROID",
+    "METAL",
+    "GEARS",
+    "BOLTS",
+    "CHIPS",
+    "WIRES",
+    "LASER",
+    "CYBER",
+    "BEEPS",
+    "SERVO",
+    "MECHA"
    ],
-   "hack_emoji_seeds": [
-    34,
-    14,
-    9,
-    8,
-    6,
-    4
-   ],
-   "hack_number_seeds": [
-    14,
-    24,
-    8,
+   "hack_word_seeds": [
+    18,
+    15,
+    13,
+    11,
     10,
-    4,
+    8,
+    7,
     6,
-    3,
-    20,
     5,
-    4
+    4,
+    3,
+    2
+   ],
+   "hack_symbol_seeds": [
+    30,
+    7,
+    9,
+    6,
+    4,
+    3,
+    8,
+    6,
+    11,
+    5
    ]
   },
   {
@@ -1110,22 +1110,6 @@
     4,
     3
    ],
-   "emoji": [
-    "🧁",
-    "🍞",
-    "🎂",
-    "🥐",
-    "🍪",
-    "🥧"
-   ],
-   "emoji_seeds": [
-    22,
-    14,
-    14,
-    12,
-    16,
-    6
-   ],
    "number_seeds": [
     5,
     18,
@@ -1143,37 +1127,53 @@
     8,
     10,
     7,
+    4,
+    3,
     6,
+    5,
+    9,
     5
    ],
    "hack_theme": "Legal is planning a safari",
-   "hack_emoji": [
-    "🦁",
-    "🐘",
-    "🦒",
-    "🦓",
-    "📷",
-    "🌍"
+   "hack_words": [
+    "LIONS",
+    "ZEBRA",
+    "TIGER",
+    "HIPPO",
+    "RHINO",
+    "KENYA",
+    "JEEPS",
+    "PLAIN",
+    "HERDS",
+    "CAMPS",
+    "HYENA",
+    "TRIPS"
    ],
-   "hack_emoji_seeds": [
-    30,
-    16,
-    12,
+   "hack_word_seeds": [
+    18,
+    15,
+    13,
+    11,
+    10,
     8,
     7,
-    5
-   ],
-   "hack_number_seeds": [
-    5,
-    18,
-    8,
-    10,
-    4,
     6,
-    3,
-    20,
     5,
-    4
+    4,
+    3,
+    2
+   ],
+   "hack_symbol_seeds": [
+    30,
+    7,
+    9,
+    6,
+    4,
+    3,
+    8,
+    6,
+    11,
+    5
    ]
   },
   {
@@ -1208,22 +1208,6 @@
     4,
     2
    ],
-   "emoji": [
-    "🏎️",
-    "🏁",
-    "🚗",
-    "⛽",
-    "🏆",
-    "🔥"
-   ],
-   "emoji_seeds": [
-    32,
-    22,
-    8,
-    5,
-    12,
-    8
-   ],
    "number_seeds": [
     5,
     28,
@@ -1241,37 +1225,53 @@
     8,
     10,
     7,
+    4,
+    3,
     6,
+    5,
+    9,
     5
    ],
    "hack_theme": "The librarian dreams of dragons",
-   "hack_emoji": [
-    "🐉",
-    "🔥",
-    "🏰",
-    "🗡️",
-    "💎",
-    "🥚"
+   "hack_words": [
+    "DRAKE",
+    "FLAME",
+    "BLAZE",
+    "WINGS",
+    "SCALE",
+    "BEAST",
+    "SMAUG",
+    "HOARD",
+    "TOOTH",
+    "CLAWS",
+    "ROARS",
+    "CAVES"
    ],
-   "hack_emoji_seeds": [
-    32,
+   "hack_word_seeds": [
     18,
-    9,
+    15,
+    13,
+    11,
+    10,
+    8,
     7,
     6,
-    5
-   ],
-   "hack_number_seeds": [
     5,
-    18,
-    8,
-    10,
     4,
-    6,
     3,
-    20,
-    5,
-    4
+    2
+   ],
+   "hack_symbol_seeds": [
+    30,
+    7,
+    9,
+    6,
+    4,
+    3,
+    8,
+    6,
+    11,
+    5
    ]
   },
   {
@@ -1306,22 +1306,6 @@
     4,
     2
    ],
-   "emoji": [
-    "🍎",
-    "🍌",
-    "🍓",
-    "🍍",
-    "🍉",
-    "🍑"
-   ],
-   "emoji_seeds": [
-    22,
-    20,
-    14,
-    8,
-    10,
-    5
-   ],
    "number_seeds": [
     5,
     18,
@@ -1339,37 +1323,53 @@
     8,
     10,
     7,
+    4,
+    3,
     6,
+    5,
+    9,
     5
    ],
    "hack_theme": "The security team loves locks",
-   "hack_emoji": [
-    "🔒",
-    "🔑",
-    "🛡️",
-    "🚨",
-    "👮",
-    "🕵️"
+   "hack_words": [
+    "LOCKS",
+    "VAULT",
+    "BOLTS",
+    "LATCH",
+    "PICKS",
+    "SAFES",
+    "CHAIN",
+    "METAL",
+    "GUARD",
+    "DOORS",
+    "KEYED",
+    "BRASS"
    ],
-   "hack_emoji_seeds": [
-    28,
-    22,
-    12,
-    6,
-    3,
-    8
-   ],
-   "hack_number_seeds": [
-    12,
+   "hack_word_seeds": [
     18,
-    8,
+    15,
+    13,
+    11,
     10,
-    4,
+    8,
+    7,
     6,
-    3,
-    22,
     5,
-    4
+    4,
+    3,
+    2
+   ],
+   "hack_symbol_seeds": [
+    30,
+    7,
+    9,
+    6,
+    4,
+    3,
+    8,
+    6,
+    11,
+    5
    ]
   }
  ]
