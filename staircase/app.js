@@ -7,15 +7,19 @@
   var SCORES_KEY = 'staircase_scores';
   var FILLS_KEY = 'staircase_fills';
   var DURATION_MS = 60000;
-  // Staging testing: allow unlimited replays of the same day.
-  var ALLOW_REPLAY = true;
+  var DEADLINE_KEY = 'staircase_deadline';
+  // One round a day. The staging build switches this on for testing.
+  var ALLOW_REPLAY = false;
 
   var $ = function (id) { return document.getElementById(id); };
   var state = {
     daily: null,
     fills: {}, // length -> word
     finished: false,
+    waiting: false, // on the start screen
   };
+  var common = null; // word -> rank, most common first
+  var rejectTimer = null;
   var deadline = 0;
   var timerIv = null;
   var endedByTimer = false;
@@ -84,9 +88,25 @@
     try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* private mode */ }
   }
 
-  // Each filled rung scores 10 + word length (same live and at finish).
+  // Uncommon words are gold. Without the word list nothing is.
+  function isRare(word) {
+    return !!common && !common.has(word);
+  }
+
+  function loadCommon() {
+    return fetch('common.txt')
+      .then(function (r) { return r.ok ? r.text() : Promise.reject(new Error('common ' + r.status)); })
+      .then(function (text) {
+        var map = new Map();
+        text.split('\n').forEach(function (w, i) { if (w) map.set(w, i); });
+        common = map;
+      })
+      .catch(function () { common = null; });
+  }
+
+  // Each filled rung scores 10 + word length, plus a bonus for an uncommon word.
   function scoreNow() {
-    return root.StaircaseScoring.scoreForFills(state.fills);
+    return root.StaircaseScoring.scoreForFills(state.fills, isRare);
   }
 
   function updateScore() {
@@ -188,18 +208,21 @@
     state.daily.lengths.forEach(function (n) { if (n > maxLen) maxLen = n; });
     var host = $('stairs');
     var avail = host && host.clientWidth ? host.clientWidth : (document.getElementById('app').clientWidth - 32);
-    var gap = 6;
-    var tile = Math.floor((avail - gap * Math.max(0, maxLen - 1)) / maxLen);
-    tile = Math.max(16, Math.min(42, tile));
-    // Every step has to be visible at once, so rows also shrink to fit the height.
     var rows = state.daily.lengths.length;
+    // Long ladders get tighter gaps and smaller tiles so every step stays on screen.
+    var gap = maxLen > 20 ? 2 : maxLen > 14 ? 3 : 6;
+    var tile = Math.floor((avail - gap * Math.max(0, maxLen - 1)) / maxLen);
+    tile = Math.max(8, Math.min(42, tile));
     var tileH = tile;
+    if (host) host.style.rowGap = rows > 22 ? '1px' : rows > 14 ? '2px' : '';
     if (host && host.clientHeight) {
       tileH = Math.floor((host.clientHeight - 4 - (parseFloat(getComputedStyle(host).rowGap) || 4) * (rows - 1)) / rows);
-      tileH = Math.max(12, Math.min(tile, tileH));
+      tileH = Math.max(5, Math.min(Math.max(tile, 20), tileH));
     }
+    if (host) host.classList.toggle('tiny', tile < 16 || tileH < 14);
     document.documentElement.style.setProperty('--tile', tile + 'px');
     document.documentElement.style.setProperty('--tile-h', tileH + 'px');
+    document.documentElement.style.setProperty('--tile-font', Math.floor(Math.min(tileH * 0.62, tile * 0.8)) + 'px');
     document.documentElement.style.setProperty('--slot-gap', gap + 'px');
   }
 
@@ -237,7 +260,8 @@
     if (!rung) return;
     var tag = document.createElement('span');
     tag.className = 'plus';
-    tag.textContent = '+' + (10 + len);
+    tag.textContent = '+' + root.StaircaseScoring.pointsForWord(state.fills[len], isRare(state.fills[len]));
+    if (rung.offsetWidth + 50 > rung.parentNode.clientWidth) tag.classList.add('over');
     rung.appendChild(tag);
   }
 
@@ -272,6 +296,7 @@
       rung.dataset.len = String(len);
       var word = state.fills[len] || '';
       var flipping = animate && len === flipLen && !!word;
+      if (word && isRare(word)) rung.classList.add('gold');
       rung.dataset.filled = word && !flipping ? '1' : '0';
       var slots = document.createElement('div');
       slots.className = 'slots';
@@ -300,6 +325,7 @@
   }
 
   function persistFills() {
+    if (roomCode) return;
     var all = getJson(FILLS_KEY, {});
     all[state.daily.date] = state.fills;
     setJson(FILLS_KEY, all);
@@ -315,6 +341,60 @@
     var prev = scores[state.daily.date];
     if (typeof prev !== 'number' || score > prev) scores[state.daily.date] = score;
     setJson(SCORES_KEY, scores);
+  }
+
+  // The round's end time is saved, so reloading can't buy more time.
+  function savedDeadline(date) {
+    return Number(getJson(DEADLINE_KEY, {})[date]) || 0;
+  }
+
+  function saveDeadline(date, when) {
+    var all = {};
+    if (when) all[date] = when;
+    setJson(DEADLINE_KEY, all);
+  }
+
+  function beginDaily() {
+    var when = Date.now() + DURATION_MS;
+    saveDeadline(state.daily.date, when);
+    startTimer(when);
+  }
+
+  function showStart(on) {
+    state.waiting = on;
+    $('startScreen').hidden = !on;
+    $('game').hidden = on;
+    document.body.classList.toggle('pre-start', on);
+  }
+
+  function startNow() {
+    if (!state.waiting) return;
+    showStart(false);
+    setLive(true);
+    beginDaily();
+    syncViewport();
+    $('input').focus();
+  }
+
+  // After the round, each empty step shows one everyday answer in grey.
+  function showExamples() {
+    if (!state.finished || !state.daily || (roomCode && !endedByTimer)) return;
+    var daily = state.daily;
+    var popular = root.staircasePopularity ? root.staircasePopularity(daily.date, daily.category) : null;
+    var patience = new Promise(function (done) { setTimeout(function () { done(null); }, 1500); });
+    Promise.race([Promise.resolve(popular), patience]).catch(function () { return null; }).then(function (counts) {
+      if (!state.finished || state.daily !== daily) return;
+      var words = Array.from(daily.words);
+      daily.lengths.forEach(function (len) {
+        if (state.fills[len]) return;
+        var word = root.StaircaseScoring.exampleWord(words, len, common, counts);
+        var rung = document.querySelector('#stairs .rung[data-len="' + len + '"]');
+        if (!word || !rung) return;
+        rung.classList.add('example');
+        var slots = rung.querySelectorAll('.slot');
+        for (var i = 0; i < slots.length; i++) slots[i].textContent = word.charAt(i);
+      });
+    });
   }
 
   function markFinished() {
@@ -338,32 +418,44 @@
     var done = getJson(FINISHED_KEY, {});
     delete done[date];
     setJson(FINISHED_KEY, done);
+    saveDeadline(date, 0);
+  }
+
+  // Shake, then empty the box. Anything typed since is kept.
+  function reject(message, word) {
+    say(message);
+    shake();
+    clearTimeout(rejectTimer);
+    rejectTimer = setTimeout(function () {
+      var now = String($('input').value || '').trim();
+      if (now.toLowerCase().indexOf(word) !== 0) return;
+      $('input').value = now.slice(word.length);
+      updateLenCounter();
+      preview();
+    }, 400);
   }
 
   function tryWord(raw) {
-    if (state.finished || !state.daily) return;
+    if (state.finished || state.waiting || !state.daily) return;
     var word = String(raw || '').trim().toLowerCase();
     if (!word) return;
     var len = word.length;
     if (state.daily.lengths.indexOf(len) < 0) {
-      say('No ' + len + '-letter rung today.');
-      shake();
+      reject('No ' + len + '-letter rung today.', word);
       return;
     }
     if (state.fills[len]) {
-      say('That rung is already filled.');
-      shake();
+      reject('That rung is already filled.', word);
       return;
     }
     if (!root.StaircaseScoring.isValidWord(word, state.daily.words, len)) {
-      say('Not in this category.');
-      shake();
+      reject('Not in this category.', word);
       if (root.ReviewQueue) root.ReviewQueue.add(word, state.daily.category, 'staircase');
       return;
     }
     state.fills[len] = word;
     persistFills();
-    say('');
+    say(isRare(word) ? 'Uncommon word! +' + root.StaircaseScoring.RARE_BONUS + ' bonus' : '');
     updateScore();
     renderStairs({ flipLen: len });
     $('input').value = '';
@@ -386,8 +478,11 @@
       return;
     }
     markPlayed(total);
-    $('saveNote').textContent = root.postScore ? 'Score saved.' : 'Score kept on this device.';
-    root.ScoreCurve.show({ game: 'staircase', date: state.daily.date, a: state.daily.category, b: state.daily.scoreB, score: total });
+    $('saveNote').textContent = 'Saving score…';
+    root.ScoreCurve.show({
+      game: 'staircase', date: state.daily.date, a: state.daily.category, b: state.daily.scoreB, score: total,
+      onSaved: function (ok) { $('saveNote').textContent = ok ? 'Score saved.' : 'Couldn’t save score.'; },
+    });
   }
 
   function lockPlay() {
@@ -428,6 +523,7 @@
     $('saveNote').textContent = '';
     $('end').hidden = false;
     showCurve(total);
+    showExamples();
   }
 
   function reopenResults() {
@@ -452,7 +548,7 @@
     renderStairs();
     say('');
     updateLenCounter();
-    startTimer();
+    beginDaily();
     syncViewport();
     $('input').focus();
   }
@@ -461,16 +557,15 @@
     var total = scoreNow();
     var saved = getJson(SCORES_KEY, {});
     if (typeof saved[state.daily.date] === 'number') total = saved[state.daily.date];
-    // Squares only: sharing the words would give the answers away.
+    // Squares only: sharing the words would give the answers away. Ten to a line.
+    var squares = state.daily.lengths.map(function (len) {
+      var w = state.fills[len];
+      return !w ? '⬜' : isRare(w) ? '🟨' : '🟩';
+    });
     var filled = state.daily.lengths.filter(function (len) { return !!state.fills[len]; });
-    var count = state.daily.lengths.length;
-    var lines = [
-      'Staircase · ' + new Date(state.daily.date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) + ' · ' + root.StaircaseDaily.label(state.daily.category),
-      state.daily.lengths.map(function (len) { return state.fills[len] ? '🟩' : '⬜'; }).join('') + ' ' + filled.length + '/' + count + (filled.length === count ? ' ✅' : ''),
-      'Longest: ' + (filled.length ? Math.max.apply(null, filled) + ' letters' : '—'),
-      'Final score: ' + total,
-      root.location.origin + '/staircase/',
-    ];
+    var lines = ['Staircase · ' + new Date(state.daily.date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })];
+    for (var k = 0; k < squares.length; k += 10) lines.push(squares.slice(k, k + 10).join(''));
+    lines.push(total + ' pts · ' + filled.length + '/' + squares.length + ' steps', root.location.origin + '/staircase/');
     var text = lines.join('\n');
     if (root.navigator && navigator.share) {
       navigator.share({ text: text }).catch(function () {});
@@ -521,23 +616,34 @@
       });
     }
     $('loading').hidden = true;
-    $('game').hidden = false;
+    showStart(false);
     $('category').textContent = root.StaircaseDaily.label(daily.category) + ':';
     updateScore();
     renderStairs();
     unlockPlay();
-    if (!roomCode && Object.keys(state.fills).length) {
-      say('Resumed fills from this device. Finish or Play again.');
-      $('again').hidden = false;
-    } else {
-      say(roomCode ? 'Private room — same category for everyone.' : '');
-    }
-    if (!roomCode && isFinishedToday(daily.date)) {
+    say(roomCode ? 'Private room — same category for everyone.' : '');
+    var deadlineSaved = roomCode ? 0 : savedDeadline(daily.date);
+    if (roomCode) {
+      startTimer(opts.deadline || null);
+    } else if (isFinishedToday(daily.date)) {
+      stopTimer();
       state.finished = true;
       lockPlay();
+      $('timer').textContent = '0:00';
       say('Today’s round is finished. Tap Results to see your score.');
+      showExamples();
+    } else if (deadlineSaved > Date.now()) {
+      say('Your round is still running.');
+      startTimer(deadlineSaved);
+    } else if (deadlineSaved) {
+      // Time ran out while the page was closed.
+      endedByTimer = true;
+      finish();
     } else {
-      startTimer(opts.deadline || null);
+      stopTimer();
+      setLive(false);
+      showStart(true);
+      return true;
     }
     syncViewport();
     updateLenCounter();
@@ -598,7 +704,10 @@
 
   bindViewport();
 
-  var ready = root.EntendreReady || Promise.resolve();
+  $('startBtn').onclick = startNow;
+  $('nextGame').onclick = function () { root.location.href = '../word-chain/'; };
+
+  var ready = Promise.all([root.EntendreReady || Promise.resolve(), loadCommon()]);
   ready.then(function () {
     return loadSchedule().then(start);
   }, function () {

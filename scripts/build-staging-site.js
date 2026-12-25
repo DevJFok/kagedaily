@@ -77,6 +77,10 @@ copyDir(path.join(ROOT, 'madehere'), path.join(OUT, 'madehere'));
 // OrderUp is staging only: the production build does not copy it.
 copyDir(path.join(ROOT, 'orderup'), path.join(OUT, 'orderup'));
 copyDir(path.join(ROOT, 'stock'), path.join(OUT, 'stock'));
+// Testing only: staging lets a day be replayed. The live build keeps one round a day.
+for (const f of ['staircase/app.js', 'word-chain/app.js']) {
+  edit(f, (s) => mustReplace(s, 'var ALLOW_REPLAY = false;', 'var ALLOW_REPLAY = true;', 'replay on for staging in ' + f));
+}
 // Staging-only review page for admins. It is not part of production and is marked noindex in its own source.
 fs.mkdirSync(path.join(OUT, 'admin'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'staging-admin', 'index.html'), path.join(OUT, 'admin', 'index.html'));

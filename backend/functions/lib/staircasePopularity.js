@@ -25,7 +25,7 @@ function validateIncrement({ date, category, word, deviceKey }) {
   const key = String(deviceKey || '').slice(0, 64);
   if (!DATE_RE.test(d)) return { ok: false, error: 'bad date' };
   if (!CAT_RE.test(cat)) return { ok: false, error: 'bad category' };
-  if (!WORD_RE.test(w) || w.length < 3 || w.length > 12) return { ok: false, error: 'bad word' };
+  if (!WORD_RE.test(w) || w.length < 3 || w.length > 30) return { ok: false, error: 'bad word' };
   if (!key) return { ok: false, error: 'missing device' };
   return { ok: true, value: { date: d, category: cat, word: w, deviceKey: key } };
 }

@@ -148,3 +148,10 @@ test('resolveDaily prefers admin schedule over the hash pick', () => {
   assert.equal(bad.missing, true);
   assert.equal(bad.scheduled, 'missing-cat');
 });
+
+test('steps above 12 carry on while each length has a word, then stop', () => {
+  const full = [];
+  for (let n = 3; n <= 14; n++) full.push('a'.repeat(n));
+  assert.deepEqual(daily.lengthsFor(full.concat('a'.repeat(16))), [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
+  assert.deepEqual(daily.lengthsFor(['cat', 'wolf', 'a'.repeat(13)]), [3, 4]);
+});

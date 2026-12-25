@@ -15,7 +15,7 @@
       if (input.disabled) return;
       if (key === 'enter') { if (onEnter) onEnter(); return; }
       if (key === 'back') input.value = input.value.slice(0, -1);
-      else if (input.value.length < 24) input.value += key;
+      else if (input.value.length < 30) input.value += key;
       changed();
     }
     function row() {
