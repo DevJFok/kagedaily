@@ -100,6 +100,37 @@ def record(title, ii):
     }
 
 
+def gallery_records(media):
+    """Licence records for the Gallery pictures, which already are our own copies. Nothing is downloaded."""
+    catalog = json.load(open(os.path.join(ROOT, 'seed/gallery-image-catalog.json')))
+    wanted = {}
+    for item in catalog:
+        path, title = item.get('localPath'), title_of(item.get('sourceUrl', ''))
+        if path and title and (media.get(path) or {}).get('for') != item['sourceUrl']:
+            wanted[path] = (title, item['sourceUrl'])
+    titles = sorted({title for title, _ in wanted.values()})
+    found = {}
+    for i in range(0, len(titles), 25):
+        answer = api(titles='|'.join(titles[i:i + 25]), prop='imageinfo', iiprop='url|extmetadata|mime', redirects='1')
+        query = answer.get('query', {})
+        back = {x['to']: x['from'] for x in query.get('normalized', []) + query.get('redirects', [])}
+        for page in query.get('pages', []):
+            if not page.get('imageinfo'):
+                continue
+            name = page['title']
+            while True:
+                found[name] = record(page['title'], page['imageinfo'][0])
+                if name not in back:
+                    break
+                name = back.pop(name)
+        time.sleep(1.5)
+    for path, (title, url) in wanted.items():
+        if title in found:
+            media[path] = dict(found[title], **{'for': url, 'path': '/' + path, 'game': 'gallery'})
+        else:
+            print('gallery: no Commons record for', path, title)
+
+
 def main():
     os.makedirs(PHOTOS, exist_ok=True)
     products = json.load(open(PRODUCTS))['products']
@@ -147,6 +178,7 @@ def main():
         except Exception as err:
             problems[pid] = str(err)
         time.sleep(1.5)
+    gallery_records(media)
     listing = {}
     for pid, query in requests.get('review', {}).items():
         os.makedirs(REVIEW, exist_ok=True)
