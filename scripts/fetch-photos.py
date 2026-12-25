@@ -110,6 +110,13 @@ def main():
         pid, url = p['id'], p.get('image')
         wanted = requests.get('replace', {}).get(pid)
         title = wanted or (url and title_of(url))
+        removed = requests.get('remove', {}).get(pid)
+        if removed:
+            media[pid] = {'for': url or '', 'path': '', 'removed': removed, 'date_checked': datetime.date.today().isoformat()}
+            copy = os.path.join(PHOTOS, pid + '.webp')
+            if os.path.exists(copy):
+                os.remove(copy)
+            continue
         if not title:
             continue
         old = media.get(pid)
@@ -133,7 +140,8 @@ def main():
                 continue
             size, size_bytes = save(get(ii.get('thumburl') or ii['url']), os.path.join(PHOTOS, pid + '.webp'))
             entry.update({'for': url or '', 'requested': title, 'path': '/madehere/photos/%s.webp' % pid,
-                          'width': size[0], 'height': size[1], 'bytes': size_bytes, 'modified': 'resized'})
+                          'width': size[0], 'height': size[1], 'bytes': size_bytes, 'modified': 'resized',
+                          'replaces': bool(wanted)})
             media[pid] = entry
             print(pid, size, size_bytes, entry['licence'], entry['author'])
         except Exception as err:
