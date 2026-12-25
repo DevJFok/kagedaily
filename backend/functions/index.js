@@ -12,11 +12,13 @@ const {
   BOARD_GAMES, formatBoard, normalizeLimit, normalizeView, publicHandle,
 } = require('./lib/leaderboardService');
 const {
-  seedProducts, validateProduct, dailyIds, liveProducts,
+  seedProducts, publicProduct, validateProduct, dailyIds, liveProducts,
 } = require('./lib/madeHereCatalog');
 const { orderUpEnabled, view, dayOver, totalScore, readyTopics, checkTopic, PER_DAY } = require('./lib/orderupService');
 const { createOrderUpStore } = require('./lib/orderupStore');
 const photos = require('./lib/madeHerePhotos');
+const media = require('./lib/media');
+const items = require('./lib/items');
 const { createMadeHereStore } = require('./lib/madeHereDays');
 const stock = require('./lib/stockService');
 const { createStockStore } = require('./lib/stockStore');
@@ -291,10 +293,20 @@ let madeHere = null;
 function madeHereStore() {
   if (!madeHere) {
     const db = admin.firestore();
-    const seedKey = require('crypto').createHash('sha1').update(JSON.stringify(seedProducts())).digest('hex');
+    const seedKey = require('crypto').createHash('sha1').update(JSON.stringify([seedProducts(), media.records])).digest('hex');
     madeHere = createMadeHereStore(db, {
       seedKey,
-      build: async () => photos.applyPhotos(await loadMadeHereCatalog(), await photos.readIndex(db)),
+      build: async () => {
+        const [catalog, own] = await Promise.all([loadMadeHereCatalog(), photos.readIndex(db)]);
+        // Keep the shared-format copy in step. A failure here must not stop the game.
+        try {
+          await items.syncItems(db, 'madehere', catalog.map((p) => items.productItem(p)), { full: true });
+          await items.syncMedia(db);
+        } catch (err) {
+          console.error('madehere item sync failed', err && err.message);
+        }
+        return photos.applyPhotos(media.applyMedia(catalog, own), own);
+      },
     });
   }
   return madeHere;
@@ -322,7 +334,7 @@ exports.madeHereProducts = onRequest({ region: 'us-central1', cors: false, maxIn
       /^\d{4}-\d{2}-\d{2}$/.test(date) && date <= today ? store.day(date, today) : null,
     ]);
     res.set('Cache-Control', 'public, max-age=60, s-maxage=60');
-    return res.json({ ok: true, products, day: day ? { date: day.date, products: day.products } : null });
+    return res.json({ ok: true, products, day: day ? { date: day.date, products: media.withCurrentPhotos(day.products, products) } : null });
   } catch (err) {
     console.error('madehere catalog read failed', err && err.message);
     return res.status(500).json({ ok: false, error: 'server error' });
@@ -949,6 +961,8 @@ exports.adminMadeHereProducts = onRequest({ ...ADMIN_WORD_SCAN, maxInstances: ma
       updated_by: uid,
       updated_at: new Date(),
     });
+    await items.syncItems(admin.firestore(), 'madehere', [items.productItem(publicProduct(product))], { by: uid })
+      .catch((err) => console.error('madehere item sync failed', err && err.message));
     await madeHereStore().rebuild();
     return res.json({ ok: true, product, created: create });
   } catch (err) {
@@ -1146,6 +1160,7 @@ if (orderUpEnabled(process.env)) {
     if (!uid) return res.status(401).json({ ok: false, error: 'sign-in token required' });
     try {
       const store = createOrderUpStore(admin.firestore());
+      await store.copyOnce();
       const today = gameDate(new Date());
       const day = await store.day(today);
       if (!day) return res.status(503).json({ ok: false, error: 'no puzzle today' });

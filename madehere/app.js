@@ -199,6 +199,9 @@
     credit.textContent = 'Photo: ' + product.image_credit;
     if (product.image_page) credit.href = product.image_page;
     else credit.removeAttribute('href');
+    var licence = $('revealLicence');
+    licence.hidden = !product.image_licence_url;
+    if (product.image_licence_url) licence.href = product.image_licence_url;
   }
 
   // Closing the card shows the map with the answer pins and the Next button.

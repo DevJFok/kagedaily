@@ -5,11 +5,14 @@
 //   kagedaily_orderup_runs/{date_uid}   how far one player got (one run per player per day)
 // Finished scores are saved like every other game, under scores/orderup/{uid}/{date}.
 const { topicsForDate, buildDay, freshRun, judge } = require('./orderupService');
+const items = require('./items');
 
 const TOPICS = 'kagedaily_orderup_topics';
 const SCHEDULE = 'kagedaily_orderup_schedule';
 const RUNS = 'kagedaily_orderup_runs';
 const PICKS = 'kagedaily_orderup_picks';
+const SYNCED = 'kagedaily_items_sync/orderup';
+let checked = false; // once per running instance
 
 // Days and runs saved by the old one-topic version are treated as not there.
 const runOf = (snap, count) => (snap.exists && Array.isArray(snap.data().rounds) && snap.data().rounds.length === count
@@ -73,7 +76,32 @@ function createOrderUpStore(db) {
     const old = all.find((t) => t.id === topic.id);
     const seq = old ? old.seq : all.reduce((max, t) => Math.max(max, t.seq || 0), 0) + 1;
     await db.doc(`${TOPICS}/${topic.id}`).set({ ...topic, seq, updated_at: new Date() });
+    await copy([{ ...topic, seq }], {});
     return { ...topic, seq };
+  }
+
+  // The shared-format copy. A failure here must not stop the game.
+  async function copy(list, options) {
+    try {
+      await items.syncItems(db, 'orderup', list.map(items.topicItem), options);
+    } catch (err) {
+      console.error('orderup item sync failed', err && err.message);
+    }
+  }
+
+  // First copy of the topics that existed before the shared format, redone when the seed file changes.
+  async function copyOnce() {
+    if (checked) return;
+    checked = true;
+    try {
+      const key = require('crypto').createHash('sha1').update(JSON.stringify(require('../data/orderup-topics.json').topics)).digest('hex');
+      const done = await db.doc(SYNCED).get();
+      if (done.exists && done.data().seed === key) return;
+      await copy((await topics()).map(({ updated_at, ...t }) => t), { full: true });
+      await db.doc(SYNCED).set({ seed: key, at: new Date() });
+    } catch (err) {
+      console.error('orderup first copy failed', err && err.message);
+    }
   }
 
   // What the admin page shows for each date: the picks, and whether the day is already fixed.
@@ -97,7 +125,7 @@ function createOrderUpStore(db) {
     return true;
   }
 
-  return { topics, day, run, place, markRecorded, saveTopic, schedule, setDay };
+  return { copyOnce, topics, day, run, place, markRecorded, saveTopic, schedule, setDay };
 }
 
 module.exports = { createOrderUpStore };
