@@ -23,3 +23,15 @@ test('an edited stored record is left alone', () => {
   assert.strictEqual(p.fact, edited.fact);
   assert.deepStrictEqual(p.locations, edited.locations);
 });
+
+test('the saved catalog copy is rebuilt when only the corrections change', () => {
+  const { catalogSeedKey } = require('../lib/madeHereCatalog');
+  const before = catalogSeedKey([]);
+  const city = old.cities[0];
+  old.cities[0] = 'Somewhere else';
+  try {
+    assert.notStrictEqual(catalogSeedKey([]), before);
+  } finally {
+    old.cities[0] = city;
+  }
+});
