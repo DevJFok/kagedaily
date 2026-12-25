@@ -151,6 +151,10 @@
   .site-auth-status { display: none; }
 }
 
+@media (max-width: 400px) {
+  .site-auth-btn .sc-long { display: none; }
+}
+
 /* Homepage B / arcade chrome. Which First and admin keep the default bar above. */
 body.ui-arcade .site-chrome {
   --sc-fg: #f4efe6;

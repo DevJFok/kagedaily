@@ -9,6 +9,7 @@
   var busy = false;
   var loadRun = 0;
   var resultTimer = 0;   // the result popup waits so the player can see the last block
+  var firstVisit = !read('orderup_seen', 0) && !read('orderup_played', []).length;
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -129,14 +130,50 @@
     play($('fire'), [{ transform: 'scale(1)' }, { transform: 'scale(1.18) rotate(-4deg)' }, { transform: 'scale(1)' }], { duration: 420 });
   }
 
+  var behavior = motion ? 'smooth' : 'auto';
+
+  // Scrolls so the block sits near the middle of the screen.
+  function centre(node) {
+    if (!node) return;
+    var box = node.getBoundingClientRect();
+    root.scrollBy({ top: box.top + box.height / 2 - root.innerHeight / 2, behavior: behavior });
+  }
+
+  // The part of the screen a block can be seen in: below the sticky bar, above the bottom button.
+  function visibleBand() {
+    var bar = $('topicbar').getBoundingClientRect();
+    var button = ($('placeBtn').hidden ? $('resultsBtn') : $('placeBtn')).getBoundingClientRect();
+    return { top: Math.max(0, bar.bottom) + 4, bottom: (button.height ? button.top : root.innerHeight) - 8 };
+  }
+
+  // Source name and data date, shown once a topic has ended.
+  function sourceInto(host, lead, url, asOf) {
+    host.appendChild(document.createTextNode(lead));
+    if (/^https?:\/\//.test(url || '')) {
+      var link = el('a', '', /wikipedia\.org/.test(url) ? 'Wikipedia' : url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]);
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      host.appendChild(link);
+    }
+    host.appendChild(document.createTextNode(' · data: ' + asOf));
+  }
+
+  // The first live game this browser has not finished today.
+  function nextGame(date) {
+    return (root.KD_GAMES || []).filter(function (g) {
+      return g.status === 'live' && g.id !== 'orderup' && read(g.played_key, []).indexOf(date) < 0;
+    })[0];
+  }
+
   // Runs a change to the stack, then slides every block that moved from its old spot to its new one.
-  function slide(change) {
+  function slide(change, ms) {
     var nodes = [].slice.call($('stack').children);
     var before = nodes.map(function (n) { return n.offsetTop; });
     change();
     nodes.forEach(function (n, i) {
       var d = before[i] - n.offsetTop;
-      if (d && n.id !== 'active') play(n, [{ transform: 'translateY(' + d + 'px)' }, { transform: 'none' }], { duration: 190, easing: 'cubic-bezier(.3,1.5,.6,1)' });
+      if (d && n.id !== 'active') play(n, [{ transform: 'translateY(' + d + 'px)' }, { transform: 'none' }], { duration: ms || 190, easing: 'cubic-bezier(.3,1.5,.6,1)' });
     });
   }
 
@@ -181,7 +218,7 @@
     return li;
   }
 
-  function render(missedAt) {
+  function render() {
     $('title').textContent = state.title;
     $('kicker').textContent = 'OrderUp · topic ' + (state.round + 1) + ' of ' + state.topics + ' · highest to lowest';
     $('stats').hidden = false;
@@ -189,23 +226,32 @@
     $('points').textContent = state.day_score;
     $('combo').textContent = '🔥 ' + state.placed;
     $('nextWorth').textContent = state.over ? 'combo' : 'next +' + (state.placed + 1);
-    $('meta').textContent = 'data: ' + state.as_of;
+    $('meta').textContent = '';
+    if (state.over) sourceInto($('meta'), 'Source: ', state.source_url, state.as_of);
+    else $('meta').textContent = 'data: ' + state.as_of;
+    $('barTitle').textContent = state.title;
+    $('barCount').textContent = state.placed + '/' + state.total;
     var label = String(state.value_label || 'value').toLowerCase();
     $('topLabel').textContent = '▲ Highest ' + label;
     $('bottomLabel').textContent = '▼ Lowest ' + label;
     var list = $('stack');
     list.innerHTML = '';
+    // Blocks get smaller as the stack grows. This only changes between turns.
+    list.className = 'stack' + (state.placed >= 15 ? ' size-small' : state.placed >= 8 ? ' size-mid' : '');
     state.stack.forEach(function (b) {
       // The free starting block stays beige: the player did not place it.
       list.appendChild(blockNode(b, b.given ? 'given' : 'placed'));
     });
     if (state.missed) {
       var wrong = blockNode(state.missed, 'wrong');
-      list.insertBefore(wrong, list.children[missedAt == null ? list.children.length : missedAt] || null);
+      var at = state.missed.correct_index;
+      list.insertBefore(wrong, list.children[at == null ? list.children.length : at] || null);
     }
     if (state.next) list.appendChild(activeNode(state.next.name));
     $('board').hidden = false;
     $('dock').hidden = false;
+    $('hint').hidden = !(firstVisit && state.next);
+    if (!$('hint').hidden) write('orderup_seen', 1);
     $('placeBtn').hidden = state.over;
     $('placeBtn').disabled = false;
     $('resultsBtn').hidden = !state.over;
@@ -233,7 +279,7 @@
       if (dir > 0 && a.nextElementSibling) list.insertBefore(a.nextElementSibling, a);
     });
     arrowState();
-    a.scrollIntoView({ block: 'nearest' });
+    centre(a);
   }
 
   function startDrag(e) {
@@ -242,12 +288,16 @@
     e.preventDefault();
     if (a.getAnimations) a.getAnimations().forEach(function (x) { x.cancel(); });
     var grab = e.clientY - a.getBoundingClientRect().top;
-    var y = e.clientY, frame = 0;
+    var startY = e.clientY, y = e.clientY, frame = 0;
+    var armed = { up: false, down: false };
+    var zone = 90;
     a.classList.add('dragging');
 
     function place() {
-      // Where the block's top should be, measured inside the list.
-      var want = y - grab - list.getBoundingClientRect().top;
+      // Where the block's top should be: under the finger, but never behind the bar or the button.
+      var band = visibleBand();
+      var top = Math.max(band.top, Math.min(band.bottom - a.offsetHeight, y - grab));
+      var want = top - list.getBoundingClientRect().top;
       var mid = want + a.offsetHeight / 2;
       var p, n;
       while ((p = a.previousElementSibling) && mid < p.offsetTop + p.offsetHeight / 2) slide(function () { list.insertBefore(p, a.nextElementSibling); });
@@ -255,10 +305,15 @@
       var max = list.offsetHeight - a.offsetHeight;
       a.style.transform = 'translateY(' + (Math.max(0, Math.min(max, want)) - a.offsetTop) + 'px)' + (motion ? ' rotate(2.5deg) scale(1.03)' : '');
     }
-    // Scroll the page when the finger is near the top or bottom edge, so tall stacks can be reached.
+    // Scroll near the top and bottom edges, faster the closer the finger is. An edge only counts once the
+    // finger has been away from it or has moved toward it, so picking the block up does not scroll.
+    function speed(depth) { return Math.ceil(Math.pow(Math.min(1, depth / zone), 1.6) * 22); }
     function tick() {
-      var edge = 110, h = root.innerHeight;
-      var dy = y < edge ? -Math.ceil((edge - y) / 8) : y > h - edge ? Math.ceil((y - (h - edge)) / 8) : 0;
+      var band = visibleBand();
+      var nearTop = band.top + zone - y, nearBottom = y - (band.bottom - zone);
+      if (nearTop <= 0 || y < startY - 12) armed.up = true;
+      if (nearBottom <= 0 || y > startY + 12) armed.down = true;
+      var dy = nearTop > 0 && armed.up ? -speed(nearTop) : nearBottom > 0 && armed.down ? speed(nearBottom) : 0;
       if (dy) { root.scrollBy(0, dy); place(); }
       frame = root.requestAnimationFrame(tick);
     }
@@ -272,6 +327,8 @@
       a.classList.remove('dragging');
       var from = a.style.transform;
       a.style.transform = '';
+      var band = visibleBand(), box = a.getBoundingClientRect();
+      if (box.top < band.top || box.bottom > band.bottom) centre(a);
       play(a, [{ transform: from }, { transform: 'none' }], { duration: 180, easing: 'cubic-bezier(.3,1.5,.6,1)' });
       arrowState();
     }
@@ -279,6 +336,44 @@
     root.addEventListener('pointerup', end);
     root.addEventListener('pointercancel', end);
     frame = root.requestAnimationFrame(tick);
+  }
+
+  // A wrong block turns red where the player put it, waits, then moves to where it belongs.
+  function showMiss(data, block, index) {
+    var list = $('stack');
+    var old = $('active');
+    if (old) old.remove();
+    var before = data.stack.filter(function (b) { return b.name !== block.name; });
+    var have = [].map.call(list.children, function (n) { return n.getAttribute('data-name'); });
+    // Show the values for blocks that had none before the first placement.
+    before.forEach(function (b) {
+      var at = have.indexOf(b.name);
+      if (at >= 0 && b.display) list.replaceChild(blockNode(b, b.given ? 'given' : 'placed'), list.children[at]);
+    });
+    var wrong = blockNode(block, 'wrong');
+    list.insertBefore(wrong, list.children[index] || null);
+    setBars();
+    $('hint').hidden = true;
+    message('Not quite. ' + block.name + ': ' + block.display);
+    centre(wrong);
+    play(wrong, [0, -14, 12, -10, 8, -5, 0].map(function (x) { return { transform: 'translateX(' + x + 'px)' }; }), { duration: 550 });
+    return wait(PAUSE_MS).then(function () {
+      var to = block.correct_index;
+      if (to == null || !wrong.isConnected) return wait(0);
+      slide(function () {
+        list.removeChild(wrong);
+        list.insertBefore(wrong, list.children[to] || null);
+      }, 600);
+      centre(wrong);
+      return wait(600 + PAUSE_MS);
+    });
+  }
+
+  function nextBlockArrives() {
+    var a = $('active');
+    if (!a) return;
+    centre(a);
+    play(a, [{ transform: 'translateY(70px) scale(0.8)', opacity: 0 }, { transform: 'translateY(-8px) scale(1.04)', opacity: 1 }, { transform: 'none' }], { duration: 420, delay: 250, fill: 'backwards', easing: 'ease-out' });
   }
 
   function submit() {
@@ -290,37 +385,44 @@
     var handle = '';
     try { handle = root.EntendreAccount.localHandle() || ''; } catch (e) { handle = ''; }
     call('POST', { date: state.date, round: state.round, step: state.placed + 1, index: index, display_name: handle }).then(function (data) {
-      busy = false;
       if (!data.stack) {
+        busy = false;
         if (data.error === 'new day') { message('A new ranking is up.'); load(); return; }
         throw new Error(data.error);
       }
       var placedName = state.next && state.next.name;
       var gained = data.score - state.score;
       // Another tab or device moved on: show where the run is now.
-      if (data.status === 409) { state = data; render(); message(''); return; }
+      if (data.status === 409) { busy = false; state = data; render(); message(''); return; }
       state = data;
       remember();
-      render(data.correct === false ? index : null);
+      firstVisit = false;
       if (data.day_over && window.KageGuest) {
         var player = window.EntendreAccount.session && window.EntendreAccount.session();
         if (player && player.isAnonymous) window.KageGuest.announce(handle);
       }
+      var missed = data.correct === false ? data.slip || data.missed : null;
+      if (missed) {
+        var run = loadRun;
+        $('placeBtn').disabled = true;
+        return showMiss(data, missed, index).then(function () {
+          busy = false;
+          if (run !== loadRun) return;
+          render();
+          if (data.over) { message(''); showResult(); return; }
+          message('No points for that one. Keep going.');
+          nextBlockArrives();
+        });
+      }
+      busy = false;
+      render();
       if (data.correct) celebrate(placedName, gained);
-      if (data.correct === false) {
-        message('Not quite. ' + data.missed.name + ': ' + data.missed.display);
-        var wrong = document.querySelector('.block.wrong');
-        wrong.scrollIntoView({ block: 'center' });
-        play(wrong, [0, -14, 12, -10, 8, -5, 0].map(function (x) { return { transform: 'translateX(' + x + 'px)' }; }), { duration: 550 });
-        play($('board'), [{ transform: 'translateY(0)' }, { transform: 'translateY(6px)' }, { transform: 'translateY(0)' }], { duration: 220 });
-        resultTimer = setTimeout(showResult, PAUSE_MS);
-      } else if (data.over) {
+      if (data.over) {
         message(data.correct ? 'All ' + data.total + ' placed!' : '');
         resultTimer = setTimeout(showResult, PAUSE_MS);
       } else if (data.correct) {
         message('Correct. Next block is at the bottom.');
-        $('active').scrollIntoView({ block: 'nearest' });
-        play($('active'), [{ transform: 'translateY(70px) scale(0.8)', opacity: 0 }, { transform: 'translateY(-8px) scale(1.04)', opacity: 1 }, { transform: 'none' }], { duration: 420, delay: 250, fill: 'backwards', easing: 'ease-out' });
+        nextBlockArrives();
       } else {
         message('');
       }
@@ -346,12 +448,26 @@
     if (!state || !state.over) return;
     var box = $('result');
     var done = state.day_over;
-    $('result-title').textContent = done ? 'Today’s OrderUp' : state.won ? 'Perfect stack!' : 'Topic over';
+    var clean = state.won && !state.rounds[state.round].forgiven;
+    $('result-title').textContent = done ? 'Today’s OrderUp' : clean ? 'Perfect stack!' : state.won ? 'Stack complete!' : 'Topic over';
     $('resultCount').textContent = done ? state.day_score + (state.day_score === 1 ? ' point' : ' points') : state.placed + ' / ' + state.total;
     $('resultScore').textContent = done ? '' : '+' + state.score + ' points · ' + state.day_score + ' so far';
     var list = $('resultTopics');
     list.textContent = '';
-    if (done) state.rounds.forEach(function (r) { list.appendChild(el('li', '', r.title + ': ' + r.placed + '/' + state.total + ' · ' + r.score)); });
+    if (done) state.rounds.forEach(function (r) {
+      var li = el('li', '', r.title + ': ' + r.placed + '/' + state.total + ' · ' + r.score);
+      li.appendChild(el('br'));
+      sourceInto(li, 'Source: ', r.source_url, r.as_of);
+      list.appendChild(li);
+    });
+    $('resultSource').textContent = '';
+    if (!done) sourceInto($('resultSource'), 'Source: ', state.source_url, state.as_of);
+    var next = done ? nextGame(state.date) : null;
+    $('nextGameBtn').hidden = !next;
+    if (next) {
+      $('nextGameBtn').textContent = 'Next game: ' + next.name;
+      $('nextGameBtn').href = '../' + next.path;
+    }
     $('resultNote').textContent = done ? 'New rankings arrive at midnight New York time.' : 'Topic ' + (state.round + 2) + ' of ' + state.topics + ' is next.';
     $('nextTopicBtn').hidden = done;
     $('shareBtn').hidden = !done;
@@ -366,10 +482,13 @@
 
   function shareText() {
     var day = new Date(state.date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+    // Five squares a topic: one green for every 4 blocks placed.
     var lines = state.rounds.map(function (r) {
-      return new Array(r.placed + 1).join('🟩') + (r.won ? '' : '🟥') + ' ' + r.placed + '/' + state.total;
+      var green = Math.floor(r.placed / 4);
+      return new Array(green + 1).join('🟩') + new Array(Math.floor(state.total / 4) - green + 1).join('⬜') + ' ' + r.placed + '/' + state.total;
     });
-    return ['OrderUp · ' + day + ' · ' + state.day_score + (state.day_score === 1 ? ' point' : ' points')].concat(lines, root.location.origin + '/orderup/').join('\n');
+    var best = state.topics * state.total * (state.total + 1) / 2;
+    return ['OrderUp · ' + day + ' · ' + state.day_score + '/' + best].concat(lines, root.location.origin + '/orderup/').join('\n');
   }
 
   function copyText(text) {

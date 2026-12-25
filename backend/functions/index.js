@@ -1166,6 +1166,7 @@ if (orderUpEnabled(process.env)) {
       if (!day) return res.status(503).json({ ok: false, error: 'no puzzle today' });
       let run;
       let correct = null;
+      let slip = null;
       let status = 200;
       let handle = '';
       let round;
@@ -1174,7 +1175,7 @@ if (orderUpEnabled(process.env)) {
         if (body.date !== today) return res.status(409).json({ ok: false, error: 'new day' });
         handle = publicHandle(body.display_name);
         round = Number(body.round);
-        ({ run, correct, status } = await store.place(day, uid, round, Number(body.step), Number(body.index)));
+        ({ run, correct, status, slip = null } = await store.place(day, uid, round, Number(body.step), Number(body.index)));
         if (status === 400) return res.status(400).json({ ok: false, error: 'bad placement' });
       } else {
         run = await store.run(today, uid, day.topics.length);
@@ -1191,7 +1192,7 @@ if (orderUpEnabled(process.env)) {
         }
       }
       // After a placement, show the topic just played, even if it has ended.
-      return res.status(status).json({ ...view(day, run, status === 200 ? round : undefined), correct });
+      return res.status(status).json({ ...view(day, run, status === 200 ? round : undefined), correct, slip });
     } catch (err) {
       console.error('orderup failed', err && err.message);
       return res.status(500).json({ ok: false, error: 'server error' });

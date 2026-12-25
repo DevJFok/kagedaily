@@ -57,15 +57,37 @@ test('two perfect topics score 420', () => {
   assert.equal(totalScore(run), 420);
 });
 
-test('a mistake ends only that topic', () => {
-  const wrong = rightIndex(freshRun()) === 0 ? 1 : 0;
-  const r = judge(day, freshRun(), 0, 1, wrong);
+// A wrong slot for the next block: any position other than the right one.
+const wrongIndex = (run, k = 0) => (rightIndex(run, k) === 0 ? 1 : 0);
+
+test('a miss on the first placement is forgiven once per topic and earns nothing', () => {
+  const first = judge(day, freshRun(), 0, 1, wrongIndex(freshRun()));
+  assert.equal(first.correct, false);
+  assert.deepEqual(first.slip, { name: day.topics[0].items[1].name, display: day.topics[0].items[1].display, correct_index: rightIndex(freshRun()) });
+  assert.deepEqual(first.run.rounds[0], { placed: 1, over: false, won: false, forgiven: true });
+  assert.equal(totalScore(first.run), 0);
+  assert.equal(view(day, first.run, 0).stack.length, 2);
+  const second = judge(day, first.run, 0, 2, rightIndex(first.run));
+  assert.equal(totalScore(second.run), 2);
+  let run = first.run;
+  for (let step = 2; step <= 20; step++) run = judge(day, run, 0, step, rightIndex(run)).run;
+  assert.equal(totalScore(run), 209);
+  assert.equal(judge(day, run, 1, 1, wrongIndex(run, 1)).run.rounds[1].forgiven, true);
+});
+
+test('a later mistake ends only that topic and says where the block belonged', () => {
+  const one = judge(day, freshRun(), 0, 1, rightIndex(freshRun())).run;
+  const r = judge(day, one, 0, 2, wrongIndex(one));
   assert.equal(r.correct, false);
+  assert.equal(r.slip, null);
   assert.equal(dayOver(r.run), false);
   const v = view(day, r.run, 0);
-  assert.equal(v.missed.display, day.topics[0].items[1].display);
+  assert.equal(v.missed.display, day.topics[0].items[2].display);
+  assert.equal(v.missed.correct_index, rightIndex(one));
+  assert.equal(v.rounds[0].source_url, day.topics[0].source_url);
+  assert.equal(v.rounds[1].source_url, null);
   assert.equal(view(day, r.run).round, 1);
-  assert.equal(judge(day, r.run, 0, 1, 0).status, 409);
+  assert.equal(judge(day, r.run, 0, 2, 0).status, 409);
   assert.equal(judge(day, r.run, 1, 1, rightIndex(r.run, 1)).correct, true);
 });
 

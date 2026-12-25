@@ -98,7 +98,9 @@ function buildDay(topics, date, random) {
   };
 }
 
-const freshRound = () => ({ placed: 0, over: false, won: false });
+const freshRound = () => ({ placed: 0, over: false, won: false, forgiven: false });
+// A forgiven first block counts as placed but earns nothing.
+const roundScore = (r) => scoreFor(r.placed) - (r.forgiven && r.placed > 0 ? 1 : 0);
 // A day already opened keeps the number of topics it was built with.
 function freshRun(count = PER_DAY) {
   return { rounds: Array.from({ length: count }, freshRound), recorded: false };
@@ -110,7 +112,7 @@ function currentRound(run) {
   return i < 0 ? run.rounds.length - 1 : i;
 }
 const dayOver = (run) => run.rounds.every((r) => r.over);
-const totalScore = (run) => run.rounds.reduce((sum, r) => sum + scoreFor(r.placed), 0);
+const totalScore = (run) => run.rounds.reduce((sum, r) => sum + roundScore(r), 0);
 
 // The placed blocks, highest first.
 function stackOf(day, placed) {
@@ -124,13 +126,17 @@ function view(day, run, round = currentRound(run)) {
   const reveal = r.placed > 0 || r.over;
   const next = !r.over ? topic.items[r.placed + 1] : null;
   const missed = r.over && !r.won ? topic.items[r.placed + 1] : null;
+  const stack = stackOf(topic, r.placed);
   return {
     ok: true,
     date: day.date,
     round,
     topics: day.topics.length,
     rounds: run.rounds.map((x, i) => ({
-      title: x.over ? day.topics[i].title : null, placed: x.placed, over: x.over, won: x.won, score: scoreFor(x.placed),
+      title: x.over ? day.topics[i].title : null, placed: x.placed, over: x.over, won: x.won, score: roundScore(x),
+      forgiven: !!x.forgiven,
+      // Where the numbers came from, once that topic is finished.
+      source_url: x.over ? day.topics[i].source_url : null, as_of: x.over ? day.topics[i].as_of : null,
     })),
     day_over: dayOver(run),
     day_score: totalScore(run),
@@ -142,10 +148,10 @@ function view(day, run, round = currentRound(run)) {
     placed: r.placed,
     over: r.over,
     won: r.won,
-    score: scoreFor(r.placed),
-    stack: stackOf(topic, r.placed).map((i) => ({ name: i.name, display: reveal ? i.display : null, given: i === topic.items[0] })),
+    score: roundScore(r),
+    stack: stack.map((i) => ({ name: i.name, display: reveal ? i.display : null, given: i === topic.items[0] })),
     next: next ? { name: next.name } : null,
-    missed: missed ? { name: missed.name, display: missed.display } : null,
+    missed: missed ? { name: missed.name, display: missed.display, correct_index: stack.filter((i) => i.value > missed.value).length } : null,
   };
 }
 
@@ -159,11 +165,15 @@ function judge(day, run, round, step, index) {
   const block = topic.items[step];
   const right = stackOf(topic, r.placed).filter((i) => i.value > block.value).length;
   const correct = index === right;
-  const placed = correct ? r.placed + 1 : r.placed;
+  // A miss on a topic's first placement is forgiven: the block goes where it belongs and play continues.
+  const forgiven = !correct && step === 1 && !r.forgiven;
+  const stays = correct || forgiven;
+  const placed = stays ? r.placed + 1 : r.placed;
   const done = placed === PLACEMENTS;
   const rounds = run.rounds.slice();
-  rounds[round] = { placed, over: !correct || done, won: correct && done };
-  return { status: 200, run: { ...run, rounds }, correct };
+  rounds[round] = { placed, over: !stays || done, won: stays && done, forgiven: !!r.forgiven || forgiven };
+  const slip = forgiven ? { name: block.name, display: block.display, correct_index: right } : null;
+  return { status: 200, run: { ...run, rounds }, correct, slip };
 }
 
 const slug = (text) => String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
@@ -192,5 +202,5 @@ function checkTopic(input) {
 
 module.exports = {
   PLACEMENTS, BLOCKS, PER_DAY, orderUpEnabled, scoreFor, shuffle, validTopic, readyTopics, topicsForDate, levelOf, rampOrder, buildDay, freshRun,
-  currentRound, dayOver, totalScore, stackOf, view, judge, checkTopic,
+  currentRound, dayOver, roundScore, totalScore, stackOf, view, judge, checkTopic,
 };

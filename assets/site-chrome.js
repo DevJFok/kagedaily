@@ -46,7 +46,8 @@
     if (!user) {
       // Keep the center brand clear: no guest label, only the Sign in control.
       if (status) { status.textContent = ''; status.hidden = true; }
-      btn.textContent = 'Sign in with Google';
+      // Narrow phones show just "Sign in" so the button cannot run into the site name.
+      btn.innerHTML = 'Sign in<span class="sc-long"> with Google</span>';
     } else {
       var first = (user.displayName || '').split(' ')[0] || 'player';
       if (status) { status.hidden = false; status.textContent = 'Signed in as ' + first; }
