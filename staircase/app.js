@@ -481,6 +481,7 @@
     $('saveNote').textContent = 'Saving score…';
     root.ScoreCurve.show({
       game: 'staircase', date: state.daily.date, a: state.daily.category, b: state.daily.scoreB, score: total,
+      proof: { words: Object.keys(state.fills).map(function (k) { return state.fills[k]; }) },
       onSaved: function (ok) { $('saveNote').textContent = ok ? 'Score saved.' : 'Couldn’t save score.'; },
     });
   }

@@ -156,6 +156,7 @@
       base: result.base,
       score: result.score,
       site: result.site,
+      pin: { lat: pin.lat, lon: pin.lon },
     });
     $('lockBtn').hidden = true;
     $('clearPin').hidden = true;
@@ -262,7 +263,8 @@
     $('endStreak').textContent = 'Streak ' + (streak.count || 0);
     $('endHigh').textContent = 'High score ' + high;
     if (state.mode === 'daily' && !roomCode) {
-      root.ScoreCurve.show({ game: 'madehere', date: state.date, a: 'madehere', b: 'dailyplus', score: state.total });
+      root.ScoreCurve.show({ game: 'madehere', date: state.date, a: 'madehere', b: 'dailyplus', score: state.total,
+        proof: { pins: state.results.filter(function (r) { return r.pin; }).map(function (r) { return { id: r.id, lat: r.pin.lat, lon: r.pin.lon }; }) } });
     } else {
       root.ScoreCurve.hide();
     }

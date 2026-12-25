@@ -78,7 +78,7 @@
     // onSaved(true/false) hears whether the server took the score.
     function post(stats) {
       var sent;
-      try { sent = root.postScore ? root.postScore(o.date, o.a, o.b, o.score, 'daily', '00001', o.game) : null; } catch (e) { sent = null; /* keeps the card up */ }
+      try { sent = root.postScore ? root.postScore(o.date, o.a, o.b, o.score, 'daily', '00001', o.game, o.proof) : null; } catch (e) { sent = null; /* keeps the card up */ }
       Promise.resolve(sent).then(function (res) {
         var ok = !!(res && res.ok);
         if (ok && stats) write(key, { date: o.date, score: o.score, stats: stats, saved: true });

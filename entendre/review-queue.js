@@ -123,7 +123,8 @@
   // Daily mode uses a Firebase uid (Google or anonymous) so the homepage leaderboard can include the score.
   // request_id is made once per call; if this post is ever retried, the same id must be reused so duplicates are skipped.
   // gameId defaults to entendre. Pass staircase|gallery|which-first|word-chain for other homepage games.
-  root.postScore = function (date, a, b, score, mode, room, gameId) {
+  // proof is what the player did (pins or words); the server scores MadeHere, Staircase and Word Chain from it.
+  root.postScore = function (date, a, b, score, mode, room, gameId, proof) {
     var target = CONFIG.scoreEndpoint || CONFIG.endpoint;
     if (!target || !root.fetch) return;
     var acct = root.EntendreAccount;
@@ -137,7 +138,7 @@
       var body = JSON.stringify({
         action: 'score', game_id: gameId || 'entendre', date: date, category_a: a, category_b: b,
         score: score, mode: mode, room_number: room || '', uid: uid, request_id: requestId,
-        display_name: handle,
+        display_name: handle, proof: proof,
       });
       var tokenReady = (CONFIG.scoreEndpoint && user && user.getIdToken)
         ? user.getIdToken().catch(function () { return ''; })
