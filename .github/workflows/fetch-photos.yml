@@ -1,0 +1,26 @@
+# Copies product photos from Wikimedia Commons into the repo and records their licences.
+name: Fetch product photos
+on:
+  push:
+    branches: [staging-platform]
+    paths: ['media/photo-requests.json', 'scripts/fetch-photos.py', '.github/workflows/fetch-photos.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pillow
+      - run: python scripts/fetch-photos.py
+      - name: Commit the copies
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backend/functions/data/media.json madehere/photos
+          [ -d media/review ] && git add media/review
+          git diff --cached --quiet || git commit -m "Product photo copies and licence records [skip ci]"
+          git pull --rebase
+          git push

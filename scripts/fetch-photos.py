@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""Our own copies of MadeHere product photos, with a licence record for each.
+
+Run by .github/workflows/fetch-photos.yml. Reads each product's Wikimedia Commons photo, asks Commons
+for its author and licence, saves a resized WebP to madehere/photos/ and writes the records to
+backend/functions/data/media.json. media/photo-requests.json can name a replacement file for a product
+("replace") or ask for candidate pictures to choose from ("review", saved in media/review/).
+"""
+import datetime, html, io, json, os, re, time, urllib.parse, urllib.request
+
+from PIL import Image, ImageOps
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+API = 'https://commons.wikimedia.org/w/api.php'
+AGENT = 'KageDaily/1.0 (https://kagedaily.com/contact) photo copy script'
+PRODUCTS = os.path.join(ROOT, 'backend/functions/data/madehere-products.json')
+MEDIA = os.path.join(ROOT, 'backend/functions/data/media.json')
+REQUESTS = os.path.join(ROOT, 'media/photo-requests.json')
+PHOTOS = os.path.join(ROOT, 'madehere/photos')
+REVIEW = os.path.join(ROOT, 'media/review')
+# Licences that allow use in an ad-supported game. Anything with NC or ND is refused.
+ALLOWED = re.compile(r'^(CC0|CC BY( SA)?( [\d.]+)?( \w\w)?|Public domain|PD.*|No restrictions|Attribution)$', re.I)
+
+
+def get(url):
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': AGENT}), timeout=60) as r:
+                return r.read()
+        except Exception as err:  # Commons asks busy clients to wait
+            if attempt == 3:
+                raise
+            print('retry', url, err)
+            time.sleep(10 * (attempt + 1))
+
+
+def api(**params):
+    params.update(action='query', format='json', formatversion='2')
+    return json.loads(get(API + '?' + urllib.parse.urlencode(params)))
+
+
+def title_of(url):
+    path = urllib.parse.unquote(urllib.parse.urlparse(url).path)
+    for mark in ('/wiki/Special:FilePath/', '/wiki/File:'):
+        if mark in path:
+            return 'File:' + path.split(mark, 1)[1].replace('_', ' ')
+    return None
+
+
+def plain(value):
+    return ' '.join(html.unescape(re.sub(r'<[^>]+>', ' ', value or '')).split())
+
+
+def info(title):
+    page = api(titles=title, prop='imageinfo', iiprop='url|extmetadata|mime', iiurlwidth='960', redirects='1')['query']['pages'][0]
+    if 'imageinfo' not in page:
+        return None
+    return page['title'], page['imageinfo'][0]
+
+
+def licence_ok(name):
+    return bool(ALLOWED.match(name.replace('-', ' '))) and not re.search(r'\b(NC|ND)\b', name.replace('-', ' '), re.I)
+
+
+def save(data, path):
+    im = ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert('RGBA')
+    flat = Image.new('RGB', im.size, (255, 255, 255))
+    flat.paste(im, mask=im.split()[3])
+    flat.thumbnail((960, 960))
+    for quality in (82, 74, 66, 58, 50):
+        out = io.BytesIO()
+        flat.save(out, 'WEBP', quality=quality, method=6)
+        if out.tell() <= 90 * 1024:
+            break
+    with open(path, 'wb') as f:
+        f.write(out.getvalue())
+    return flat.size, out.tell()
+
+
+def record(title, ii):
+    meta = {k: plain(str(v.get('value', ''))) for k, v in ii.get('extmetadata', {}).items()}
+    licence = meta.get('LicenseShortName', '')
+    return {
+        'source': 'wikimedia',
+        'source_url': ii.get('descriptionurl', ''),
+        'file': title,
+        'author': meta.get('Artist', '')[:120] or 'Unknown author',
+        'licence': licence,
+        'licence_url': meta.get('LicenseUrl', ''),
+        'restrictions': meta.get('Restrictions', ''),
+        'ad_use_ok': licence_ok(licence),
+        'mime': ii.get('mime', ''),
+        'date_checked': datetime.date.today().isoformat(),
+        'checked_by': 'script, from the Commons record',
+    }
+
+
+def main():
+    os.makedirs(PHOTOS, exist_ok=True)
+    products = json.load(open(PRODUCTS))['products']
+    requests = json.load(open(REQUESTS))
+    media = json.load(open(MEDIA)) if os.path.exists(MEDIA) else {}
+    problems = {}
+    for p in products:
+        pid, url = p['id'], p.get('image')
+        wanted = requests.get('replace', {}).get(pid)
+        title = wanted or (url and title_of(url))
+        if not title:
+            continue
+        old = media.get(pid)
+        if old and old.get('for') == url and old.get('requested') == title and os.path.exists(os.path.join(PHOTOS, pid + '.webp')):
+            continue
+        try:
+            found = info(title)
+            if not found:
+                problems[pid] = 'not found on Commons: ' + title
+                continue
+            name, ii = found
+            entry = record(name, ii)
+            # A drawing is not a photo, whatever its licence.
+            if ii.get('mime') == 'image/svg+xml':
+                problems[pid] = 'is a drawing, not copied: ' + name
+                media.pop(pid, None)
+                continue
+            if not entry['ad_use_ok']:
+                problems[pid] = 'licence not accepted: ' + entry['licence']
+                media.pop(pid, None)
+                continue
+            size, size_bytes = save(get(ii.get('thumburl') or ii['url']), os.path.join(PHOTOS, pid + '.webp'))
+            entry.update({'for': url or '', 'requested': title, 'path': '/madehere/photos/%s.webp' % pid,
+                          'width': size[0], 'height': size[1], 'bytes': size_bytes, 'modified': 'resized'})
+            media[pid] = entry
+            print(pid, size, size_bytes, entry['licence'], entry['author'])
+        except Exception as err:
+            problems[pid] = str(err)
+        time.sleep(1.5)
+    listing = {}
+    for pid, query in requests.get('review', {}).items():
+        os.makedirs(REVIEW, exist_ok=True)
+        pages = api(generator='search', gsrsearch=query + ' filetype:bitmap', gsrnamespace='6', gsrlimit='12',
+                    prop='imageinfo', iiprop='url|extmetadata|mime', iiurlwidth='500').get('query', {}).get('pages', [])
+        listing[pid] = []
+        for n, page in enumerate(sorted(pages, key=lambda x: x.get('index', 0))):
+            ii = page['imageinfo'][0]
+            entry = record(page['title'], ii)
+            if not entry['ad_use_ok']:
+                continue
+            try:
+                save(get(ii.get('thumburl') or ii['url']), os.path.join(REVIEW, '%s-%d.webp' % (pid, n)))
+                listing[pid].append({'n': n, 'file': page['title'], 'author': entry['author'], 'licence': entry['licence']})
+            except Exception as err:
+                print('review skip', page['title'], err)
+            time.sleep(1.5)
+    with open(MEDIA, 'w') as f:
+        json.dump(dict(sorted(media.items())), f, indent=1, ensure_ascii=False)
+        f.write('\n')
+    if listing:
+        with open(os.path.join(REVIEW, 'listing.json'), 'w') as f:
+            json.dump(listing, f, indent=1, ensure_ascii=False)
+    print('copied', len(media), 'problems', json.dumps(problems, indent=1, ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    main()
