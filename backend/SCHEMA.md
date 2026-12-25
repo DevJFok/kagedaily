@@ -133,7 +133,13 @@ Play reads via `GET /api/gallery-images` (not direct client Firestore). Multi-su
 `kagedaily_staircase_archive`, `kagedaily_word_chain_archive`, `kagedaily_gallery_archive`, `kagedaily_which_first_archive`, each `/{date}`.
 
 
-## Proposed: one schedule, game registry and item format (not built)
+## Shared game list, media records and items (built on staging)
+
+- Game registry: `backend/functions/lib/games.js`. `scripts/build-games.js` writes `assets/games.js` for the pages; a test keeps them in step.
+- Media records: `backend/functions/data/media.json` (written by `scripts/fetch-photos.py` through the "Fetch product photos" workflow) and mirrored to `kagedaily_media/{id}`. MadeHere copies are in `madehere/photos/`. A record stands in for the photo address in its `for` field. `media/photo-requests.json` replaces or removes a photo.
+- `kagedaily_items/{game}_{id}`: copies of MadeHere products and OrderUp topics (`lib/items.js`). Games still read the old collections.
+
+## Proposed: one schedule, game registry and item format (schedule format not built)
 
 Written 2026-12-25. Waiting for Jarrett's OK. Free tiers only.
 
