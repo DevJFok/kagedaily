@@ -3,6 +3,10 @@
 
 const seed = require('../data/madehere-products.json');
 
+// Factory data that the seed has since corrected. A stored record still holding
+// exactly the old fact and sites takes the seed's; an edited record is left alone.
+const superseded = require('../data/madehere-superseded.json');
+
 const PRODUCT_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const CONTINENTS = [
   'Africa', 'Antarctica', 'Asia', 'Europe', 'North America', 'Oceania', 'South America',
@@ -135,6 +139,12 @@ function publicProduct(doc) {
   return out;
 }
 
+function isSuperseded(doc) {
+  const old = superseded[doc.id];
+  return Boolean(old) && doc.fact === old.fact
+    && (doc.locations || []).map((l) => l.city).join('|') === old.cities.join('|');
+}
+
 // Catalog as served: retired ids are dropped, and records saved before photos
 // existed pick up the seed photo.
 function liveProducts(docs) {
@@ -143,7 +153,8 @@ function liveProducts(docs) {
     const s = seedById.get(d.id);
     const photo = !d.image && s && s.image
       ? { image: s.image, image_credit: s.image_credit, image_page: s.image_page } : {};
-    return publicProduct({ ...d, ...photo });
+    const fix = s && isSuperseded(d) ? { fact: s.fact, locations: s.locations } : {};
+    return publicProduct({ ...d, ...photo, ...fix });
   }).filter(Boolean).sort((a, b) => (a.id < b.id ? -1 : 1));
 }
 
