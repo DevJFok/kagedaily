@@ -16,8 +16,6 @@ module.exports = function addOrderUp({ edit, mustReplace }) {
   .tabs button { flex: 1 1 auto; font-size: 11px; }
   .tabs button:first-child { flex: 0 0 34px; }
 </style>`, 'styles');
-    add('<p>Three short puzzles, new every day', '<p>Four short puzzles, new every day', 'intro');
-    add('Kage Daily: three daily puzzles', 'Kage Daily: four daily puzzles', 'heading');
     add('<div class="how" data-how="madehere" hidden>', `<div class="how" data-how="orderup" hidden>
         <h2 class="label">How to play OrderUp</h2>
         <p>Two rankings a day. Drag each new block to its place, highest at the top. A mistake ends that topic only. Later blocks are worth more, up to 420 points a day.</p>
