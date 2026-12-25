@@ -35,8 +35,8 @@ test('two different topics a day, taken in turn, unless the admin picks', () => 
 
 test('no value is sent before the first placement, and later topics stay hidden', () => {
   const v = view(day, freshRun());
-  assert.deepEqual(v.stack, [{ name: day.topics[0].items[0].name, display: null, given: true }]);
-  assert.deepEqual(v.next, { name: day.topics[0].items[1].name });
+  assert.deepEqual(v.stack, [{ name: day.topics[0].items[0].name, display: null, given: true, icon: v.stack[0].icon }]);
+  assert.deepEqual(v.next, { name: day.topics[0].items[1].name, icon: v.next.icon });
   assert.deepEqual(v.rounds.map((r) => r.title), [null, null]);
   const text = JSON.stringify(v);
   assert.ok(!text.includes(day.topics[1].title));
@@ -63,7 +63,7 @@ const wrongIndex = (run, k = 0) => (rightIndex(run, k) === 0 ? 1 : 0);
 test('a miss on the first placement is forgiven once per topic and earns nothing', () => {
   const first = judge(day, freshRun(), 0, 1, wrongIndex(freshRun()));
   assert.equal(first.correct, false);
-  assert.deepEqual(first.slip, { name: day.topics[0].items[1].name, display: day.topics[0].items[1].display, correct_index: rightIndex(freshRun()) });
+  assert.deepEqual(first.slip, { name: day.topics[0].items[1].name, display: day.topics[0].items[1].display, correct_index: rightIndex(freshRun()), icon: first.slip.icon });
   assert.deepEqual(first.run.rounds[0], { placed: 1, over: false, won: false, forgiven: true });
   assert.equal(totalScore(first.run), 0);
   assert.equal(view(day, first.run, 0).stack.length, 2);

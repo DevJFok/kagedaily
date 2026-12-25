@@ -805,6 +805,12 @@ exports.adminArchive = onRequest({ ...ADMIN_WORD_SCAN, maxInstances: maxInstance
         .sort((x, y) => (x.date < y.date ? -1 : 1));
       res.set('Cache-Control', 'no-store');
       const today = gameDate(new Date());
+      // Days picked ahead in the code show here too, until an admin entry replaces them.
+      const set = new Set(days.map((d) => d.date));
+      Object.entries(require('./lib/madeHereDays').PLAN).forEach(([date, ids]) => {
+        if (date >= today && !set.has(date)) days.push({ date, product_ids: ids });
+      });
+      days.sort((a, b) => (a.date < b.date ? -1 : 1));
       // What players are getting today, so the page can show it even when nothing was scheduled.
       const live = await madeHereStore().stored(today);
       return res.json({ ok: true, game: 'madehere', today, days, live: live ? live.products.map((p) => p.id) : null });

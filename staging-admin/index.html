@@ -91,6 +91,13 @@
   }
   .secondary-block h2 { font-size: 16px; color: #555; margin-top: 0; }
   .secondary-block summary { cursor: pointer; font-weight: 600; }
+  .ou-head, #ouRows li { display: grid; grid-template-columns: 26px 46px minmax(0, 2fr) minmax(0, 1.2fr) minmax(0, 1.2fr); gap: 5px; align-items: center; }
+  .ou-head { font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+  #ouRows { list-style: none; margin: 0; padding: 0; }
+  #ouRows li { margin-bottom: 5px; }
+  #ouRows li > span { font-size: 12px; text-align: right; }
+  #ouRows input { width: 100%; min-width: 0; box-sizing: border-box; padding: 7px 6px; font-size: 14px; }
+  #ouRows input.bad { border: 2px solid #d9304f; }
 </style>
 </head>
 <body data-site-chrome-auth="off">
@@ -461,8 +468,11 @@
     <label>Source link <input id="ouSource" autocomplete="off"></label>
     <label>Status <select id="ouStatus"><option value="draft">Draft (not played)</option><option value="approved">Approved</option></select></label>
   </div>
-  <p class="note">21 lines, one item each: name | number | how the number is shown. Example: Burj Khalifa | 828 | 828 m</p>
-  <textarea id="ouItems" rows="22" style="width:100%;box-sizing:border-box;font:14px/1.5 ui-monospace,monospace" spellcheck="false"></textarea>
+  <p class="note">Fill in 21 items, in any order. Icon is an emoji or flag:us style code (leave blank for the topic’s default). “Shown as” fills itself from the number and unit if you leave it blank. Tip: paste several lines (name, number, shown as, separated by tabs or |) into a Name box to fill many rows at once.</p>
+  <div class="add-form"><label>Unit (optional) <input id="ouUnit" placeholder="m" autocomplete="off"></label></div>
+  <div class="ou-head" aria-hidden="true"><span>#</span><span>Icon</span><span>Name</span><span>Number</span><span>Shown as</span></div>
+  <ol id="ouRows"></ol>
+  <p class="note" id="ouCount"></p>
   <p><button id="ouSave" type="button">Save topic</button> <button id="ouNew" type="button">New topic</button></p>
   <div class="msg" id="orderUpSaveMsg"></div>
   <h2>All topics</h2>
@@ -1879,6 +1889,74 @@
   $('ouSave').onclick = saveTopic;
 
   // ----- OrderUp topics and days -----
+  var ouRows = [];
+  function ouRow(n) {
+    var li = document.createElement('li');
+    var num = document.createElement('span');
+    num.textContent = n + 1;
+    li.appendChild(num);
+    var row = {};
+    [['icon', 'Icon'], ['name', 'Name'], ['value', 'Number'], ['display', 'Shown as']].forEach(function (f) {
+      var input = document.createElement('input');
+      input.autocomplete = 'off';
+      input.setAttribute('aria-label', f[1] + ' for item ' + (n + 1));
+      if (f[0] === 'value') input.inputMode = 'decimal';
+      input.oninput = function () { input.classList.remove('bad'); ouCountRows(); };
+      if (f[0] === 'name') input.onpaste = function (e) { ouPaste(e, n); };
+      row[f[0]] = input;
+      li.appendChild(input);
+    });
+    $('ouRows').appendChild(li);
+    return row;
+  }
+  function ouCountRows() {
+    var done = ouRows.filter(function (r) { return r.name.value.trim() && r.value.value.trim(); }).length;
+    $('ouCount').textContent = done + ' of 21 items filled in.';
+  }
+  function ouFill(items) {
+    if (!ouRows.length) for (var n = 0; n < 21; n++) ouRows.push(ouRow(n));
+    ouRows.forEach(function (r, n) {
+      var i = items[n] || {};
+      ['icon', 'name', 'value', 'display'].forEach(function (k) {
+        r[k].value = i[k] == null ? '' : i[k];
+        r[k].classList.remove('bad');
+      });
+    });
+    ouCountRows();
+  }
+  // Several pasted lines fill this row and the ones below it.
+  function ouPaste(e, from) {
+    var text = (e.clipboardData && e.clipboardData.getData('text')) || '';
+    var lines = text.split(/\r?\n/).filter(function (l) { return l.trim(); });
+    if (lines.length < 2) return;
+    e.preventDefault();
+    lines.slice(0, 21 - from).forEach(function (line, k) {
+      var p = line.split(/\t|\|/).map(function (x) { return x.trim(); });
+      var r = ouRows[from + k];
+      r.name.value = p[0] || '';
+      if (p[1] != null) r.value.value = p[1];
+      if (p[2] != null) r.display.value = p[2];
+    });
+    ouCountRows();
+  }
+  // Marks empty and repeated boxes and returns the items, or null if something needs fixing.
+  function ouCollect() {
+    var unit = $('ouUnit').value.trim();
+    var names = {}, numbers = {}, ok = true;
+    var items = ouRows.map(function (r) {
+      var name = r.name.value.trim();
+      var value = r.value.value.replace(/[,\s]/g, '');
+      var bad = function (input) { input.classList.add('bad'); ok = false; };
+      if (!name || names[name]) bad(r.name);
+      if (value === '' || !isFinite(Number(value)) || numbers[Number(value)]) bad(r.value);
+      names[name] = true;
+      numbers[Number(value)] = true;
+      var display = r.display.value.trim() || (value === '' ? '' : Number(value).toLocaleString('en-US') + (unit ? ' ' + unit : ''));
+      return { name: name, value: value, display: display, icon: r.icon.value.trim() };
+    });
+    return ok ? items : null;
+  }
+
   var ouTopics = [];
   var ouId = '';
   function openOrderUp() {
@@ -1941,14 +2019,13 @@
     $('ouAsOf').value = t ? t.as_of || '' : '';
     $('ouSource').value = t ? t.source_url || '' : '';
     $('ouStatus').value = t ? t.status : 'draft';
-    $('ouItems').value = t ? t.items.map(function (i) { return [i.name, i.value, i.display].join(' | '); }).join('\n') : '';
+    $('ouUnit').value = '';
+    ouFill(t ? t.items : []);
     sayGame('orderUpSaveMsg', '');
   }
   function saveTopic() {
-    var items = $('ouItems').value.split('\n').filter(function (l) { return l.trim(); }).map(function (l) {
-      var p = l.split('|').map(function (x) { return x.trim(); });
-      return { name: p[0], value: p[1], display: p[2] || p[1] };
-    });
+    var items = ouCollect();
+    if (!items) { sayGame('orderUpSaveMsg', 'Fix the boxes outlined in red: each item needs its own name and its own number.'); return; }
     var topic = { id: ouId, title: $('ouTitle').value, value_label: $('ouLabel').value, as_of: $('ouAsOf').value,
       source_url: $('ouSource').value, status: $('ouStatus').value, items: items };
     sayGame('orderUpSaveMsg', 'Saving…');

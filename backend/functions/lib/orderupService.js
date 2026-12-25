@@ -5,6 +5,8 @@
 // No Firebase imports here, so the rules can be tested with an in-memory store.
 const { projectId, STAGING_PROJECT, PROD_PROJECT } = require('./instanceLimits');
 
+const { iconFor } = require('./orderupIcons');
+
 const PLACEMENTS = 20;
 const BLOCKS = PLACEMENTS + 1;
 const PER_DAY = 2;
@@ -93,7 +95,7 @@ function buildDay(topics, date, random) {
       value_label: topic.value_label,
       as_of: topic.as_of,
       source_url: topic.source_url,
-      items: rampOrder(topic.items, random).map((i) => ({ name: i.name, value: i.value, display: i.display })),
+      items: rampOrder(topic.items, random).map((i) => ({ name: i.name, value: i.value, display: i.display, ...(i.icon ? { icon: i.icon } : {}) })),
     })),
   };
 }
@@ -127,6 +129,7 @@ function view(day, run, round = currentRound(run)) {
   const next = !r.over ? topic.items[r.placed + 1] : null;
   const missed = r.over && !r.won ? topic.items[r.placed + 1] : null;
   const stack = stackOf(topic, r.placed);
+  const icon = (i) => iconFor(topic.topic_id, i);
   return {
     ok: true,
     date: day.date,
@@ -149,9 +152,9 @@ function view(day, run, round = currentRound(run)) {
     over: r.over,
     won: r.won,
     score: roundScore(r),
-    stack: stack.map((i) => ({ name: i.name, display: reveal ? i.display : null, given: i === topic.items[0] })),
-    next: next ? { name: next.name } : null,
-    missed: missed ? { name: missed.name, display: missed.display, correct_index: stack.filter((i) => i.value > missed.value).length } : null,
+    stack: stack.map((i) => ({ name: i.name, display: reveal ? i.display : null, given: i === topic.items[0], icon: icon(i) })),
+    next: next ? { name: next.name, icon: icon(next) } : null,
+    missed: missed ? { name: missed.name, display: missed.display, icon: icon(missed), correct_index: stack.filter((i) => i.value > missed.value).length } : null,
   };
 }
 
@@ -172,7 +175,7 @@ function judge(day, run, round, step, index) {
   const done = placed === PLACEMENTS;
   const rounds = run.rounds.slice();
   rounds[round] = { placed, over: !stays || done, won: stays && done, forgiven: !!r.forgiven || forgiven };
-  const slip = forgiven ? { name: block.name, display: block.display, correct_index: right } : null;
+  const slip = forgiven ? { name: block.name, display: block.display, icon: iconFor(topic.topic_id, block), correct_index: right } : null;
   return { status: 200, run: { ...run, rounds }, correct, slip };
 }
 
@@ -191,6 +194,7 @@ function checkTopic(input) {
     status: t.status === 'approved' ? 'approved' : 'draft',
     items: (Array.isArray(t.items) ? t.items : []).map((i) => ({
       name: text(i && i.name, 60), value: i && i.value !== '' && i.value != null ? Number(i.value) : NaN, display: text(i && i.display, 30),
+      ...(text(i && i.icon, 8) ? { icon: text(i && i.icon, 8) } : {}),
     })),
   };
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(topic.id)) return { ok: false, error: 'give the topic a title' };

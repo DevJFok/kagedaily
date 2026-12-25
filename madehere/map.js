@@ -168,9 +168,18 @@
         if (guess && target) {
           var path = greatCircle(guess, target);
           setLine([{ type: 'Feature', properties: { color: line && line.color }, geometry: { type: 'LineString', coordinates: path } }]);
-          // The label sits on the line near the answer, so it is in view when the camera stops.
-          if (line) setLabel(path[44], line.label, line.color);
-          focus(target, 3, done);
+          focus(target, 3, function () {
+            // Once the camera stops, put the label on the part of the line that is on screen.
+            if (line && locked) {
+              var w = container.clientWidth, h = container.clientHeight, at = path[56];
+              for (var i = 32; i <= 56; i++) {
+                var pt = map.project(path[i]);
+                if (pt.x > 80 && pt.x < w - 80 && pt.y > 40 && pt.y < h * 0.4) { at = path[i]; break; }
+              }
+              setLabel(at, line.label, line.color);
+            }
+            if (done) done();
+          });
         } else if (done) done();
       },
       revealFocus: function (site) { focus(site, 3); },
