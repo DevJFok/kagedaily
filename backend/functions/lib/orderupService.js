@@ -2,14 +2,14 @@
 // The server holds the day's order and the values, and judges each placement. A value reaches the browser only
 // after its block has been placed (or that topic has ended). A mistake ends only that topic. Staging only for now.
 // No Firebase imports here, so the rules can be tested with an in-memory store.
-const { projectId, STAGING_PROJECT } = require('./instanceLimits');
+const { projectId, STAGING_PROJECT, PROD_PROJECT } = require('./instanceLimits');
 
 const PLACEMENTS = 20;
 const BLOCKS = PLACEMENTS + 1;
 const PER_DAY = 3;
 
 function orderUpEnabled(env = process.env) {
-  return projectId(env) === STAGING_PROJECT;
+  return [STAGING_PROJECT, PROD_PROJECT].includes(projectId(env));
 }
 
 // 1 point for the first correct placement, 2 for the second, up to 20: 210 in all.

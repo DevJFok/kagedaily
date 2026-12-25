@@ -17,10 +17,11 @@ test('seed topics each have 21 items with no tied values', () => {
   assert.equal(new Set(topics.map((t) => t.id)).size, topics.length);
 });
 
-test('OrderUp is on for staging only', () => {
-  assert.equal(orderUpEnabled({ GCLOUD_PROJECT: 'kagedaily' }), false);
+test('OrderUp runs in the staging and live projects only', () => {
+  assert.equal(orderUpEnabled({ GCLOUD_PROJECT: 'kagedaily' }), true);
+  assert.equal(orderUpEnabled({ GCLOUD_PROJECT: 'someone-else' }), false);
   assert.equal(orderUpEnabled({ GCLOUD_PROJECT: 'swift-implement-516522-s8' }), true);
-  assert.ok(!gamesFor({ GCLOUD_PROJECT: 'kagedaily' }).includes('orderup'));
+  assert.ok(gamesFor({ GCLOUD_PROJECT: 'kagedaily' }).includes('orderup'));
 });
 
 test('three different topics a day, taken in turn, unless the admin picks', () => {

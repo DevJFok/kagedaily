@@ -1104,7 +1104,7 @@ exports.adminWord = onRequest({ region: 'us-central1', cors: false, maxInstances
   }
 });
 
-// OrderUp (staging only). GET /api/orderup returns today's run; POST judges one placement { round, step, index }.
+// OrderUp. GET /api/orderup returns today's run; POST judges one placement { round, step, index }.
 // The player is identified by their ID token (Google or anonymous): one run per player per day.
 if (orderUpEnabled(process.env)) {
   exports.orderup = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(10) }, async (req, res) => {
@@ -1202,7 +1202,7 @@ if (orderUpEnabled(process.env)) {
   });
 }
 
-// The stock game (staging only). GET /api/stock returns today's run; POST locks one guess { date, round, guess }.
+// The stock game (archived, sample prices). GET /api/stock returns today's run; POST locks one guess { date, round, guess }.
 if (stock.stockEnabled(process.env)) {
   exports.stock = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(10) }, async (req, res) => {
     cors(req, res);

@@ -40,6 +40,27 @@
         }
       },
       {
+        "source": "/api/orderup",
+        "function": {
+          "functionId": "orderup",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/stock",
+        "function": {
+          "functionId": "stock",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/admin/orderup",
+        "function": {
+          "functionId": "adminOrderUp",
+          "region": "us-central1"
+        }
+      },
+      {
         "source": "/api/score",
         "function": {
           "functionId": "score",
@@ -167,6 +188,24 @@
       }
     ],
     "headers": [
+      {
+        "source": "**/*.@(html|js|css|json)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "regex": "^(/|/(about|contact|privacy|leaderboard|staircase|word-chain|madehere|orderup|stock|entendre|gallery|which-first|archive|admin)/?)$",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
       {
         "source": "/api/words",
         "headers": [

@@ -1,7 +1,7 @@
 // The stock guessing game (Call the Close). Five rounds a day, the same for everyone: the player sees one
 // old closing price and guesses the latest one. The server keeps the answer and the price path until the guess
 // is locked in. Staging only for now. No Firebase imports, so the rules can be tested on their own.
-const { projectId, STAGING_PROJECT } = require('./instanceLimits');
+const { projectId, STAGING_PROJECT, PROD_PROJECT } = require('./instanceLimits');
 const { SAMPLE, seeded, sampleSeries } = require('./stockData');
 const { makes } = require('./companies');
 
@@ -27,7 +27,7 @@ const POOLS = [
 ];
 
 function stockEnabled(env = process.env) {
-  return projectId(env) === STAGING_PROJECT;
+  return [STAGING_PROJECT, PROD_PROJECT].includes(projectId(env));
 }
 
 // Pools are walked in turn, so a company doesn't come back until the rest of its pool has had a day.
