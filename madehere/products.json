@@ -1121,7 +1121,10 @@
           "country": "United States",
           "continent": "North America"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cessna_172_Skyhawk%2C_S2-AFH.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Cessna_172_Skyhawk%2C_S2-AFH.jpg",
+      "image_credit": "Md Shaifuzzaman · CC BY-SA 4.0"
     },
     {
       "id": "boeing-777",
@@ -1349,7 +1352,10 @@
           "country": "United States",
           "continent": "North America"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Red_Wing_Heritage_boots.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Red_Wing_Heritage_boots.jpg",
+      "image_credit": "A Continuous Lean · CC BY 2.0"
     },
     {
       "id": "louisville-slugger",
@@ -1688,7 +1694,10 @@
           "country": "France",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mo%C3%ABt_%26_Chandon_Brut_Imp%C3%A9rial_bottle_(Fareham_Wine).jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Mo%C3%ABt_%26_Chandon_Brut_Imp%C3%A9rial_bottle_(Fareham_Wine).jpg",
+      "image_credit": "Dominic Lockyer · CC BY 2.0"
     },
     {
       "id": "heineken",
@@ -1710,7 +1719,10 @@
           "country": "Netherlands",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/CreativeTools.se_-_PackshotCreator_-_Heineken_beer_bottle_v01_(4290167332).jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:CreativeTools.se_-_PackshotCreator_-_Heineken_beer_bottle_v01_(4290167332).jpg",
+      "image_credit": "Creative Tools · CC BY 2.0"
     },
     {
       "id": "perrier",
@@ -1725,7 +1737,10 @@
           "country": "France",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/PERRIER_(10).jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:PERRIER_(10).jpg",
+      "image_credit": "Dinkun Chen · CC BY-SA 4.0"
     },
     {
       "id": "fiji-water",
@@ -1740,7 +1755,10 @@
           "country": "Fiji",
           "continent": "Oceania"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Fiji_water_bottle.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Fiji_water_bottle.jpg",
+      "image_credit": "Syced · CC0"
     },
     {
       "id": "angostura-bitters",
@@ -1755,7 +1773,10 @@
           "country": "Trinidad and Tobago",
           "continent": "North America"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Angostura_aromatic_bitters_dD.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Angostura_aromatic_bitters_dD.jpg",
+      "image_credit": "Didier Descouens · CC BY-SA 3.0"
     },
     {
       "id": "huy-fong-sriracha",
@@ -1785,7 +1806,10 @@
           "country": "Australia",
           "continent": "Oceania"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Two_Vegemite_Jars_(41062016175).jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Two_Vegemite_Jars_(41062016175).jpg",
+      "image_credit": "Willis Lam · CC BY-SA 2.0"
     },
     {
       "id": "pringles-original",
@@ -1850,7 +1874,10 @@
           "country": "Italy",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Wheel_of_2013_Parmigiano-Reggiano_DOP.JPG?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Wheel_of_2013_Parmigiano-Reggiano_DOP.JPG",
+      "image_credit": "Wittylama · CC BY-SA 4.0"
     },
     {
       "id": "haribo-goldbears",
@@ -1922,7 +1949,10 @@
           "country": "Indonesia",
           "continent": "Asia"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Vespa_Primavera_Red.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Vespa_Primavera_Red.jpg",
+      "image_credit": "MotorideSA · CC BY-SA 4.0"
     },
     {
       "id": "royal-enfield-classic-350",
@@ -1937,7 +1967,10 @@
           "country": "India",
           "continent": "Asia"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Royal_Enfield_Classic_350.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Classic_350.jpg",
+      "image_credit": "Tirthrajnbarot · CC BY-SA 3.0"
     },
     {
       "id": "john-deere-8r",
@@ -1952,7 +1985,10 @@
           "country": "United States",
           "continent": "North America"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/John_Deere_8R_310_tractor_MD1.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:John_Deere_8R_310_tractor_MD1.jpg",
+      "image_credit": "Acroterion · CC BY-SA 4.0"
     },
     {
       "id": "stetson-hat",
@@ -1967,7 +2003,10 @@
           "country": "United States",
           "continent": "North America"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Stetson_cowboy_hat_1950.JPG?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Stetson_cowboy_hat_1950.JPG",
+      "image_credit": "-oo0(GoldTrader)0oo- · Public domain"
     },
     {
       "id": "barbour-wax-jacket",
@@ -2004,7 +2043,10 @@
           "country": "Brazil",
           "continent": "South America"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2023_Japonki_Havaianas_(1).jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:2023_Japonki_Havaianas_(1).jpg",
+      "image_credit": "Jacek Halicki · CC BY-SA 4.0"
     },
     {
       "id": "panama-hat",
@@ -2026,7 +2068,10 @@
           "country": "Ecuador",
           "continent": "South America"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Panama_hat.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Panama_hat.jpg",
+      "image_credit": "Hex · CC BY-SA 3.0"
     },
     {
       "id": "waterford-crystal",
@@ -2056,7 +2101,10 @@
           "country": "France",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Opinel_12_7857.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Opinel_12_7857.jpg",
+      "image_credit": "Ashley Pomeroy · CC BY-SA 4.0"
     },
     {
       "id": "duralex-picardie",
@@ -2071,7 +2119,10 @@
           "country": "France",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Picardie_glass.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Picardie_glass.jpg",
+      "image_credit": "Denkhenk · CC BY-SA 3.0"
     },
     {
       "id": "weber-kettle",
@@ -2086,7 +2137,10 @@
           "country": "United States",
           "continent": "North America"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Weber_1951_Kettle_Replica.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Weber_1951_Kettle_Replica.jpg",
+      "image_credit": "Jauerback · CC BY-SA 4.0"
     },
     {
       "id": "bosendorfer-grand",
@@ -2101,7 +2155,10 @@
           "country": "Austria",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/B%C3%B6sendorfer_Model_290_Imperial_at_Saga_Arashiyama.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:B%C3%B6sendorfer_Model_290_Imperial_at_Saga_Arashiyama.jpg",
+      "image_credit": "Hahifuheho · CC0"
     },
     {
       "id": "corona-extra",
@@ -2130,7 +2187,10 @@
           "country": "Mexico",
           "continent": "North America"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Corona_Extra_bottle.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Corona_Extra_bottle.jpg",
+      "image_credit": "Kimjon12 · CC BY-SA 4.0"
     }
   ]
 }
