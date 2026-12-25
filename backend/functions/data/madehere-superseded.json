@@ -1,0 +1,51 @@
+{
+  "bosendorfer-grand": {
+    "fact": "Bösendorfer, founded in Vienna in 1828, builds its pianos in Wiener Neustadt.",
+    "cities": [
+      "Wiener Neustadt",
+      "Vienna"
+    ]
+  },
+  "haribo-goldbears": {
+    "fact": "Haribo started in Bonn, and its name comes from HAns RIegel BOnn.",
+    "cities": [
+      "Bonn",
+      "Solingen"
+    ]
+  },
+  "havaianas": {
+    "fact": "Havaianas are made in Campina Grande, in north-eastern Brazil.",
+    "cities": [
+      "Campina Grande"
+    ]
+  },
+  "parmigiano-reggiano": {
+    "fact": "By law Parmigiano Reggiano comes only from a small area of northern Italy around Parma and Reggio Emilia.",
+    "cities": [
+      "Parma",
+      "Reggio Emilia"
+    ]
+  },
+  "pringles-original": {
+    "fact": "Pringles are made at plants in Tennessee, Belgium and Poland, among others.",
+    "cities": [
+      "Jackson",
+      "Mechelen",
+      "Kutno"
+    ]
+  },
+  "vespa-primavera": {
+    "fact": "Vespas come from Piaggio in Pontedera, Italy, with further plants in Vietnam and India.",
+    "cities": [
+      "Pontedera",
+      "Vinh Phuc",
+      "Baramati"
+    ]
+  },
+  "waterford-crystal": {
+    "fact": "The House of Waterford Crystal still melts and cuts glass in the city of Waterford.",
+    "cities": [
+      "Waterford"
+    ]
+  }
+}
