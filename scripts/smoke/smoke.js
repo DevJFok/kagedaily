@@ -31,6 +31,13 @@ async function narrow(p) {
   expect(over <= 1, 'the page is ' + over + 'px too wide on a 320px phone');
 }
 
+// The server works the score out from what was played, so check that it took it.
+async function scoreSaved(p) {
+  await p.waitForFunction(() => { const n = document.querySelector('#saveNote'); return n && n.textContent && !/Saving/.test(n.textContent); }, null, { timeout: 20000 });
+  const note = await p.locator('#saveNote').innerText();
+  expect(/Score saved/.test(note), 'the score did not save: ' + note);
+}
+
 // Staircase and Word Chain: start, try one word, finish early.
 async function wordGame(p) {
   await need(p, '#startBtn');
@@ -55,6 +62,7 @@ async function wordGame(p) {
   await sleep(1000);
   await p.click((await seen(p, '#finish')) ? '#finish' : '#kdFinish');
   await need(p, '#end');
+  await scoreSaved(p);
   await sleep(500);
   expect(await other.locator('#input').isDisabled(), 'a second tab could still play after the round finished');
   await other.close();
@@ -81,6 +89,7 @@ async function madeHere(p) {
     else if (await seen(p, '#nextBtn')) await p.click('#nextBtn');
   }
   await need(p, '#end');
+  await scoreSaved(p);
   await p.reload();
   await need(p, '#playDaily');
   await sleep(1500);
