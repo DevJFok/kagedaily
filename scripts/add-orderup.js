@@ -1,5 +1,4 @@
-// Adds OrderUp, a staging-only fourth game, to the staging homepage and leaderboard.
-// The production build never calls this.
+// Adds OrderUp, the fourth game, to the homepage, leaderboard and admin page. Both site builds call this.
 module.exports = function addOrderUp({ edit, mustReplace }) {
   edit('index.html', (s) => {
     const add = (from, to, label) => { s = mustReplace(s, from, to, 'OrderUp: ' + label); };
@@ -34,6 +33,6 @@ module.exports = function addOrderUp({ edit, mustReplace }) {
       "      { id: 'madehere', label: 'MadeHere' },\n      { id: 'orderup', label: 'OrderUp' },",
       'OrderUp: leaderboard games');
   });
-  // The OrderUp tool is in the admin page only on staging.
+  // Show the OrderUp tool in the admin page.
   edit('admin/index.html', (s) => mustReplace(s, '<button id="pickOrderUp" type="button" hidden>', '<button id="pickOrderUp" type="button">', 'OrderUp: admin button'));
 };

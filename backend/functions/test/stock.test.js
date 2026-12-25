@@ -5,9 +5,10 @@ const data = require('../lib/stockData');
 const { gamesFor } = require('../lib/leaderboardService');
 const { submitScore } = require('../lib/scoreService');
 
-test('the stock game is staging only and its score cannot be sent by a browser', async () => {
+test('the stock game runs in our two projects and its score cannot be sent by a browser', async () => {
   assert.ok(gamesFor({ GCLOUD_PROJECT: 'swift-implement-516522-s8' }).includes('stock'));
-  assert.ok(!gamesFor({ GCLOUD_PROJECT: 'kagedaily' }).includes('stock'));
+  assert.ok(gamesFor({ GCLOUD_PROJECT: 'kagedaily' }).includes('stock'));
+  assert.ok(!gamesFor({ GCLOUD_PROJECT: 'someone-else' }).includes('stock'));
   const r = await submitScore({ commitIfNew: async () => 'added' }, { game_id: 'stock' }, new Date());
   assert.equal(r.status, 400);
 });

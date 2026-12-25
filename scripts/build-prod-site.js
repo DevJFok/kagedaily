@@ -79,6 +79,8 @@ copyDir(path.join(ROOT, 'which-first'), path.join(OUT, 'which-first'));
 copyDir(path.join(ROOT, 'word-chain'), path.join(OUT, 'word-chain'));
 copyDir(path.join(ROOT, 'madehere'), path.join(OUT, 'madehere'));
 copyDir(path.join(ROOT, 'archive'), path.join(OUT, 'archive'));
+copyDir(path.join(ROOT, 'orderup'), path.join(OUT, 'orderup'));
+copyDir(path.join(ROOT, 'stock'), path.join(OUT, 'stock'));
 // Same homepage, MadeHere and archive layout as staging.
 const layout = require('./site-layout')({ OUT, edit, copyDir });
 layout.addArchiveMenuLinks();
@@ -91,6 +93,18 @@ const adminRelabelled = edit('admin/index.html', (s) => s
   .replace('<title>Kage Daily review (staging)</title>', '<title>Kage Daily review</title>')
   .replace('STAGING review page. Test data only.', 'PRODUCTION review page. Changes affect the live game.')
   .replace('This account is not an admin on the staging project.', 'This account is not an admin on the production project.'));
+function mustReplace(s, from, to, label) {
+  if (!s.includes(from)) throw new Error('production build could not ' + label);
+  return s.replace(from, to);
+}
+require('./add-orderup')({ edit, mustReplace });
+// App Check for the two newer game pages.
+for (const page of ['orderup/index.html', 'stock/index.html']) edit(page, (s) => {
+  const queueTag = '<script src="../entendre/review-queue.js"></script>';
+  const accountTag = '<script src="../entendre/account.js"></script>';
+  return mustReplace(mustReplace(s, queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag, 'place App Check in ' + page),
+    accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>', 'place the App Check library in ' + page);
+});
 
 // App Check with the production key, on the game page and the homepage.
 fs.writeFileSync(path.join(OUT, 'entendre', 'appcheck.js'),
@@ -176,7 +190,7 @@ const CANONICAL = {
   'index.html': '', 'leaderboard.html': 'leaderboard', 'about.html': 'about', 'privacy.html': 'privacy',
   'contact.html': 'contact', 'archive/index.html': 'archive/', 'staircase/index.html': 'staircase/',
   'word-chain/index.html': 'word-chain/', 'madehere/index.html': 'madehere/', 'entendre/index.html': 'entendre/',
-  'gallery/index.html': 'gallery/', 'which-first/index.html': 'which-first/',
+  'gallery/index.html': 'gallery/', 'which-first/index.html': 'which-first/', 'orderup/index.html': 'orderup/',
 };
 for (const [file, url] of Object.entries(CANONICAL)) {
   edit(file, (s) => {

@@ -74,7 +74,6 @@ copyDir(path.join(ROOT, 'gallery'), path.join(OUT, 'gallery'));
 copyDir(path.join(ROOT, 'which-first'), path.join(OUT, 'which-first'));
 copyDir(path.join(ROOT, 'word-chain'), path.join(OUT, 'word-chain'));
 copyDir(path.join(ROOT, 'madehere'), path.join(OUT, 'madehere'));
-// OrderUp is staging only: the production build does not copy it.
 copyDir(path.join(ROOT, 'orderup'), path.join(OUT, 'orderup'));
 copyDir(path.join(ROOT, 'stock'), path.join(OUT, 'stock'));
 // Testing only: staging lets a day be replayed. The live build keeps one round a day.
@@ -90,8 +89,7 @@ for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html',
 const layout = require('./site-layout')({ OUT, edit, copyDir });
 layout.addArchiveMenuLinks();
 const madeHereBoardAdded = layout.addMadeHereBoard();
-require('./staging-orderup')({ edit, mustReplace });
-require('./staging-stock')({ edit, mustReplace });
+require('./add-orderup')({ edit, mustReplace });
 
 fs.rmSync(path.join(OUT, 'entendre', 'ads.js'), { force: true });
 

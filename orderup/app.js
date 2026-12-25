@@ -61,7 +61,7 @@
     }).catch(function (err) {
       if (run !== loadRun) return;
       $('title').textContent = 'OrderUp';
-      // The reason is shown to make a report from a phone useful (staging only for now).
+      // The reason is shown to make a report from a phone useful (remove once OrderUp has settled).
       message('Couldn’t load today’s ranking. (' + ((err && (err.code || err.message)) || 'unknown') + ')');
       $('retry').hidden = false;
     });
