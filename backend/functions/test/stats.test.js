@@ -27,9 +27,9 @@ test('applyScore does not change the stats it was given', () => {
 test('daily scores update stats once; a repeated request does not', async () => {
   const store = createMemoryStore();
   const body = { date: '2026-12-02', category_a: 'animal', category_b: 'brand', score: 250, mode: 'daily', request_id: 'r1' };
-  await submitScore(store, body, new Date());
-  await submitScore(store, { ...body, request_id: 'r2', score: 150 }, new Date());
-  await submitScore(store, body, new Date());
+  await submitScore(store, body, new Date('2026-12-02T12:00:00Z'));
+  await submitScore(store, { ...body, request_id: 'r2', score: 150 }, new Date('2026-12-02T12:00:00Z'));
+  await submitScore(store, body, new Date('2026-12-02T12:00:00Z'));
   const st = store.docs.get('stats/entendre/daily/2026-12-02_animal_brand');
   assert.strictEqual(st.n, 2);
   assert.strictEqual(st.sum, 400);

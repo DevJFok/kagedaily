@@ -370,6 +370,14 @@
     finish();
   }
 
+  // A round finished in another tab is finished here too.
+  root.addEventListener('storage', function (e) {
+    if (e.key !== FINISHED_KEY || roomCode || !state.daily || state.finished || !isFinishedToday(state.daily.date)) return;
+    state.finished = true;
+    lockPlay();
+    say('Already finished in another tab.');
+  });
+
   function lockPlay() {
     stopTimer();
     disarmFinish();
