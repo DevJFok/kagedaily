@@ -57,6 +57,7 @@
 
     <div class="start-gate" id="startGate" hidden>
       <p class="gate-copy">One minute. First word must start with today’s letter. Each next word starts with the last letter of the one before.</p>
+      <p class="gate-copy">Score = words x average length x longest, plus bonuses.</p>
       <button type="button" class="btn primary" id="startBtn">Play</button>
       <button type="button" class="btn" id="privateRoom">Private room</button>
     </div>
@@ -96,6 +97,7 @@
         <div class="actions">
           <button type="button" class="btn primary" id="finish">Finish</button>
           <button type="button" class="btn" id="reopen" hidden>Results</button>
+          <button type="button" class="btn" id="privateRoomDone" hidden>Private room</button>
           <button type="button" class="btn" id="again" hidden>Play again</button>
         </div>
       </div>
@@ -109,24 +111,26 @@
     <h2 id="endTitle">Time's up!</h2>
     <div class="final" id="finalTotal">0</div>
     <div class="label">final score</div>
-    <div class="end-breakdown" aria-label="Score components">
+    <div class="end-breakdown" aria-label="Words by length">
       <div class="stat">
-        <span class="stat-num" id="endWords">0</span>
-        <span class="stat-label">Words</span>
+        <span class="stat-num" id="endShort">0</span>
+        <span class="stat-label">⬜ 1-5</span>
       </div>
       <div class="stat">
-        <span class="stat-num" id="endAvg">0.00</span>
-        <span class="stat-label">Avg</span>
+        <span class="stat-num" id="endMid">0</span>
+        <span class="stat-label">🟨 6-7</span>
       </div>
       <div class="stat">
-        <span class="stat-num" id="endLong">0</span>
-        <span class="stat-label">Longest</span>
+        <span class="stat-num" id="endBig">0</span>
+        <span class="stat-label">🟩 8+</span>
       </div>
     </div>
-    <p class="end-formula" id="endFormula">0 × 0.00 × 0</p>
+    <p class="end-formula" id="endLongest"></p>
+    <p class="end-formula" id="endFormula"></p>
     <div class="beat" id="saveNote" role="status"></div>
     <div class="score-curve" id="scoreCurve" hidden></div>
     <button type="button" class="btn primary" id="share">Share results</button>
+    <button type="button" class="btn" id="nextGame">Next: MadeHere</button>
     <button type="button" class="btn" id="privateRoomEnd">Private room</button>
     <button type="button" class="btn" id="againEnd" hidden>Play again</button>
     <button type="button" class="btn" id="homeEnd">Back home</button>
@@ -182,7 +186,7 @@
   <h2 id="howto-title">How to play Word Chain</h2>
   <p>Each day has one starting letter. Your first word must begin with it, and every word after that must begin with the last letter of the word before. For example, apple, then eagle, then engine.</p>
   <p>You have one minute. Words must be in the game’s word list, use letters only, and cannot be repeated in the same run.</p>
-  <p>Your base score is the number of words, multiplied by your average word length, multiplied by the length of your longest word. Bonuses are added for each word: 2 points for every letter past five, 3 for a less common word or 6 for a rare one, and 5 when a later word also starts with today’s letter.</p>
+  <p>Your base score is the number of words, multiplied by your average word length, multiplied by the length of your longest word. Bonuses are added for each word: 2 points for every letter past five, 3 for an uncommon word or 6 for a rare one, and 5 when a later word also starts with today’s letter.</p>
   <p>The letter changes daily at midnight New York time. Share your result, or open a private room and play the same letter with friends.</p>
   <form method="dialog"><button>Got it</button></form>
 </dialog>
@@ -202,7 +206,7 @@
 <script src="../assets/private-rooms.js"></script>
 <script src="../assets/game-keys.js"></script>
 <script src="daily.js"></script>
-<script src="common-words.js"></script>
+<script src="extra-words.js"></script>
 <script src="scoring.js"></script>
 <script src="app.js"></script>
 <script>

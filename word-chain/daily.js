@@ -4,6 +4,7 @@
 
   var GAME_TZ = 'America/New_York';
   var LETTERS = 'abcdefghijklmnopqrstuvwxyz';
+  var EASY = 'abcdefghijklmnoprstuvwy';
 
   function gameDate(d) {
     return new Intl.DateTimeFormat('en-CA', {
@@ -21,7 +22,9 @@
 
   // Deterministic a–z pick from the calendar day so every player shares the same letter.
   function letterForDate(dateStr) {
-    return LETTERS.charAt(hashDate(dateStr) % LETTERS.length);
+    var letter = LETTERS.charAt(hashDate(dateStr) % LETTERS.length);
+    // Q, X and Z are too hard for a daily round (the admin can still schedule them). Only those days are re-picked.
+    return 'qxz'.indexOf(letter) < 0 ? letter : EASY.charAt(hashDate(dateStr) % EASY.length);
   }
 
   // Rows from /api/archive?game=word-chain → { 'YYYY-MM-DD': 'letter', ... }.

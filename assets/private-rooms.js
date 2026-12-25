@@ -165,6 +165,31 @@
       });
     }
 
+    // A link that opens the Join form with the room number filled in.
+    function shareInvite() {
+      if (!code) return;
+      var link = root.location.origin + root.location.pathname + '?room=' + code;
+      var note = $('lobbyShareNote');
+      var say = function (text) { if (note) note.textContent = text; };
+      if (root.navigator && navigator.share) {
+        navigator.share({ text: 'Play with me on Kage Daily: ' + link }).catch(function () {});
+      } else if (root.navigator && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(function () { say('Invite link copied.'); }, function () { say(link); });
+      } else {
+        say(link);
+      }
+    }
+
+    function openInvite() {
+      var match = /[?&]room=(\d{5})(?:&|$)/.exec(root.location.search || '');
+      if (!match || !$('roomForm')) return;
+      // Drop the number from the address, so a reload doesn't ask to join again.
+      if (root.history && root.history.replaceState) root.history.replaceState(null, '', root.location.pathname);
+      hideGameOverlays();
+      openForm('join');
+      if ($('roomCodeInput')) $('roomCodeInput').value = match[1];
+    }
+
     function openLobby() {
       scheduled = false; lastRoom = null; myDone = false;
       hideGameOverlays();
@@ -197,7 +222,7 @@
       var text = n < L.MIN_PLAYERS
         ? 'Waiting for at least ' + L.MIN_PLAYERS + ' players.'
         : (isHost ? 'Ready when you are.' : 'Waiting for the host to start.');
-      if ($('lobbyStatus')) $('lobbyStatus').textContent = text + ' Room closes in ' + left + 's.';
+      if ($('lobbyStatus')) $('lobbyStatus').textContent = text + ' Room closes in ' + Math.floor(left / 60) + ':' + ('0' + (left % 60)).slice(-2) + '.';
       if ($('lobbyStart')) $('lobbyStart').disabled = !L.canStart(lastRoom.players, lastRoom.status);
       if (isHost && left <= 0) expireLobby();
     }
@@ -462,7 +487,16 @@
       }
       if ($('lobbyStart')) $('lobbyStart').addEventListener('click', start);
       if ($('lobbyLeave')) $('lobbyLeave').addEventListener('click', leave);
-      if ($('lobbyCopy')) $('lobbyCopy').addEventListener('click', copyCode);
+      if ($('lobbyCopy')) {
+        $('lobbyCopy').addEventListener('click', copyCode);
+        if (!$('lobbyInvite')) {
+          var invite = document.createElement('button');
+          invite.type = 'button'; invite.id = 'lobbyInvite'; invite.className = 'btn';
+          invite.textContent = 'Share invite link';
+          invite.addEventListener('click', shareInvite);
+          $('lobbyCopy').parentNode.insertBefore(invite, $('lobbyCopy').nextSibling);
+        }
+      }
       if ($('roomResultsClose')) {
         $('roomResultsClose').addEventListener('click', function () {
           viewUid = null;
@@ -482,6 +516,7 @@
     }
 
     bind();
+    openInvite();
 
     var api = { finished: finished, enabled: enabled, open: openChoice };
     root[apiName] = api;

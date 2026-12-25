@@ -1,5 +1,5 @@
 /* Word Chain daily play.
- * Allowlist = shared /api/words approved ∩ WordNet dictionary (Words), minus bans.
+ * Allowlist = shared /api/words approved ∩ WordNet dictionary (Words), plus everyday words (extra-words.js), minus bans.
  * Prefer the shared DB with other games; WordNet only filters non-dictionary tokens. */
 (function (root) {
   'use strict';
@@ -11,7 +11,8 @@
   var DURATION_MS = 60000;
   // One round a day. The staging build switches this on for testing.
   var ALLOW_REPLAY = false;
-  var SITE_URL = 'https://kagedaily.com/word-chain/';
+  var DEADLINE_KEY = 'word_chain_deadline';
+  var commonLists = null;
 
   var $ = function (id) { return document.getElementById(id); };
   var state = {
@@ -26,6 +27,8 @@
   var endedByTimer = false;
   var roomCode = null;
   var playDict = null;
+  var armed = null;
+  var armedTimer = null;
 
   function say(text, kind) {
     var el = $('msg');
@@ -47,7 +50,7 @@
   }
 
   function statsNow() {
-    return root.WordChainScoring.scoreFromChain(state.chain, state.daily && state.daily.letter, root.WordChainCommon);
+    return root.WordChainScoring.scoreFromChain(state.chain, state.daily && state.daily.letter, commonLists);
   }
 
   function updateLiveStats() {
@@ -108,6 +111,7 @@
     stopTimer();
     var fixed = coerceDeadline(absoluteDeadline);
     deadline = fixed != null ? fixed : (Date.now() + DURATION_MS);
+    if (!roomCode) saveDeadline(deadline);
     timerIv = setInterval(tick, 250);
     tick();
   }
@@ -234,8 +238,20 @@
     document.body.classList.remove('kd-chrome');
   }
 
+  // The round's end time is kept, so a reload resumes the same clock instead of starting over.
+  function savedDeadline(date) {
+    var at = getJson(DEADLINE_KEY, {})[date];
+    return typeof at === 'number' && isFinite(at) ? at : null;
+  }
+
+  function saveDeadline(at) {
+    var all = {};
+    all[state.daily.date] = at;
+    setJson(DEADLINE_KEY, all);
+  }
+
   function persistChain() {
-    if (!state.daily) return;
+    if (!state.daily || roomCode) return;
     var all = getJson(CHAIN_KEY, {});
     all[state.daily.date] = state.chain.slice();
     setJson(CHAIN_KEY, all);
@@ -274,6 +290,7 @@
     var done = getJson(FINISHED_KEY, {});
     delete done[date];
     setJson(FINISHED_KEY, done);
+    setJson(DEADLINE_KEY, {});
   }
 
   function dictionarySet() {
@@ -287,6 +304,12 @@
     if (!res.ok) {
       say(res.message, 'bad');
       replay(document.querySelector('.entry'), 'shake');
+      // Empty the box after the shake, keeping anything typed since.
+      var bad = $('input').value;
+      setTimeout(function () {
+        var input = $('input');
+        if (bad && input.value.indexOf(bad) === 0) { input.value = input.value.slice(bad.length); updateLenCounter(); }
+      }, 400);
       if (res.reason === 'unknown' && root.ReviewQueue) {
         root.ReviewQueue.add(root.WordChainScoring.norm(raw), 'word-chain:' + need, 'word-chain');
       }
@@ -295,10 +318,10 @@
     state.chain.push(res.word);
     state.used.add(res.word);
     persistChain();
-    var b = root.WordChainScoring.wordBonus(res.word, state.chain.length - 1, state.daily.letter, root.WordChainCommon);
+    var b = root.WordChainScoring.wordBonus(res.word, state.chain.length - 1, state.daily.letter, commonLists);
     var why = [];
     if (b.length) why.push('long +' + b.length);
-    if (b.rarity) why.push('rare +' + b.rarity);
+    if (b.rarity) why.push((b.rarity > 3 ? 'rare +' : 'uncommon +') + b.rarity);
     if (b.letter) why.push('today’s letter +' + b.letter);
     say((state.chain.length >= 3 ? '🔥 ' : '') + 'chain ' + state.chain.length + (why.length ? ' · ' + why.join(' · ') : ''), 'ok');
     updateLiveStats();
@@ -326,8 +349,31 @@
     el.className = 'len-counter is-open';
   }
 
+  function disarmFinish() {
+    clearTimeout(armedTimer);
+    if (armed) armed.textContent = 'Finish';
+    armed = null;
+  }
+
+  // On a touch screen one stray tap must not end the round, so Finish needs a second tap.
+  function askFinish(button) {
+    var touch = root.matchMedia && root.matchMedia('(pointer: coarse)').matches;
+    if (touch && armed !== button) {
+      disarmFinish();
+      armed = button;
+      button.textContent = 'Tap again to finish';
+      armedTimer = setTimeout(disarmFinish, 3000);
+      return;
+    }
+    disarmFinish();
+    endedByTimer = false;
+    finish();
+  }
+
   function lockPlay() {
     stopTimer();
+    disarmFinish();
+    $('privateRoomDone').hidden = !!roomCode;
     setLive(false);
     $('input').disabled = true;
     $('enter').disabled = true;
@@ -342,6 +388,8 @@
   function unlockPlay() {
     state.finished = false;
     endedByTimer = false;
+    disarmFinish();
+    $('privateRoomDone').hidden = true;
     setLive(true);
     $('input').disabled = false;
     $('enter').disabled = false;
@@ -354,26 +402,34 @@
   }
 
   function fillEndCard(s) {
+    var counts = root.WordChainScoring.lengthCounts(state.chain);
+    var letters = state.chain.reduce(function (sum, w) { return sum + w.length; }, 0);
+    var longest = state.chain.reduce(function (best, w) { return w.length > best.length ? w : best; }, '');
     $('finalTotal').textContent = String(s.score);
-    $('endWords').textContent = String(s.wordCount);
-    $('endAvg').textContent = s.wordCount ? s.averageWordLength.toFixed(2) : '0.00';
-    $('endLong').textContent = String(s.longestWordLength);
-    $('endFormula').textContent =
-      s.wordCount + ' × ' + (s.wordCount ? s.averageWordLength.toFixed(2) : '0.00') +
-      ' × ' + s.longestWordLength + (s.bonus ? ' + ' + s.bonus + ' bonus' : '');
+    $('endShort').textContent = String(counts.short);
+    $('endMid').textContent = String(counts.mid);
+    $('endBig').textContent = String(counts.long);
+    $('endLongest').textContent = longest ? 'Longest word: ' + longest.toUpperCase() + ' (' + longest.length + ')' : '';
+    $('endFormula').textContent = state.chain.length
+      ? letters + ' letters × longest ' + longest.length + (s.bonus ? ' + ' + s.bonus + ' bonus' : '') : '';
   }
 
   function showCurve(score, post) {
     var letter = String((state.daily && state.daily.letter) || 'a').toLowerCase();
     if (!/^[a-z]$/.test(letter)) letter = 'a';
-    root.ScoreCurve.show({ game: 'word-chain', date: state.daily.date, a: letter, b: 'word chain', score: score, post: post });
+    root.ScoreCurve.show({
+      game: 'word-chain', date: state.daily.date, a: letter, b: 'word chain', score: score, post: post,
+      onSaved: post ? function (ok) { $('saveNote').textContent = ok ? 'Score saved.' : 'Couldn’t save score.'; } : undefined,
+    });
   }
 
   function finish() {
     if (state.finished || !state.daily) return;
     state.finished = true;
-    markFinished();
+    // A private room round doesn't use up the daily round.
+    if (!roomCode) markFinished();
     lockPlay();
+    say('');
     var s = statsNow();
     $('endTitle').textContent = endedByTimer ? "Time's up!" : 'Chain complete';
     fillEndCard(s);
@@ -382,7 +438,7 @@
       if (root.WordChainRooms) root.WordChainRooms.finished(s.score, {});
     } else {
       markPlayed(s.score);
-      $('saveNote').textContent = root.postScore ? 'Score saved.' : 'Score kept on this device.';
+      $('saveNote').textContent = root.postScore ? 'Saving score…' : 'Score kept on this device.';
       showCurve(s.score, true);
     }
     if (roomCode) root.ScoreCurve.hide();
@@ -428,14 +484,13 @@
     if (typeof saved[state.daily.date] === 'number' && saved[state.daily.date] > s.score) {
       s.score = saved[state.daily.date];
     }
-    var lines = [
-      'Word Chain · ' + new Date(state.daily.date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }),
-      'Start letter: ' + state.daily.letter.toUpperCase(),
-      '🔗 ' + s.wordCount + (s.wordCount === 1 ? ' word' : ' words') + ' · 📏 longest ' + s.longestWordLength + ' · avg ' + s.averageWordLength.toFixed(1),
-      'Final score: ' + s.score,
-      SITE_URL,
-    ];
-    var text = lines.join('\n');
+    var text = root.WordChainScoring.shareText({
+      chain: state.chain,
+      dateLabel: new Date(state.daily.date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }),
+      score: s.score,
+      longest: s.longestWordLength,
+      url: root.location.origin + '/word-chain/',
+    });
     if (root.navigator && navigator.share) {
       navigator.share({ text: text }).catch(function () {});
     } else if (root.navigator && navigator.clipboard && navigator.clipboard.writeText) {
@@ -448,6 +503,7 @@
   function beginPlay(absoluteDeadline) {
     if (!state.daily || state.finished) return;
     state.started = true;
+    document.body.classList.remove('pre-start');
     $('startGate').hidden = true;
     $('playArea').hidden = false;
     unlockPlay();
@@ -467,6 +523,7 @@
     state.used = new Set();
     state.finished = false;
     roomCode = code;
+    document.body.classList.remove('pre-start');
     $('loading').hidden = true;
     $('game').hidden = false;
     $('dailyLetter').textContent = letter.toUpperCase();
@@ -510,19 +567,27 @@
       return;
     }
 
-    // Gate: timer starts when the player hits Play (or resumes an in-progress chain).
-    if (state.chain.length) {
+    // Gate: the letter and the timer appear when the player hits Play. A round already running resumes.
+    var until = savedDeadline(daily.date);
+    if (until !== null || state.chain.length) {
       state.started = true;
       $('startGate').hidden = true;
       $('playArea').hidden = false;
+      if (until !== null && until <= Date.now()) {
+        // Time ran out while the page was closed.
+        endedByTimer = true;
+        finish();
+        return;
+      }
       unlockPlay();
-      say(ALLOW_REPLAY ? 'Resumed chain from this device. Finish or Play again.' : 'Resumed your chain.');
+      say(ALLOW_REPLAY ? 'Resumed chain from this device. Finish or Play again.' : 'Your round is still running.');
       if (ALLOW_REPLAY) $('again').hidden = false;
-      startTimer();
+      startTimer(until === null ? undefined : until);
       syncViewport();
       $('input').focus();
     } else {
       state.started = false;
+      document.body.classList.add('pre-start');
       $('startGate').hidden = false;
       $('playArea').hidden = true;
     }
@@ -540,6 +605,14 @@
         return root.WordChainDaily.parseSchedule(j.archiveRows || []);
       })
       .catch(function () { return Object.create(null); });
+  }
+
+  function loadList(url) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error('list ' + r.status);
+      return r.text();
+    }).then(function (t) { return new Set(t.split('\n').filter(Boolean)); })
+      .catch(function () { return null; });
   }
 
   function start() {
@@ -567,9 +640,16 @@
         remote.blocked,
         root.Words.isDictionaryWord
       ),
+      loadList('../staircase/common.txt'),
+      loadList('uncommon.txt'),
     ]).then(function (parts) {
       var schedule = parts[0] || Object.create(null);
       playDict = parts[1];
+      (root.WordChainExtra || []).forEach(function (w) {
+        if (!(remote.blocked && remote.blocked.has(w))) playDict.add(w);
+      });
+      // Without the lists no rarity bonus is given, rather than a wrong one.
+      commonLists = parts[2] && parts[3] ? { common: parts[2], familiar: parts[3] } : null;
       var daily = root.WordChainDaily.resolveDaily(null, schedule);
       state.daily = daily;
       beginAfterDict(daily);
@@ -583,19 +663,21 @@
   $('input').addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { e.preventDefault(); tryWord($('input').value); }
   });
-  $('finish').onclick = function () { endedByTimer = false; finish(); };
+  $('finish').onclick = function () { askFinish($('finish')); };
   $('reopen').onclick = reopenResults;
   $('again').onclick = playAgain;
   $('againEnd').onclick = playAgain;
   $('closeEnd').onclick = function () { $('end').hidden = true; };
   $('homeEnd').onclick = function () { root.location.href = '../'; };
   $('share').onclick = share;
+  $('nextGame').onclick = function () { root.location.href = '../madehere/'; };
+  $('privateRoomDone').onclick = function () { if (root.WordChainRooms) root.WordChainRooms.open('end'); };
   $('startBtn').onclick = function () { beginPlay(); };
 
   bindViewport();
 
   $('kdMenu').onclick = function () { document.body.classList.toggle('kd-chrome'); };
-  $('kdFinish').onclick = function () { $('finish').click(); };
+  $('kdFinish').onclick = function () { askFinish($('kdFinish')); };
   if (root.KageKeys) root.KageKeys.mount($('playArea'), $('input'), function () { tryWord($('input').value); });
 
   var ready = root.EntendreReady || Promise.resolve();
