@@ -26,6 +26,9 @@ body.kd-live .kd-keys {
 @media (prefers-color-scheme: light) {
   body.kd-live .kd-keys { --kb-bg: #d1d4db; --kb-key: #fff; --kb-fn: #adb3bd; --kb-ink: #000; }
 }
+body.kd-live .kd-keys { contain: layout style; }
+/* Feedback while typing is instant, not eased in. */
+body.kd-live .len-counter-num { transition: none; }
 .kd-row { display: flex; justify-content: center; gap: 6px; margin-bottom: 11px; }
 .kd-row:last-child { margin-bottom: 0; }
 .kd-key {

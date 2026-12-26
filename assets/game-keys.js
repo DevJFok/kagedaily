@@ -66,8 +66,8 @@
       return best;
     }
     var held = {};
-    function down(id, x, y) {
-      var b = nearest(x, y);
+    function down(id, x, y, target) {
+      var b = (target && target.kdKey && target) || nearest(x, y);
       if (!b) return;
       up(id);
       var h = held[id] = { b: b };
@@ -95,7 +95,7 @@
       if (e.cancelable) e.preventDefault();
       for (var i = 0; i < e.changedTouches.length; i++) {
         var t = e.changedTouches[i];
-        fn(t.identifier, t.clientX, t.clientY);
+        fn(t.identifier, t.clientX, t.clientY, t.target);
       }
     }
     pad.addEventListener('touchstart', function (e) { eachTouch(e, down); }, { passive: false });
@@ -104,12 +104,16 @@
     pad.addEventListener('pointerdown', function (e) {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
       e.preventDefault();
-      down('mouse', e.clientX, e.clientY);
+      down('mouse', e.clientX, e.clientY, e.target);
     });
     root.addEventListener('pointerup', function (e) { if (e.pointerType === 'mouse') up('mouse'); });
     host.appendChild(pad);
     input.readOnly = true;
     input.setAttribute('inputmode', 'none');
+    // The box only displays what is typed. Focusing it would make the phone redo its caret and scroll work on each letter.
+    input.setAttribute('tabindex', '-1');
+    input.style.pointerEvents = 'none';
+    input.focus = function () {};
     // A paired hardware keyboard still works.
     document.addEventListener('keydown', function (e) {
       if (e.metaKey || e.ctrlKey || e.altKey || input.disabled || !input.offsetParent) return;
