@@ -93,4 +93,4 @@ async function submitScore(store, body, now, options = {}) {
   return { status: 200, body: { ok: true, added: 1 } };
 }
 
-module.exports = { submitScore, gamesFor };
+module.exports = { submitScore, gamesFor, nearToday };

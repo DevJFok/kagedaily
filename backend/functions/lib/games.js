@@ -45,4 +45,7 @@ const REGISTRY = [
 
 const ids = (test) => REGISTRY.filter(test || (() => true)).map((x) => x.id);
 
-module.exports = { REGISTRY, ids };
+// Archived games take no new scores from browsers.
+const isArchived = (id) => REGISTRY.some((g) => g.id === id && g.status === 'archived');
+
+module.exports = { REGISTRY, ids, isArchived };

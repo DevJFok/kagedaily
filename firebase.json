@@ -201,6 +201,13 @@
         }
       },
       {
+        "source": "/api/start",
+        "function": {
+          "functionId": "start",
+          "region": "us-central1"
+        }
+      },
+      {
         "source": "/api/score",
         "function": {
           "functionId": "score",

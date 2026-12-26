@@ -2,8 +2,10 @@
 const { setGlobalOptions } = require('firebase-functions/v2');
 const { onRequest } = require('firebase-functions/v2/https');
 const admin = require('firebase-admin');
-const { submitScore } = require('./lib/scoreService');
-const { verifyScore } = require('./lib/verifyScore');
+const { submitScore, nearToday } = require('./lib/scoreService');
+const { isArchived } = require('./lib/games');
+const { verifyScore, VERIFIED } = require('./lib/verifyScore');
+const roundStart = require('./lib/roundStart');
 const { createFirestoreStore } = require('./lib/firestoreStore');
 const { withinLimit } = require('./lib/rateLimit');
 const { createRateLimitStore } = require('./lib/rateLimitStore');
@@ -111,6 +113,33 @@ function scoreSources() {
   };
 }
 
+// Records when a round started (staging only), so the score endpoint can tell an impossible time.
+if (roundStart.startChecksEnabled(process.env)) {
+  exports.start = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(10) }, async (req, res) => {
+    cors(req, res);
+    if (req.method === 'OPTIONS') return res.status(204).end();
+    if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+    if (!(await appCheckAllows(req, 'start'))) return res.status(401).json({ ok: false, error: 'app check failed' });
+    if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'start', limit: 60, now: new Date() }))) {
+      return res.status(429).json({ ok: false, error: 'too many requests' });
+    }
+    try {
+      const uid = await verifiedUid(req);
+      if (!uid) return res.status(401).json({ ok: false, error: 'sign-in token required' });
+      const body = bodyOf(req);
+      const game = String(body.game_id || '');
+      const date = String(body.date || '');
+      const now = new Date();
+      if (!VERIFIED.includes(game) || !nearToday(date, now)) return res.status(400).json({ ok: false, error: 'bad request' });
+      await roundStart.recordStart(admin.firestore(), game, date, uid, now);
+      return res.json({ ok: true });
+    } catch (err) {
+      console.error('start failed', err && err.message);
+      return res.status(500).json({ ok: false, error: 'server error' });
+    }
+  });
+}
+
 exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(10) }, async (req, res) => {
   cors(req, res);
   if (req.method === 'OPTIONS') return res.status(204).end();
@@ -122,6 +151,9 @@ exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: ma
   }
   try {
     const body = bodyOf(req);
+    // Archived games are admin-only now and take no new scores.
+    const asked = String(body.game_id || 'entendre').trim().toLowerCase();
+    if (isArchived(asked)) return res.status(400).json({ ok: false, error: 'game is archived' });
     if (body.uid) {
       const user = await verifiedUser(req);
       if (!user) return res.status(401).json({ ok: false, error: 'sign-in token required' });
@@ -130,6 +162,12 @@ exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: ma
     }
     const checked = await verifyScore(body, scoreSources());
     if (!checked.ok) return res.status(400).json(checked);
+    if (roundStart.startChecksEnabled(process.env) && VERIFIED.includes(asked)) {
+      // body.uid was replaced by the token's uid above; without one there is no start to compare with.
+      const at = body.uid ? await roundStart.startedAt(admin.firestore(), asked, checked.body.date, body.uid) : null;
+      const late = roundStart.timingError(asked, body.proof, at, Date.now());
+      if (late) return res.status(400).json({ ok: false, error: late });
+    }
     const result = await submitScore(createFirestoreStore(), checked.body, new Date());
     return res.status(result.status).json(result.body);
   } catch (err) {

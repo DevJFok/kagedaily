@@ -215,3 +215,10 @@ Each game has a switch back to the old collections, which are not changed or del
 ### Decisions for you
 1. OK to build steps 1 and 2 first?
 2. Keep Gallery and Which First (archived) on the old shape?
+
+## Round starts (staging only)
+
+`kagedaily_starts/{game}_{date}_{uid}`: `at`, written once by `POST /api/start` when a MadeHere, Staircase or Word Chain daily
+round begins. The score endpoint refuses a score with no start, one that arrives faster than the words or pins could be
+entered, and a Staircase or Word Chain score more than 5 minutes after its start. Before this goes to production, add the
+`/api/start` rewrite to `firebase.prod.json` and turn the check on for the production project (`lib/roundStart.js`).
