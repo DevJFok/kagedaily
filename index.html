@@ -199,7 +199,7 @@
     var TZ = 'America/New_York';
     // From assets/games.js (the shared game list).
     var GAMES = window.KD_GAMES.filter(function (g) { return g.status === 'live'; }).map(function (g) {
-      return { id: g.id, name: g.name, blurb: g.blurb, short: g.tagline, logo: g.logo, played: g.played_key, scores: g.scores_key, colour: g.colour };
+      return { id: g.id, name: g.name, blurb: g.blurb, short: g.tagline, logo: g.logo, played: g.played_key, scores: g.scores_key, colour: g.colour, par: g.par };
     });
     var tab = 'all';
     var account = {}; // signed-in player's saved history, per game id: { 'YYYY-MM-DD': score }
@@ -281,10 +281,12 @@
     GAMES.forEach(function (g) { COLOURS[g.id] = g.colour; });
     var picked = null; // day tapped in the chart; null means today
 
+    // On the "All" view every game counts 0-100 (score against the game's par), so no game swamps the others.
+    function points(g, v) { return v == null || !g.par ? v : Math.max(0, Math.min(100, Math.round(100 * v / g.par))); }
     function dayScore(shown, day) {
       var sum = null;
       (shown ? [shown] : GAMES).forEach(function (g) {
-        var v = scoreOn(g, day);
+        var v = shown ? scoreOn(g, day) : points(g, scoreOn(g, day));
         if (v != null) sum = (sum || 0) + v;
       });
       return sum;
@@ -330,7 +332,7 @@
           go.href = g.id + '/';
           row.appendChild(go);
         } else {
-          row.appendChild(el('b', '', v == null && doneOn(g, day) ? 'Done' : fmt(v)));
+          row.appendChild(el('b', '', v == null && doneOn(g, day) ? 'Done' : shown || v == null ? fmt(v) : points(g, v) + ' / 100'));
         }
         list.appendChild(row);
       });

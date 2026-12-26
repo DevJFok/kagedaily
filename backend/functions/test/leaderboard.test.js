@@ -216,3 +216,14 @@ test('MadeHere rows saved on the old scale are ranked on the 200-point scale', (
   const rows = rankAll([{ name: 'Old', madehere: 13100 }, { name: 'New', madehere: 150 }], 'madehere');
   assert.deepEqual(rows.map((r) => [r.name, r.score]), [['New', 150], ['Old', 100]]);
 });
+
+test('each game is worth 0-100 against the higher of par and the day’s best', () => {
+  const { gamePoints } = require('../lib/leaderboardService');
+  assert.equal(gamePoints(8, 8, 100), 8); // the day's best no longer earns full marks below par
+  assert.equal(gamePoints(70, 70, 100), 70);
+  assert.equal(gamePoints(1247, 1247, 900), 100);
+  assert.equal(gamePoints(900, 1247, 900), 72);
+  assert.equal(gamePoints(0, 0, 100), 0);
+  assert.equal(gamePoints(null, 50, 100), 0);
+});
+
