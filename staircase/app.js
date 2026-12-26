@@ -37,12 +37,10 @@
     var num = $('lenCounterNum');
     if (!el || !num) return;
     var now = Date.now();
-    var flashing = now < lenFlashUntil && lenFlashLen > 0;
-    var len = flashing ? lenFlashLen : (typeof opts.len === 'number' ? opts.len : 0);
-    if (!flashing) {
-      var raw = $('input') ? String($('input').value || '') : '';
-      len = String(raw).trim().length;
-    }
+    var typedLen = $('input') ? String($('input').value || '').trim().length : 0;
+    // The accepted word's length stays up briefly, but typing the next word replaces it at once.
+    var flashing = now < lenFlashUntil && lenFlashLen > 0 && !typedLen;
+    var len = flashing ? lenFlashLen : typedLen;
     if (!len) {
       el.hidden = true;
       el.className = 'len-counter';
@@ -159,11 +157,15 @@
   }
 
   // Keep ladder+dock inside the visualViewport shell (no browser layout jump).
+  var lastViewport = '';
   function syncViewport() {
     var vv = root.visualViewport;
     var h = vv && vv.height ? vv.height : (root.innerHeight || document.documentElement.clientHeight);
     var top = vv && typeof vv.offsetTop === 'number' ? vv.offsetTop : 0;
     var left = vv && typeof vv.offsetLeft === 'number' ? vv.offsetLeft : 0;
+    var seen = [Math.round(h), Math.round(top), Math.round(left), root.innerWidth, root.innerHeight].join();
+    if (seen === lastViewport) { pinScroll(); return; }
+    lastViewport = seen;
     document.documentElement.style.setProperty('--vvh', Math.max(240, Math.round(h)) + 'px');
     document.documentElement.style.setProperty('--vv-top', Math.round(top) + 'px');
     document.documentElement.style.setProperty('--vv-left', Math.round(left) + 'px');
@@ -237,7 +239,11 @@
       var on = typed.length === len;
       rungs[i].classList.toggle('typing', on);
       var slots = rungs[i].querySelectorAll('.slot');
-      for (var j = 0; j < slots.length; j++) slots[j].textContent = on ? typed.charAt(j) : '';
+      for (var j = 0; j < slots.length; j++) {
+        var ch = on ? typed.charAt(j) : '';
+        // Only the boxes that changed are redrawn.
+        if (slots[j].textContent !== ch) slots[j].textContent = ch;
+      }
     }
   }
 

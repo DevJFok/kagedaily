@@ -122,11 +122,15 @@
     if (document.body) document.body.scrollTop = 0;
   }
 
+  var lastViewport = '';
   function syncViewport() {
     var vv = root.visualViewport;
     var h = vv && vv.height ? vv.height : (root.innerHeight || document.documentElement.clientHeight);
     var top = vv && typeof vv.offsetTop === 'number' ? vv.offsetTop : 0;
     var left = vv && typeof vv.offsetLeft === 'number' ? vv.offsetLeft : 0;
+    var seen = [Math.round(h), Math.round(top), Math.round(left), root.innerWidth, root.innerHeight].join();
+    if (seen === lastViewport) { pinScroll(); return; }
+    lastViewport = seen;
     document.documentElement.style.setProperty('--vvh', Math.max(240, Math.round(h)) + 'px');
     document.documentElement.style.setProperty('--vv-top', Math.round(top) + 'px');
     document.documentElement.style.setProperty('--vv-left', Math.round(left) + 'px');
@@ -167,6 +171,7 @@
 
   // The chain is a trail: words zigzag down the board on a dotted path that ends at the next letter.
   var needEl = null;
+  var trailWatch = null;
   function renderChain(fresh) {
     var host = $('chain');
     needEl = needEl || $('needLetter');
@@ -197,7 +202,11 @@
     host.appendChild(trail);
     drawPath(trail, nodes);
     // A resumed chain is built while the board is still hidden, so draw again once it has a size.
-    if (root.ResizeObserver) new root.ResizeObserver(function () { drawPath(trail, nodes); }).observe(trail);
+    if (root.ResizeObserver) {
+      if (trailWatch) trailWatch.disconnect();
+      trailWatch = new root.ResizeObserver(function () { drawPath(trail, nodes); });
+      trailWatch.observe(trail);
+    }
     host.scrollTop = host.scrollHeight;
   }
 
