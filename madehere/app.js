@@ -134,6 +134,8 @@
 
   function onPin(pin) {
     if (!state || state.done) return;
+    // The server times a daily round from its first pin.
+    if (state.mode === 'daily' && !roomCode && root.KageStart) root.KageStart('madehere', state.date);
     state.pin = pin;
     $('lockBtn').disabled = false;
     $('clearPin').hidden = false;

@@ -364,6 +364,7 @@
     var when = Date.now() + DURATION_MS;
     saveDeadline(state.daily.date, when);
     startTimer(when);
+    if (root.KageStart) root.KageStart('staircase', state.daily.date);
   }
 
   function showStart(on) {
@@ -650,6 +651,8 @@
     } else if (deadlineSaved > Date.now()) {
       say('Your round is still running.');
       startTimer(deadlineSaved);
+      // In case the page closed before the first start reached the server (the first one still counts).
+      if (root.KageStart) root.KageStart('staircase', state.daily.date);
     } else if (deadlineSaved) {
       // Time ran out while the page was closed.
       endedByTimer = true;

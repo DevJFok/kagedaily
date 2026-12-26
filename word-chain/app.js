@@ -529,6 +529,7 @@
     updateRequired();
     renderChain();
     startTimer(coerceDeadline(absoluteDeadline));
+    if (!roomCode && root.KageStart) root.KageStart('word-chain', state.daily.date);
     syncViewport();
     $('input').focus();
   }
@@ -601,6 +602,8 @@
       say(ALLOW_REPLAY ? 'Resumed chain from this device. Finish or Play again.' : 'Your round is still running.');
       if (ALLOW_REPLAY) $('again').hidden = false;
       startTimer(until === null ? undefined : until);
+      // In case the page closed before the first start reached the server (the first one still counts).
+      if (!roomCode && root.KageStart) root.KageStart('word-chain', daily.date);
       syncViewport();
       $('input').focus();
     } else {

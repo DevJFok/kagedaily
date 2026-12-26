@@ -124,6 +124,34 @@
   // request_id is made once per call; if this post is ever retried, the same id must be reused so duplicates are skipped.
   // gameId defaults to entendre. Pass staircase|gallery|which-first|word-chain for other homepage games.
   // proof is what the player did (pins or words); the server scores MadeHere, Staircase and Word Chain from it.
+  // Tells the server a daily round has begun, so it can refuse a score that arrives impossibly soon. The first
+  // call for a day counts. It retries, because a slow connection or a late App Check token must not lose a score.
+  var starts = {};
+  root.KageStart = function (gameId, date) {
+    var key = gameId + '|' + date;
+    var acct = root.EntendreAccount;
+    if (starts[key]) return starts[key];
+    if (!CONFIG.scoreEndpoint || !root.fetch || !acct || !acct.ensurePlayer) return Promise.resolve(false);
+    var url = CONFIG.scoreEndpoint.replace(/score$/, 'start');
+    function attempt(tries) {
+      return acct.ensurePlayer().then(function (user) { return user.getIdToken(); }).then(function (token) {
+        return root.fetch(url, { method: 'POST', keepalive: true,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8', Authorization: 'Bearer ' + token },
+          body: JSON.stringify({ game_id: gameId, date: date }) });
+      }).then(function (res) {
+        if (res.ok) return true;
+        if (res.status === 404 || res.status === 400) return false;
+        throw new Error('start ' + res.status);
+      }).catch(function () {
+        if (tries >= 4) { delete starts[key]; return false; }
+        return new Promise(function (ok) { root.setTimeout(ok, 1000 * (tries + 1) * (tries + 1)); })
+          .then(function () { return attempt(tries + 1); });
+      });
+    }
+    starts[key] = attempt(0);
+    return starts[key];
+  };
+
   root.postScore = function (date, a, b, score, mode, room, gameId, proof) {
     var target = CONFIG.scoreEndpoint || CONFIG.endpoint;
     if (!target || !root.fetch) return;
@@ -162,7 +190,10 @@
       else if (acct && acct.current) ready = Promise.resolve(acct.current());
     } catch (e) { ready = Promise.resolve(null); }
     // Resolves with the server's reply, or null if it never got there.
-    return ready.then(sendWithUser, function () { return sendWithUser(null); }).catch(function () { return null; });
+    // The start has to reach the server before the score does.
+    var begun = starts[(gameId || 'entendre') + '|' + date] || Promise.resolve();
+    return begun.then(function () { return ready; })
+      .then(sendWithUser, function () { return sendWithUser(null); }).catch(function () { return null; });
   };
 
   // One popup per device: the random leaderboard name a guest was given.
