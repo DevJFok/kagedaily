@@ -29,7 +29,7 @@
     var db = null, uid = null, offset = 0, connecting = null;
     var code = null, isHost = false, roomRef = null, scheduled = false, lastRoom = null;
     var lobbyTick = null, resultsTick = null, busy = false, myDone = false;
-    var myDetail = null, viewUid = null, roundInfo = null;
+    var myDetail = null, viewUid = null, roundInfo = null, myName = '';
     var formMode = 'create';
 
     function cfg() { return root.ENTENDRE_FIREBASE || {}; }
@@ -100,6 +100,7 @@
     }
 
     function createRoom(name) {
+      name = myName = String(name).slice(0, 16);
       var date = typeof opts.gameDate === 'function'
         ? opts.gameDate()
         : (root.EntendreGame && root.EntendreGame.localDateString
@@ -152,6 +153,7 @@
     }
 
     function joinRoom(c, name) {
+      name = myName = String(name).slice(0, 16);
       return connect().then(function () {
         var ref = db.ref('rooms/' + c);
         return ref.once('value').then(function (s) {
@@ -237,14 +239,12 @@
 
     function start() {
       if (!roomRef || !isHost) return;
-      roomRef.transaction(function (cur) {
-        if (!cur || !L.canStart(cur.players, cur.status)) return undefined;
-        cur.status = 'playing';
-        cur.startAt = serverNow() + L.START_DELAY_MS;
-        return cur;
-      }).then(function (tx) {
-        if (tx.committed) roomRef.onDisconnect().cancel();
-      });
+      if (!lastRoom || !L.canStart(lastRoom.players, lastRoom.status)) return;
+      var ref = roomRef;
+      // Only these two fields: the database rules don't let the host rewrite the players.
+      ref.update({ status: 'playing', startAt: serverNow() + L.START_DELAY_MS }).then(function () {
+        ref.onDisconnect().cancel();
+      }, function () {});
     }
 
     function onRoomChange(snap) {
@@ -283,13 +283,17 @@
       if (!roomRef) return;
       myDone = true;
       myDetail = detail || {};
+      var mine = (lastRoom && lastRoom.players && lastRoom.players[uid]) || {};
       var update = {
+        // The name goes again in case a dropped connection removed this player from the room.
+        name: mine.name || myName || 'player',
+        joinedAt: mine.joinedAt || stamp(),
         score: total,
         finishedAt: stamp()
       };
       if (myDetail.b) update.breakdown = myDetail.b;
       if (myDetail.words && myDetail.words.length) update.words = myDetail.words;
-      roomRef.child('players/' + uid).update(update);
+      roomRef.child('players/' + uid).update(update).catch(function () {});
 
       if (typeof opts.onFinishedLocal === 'function') {
         opts.onFinishedLocal(total, myDetail, roundInfo);
@@ -410,7 +414,7 @@
         else {
           var me = ref.child('players/' + uid);
           me.onDisconnect().cancel();
-          me.remove();
+          me.remove().catch(function () {});   // a finished score stays in the room
         }
       }
       closeToStart();
