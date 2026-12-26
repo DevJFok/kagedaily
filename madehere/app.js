@@ -239,6 +239,19 @@
     persist();
   }
 
+  // The next game still to be played today, if any.
+  function showNextGame() {
+    var link = $('nextGame');
+    var next = state.mode === 'daily' && !roomCode && (root.KD_GAMES || []).filter(function (g) {
+      return g.status === 'live' && g.id !== 'madehere' && (readJson(g.played_key, []) || []).indexOf(state.date) < 0;
+    })[0];
+    link.hidden = !next;
+    if (next) {
+      link.href = '../' + next.path;
+      link.textContent = 'Next game: ' + next.name;
+    }
+  }
+
   function finish() {
     state.done = true;
     globe.setLocked(true);
@@ -275,21 +288,20 @@
     } else {
       root.ScoreCurve.hide();
     }
+    showNextGame();
     $('privateRoomEnd').hidden = !!roomCode;
     $('practiceAgain').hidden = !!roomCode;
     show('end', true);
     if (roomCode && root.MadeHereRooms) root.MadeHereRooms.finished(state.total, {});
   }
 
+  // One emoji per product (how close the pin was). No places, so nothing is given away.
   function shareText() {
     var S = window.MadeHereScoring;
     var day = state.mode === 'practice' ? 'practice' : new Date(state.date + 'T12:00:00Z')
       .toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-    var rounds = (state.results || []).map(function (r) {
-      var points = S.closeness(r.km);
-      return points + S.emojiFor(points);
-    }).join(' ');
-    return ['MadeHere · ' + day, rounds, 'Final score: ' + Number(state.total).toLocaleString('en-US'), 'Can you beat me? ' + siteUrl()].join('\n');
+    var rounds = (state.results || []).map(function (r) { return S.emojiFor(S.closeness(r.km)); }).join('');
+    return ['MadeHere ' + day + ' · ' + Number(state.total) + '/200', rounds, 'Can you beat me? ' + siteUrl()].join('\n');
   }
 
   function share() {
