@@ -289,7 +289,7 @@
       var points = S.closeness(r.km);
       return points + S.emojiFor(points);
     }).join(' ');
-    return ['MadeHere · ' + day, rounds, 'Final score: ' + Number(state.total).toLocaleString('en-US'), siteUrl()].join('\n');
+    return ['MadeHere · ' + day, rounds, 'Final score: ' + Number(state.total).toLocaleString('en-US'), 'Can you beat me? ' + siteUrl()].join('\n');
   }
 
   function share() {

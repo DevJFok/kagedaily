@@ -580,7 +580,7 @@
     var filled = state.daily.lengths.filter(function (len) { return !!state.fills[len]; });
     var lines = ['Staircase · ' + new Date(state.daily.date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })];
     for (var k = 0; k < squares.length; k += 10) lines.push(squares.slice(k, k + 10).join(''));
-    lines.push(total + ' pts · ' + filled.length + '/' + squares.length + ' steps', root.location.origin + '/staircase/');
+    lines.push(total + ' pts · ' + filled.length + '/' + squares.length + ' steps', 'Can you beat me? ' + root.location.origin + '/staircase/');
     var text = lines.join('\n');
     if (root.navigator && navigator.share) {
       navigator.share({ text: text }).catch(function () {});
