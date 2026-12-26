@@ -131,30 +131,20 @@ Play reads via `GET /api/gallery-images` (not direct client Firestore). Multi-su
 
 ## Breach (current, staging only)
 
-A game bot "cracks" codes by guessing the most predictable first. No AI model is involved. The functions `breach` and
-`adminBreach` exist only in the staging project; production gets no page, tile, leaderboard tab or route.
+Round 1 is cracking a made-up person's code (word + 2-digit number + symbol) from clues, up to 6 typed guesses. Round 2 is
+defending one code (word + number + 2 symbols) against a bot that tries the most predictable first. No AI model is involved.
+Days are added only through `/admin/breach.html`, never committed: the repo is public. Staging only.
 
-| Path | Holds |
-|---|---|
-| `kagedaily_breach_v2_sets/{id}` | theme, 12 words, hack theme, 12 hack words, seed weights (words, numbers, 10 symbols), status, seq |
-| `kagedaily_breach_v2_picks/{date}` | admin's day for a date (`set_id`) |
-| `kagedaily_breach_v2_schedule/{date}` | the day's content, saved on first play and never recomputed |
-| `kagedaily_breach_v2_counts/{date_round}` | `players`, `order[n]`, `picks[type][chip]`, `codes[a_b_c]` for players who locked that round |
-| `kagedaily_breach_v2_runs/{date_uid}` | locked rounds (`code`, `rank`, `total`, `points`); one run per player per day |
+| Collection | Holds |
+| --- | --- |
+| `kagedaily_breach_v3_sets/{id}` | `target`, `clues`, `answer`, `defend` (theme, 12 words, weights), `status`, `seq` |
+| `kagedaily_breach_v3_picks/{date}` | admin's day for a date (`set_id`) |
+| `kagedaily_breach_v3_schedule/{date}` | the day's content, saved on first play and never recomputed |
+| `kagedaily_breach_v3_counts/{date}` | `players`, `order[n]`, `picks[type][chip]`, `codes[a_b_c_d]` of locked defend codes |
+| `kagedaily_breach_v3_runs/{date_uid}` | `guesses` (marks only, never the typed text) and `defend` (code, rank, points, reasons) |
 
-- A code is the chips in the order tapped, as tokens: word 0+, number 100+, symbol 200+. Any order is allowed.
-- Rounds: word+symbol (240 codes), word+number+symbol (7,200), word+number+2 symbols (144,000), hack word+symbol (240).
-- Chip share = (seed weight + player picks) / total for that chip type. Order share works the same way; its seeds are
-  fixed in code (word first and symbol last count as more predictable).
-- Code weight = 200 x order share x product of chip shares + players who locked that exact code.
-- Codes rank by weight, most predictable first; tied codes share the middle rank of their group.
-- Defence points = 100 x (rank - 1) / (codes - 1), rounded. Hack points = 100 minus that. 400 a day.
-- A score uses the counts from before that player's lock and never changes.
-- The browser gets no weights or counts; guesses and ranks are sent only for a round the player has locked.
-  The next day's report shows yesterday's top 5 codes per round.
-- Admin picks without one fall back to the approved days in turn.
-- Known limits: a new anonymous identity gets a new run (as in OrderUp); every lock writes one counts document per
-  round, which suits staging traffic but would need sharding for heavy use.
+Score: 200, 170, 140, 110, 80, 50 by the guess that cracks it (0 if none) plus 0-200 for the defend round; 400 at most.
+
 
 ## Overall leaderboard score (current on staging)
 

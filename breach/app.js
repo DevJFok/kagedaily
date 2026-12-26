@@ -1,4 +1,5 @@
-/* Breach: tap chips to build a code, lock it, and see how soon the Breach bot would guess it. The server scores. */
+/* Breach: crack a fictional person's code from clues, then defend one of your own against the Breach bot. The server
+   checks every guess and scores. */
 (function (root) {
   'use strict';
   var API = '/api/breach';
@@ -7,6 +8,7 @@
   function $(id) { return document.getElementById(id); }
   var state = null;   // what the server last told us
   var picks = [];     // chip tokens in the order the player tapped them
+  var typed = [];     // this visit's guesses, only to label the rows. Never saved anywhere.
   var busy = false;
   var timers = [];
 
@@ -39,24 +41,40 @@
     }).then(function (res) {
       if (res.status === 401 && (tries || 0) < 6) return wait(700).then(function () { return call(method, body, (tries || 0) + 1); });
       return res.json().then(function (data) {
-        if (!data || (!data.rounds && !data.error)) throw new Error('bad reply ' + res.status);
+        if (!data || (!data.phase && !data.error)) throw new Error('bad reply ' + res.status);
         data.status = res.status;
         return data;
       });
     });
   }
 
-  function chipOf(round, token) {
-    var tray = state.rounds[round].trays.filter(function (t) { return token >= t.first && token < t.first + t.chips.length; })[0];
-    return { type: tray.type, text: tray.chips[token - tray.first], take: tray.take };
+  // The same shape the server accepts: one word, two digits and one symbol. Anything else is never sent.
+  function guessShape(text) {
+    var s = String(text || '').trim().toUpperCase();
+    var parts = s.match(/[A-Z]+|[0-9]+|[!-\/:-@[-`{-~]/g) || [];
+    if (s.length > state.crack.length || parts.join('') !== s || parts.length !== 3) return null;
+    var words = parts.filter(function (p) { return /^[A-Z]+$/.test(p); });
+    var numbers = parts.filter(function (p) { return /^[0-9]{2}$/.test(p); });
+    return words.length === 1 && numbers.length === 1 ? s : null;
   }
-  var codeText = function (round, code) {
-    return code.map(function (token) { return chipOf(round, token).text; }).join(' ');
+
+  function chipOf(token) {
+    var trays = state.defend.trays;
+    for (var t = 0; t < trays.length; t++) {
+      for (var c = 0; c < trays[t].chips.length; c++) {
+        if (trays[t].chips[c].token === token) return { type: trays[t].type, text: trays[t].chips[c].text, take: trays[t].take };
+      }
+    }
+    return null;
+  }
+  var codeText = function (code) {
+    return code.map(function (token) { return chipOf(token).text; }).join(' ');
   };
+  var num = function (n) { return n.toLocaleString('en-US'); };
 
   // The homepage reads these to mark the game as played.
   function remember() {
-    if (!state.over) return;
+    if (state.phase !== 'done') return;
     var played = read('breach_played', []);
     if (played.indexOf(state.date) < 0) write('breach_played', played.concat(state.date));
     var scores = read('breach_scores', {});
@@ -64,48 +82,74 @@
     write('breach_scores', scores);
   }
 
-  function renderPlay() {
-    var round = state.rounds[state.round];
-    var hack = round.kind === 'hack';
-    $('kicker').textContent = 'Round ' + (state.round + 1) + ' of ' + state.rounds.length + ' · ' + (hack ? 'Hack' : 'Defend') + ' · ' + round.codes.toLocaleString('en-US') + ' codes';
-    $('title').textContent = (hack ? 'Guess the most popular code. ' : '') + round.theme;
+  var NUMBER_MARK = { right: ['✓ number', 'yes'], higher: ['▲ number higher', 'no'], lower: ['▼ number lower', 'no'] };
+  function markRow(m, i) {
+    var li = el('li');
+    li.appendChild(el('b', '', typed[i] || 'Guess ' + (i + 1)));
+    var yes = function (ok, label) { return [(ok ? '✓ ' : '✗ ') + label, ok ? 'yes' : 'no']; };
+    [yes(m.word, 'word'), NUMBER_MARK[m.number], yes(m.symbol, 'symbol'), yes(m.order, 'order')].forEach(function (mark) {
+      li.appendChild(el('span', 'mark ' + mark[1], mark[0]));
+    });
+    return li;
+  }
+
+  function renderGuesses(host) {
+    host.textContent = '';
+    state.crack.guesses.forEach(function (m, i) { host.appendChild(markRow(m, i)); });
+  }
+
+  function renderCrack() {
+    var c = state.crack;
+    $('kicker').textContent = 'Round 1 of 2 · Crack · guess ' + (c.guesses.length + 1) + ' of ' + c.max;
+    $('title').textContent = 'Crack the code: ' + c.target;
+    var clues = $('clues');
+    clues.textContent = '';
+    c.clues.forEach(function (line) { clues.appendChild(el('li', '', line)); });
+    $('policy').textContent = 'Policy: ' + c.policy + ', in any order.';
+    renderGuesses($('marks'));
+    $('guessBtn').disabled = busy;
+  }
+
+  function renderDefend() {
+    var d = state.defend;
+    var c = state.crack;
+    $('kicker').textContent = 'Round 2 of 2 · Defend · ' + num(d.codes) + ' codes';
+    $('title').textContent = 'Now defend one. ' + d.theme;
+    $('crackLine').textContent = c.cracked ? 'You cracked it on guess ' + c.guesses.length + ': +' + c.points : 'Not cracked this time.';
     var trays = $('trays');
     trays.textContent = '';
-    round.trays.forEach(function (tray) {
+    d.trays.forEach(function (tray) {
       var box = el('div', 'tray ' + tray.type);
       box.setAttribute('role', 'group');
       box.setAttribute('aria-label', LABEL[tray.type] + (tray.take > 1 ? ', pick ' + tray.take : ''));
-      tray.chips.forEach(function (chip, c) {
-        var b = el('button', 'chip', chip);
+      tray.chips.forEach(function (chip) {
+        var b = el('button', 'chip', chip.text);
         b.type = 'button';
-        b.dataset.token = tray.first + c;
-        b.onclick = function () { if (!busy) add(tray.first + c); };
+        b.dataset.token = chip.token;
+        b.onclick = function () { if (!busy) add(chip.token); };
         box.appendChild(b);
       });
       trays.appendChild(box);
     });
-    $('lockBtn').textContent = hack ? 'Lock guess' : 'Lock code';
     showPicks();
   }
 
   // A tap adds the chip to the next slot. When that kind of chip is already used up, it replaces the last one of its kind.
   function add(token) {
-    var round = state.round;
-    var chip = chipOf(round, token);
-    var same = picks.filter(function (p) { return chipOf(round, p).type === chip.type; });
+    var chip = chipOf(token);
+    var same = picks.filter(function (p) { return chipOf(p).type === chip.type; });
     if (same.length < chip.take) picks.push(token);
     else picks[picks.lastIndexOf(same[same.length - 1])] = token;
     showPicks();
   }
 
   function showPicks() {
-    var round = state.rounds[state.round];
     var slots = $('slots');
     slots.textContent = '';
-    for (var i = 0; i < round.slots; i++) {
+    for (var i = 0; i < state.defend.slots; i++) {
       var token = picks[i];
       var full = token != null;
-      var chip = full ? chipOf(state.round, token) : null;
+      var chip = full ? chipOf(token) : null;
       var slot = el('button', 'slot' + (full ? ' full ' + chip.type : ''), full ? chip.text : String(i + 1));
       slot.type = 'button';
       slot.disabled = !full;
@@ -120,27 +164,27 @@
   }
 
   function ready() {
-    $('lockBtn').disabled = busy || picks.length < state.rounds[state.round].slots;
-  }
-
-  function summary(i) {
-    var r = state.results[i];
-    var at = '#' + r.rank.toLocaleString('en-US') + ' of ' + r.total.toLocaleString('en-US');
-    return state.rounds[i].kind === 'hack' ? 'Your guess was ' + at + ' · ' + r.points + ' pts' : 'Breached on guess ' + at + ' · ' + r.points + ' pts';
+    $('lockBtn').disabled = busy || picks.length < state.defend.slots;
   }
 
   function renderDone() {
+    var c = state.crack;
+    var r = state.defend.result;
     $('kicker').textContent = 'Breach · ' + state.date;
-    $('title').textContent = 'Run complete. ' + state.rounds[0].theme;
-    $('total').textContent = state.total + '/' + state.rounds.length * 100;
+    $('title').textContent = 'Run complete. ' + c.target;
+    $('total').textContent = state.total + '/400';
     var rows = $('rows');
     rows.textContent = '';
-    state.results.forEach(function (r, i) {
-      var li = el('li', '', 'Round ' + (i + 1));
-      li.appendChild(el('b', '', codeText(i, r.code)));
-      li.appendChild(document.createTextNode(summary(i)));
-      rows.appendChild(li);
-    });
+    var one = el('li', '', 'Round 1 · crack');
+    one.appendChild(el('b', '', c.cracked ? 'Cracked on guess ' + c.guesses.length : 'Not cracked'));
+    one.appendChild(document.createTextNode(c.points + ' pts'));
+    rows.appendChild(one);
+    var two = el('li', '', 'Round 2 · defend');
+    two.appendChild(el('b', '', codeText(r.code)));
+    two.appendChild(document.createTextNode('Breached on guess #' + num(r.rank) + ' of ' + num(r.total) + ' · ' + r.points + ' pts'));
+    r.reasons.forEach(function (line) { two.appendChild(el('p', 'meta', line)); });
+    rows.appendChild(two);
+    renderGuesses($('doneMarks'));
     var next = (root.KD_GAMES || []).filter(function (g) {
       return g.status === 'live' && g.id !== 'breach' && read(g.played_key, []).indexOf(state.date) < 0;
     })[0];
@@ -152,9 +196,12 @@
   }
 
   function render() {
-    $('play').hidden = state.over;
-    $('done').hidden = !state.over;
-    if (state.over) renderDone(); else renderPlay();
+    $('crack').hidden = state.phase !== 'crack';
+    $('play').hidden = state.phase !== 'defend';
+    $('done').hidden = state.phase !== 'done';
+    if (state.phase === 'crack') renderCrack();
+    else if (state.phase === 'defend') renderDefend();
+    else renderDone();
   }
 
   function renderReport() {
@@ -163,24 +210,20 @@
     if (!report) return;
     var body = $('reportBody');
     body.textContent = '';
-    body.appendChild(el('p', 'meta', report.date + ' · ' + report.theme));
-    report.rounds.forEach(function (r, i) {
-      var hack = state.rounds[i].kind === 'hack';
-      body.appendChild(el('h3', '', 'Round ' + (i + 1) + (hack ? ' · hack' : '') + ' · top 5'));
-      var list = el('ol');
-      r.top.forEach(function (chips) { list.appendChild(el('li', '', chips.join(' '))); });
-      body.appendChild(list);
-      var mine = report.mine[i];
-      body.appendChild(el('p', 'meta', (mine ? 'You: #' + mine.rank.toLocaleString('en-US') + ' of ' + mine.total.toLocaleString('en-US') : 'You did not play this round')
-        + ' · ' + r.players + (r.players === 1 ? ' player' : ' players')));
-    });
+    body.appendChild(el('p', 'meta', report.date + ' · ' + report.target + ' · code was ' + report.answer));
+    body.appendChild(el('h3', '', 'Most predictable codes · ' + report.theme));
+    var list = el('ol');
+    report.top.forEach(function (chips) { list.appendChild(el('li', '', chips.join(' '))); });
+    body.appendChild(list);
+    var mine = report.mine;
+    body.appendChild(el('p', 'meta', (mine ? 'You: #' + num(mine.rank) + ' of ' + num(mine.total) : 'You did not finish')
+      + ' · ' + report.players + (report.players === 1 ? ' player' : ' players')));
   }
 
   // The bot's guesses scroll past while the counter climbs to the player's code.
-  function replay(round, frames) {
+  function replay(frames) {
     var box = $('replay');
-    var result = state.results[round];
-    var hack = state.rounds[round].kind === 'hack';
+    var result = state.defend.result;
     var still = root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var list = $('guesses');
     list.textContent = '';
@@ -190,9 +233,9 @@
     $('counter').textContent = '#0';
     $('replayBtn').textContent = 'Skip';
     var done = false;
-    function add(frame, hit) {
-      $('counter').textContent = '#' + frame.n.toLocaleString('en-US');
-      list.appendChild(el('li', hit ? 'hit' : '', codeText(round, frame.code)));
+    function show(frame, hit) {
+      $('counter').textContent = '#' + num(frame.n);
+      list.appendChild(el('li', hit ? 'hit' : '', codeText(frame.code)));
       while (list.children.length > 4) list.removeChild(list.firstChild);
     }
     function finish() {
@@ -201,12 +244,11 @@
       timers.forEach(clearTimeout);
       timers = [];
       list.textContent = '';
-      add(frames[frames.length - 1], true);
-      var of = ' of ' + result.total.toLocaleString('en-US');
-      $('verdict').textContent = hack ? 'Your guess was #' + result.rank.toLocaleString('en-US') + of : 'BREACHED on guess #' + result.rank.toLocaleString('en-US') + of;
+      show(frames[frames.length - 1], true);
+      $('verdict').textContent = 'BREACHED on guess #' + num(result.rank) + ' of ' + num(result.total);
       $('points').textContent = '+' + result.points + ' points';
-      $('tip').textContent = state.rounds[round].tip;
-      $('replayBtn').textContent = state.over ? 'See result' : 'Next round';
+      $('tip').textContent = result.reasons.join(' ');
+      $('replayBtn').textContent = 'See result';
     }
     $('replayBtn').onclick = function () {
       if (!done) { finish(); return; }
@@ -216,43 +258,69 @@
     };
     box.oncancel = function (e) { e.preventDefault(); $('replayBtn').onclick(); };
     box.showModal();
-    // The hack round is a reveal, not an attack on your code.
-    if (hack || still || frames.length < 2) { finish(); return; }
+    if (still || frames.length < 2) { finish(); return; }
     var step = REPLAY_MS / frames.length;
-    frames.slice(0, -1).forEach(function (f, i) { timers.push(setTimeout(function () { add(f, false); }, i * step)); });
+    frames.slice(0, -1).forEach(function (f, i) { timers.push(setTimeout(function () { show(f, false); }, i * step)); });
     timers.push(setTimeout(finish, REPLAY_MS));
   }
 
-  function lock() {
-    if (busy || $('lockBtn').disabled) return;
+  function handle() {
+    try { return root.EntendreAccount.localHandle() || ''; } catch (e) { return ''; }
+  }
+
+  // Sends one guess or one locked code and takes the server's new state. `after` runs when it was accepted.
+  function send(body, working, after) {
+    if (busy) return;
     busy = true;
-    ready();
-    message('Locking…');
-    var round = state.round;
-    var handle = '';
-    try { handle = root.EntendreAccount.localHandle() || ''; } catch (e) { handle = ''; }
-    call('POST', { date: state.date, round: round, code: picks.slice(), display_name: handle }).then(function (data) {
+    if (state.phase === 'defend') ready(); else $('guessBtn').disabled = true;
+    message(working);
+    body.date = state.date;
+    body.display_name = handle();
+    call('POST', body).then(function (data) {
       busy = false;
-      if (!data.rounds) {
+      if (!data.phase) {
         if (data.error === 'new day') { load(); return; }
         throw new Error(data.error);
       }
       data.report = state.report;
       state = data;
-      picks = [];
       remember();
       message('');
-      // Another tab or device had already locked this round: show where the run is now.
-      if (data.status === 409 || !data.replay) { render(); return; }
-      if (data.over && root.KageGuest) {
-        var player = root.EntendreAccount.session && root.EntendreAccount.session();
-        if (player && player.isAnonymous) root.KageGuest.announce(handle);
-      }
-      replay(round, data.replay);
+      // Another tab or device had already moved this run on: show where it is now.
+      if (data.status === 409) { render(); return; }
+      after(data);
     }).catch(function () {
       busy = false;
-      ready();
-      message('Couldn’t lock that. Try again.');
+      if (state.phase === 'defend') ready(); else $('guessBtn').disabled = false;
+      message('Couldn’t send that. Try again.');
+    });
+  }
+
+  function guess(e) {
+    e.preventDefault();
+    if (busy) return;
+    var text = guessShape($('guess').value);
+    if (!text) { message('Use one word, a 2-digit number and one symbol, like TIGER42!'); return; }
+    var number = state.crack.guesses.length;
+    send({ guess: text, number: number }, 'Checking…', function () {
+      typed[number] = text;
+      $('guess').value = '';
+      render();
+      if (state.phase === 'crack') $('guess').focus();
+      else root.scrollTo(0, 0);
+    });
+  }
+
+  function lock() {
+    if (busy || $('lockBtn').disabled) return;
+    send({ code: picks.slice() }, 'Locking…', function (data) {
+      picks = [];
+      if (!data.replay) { render(); return; }
+      if (root.KageGuest) {
+        var player = root.EntendreAccount.session && root.EntendreAccount.session();
+        if (player && player.isAnonymous) root.KageGuest.announce(handle());
+      }
+      replay(data.replay);
     });
   }
 
@@ -260,7 +328,12 @@
     $('retry').hidden = true;
     message('');
     call('GET').then(function (data) {
-      if (!data.rounds) throw new Error(data.status + ' ' + data.error);
+      if (data.error === 'no puzzle today') {
+        $('title').textContent = 'No target today yet.';
+        message('Check back soon.');
+        return;
+      }
+      if (!data.phase) throw new Error(data.status + ' ' + data.error);
       state = data;
       picks = [];
       remember();
@@ -273,11 +346,17 @@
     });
   }
 
-  function share() {
-    var r = state.results;
+  // One row of squares per guess: word, number, symbol, order. No answers.
+  function shareText() {
     var day = new Date(state.date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-    var text = 'Breach ' + day + ' · survived ' + r.slice(0, 3).map(function (x) { return '#' + x.rank; }).join(' / ')
-      + ' · hack ' + r[3].points + ' pts · total ' + state.total + '/400 · ' + root.location.origin + '/breach/';
+    var rows = state.crack.guesses.map(function (m) {
+      return [m.word, m.number === 'right', m.symbol, m.order].map(function (ok) { return ok ? '🟩' : '⬛'; }).join('');
+    });
+    return ['Breach ' + day].concat(rows, 'Total ' + state.total + '/400', root.location.origin + '/breach/').join('\n');
+  }
+
+  function share() {
+    var text = shareText();
     var copy = function () {
       return root.navigator.clipboard.writeText(text).then(function () { $('shareMsg').textContent = 'Copied.'; }, function () { $('shareMsg').textContent = text; });
     };
@@ -285,6 +364,7 @@
     else copy();
   }
 
+  $('guessForm').onsubmit = guess;
   $('lockBtn').onclick = lock;
   $('retry').onclick = load;
   $('shareBtn').onclick = share;

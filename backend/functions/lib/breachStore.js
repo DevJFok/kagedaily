@@ -1,34 +1,24 @@
-// Firestore side of Breach.
-//   kagedaily_breach_v2_sets/{id}        theme, chips, seed weights, status (draft|approved), seq
-//   kagedaily_breach_v2_picks/{date}     the admin's day for a date (optional)
-//   kagedaily_breach_v2_schedule/{date}  the day's content, saved once and never recomputed
-//   kagedaily_breach_v2_counts/{date_r}  players, chip picks and exact codes locked in round r
-//   kagedaily_breach_v2_runs/{date_uid}  one player's locked rounds (one run per player per day)
+// Firestore side of Breach. Days and their answers are only ever added through the admin page.
+//   kagedaily_breach_v3_sets/{id}        target, clues, answer, defend chips and weights, status (draft|approved), seq
+//   kagedaily_breach_v3_picks/{date}     the admin's day for a date (optional)
+//   kagedaily_breach_v3_schedule/{date}  the day's content, saved once and never recomputed
+//   kagedaily_breach_v3_counts/{date}    players, chip picks and exact codes locked in the defend round
+//   kagedaily_breach_v3_runs/{date_uid}  one player's run: the marks of each guess (never the typed text) and the locked code
 const rules = require('./breachService');
 
-const SETS = 'kagedaily_breach_v2_sets';
-const PICKS = 'kagedaily_breach_v2_picks';
-const SCHEDULE = 'kagedaily_breach_v2_schedule';
-const COUNTS = 'kagedaily_breach_v2_counts';
-const RUNS = 'kagedaily_breach_v2_runs';
-const SEED = () => require('../data/breach-days.json').sets;
+const SETS = 'kagedaily_breach_v3_sets';
+const PICKS = 'kagedaily_breach_v3_picks';
+const SCHEDULE = 'kagedaily_breach_v3_schedule';
+const COUNTS = 'kagedaily_breach_v3_counts';
+const RUNS = 'kagedaily_breach_v3_runs';
 
 function createBreachStore(db) {
   const runRef = (date, uid) => db.doc(`${RUNS}/${date}_${uid}`);
-  const countRef = (date, round) => db.doc(`${COUNTS}/${date}_${round}`);
+  const countRef = (date) => db.doc(`${COUNTS}/${date}`);
+  const emptyRun = () => ({ guesses: [], defend: null });
 
-  // Adds days from the seed file that are not in Firestore yet. Edits made in Firestore are kept.
   async function sets() {
-    const col = db.collection(SETS);
-    let snap = await col.get();
-    const have = new Set(snap.docs.map((d) => d.id));
-    const missing = SEED().map((s, i) => ({ ...s, seq: i + 1 })).filter((s) => !have.has(s.id));
-    if (missing.length) {
-      const batch = db.batch();
-      missing.forEach((s) => batch.set(col.doc(s.id), { ...s, updated_at: new Date() }));
-      await batch.commit();
-      snap = await col.get();
-    }
+    const snap = await db.collection(SETS).get();
     return snap.docs.map((d) => ({ ...d.data(), id: d.id }));
   }
 
@@ -55,23 +45,37 @@ function createBreachStore(db) {
 
   async function run(date, uid) {
     const snap = await runRef(date, uid).get();
-    return snap.exists ? snap.data() : { rounds: [] };
+    return snap.exists ? snap.data() : emptyRun();
   }
 
-  // Scores the code against everyone who locked before, then adds it to the counts.
-  async function lock(today, uid, round, code) {
+  // Round 1: keeps only the marks of a guess. `guess` is already parsed.
+  async function guess(today, uid, number, parsed) {
     const ref = runRef(today.date, uid);
     return db.runTransaction(async (tx) => {
-      const [mine, tally] = await Promise.all([tx.get(ref), tx.get(countRef(today.date, round))]);
-      const before = mine.exists ? mine.data() : { rounds: [] };
-      if (round !== before.rounds.length) return { status: 409, run: before };
-      if (!rules.validCode(today, round, code)) return { status: 400, run: before };
-      const counts = tally.exists ? tally.data() : {};
-      const result = rules.score(today, round, counts, code);
-      const after = { rounds: before.rounds.concat({ code, ...result }) };
-      tx.set(countRef(today.date, round), rules.addCode(counts, round, code));
+      const snap = await tx.get(ref);
+      const before = snap.exists ? snap.data() : emptyRun();
+      if (rules.crackOver(before.guesses) || number !== before.guesses.length) return { status: 409, run: before };
+      const marks = rules.markGuess(rules.parseGuess(today.answer), parsed);
+      const after = { guesses: before.guesses.concat(marks), defend: null };
       tx.set(ref, { ...after, date: today.date, uid, recorded: false, updated_at: new Date() });
-      return { status: 200, run: after, result, replay: rules.replay(today, round, counts, code, result.rank) };
+      return { status: 200, run: after };
+    });
+  }
+
+  // Round 2: scores the code against everyone who locked before, then adds it to the counts.
+  async function lock(today, uid, code) {
+    const ref = runRef(today.date, uid);
+    return db.runTransaction(async (tx) => {
+      const [mine, tally] = await Promise.all([tx.get(ref), tx.get(countRef(today.date))]);
+      const before = mine.exists ? mine.data() : emptyRun();
+      if (!rules.crackOver(before.guesses) || before.defend) return { status: 409, run: before };
+      if (!rules.validCode(today, code)) return { status: 400, run: before };
+      const counts = tally.exists ? tally.data() : {};
+      const result = rules.score(today, counts, code);
+      const after = { guesses: before.guesses, defend: { code, ...result, reasons: rules.reasons(today, counts, code) } };
+      tx.set(countRef(today.date), rules.addCode(counts, code));
+      tx.set(ref, { ...after, date: today.date, uid, recorded: false, updated_at: new Date() });
+      return { status: 200, run: after, replay: rules.replay(today, counts, code, result.rank) };
     });
   }
 
@@ -79,19 +83,20 @@ function createBreachStore(db) {
     await runRef(date, uid).set({ recorded: true }, { merge: true });
   }
 
-  // The most predictable codes of a finished day.
+  // Yesterday's answer and the most predictable codes.
   async function report(date) {
     const past = await savedDay(date);
     if (!past) return null;
-    const rounds = await Promise.all(rules.ROUNDS.map(async (_, i) => {
-      const snap = await countRef(date, i).get();
-      const counts = snap.exists ? snap.data() : {};
-      return {
-        players: counts.players || 0,
-        top: rules.top(past, i, counts, 5).map((code) => code.map((token) => rules.chipText(past, i, token))),
-      };
-    }));
-    return { date, theme: past.theme, hack_theme: past.hack_theme, rounds };
+    const snap = await countRef(date).get();
+    const counts = snap.exists ? snap.data() : {};
+    return {
+      date,
+      target: past.target,
+      answer: past.answer,
+      theme: past.defend.theme,
+      players: counts.players || 0,
+      top: rules.top(past, counts, 5).map((code) => code.map((token) => rules.chipText(past, token))),
+    };
   }
 
   async function saveSet(set) {
@@ -108,9 +113,9 @@ function createBreachStore(db) {
     return Promise.all(dates.map(async (date) => {
       const [fixed, picked] = await Promise.all([savedDay(date), db.doc(`${PICKS}/${date}`).get()]);
       const id = picked.exists ? picked.data().set_id : null;
-      if (fixed) return { date, set_id: fixed.set_id, theme: fixed.theme, picked: !!id, locked: true };
+      if (fixed) return { date, set_id: fixed.set_id, target: fixed.target, picked: !!id, locked: true };
       const set = rules.setForDate(all, date, id);
-      return { date, set_id: set ? set.id : null, theme: set ? set.theme : '', picked: !!id, locked: false };
+      return { date, set_id: set ? set.id : null, target: set ? set.target : '', picked: !!id, locked: false };
     }));
   }
 
@@ -123,7 +128,7 @@ function createBreachStore(db) {
     return true;
   }
 
-  return { sets, day, run, lock, markRecorded, report, saveSet, schedule, setDay };
+  return { sets, day, run, guess, lock, markRecorded, report, saveSet, schedule, setDay };
 }
 
 module.exports = { createBreachStore };

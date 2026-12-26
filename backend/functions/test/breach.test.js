@@ -1,149 +1,143 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const rules = require('../lib/breachService');
+const fs = require('fs');
+const path = require('path');
+const B = require('../lib/breachService');
 const { createBreachStore } = require('../lib/breachStore');
-const seed = require('../data/breach-days.json').sets;
 
-const day = rules.buildDay(seed[0], '2026-12-25');
-const flat = (n) => new Array(n).fill(1);
-const even = { ...day, word_seeds: flat(12), number_seeds: flat(10), symbol_seeds: flat(10), hack_word_seeds: flat(12), hack_symbol_seeds: flat(10) };
-const W = (i) => rules.FIRST.word + i;
-const N = (i) => rules.FIRST.number + i;
-const S = (i) => rules.FIRST.symbol + i;
-
-test('there are 14 approved days and every one passes the admin checks', () => {
-  assert.strictEqual(seed.length, 14);
-  assert.strictEqual(new Set(seed.map((s) => s.id)).size, 14);
-  seed.forEach((s) => assert.deepStrictEqual([s.id, rules.checkSet(s).error], [s.id, undefined]));
+// Made up for these tests only: real days are added through the admin page and never committed.
+const SET = () => ({
+  id: 'test-day', status: 'approved', target: 'Test Person', clues: ['one', 'two', 'three'], answer: 'MAPLE42!',
+  defend: {
+    theme: 'Test theme',
+    words: ['ALPHA', 'BRAVO', 'DELTA', 'HOTEL', 'INDIA', 'ROMEO', 'TANGO', 'OSCAR', 'SIERRA', 'YANKE', 'LIMAS', 'KILOS'].map((w) => w.slice(0, 5)),
+    word_weights: [2, 40, 3, 5, 2, 9, 1, 30, 4, 2, 6, 1],
+    number_weights: [2, 30, 8, 9, 3, 4, 3, 40, 2, 2],
+    symbol_weights: [50, 10, 12, 8, 2, 3, 6, 9, 3, 1],
+  },
 });
+const DAY = () => B.buildDay(B.checkSet(SET()).set, '2027-01-05');
+const code = (word, number, a, b) => [word, 100 + number, 200 + a, 200 + b];
 
-test('code counts are 240, 7200, 144000 and 240 with any order allowed', () => {
-  assert.deepStrictEqual([0, 1, 2, 3].map((r) => rules.totalCodes(day, r)), [240, 7200, 144000, 240]);
-  assert.deepStrictEqual(rules.ORDERS.map((o) => o.length), [2, 6, 12, 2]);
-});
-
-test('with zero players the ranking comes from the seeds alone', () => {
-  // Golf: GREEN is the heaviest word and ! the heaviest symbol, word first.
-  assert.deepStrictEqual(rules.score(day, 0, {}, [W(0), S(0)]), { rank: 1, total: 240, points: 0 });
-  assert.deepStrictEqual(rules.score(day, 0, undefined, [W(0), S(0)]), rules.score(day, 0, {}, [W(0), S(0)]));
-  // The same chips the unusual way round are far harder to guess.
-  assert.ok(rules.score(day, 0, {}, [S(0), W(0)]).points > 40);
-});
-
-test('tied codes share the middle rank of their group', () => {
-  assert.strictEqual(rules.rankOf([5, 3, 3, 1], 1), 2.5);
-  assert.strictEqual(rules.rankOf([5, 3, 3, 1], 3), 4);
-  // Equal seeds: the 120 word-first codes tie at the top, the 120 symbol-first codes tie below.
-  assert.deepStrictEqual(rules.score(even, 0, {}, [W(3), S(3)]).rank, 60.5);
-  assert.deepStrictEqual(rules.score(even, 0, {}, [S(3), W(3)]).rank, 180.5);
-});
-
-test('defence points run from 0 to 100 and hack points are the reverse', () => {
-  assert.strictEqual(rules.pointsFor('defend', 1, 60), 0);
-  assert.strictEqual(rules.pointsFor('defend', 60, 60), 100);
-  assert.strictEqual(rules.pointsFor('hack', 1, 60), 100);
-  assert.strictEqual(rules.pointsFor('hack', 60, 60), 0);
-});
-
-test('players raise the weight of their chips, their order and their exact code', () => {
-  let counts = {};
-  for (let i = 0; i < 500; i++) counts = rules.addCode(counts, 0, [S(5), W(7)]);
-  assert.strictEqual(counts.players, 500);
-  assert.deepStrictEqual(rules.score(even, 0, counts, [S(5), W(7)]).rank, 1);
-  assert.deepStrictEqual(rules.addCode({}, 2, [S(1), W(0), S(1), N(4)]).picks, { symbol: { 1: 2 }, word: { 0: 1 }, number: { 4: 1 } });
-});
-
-test('codes and their numbers convert both ways', () => {
-  for (const [r, i] of [[0, 0], [0, 239], [1, 7199], [2, 0], [2, 143999], [2, 77777], [3, 5]]) {
-    assert.strictEqual(rules.indexOf(day, r, rules.codeAt(day, r, i)), i);
+test('a guess is one word, two digits and one symbol in any order', () => {
+  assert.deepEqual(B.parseGuess(' maple42! '), { order: ['word', 'number', 'symbol'], word: 'MAPLE', number: '42', symbol: '!' });
+  assert.deepEqual(B.parseGuess('#07cat').order, ['symbol', 'number', 'word']);
+  for (const bad of ['', 'MAPLE', 'MAPLE4!', 'MAPLE421!', 'MAPLE42', 'MAPLE42!!', 'MAPLE 42!', 'A1B2!', 'CAT42é', 'X'.repeat(18) + '42!', null]) {
+    assert.equal(B.parseGuess(bad), null, String(bad));
   }
-  assert.ok(rules.validCode(day, 2, [S(0), S(0), N(1), W(2)]));
-  assert.ok(!rules.validCode(day, 0, [W(12), S(0)]));
-  assert.ok(!rules.validCode(day, 0, [W(0), W(1)]));
-  assert.ok(!rules.validCode(day, 0, [W(0)]));
-  assert.ok(!rules.validCode(day, 0, [W(0), N(0)]));
-  assert.ok(!rules.validCode(day, 0, [String(W(0)), S(0)]));
 });
 
-test('the replay counts up to the player and ends on their code', () => {
-  const code = [S(4), W(10)];
-  const { rank } = rules.score(day, 0, {}, code);
-  const frames = rules.replay(day, 0, {}, code, rank);
-  assert.deepStrictEqual(frames[frames.length - 1], { n: Math.round(rank), code });
-  assert.ok(frames.every((f, i) => !i || f.n >= frames[i - 1].n));
-  assert.strictEqual(rules.replay(day, 0, {}, [W(0), S(0)], 1).length, 1);
+test('marks say which parts are right and which way the number lies', () => {
+  const answer = B.parseGuess('MAPLE42!');
+  assert.deepEqual(B.markGuess(answer, B.parseGuess('maple42!')), { word: true, number: 'right', symbol: true, order: true });
+  assert.deepEqual(B.markGuess(answer, B.parseGuess('!10oak')), { word: false, number: 'higher', symbol: true, order: false });
+  assert.equal(B.markGuess(answer, B.parseGuess('MAPLE99#')).number, 'lower');
 });
 
-test('the browser view holds no weights, counts or ranking before a lock', () => {
-  const view = rules.view(day, { rounds: [] });
-  assert.ok(!/"(\w*seeds|picks|players|weights?)":/.test(JSON.stringify(view)));
-  assert.deepStrictEqual(view.results, []);
-  assert.deepStrictEqual(view.rounds[2].trays.map((t) => [t.type, t.take]), [['word', 1], ['number', 1], ['symbol', 2]]);
+test('crack points fall with each guess and are nothing when it is never cracked', () => {
+  const miss = { word: false, number: 'higher', symbol: false, order: false };
+  const hit = { word: true, number: 'right', symbol: true, order: true };
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map((n) => B.crackPoints(Array(n).fill(miss).concat(hit))), [200, 170, 140, 110, 80, 50]);
+  assert.equal(B.crackPoints(Array(6).fill(miss)), 0);
+  assert.equal(B.crackOver(Array(5).fill(miss)), false);
+  assert.equal(B.crackOver(Array(6).fill(miss)), true);
 });
 
-test('admin checks reject words that are not 5 letters', () => {
-  const bad = { ...seed[0], words: ['PUTT'].concat(seed[0].words.slice(1)) };
-  assert.match(rules.checkSet(bad).error, /not exactly 5 letters/);
-  assert.match(rules.checkSet({ ...seed[0], number_seeds: [1] }).error, /number weights/);
-  assert.match(rules.checkSet({ ...seed[0], symbol_seeds: new Array(10).fill(0) }).error, /symbol weights/);
+test('every defend code has its own number and either symbol order is the same order', () => {
+  const day = DAY();
+  assert.equal(B.totalCodes(day), 144000);
+  for (const i of [0, 1, 999, 70000, 143999]) assert.equal(B.indexOf(day, B.codeAt(day, i)), i);
+  assert.ok(B.validCode(day, code(0, 1, 2, 3)));
+  assert.ok(B.validCode(day, [200, 0, 101, 201]));
+  for (const bad of [[0, 101, 200], [0, 1, 200, 201], [12, 101, 200, 201], [0, 101, 200, 300], 'x', null]) assert.equal(B.validCode(day, bad), false);
 });
 
-test('the automatic pick uses approved days only and follows an admin pick', () => {
-  const all = seed.map((s, i) => ({ ...s, seq: i + 1, status: i < 2 ? 'approved' : 'draft' }));
-  const ids = [0, 1, 2, 3].map((n) => rules.setForDate(all, rules.shiftDate('2026-12-25', n), null).id);
-  assert.deepStrictEqual(ids, [ids[0], ids[1], ids[0], ids[1]]);
-  assert.notStrictEqual(ids[0], ids[1]);
-  assert.strictEqual(rules.setForDate(all, '2026-12-25', seed[1].id).id, seed[1].id);
-  assert.strictEqual(rules.setForDate(all, '2026-12-25', seed[5].id).id, ids[0]);
+test('the obvious code is found early, an unusual one late, and points run from 0 to 200', () => {
+  const day = DAY();
+  const obvious = B.score(day, {}, code(1, 7, 0, 0));
+  const unusual = B.score(day, {}, [209, 108, 6, 204]);
+  assert.ok(obvious.rank < 5 && obvious.points <= 1, String(obvious.rank));
+  assert.ok(unusual.points > 150 && unusual.points <= 200, String(unusual.points));
 });
 
-test('Breach is switched on for staging only', () => {
-  assert.ok(rules.breachEnabled({ GCLOUD_PROJECT: 'swift-implement-516522-s8' }));
-  assert.ok(!rules.breachEnabled({ GCLOUD_PROJECT: 'kagedaily' }));
-  assert.ok(!rules.breachEnabled({}));
+test('a chip is not worth more for being first in the list', () => {
+  const day = DAY();
+  assert.ok(B.score(day, {}, code(1, 7, 0, 0)).rank < B.score(day, {}, code(0, 0, 0, 0)).rank);
 });
 
-// A small in-memory stand-in for the parts of Firestore the store uses.
+test('reasons name the obvious picks, and copying another player moves a code up', () => {
+  const day = DAY();
+  const why = B.reasons(day, {}, code(1, 7, 0, 0));
+  assert.match(why.join(' '), /order people use most/);
+  assert.match(why.join(' '), /BRAVO is an obvious word/);
+  assert.equal(why.length, 3);
+  const rare = [209, 108, 6, 204];
+  assert.match(B.reasons(day, {}, rare)[0], /dig for it/);
+  const counts = B.addCode({}, rare);
+  assert.ok(B.score(day, counts, rare).rank < B.score(day, {}, rare).rank);
+  assert.match(B.reasons(day, counts, rare).join(' '), /Someone else/);
+});
+
+test('the admin check accepts a good day and says what is wrong with a bad one', () => {
+  assert.ok(B.checkSet(SET()).ok);
+  const bad = (change) => { const s = SET(); change(s); return B.checkSet(s).error; };
+  assert.match(bad((s) => { s.clues = ['one']; }), /clues/);
+  assert.match(bad((s) => { s.answer = 'MAPLE!'; }), /answer/);
+  assert.match(bad((s) => { s.answer = 'MAPLE42^'; }), /symbol/);
+  assert.match(bad((s) => { s.defend.words[0] = 'TOOLONG'; }), /5 letters/);
+  assert.match(bad((s) => { s.defend.number_weights = [1]; }), /number weights/);
+});
+
+test('the browser never gets the answer, the weights or the defend round before cracking is over', () => {
+  const day = DAY();
+  const first = B.view(day, { guesses: [] });
+  const text = JSON.stringify(first);
+  assert.equal(first.phase, 'crack');
+  assert.equal(first.defend, null);
+  for (const secret of ['MAPLE', 'weights', 'Test theme', 'ALPHA']) assert.ok(!text.includes(secret), secret);
+  const miss = { word: false, number: 'higher', symbol: false, order: false };
+  const later = B.view(day, { guesses: Array(6).fill(miss) });
+  assert.equal(later.phase, 'defend');
+  assert.ok(!JSON.stringify(later).includes('MAPLE'));
+  assert.ok(!JSON.stringify(later).includes('weights'));
+  const words = later.defend.trays[0].chips;
+  assert.equal(words.length, 12);
+  assert.notDeepEqual(words.map((c) => c.token), [...Array(12).keys()], 'chips are shuffled');
+  words.forEach((c) => assert.equal(c.text, day.defend.words[c.token]));
+});
+
+// A tiny stand-in for Firestore.
 function fakeDb() {
-  const data = new Map();
-  const clone = (v) => (v === undefined ? v : JSON.parse(JSON.stringify(v)));
-  const doc = (path) => ({
-    path,
-    get: async () => ({ id: path.split('/')[1], exists: data.has(path), data: () => clone(data.get(path)) }),
-    set: async (v, o) => { data.set(path, o && o.merge ? { ...data.get(path), ...clone(v) } : clone(v)); },
-    delete: async () => { data.delete(path); },
-  });
+  const docs = new Map();
+  const snap = (p) => ({ exists: docs.has(p), data: () => structuredClone(docs.get(p)), id: p.split('/').pop() });
+  const doc = (p) => ({ path: p, get: async () => snap(p), set: async (v, o) => { docs.set(p, o && o.merge ? { ...docs.get(p), ...v } : v); }, delete: async () => docs.delete(p) });
   return {
+    docs,
     doc,
-    collection: (name) => ({
-      doc: (id) => doc(`${name}/${id}`),
-      get: async () => ({ docs: await Promise.all([...data.keys()].filter((k) => k.startsWith(name + '/')).map((k) => doc(k).get())) }),
-    }),
-    batch: () => { const ops = []; return { set: (r, v) => ops.push(() => r.set(v)), commit: async () => { for (const op of ops) await op(); } }; },
-    runTransaction: (fn) => fn({ get: (r) => r.get(), set: (r, v) => { r.set(v); } }),
+    collection: (name) => ({ get: async () => ({ docs: [...docs.keys()].filter((k) => k.startsWith(name + '/')).map(snap) }) }),
+    runTransaction: async (fn) => fn({ get: async (r) => snap(r.path), set: (r, v) => docs.set(r.path, v) }),
   };
 }
 
-test('a day is saved once, each round locks once and the score never changes', async () => {
+test('one run: marks are stored but never the typed text, then one locked code', async () => {
   const db = fakeDb();
   const store = createBreachStore(db);
-  const today = await store.day('2026-12-25');
-  assert.strictEqual((await store.sets()).length, 14);
-  await store.saveSet({ ...(await store.sets()).find((s) => s.id === today.set_id), theme: 'Changed later' });
-  assert.strictEqual((await store.day('2026-12-25')).theme, today.theme);
-  assert.strictEqual(await store.setDay('2026-12-25', 'golf-ceo'), false);
+  assert.equal(await store.day('2027-01-05'), null, 'no days until the admin adds one');
+  await store.saveSet(B.checkSet(SET()).set);
+  const day = await store.day('2027-01-05');
+  assert.equal((await store.lock(day, 'u', code(1, 7, 0, 0))).status, 409, 'cannot defend before cracking');
+  assert.equal((await store.guess(day, 'u', 0, B.parseGuess('SECRETWORD10#'))).status, 200);
+  assert.equal((await store.guess(day, 'u', 0, B.parseGuess('MAPLE42!'))).status, 409, 'a repeat of the same turn is ignored');
+  const hit = await store.guess(day, 'u', 1, B.parseGuess('MAPLE42!'));
+  assert.equal(B.view(day, hit.run).crack.points, 170);
+  assert.equal((await store.guess(day, 'u', 2, B.parseGuess('MAPLE42!'))).status, 409, 'no guesses after cracking it');
+  const locked = await store.lock(day, 'u', code(1, 7, 0, 0));
+  assert.equal(locked.status, 200);
+  assert.ok(locked.replay.length >= 1);
+  assert.equal((await store.lock(day, 'u', code(1, 7, 0, 1))).status, 409);
+  assert.ok(!JSON.stringify([...db.docs.entries()].filter(([k]) => k.includes('_runs/'))).includes('SECRETWORD'));
+});
 
-  const first = await store.lock(today, 'a', 0, [W(0), S(1)]);
-  assert.strictEqual(first.status, 200);
-  assert.strictEqual((await store.lock(today, 'a', 0, [W(5), S(4)])).status, 409);
-  assert.strictEqual((await store.lock(today, 'a', 2, [W(0), N(0), S(0), S(0)])).status, 409);
-  assert.strictEqual((await store.lock(today, 'a', 1, [W(99), N(0), S(0)])).status, 400);
-  for (const uid of ['b', 'c', 'd']) await store.lock(today, uid, 0, [S(4), W(5)]);
-  assert.deepStrictEqual((await store.run('2026-12-25', 'a')).rounds[0].points, first.result.points);
-
-  const report = await store.report('2026-12-25');
-  assert.strictEqual(report.rounds[0].players, 4);
-  assert.strictEqual(report.rounds[0].top.length, 5);
-  assert.strictEqual(report.rounds[1].players, 0);
-  assert.strictEqual(await store.report('2026-12-24'), null);
+test('no day with an answer is committed to the repo', () => {
+  assert.ok(!fs.existsSync(path.join(__dirname, '../data/breach-days.json')));
 });

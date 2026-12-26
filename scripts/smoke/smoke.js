@@ -114,20 +114,26 @@ async function orderUp(p) {
 }
 
 async function breach(p) {
-  await need(p, '#lockBtn, #done:not([hidden])');
-  if (!PLAY) return;
-  for (let round = 0; round < 4 && !(await seen(p, '#done')); round++) {
-    const slots = await p.locator('#slots .slot').count();
-    for (const type of ['word', 'symbol', 'number', 'symbol']) {
-      if ((await p.locator('#slots .slot.full').count()) < slots && (await p.locator('.tray.' + type).count())) {
-        await p.locator('.tray.' + type + ' .chip').nth(round).click();
-      }
-    }
+  // With no day loaded in the admin page there is nothing to play.
+  await need(p, '#crack:not([hidden]), #play:not([hidden]), #done:not([hidden]), h1:has-text("No target today")');
+  if (!PLAY || (await p.locator('h1').innerText()).includes('No target today')) return;
+  // Round 1: six fixed guesses in the right shape (one could even be right).
+  for (let i = 0; i < 6 && (await seen(p, '#crack')); i++) {
+    const before = await p.locator('#marks li').count();
+    await p.fill('#guess', ['ZEBRA10!', 'MANGO25#', 'RIVER40$', 'CLOUD55?', 'PIANO70*', 'TIGER85@'][i]);
+    await p.click('#guessBtn');
+    await p.waitForFunction((n) => document.querySelectorAll('#marks li').length > n || document.querySelector('#crack').hidden, before, { timeout: 20000 });
+  }
+  // Round 2: fill the four slots and lock.
+  if (await seen(p, '#play')) {
+    await p.locator('.tray.word .chip').nth(1).click();
+    await p.locator('.tray.number .chip').nth(2).click();
+    await p.locator('.tray.symbol .chip').nth(3).click();
+    await p.locator('.tray.symbol .chip').nth(4).click();
     await p.click('#lockBtn');
     await need(p, '#replay[open]');
     await sleep(4200);
     await p.click('#replayBtn');
-    await sleep(500);
   }
   await need(p, '#done');
   await p.reload();

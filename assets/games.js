@@ -140,11 +140,11 @@ window.KD_GAMES = [
     "stats_bucket": 10,
     "next_game": null,
     "item_type": null,
-    "items_per_day": 4,
+    "items_per_day": 2,
     "id": "breach",
     "name": "Breach",
     "tagline": "Outthink the crowd",
-    "blurb": "Build codes the Breach bot will guess last. Predictable picks fall first.",
+    "blurb": "Crack a code from clues, then defend your own.",
     "played_key": "breach_played",
     "scores_key": "breach_scores",
     "staging_only": true

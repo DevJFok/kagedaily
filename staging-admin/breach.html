@@ -12,6 +12,7 @@
   input, select, button { font: inherit; padding: 6px; box-sizing: border-box; min-width: 0; }
   button { padding: 8px 14px; }
   label { display: block; margin: 8px 0 2px; font-size: 13px; color: #555; }
+  textarea { display: block; width: 100%; margin-top: 2px; font: 13px ui-monospace, monospace; box-sizing: border-box; }
   label input, label select { display: block; width: 100%; margin-top: 2px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
   .cell { display: grid; grid-template-columns: minmax(0, 1fr) 62px; gap: 4px; align-items: center; }
@@ -31,18 +32,12 @@
   <h2>Next 14 days</h2>
   <p class="note">A date is fixed once the first player opens it. “Automatic” takes the approved days in turn.</p>
   <div id="dates"></div>
-  <h2>Edit a day</h2>
-  <label>Day<select id="setPick"></select></label>
-  <label>Theme (rounds 1 to 3)<input id="theme" maxlength="80"></label>
-  <label>Status<select id="status"><option value="draft">Draft</option><option value="approved">Approved</option></select></label>
-  <p class="note">The number beside a chip is its seed weight: higher means a more obvious choice.</p>
-  <h3>12 words (5 letters each)</h3><div class="grid" id="words"></div>
-  <h3>Number weights</h3><div class="grid" id="numbers"></div>
-  <h3>Symbol weights</h3><div class="grid" id="symbols"></div>
-  <label>Hack theme (round 4)<input id="hackTheme" maxlength="80"></label>
-  <h3>12 hack words (5 letters each)</h3><div class="grid" id="hackWords"></div>
-  <h3>Hack symbol weights</h3><div class="grid" id="hackSymbols"></div>
-  <p><button id="save" type="button">Save day</button></p>
+  <h2>Add or edit days</h2>
+  <p class="note">Paste one day or a whole list (JSON), then Save. A day with the same id is replaced. Answers are kept only in the database.</p>
+  <label>Load a saved day<select id="setPick"></select></label>
+  <p><button id="loadAll" type="button">Load all days</button></p>
+  <label>Days (JSON)<textarea id="json" rows="18" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea></label>
+  <p><button id="save" type="button">Save</button></p>
   <p id="saveMsg" role="status"></p>
 </div>
 <script src="../entendre/firebase-config.js"></script>
@@ -54,10 +49,7 @@
   var API = '/api/admin/breach';
   var auth = firebase.initializeApp(window.ENTENDRE_FIREBASE).auth();
   var $ = function (id) { return document.getElementById(id); };
-  var NUMBERS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
-  var SYMBOLS = ['!', '@', '#', '$', '%', '&', '*', '?', '.', '_'];
   var sets = [];
-  var current = '';
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -78,54 +70,8 @@
     });
   }
 
-  // chips = null: the chip itself is fixed and only its weight is edited.
-  function cells(host, fixed, count) {
-    var box = $(host);
-    box.textContent = '';
-    for (var i = 0; i < count; i++) {
-      var cell = el('div', 'cell');
-      var name = fixed ? el('span', '', fixed[i]) : el('input', 'chip');
-      var weight = el('input', 'weight');
-      weight.type = 'number';
-      weight.min = 0;
-      weight.max = 1000;
-      if (!fixed) name.setAttribute('aria-label', host + ' ' + (i + 1));
-      weight.setAttribute('aria-label', host + ' weight ' + (i + 1));
-      cell.appendChild(name);
-      cell.appendChild(weight);
-      box.appendChild(cell);
-    }
-  }
-  cells('words', null, 12);
-  cells('numbers', NUMBERS, 10);
-  cells('symbols', SYMBOLS, 10);
-  cells('hackWords', null, 12);
-  cells('hackSymbols', SYMBOLS, 10);
-
-  function fill(host, chips, weights) {
-    [].forEach.call($(host).children, function (cell, i) {
-      var chip = cell.querySelector('.chip');
-      if (chip) chip.value = chips ? chips[i] || '' : '';
-      cell.querySelector('.weight').value = weights && weights[i] != null ? weights[i] : 1;
-    });
-  }
-  var chipsOf = function (host) { return [].map.call($(host).querySelectorAll('.chip'), function (i) { return i.value.trim(); }); };
-  var weightsOf = function (host) { return [].map.call($(host).querySelectorAll('.weight'), function (i) { return i.value; }); };
-
-  function edit(id) {
-    current = id;
-    var s = sets.filter(function (x) { return x.id === id; })[0] || {};
-    $('setPick').value = id;
-    $('theme').value = s.theme || '';
-    $('status').value = s.status || 'draft';
-    $('hackTheme').value = s.hack_theme || '';
-    fill('words', s.words, s.word_seeds);
-    fill('numbers', null, s.number_seeds);
-    fill('symbols', null, s.symbol_seeds);
-    fill('hackWords', s.hack_words, s.hack_word_seeds);
-    fill('hackSymbols', null, s.hack_symbol_seeds);
-    $('saveMsg').textContent = '';
-  }
+  var plain = function (s) { var copy = {}; for (var k in s) if (k !== 'seq') copy[k] = s[k]; return copy; };
+  function show(value) { $('json').value = JSON.stringify(value, null, 1); $('saveMsg').textContent = ''; }
 
   function renderDates(days) {
     var host = $('dates');
@@ -133,12 +79,12 @@
     days.forEach(function (d) {
       var row = el('div', 'date');
       row.appendChild(el('span', '', d.date));
-      if (d.locked) row.appendChild(el('span', '', d.theme + ' (opened)'));
+      if (d.locked) row.appendChild(el('span', '', d.target + ' (opened)'));
       else {
         var select = el('select');
         select.setAttribute('aria-label', 'Day for ' + d.date);
-        select.appendChild(new Option('Automatic: ' + d.theme, ''));
-        sets.filter(function (s) { return s.status === 'approved'; }).forEach(function (s) { select.appendChild(new Option(s.theme, s.id)); });
+        select.appendChild(new Option('Automatic: ' + d.target, ''));
+        sets.filter(function (s) { return s.status === 'approved'; }).forEach(function (s) { select.appendChild(new Option(s.target, s.id)); });
         select.value = d.picked ? d.set_id : '';
         select.onchange = function () {
           $('msg').textContent = 'Saving…';
@@ -157,25 +103,25 @@
       sets = j.sets;
       var pick = $('setPick');
       pick.textContent = '';
-      pick.appendChild(new Option('New day…', ''));
-      sets.forEach(function (s) { pick.appendChild(new Option(s.theme + (s.status === 'draft' ? ' (draft)' : ''), s.id)); });
+      pick.appendChild(new Option(sets.length ? 'Pick a day…' : 'No days saved yet', ''));
+      sets.forEach(function (s) { pick.appendChild(new Option(s.target + (s.status === 'draft' ? ' (draft)' : ''), s.id)); });
       renderDates(j.days);
-      edit(current);
       $('app').hidden = false;
     });
   }
 
-  $('setPick').onchange = function () { edit(this.value); };
+  $('setPick').onchange = function () {
+    var id = this.value;
+    var found = sets.filter(function (x) { return x.id === id; })[0];
+    if (found) show(plain(found));
+  };
+  $('loadAll').onclick = function () { show(sets.map(plain)); };
   $('save').onclick = function () {
-    var set = {
-      id: current, theme: $('theme').value, status: $('status').value, hack_theme: $('hackTheme').value,
-      words: chipsOf('words'), word_seeds: weightsOf('words'), number_seeds: weightsOf('numbers'), symbol_seeds: weightsOf('symbols'),
-      hack_words: chipsOf('hackWords'), hack_word_seeds: weightsOf('hackWords'), hack_symbol_seeds: weightsOf('hackSymbols')
-    };
+    var parsed;
+    try { parsed = JSON.parse($('json').value); } catch (e) { $('saveMsg').textContent = 'That is not valid JSON.'; return; }
     $('saveMsg').textContent = 'Saving…';
-    api({ action: 'save_set', set: set, create: !current }).then(function (j) {
-      current = j.set.id;
-      return load().then(function () { $('saveMsg').textContent = 'Saved ' + j.set.theme + '.'; });
+    api({ action: 'save_sets', sets: [].concat(parsed) }).then(function (j) {
+      return load().then(function () { $('saveMsg').textContent = 'Saved ' + j.saved + (j.saved === 1 ? ' day.' : ' days.'); });
     }).catch(function (e) { $('saveMsg').textContent = e.message; });
   };
 

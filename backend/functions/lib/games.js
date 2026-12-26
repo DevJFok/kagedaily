@@ -36,8 +36,8 @@ const REGISTRY = [
   g({
     id: 'breach', name: 'Breach', on_leaderboard: true, par: 300, stats_bucket: 10, colour: '#39ffb0', max_score: 400,
     logo: 'breach/logo.svg', tagline: 'Outthink the crowd',
-    blurb: 'Build codes the Breach bot will guess last. Predictable picks fall first.',
-    played_key: 'breach_played', scores_key: 'breach_scores', items_per_day: 4,
+    blurb: 'Crack a code from clues, then defend your own.',
+    played_key: 'breach_played', scores_key: 'breach_scores', items_per_day: 2,
     staging_only: true,
   }),
   g({ id: 'stock', name: 'Call the Close', status: 'archived', stats_bucket: 10 }),

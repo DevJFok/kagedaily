@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Breach · Kage Daily</title>
-<meta name="description" content="Build codes the Breach bot will guess last. A new target every day.">
+<meta name="description" content="Crack a fictional code from clues, then defend your own. A new target every day.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kage Daily">
 <meta property="og:title" content="Breach · Kage Daily">
-<meta property="og:description" content="Build codes the Breach bot will guess last. A new target every day.">
+<meta property="og:description" content="Crack a fictional code from clues, then defend your own. A new target every day.">
 <meta property="og:url" content="https://kagedaily.com/breach/">
 <meta property="og:image" content="https://kagedaily.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -16,7 +16,7 @@
 <meta property="og:image:alt" content="Kage Daily">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Breach · Kage Daily">
-<meta name="twitter:description" content="Build codes the Breach bot will guess last. A new target every day.">
+<meta name="twitter:description" content="Crack a fictional code from clues, then defend your own. A new target every day.">
 <meta name="twitter:image" content="https://kagedaily.com/assets/og-image.png">
 <link rel="stylesheet" href="../assets/site-chrome.css">
 <link rel="stylesheet" href="style.css">
@@ -51,10 +51,22 @@
   <p class="status" id="status" role="status"></p>
   <button type="button" class="btn" id="retry" hidden>Try again</button>
 
+  <section id="crack" hidden>
+    <ul class="clues" id="clues"></ul>
+    <p class="meta" id="policy"></p>
+    <ol class="marks" id="marks"></ol>
+    <form id="guessForm" autocomplete="off">
+      <input id="guess" name="breach-guess" type="text" maxlength="20" placeholder="e.g. TIGER42!" aria-label="Your guess" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
+      <button type="submit" class="btn primary" id="guessBtn">Guess</button>
+    </form>
+    <p class="warn">Never use a real password.</p>
+  </section>
+
   <section id="play" hidden>
+    <p class="meta" id="crackLine"></p>
     <div class="slots" id="slots" aria-label="Your code"></div>
     <p class="hint">Tap chips in any order. Tap a slot to remove it.</p>
-    <p class="warn">Game codes only. Never use a real password.</p>
+    <p class="warn">Never use a real password.</p>
     <div id="trays"></div>
     <div class="dock"><button type="button" class="btn primary" id="lockBtn" disabled>Lock code</button></div>
   </section>
@@ -62,10 +74,11 @@
   <section id="done" hidden>
     <p class="total" id="total"></p>
     <ol class="rows" id="rows"></ol>
+    <ol class="marks" id="doneMarks" aria-label="Your guesses"></ol>
     <button type="button" class="btn primary" id="shareBtn">Share result</button>
     <p class="status" id="shareMsg" role="status"></p>
     <a class="btn" id="nextGameBtn" hidden>Next game</a>
-    <p class="warn">Game codes only. Never use a real password.</p>
+    <p class="warn">Never use a real password.</p>
   </section>
 
   <details id="report" hidden>
@@ -86,11 +99,11 @@
 
 <dialog class="howto-dialog" id="howto" aria-labelledby="howto-title">
   <h2 id="howto-title">How to play Breach</h2>
-  <p>The Breach bot cracks codes by trying the most predictable ones first. It is a game script, not a live AI. Think differently from the crowd to survive.</p>
-  <p>Rounds 1 to 3: tap chips to fill the slots, in any order you like, then lock your code. The later the bot reaches it, the more you score, up to 100.</p>
-  <p>Round 4 is the hack: with a new target, guess the most popular code. The closer to the top, the more you score.</p>
-  <p>What counts as popular comes from the other players and from the obvious choices for the day’s theme. Your score is fixed when you lock. One run a day, new at midnight New York time.</p>
-  <p><b>Game codes only. Never use a real password.</b></p>
+  <p><b>Round 1, crack.</b> A made-up person has a code: one word, a 2-digit number and one symbol, in some order. Read the clues and type a guess. You get 6.</p>
+  <p>Each guess tells you if the word is right, if the number should be higher or lower, if the symbol is right and if the order is right. Cracking it scores 200 on your first guess, then 170, 140, 110, 80 and 50.</p>
+  <p><b>Round 2, defend.</b> Tap chips to make your own code. The Breach bot tries the most predictable codes first. The later it reaches yours, the more you score, up to 200. It is a game script, not a live AI.</p>
+  <p>One run a day, new at midnight New York time.</p>
+  <p><b>Never use a real password.</b></p>
   <form method="dialog"><button>Got it</button></form>
 </dialog>
 

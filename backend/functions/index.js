@@ -1285,7 +1285,8 @@ if (orderUpEnabled(process.env)) {
   });
 }
 
-// Breach (staging only). GET /api/breach returns today's run; POST locks one round's code { date, round, code }.
+// Breach (staging only). GET /api/breach returns today's run. POST { date, guess, number } checks one crack guess;
+// POST { date, code } locks the defend code. The typed guess is compared and dropped: never stored or logged.
 // The player is identified by their ID token (Google or anonymous): one run per player per day.
 if (breach.breachEnabled(process.env)) {
   const reports = new Map(); // yesterday cannot change, so each instance reads it once
@@ -1314,13 +1315,19 @@ if (breach.breachEnabled(process.env)) {
         const body = bodyOf(req);
         if (body.date !== today) return res.status(409).json({ ok: false, error: 'new day' });
         handle = publicHandle(body.display_name);
-        ({ run, status, replay = null } = await store.lock(day, uid, Number(body.round), body.code));
-        if (status === 400) return res.status(400).json({ ok: false, error: 'bad code' });
+        if (body.guess !== undefined) {
+          const parsed = breach.parseGuess(body.guess);
+          if (!parsed) return res.status(400).json({ ok: false, error: 'bad guess' });
+          ({ run, status } = await store.guess(day, uid, Number(body.number), parsed));
+        } else {
+          ({ run, status, replay = null } = await store.lock(day, uid, body.code));
+          if (status === 400) return res.status(400).json({ ok: false, error: 'bad code' });
+        }
       } else {
         run = await store.run(today, uid);
       }
       const seen = breach.view(day, run);
-      if (seen.over && !run.recorded) {
+      if (seen.phase === 'done' && !run.recorded) {
         try {
           const saved = await submitScore(createFirestoreStore(), {
             game_id: 'breach', date: today, category_a: 'breach', category_b: 'daily', score: seen.total,
@@ -1339,8 +1346,8 @@ if (breach.breachEnabled(process.env)) {
           if (built) reports.set(last, built);
         }
         if (reports.has(last)) {
-          const mine = (await store.run(last, uid)).rounds || [];
-          report = { ...reports.get(last), mine: mine.map((r) => ({ rank: Math.max(1, Math.round(r.rank)), total: r.total })) };
+          const mine = (await store.run(last, uid)).defend;
+          report = { ...reports.get(last), mine: mine ? { rank: Math.max(1, Math.round(mine.rank)), total: mine.total } : null };
         }
       }
       return res.status(status).json({ ...seen, replay, report });
@@ -1365,13 +1372,15 @@ if (breach.breachEnabled(process.env)) {
         return res.json({ ok: true, today, sets, days: await store.schedule(dates) });
       }
       const body = bodyOf(req);
-      if (body.action === 'save_set') {
-        const checked = breach.checkSet(body.set);
-        if (!checked.ok) return res.status(400).json(checked);
-        if (body.create === true && (await store.sets()).some((s) => s.id === checked.set.id)) {
-          return res.status(400).json({ ok: false, error: 'a day with that theme already exists' });
-        }
-        return res.json({ ok: true, set: await store.saveSet(checked.set) });
+      if (body.action === 'save_sets') {
+        // One day or a pasted list of days; nothing is saved unless every one passes the checks.
+        const list = Array.isArray(body.sets) ? body.sets : [];
+        if (!list.length || list.length > 60) return res.status(400).json({ ok: false, error: 'paste 1 to 60 days' });
+        const checked = list.map((set) => breach.checkSet(set));
+        const bad = checked.findIndex((c) => !c.ok);
+        if (bad >= 0) return res.status(400).json({ ok: false, error: 'day ' + (bad + 1) + ': ' + checked[bad].error });
+        for (const c of checked) await store.saveSet(c.set);
+        return res.json({ ok: true, saved: checked.length });
       }
       if (body.action === 'set_day') {
         const date = String(body.date || '');
