@@ -75,6 +75,8 @@ async function madeHere(p) {
   await need(p, '#playDaily');
   if (!PLAY) return;
   await p.click('#playDaily');
+  // The game opens once the day's products have arrived, which can be slow on a cold server.
+  await p.locator('#start').waitFor({ state: 'hidden', timeout: 45000 });
   for (let round = 0; round < 5; round++) {
     await need(p, '#lockBtn');
     await sleep(1500);
