@@ -57,12 +57,17 @@
 
   function hide() { if (box()) box().hidden = true; }
 
-  function draw(stats, score) {
+  function draw(stats, score, game) {
     var el = box();
     if (!el) return;
     el.hidden = false;
     el.innerHTML = (stats ? '<svg viewBox="0 0 140 84" role="img" aria-label="Today’s scores with yours marked">'
-      + svgFor(stats, score) + '</svg>' : '') + '<p class="sc-note">' + message(stats) + '</p>';
+      + svgFor(stats, score) + '</svg>' : '') + '<p class="sc-note">' + message(stats) + '</p>' + targetNote(game, score);
+  }
+
+  function targetNote(game, score) {
+    var t = game && root.KDTargets ? root.KDTargets.list(game) : [];
+    return t.length ? '<p class="sc-note">Targets: ' + root.KDTargets.line(t, score) + '</p>' : '';
   }
 
   function read(key) { try { return JSON.parse(root.localStorage.getItem(key)); } catch (e) { return null; } }
@@ -86,15 +91,15 @@
       }, function () { if (o.onSaved) o.onSaved(false); });
     }
     if (last && last.date === o.date && last.score === o.score) {
-      draw(last.stats, o.score);
+      draw(last.stats, o.score, o.game);
       if (o.onSaved) { if (last.saved) o.onSaved(true); else post(last.stats); }
       return Promise.resolve();
     }
     var get = root.scoreStats ? root.scoreStats(o.date, o.a, o.b, o.score, 'daily', o.game) : Promise.resolve(null);
     return get.catch(function () { return null; }).then(function (stats) {
-      draw(stats, o.score);
-      if (o.post === false) return;
+      draw(stats, o.score, o.game);
       if (stats) write(key, { date: o.date, score: o.score, stats: stats });
+      if (o.post === false) return;
       post(stats);
     });
   }

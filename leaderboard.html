@@ -54,6 +54,7 @@
   .board-card, .board-tab { -webkit-tap-highlight-color: transparent; }
   .board-card { display: block; width: 100%; margin: 0 0 8px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: #221f1c; color: var(--cream); font: inherit; font-size: 14px; text-align: left; font-variant-numeric: tabular-nums; }
   button.board-card { cursor: pointer; }
+  .board-targets { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; border-style: dashed; background: transparent; }
   .board-line { display: flex; align-items: center; gap: 10px; }
   .board-rank { min-width: 2ch; color: var(--muted); }
   .board-name { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
@@ -131,6 +132,7 @@
 <script src="entendre/account.js"></script>
 <script src="assets/site-chrome.js"></script>
 <script src="assets/games.js"></script>
+<script src="assets/targets.js"></script>
 <script>
   (function () {
     var TZ = 'America/New_York';
@@ -245,6 +247,14 @@
       }
       if (!entries.length) {
         body.appendChild(el('p', 'board-empty', 'No scores yet today. Finish a daily game to appear here (anonymous players get a random name).'));
+      }
+      var targets = window.KDTargets ? window.KDTargets.list(oneGame ? view : null, GAME_IDS.length) : [];
+      if (targets.length) {
+        var mine = me ? (oneGame ? (typeof me.score === 'number' ? me.score : me[view]) : me.overall) : undefined;
+        var goal = el('div', 'board-card board-targets');
+        goal.appendChild(el('span', '', 'Today’s targets'));
+        goal.appendChild(el('b', '', window.KDTargets.line(targets, mine)));
+        body.appendChild(goal);
       }
       entries.forEach(function (e) { body.appendChild(playerCard(view, e, false)); });
       if (me) body.appendChild(playerCard(view, me, true));

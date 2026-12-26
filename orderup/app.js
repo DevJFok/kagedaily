@@ -494,7 +494,7 @@
       return new Array(green + 1).join('🟩') + new Array(Math.floor(state.total / 4) - green + 1).join('⬜') + ' ' + r.placed + '/' + state.total;
     });
     var best = state.topics * state.total * (state.total + 1) / 2;
-    return ['OrderUp · ' + day + ' · ' + state.day_score + '/' + best].concat(lines, root.location.origin + '/orderup/').join('\n');
+    return ['OrderUp · ' + day + ' · ' + state.day_score + '/' + best].concat(lines, 'Can you beat me? ' + root.location.origin + '/orderup/').join('\n');
   }
 
   function copyText(text) {

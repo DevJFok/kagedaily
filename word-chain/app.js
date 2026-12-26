@@ -507,7 +507,7 @@
       dateLabel: new Date(state.daily.date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }),
       score: s.score,
       longest: s.longestWordLength,
-      url: root.location.origin + '/word-chain/',
+      url: 'Can you beat me? ' + root.location.origin + '/word-chain/',
     });
     if (root.navigator && navigator.share) {
       navigator.share({ text: text }).catch(function () {});
