@@ -1,0 +1,22 @@
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const path = require('path');
+const T = require('./tutorial');
+
+const store = (o) => ({ length: Object.keys(o).length, key: (i) => Object.keys(o)[i], getItem: (k) => (k in o ? o[k] : null) });
+
+test('every guide picture exists', () => {
+  for (const pages of Object.values(T.GUIDES)) {
+    for (const p of pages) if (p.img) assert.ok(fs.existsSync(path.join(__dirname, 'tutorial', p.img + '.webp')), p.img);
+  }
+});
+
+test('opens only for someone new to the game, and not over a room invite', () => {
+  assert.equal(T.gameFromPath('/word-chain/'), 'word-chain');
+  assert.equal(T.isNewPlayer('word-chain', store({}), ''), true);
+  assert.equal(T.isNewPlayer('word-chain', store({ staircase_played: '[]' }), ''), true);
+  assert.equal(T.isNewPlayer('word-chain', store({ word_chain_played: '[]' }), ''), false);
+  assert.equal(T.isNewPlayer('word-chain', store({ 'kd_tutorial_word-chain': '1' }), ''), false);
+  assert.equal(T.isNewPlayer('word-chain', store({}), '?room=12345'), false);
+});
