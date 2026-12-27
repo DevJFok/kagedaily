@@ -4,7 +4,6 @@
 
   var GAME_TZ = 'America/New_York';
   var LETTERS = 'abcdefghijklmnopqrstuvwxyz';
-  var EASY = 'abcdefghijklmnoprstuvwy';
 
   function gameDate(d) {
     return new Intl.DateTimeFormat('en-CA', {
@@ -27,14 +26,14 @@
     '2026-12-30': ['b', 'city'],
     '2026-12-31': ['t', 'color'],
     '2027-01-01': ['c', 'occupation'],
-    '2027-01-02': ['l', 'body part'],
+    '2027-01-02': ['q', 'body part'],
     '2027-01-03': ['p', 'plants'],
     '2027-01-04': ['a', 'things in space'],
     '2027-01-05': ['r', 'animal'],
-    '2027-01-06': ['h', 'food'],
+    '2027-01-06': ['x', 'food'],
     '2027-01-07': ['f', 'city'],
     '2027-01-08': ['d', 'color'],
-    '2027-01-09': ['g', 'occupation'],
+    '2027-01-09': ['z', 'occupation'],
     '2027-01-10': ['w', 'body part'],
     '2027-01-11': ['e', 'plants']
   };
@@ -42,9 +41,7 @@
   // Deterministic a–z pick from the calendar day so every player shares the same letter.
   function letterForDate(dateStr) {
     if (PLAN[dateStr]) return PLAN[dateStr][0];
-    var letter = LETTERS.charAt(hashDate(dateStr) % LETTERS.length);
-    // Q, X and Z are too hard for a daily round (the admin can still schedule them). Only those days are re-picked.
-    return 'qxz'.indexOf(letter) < 0 ? letter : EASY.charAt(hashDate(dateStr) % EASY.length);
+    return LETTERS.charAt(hashDate(dateStr) % LETTERS.length);
   }
 
   // Theme of the day: a word in this category counts double. Only categories with plenty of words.
@@ -59,7 +56,7 @@
   // A private room game gets its own letter and theme. rand is for tests.
   function randomRound(rand) {
     var r = typeof rand === 'function' ? rand : Math.random;
-    return { letter: EASY.charAt(Math.floor(r() * EASY.length)), theme: THEMES[Math.floor(r() * THEMES.length)] };
+    return { letter: LETTERS.charAt(Math.floor(r() * LETTERS.length)), theme: THEMES[Math.floor(r() * THEMES.length)] };
   }
 
   // Scheduled themes from the same rows as the letters: { 'YYYY-MM-DD': 'category' }.
