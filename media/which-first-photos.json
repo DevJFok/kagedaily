@@ -1,0 +1,917 @@
+{
+ "packs": [
+  {
+   "id": "landmarks-v1",
+   "theme": "Landmarks",
+   "pairs": [
+    [
+     {
+      "key": "colosseum",
+      "caption": "The Colosseum",
+      "year": 80,
+      "wiki": "Colosseum"
+     },
+     {
+      "key": "burj-khalifa",
+      "caption": "Burj Khalifa",
+      "year": 2010,
+      "wiki": "Burj Khalifa"
+     }
+    ],
+    [
+     {
+      "key": "hagia-sophia",
+      "caption": "Hagia Sophia",
+      "year": 537,
+      "wiki": "Hagia Sophia"
+     },
+     {
+      "key": "pisa",
+      "caption": "Leaning Tower of Pisa",
+      "year": 1372,
+      "wiki": "Leaning Tower of Pisa"
+     }
+    ],
+    [
+     {
+      "key": "taj-mahal",
+      "caption": "Taj Mahal",
+      "year": 1653,
+      "wiki": "Taj Mahal"
+     },
+     {
+      "key": "sydney-opera",
+      "caption": "Sydney Opera House",
+      "year": 1973,
+      "wiki": "Sydney Opera House"
+     }
+    ],
+    [
+     {
+      "key": "eiffel",
+      "caption": "Eiffel Tower",
+      "year": 1889,
+      "wiki": "Eiffel Tower"
+     },
+     {
+      "key": "golden-gate",
+      "caption": "Golden Gate Bridge",
+      "year": 1937,
+      "wiki": "Golden Gate Bridge"
+     }
+    ],
+    [
+     {
+      "key": "liberty",
+      "caption": "Statue of Liberty",
+      "year": 1886,
+      "wiki": "Statue of Liberty"
+     },
+     {
+      "key": "tower-bridge",
+      "caption": "Tower Bridge",
+      "year": 1894,
+      "wiki": "Tower Bridge"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "transport-v1",
+   "theme": "Getting around",
+   "pairs": [
+    [
+     {
+      "key": "benz",
+      "caption": "Benz Patent-Motorwagen",
+      "year": 1886,
+      "wiki": "Benz Patent-Motorwagen"
+     },
+     {
+      "key": "a380",
+      "caption": "Airbus A380",
+      "year": 2005,
+      "wiki": "Airbus A380"
+     }
+    ],
+    [
+     {
+      "key": "rocket",
+      "caption": "Stephenson’s Rocket",
+      "year": 1829,
+      "wiki": "Stephenson's Rocket"
+     },
+     {
+      "key": "shinkansen",
+      "caption": "First bullet train",
+      "year": 1964,
+      "wiki": "0 Series Shinkansen"
+     }
+    ],
+    [
+     {
+      "key": "model-t",
+      "caption": "Ford Model T",
+      "year": 1908,
+      "wiki": "Ford Model T"
+     },
+     {
+      "key": "mini",
+      "caption": "The original Mini",
+      "year": 1959,
+      "wiki": "Mini"
+     }
+    ],
+    [
+     {
+      "key": "dc3",
+      "caption": "Douglas DC-3",
+      "year": 1935,
+      "wiki": "Douglas DC-3"
+     },
+     {
+      "key": "vespa",
+      "caption": "Vespa scooter",
+      "year": 1946,
+      "wiki": "Vespa"
+     }
+    ],
+    [
+     {
+      "key": "concorde",
+      "caption": "Concorde",
+      "year": 1969,
+      "wiki": "Concorde"
+     },
+     {
+      "key": "shuttle",
+      "caption": "Space Shuttle Columbia launch",
+      "year": 1981,
+      "wiki": "STS-1"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "gadgets-v1",
+   "theme": "Gadgets",
+   "pairs": [
+    [
+     {
+      "key": "brownie",
+      "caption": "Kodak Brownie camera",
+      "year": 1900,
+      "wiki": "Brownie (camera)"
+     },
+     {
+      "key": "ipad",
+      "caption": "Apple iPad",
+      "year": 2010,
+      "wiki": "IPad (1st generation)"
+     }
+    ],
+    [
+     {
+      "key": "sx70",
+      "caption": "Polaroid SX-70",
+      "year": 1972,
+      "wiki": "Polaroid SX-70"
+     },
+     {
+      "key": "apple-watch",
+      "caption": "Apple Watch",
+      "year": 2015,
+      "wiki": "Apple Watch"
+     }
+    ],
+    [
+     {
+      "key": "walkman",
+      "caption": "Sony Walkman",
+      "year": 1979,
+      "wiki": "Walkman"
+     },
+     {
+      "key": "ipod",
+      "caption": "Apple iPod",
+      "year": 2001,
+      "wiki": "IPod"
+     }
+    ],
+    [
+     {
+      "key": "c64",
+      "caption": "Commodore 64",
+      "year": 1982,
+      "wiki": "Commodore 64"
+     },
+     {
+      "key": "tamagotchi",
+      "caption": "Tamagotchi",
+      "year": 1996,
+      "wiki": "Tamagotchi"
+     }
+    ],
+    [
+     {
+      "key": "mac128",
+      "caption": "Apple Macintosh",
+      "year": 1984,
+      "wiki": "Macintosh 128K"
+     },
+     {
+      "key": "gameboy",
+      "caption": "Nintendo Game Boy",
+      "year": 1989,
+      "wiki": "Game Boy"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "consoles-v1",
+   "theme": "Game consoles",
+   "pairs": [
+    [
+     {
+      "key": "odyssey",
+      "caption": "Magnavox Odyssey",
+      "year": 1972,
+      "wiki": "Magnavox Odyssey"
+     },
+     {
+      "key": "switch",
+      "caption": "Nintendo Switch",
+      "year": 2017,
+      "wiki": "Nintendo Switch"
+     }
+    ],
+    [
+     {
+      "key": "atari2600",
+      "caption": "Atari 2600",
+      "year": 1977,
+      "wiki": "Atari 2600"
+     },
+     {
+      "key": "wii",
+      "caption": "Nintendo Wii",
+      "year": 2006,
+      "wiki": "Wii"
+     }
+    ],
+    [
+     {
+      "key": "famicom",
+      "caption": "Nintendo Famicom",
+      "year": 1983,
+      "wiki": "Nintendo Entertainment System"
+     },
+     {
+      "key": "dreamcast",
+      "caption": "Sega Dreamcast",
+      "year": 1998,
+      "wiki": "Dreamcast"
+     }
+    ],
+    [
+     {
+      "key": "megadrive",
+      "caption": "Sega Mega Drive",
+      "year": 1988,
+      "wiki": "Sega Genesis"
+     },
+     {
+      "key": "playstation",
+      "caption": "Sony PlayStation",
+      "year": 1994,
+      "wiki": "PlayStation (console)"
+     }
+    ],
+    [
+     {
+      "key": "n64",
+      "caption": "Nintendo 64",
+      "year": 1996,
+      "wiki": "Nintendo 64"
+     },
+     {
+      "key": "xbox",
+      "caption": "Microsoft Xbox",
+      "year": 2001,
+      "wiki": "Xbox (console)"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "space-v1",
+   "theme": "Space",
+   "pairs": [
+    [
+     {
+      "key": "sputnik",
+      "caption": "Sputnik 1",
+      "year": 1957,
+      "wiki": "Sputnik 1"
+     },
+     {
+      "key": "jwst",
+      "caption": "James Webb Space Telescope",
+      "year": 2021,
+      "wiki": "James Webb Space Telescope"
+     }
+    ],
+    [
+     {
+      "key": "apollo11",
+      "caption": "Apollo 11 on the Moon",
+      "year": 1969,
+      "wiki": "Apollo 11"
+     },
+     {
+      "key": "curiosity",
+      "caption": "Curiosity rover lands on Mars",
+      "year": 2012,
+      "wiki": "Curiosity (rover)"
+     }
+    ],
+    [
+     {
+      "key": "mir",
+      "caption": "Mir space station",
+      "year": 1986,
+      "wiki": "Mir"
+     },
+     {
+      "key": "falcon-heavy",
+      "caption": "First Falcon Heavy launch",
+      "year": 2018,
+      "wiki": "Falcon Heavy test flight"
+     }
+    ],
+    [
+     {
+      "key": "skylab",
+      "caption": "Skylab station",
+      "year": 1973,
+      "wiki": "Skylab"
+     },
+     {
+      "key": "iss",
+      "caption": "International Space Station begins",
+      "year": 1998,
+      "wiki": "International Space Station"
+     }
+    ],
+    [
+     {
+      "key": "voyager",
+      "caption": "Voyager probe",
+      "year": 1977,
+      "wiki": "Voyager 1"
+     },
+     {
+      "key": "hubble",
+      "caption": "Hubble Space Telescope",
+      "year": 1990,
+      "wiki": "Hubble Space Telescope"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "spans-v1",
+   "theme": "Bridges and towers",
+   "pairs": [
+    [
+     {
+      "key": "brooklyn",
+      "caption": "Brooklyn Bridge",
+      "year": 1883,
+      "wiki": "Brooklyn Bridge"
+     },
+     {
+      "key": "millau",
+      "caption": "Millau Viaduct",
+      "year": 2004,
+      "wiki": "Millau Viaduct"
+     }
+    ],
+    [
+     {
+      "key": "washington",
+      "caption": "Washington Monument",
+      "year": 1884,
+      "wiki": "Washington Monument"
+     },
+     {
+      "key": "london-eye",
+      "caption": "London Eye",
+      "year": 2000,
+      "wiki": "London Eye"
+     }
+    ],
+    [
+     {
+      "key": "harbour-bridge",
+      "caption": "Sydney Harbour Bridge",
+      "year": 1932,
+      "wiki": "Sydney Harbour Bridge"
+     },
+     {
+      "key": "petronas",
+      "caption": "Petronas Towers",
+      "year": 1998,
+      "wiki": "Petronas Towers"
+     }
+    ],
+    [
+     {
+      "key": "chrysler",
+      "caption": "Chrysler Building",
+      "year": 1930,
+      "wiki": "Chrysler Building"
+     },
+     {
+      "key": "space-needle",
+      "caption": "Space Needle",
+      "year": 1962,
+      "wiki": "Space Needle"
+     }
+    ],
+    [
+     {
+      "key": "gateway",
+      "caption": "Gateway Arch",
+      "year": 1965,
+      "wiki": "Gateway Arch"
+     },
+     {
+      "key": "cn-tower",
+      "caption": "CN Tower",
+      "year": 1976,
+      "wiki": "CN Tower"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "music-v1",
+   "theme": "Making music",
+   "pairs": [
+    [
+     {
+      "key": "phonograph",
+      "caption": "Edison’s phonograph",
+      "year": 1877,
+      "wiki": "Phonograph"
+     },
+     {
+      "key": "cd",
+      "caption": "Compact disc",
+      "year": 1982,
+      "wiki": "Compact disc"
+     }
+    ],
+    [
+     {
+      "key": "theremin",
+      "caption": "Theremin",
+      "year": 1920,
+      "wiki": "Theremin"
+     },
+     {
+      "key": "minidisc",
+      "caption": "MiniDisc",
+      "year": 1992,
+      "wiki": "MiniDisc"
+     }
+    ],
+    [
+     {
+      "key": "hammond",
+      "caption": "Hammond organ",
+      "year": 1935,
+      "wiki": "Hammond organ"
+     },
+     {
+      "key": "minimoog",
+      "caption": "Minimoog synthesizer",
+      "year": 1970,
+      "wiki": "Minimoog"
+     }
+    ],
+    [
+     {
+      "key": "stratocaster",
+      "caption": "Fender Stratocaster",
+      "year": 1954,
+      "wiki": "Fender Stratocaster"
+     },
+     {
+      "key": "tr808",
+      "caption": "Roland TR-808",
+      "year": 1980,
+      "wiki": "Roland TR-808"
+     }
+    ],
+    [
+     {
+      "key": "cassette",
+      "caption": "Compact cassette",
+      "year": 1963,
+      "wiki": "Cassette tape"
+     },
+     {
+      "key": "dx7",
+      "caption": "Yamaha DX7",
+      "year": 1983,
+      "wiki": "Yamaha DX7"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "cars-v1",
+   "theme": "Cars",
+   "pairs": [
+    [
+     {
+      "key": "modelt",
+      "caption": "Ford Model T",
+      "year": 1908,
+      "wiki": "Ford Model T"
+     },
+     {
+      "key": "model-s",
+      "caption": "Tesla Model S",
+      "year": 2012,
+      "wiki": "Tesla Model S"
+     }
+    ],
+    [
+     {
+      "key": "jeep",
+      "caption": "Wartime Willys Jeep",
+      "year": 1941,
+      "wiki": "Willys MB"
+     },
+     {
+      "key": "prius",
+      "caption": "Toyota Prius",
+      "year": 1997,
+      "wiki": "Toyota Prius"
+     }
+    ],
+    [
+     {
+      "key": "corvette",
+      "caption": "First Chevrolet Corvette",
+      "year": 1953,
+      "wiki": "Chevrolet Corvette (C1)"
+     },
+     {
+      "key": "veyron",
+      "caption": "Bugatti Veyron",
+      "year": 2005,
+      "wiki": "Bugatti Veyron"
+     }
+    ],
+    [
+     {
+      "key": "2cv",
+      "caption": "Citroën 2CV",
+      "year": 1948,
+      "wiki": "Citroën 2CV"
+     },
+     {
+      "key": "delorean",
+      "caption": "DeLorean",
+      "year": 1981,
+      "wiki": "DMC DeLorean"
+     }
+    ],
+    [
+     {
+      "key": "fiat500",
+      "caption": "Fiat 500",
+      "year": 1957,
+      "wiki": "Fiat 500"
+     },
+     {
+      "key": "mustang",
+      "caption": "First Ford Mustang",
+      "year": 1964,
+      "wiki": "Ford Mustang (first generation)"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "aircraft-v1",
+   "theme": "Aircraft",
+   "pairs": [
+    [
+     {
+      "key": "wright",
+      "caption": "Wright Flyer",
+      "year": 1903,
+      "wiki": "Wright Flyer"
+     },
+     {
+      "key": "a380b",
+      "caption": "Airbus A380",
+      "year": 2005,
+      "wiki": "Airbus A380"
+     }
+    ],
+    [
+     {
+      "key": "spirit",
+      "caption": "Spirit of St. Louis",
+      "year": 1927,
+      "wiki": "Spirit of St. Louis"
+     },
+     {
+      "key": "b787",
+      "caption": "Boeing 787 Dreamliner",
+      "year": 2009,
+      "wiki": "Boeing 787 Dreamliner"
+     }
+    ],
+    [
+     {
+      "key": "spitfire",
+      "caption": "Supermarine Spitfire",
+      "year": 1936,
+      "wiki": "Supermarine Spitfire"
+     },
+     {
+      "key": "f16",
+      "caption": "F-16 fighter",
+      "year": 1974,
+      "wiki": "General Dynamics F-16 Fighting Falcon"
+     }
+    ],
+    [
+     {
+      "key": "b52",
+      "caption": "B-52 bomber",
+      "year": 1952,
+      "wiki": "Boeing B-52 Stratofortress"
+     },
+     {
+      "key": "concordeb",
+      "caption": "Concorde",
+      "year": 1969,
+      "wiki": "Concorde"
+     }
+    ],
+    [
+     {
+      "key": "sr71",
+      "caption": "SR-71 Blackbird",
+      "year": 1964,
+      "wiki": "Lockheed SR-71 Blackbird"
+     },
+     {
+      "key": "b747",
+      "caption": "Boeing 747 jumbo jet",
+      "year": 1969,
+      "wiki": "Boeing 747"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "computers-v1",
+   "theme": "Computers",
+   "pairs": [
+    [
+     {
+      "key": "eniac",
+      "caption": "ENIAC",
+      "year": 1945,
+      "wiki": "ENIAC"
+     },
+     {
+      "key": "raspi",
+      "caption": "Raspberry Pi",
+      "year": 2012,
+      "wiki": "Raspberry Pi"
+     }
+    ],
+    [
+     {
+      "key": "apple2",
+      "caption": "Apple II",
+      "year": 1977,
+      "wiki": "Apple II"
+     },
+     {
+      "key": "imac",
+      "caption": "First iMac",
+      "year": 1998,
+      "wiki": "IMac G3"
+     }
+    ],
+    [
+     {
+      "key": "ibmpc",
+      "caption": "IBM Personal Computer",
+      "year": 1981,
+      "wiki": "IBM Personal Computer"
+     },
+     {
+      "key": "thinkpad",
+      "caption": "First ThinkPads",
+      "year": 1992,
+      "wiki": "ThinkPad"
+     }
+    ],
+    [
+     {
+      "key": "alto",
+      "caption": "Xerox Alto",
+      "year": 1973,
+      "wiki": "Xerox Alto"
+     },
+     {
+      "key": "osborne",
+      "caption": "Osborne 1 portable",
+      "year": 1981,
+      "wiki": "Osborne 1"
+     }
+    ],
+    [
+     {
+      "key": "macb",
+      "caption": "Apple Macintosh",
+      "year": 1984,
+      "wiki": "Macintosh 128K"
+     },
+     {
+      "key": "next",
+      "caption": "NeXT Computer",
+      "year": 1988,
+      "wiki": "NeXT Computer"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "ships-v1",
+   "theme": "Ships",
+   "pairs": [
+    [
+     {
+      "key": "constitution",
+      "caption": "USS Constitution",
+      "year": 1797,
+      "wiki": "USS Constitution"
+     },
+     {
+      "key": "qe2",
+      "caption": "Queen Elizabeth 2 liner",
+      "year": 1967,
+      "wiki": "Queen Elizabeth 2"
+     }
+    ],
+    [
+     {
+      "key": "victory",
+      "caption": "HMS Victory",
+      "year": 1765,
+      "wiki": "HMS Victory"
+     },
+     {
+      "key": "queen-mary",
+      "caption": "RMS Queen Mary",
+      "year": 1934,
+      "wiki": "RMS Queen Mary"
+     }
+    ],
+    [
+     {
+      "key": "great-britain",
+      "caption": "SS Great Britain",
+      "year": 1843,
+      "wiki": "SS Great Britain"
+     },
+     {
+      "key": "kon-tiki",
+      "caption": "Kon-Tiki raft",
+      "year": 1947,
+      "wiki": "Kon-Tiki expedition"
+     }
+    ],
+    [
+     {
+      "key": "cutty-sark",
+      "caption": "Cutty Sark",
+      "year": 1869,
+      "wiki": "Cutty Sark"
+     },
+     {
+      "key": "fram",
+      "caption": "Polar ship Fram",
+      "year": 1892,
+      "wiki": "Fram"
+     }
+    ],
+    [
+     {
+      "key": "trieste",
+      "caption": "Bathyscaphe Trieste",
+      "year": 1953,
+      "wiki": "Trieste (bathyscaphe)"
+     },
+     {
+      "key": "nautilus",
+      "caption": "Nuclear submarine Nautilus",
+      "year": 1954,
+      "wiki": "USS Nautilus (SSN-571)"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "monuments-v1",
+   "theme": "Monuments",
+   "pairs": [
+    [
+     {
+      "key": "brandenburg",
+      "caption": "Brandenburg Gate",
+      "year": 1791,
+      "wiki": "Brandenburg Gate"
+     },
+     {
+      "key": "bilbao",
+      "caption": "Guggenheim Bilbao",
+      "year": 1997,
+      "wiki": "Guggenheim Museum Bilbao"
+     }
+    ],
+    [
+     {
+      "key": "arc",
+      "caption": "Arc de Triomphe",
+      "year": 1836,
+      "wiki": "Arc de Triomphe"
+     },
+     {
+      "key": "louvre",
+      "caption": "Louvre Pyramid",
+      "year": 1989,
+      "wiki": "Louvre Pyramid"
+     }
+    ],
+    [
+     {
+      "key": "big-ben",
+      "caption": "Big Ben’s tower",
+      "year": 1859,
+      "wiki": "Big Ben"
+     },
+     {
+      "key": "guggenheim",
+      "caption": "Guggenheim Museum, New York",
+      "year": 1959,
+      "wiki": "Solomon R. Guggenheim Museum"
+     }
+    ],
+    [
+     {
+      "key": "sacre-coeur",
+      "caption": "Sacré-Cœur, Paris",
+      "year": 1914,
+      "wiki": "Sacré-Cœur, Paris"
+     },
+     {
+      "key": "rushmore",
+      "caption": "Mount Rushmore",
+      "year": 1941,
+      "wiki": "Mount Rushmore"
+     }
+    ],
+    [
+     {
+      "key": "lincoln",
+      "caption": "Lincoln Memorial",
+      "year": 1922,
+      "wiki": "Lincoln Memorial"
+     },
+     {
+      "key": "empire",
+      "caption": "Empire State Building",
+      "year": 1931,
+      "wiki": "Empire State Building"
+     }
+    ]
+   ]
+  }
+ ],
+ "files": {}
+}
