@@ -1,0 +1,133 @@
+/* The How to play popup as pages: screenshots with numbered arrows, a scoring page, then the full rules.
+ * Builds on each game's own #howto dialog, and opens it by itself on a player's first visit. */
+(function (root) {
+  'use strict';
+  var GUIDES = {
+    'word-chain': [
+      { title: 'Start', img: 'word-chain-1', steps: ['Today’s theme. Words in it count double.', 'Play starts a one-minute round. Your first word starts with the day’s letter.'] },
+      { title: 'Build the chain', img: 'word-chain-2', steps: ['Each word starts with the last letter of the one before.', 'A ⭐ marks a theme word.', 'The next letter you need.', 'Type a word, then Enter. Finish ends early.'] },
+      { title: 'Scoring', lines: ['Total letters × the longest word’s length.', 'Plus, for each word: 2 per letter past five, 3 if uncommon or 6 if rare, and 5 if it starts with the day’s letter (after your first).', 'A theme word’s letters and bonuses count twice.', 'Example: apple, eagle, engine is 16 letters × 6 = 96, plus 2 for engine = 98. With an animal theme, eagle adds 30 more: 128.'] },
+    ],
+    staircase: [
+      { title: 'Climb the steps', img: 'staircase-1', steps: ['Today’s category. Every word must belong to it.', 'What that step scored or is worth.', 'Each step takes one word of its length. Gold means an uncommon word.', 'Type a word, then Enter. Steps can be filled in any order.'] },
+      { title: 'Scoring', lines: ['Each filled step: 10 points plus the number of letters.', 'An uncommon word earns 5 more.', 'You have one minute.'] },
+    ],
+    madehere: [
+      { title: 'Drop your pin', img: 'madehere-1', steps: ['The product. Where is it made?', 'Drag to turn the globe, pinch to zoom, tap to drop your pin.', 'Lock in when you’re happy.'] },
+      { title: 'See how close', img: 'madehere-2', steps: ['Your distance from the nearest valid site.', 'Points for this product: up to 35. A pin within 25 km earns 5 extra. Five products, 200 at most.'] },
+    ],
+    orderup: [
+      { title: 'Place the block', img: 'orderup-1', steps: ['Drag the new block to where it belongs, highest on top.', 'Or move it with the arrows.', 'Press Place it.', 'What the next correct block is worth.'] },
+      { title: 'Right and wrong', img: 'orderup-2', steps: ['Red: a miss. Miss your very first block of a topic and you still carry on, with no points for it.', 'Green: in its right place. After that first block, a miss ends the topic.', 'Each correct block is worth one more point than the last: 420 a day at most.'] },
+    ],
+  };
+  var SEEN = 'kd_tutorial_';
+  var GAME_KEYS = { 'word-chain': 'word_chain_', staircase: 'staircase_', madehere: 'madehere_', orderup: 'orderup_' };
+
+  function gameFromPath(path) {
+    var m = /\/(word-chain|staircase|madehere|orderup)\//.exec(String(path || ''));
+    return m ? m[1] : '';
+  }
+
+  // Only for someone who has nothing saved for this game, and not on top of a room invite.
+  function isNewPlayer(game, storage, search) {
+    if (/[?&]room=/.test(search || '')) return false;
+    try {
+      if (storage.getItem(SEEN + game)) return false;
+      for (var i = 0; i < storage.length; i++) {
+        if (String(storage.key(i)).indexOf(GAME_KEYS[game]) === 0) return false;
+      }
+    } catch (e) { return false; } // no storage: it would open on every visit
+    return true;
+  }
+
+  var api = { GUIDES: GUIDES, gameFromPath: gameFromPath, isNewPlayer: isNewPlayer };
+  if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
+
+  function el(tag, cls, text) {
+    var n = root.document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+
+  function mount() {
+    var doc = root.document;
+    var box = doc.getElementById('howto');
+    var game = gameFromPath(root.location.pathname);
+    if (!box || !GUIDES[game]) return;
+    var form = box.querySelector('form');
+    var rules = el('section', 'tut-page');
+    rules.appendChild(el('h3', '', 'Full rules'));
+    Array.prototype.slice.call(box.children).forEach(function (c) {
+      if (c.tagName !== 'H2' && c !== form) rules.appendChild(c);
+    });
+
+    var pages = GUIDES[game].map(function (p) {
+      var s = el('section', 'tut-page');
+      s.appendChild(el('h3', '', p.title));
+      if (p.img) {
+        var img = el('img', 'tut-shot');
+        img.src = '../assets/tutorial/' + p.img + '.webp';
+        img.alt = 'Game screen with numbered arrows';
+        img.width = 500; img.height = 813; img.loading = 'lazy';
+        s.appendChild(img);
+      }
+      var list = el(p.img ? 'ol' : 'ul', 'tut-list');
+      (p.steps || p.lines).forEach(function (t) { list.appendChild(el('li', '', t)); });
+      s.appendChild(list);
+      return s;
+    }).concat(rules);
+
+    var nav = el('div', 'tut-nav');
+    var prev = el('button', 'tut-arrow', '‹');
+    var next = el('button', 'tut-arrow', '›');
+    var count = el('span', 'tut-count');
+    prev.type = next.type = 'button';
+    prev.setAttribute('aria-label', 'Previous page');
+    next.setAttribute('aria-label', 'Next page');
+    count.setAttribute('aria-live', 'polite');
+    nav.appendChild(prev); nav.appendChild(count); nav.appendChild(next);
+
+    var at = 0;
+    function show(i) {
+      at = Math.max(0, Math.min(pages.length - 1, i));
+      pages.forEach(function (p, n) { p.hidden = n !== at; });
+      prev.disabled = at === 0;
+      next.disabled = at === pages.length - 1;
+      count.textContent = (at + 1) + ' of ' + pages.length;
+      pages[at].scrollTop = 0;
+      box.scrollTop = 0;
+    }
+    pages.forEach(function (p) { box.insertBefore(p, form); });
+    box.insertBefore(nav, form);
+    box.classList.add('tut');
+    show(0);
+
+    prev.onclick = function () { show(at - 1); };
+    next.onclick = function () { show(at + 1); };
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') show(at - 1);
+      if (e.key === 'ArrowRight') show(at + 1);
+    });
+    var x = null, y = null;
+    box.addEventListener('touchstart', function (e) { x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+      if (x === null) return;
+      var dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y;
+      x = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) show(at + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    box.addEventListener('close', function () { show(0); });
+
+    var storage;
+    try { storage = root.localStorage; } catch (e) { return; }
+    if (!root.__noTutorial && box.showModal && !box.open && isNewPlayer(game, storage, root.location.search)) {
+      try { storage.setItem(SEEN + game, '1'); } catch (e) { return; }
+      box.showModal();
+    }
+  }
+
+  // Runs before the game's own script, which may save something for a first-time player.
+  mount();
+})(typeof window !== 'undefined' ? window : globalThis);

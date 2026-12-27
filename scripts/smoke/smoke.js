@@ -181,7 +181,7 @@ async function rooms(p) {
         await need(p, live, 45000);
         await need(guest, live, 45000);
         // Word Chain also offers another game in the same room. Staging only until it is released.
-        if (game === 'word-chain' && TARGET === 'staging') {
+        if (game === 'word-chain') {
           await need(p, '#themeBox');
           for (const page of [p, guest]) await page.click('#finish');
           await need(p, '#roomAgain:not([disabled])', 30000);
@@ -205,6 +205,36 @@ async function rooms(p) {
   }
 }
 
+// A first visit opens the How to play pages; the arrows move through them.
+async function tutorial(p) {
+  if (TARGET !== 'staging') return;
+  const context = await p.context().browser().newContext({ viewport: { width: 375, height: 667 } });
+  await withToken(context, true);
+  try {
+    for (const game of ['word-chain', 'staircase', 'madehere', 'orderup']) {
+      const page = await context.newPage();
+      await page.goto(BASE + '/' + game + '/', { waitUntil: 'load', timeout: 45000 });
+      await need(page, '#howto[open]');
+      let pages = 1;
+      while (await page.locator('#howto [aria-label="Next page"]').isEnabled()) {
+        await page.click('#howto [aria-label="Next page"]');
+        pages++;
+        expect(pages < 10, game + ' tutorial never reaches its last page');
+      }
+      expect(pages >= 3, game + ' tutorial has only ' + pages + ' pages');
+      const broken = await page.locator('#howto img').evaluateAll((all) => Promise.all(all.map((i) => fetch(i.src).then((r) => !r.ok))));
+      expect(!broken.includes(true), game + ' tutorial picture is missing');
+      await page.click('#howto form button');
+      await page.reload();
+      await sleep(2000);
+      expect(!(await seen(page, '#howto[open]')), game + ' tutorial opened again on a second visit');
+      await page.close();
+    }
+  } finally {
+    await context.close();
+  }
+}
+
 const PAGES = [
   ['home', '', async (p) => need(p, '.pill')],
   ['staircase', 'staircase/', wordGame],
@@ -213,11 +243,14 @@ const PAGES = [
   ['orderup', 'orderup/', orderUp],
   ['breach', 'breach/', breach, 'staging'],
   ['rooms', 'word-chain/', rooms],
+  ['tutorial', '', tutorial],
   ['leaderboard', 'leaderboard.html', async (p) => need(p, '.board-card, .board-empty')],
 ];
 
 // Only our own pages get the token, never a third-party frame.
-async function withToken(context) {
+async function withToken(context, tutorial) {
+  // The first-visit How to play popup would cover the buttons; one check below looks at it on purpose.
+  if (!tutorial) await context.addInitScript(() => { window.__noTutorial = true; });
   if (!TOKEN) return;
   await context.addInitScript(([name, token]) => {
     if (window.location.hostname === name) window.FIREBASE_APPCHECK_DEBUG_TOKEN = token;
