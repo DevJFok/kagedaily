@@ -59,9 +59,6 @@
   .theme-word-chain { background: #1d4a56; }
   .theme-madehere { background: #1a3358; }
   .theme-orderup { background: #3b2a52; }
-  /* breach:start */
-  .theme-breach { background: #12402f; }
-  /* breach:end */
   .pill { display: block; text-align: center; text-decoration: none; font-weight: 700; border-radius: 999px; padding: 10px; background: var(--accent); color: #1b1710; }
   .pill:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
   .week { margin-top: 18px; }
@@ -321,7 +318,8 @@
       var shown = GAMES.filter(function (g) { return g.id === tab; })[0];
       var sel = days.indexOf(picked) >= 0 ? picked : today;
       scores.appendChild(chart(shown, days, sel));
-      scores.appendChild(dayList(shown, sel, today));
+      // Today's games are already at the top of the page, so the list is only for a past day.
+      if (sel !== today) scores.appendChild(dayList(shown, sel, today));
       document.getElementById('rank').href = 'leaderboard.html' + (shown ? '?view=' + shown.id : '');
       // Streak: days in a row with at least one of the selected games played.
       var lists = (shown ? [shown] : GAMES).map(playedList);
