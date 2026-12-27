@@ -137,7 +137,7 @@ test('pack archive change accepts pack_id or clear', () => {
 test('letter archive change accepts a–z or clear', () => {
   assert.deepEqual(
     validateLetterArchiveChange({ date: '2026-12-15', letter: 'Q' }),
-    { ok: true, value: { date: '2026-12-15', letter: 'q' } },
+    { ok: true, value: { date: '2026-12-15', letter: 'q', theme: '' } },
   );
   assert.deepEqual(
     validateLetterArchiveChange({ date: '2026-12-15', clear: true }),

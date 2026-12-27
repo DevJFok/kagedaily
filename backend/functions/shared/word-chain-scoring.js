@@ -129,7 +129,18 @@
     return { length: length, rarity: rarity, letter: letter, total: length + rarity + letter };
   }
 
-  function scoreFromChain(chain, dailyLetter, lists) {
+  // Whether a word belongs to the theme. has(word) says if the word list files it under the category;
+  // a simple plural counts too.
+  function isThemed(word, has) {
+    var w = norm(word);
+    if (!w || typeof has !== 'function') return false;
+    return !!(has(w) || (w.length > 3 && w.slice(-1) === 's' && has(w.slice(0, -1)))
+      || (w.length > 4 && w.slice(-2) === 'es' && has(w.slice(0, -2))));
+  }
+
+  // themed(word) is optional. A themed word's share of the score (its letters x longest, plus its bonuses)
+  // counts a second time.
+  function scoreFromChain(chain, dailyLetter, lists, themed) {
     var wordCount = chain && chain.length ? chain.length : 0;
     var avg = averageWordLength(chain);
     var longest = longestWordLength(chain);
@@ -139,10 +150,18 @@
     var base = letters * longest;
     var bonus = 0;
     for (var i = 0; i < wordCount; i++) bonus += wordBonus(chain[i], i, dailyLetter, lists).total;
-    var score = base + bonus;
+    var themeBonus = 0, themeCount = 0;
+    for (var t = 0; t < wordCount && themed; t++) {
+      if (!themed(chain[t])) continue;
+      themeCount++;
+      themeBonus += String(chain[t]).length * longest + wordBonus(chain[t], t, dailyLetter, lists).total;
+    }
+    var score = base + bonus + themeBonus;
     return {
       base: base,
       bonus: bonus,
+      themeBonus: themeBonus,
+      themeCount: themeCount,
       wordCount: wordCount,
       averageWordLength: avg,
       longestWordLength: longest,
@@ -179,6 +198,7 @@
     averageWordLength: averageWordLength,
     longestWordLength: longestWordLength,
     scoreFromChain: scoreFromChain,
+    isThemed: isThemed,
     wordBonus: wordBonus,
   };
   root.WordChainScoring = api;

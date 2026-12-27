@@ -180,6 +180,20 @@ async function rooms(p) {
         await p.click('#lobbyStart');
         await need(p, live, 45000);
         await need(guest, live, 45000);
+        // Word Chain also offers another game in the same room. Staging only until it is released.
+        if (game === 'word-chain' && TARGET === 'staging') {
+          await need(p, '#themeBox');
+          for (const page of [p, guest]) await page.click('#finish');
+          await need(p, '#roomAgain:not([disabled])', 30000);
+          const board = await p.locator('#roomRank').innerText();
+          expect(board.includes('\u{1F451}'), 'no crown on the room results: ' + board);
+          await p.click('#roomAgain');
+          for (const page of [p, guest]) await need(page, '#lobby', 20000);
+          await p.locator('#lobbyStart:not([disabled])').waitFor({ timeout: 20000 });
+          await p.click('#lobbyStart');
+          for (const page of [p, guest]) await need(page, '#input:not([disabled])', 30000);
+          console.log('::notice title=' + TARGET + ' play again::a second game started in the same room');
+        }
         console.log('::notice title=' + TARGET + ' ' + game + ' room::created, joined and started OK');
       } catch (e) {
         const note = await p.locator('#roomFormErr').textContent().catch(() => '');

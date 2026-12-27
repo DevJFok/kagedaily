@@ -50,7 +50,24 @@
   }
 
   function statsNow() {
-    return root.WordChainScoring.scoreFromChain(state.chain, state.daily && state.daily.letter, commonLists);
+    return root.WordChainScoring.scoreFromChain(state.chain, state.daily && state.daily.letter, commonLists, themed);
+  }
+
+  function themeSet() {
+    var curated = root.EntendreRemote && root.EntendreRemote.curated;
+    var theme = state.daily && state.daily.theme;
+    return (theme && curated && curated[theme]) || null;
+  }
+
+  function themed(word) {
+    var set = themeSet();
+    return !!set && root.WordChainScoring.isThemed(word, function (w) { return set.has(w); });
+  }
+
+  function showTheme() {
+    var on = !!themeSet();
+    $('themeBox').hidden = !on;
+    if (on) $('themeName').textContent = state.daily.theme;
   }
 
   function updateLiveStats() {
@@ -183,7 +200,9 @@
     var nodes = state.chain.map(function (word, i) {
       var pill = document.createElement('div');
       pill.className = 'chain-word ' + (i % 2 ? 'right' : 'left') + (fresh && i === state.chain.length - 1 ? ' fresh' : '');
-      pill.setAttribute('aria-label', word);
+      var bonus = themed(word);
+      if (bonus) pill.classList.add('themed');
+      pill.setAttribute('aria-label', word + (bonus ? ', theme word, counts double' : ''));
       word.split('').forEach(function (ch, j) {
         var letter = document.createElement('span');
         letter.textContent = ch;
@@ -332,6 +351,7 @@
     if (b.length) why.push('long +' + b.length);
     if (b.rarity) why.push((b.rarity > 3 ? 'rare +' : 'uncommon +') + b.rarity);
     if (b.letter) why.push('today’s letter +' + b.letter);
+    if (themed(res.word)) why.unshift('⭐ theme word, counts double');
     say((state.chain.length >= 3 ? '🔥 ' : '') + 'chain ' + state.chain.length + (why.length ? ' · ' + why.join(' · ') : ''), 'ok');
     updateLiveStats();
     updateRequired();
@@ -428,7 +448,8 @@
     $('endBig').textContent = String(counts.long);
     $('endLongest').textContent = longest ? 'Longest word: ' + longest.toUpperCase() + ' (' + longest.length + ')' : '';
     $('endFormula').textContent = state.chain.length
-      ? letters + ' letters × longest ' + longest.length + (s.bonus ? ' + ' + s.bonus + ' bonus' : '') : '';
+      ? letters + ' letters × longest ' + longest.length + (s.bonus ? ' + ' + s.bonus + ' bonus' : '')
+        + (s.themeBonus ? ' + ' + s.themeBonus + ' theme' : '') : '';
   }
 
   function showCurve(score, post) {
@@ -535,9 +556,14 @@
   }
 
   function startRoom(code, puzzle, deadlineMs) {
+    stopTimer();
+    $('end').hidden = true;
+    $('input').value = '';
+    updateLenCounter();
     var date = (puzzle && puzzle.date) || root.WordChainDaily.gameDate(new Date());
     var letter = (puzzle && puzzle.letter) || root.WordChainDaily.letterForDate(date);
-    state.daily = { date: date, letter: letter };
+    state.daily = { date: date, letter: letter, theme: (puzzle && puzzle.theme) || '' };
+    showTheme();
     state.chain = [];
     state.used = new Set();
     state.finished = false;
@@ -546,8 +572,8 @@
     $('loading').hidden = true;
     $('game').hidden = false;
     $('dailyLetter').textContent = letter.toUpperCase();
-    say('Private room — same letter for everyone.');
     beginPlay(deadlineMs);
+    say('Private room — same letter and theme for everyone.');
   }
 
   function beginAfterDict(daily) {
@@ -571,6 +597,7 @@
     $('game').hidden = false;
     $('dailyLetter').textContent = daily.letter.toUpperCase();
     $('timer').textContent = '1:00';
+    showTheme();
     updateLiveStats();
     updateRequired();
     renderChain();
@@ -623,9 +650,10 @@
         return r.json();
       })
       .then(function (j) {
-        return root.WordChainDaily.parseSchedule(j.archiveRows || []);
+        var rows = j.archiveRows || [];
+        return { letters: root.WordChainDaily.parseSchedule(rows), themes: root.WordChainDaily.parseThemes(rows) };
       })
-      .catch(function () { return Object.create(null); });
+      .catch(function () { return { letters: Object.create(null), themes: Object.create(null) }; });
   }
 
   function loadList(url) {
@@ -664,7 +692,7 @@
       loadList('../staircase/common.txt'),
       loadList('uncommon.txt'),
     ]).then(function (parts) {
-      var schedule = parts[0] || Object.create(null);
+      var schedule = parts[0].letters;
       playDict = parts[1];
       (root.WordChainExtra || []).forEach(function (w) {
         if (!(remote.blocked && remote.blocked.has(w))) playDict.add(w);
@@ -672,6 +700,7 @@
       // Without the lists no rarity bonus is given, rather than a wrong one.
       commonLists = parts[2] && parts[3] ? { common: parts[2], familiar: parts[3] } : null;
       var daily = root.WordChainDaily.resolveDaily(null, schedule);
+      daily.theme = parts[0].themes[daily.date] || root.WordChainDaily.themeForDate(daily.date);
       state.daily = daily;
       beginAfterDict(daily);
     }, function () {
@@ -713,10 +742,12 @@
       apiName: 'WordChainRooms',
       nickKey: 'word_chain_nick',
       roundMs: DURATION_MS,
+      playAgain: true,
       gameDate: function () { return root.WordChainDaily.gameDate(new Date()); },
       getPuzzle: function () {
-        var daily = state.daily || root.WordChainDaily.resolveDaily();
-        return { date: daily.date, letter: daily.letter };
+        // Every room game has its own letter and theme, so friends can play again and again.
+        var round = root.WordChainDaily.randomRound();
+        return { date: root.WordChainDaily.gameDate(new Date()), letter: round.letter, theme: round.theme };
       },
       startRound: function (code, puzzle, deadlineMs) {
         startRoom(code, puzzle, deadlineMs);

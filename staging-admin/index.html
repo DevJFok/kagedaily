@@ -373,17 +373,17 @@
   </table>
 
   <section id="wordChainArchive" hidden>
-    <h2>Daily starting letter</h2>
-    <p class="note">Override today’s letter (a–z). Empty days use the automatic hash pick. Changes reach play within about a minute.</p>
+    <h2>Daily starting letter and theme</h2>
+    <p class="note">Set a day’s starting letter, theme, or both. Empty means automatic. Theme words count double. To add words to a theme, give them that category in Word DB tools.</p>
     <div class="msg" id="wordChainArchiveMsg"></div>
     <table>
-      <thead><tr><th>Date</th><th>Letter</th><th></th></tr></thead>
+      <thead><tr><th>Date</th><th>Letter</th><th>Theme</th><th></th></tr></thead>
       <tbody id="wordChainArchiveRows"></tbody>
     </table>
     <details>
       <summary>Past days</summary>
       <table>
-        <thead><tr><th>Date</th><th>Letter</th></tr></thead>
+        <thead><tr><th>Date</th><th>Letter</th><th>Theme</th></tr></thead>
         <tbody id="wordChainPastRows"></tbody>
       </table>
     </details>
@@ -1464,11 +1464,20 @@
         tr.appendChild(cell(dayLabel(date) + (date === j.today ? ' (today)' : '')));
         var sel = letterSelect(day && day.letter);
         var td = document.createElement('td'); td.appendChild(sel); tr.appendChild(td);
+        var themeSel = document.createElement('select');
+        var auto = (j.auto_themes || {})[date];
+        [''].concat(j.themes || []).forEach(function (name) {
+          var o = document.createElement('option'); o.value = name;
+          o.textContent = name || ('Auto' + (auto ? ' (' + auto + ')' : ''));
+          themeSel.appendChild(o);
+        });
+        themeSel.value = (day && day.theme) || '';
+        var themeTd = document.createElement('td'); themeTd.appendChild(themeSel); tr.appendChild(themeTd);
         var actions = document.createElement('td');
         var save = document.createElement('button'); save.type = 'button'; save.textContent = 'Save';
         save.onclick = function () {
-          if (!sel.value) setWordChainDay({ date: date, clear: true, game: 'word-chain' });
-          else setWordChainDay({ date: date, letter: sel.value, game: 'word-chain' });
+          if (!sel.value && !themeSel.value) setWordChainDay({ date: date, clear: true, game: 'word-chain' });
+          else setWordChainDay({ date: date, letter: sel.value, theme: themeSel.value, game: 'word-chain' });
         };
         actions.appendChild(save);
         if (day) {
@@ -1489,6 +1498,7 @@
         var tr = document.createElement('tr');
         tr.appendChild(cell(dayLabel(d.date)));
         tr.appendChild(cell((d.letter || '').toUpperCase()));
+        tr.appendChild(cell(d.theme || ''));
         past.appendChild(tr);
       });
 
@@ -1509,7 +1519,7 @@
       .then(function (j) {
         sayArchive('wordChainArchiveMsg', j.cleared
           ? 'Cleared ' + j.cleared + '.'
-          : 'Saved ' + j.date + ' → ' + String(j.letter || '').toUpperCase() + '.');
+          : 'Saved ' + j.date + ' → ' + (String(j.letter || '').toUpperCase() || 'auto letter') + ', ' + (j.theme || 'auto theme') + '.');
         loadWordChainArchive();
       })
       .catch(function (e) { sayArchive('wordChainArchiveMsg', 'Could not save ' + body.date + ': ' + e.message); });

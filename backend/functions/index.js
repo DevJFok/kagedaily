@@ -6,6 +6,7 @@ const { submitScore, nearToday } = require('./lib/scoreService');
 const { isArchived } = require('./lib/games');
 const { verifyScore, VERIFIED } = require('./lib/verifyScore');
 const roundStart = require('./lib/roundStart');
+const wordChainDaily = require('./shared/word-chain-daily');
 const { createFirestoreStore } = require('./lib/firestoreStore');
 const { withinLimit } = require('./lib/rateLimit');
 const { createRateLimitStore } = require('./lib/rateLimitStore');
@@ -108,7 +109,8 @@ function scoreSources() {
     word: (word) => read(`kagedaily_words/${word}`),
     scheduled: async (game, date) => {
       if (game === 'staircase') return String(((await read(`kagedaily_staircase_archive/${date}`)) || {}).category || '').trim().toLowerCase().replace(/\s+/g, ' ');
-      return String(((await read(`${LETTER_ARCHIVE}/${date}`)) || {}).letter || '').toLowerCase();
+      const day = (await read(`${LETTER_ARCHIVE}/${date}`)) || {};
+      return String((game === 'word-chain-theme' ? day.theme : day.letter) || '').toLowerCase();
     },
   };
 }
@@ -432,10 +434,10 @@ exports.archive = onRequest({ region: 'us-central1', cors: false, maxInstances: 
     }
     if (game === 'word-chain') {
       const snap = await admin.firestore().collection(LETTER_ARCHIVE).get();
-      const archiveRows = [['date', 'letter']];
-      snap.docs.map((d) => d.data()).filter((e) => e && e.date && e.letter)
+      const archiveRows = [['date', 'letter', 'theme']];
+      snap.docs.map((d) => d.data()).filter((e) => e && e.date && (e.letter || e.theme))
         .sort((a, b) => (a.date < b.date ? -1 : 1))
-        .forEach((e) => archiveRows.push([e.date, e.letter]));
+        .forEach((e) => archiveRows.push([e.date, e.letter || '', e.theme || '']));
       return sendReleased(res, archiveRows, 60);
     }
     if (game === 'madehere') {
@@ -851,12 +853,20 @@ exports.adminArchive = onRequest({ ...ADMIN_WORD_SCAN, maxInstances: maxInstance
     if (game === 'word-chain') {
       const snap = await admin.firestore().collection(LETTER_ARCHIVE).get();
       const days = snap.docs.map((d) => d.data()).filter((e) => e && e.date)
-        .map((e) => ({ date: e.date, letter: e.letter || '' }))
+        .map((e) => ({ date: e.date, letter: e.letter || '', theme: e.theme || '' }))
         .sort((x, y) => (x.date < y.date ? -1 : 1));
       res.set('Cache-Control', 'no-store');
       return res.json({
         ok: true, game: 'word-chain', today: gameDate(new Date()), days,
         letters: LETTERS.map((letter) => ({ name: letter })),
+        // The automatic pool first, then every other category a day can be given.
+        themes: [...new Set([...wordChainDaily.THEMES,
+          ...(await admin.firestore().collection('kagedaily_categories').get()).docs
+            .map((d) => String(d.data().name || d.id).toLowerCase()).sort()])],
+        auto_themes: Object.fromEntries(Array.from({ length: 60 }, (_, i) => {
+          const date = gameDate(new Date(Date.now() + i * 86400000));
+          return [date, wordChainDaily.themeForDate(date)];
+        })),
       });
     }
     if (game === 'madehere') {
@@ -934,8 +944,8 @@ exports.adminArchiveSet = onRequest({ ...ADMIN_WORD_SCAN, maxInstances: maxInsta
         await ref.delete();
         return res.json({ ok: true, game: 'word-chain', cleared: v.date });
       }
-      await ref.set({ date: v.date, letter: v.letter, updated_by: uid, updated_at: new Date() });
-      return res.json({ ok: true, game: 'word-chain', date: v.date, letter: v.letter });
+      await ref.set({ date: v.date, letter: v.letter, theme: v.theme, updated_by: uid, updated_at: new Date() });
+      return res.json({ ok: true, game: 'word-chain', date: v.date, letter: v.letter, theme: v.theme });
     }
     if (game === 'madehere') {
       if (!madeHereScheduleEnabled()) return res.status(400).json({ ok: false, error: 'unknown game' });

@@ -74,7 +74,7 @@ test('empty chain scores zero', () => {
   const s = scoring.scoreFromChain([]);
   assert.deepEqual(s, {
     base: 0,
-    bonus: 0,
+    bonus: 0, themeBonus: 0, themeCount: 0,
     wordCount: 0,
     averageWordLength: 0,
     longestWordLength: 0,
@@ -107,4 +107,16 @@ test('two-letter words are never uncommon; unlisted long words are rare', () => 
   assert.equal(scoring.wordBonus('apple', 0, 'a', lists).rarity, 0);
   assert.equal(scoring.wordBonus('pangolin', 0, 'a', lists).rarity, 3);
   assert.equal(scoring.wordBonus('quokka', 0, 'a', lists).rarity, 6);
+});
+
+test('a theme word counts its letters and bonuses twice; a simple plural counts', () => {
+  const has = (w) => w === 'eagle';
+  const themed = (w) => scoring.isThemed(w, has);
+  const chain = ['apple', 'eagle', 'engine'];
+  assert.equal(scoring.scoreFromChain(chain, 'a', null).score, 98);
+  const out = scoring.scoreFromChain(chain, 'a', null, themed);
+  assert.equal(out.themeBonus, 30);
+  assert.equal(out.score, 128);
+  assert.equal(scoring.isThemed('eagles', has), true);
+  assert.equal(scoring.isThemed('eagerly', has), false);
 });
