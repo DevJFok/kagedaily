@@ -155,17 +155,27 @@ async function rooms(p) {
   try {
     for (const [game, live] of [['word-chain', '#input'], ['madehere', '#lockBtn'], ['staircase', '#playArea, #input']]) {
       try {
-        for (const [page, name] of [[p, 'Robot'], [guest, 'Robot Two']]) {
-          await page.goto(BASE + '/' + game + '/', { waitUntil: 'load', timeout: 45000 });
-          await need(page, '#privateRoom', 45000);
-          await page.click('#privateRoom');
-          await need(page, page === p ? '#roomCreate' : '#roomJoin');
-          await page.click(page === p ? '#roomCreate' : '#roomJoin');
-          await page.fill('#roomName', name);
-          if (page !== p) await page.fill('#roomCodeInput', (await p.locator('#lobbyCode').innerText()).trim());
-          await page.click('#roomFormGo');
-          await need(page, '#lobbyCode');
+        // Word Chain offers rooms before the round; MadeHere and Staircase only once today's round is finished,
+        // so run those two games before this check.
+        await p.goto(BASE + '/' + game + '/', { waitUntil: 'load', timeout: 45000 });
+        await sleep(6000);
+        if (await seen(p, '#privateRoom')) await p.click('#privateRoom');
+        else {
+          if (!(await seen(p, '#privateRoomEnd'))) await p.locator('#playDaily:visible, #reopen:visible').first().click();
+          await need(p, '#privateRoomEnd');
+          await p.click('#privateRoomEnd');
         }
+        await need(p, '#roomCreate');
+        await p.click('#roomCreate');
+        await p.fill('#roomName', 'Robot');
+        await p.click('#roomFormGo');
+        await need(p, '#lobbyCode');
+        const code = (await p.locator('#lobbyCode').innerText()).trim();
+        await guest.goto(BASE + '/' + game + '/?room=' + code, { waitUntil: 'load', timeout: 45000 });
+        await need(guest, '#roomName', 45000);
+        await guest.fill('#roomName', 'Robot Two');
+        await guest.click('#roomFormGo');
+        await need(guest, '#lobbyCode');
         await p.locator('#lobbyStart:not([disabled])').waitFor({ timeout: 20000 });
         await p.click('#lobbyStart');
         await need(p, live, 45000);
