@@ -33,6 +33,8 @@
     if (!stats) return 'Couldn’t load the other scores.';
     if (!stats.n) return 'You’re the first player today.';
     var others = stats.n === 1 ? '1 other player' : stats.n + ' other players';
+    // Some of those counted are computer players, and this card doesn't list them, so it says so.
+    if (stats.bots) others += ' (incl. 🤖)';
     return 'You beat ' + Math.round((stats.beat || 0) * 100) + '% of ' + others + ' today.';
   }
 
@@ -57,17 +59,13 @@
 
   function hide() { if (box()) box().hidden = true; }
 
-  function draw(stats, score, game) {
+  function draw(stats, score, game, date) {
     var el = box();
+    if (root.KDBots) stats = root.KDBots.addTo(stats, score, game, date);
     if (!el) return;
     el.hidden = false;
     el.innerHTML = (stats ? '<svg viewBox="0 0 140 84" role="img" aria-label="Today’s scores with yours marked">'
-      + svgFor(stats, score) + '</svg>' : '') + '<p class="sc-note">' + message(stats) + '</p>' + targetNote(game, score);
-  }
-
-  function targetNote(game, score) {
-    var t = game && root.KDTargets ? root.KDTargets.list(game) : [];
-    return t.length ? '<p class="sc-note">Targets: ' + root.KDTargets.line(t, score) + '</p>' : '';
+      + svgFor(stats, score) + '</svg>' : '') + '<p class="sc-note">' + message(stats) + '</p>';
   }
 
   function read(key) { try { return JSON.parse(root.localStorage.getItem(key)); } catch (e) { return null; } }
@@ -91,13 +89,13 @@
       }, function () { if (o.onSaved) o.onSaved(false); });
     }
     if (last && last.date === o.date && last.score === o.score) {
-      draw(last.stats, o.score, o.game);
+      draw(last.stats, o.score, o.game, o.date);
       if (o.onSaved) { if (last.saved) o.onSaved(true); else post(last.stats); }
       return Promise.resolve();
     }
     var get = root.scoreStats ? root.scoreStats(o.date, o.a, o.b, o.score, 'daily', o.game) : Promise.resolve(null);
     return get.catch(function () { return null; }).then(function (stats) {
-      draw(stats, o.score, o.game);
+      draw(stats, o.score, o.game, o.date);
       if (stats) write(key, { date: o.date, score: o.score, stats: stats });
       if (o.post === false) return;
       post(stats);
