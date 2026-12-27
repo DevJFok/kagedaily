@@ -404,3 +404,11 @@ body { background: radial-gradient(circle at 50% 20%, #7a1c33, #3f0b18 75%), #3f
 body.pre-start .letter-block { display: none; }
 #end .card { max-height: 92vh; overflow-y: auto; }
 #end .card #nextGame, #privateRoomDone { background: transparent; color: inherit; border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: none; }
+
+.theme-box { flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 10px; margin: 0 0 8px; padding: 7px 12px; border: 2px solid var(--accent); border-radius: 12px; }
+.theme-box[hidden] { display: none; }
+.theme-box strong { font-size: 1.15rem; text-transform: capitalize; }
+.theme-label, .theme-note { font: 600 0.72rem "IBM Plex Sans", system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+body.keyboard-open .theme-box { margin: 0 0 4px; padding: 3px 8px; }
+body.keyboard-open .theme-box strong { font-size: 0.95rem; }
+.chain-word.themed::after { content: "⭐"; margin-left: 4px; }

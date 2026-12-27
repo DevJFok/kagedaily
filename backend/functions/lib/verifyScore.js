@@ -66,6 +66,12 @@ async function staircaseScore(proof, date, category, deps) {
 async function wordChainScore(proof, date, deps) {
   if (!Array.isArray(proof.chain)) return refuse('missing words');
   const letter = (await deps.scheduled('word-chain', date)) || wordChainDaily.letterForDate(date);
+  const theme = (await deps.scheduled('word-chain-theme', date)) || wordChainDaily.themeForDate(date);
+  const filed = async (word) => {
+    const doc = await deps.word(word);
+    return !!doc && normalizeCategories(doc.categories).includes(theme);
+  };
+  const themed = new Set();
   const { common, familiar, extra } = wordLists();
   const words = clean(proof.chain);
   const used = new Set();
@@ -76,9 +82,13 @@ async function wordChainScore(proof, date, deps) {
     if (!WORD.test(word) || word.charAt(0) !== need || used.has(word)) break;
     used.add(word);
     need = word.charAt(word.length - 1);
-    if (extra.has(word) || (await deps.word(word))) counted.push(word);
+    if (!extra.has(word) && !(await deps.word(word))) continue;
+    counted.push(word);
+    // The word itself or its simple singular may be what is filed under the theme.
+    if (await filed(word) || (word.length > 3 && word.endsWith('s') && await filed(word.slice(0, -1)))
+      || (word.length > 4 && word.endsWith('es') && await filed(word.slice(0, -2)))) themed.add(word);
   }
-  return { ok: true, score: wordChain.scoreFromChain(counted, letter, { common, familiar }).score, letter };
+  return { ok: true, score: wordChain.scoreFromChain(counted, letter, { common, familiar }, (w) => themed.has(w)).score, letter };
 }
 
 // Returns { ok, body } with the score replaced by the server's, or { ok: false, error }.

@@ -66,6 +66,12 @@
   <div class="loading" id="loading">Loading today’s word chain…</div>
 
   <main id="game" hidden>
+    <div class="theme-box" id="themeBox" hidden>
+      <span class="theme-label">Theme</span>
+      <strong id="themeName"></strong>
+      <span class="theme-note">⭐ counts double</span>
+    </div>
+
     <div class="letter-block" aria-live="polite">
       <p class="letter-kicker">Today’s letter</p>
       <p class="daily-letter" id="dailyLetter">—</p>
@@ -73,7 +79,7 @@
 
     <div class="start-gate" id="startGate" hidden>
       <p class="gate-copy">One minute. First word must start with today’s letter. Each next word starts with the last letter of the one before.</p>
-      <p class="gate-copy">Score = words x average length x longest, plus bonuses.</p>
+      <p class="gate-copy">Score = words x average length x longest, plus bonuses. Theme words count twice.</p>
       <button type="button" class="btn primary" id="startBtn">Play</button>
       <button type="button" class="btn" id="privateRoom">Private room</button>
     </div>
@@ -203,7 +209,8 @@
   <p>Each day has one starting letter. Your first word must begin with it, and every word after that must begin with the last letter of the word before. For example, apple, then eagle, then engine.</p>
   <p>You have one minute. Words must be in the game’s word list, use letters only, and cannot be repeated in the same run.</p>
   <p>Your base score is the number of words, multiplied by your average word length, multiplied by the length of your longest word. Bonuses are added for each word: 2 points for every letter past five, 3 for an uncommon word or 6 for a rare one, and 5 when a later word also starts with today’s letter.</p>
-  <p>The letter changes daily at midnight New York time. Share your result, or open a private room and play the same letter with friends.</p>
+  <p>Each day also has a theme, shown at the top. A word in the theme counts twice: its letters and its bonuses are added a second time.</p>
+  <p>The letter and theme change daily at midnight New York time. Share your result, or open a private room with friends: each room game has a new letter and theme.</p>
   <form method="dialog"><button>Got it</button></form>
 </dialog>
 

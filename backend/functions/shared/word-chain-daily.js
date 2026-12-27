@@ -27,6 +27,31 @@
     return 'qxz'.indexOf(letter) < 0 ? letter : EASY.charAt(hashDate(dateStr) % EASY.length);
   }
 
+  // Theme of the day: a word in this category counts double. Only categories with plenty of words.
+  // The admin can schedule any other category for a date.
+  var THEMES = ['animal', 'plants', 'city', 'body part', 'color', 'food', 'occupation', 'things in space'];
+
+  function themeForDate(dateStr) {
+    return THEMES[hashDate('theme ' + dateStr) % THEMES.length];
+  }
+
+  // A private room game gets its own letter and theme. rand is for tests.
+  function randomRound(rand) {
+    var r = typeof rand === 'function' ? rand : Math.random;
+    return { letter: EASY.charAt(Math.floor(r() * EASY.length)), theme: THEMES[Math.floor(r() * THEMES.length)] };
+  }
+
+  // Scheduled themes from the same rows as the letters: { 'YYYY-MM-DD': 'category' }.
+  function parseThemes(archiveRows) {
+    var out = Object.create(null);
+    (archiveRows || []).forEach(function (row) {
+      var d = String((row && row[0]) || '').trim();
+      var theme = String((row && row[2]) || '').trim().toLowerCase();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(d) && theme) out[d] = theme;
+    });
+    return out;
+  }
+
   // Rows from /api/archive?game=word-chain → { 'YYYY-MM-DD': 'letter', ... }.
   function parseSchedule(archiveRows) {
     var out = Object.create(null);
@@ -55,6 +80,10 @@
   }
 
   var api = {
+    THEMES: THEMES,
+    themeForDate: themeForDate,
+    randomRound: randomRound,
+    parseThemes: parseThemes,
     GAME_TZ: GAME_TZ,
     LETTERS: LETTERS,
     gameDate: gameDate,

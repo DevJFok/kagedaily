@@ -194,6 +194,11 @@
 
     function openLobby() {
       scheduled = false; lastRoom = null; myDone = false;
+      showLobby();
+      roomRef.on('value', onRoomChange);
+    }
+
+    function showLobby() {
       hideGameOverlays();
       if ($('lobbyCode')) $('lobbyCode').textContent = code;
       if ($('lobbyStart')) $('lobbyStart').hidden = !isHost;
@@ -201,7 +206,6 @@
         $('lobbyShareNote').textContent = 'Share this room number with friends.';
       }
       showOnly('lobby');
-      roomRef.on('value', onRoomChange);
       clearInterval(lobbyTick);
       lobbyTick = setInterval(updateLobbyStatus, 1000);
     }
@@ -219,13 +223,13 @@
 
     function updateLobbyStatus() {
       if (!lastRoom || lastRoom.status !== 'waiting') return;
-      var n = L.playerCount(lastRoom.players);
+      var n = L.playerCount(readyPlayers(lastRoom.players));
       var left = Math.max(0, Math.ceil((lastRoom.createdAt + L.LOBBY_MS - serverNow()) / 1000));
       var text = n < L.MIN_PLAYERS
         ? 'Waiting for at least ' + L.MIN_PLAYERS + ' players.'
         : (isHost ? 'Ready when you are.' : 'Waiting for the host to start.');
       if ($('lobbyStatus')) $('lobbyStatus').textContent = text + ' Room closes in ' + Math.floor(left / 60) + ':' + ('0' + (left % 60)).slice(-2) + '.';
-      if ($('lobbyStart')) $('lobbyStart').disabled = !L.canStart(lastRoom.players, lastRoom.status);
+      if ($('lobbyStart')) $('lobbyStart').disabled = !L.canStart(readyPlayers(lastRoom.players), lastRoom.status);
       if (isHost && left <= 0) expireLobby();
     }
 
@@ -237,10 +241,21 @@
       });
     }
 
+    // After "Play again", a player is back once their last score is cleared.
+    function readyPlayers(players) {
+      var out = {};
+      Object.keys(players || {}).forEach(function (id) { if (typeof players[id].score !== 'number') out[id] = players[id]; });
+      return out;
+    }
+
     function start() {
       if (!roomRef || !isHost) return;
-      if (!lastRoom || !L.canStart(lastRoom.players, lastRoom.status)) return;
+      if (!lastRoom || !L.canStart(readyPlayers(lastRoom.players), lastRoom.status)) return;
       var ref = roomRef;
+      // Anyone still holding a score from the last game has left.
+      Object.keys(lastRoom.players || {}).forEach(function (id) {
+        if (typeof lastRoom.players[id].score === 'number') ref.child('players/' + id).remove().catch(function () {});
+      });
       // Only these two fields: the database rules don't let the host rewrite the players.
       ref.update({ status: 'playing', startAt: serverNow() + L.START_DELAY_MS }).then(function () {
         ref.onDisconnect().cancel();
@@ -252,12 +267,33 @@
       lastRoom = data;
       if (!data) { kicked(); return; }
       if (data.status === 'waiting') {
-        renderPlayers(data.players, data.hostId);
+        if (scheduled) backToLobby(data);
+        renderPlayers(readyPlayers(data.players), data.hostId);
         updateLobbyStatus();
         return;
       }
       if (data.status === 'playing' && data.startAt && !scheduled) scheduleRound(data);
       if (myDone) renderResults();
+    }
+
+    // The host asked for another game: everyone returns to the lobby and clears their last score.
+    function backToLobby(data) {
+      var mine = (data.players && data.players[uid]) || {};
+      scheduled = false; myDone = false; myDetail = null; viewUid = null; roundInfo = null;
+      clearInterval(resultsTick);
+      roomRef.child('players/' + uid).set({ name: mine.name || myName || 'player', joinedAt: stamp() }).catch(function () {});
+      if (isHost) roomRef.onDisconnect().remove();
+      showLobby();
+    }
+
+    function playAgain() {
+      if (!roomRef || !isHost) return;
+      var ref = roomRef;
+      Promise.resolve(opts.getPuzzle()).then(function (puzzle) {
+        return ref.update({ status: 'waiting', puzzle: puzzle, createdAt: stamp() });
+      }).catch(function () {
+        if ($('roomWait')) $('roomWait').textContent = 'Couldn’t start a new game. Try again.';
+      });
     }
 
     function scheduleRound(data) {
@@ -327,13 +363,16 @@
       if (!ready) viewUid = null;
       showOnly('roomResults');
       var list = L.rankPlayers(players);
+      // Winner or winners get the crown, everyone else the clown, once all the scores are in.
+      var best = list.length && list[0].score !== null ? list[0].score : null;
       var ol = $('roomRank');
       if (ol) {
         ol.innerHTML = '';
         list.forEach(function (p) {
           var li = document.createElement('li');
           var text = document.createElement('span');
-          text.textContent = p.name + (p.uid === uid ? ' (you)' : '') + ' — ' + (p.score === null ? 'no score' : p.score);
+          var face = ready && best !== null ? (p.score === best ? '👑 ' : '🤡 ') : '';
+          text.textContent = face + p.name + (p.uid === uid ? ' (you)' : '') + ' — ' + (p.score === null ? 'no score' : p.score);
           li.appendChild(text);
           if (ready && p.score !== null && opts.enablePlayerList) {
             var btn = document.createElement('button');
@@ -349,6 +388,12 @@
         $('roomWait').textContent = ready
           ? 'Round over'
           : 'Waiting for ' + missing + (missing === 1 ? ' player' : ' players') + '…';
+      }
+      var again = $('roomAgain');
+      if (again) {
+        again.hidden = !ready;
+        again.disabled = !isHost;
+        again.textContent = isHost ? 'Play again' : 'Waiting for the host to play again';
       }
       if ($('roomMine')) $('roomMine').hidden = !myDetail || !opts.enablePlayerList;
       var viewing = !!(viewUid && ready && players[viewUid] && opts.enablePlayerList);
@@ -517,6 +562,12 @@
         $('roomListBack').addEventListener('click', function () { viewUid = null; renderResults(); });
       }
       if ($('roomResultsLeave')) $('roomResultsLeave').addEventListener('click', leave);
+      if (opts.playAgain && $('roomResultsLeave')) {
+        var again = document.createElement('button');
+        again.type = 'button'; again.id = 'roomAgain'; again.className = 'btn primary'; again.hidden = true;
+        again.addEventListener('click', playAgain);
+        $('roomResultsLeave').parentNode.insertBefore(again, $('roomResultsLeave'));
+      }
     }
 
     bind();

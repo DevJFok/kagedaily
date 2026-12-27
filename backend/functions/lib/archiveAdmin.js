@@ -188,16 +188,18 @@ function validatePackArchiveChange(body, knownPackIds) {
   return { ok: true, value: { date, pack_id: packId } };
 }
 
-// Word Chain: schedule today's starting letter (a–z). No word categories.
-// body: { date, letter } or { date, clear: true }.
+// Word Chain: schedule a day's starting letter (a–z), theme category, or both. Empty means automatic.
+// body: { date, letter, theme } or { date, clear: true }.
 function validateLetterArchiveChange(body) {
   body = body || {};
   const date = String(body.date || '').trim();
   if (!isValidDate(date)) return { ok: false, error: 'date must be YYYY-MM-DD' };
   if (body.clear === true) return { ok: true, value: { date, clear: true } };
   const letter = String(body.letter || '').trim().toLowerCase();
-  if (!/^[a-z]$/.test(letter)) return { ok: false, error: 'letter must be a–z' };
-  return { ok: true, value: { date, letter } };
+  const theme = String(body.theme || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  if (letter ? !/^[a-z]$/.test(letter) : !theme) return { ok: false, error: 'letter must be a–z' };
+  if (theme.length > 40 || (theme && !/^[a-z0-9 ]+$/.test(theme))) return { ok: false, error: 'not a theme category' };
+  return { ok: true, value: { date, letter, theme } };
 }
 
 const LETTERS = 'abcdefghijklmnopqrstuvwxyz'.split('');

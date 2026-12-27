@@ -8,7 +8,7 @@ const {
 } = require('./leaderboardService');
 
 // The most a round of each game can plausibly score. A browser posts these scores, so anything higher is refused.
-const CEILING = { madehere: 200, staircase: 900, 'word-chain': 6000 };
+const CEILING = { madehere: 200, staircase: 900, 'word-chain': 12000 };
 // Daily rounds are dated by the New York game day. One day either side covers a round that spans midnight.
 function nearToday(date, now) {
   const day = (t) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date(t));
