@@ -14,3 +14,4 @@ dialog.kd-pop::backdrop { background: rgba(0, 0, 0, 0.72); }
 body .kd-play-row.kd-play-row > [data-practice][data-practice] { flex: 0 0 auto; width: auto; padding-left: 16px; padding-right: 16px; font-size: 0.95rem; }
 .kd-practice-link { display: inline-block; min-height: 34px; margin: 0 0 6px; padding: 4px 16px; border-radius: 999px; border: 2px solid #17233b; background: #fff; color: #17233b; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
 .kd-practice-link[hidden] { display: none; }
+body.kd-practice .kd-play-row.kd-play-row > [data-practice][data-practice] { display: none; }
