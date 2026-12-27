@@ -53,6 +53,44 @@
     return root.WordChainScoring.scoreFromChain(state.chain, state.daily && state.daily.letter, commonLists, themed);
   }
 
+  // Practice: another letter and theme, nothing saved or counted. See assets/practice.js.
+  var P = root.KagePractice;
+  var PRACTICE = !!(P && P.active) && !/[?&]room=/.test(root.location.search);
+  var untimed = false; // "keep playing" after a practice round's minute is up
+
+  // Practice popups stop the clock while they are up.
+  function pause() {
+    var left = Math.max(0, deadline - Date.now());
+    stopTimer();
+    return function () {
+      if (state.finished) return;
+      if (!untimed) startTimer(Date.now() + left);
+      $('input').focus();
+    };
+  }
+
+  function feedback(kind, title, text) {
+    if (!PRACTICE || !P.first('word-chain', kind)) return;
+    var resume = pause();
+    P.popup({ title: title, text: text, onClose: resume });
+  }
+
+  function timeUp() {
+    $('timer').textContent = '0:00';
+    P.popup({ title: 'Game timer ends', text: 'You have ' + statsNow().score + ' points in this practice round.', actions: [
+      { label: 'Continue playing', primary: true, run: keepPlaying },
+      { label: 'Reset practice', run: P.reset },
+      { label: 'Play daily', run: P.daily },
+    ] });
+  }
+
+  function keepPlaying() {
+    untimed = true;
+    $('timer').textContent = '∞';
+    $('timer').classList.remove('low');
+    $('input').focus();
+  }
+
   function themeSet() {
     var curated = root.EntendreRemote && root.EntendreRemote.curated;
     var theme = state.daily && state.daily.theme;
@@ -111,6 +149,7 @@
     $('timer').classList.toggle('low', left <= 10000);
     if (left <= 0) {
       stopTimer();
+      if (PRACTICE) { timeUp(); return; }
       endedByTimer = true;
       finish();
     }
@@ -128,7 +167,7 @@
     stopTimer();
     var fixed = coerceDeadline(absoluteDeadline);
     deadline = fixed != null ? fixed : (Date.now() + DURATION_MS);
-    if (!roomCode) saveDeadline(deadline);
+    if (!roomCode && !PRACTICE) saveDeadline(deadline);
     timerIv = setInterval(tick, 250);
     tick();
   }
@@ -279,7 +318,7 @@
   }
 
   function persistChain() {
-    if (!state.daily || roomCode) return;
+    if (!state.daily || roomCode || PRACTICE) return;
     var all = getJson(CHAIN_KEY, {});
     all[state.daily.date] = state.chain.slice();
     setJson(CHAIN_KEY, all);
@@ -298,7 +337,7 @@
   }
 
   function markFinished() {
-    if (!state.daily) return;
+    if (!state.daily || PRACTICE) return;
     var done = getJson(FINISHED_KEY, {});
     done[state.daily.date] = true;
     setJson(FINISHED_KEY, done);
@@ -338,7 +377,15 @@
         var input = $('input');
         if (bad && input.value.indexOf(bad) === 0) { input.value = input.value.slice(bad.length); updateLenCounter(); }
       }, 400);
-      if (res.reason === 'unknown' && root.ReviewQueue) {
+      if (res.reason !== 'empty') {
+        var typed = '“' + root.WordChainScoring.norm(raw) + '” ';
+        var why_not = res.reason === 'chain' ? typed + 'doesn’t start with “' + need.toUpperCase() + '”. Each word starts with the last letter of the one before.'
+          : res.reason === 'duplicate' ? typed + 'is already in your chain. Each word counts once.'
+          : res.reason === 'unknown' ? typed + 'isn’t in the word list.'
+          : 'Words use letters only, A to Z.';
+        feedback('wrong', 'Not this one', why_not);
+      }
+      if (res.reason === 'unknown' && !PRACTICE && root.ReviewQueue) {
         root.ReviewQueue.add(root.WordChainScoring.norm(raw), 'word-chain:' + need, 'word-chain');
       }
       return;
@@ -360,6 +407,7 @@
     $('input').value = '';
     updateLenCounter();
     $('input').focus();
+    feedback('right', 'That counts!', '“' + res.word + '” is in. Your next word starts with “' + requiredLetter().toUpperCase() + '”' + (themed(res.word) ? ', and this theme word counts double.' : '.'));
   }
 
   function updateLenCounter() {
@@ -380,7 +428,7 @@
 
   function disarmFinish() {
     clearTimeout(armedTimer);
-    if (armed) armed.textContent = 'Finish';
+    if (armed) armed.textContent = PRACTICE ? (armed === $('kdFinish') ? 'End' : 'End practice') : 'Finish';
     armed = null;
   }
 
@@ -401,7 +449,7 @@
 
   // A round finished in another tab is finished here too.
   root.addEventListener('storage', function (e) {
-    if (e.key !== FINISHED_KEY || roomCode || !state.daily || state.finished || !isFinishedToday(state.daily.date)) return;
+    if (PRACTICE || e.key !== FINISHED_KEY || roomCode || !state.daily || state.finished || !isFinishedToday(state.daily.date)) return;
     state.finished = true;
     lockPlay();
     say('Already finished in another tab.');
@@ -470,6 +518,11 @@
     lockPlay();
     say('');
     var s = statsNow();
+    if (PRACTICE) {
+      $('reopen').hidden = true;
+      P.finished('Practice over', s.score + ' points · ' + s.wordCount + (s.wordCount === 1 ? ' word' : ' words') + '. Nothing was saved.');
+      return;
+    }
     $('endTitle').textContent = endedByTimer ? "Time's up!" : 'Chain complete';
     fillEndCard(s);
     if (roomCode) {
@@ -549,8 +602,9 @@
     updateLiveStats();
     updateRequired();
     renderChain();
+    untimed = false;
     startTimer(coerceDeadline(absoluteDeadline));
-    if (!roomCode && root.KageStart) root.KageStart('word-chain', state.daily.date);
+    if (!roomCode && !PRACTICE && root.KageStart) root.KageStart('word-chain', state.daily.date);
     syncViewport();
     $('input').focus();
   }
@@ -584,7 +638,7 @@
 
     // Drop any previously saved chain words that are no longer in the play dictionary
     // (e.g. brand/IP tokens accepted before the dictionary filter).
-    var saved = getJson(CHAIN_KEY, {});
+    var saved = PRACTICE ? {} : getJson(CHAIN_KEY, {});
     if (Array.isArray(saved[daily.date]) && saved[daily.date].length) {
       state.chain = saved[daily.date].map(function (w) {
         return root.WordChainScoring.norm(w);
@@ -601,6 +655,14 @@
     updateLiveStats();
     updateRequired();
     renderChain();
+
+    if (PRACTICE) {
+      state.started = false;
+      document.body.classList.add('pre-start');
+      $('startGate').hidden = false;
+      $('playArea').hidden = true;
+      return;
+    }
 
     // A finished round stays finished after a reload: show its results, no new timer.
     if (!roomCode && isFinishedToday(daily.date)) {
@@ -701,6 +763,12 @@
       commonLists = parts[2] && parts[3] ? { common: parts[2], familiar: parts[3] } : null;
       var daily = root.WordChainDaily.resolveDaily(null, schedule);
       daily.theme = parts[0].themes[daily.date] || root.WordChainDaily.themeForDate(daily.date);
+      if (PRACTICE) {
+        // Any letter and theme except today's.
+        var round = root.WordChainDaily.randomRound();
+        for (var i = 0; i < 20 && (round.letter === daily.letter || round.theme === daily.theme); i++) round = root.WordChainDaily.randomRound();
+        daily = { date: daily.date, letter: round.letter, theme: round.theme };
+      }
       state.daily = daily;
       beginAfterDict(daily);
     }, function () {
@@ -726,6 +794,20 @@
 
   bindViewport();
 
+  if (PRACTICE) {
+    document.body.classList.add('kd-practice');
+    P.bar(function () {
+      if (state.finished || !state.started) P.daily();
+      else { endedByTimer = false; finish(); }
+    });
+    $('startBtn').textContent = 'Start practice';
+    $('privateRoom').style.display = 'none';
+    $('finish').textContent = 'End practice';
+    $('kdFinish').textContent = 'End';
+    var kicker = document.querySelector('.letter-kicker');
+    if (kicker) kicker.textContent = 'Practice letter';
+  }
+
   $('kdMenu').onclick = function () { document.body.classList.toggle('kd-chrome'); };
   $('kdFinish').onclick = function () { askFinish($('kdFinish')); };
   if (root.KageKeys) root.KageKeys.mount($('playArea'), $('input'), function () { tryWord($('input').value); });
@@ -736,7 +818,7 @@
   }, function () {
     $('loading').textContent = 'Could not load the word list.';
   }).then(function () {
-    if (!root.PrivateRooms) return;
+    if (!root.PrivateRooms || PRACTICE) return;
     root.PrivateRooms.mount({
       gameId: 'word-chain',
       apiName: 'WordChainRooms',

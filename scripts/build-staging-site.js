@@ -63,7 +63,7 @@ function htmlStaging(s) {
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
-for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html', 'contact.html', 'CNAME']) {
+for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html', 'contact.html', 'feedback.html', 'CNAME']) {
   if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
 }
 copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
@@ -85,7 +85,7 @@ fs.mkdirSync(path.join(OUT, 'admin'), { recursive: true });
 fs.copyFileSync(path.join(ROOT, 'staging-admin', 'index.html'), path.join(OUT, 'admin', 'index.html'));
 fs.rmSync(path.join(OUT, 'CNAME'), { force: true }); // staging is not a custom domain build
 
-for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html', 'contact.html', 'archive/index.html', 'entendre/index.html', 'staircase/index.html', 'gallery/index.html', 'which-first/index.html', 'word-chain/index.html', 'madehere/index.html', 'orderup/index.html', 'stock/index.html']) edit(f, htmlStaging);
+for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html', 'contact.html', 'feedback.html', 'archive/index.html', 'entendre/index.html', 'staircase/index.html', 'gallery/index.html', 'which-first/index.html', 'word-chain/index.html', 'madehere/index.html', 'orderup/index.html', 'stock/index.html']) edit(f, htmlStaging);
 require('fs').writeFileSync(path.join(OUT, 'assets', 'games.js'), require('./build-games').text());
 
 fs.rmSync(path.join(OUT, 'entendre', 'ads.js'), { force: true });
@@ -151,6 +151,7 @@ function addHomeAppCheck(file) {
 }
 const homeAppCheckAdded = addHomeAppCheck('index.html');
 const leaderboardAppCheckAdded = addHomeAppCheck('leaderboard.html');
+addHomeAppCheck('feedback.html');
 const archiveAppCheckAdded = edit('archive/index.html', (s) => {
   const accountTag = '<script src="/entendre/account.js"></script>';
   if (!s.includes(accountTag)) throw new Error('staging build could not find /entendre/account.js in archive/index.html');

@@ -62,7 +62,7 @@
   .board-parts[hidden] { display: none; }
   .board-parts > span { display: flex; justify-content: space-between; gap: 8px; }
   .board-mine { border-color: var(--accent-text); }
-  .board-you-label { color: var(--accent-text); font-size: 12px; font-weight: 500; }
+  .board-you-label { display: inline-block; margin-left: 6px; padding: 0 5px; border: 1px solid #f0c56a; border-radius: 6px; color: #f0c56a; font-size: 11px; font-weight: 700; line-height: 1.5; }
   .board-myrank { text-align: center; color: var(--muted); }
   .board-myrank b { display: block; color: var(--accent); font-size: 30px; }
   .board-empty { margin: 8px 0; font-size: 13px; color: var(--muted); }
@@ -89,6 +89,10 @@
       <nav class="site-menu" id="site-menu" hidden aria-label="Site">
         <a href="index.html">Home</a>
         <a href="leaderboard.html" aria-current="page">Leaderboard</a>
+        <a href="about.html#how-to-play">How to play</a>
+        <a href="feedback.html">Feedback</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
       </nav>
     </div>
     <a class="site-chrome-brand" href="index.html">Kage Daily</a>
@@ -123,6 +127,7 @@
 
   <footer class="foot">
     <a href="about.html">About</a>
+    <a href="feedback.html">Feedback</a>
     <a href="privacy.html">Privacy</a>
     <a href="contact.html">Contact</a>
   </footer>
@@ -197,8 +202,8 @@
       var card = el(all ? 'button' : 'div', 'board-card' + (you ? ' board-mine' : ''));
       var row = el('span', 'board-line');
       row.appendChild(el('span', 'board-rank', e.rank != null ? String(e.rank) : '—'));
-      var name = el('span', 'board-name', e.name || 'Player');
-      if (you) name.appendChild(el('span', 'board-you-label', ' · you'));
+      var name = el('span', 'board-name', (e.rank === 1 ? '\u{1F451} ' : '') + (e.name || 'Player'));
+      if (you) name.appendChild(el('span', 'board-you-label', 'You'));
       row.appendChild(name);
       var score = all ? e.overall : (typeof e.score === 'number' ? e.score : e[view]);
       row.appendChild(el('b', '', fmtScore(score)));
@@ -256,7 +261,8 @@
         rank.appendChild(el('b', '', '#' + me.rank));
         body.appendChild(rank);
       }
-      entries.forEach(function (e) { body.appendChild(playerCard(view, e, false)); });
+      // The player's own row in the list is tagged too, not only their card underneath.
+      entries.forEach(function (e) { body.appendChild(playerCard(view, e, !!me && !e.bot && e.rank === me.rank && e.name === me.name)); });
       if (me) body.appendChild(playerCard(view, me, true));
       else body.appendChild(el('p', 'board-empty', 'Your rank shows here after you finish today’s game.'));
     }

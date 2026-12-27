@@ -42,6 +42,10 @@
     return out.length ? out : null;
   }
 
+  // Practice: see assets/practice.js.
+  var P = root.KagePractice;
+  var PRACTICE = !!(P && P.active) && !/[?&]room=/.test(root.location.search);
+
   function show(id, on) { $(id).hidden = !on; }
 
   function setHud() {
@@ -66,10 +70,18 @@
     });
   }
 
-  // Practice never draws today's daily products, so it cannot be used to look up the answers.
+  // Practice never draws this week's daily products, so it cannot be used to look up the answers.
   function notToday(list, date) {
-    var daily = dailyProducts(date).map(function (p) { return p.id; });
-    return list.filter(function (p) { return daily.indexOf(p.id) < 0; });
+    var taken = dailyProducts(date).map(function (p) { return p.id; });
+    for (var i = 1; i < 8; i++) {
+      var d = new Date(date + 'T12:00:00Z');
+      d.setUTCDate(d.getUTCDate() + i);
+      (dailyApi.resolveDaily(catalog, d.toISOString().slice(0, 10), remoteSchedule).products || []).forEach(function (p) { taken.push(p.id); });
+    }
+    var left = list.filter(function (p) { return taken.indexOf(p.id) < 0; });
+    // A small catalog falls back to leaving out only today's.
+    var today5 = dailyProducts(date).map(function (p) { return p.id; });
+    return left.length >= dailyApi.ROUNDS ? left : list.filter(function (p) { return today5.indexOf(p.id) < 0; });
   }
 
   function startMode(mode, opts) {
@@ -184,10 +196,23 @@
     var line = { color: scoring.lineColor(result.km), label: scoring.formatDistance(result.km) };
     globe.lockReveal(pin, product.locations, result.site, line, function () {
       setTimeout(function () {
-        if (state === shown && state.round === round) show('reveal', true);
+        if (state !== shown || state.round !== round) return;
+        show('reveal', true);
+        practiceFeedback(result);
       }, 200);
     });
     persist();
+  }
+
+  // Practice: losing more than 20 of the 35 points counts as a wrong answer.
+  function practiceFeedback(result) {
+    if (!P || state.mode !== 'practice') return;
+    var wrong = scoring.MAX_ROUND - result.score > 20;
+    if (!P.first('madehere', wrong ? 'wrong' : 'right')) return;
+    var far = scoring.formatDistance(result.km);
+    P.popup(wrong
+      ? { title: 'Too far off', text: 'Your pin was ' + far + ' from the nearest place this is made, so it scored ' + result.score + ' of 35. The closer the pin, the more points.' }
+      : { title: 'Nice pin!', text: 'You were ' + far + ' from a place this is made and scored ' + result.score + ' of 35.' });
   }
 
   function showPhoto(product) {
@@ -257,6 +282,12 @@
   function finish() {
     state.done = true;
     globe.setLocked(true);
+    if (state.mode === 'practice') {
+      show('reveal', false);
+      $('lockBtn').hidden = $('nextBtn').hidden = $('clearPin').hidden = true;
+      P.finished('Practice over', 'The game ends here. You scored ' + state.total + ' points. Nothing was saved.');
+      return;
+    }
     var high = Math.max(scoring.toCurrentScale(readJson(HIGH_KEY, 0) || 0), state.total);
     writeJson(HIGH_KEY, high);
     var streak = readJson(STREAK_KEY, { count: 0, lastDate: '' });
@@ -332,9 +363,6 @@
     $('playDaily').addEventListener('click', function () {
       whenReady(function () { startMode('daily'); });
     });
-    $('playPractice').addEventListener('click', function () {
-      whenReady(function () { startMode('practice'); });
-    });
     $('lockBtn').addEventListener('click', lockIn);
     $('nextBtn').addEventListener('click', nextRound);
     $('clearPin').addEventListener('click', function () {
@@ -346,7 +374,6 @@
       $('clearPin').hidden = true;
     });
     $('shareBtn').addEventListener('click', share);
-    $('practiceAgain').addEventListener('click', function () { whenReady(function () { startMode('practice'); }); });
     $('revealClose').addEventListener('click', closeReveal);
     $('reveal').addEventListener('click', function (e) {
       if (e.target === $('reveal')) closeReveal();
@@ -432,7 +459,12 @@
       var streak = readJson(STREAK_KEY, { count: 0 });
       $('startMeta').textContent = played.indexOf(date) >= 0
         ? ('Already played · ' + (scores[date] || 0) + ' pts · streak ' + (streak.count || 0))
-        : ('Daily · 5 products · New York day · streak ' + (streak.count || 0));
+        : '';
+      if (PRACTICE) {
+        startMode('practice');
+        P.bar(function () { if (!state || state.done) P.daily(); else finish(); });
+        return;
+      }
       mountRooms();
     }).catch(function () {
       $('startMeta').textContent = 'Could not load products.';

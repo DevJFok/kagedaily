@@ -54,6 +54,17 @@ function createOrderUpStore(db) {
     });
   }
 
+  // Days already played, newest first, and one of them. Neither builds a day.
+  async function pastDays(before, limit = 30) {
+    const snap = await db.collection(SCHEDULE).where('date', '<', before).orderBy('date', 'desc').limit(limit).get();
+    return snap.docs.map((d) => d.data()).filter((d) => Array.isArray(d.topics));
+  }
+
+  async function readDay(date) {
+    const snap = await db.doc(`${SCHEDULE}/${date}`).get();
+    return isDay(snap) ? snap.data() : null;
+  }
+
   async function run(date, uid, count) {
     return runOf(await runRef(date, uid).get(), count);
   }
@@ -125,7 +136,7 @@ function createOrderUpStore(db) {
     return true;
   }
 
-  return { copyOnce, topics, day, run, place, markRecorded, saveTopic, schedule, setDay };
+  return { copyOnce, topics, day, pastDays, readDay, run, place, markRecorded, saveTopic, schedule, setDay };
 }
 
 module.exports = { createOrderUpStore };

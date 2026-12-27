@@ -102,7 +102,7 @@ function buildDay(topics, date, random) {
 
 const freshRound = () => ({ placed: 0, over: false, won: false, forgiven: false });
 // A forgiven first block counts as placed but earns nothing.
-const roundScore = (r) => scoreFor(r.placed) - (r.forgiven && r.placed > 0 ? 1 : 0);
+const roundScore = (r) => scoreFor(r.placed) - (r.forgiven && r.placed > 0 ? 1 : 0) - (r.lost || 0); // lost: practice misses
 // A day already opened keeps the number of topics it was built with.
 function freshRun(count = PER_DAY) {
   return { rounds: Array.from({ length: count }, freshRound), recorded: false };

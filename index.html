@@ -23,6 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site-chrome.css">
+<link rel="stylesheet" href="assets/home.css">
 <style>
   :root {
     --bg: #161412;
@@ -54,24 +55,14 @@
   p { line-height: 1.45; }
   .intro { border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 10px; }
   .intro p { margin: 0; color: #d7d0c4; font-size: 14px; }
-  .card { position: relative; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 14px; padding: 14px; cursor: pointer; }
-  .card.picked { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .card h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 17px; }
-  .card p { margin: 0 0 10px; font-size: 13.5px; color: #d7d0c4; }
-  .theme-staircase { background: linear-gradient(165deg, #234434, #163026); }
-  .theme-word-chain { background: linear-gradient(165deg, #1d4a56, #123038); }
-  .theme-madehere { background: linear-gradient(165deg, #1a3358, #102038); }
-  #featured { margin-bottom: 8px; }
-  #featured h3 { font-size: 22px; }
-  #featured .logo { width: 40px; height: 40px; }
-  .logo { width: 30px; height: 30px; border-radius: 8px; object-fit: cover; }
-  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .pair .card { display: flex; flex-direction: column; }
-  .pair .card h3 { flex-direction: column; align-items: flex-start; gap: 6px; }
-  .pair .card p { flex: 1; }
+  .theme-staircase { background: #1f3d2e; }
+  .theme-word-chain { background: #1d4a56; }
+  .theme-madehere { background: #1a3358; }
+  .theme-orderup { background: #3b2a52; }
+  /* breach:start */
+  .theme-breach { background: #12402f; }
+  /* breach:end */
   .pill { display: block; text-align: center; text-decoration: none; font-weight: 700; border-radius: 999px; padding: 10px; background: var(--accent); color: #1b1710; }
-  .pill.done { background: #9fd3f5; color: #10202c; }
-  #featured .pill.done { width: max-content; margin: 0 auto; padding: 9px 20px; }
   .pill:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
   .week { margin-top: 18px; }
   .week-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
@@ -94,8 +85,6 @@
   .day { text-align: center; font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 7px 0; }
   .day b { display: block; margin-top: 3px; color: var(--cream); font-variant-numeric: tabular-nums; }
   .rank { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--muted); }
-  .how { margin-top: 16px; }
-  .how p { margin: 0; color: #d7d0c4; font-size: 14px; }
   .foot { display: flex; justify-content: space-between; margin-top: 26px; font-size: 13px; color: var(--muted); white-space: nowrap; }
   .foot a:hover, .rank:hover { color: var(--cream); }
   [hidden] { display: none !important; }
@@ -112,12 +101,6 @@
   .dayrow .nm { flex: 1; }
   .dayrow b { font-size: 18px; }
   .dayrow .go { padding: 5px 16px; border-radius: 9px; background: #f0c56a; color: #1c160a; font-size: 13px; font-weight: 700; text-decoration: none; }
-  .theme-orderup { background: linear-gradient(165deg, #3b2a52, #231931); }
-  .pair { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  .pair .card { padding: 10px 8px; }
-  .pair .card h3 { font-size: 14px; }
-  .pair .card p { font-size: 12px; }
-  .pair .pill { padding: 9px 4px; font-size: 14px; }
   .tabs { gap: 4px; flex-wrap: wrap; }
   .tabs button { flex: 1 1 auto; font-size: 11px; }
   .tabs button:first-child { flex: 0 0 34px; }
@@ -135,6 +118,10 @@
     <nav class="site-menu" id="site-menu" hidden aria-label="Site">
       <a href="index.html" aria-current="page">Home</a>
       <a href="leaderboard.html">Leaderboard</a>
+      <a href="about.html#how-to-play">How to play</a>
+      <a href="feedback.html">Feedback</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
     </nav>
   </div>
   <a class="site-chrome-brand" href="index.html">Kage Daily</a>
@@ -153,8 +140,8 @@
   </section>
 
   <main>
-    <div id="featured"></div>
-    <div class="pair" id="pair"></div>
+    <div id="hero"></div>
+    <div id="played"></div>
 
     <section class="week" aria-labelledby="week-title">
       <div class="week-head">
@@ -164,28 +151,13 @@
       <div class="tabs" id="tabs" role="tablist"></div>
       <div id="scores"></div>
       <a class="rank" id="rank" href="leaderboard.html">See where you rank</a>
-      <div class="how" data-how="staircase" hidden>
-        <h2 class="label">How to play Staircase</h2>
-        <p>One category a day. You have one minute to fill the steps with words from it, one word for each length. Each step scores 10 points plus the number of letters.</p>
-      </div>
-      <div class="how" data-how="word-chain" hidden>
-        <h2 class="label">How to play Word Chain</h2>
-        <p>Start with today’s letter. Each next word begins with the last letter of the one before. You have one minute. Longer and rarer words score more.</p>
-      </div>
-      <div class="how" data-how="orderup" hidden>
-        <h2 class="label">How to play OrderUp</h2>
-        <p>Two rankings a day. Drag each new block to its place, highest at the top. A mistake ends that topic only, except on a topic’s first block: it is moved into place for no points. Later blocks are worth more, up to 420 points a day.</p>
-      </div>
-      <div class="how" data-how="madehere" hidden>
-        <h2 class="label">How to play MadeHere</h2>
-        <p>Five products a day. Pin on the globe where each one is made. Each is worth up to 35 points, the right country or continent helps, and a perfect pin earns 5 extra, for 200 in all.</p>
-      </div>
     </section>
   </main>
 
   <footer class="foot">
     <a href="about.html">About</a>
     <a href="about.html#how-to-play">How to play</a>
+    <a href="feedback.html">Feedback</a>
     <a href="privacy.html">Privacy</a>
     <a href="contact.html">Contact</a>
   </footer>
@@ -197,6 +169,7 @@
 <script src="entendre/account.js"></script>
 <script src="assets/site-chrome.js"></script>
 <script src="assets/games.js"></script>
+<script src="assets/home.js"></script>
 <script>
   (function () {
     var TZ = 'America/New_York';
@@ -256,29 +229,6 @@
       });
     }
     function fmt(v) { return v == null ? '—' : v >= 1000 ? (v / 1000).toFixed(1) + 'k' : String(v); }
-
-    function card(g, today, featured) {
-      var done = doneOn(g, today);
-      var box = el('div', 'card theme-' + g.id + (tab === g.id ? ' picked' : ''));
-      box.setAttribute('data-game', g.id);
-      if (featured) box.appendChild(el('h2', 'label', 'Today’s puzzle'));
-      var title = el('h3');
-      var logo = el('img', 'logo');
-      logo.src = g.logo;
-      logo.alt = '';
-      title.appendChild(logo);
-      title.appendChild(document.createTextNode(g.name));
-      box.appendChild(title);
-      box.appendChild(el('p', '', featured ? g.blurb : g.short));
-      var score = scoreOn(g, today);
-      var go = el('a', 'pill' + (done ? ' done' : ''), done ? '✓ ' + (score == null ? 'Done' : fmt(score)) : (featured ? 'Play today' : 'Play'));
-      go.href = g.id + '/';
-      if (done) go.setAttribute('aria-label', g.name + ' finished' + (score == null ? '' : ', score ' + score) + '. Open again');
-      box.appendChild(go);
-      // The pill opens the game; the rest of the card shows that game's week.
-      box.onclick = function (e) { if (!e.target.closest('a')) { tab = g.id; render(); } };
-      return box;
-    }
 
     var COLOURS = {};
     GAMES.forEach(function (g) { COLOURS[g.id] = g.colour; });
@@ -347,15 +297,13 @@
       var days = [];
       for (var i = 6; i >= 0; i--) days.push(shift(today, -i));
 
-      // Unfinished games first, so the big card is always something left to play.
-      var open = GAMES.filter(function (g) { return !doneOn(g, today); });
-      var ordered = open.concat(GAMES.filter(function (g) { return doneOn(g, today); }));
-      var featured = document.getElementById('featured');
-      var pair = document.getElementById('pair');
-      featured.innerHTML = '';
-      pair.innerHTML = '';
-      featured.appendChild(card(ordered[0], today, true));
-      ordered.slice(1).forEach(function (g) { pair.appendChild(card(g, today, false)); });
+      window.KageHome.render({
+        games: GAMES,
+        today: today,
+        isDone: function (g) { return doneOn(g, today); },
+        score: function (g) { var v = scoreOn(g, today); return v == null ? 'Done' : fmt(v); },
+        newDay: render
+      });
 
       var tabs = document.getElementById('tabs');
       tabs.innerHTML = '';
@@ -375,10 +323,6 @@
       scores.appendChild(chart(shown, days, sel));
       scores.appendChild(dayList(shown, sel, today));
       document.getElementById('rank').href = 'leaderboard.html' + (shown ? '?view=' + shown.id : '');
-      Array.prototype.forEach.call(document.querySelectorAll('[data-how]'), function (n) {
-        n.hidden = n.getAttribute('data-how') !== tab;
-      });
-
       // Streak: days in a row with at least one of the selected games played.
       var lists = (shown ? [shown] : GAMES).map(playedList);
       function any(day) { return lists.some(function (l) { return l.indexOf(day) >= 0; }); }

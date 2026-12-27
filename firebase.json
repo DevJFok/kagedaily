@@ -173,6 +173,20 @@
         }
       },
       {
+        "source": "/api/feedback",
+        "function": {
+          "functionId": "feedback",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/admin/feedback",
+        "function": {
+          "functionId": "adminFeedback",
+          "region": "us-central1"
+        }
+      },
+      {
         "source": "/api/orderup",
         "function": {
           "functionId": "orderup",

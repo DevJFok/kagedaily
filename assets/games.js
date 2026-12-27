@@ -32,7 +32,7 @@ window.KD_GAMES = [
     "id": "staircase",
     "name": "Staircase",
     "tagline": "Climb the lengths",
-    "blurb": "Climb a category by filling words of increasing length.",
+    "blurb": "Pick your step. Stretch for more.",
     "played_key": "staircase_played",
     "scores_key": "staircase_scores"
   },
@@ -84,7 +84,7 @@ window.KD_GAMES = [
     "id": "word-chain",
     "name": "Word Chain",
     "tagline": "One minute of words",
-    "blurb": "One minute. Start with today’s letter, then chain each word from the last letter of the one before.",
+    "blurb": "New word, old ending. Keep the chain alive.",
     "played_key": "word_chain_played",
     "scores_key": "word_chain_scores"
   },
@@ -104,7 +104,7 @@ window.KD_GAMES = [
     "id": "madehere",
     "name": "MadeHere",
     "tagline": "Pin the factory",
-    "blurb": "Five products. Pin on the globe where each one is made.",
+    "blurb": "Where’s that made?",
     "played_key": "madehere_played",
     "scores_key": "madehere_scores"
   },
@@ -124,7 +124,7 @@ window.KD_GAMES = [
     "id": "orderup",
     "name": "OrderUp",
     "tagline": "Stack the ranking",
-    "blurb": "Two rankings a day. Stack the blocks in order, highest to lowest.",
+    "blurb": "Rank it like you know it.",
     "played_key": "orderup_played",
     "scores_key": "orderup_scores"
   },
