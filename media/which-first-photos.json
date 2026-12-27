@@ -725,8 +725,8 @@
      },
      {
       "key": "thinkpad",
-      "caption": "First ThinkPads",
-      "year": 1992,
+      "caption": "IBM ThinkPad 701C",
+      "year": 1995,
       "wiki": "ThinkPad"
      }
     ],
@@ -930,10 +930,10 @@
   "famicom": "File:Nintendo-Famicom-Console-Set-FL.jpg",
   "dreamcast": "File:Dreamcast-Console-Set.jpg",
   "playstation": "File:PSX-Console-wController.jpg",
-  "millau": "File:ViaducdeMillau.jpg",
+  "millau": "File:Creissels et Viaduct de Millau.jpg",
   "jwst": "File:James Webb Space Telescope Mirror37.jpg",
   "ibmpc": "File:IBM PC 5150.jpg",
-  "thinkpad": "File:IBM ThinkPad 700c.jpg",
+  "thinkpad": "File:IBM ThinkPad 701C keyboard.jpg",
   "fram": "File:Amundsen-Fram.jpg"
  }
 }
