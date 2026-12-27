@@ -1,10 +1,10 @@
-/* The How to play popup as pages: screenshots with numbered arrows, a scoring page, then the full rules.
+/* The How to play popup as pages: screenshots with numbered arrows and a scoring page.
  * Builds on each game's own #howto dialog, and opens it by itself on a player's first visit. */
 (function (root) {
   'use strict';
   var GUIDES = {
     'word-chain': [
-      { title: 'Start', img: 'word-chain-1', steps: ['Today’s theme. Words in it count double.', 'Play starts a one-minute round. Your first word starts with the day’s letter.'] },
+      { title: 'Start', img: 'word-chain-1', steps: ['Today’s theme. Words in it count double.', 'Play starts a one-minute round. Your first word starts with the day’s letter.', 'Practice uses another letter and theme. Nothing is saved.'] },
       { title: 'Build the chain', img: 'word-chain-2', steps: ['Each word starts with the last letter of the one before.', 'A ⭐ marks a theme word.', 'The next letter you need.', 'Type a word, then Enter. Finish ends early.'] },
       { title: 'Scoring', lines: ['Total letters × the longest word’s length.', 'Plus, for each word: 2 per letter past five, 3 if uncommon or 6 if rare, and 5 if it starts with the day’s letter (after your first).', 'A theme word’s letters and bonuses count twice.', 'Example: apple, eagle, engine is 16 letters × 6 = 96, plus 2 for engine = 98. With an animal theme, eagle adds 30 more: 128.'] },
     ],
@@ -14,7 +14,7 @@
     ],
     madehere: [
       { title: 'Drop your pin', img: 'madehere-1', steps: ['The product. Where is it made?', 'Drag to turn the globe, pinch to zoom, tap to drop your pin.', 'Lock in when you’re happy.'] },
-      { title: 'See how close', img: 'madehere-2', steps: ['Your distance from the nearest valid site.', 'Points for this product: up to 35. A pin within 25 km earns 5 extra. Five products, 200 at most.'] },
+      { title: 'See how close', img: 'madehere-2', steps: ['Your distance from the nearest valid site.', 'Points for this product: up to 35. The right continent or landing within 400 km helps. A pin within 25 km earns 5 extra. Five products, 200 at most.'] },
     ],
     orderup: [
       { title: 'Place the block', img: 'orderup-1', steps: ['Drag the new block to where it belongs, highest on top.', 'Or move it with the arrows.', 'Press Place it.', 'What the next correct block is worth.'] },
@@ -57,12 +57,6 @@
     var game = gameFromPath(root.location.pathname);
     if (!box || !GUIDES[game]) return;
     var form = box.querySelector('form');
-    var rules = el('section', 'tut-page');
-    rules.appendChild(el('h3', '', 'Full rules'));
-    Array.prototype.slice.call(box.children).forEach(function (c) {
-      if (c.tagName !== 'H2' && c !== form) rules.appendChild(c);
-    });
-
     var pages = GUIDES[game].map(function (p) {
       var s = el('section', 'tut-page');
       s.appendChild(el('h3', '', p.title));
@@ -77,7 +71,14 @@
       (p.steps || p.lines).forEach(function (t) { list.appendChild(el('li', '', t)); });
       s.appendChild(list);
       return s;
-    }).concat(rules);
+    });
+    if (form && !/[?&]practice=1/.test(root.location.search)) {
+      var practise = el('button', 'tut-practice', 'Practice');
+      practise.type = 'button';
+      practise.setAttribute('data-practice', '');
+      form.insertBefore(practise, form.firstChild);
+      form.classList.add('tut-actions');
+    }
 
     var nav = el('div', 'tut-nav');
     var prev = el('button', 'tut-arrow', '‹');

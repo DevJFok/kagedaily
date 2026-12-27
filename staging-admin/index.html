@@ -134,6 +134,7 @@
     <button id="pickBreach" type="button" onclick="location.href='/admin/breach'">Breach</button>
     <!-- breach:end -->
     <button id="pickSchedule" type="button">Schedule</button>
+    <button id="pickFeedback" type="button">Feedback</button>
     <button id="pickWords" type="button">Word DB</button>
     <button id="pickArchive" type="button" aria-expanded="false" aria-controls="archivePicker">Archive</button>
   </div>
@@ -157,6 +158,13 @@
       <tbody id="bannedRows"></tbody>
     </table>
   </section>
+</section>
+
+<section id="feedbackAdmin" hidden>
+  <button type="button" id="feedbackBack">Back</button>
+  <h1>Feedback</h1>
+  <div class="msg" id="feedbackMsg"></div>
+  <ul id="feedbackList" style="list-style:none;padding:0"></ul>
 </section>
 
 <section id="wordsAdmin" hidden>
@@ -501,7 +509,7 @@
   var galleryPacks = []; // [{ id, theme, subjects }]
   var whichFirstPacks = []; // [{ id, theme, pairs }]
   var madeHereProducts = []; // daily products [{ id, name }]
-  var ADMIN_VIEWS = ['picker', 'entendre', 'staircase', 'gallery', 'which-first', 'word-chain', 'madehere', 'orderup', 'schedule', 'words'];
+  var ADMIN_VIEWS = ['picker', 'entendre', 'staircase', 'gallery', 'which-first', 'word-chain', 'madehere', 'orderup', 'schedule', 'words', 'feedback'];
 
   function say(text) { $('msg').textContent = text || ''; }
   function sayArchive(id, text) { $(id).textContent = text || ''; }
@@ -590,7 +598,42 @@
     $('orderUpAdmin').hidden = next !== 'orderup';
     $('scheduleAdmin').hidden = next !== 'schedule';
     $('wordsAdmin').hidden = next !== 'words';
+    $('feedbackAdmin').hidden = next !== 'feedback';
   }
+
+  // Messages come from the public, so they only ever go into textContent.
+  function openFeedback() {
+    showView('feedback');
+    var list = $('feedbackList');
+    list.textContent = '';
+    $('feedbackMsg').textContent = 'Loading…';
+    api('/api/admin/feedback').then(function (data) {
+      $('feedbackMsg').textContent = data.items.length ? data.items.length + ' message(s), newest first' : 'No feedback yet.';
+      data.items.forEach(function (item) {
+        var li = document.createElement('li');
+        li.style.cssText = 'border-top:1px solid #8886;padding:10px 0';
+        var head = document.createElement('strong');
+        head.textContent = item.about + ' · ' + new Date(item.at).toLocaleString();
+        var body = document.createElement('p');
+        body.style.cssText = 'white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0';
+        body.textContent = item.message;
+        var del = document.createElement('button');
+        del.type = 'button';
+        del.textContent = 'Delete';
+        del.onclick = function () {
+          if (!window.confirm('Delete this message?')) return;
+          api('/api/admin/feedback', { method: 'POST', body: JSON.stringify({ action: 'delete', id: item.id }) })
+            .then(function () { li.remove(); }, function (e) { $('feedbackMsg').textContent = e.message; });
+        };
+        li.appendChild(head);
+        li.appendChild(body);
+        li.appendChild(del);
+        list.appendChild(li);
+      });
+    }, function (e) { $('feedbackMsg').textContent = e.message; });
+  }
+  $('pickFeedback').onclick = openFeedback;
+  $('feedbackBack').onclick = function () { showView('picker'); };
 
   function clearSelect(select) {
     while (select.firstChild) select.removeChild(select.firstChild);

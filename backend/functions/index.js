@@ -8,7 +8,7 @@ const { verifyScore, VERIFIED } = require('./lib/verifyScore');
 const roundStart = require('./lib/roundStart');
 const wordChainDaily = require('./shared/word-chain-daily');
 const { createFirestoreStore } = require('./lib/firestoreStore');
-const { withinLimit } = require('./lib/rateLimit');
+const { withinLimit, clientKey } = require('./lib/rateLimit');
 const { createRateLimitStore } = require('./lib/rateLimitStore');
 const { maxInstancesFor, projectId, STAGING_PROJECT } = require('./lib/instanceLimits');
 const {
@@ -20,6 +20,8 @@ const {
 } = require('./lib/madeHereCatalog');
 const { orderUpEnabled, view, dayOver, totalScore, readyTopics, checkTopic, PER_DAY } = require('./lib/orderupService');
 const { createOrderUpStore } = require('./lib/orderupStore');
+const orderUpPractice = require('./lib/orderupPractice');
+const feedback = require('./lib/feedback');
 const breach = require('./lib/breachService');
 const { createBreachStore } = require('./lib/breachStore');
 const photos = require('./lib/madeHerePhotos');
@@ -1233,6 +1235,50 @@ exports.adminWord = onRequest({ region: 'us-central1', cors: false, maxInstances
   }
 });
 
+// Feedback form: POST { about, message }. No name or email is asked for or kept.
+exports.feedback = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(2) }, async (req, res) => {
+  cors(req, res);
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  res.set('Cache-Control', 'no-store');
+  if (req.rawBody && req.rawBody.length > feedback.MAX_BODY) return res.status(413).json({ ok: false, error: 'too long' });
+  if (!(await appCheckAllows(req, 'feedback'))) return res.status(401).json({ ok: false, error: 'app check failed' });
+  if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'feedback', limit: 3, now: new Date() }))) {
+    return res.status(429).json({ ok: false, error: 'too many requests' });
+  }
+  try {
+    const games = gamesFor().filter((id) => !isArchived(id));
+    const out = feedback.check(bodyOf(req), games);
+    if (!out.ok) return res.status(400).json({ ok: false, error: out.error });
+    if (out.drop) return res.json({ ok: true });
+    const now = new Date();
+    const saved = await feedback.save(admin.firestore(), out.entry, clientKey(req), gameDate(now), now);
+    if (!saved) return res.status(429).json({ ok: false, error: 'too many requests' });
+    return res.json({ ok: true });
+  } catch (err) {
+    console.error('feedback failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// Admin: read and delete feedback.
+exports.adminFeedback = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(2) }, async (req, res) => {
+  if (req.method !== 'GET' && req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  const uid = await adminUid(req);
+  if (!uid) return res.status(403).json({ ok: false, error: 'admin only' });
+  res.set('Cache-Control', 'no-store');
+  try {
+    const db = admin.firestore();
+    if (req.method === 'GET') return res.json({ ok: true, items: await feedback.list(db) });
+    const body = bodyOf(req);
+    if (body.action !== 'delete' || !(await feedback.remove(db, body.id))) return res.status(400).json({ ok: false, error: 'bad request' });
+    return res.json({ ok: true });
+  } catch (err) {
+    console.error('adminFeedback failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
 // OrderUp. GET /api/orderup returns today's run; POST judges one placement { round, step, index }.
 // The player is identified by their ID token (Google or anonymous): one run per player per day.
 if (orderUpEnabled(process.env)) {
@@ -1253,6 +1299,12 @@ if (orderUpEnabled(process.env)) {
       const today = gameDate(new Date());
       const day = await store.day(today);
       if (!day) return res.status(503).json({ ok: false, error: 'no puzzle today' });
+      // Practice plays past days' topics and writes nothing.
+      const sent = req.method === 'POST' ? bodyOf(req) : null;
+      if (sent ? sent.practice !== undefined : req.query.practice === '1') {
+        const out = await orderUpPractice.handle({ today: day, body: sent, readDay: store.readDay, pastDays: store.pastDays });
+        return res.status(out.status).json(out.body);
+      }
       let run;
       let correct = null;
       let slip = null;

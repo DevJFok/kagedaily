@@ -31,6 +31,7 @@
 <link rel="manifest" href="/assets/site.webmanifest">
 <script defer src="/assets/analytics.js"></script>
 <link rel="stylesheet" href="../assets/tutorial.css">
+<link rel="stylesheet" href="../assets/practice.css">
 </head>
 <body class="has-site-chrome ui-arcade">
 <header class="site-chrome" data-chrome>
@@ -42,6 +43,9 @@
       <a href="../index.html">Home</a>
       <a href="../leaderboard.html">Leaderboard</a>
       <button type="button" class="site-menu-howto" onclick="document.getElementById('site-menu').hidden=true;document.getElementById('howto').showModal()">How to play</button>
+      <a href="../feedback.html">Feedback</a>
+      <a href="../about.html">About</a>
+      <a href="../privacy.html">Privacy</a>
     </nav>
   </div>
   <a class="site-chrome-brand" href="../index.html">Kage Daily</a>
@@ -80,9 +84,10 @@
     </div>
 
     <div class="start-gate" id="startGate" hidden>
-      <p class="gate-copy">One minute. First word must start with today’s letter. Each next word starts with the last letter of the one before.</p>
-      <p class="gate-copy">Score = words x average length x longest, plus bonuses. Theme words count twice.</p>
-      <button type="button" class="btn primary" id="startBtn">Play</button>
+      <div class="kd-play-row">
+        <button type="button" class="btn primary" id="startBtn">Play</button>
+        <button type="button" class="btn" data-practice id="practiceStart">Practice</button>
+      </div>
       <button type="button" class="btn" id="privateRoom">Private room</button>
     </div>
 
@@ -157,6 +162,7 @@
     <button type="button" class="btn" id="nextGame">Next: MadeHere</button>
     <button type="button" class="btn" id="privateRoomEnd">Private room</button>
     <button type="button" class="btn" id="againEnd" hidden>Play again</button>
+    <button type="button" class="btn" data-practice>Practice</button>
     <button type="button" class="btn" id="homeEnd">Back home</button>
   </div>
 </div>
@@ -208,11 +214,6 @@
 
 <dialog class="howto-dialog" id="howto" aria-labelledby="howto-title">
   <h2 id="howto-title">How to play Word Chain</h2>
-  <p>Each day has one starting letter. Your first word must begin with it, and every word after that must begin with the last letter of the word before. For example, apple, then eagle, then engine.</p>
-  <p>You have one minute. Words must be in the game’s word list, use letters only, and cannot be repeated in the same run.</p>
-  <p>Your base score is the number of words, multiplied by your average word length, multiplied by the length of your longest word. Bonuses are added for each word: 2 points for every letter past five, 3 for an uncommon word or 6 for a rare one, and 5 when a later word also starts with today’s letter.</p>
-  <p>Each day also has a theme, shown at the top. A word in the theme counts twice: its letters and its bonuses are added a second time.</p>
-  <p>The letter and theme change daily at midnight New York time. Share your result, or open a private room with friends: each room game has a new letter and theme.</p>
   <form method="dialog"><button>Got it</button></form>
 </dialog>
 
@@ -235,6 +236,7 @@
 <script src="daily.js"></script>
 <script src="extra-words.js"></script>
 <script src="scoring.js"></script>
+<script src="../assets/practice.js"></script>
 <script src="../assets/tutorial.js"></script>
 <script src="app.js"></script>
 <script>

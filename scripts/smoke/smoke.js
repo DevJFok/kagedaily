@@ -221,10 +221,10 @@ async function tutorial(p) {
         pages++;
         expect(pages < 10, game + ' tutorial never reaches its last page');
       }
-      expect(pages >= 3, game + ' tutorial has only ' + pages + ' pages');
+      expect(pages >= 2, game + ' tutorial has only ' + pages + ' pages');
       const broken = await page.locator('#howto img').evaluateAll((all) => Promise.all(all.map((i) => fetch(i.src).then((r) => !r.ok))));
       expect(!broken.includes(true), game + ' tutorial picture is missing');
-      await page.click('#howto form button');
+      await page.click('#howto form button:not(.tut-practice)');
       await page.reload();
       await sleep(2000);
       expect(!(await seen(page, '#howto[open]')), game + ' tutorial opened again on a second visit');
@@ -233,6 +233,17 @@ async function tutorial(p) {
   } finally {
     await context.close();
   }
+}
+
+// Practice opens for every game with its own bar, and the feedback page loads (nothing is sent).
+async function practice(p) {
+  if (TARGET !== 'staging') return;
+  for (const game of ['staircase', 'word-chain', 'madehere', 'orderup']) {
+    await p.goto(BASE + '/' + game + '/?practice=1', { waitUntil: 'load', timeout: 45000 });
+    await need(p, '#kdPracticeBar');
+  }
+  await p.goto(BASE + '/feedback.html', { waitUntil: 'load', timeout: 45000 });
+  await need(p, '#send');
 }
 
 const PAGES = [
@@ -244,6 +255,7 @@ const PAGES = [
   ['breach', 'breach/', breach, 'staging'],
   ['rooms', 'word-chain/', rooms],
   ['tutorial', '', tutorial],
+  ['practice', '', practice],
   ['leaderboard', 'leaderboard.html', async (p) => need(p, '.board-card, .board-empty')],
 ];
 

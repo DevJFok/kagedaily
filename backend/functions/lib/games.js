@@ -10,7 +10,7 @@ const REGISTRY = [
   g({
     id: 'staircase', name: 'Staircase', on_leaderboard: true, par: 100, stats_bucket: 10, colour: '#3ed66b',
     logo: 'assets/staircase-logo.png', tagline: 'Climb the lengths',
-    blurb: 'Climb a category by filling words of increasing length.',
+    blurb: 'Pick your step. Stretch for more.',
     played_key: 'staircase_played', scores_key: 'staircase_scores', item_type: 'category', items_per_day: 1,
   }),
   g({ id: 'gallery', name: 'Gallery', status: 'archived' }),
@@ -18,19 +18,19 @@ const REGISTRY = [
   g({
     id: 'word-chain', name: 'Word Chain', on_leaderboard: true, par: 900, stats_bucket: 25, colour: '#ff7ab6',
     logo: 'assets/word-chain-logo.svg', tagline: 'One minute of words',
-    blurb: 'One minute. Start with today’s letter, then chain each word from the last letter of the one before.',
+    blurb: 'New word, old ending. Keep the chain alive.',
     played_key: 'word_chain_played', scores_key: 'word_chain_scores',
   }),
   g({
     id: 'madehere', name: 'MadeHere', on_leaderboard: true, par: 175, stats_bucket: 10, colour: '#4da3ff', max_score: 200,
     logo: 'assets/madehere-logo.svg', tagline: 'Pin the factory',
-    blurb: 'Five products. Pin on the globe where each one is made.',
+    blurb: 'Where’s that made?',
     played_key: 'madehere_played', scores_key: 'madehere_scores', item_type: 'product', items_per_day: 5,
   }),
   g({
     id: 'orderup', name: 'OrderUp', on_leaderboard: true, par: 100, stats_bucket: 10, colour: '#ffd54a', max_score: 420,
     logo: 'orderup/logo.svg', tagline: 'Stack the ranking',
-    blurb: 'Two rankings a day. Stack the blocks in order, highest to lowest.',
+    blurb: 'Rank it like you know it.',
     played_key: 'orderup_played', scores_key: 'orderup_scores', item_type: 'topic', items_per_day: 2,
   }),
   g({

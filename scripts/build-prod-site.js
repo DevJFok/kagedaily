@@ -65,7 +65,7 @@ if (!appCheckKey) throw new Error('infra/appcheck-prod.json has no site key');
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
-for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html', 'contact.html', 'ads.txt', 'sitemap.xml', 'robots.txt']) {
+for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html', 'contact.html', 'feedback.html', 'ads.txt', 'sitemap.xml', 'robots.txt']) {
   if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
 }
 const adsTxt = fs.readFileSync(path.join(OUT, 'ads.txt'), 'utf8').replace(/\r\n/g, '\n').trimEnd() + '\n';
@@ -162,6 +162,7 @@ function addHomeAppCheck(file) {
 }
 const homeAppCheckAdded = addHomeAppCheck('index.html');
 const leaderboardAppCheckAdded = addHomeAppCheck('leaderboard.html');
+addHomeAppCheck('feedback.html');
 const archiveAppCheckAdded = edit('archive/index.html', (s) => {
   const accountTag = '<script src="/entendre/account.js"></script>';
   if (!s.includes(accountTag)) throw new Error('could not place App Check in archive/index.html');

@@ -27,6 +27,10 @@
   var lenFlashUntil = 0;
   var lenFlashLen = 0;
   var lenFlashTimer = null;
+  // Practice: another category, nothing saved or counted. See assets/practice.js.
+  var P = root.KagePractice;
+  var PRACTICE = !!(P && P.active) && !/[?&]room=/.test(root.location.search);
+  var untimed = false; // "keep playing" after a practice round's minute is up
 
   function say(text) { $('msg').textContent = text || ''; }
 
@@ -130,9 +134,43 @@
     $('timer').classList.toggle('low', left <= 10000);
     if (left <= 0) {
       stopTimer();
+      if (PRACTICE) { timeUp(); return; }
       endedByTimer = true;
       finish();
     }
+  }
+
+  // Practice popups stop the clock while they are up.
+  function pause() {
+    var left = Math.max(0, deadline - Date.now());
+    stopTimer();
+    return function () {
+      if (state.finished) return;
+      if (!untimed) startTimer(Date.now() + left);
+      $('input').focus();
+    };
+  }
+
+  function feedback(kind, title, text) {
+    if (!PRACTICE || !P.first('staircase', kind)) return;
+    var resume = pause();
+    P.popup({ title: title, text: text, onClose: resume });
+  }
+
+  function timeUp() {
+    $('timer').textContent = '0:00';
+    P.popup({ title: 'Game timer ends', text: 'You have ' + scoreNow() + ' points in this practice round.', actions: [
+      { label: 'Continue playing', primary: true, run: keepPlaying },
+      { label: 'Reset practice', run: P.reset },
+      { label: 'Play daily', run: P.daily },
+    ] });
+  }
+
+  function keepPlaying() {
+    untimed = true;
+    $('timer').textContent = '∞';
+    $('timer').classList.remove('low');
+    $('input').focus();
   }
 
   function startTimer(absoluteDeadline) {
@@ -331,7 +369,7 @@
   }
 
   function persistFills() {
-    if (roomCode) return;
+    if (roomCode || PRACTICE) return;
     var all = getJson(FILLS_KEY, {});
     all[state.daily.date] = state.fills;
     setJson(FILLS_KEY, all);
@@ -361,6 +399,7 @@
   }
 
   function beginDaily() {
+    if (PRACTICE) { untimed = false; startTimer(); return; }
     var when = Date.now() + DURATION_MS;
     saveDeadline(state.daily.date, when);
     startTimer(when);
@@ -405,7 +444,7 @@
   }
 
   function markFinished() {
-    if (!state.daily) return;
+    if (!state.daily || PRACTICE) return;
     var done = getJson(FINISHED_KEY, {});
     done[state.daily.date] = true;
     setJson(FINISHED_KEY, done);
@@ -449,14 +488,17 @@
     var len = word.length;
     if (state.daily.lengths.indexOf(len) < 0) {
       reject('No ' + len + '-letter rung today.', word);
+      feedback('wrong', 'Not this one', '“' + word + '” has ' + len + ' letters, and there is no ' + len + '-letter step in this category.');
       return;
     }
     if (state.fills[len]) {
       reject('That rung is already filled.', word);
+      feedback('wrong', 'Step taken', 'The ' + len + '-letter step already has a word. Each step takes one.');
       return;
     }
     if (!root.StaircaseScoring.isValidWord(word, state.daily.words, len)) {
       reject('Not in this category.', word);
+      if (PRACTICE) { feedback('wrong', 'Not this one', '“' + word + '” isn’t in the ' + root.StaircaseDaily.label(state.daily.category) + ' list, so it can’t fill a step.'); return; }
       if (root.ReviewQueue) root.ReviewQueue.add(word, state.daily.category, 'staircase');
       return;
     }
@@ -470,6 +512,11 @@
     floatPoints(len);
     if (len === Math.max.apply(null, state.daily.lengths) || Object.keys(state.fills).length === state.daily.lengths.length) confetti();
     $('input').focus();
+    if (PRACTICE) {
+      if (Object.keys(state.fills).length === state.daily.lengths.length) { finish(); return; }
+      feedback('right', 'That counts!', '“' + word + '” fills the ' + len + '-letter step for ' + root.StaircaseScoring.pointsForWord(word, isRare(word)) + ' points.');
+      return;
+    }
     try {
       if (root.recordStaircaseWord) {
         root.recordStaircaseWord(state.daily.date, state.daily.category, word);
@@ -495,7 +542,7 @@
 
   // A round finished in another tab is finished here too.
   root.addEventListener('storage', function (e) {
-    if (e.key !== FINISHED_KEY || roomCode || !state.daily || state.finished || !isFinishedToday(state.daily.date)) return;
+    if (PRACTICE || e.key !== FINISHED_KEY || roomCode || !state.daily || state.finished || !isFinishedToday(state.daily.date)) return;
     state.finished = true;
     lockPlay();
     say('Already finished in another tab.');
@@ -508,6 +555,7 @@
     $('enter').disabled = true;
     $('finish').hidden = true;
     $('reopen').hidden = false;
+    $('practiceDone').hidden = !!roomCode;
     if (ALLOW_REPLAY && !roomCode) $('again').hidden = false;
     if ($('privateRoomEnd')) $('privateRoomEnd').hidden = !!roomCode;
     if ($('againEnd')) $('againEnd').hidden = !!roomCode || !ALLOW_REPLAY;
@@ -522,6 +570,7 @@
     $('finish').hidden = false;
     $('reopen').hidden = true;
     $('again').hidden = true;
+    $('practiceDone').hidden = true;
     if ($('privateRoomEnd')) $('privateRoomEnd').hidden = false;
     if ($('againEnd')) $('againEnd').hidden = !ALLOW_REPLAY;
   }
@@ -531,6 +580,11 @@
     state.finished = true;
     markFinished();
     lockPlay();
+    if (PRACTICE) {
+      $('reopen').hidden = true;
+      P.finished('Practice over', scoreNow() + ' points · ' + Object.keys(state.fills).length + ' of ' + state.daily.lengths.length + ' steps. Nothing was saved.');
+      return;
+    }
     $('endTitle').textContent = endedByTimer ? "Time's up!" : 'Staircase complete';
     var total = scoreNow();
     $('finalTotal').textContent = String(total);
@@ -638,8 +692,13 @@
     renderStairs();
     unlockPlay();
     say(roomCode ? 'Private room — same category for everyone.' : '');
-    var deadlineSaved = roomCode ? 0 : savedDeadline(daily.date);
-    if (roomCode) {
+    var deadlineSaved = roomCode || PRACTICE ? 0 : savedDeadline(daily.date);
+    if (PRACTICE) {
+      stopTimer();
+      setLive(false);
+      showStart(true);
+      return true;
+    } else if (roomCode) {
       startTimer(opts.deadline || null);
     } else if (isFinishedToday(daily.date)) {
       stopTimer();
@@ -669,8 +728,33 @@
     return true;
   }
 
+  // Any playable category except this week's daily ones.
+  function practiceDaily(schedule, date) {
+    var D = root.StaircaseDaily, curated = root.EntendreRemote.curated, taken = {}, todays = {};
+    for (var i = 0; i < 8; i++) {
+      var d = new Date(date + 'T12:00:00Z');
+      d.setUTCDate(d.getUTCDate() + i);
+      var day = d.toISOString().slice(0, 10);
+      var r = D.resolveDaily(curated, day, schedule, entendreExclude(day));
+      if (r.daily) taken[r.daily.category] = true;
+      if (r.scheduled) taken[r.scheduled] = true;
+      if (!i) todays = Object.assign({}, taken);
+    }
+    var all = D.playableCategories(curated);
+    var pool = all.filter(function (c) { return !taken[c.name]; });
+    // With too few categories to skip the whole week, only today's is off limits.
+    if (!pool.length) pool = all.filter(function (c) { return !todays[c.name]; });
+    if (!pool.length) return null;
+    return D.forCategory(curated, date, pool[Math.floor(Math.random() * pool.length)].name);
+  }
+
   function start(schedule) {
     var date = root.StaircaseDaily.gameDate(new Date());
+    if (PRACTICE) {
+      var practice = practiceDaily(schedule, date);
+      if (!practice || !applyDaily(practice, { resetFills: true })) $('loading').textContent = 'No practice category yet.';
+      return;
+    }
     var resolved = root.StaircaseDaily.resolveDaily(
       root.EntendreRemote.curated, date, schedule, entendreExclude(date)
     );
@@ -725,13 +809,24 @@
   $('startBtn').onclick = startNow;
   $('nextGame').onclick = function () { root.location.href = '../word-chain/'; };
 
+  if (PRACTICE) {
+    document.body.classList.add('kd-practice');
+    P.bar(function () {
+      if (state.finished || state.waiting || !state.daily) P.daily();
+      else { endedByTimer = false; finish(); }
+    });
+    $('startBtn').textContent = 'Start practice';
+    $('finish').textContent = 'End practice';
+    $('kdFinish').textContent = 'End';
+  }
+
   var ready = Promise.all([root.EntendreReady || Promise.resolve(), loadCommon()]);
   ready.then(function () {
     return loadSchedule().then(start);
   }, function () {
     $('loading').textContent = 'Could not load the word list.';
   }).then(function () {
-    if (!root.PrivateRooms) return;
+    if (!root.PrivateRooms || PRACTICE) return;
     root.PrivateRooms.mount({
       gameId: 'staircase',
       apiName: 'StaircaseRooms',

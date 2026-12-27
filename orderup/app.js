@@ -10,6 +10,9 @@
   var loadRun = 0;
   var resultTimer = 0;   // the result popup waits so the player can see the last block
   var firstVisit = !read('orderup_seen', 0) && !read('orderup_played', []).length;
+  // Practice: past rankings, nothing saved or counted. See assets/practice.js.
+  var P = root.KagePractice;
+  var PRACTICE = !!(P && P.active);
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -36,7 +39,7 @@
         init.headers['Content-Type'] = 'text/plain;charset=utf-8';
         init.body = JSON.stringify(body);
       }
-      return root.fetch(API, init);
+      return root.fetch(API + (PRACTICE && method === 'GET' ? '?practice=1' : ''), init);
     }).then(function (res) {
       if (res.status === 401 && (tries || 0) < 6) return wait(700).then(function () { return call(method, body, (tries || 0) + 1); });
       return res.json().then(function (data) {
@@ -52,8 +55,14 @@
   function load() {
     var run = ++loadRun;
     $('retry').hidden = true;
-    call('GET').then(function (data) {
+    var held = PRACTICE && state && state.practice; // the next topic of the same practice game
+    (held ? call('POST', { practice: held }) : call('GET')).then(function (data) {
       if (run !== loadRun) return;
+      if (PRACTICE && data.status === 404) {
+        $('title').textContent = 'OrderUp practice';
+        message('No past rankings to practise yet. Try again tomorrow.');
+        return;
+      }
       if (!data.stack) throw new Error(data.status + ' ' + data.error);
       state = data;
       remember();
@@ -70,7 +79,7 @@
 
   // The homepage reads these to mark the game as played.
   function remember() {
-    if (!state.day_over) return;
+    if (PRACTICE || !state.day_over) return;
     var played = read('orderup_played', []);
     if (played.indexOf(state.date) < 0) write('orderup_played', played.concat(state.date));
     var scores = read('orderup_scores', {});
@@ -226,7 +235,7 @@
 
   function render() {
     $('title').textContent = state.title;
-    $('kicker').textContent = 'OrderUp · topic ' + (state.round + 1) + ' of ' + state.topics + ' · highest to lowest';
+    $('kicker').textContent = (PRACTICE ? 'OrderUp practice · topic ' : 'OrderUp · topic ') + (state.round + 1) + ' of ' + state.topics + ' · highest to lowest';
     $('stats').hidden = false;
     $('placedCount').textContent = state.placed + '/' + state.total;
     $('points').textContent = state.day_score;
@@ -345,7 +354,8 @@
   }
 
   // A wrong block turns red where the player put it, waits, then moves to where it belongs.
-  function showMiss(data, block, index) {
+  // gate: waits for the player before the block moves (practice); otherwise a short pause.
+  function showMiss(data, block, index, gate) {
     var list = $('stack');
     var old = $('active');
     if (old) old.remove();
@@ -363,7 +373,7 @@
     message('Not quite. ' + block.name + ': ' + block.display);
     centre(wrong);
     play(wrong, [0, -14, 12, -10, 8, -5, 0].map(function (x) { return { transform: 'translateX(' + x + 'px)' }; }), { duration: 550 });
-    return wait(PAUSE_MS).then(function () {
+    return (gate ? gate() : wait(PAUSE_MS)).then(function () {
       var to = block.correct_index;
       if (to == null || !wrong.isConnected) return wait(0);
       slide(function () {
@@ -372,6 +382,24 @@
       }, 600);
       centre(wrong);
       return wait(600 + PAUSE_MS);
+    });
+  }
+
+  function praise(name) {
+    if (!PRACTICE || !P.first('orderup', 'right')) return false;
+    P.popup({ title: 'That’s the spot!', text: name + ' is in the right place. Each correct block is worth more than the last.' });
+    return true;
+  }
+
+  // A practice miss: carry on (the block slides to its place), start over, or go and play today's.
+  function askToCarryOn(block) {
+    return new Promise(function (resolve) {
+      var higher = state.value_label ? String(state.value_label).toLowerCase() : 'value';
+      P.popup({ title: 'Wrong spot', text: block.name + ' is ' + block.display + ', so it goes elsewhere in the order by ' + higher + '. In the daily game a miss ends the topic.', actions: [
+        { label: 'Continue playing', primary: true, run: resolve },
+        { label: 'Reset practice', run: P.reset },
+        { label: 'Play daily', run: P.daily },
+      ] });
     });
   }
 
@@ -390,7 +418,9 @@
     message('Checking…');
     var handle = '';
     try { handle = root.EntendreAccount.localHandle() || ''; } catch (e) { handle = ''; }
-    call('POST', { date: state.date, round: state.round, step: state.placed + 1, index: index, display_name: handle }).then(function (data) {
+    var move = { date: state.date, round: state.round, step: state.placed + 1, index: index, display_name: handle };
+    if (PRACTICE) move.practice = state.practice;
+    call('POST', move).then(function (data) {
       if (!data.stack) {
         busy = false;
         if (data.error === 'new day') { message('A new ranking is up.'); load(); return; }
@@ -403,7 +433,7 @@
       state = data;
       remember();
       firstVisit = false;
-      if (data.day_over && window.KageGuest) {
+      if (!PRACTICE && data.day_over && window.KageGuest) {
         var player = window.EntendreAccount.session && window.EntendreAccount.session();
         if (player && player.isAnonymous) window.KageGuest.announce(handle);
       }
@@ -411,7 +441,8 @@
       if (missed) {
         var run = loadRun;
         $('placeBtn').disabled = true;
-        return showMiss(data, missed, index).then(function () {
+        var gate = PRACTICE ? function () { return askToCarryOn(missed); } : null;
+        return showMiss(data, missed, index, gate).then(function () {
           busy = false;
           if (run !== loadRun) return;
           render();
@@ -422,7 +453,7 @@
       }
       busy = false;
       render();
-      if (data.correct) celebrate(placedName, gained);
+      if (data.correct) { celebrate(placedName, gained); praise(placedName); }
       if (data.over) {
         message(data.correct ? 'All ' + data.total + ' placed!' : '');
         resultTimer = setTimeout(showResult, PAUSE_MS);
@@ -452,6 +483,10 @@
   function showResult() {
     clearTimeout(resultTimer);
     if (!state || !state.over) return;
+    if (PRACTICE && state.day_over) {
+      P.finished('Both topics filled', 'You scored ' + state.day_score + ' points in practice. Nothing was saved.');
+      return;
+    }
     var box = $('result');
     var done = state.day_over;
     var clean = state.won && !state.rounds[state.round].forgiven;
@@ -529,6 +564,12 @@
         if (user && uid && user.uid !== uid) { uid = user.uid; load(); }
       }
     });
+  }
+  if (PRACTICE) {
+    document.body.classList.add('kd-practice');
+    firstVisit = false;
+    P.bar(P.daily);
+    $('practiceLink').hidden = true;
   }
   load();
 })(window);
