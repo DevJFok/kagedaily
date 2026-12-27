@@ -36,6 +36,11 @@
           "category": { ".validate": "newData.isString() && newData.val().length <= 100" },
           "date": { ".validate": "newData.isString() && newData.val().length <= 10" },
           "packId": { ".validate": "newData.isString() && newData.val().length <= 100" },
+          "letter": { ".validate": "newData.isString() && newData.val().matches(/^[a-z]$/)" },
+          "theme": { ".validate": "newData.isString() && newData.val().length <= 40" },
+          "ids": {
+            "$i": { ".validate": "$i.matches(/^[0-9]$/) && newData.isString() && newData.val().length <= 100" }
+          },
           "$other": { ".validate": false }
         },
         "players": {
