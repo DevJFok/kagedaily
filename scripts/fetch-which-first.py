@@ -40,30 +40,32 @@ def main():
     from PIL import Image
     import io
     review = os.path.join(ROOT, 'media/wf-review')
-    for key, query in data.get('search', {}).items():
-        if key in data['files'] or os.path.exists(os.path.join(review, key + '-0.jpg')):
+    started = time.time()
+    for key, article in data.get('review', {}).items():
+        if key in data['files'] or time.time() - started > 15 * 60:
             continue
         os.makedirs(review, exist_ok=True)
-        answer = fp.api(generator='search', gsrsearch=query + ' filetype:bitmap', gsrnamespace='6', gsrlimit='8',
-                        prop='imageinfo', iiprop='url|extmetadata|mime', iiurlwidth='330')
-        pages = sorted(answer.get('query', {}).get('pages', []), key=lambda x: x.get('index', 0))
-        n = 0
-        for page in pages:
-            ii = page.get('imageinfo', [{}])[0]
-            if ii.get('mime') != 'image/jpeg' or not fp.record(page['title'], ii)['ad_use_ok']:
-                continue
-            try:
+        try:
+            page = wiki(titles=article, prop='images', imlimit='100')['query']['pages'][0]
+            titles = [i['title'] for i in page.get('images', []) if re.search(r'\.jpe?g$', i['title'], re.I)][:25]
+            if not titles:
+                print('review', key, 'no pictures'); continue
+            answer = fp.api(titles='|'.join(titles), prop='imageinfo', iiprop='url|extmetadata|mime', iiurlwidth='330')
+            n = 0
+            for found in answer.get('query', {}).get('pages', []):
+                ii = found.get('imageinfo', [None])[0]
+                if not ii or not fp.record(found['title'], ii)['ad_use_ok']:
+                    continue
                 im = Image.open(io.BytesIO(fp.get(ii['thumburl']))).convert('RGB')
-                im.thumbnail((330, 330))
-                im.save(os.path.join(review, '%s-%d.jpg' % (key, n)), 'JPEG', quality=70)
-                listing.setdefault(key, []).append(page['title'])
+                im.save(os.path.join(review, '%s-%d.jpg' % (key, n)), 'JPEG', quality=65)
+                listing.setdefault(key, []).append(found['title'])
                 n += 1
-            except Exception as err:
-                print('review skip', page['title'], err)
-            time.sleep(1.5)
-            if n == 4:
-                break
-        print('review', key, n)
+                time.sleep(1)
+                if n == 8:
+                    break
+            print('review', key, n, flush=True)
+        except Exception as err:
+            print('review failed', key, err)
     if listing:
         with open(os.path.join(review, 'listing.json'), 'w', encoding='utf8') as f:
             json.dump(listing, f, indent=1, ensure_ascii=False)
