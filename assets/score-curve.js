@@ -32,9 +32,9 @@
   function message(stats) {
     if (!stats) return 'Couldn’t load the other scores.';
     if (!stats.n) return 'You’re the first player today.';
-    var others = stats.n === 1 ? '1 other player' : stats.n + ' other players';
-    // Some of those counted are computer players, and this card doesn't list them, so it says so.
-    if (stats.bots) others += ' (incl. 🤖)';
+    // Computer players are counted too, so with them the line speaks of scores, not players.
+    var what = stats.bots ? 'score' : 'player';
+    var others = stats.n === 1 ? '1 other ' + what : stats.n + ' other ' + what + 's';
     return 'You beat ' + Math.round((stats.beat || 0) * 100) + '% of ' + others + ' today.';
   }
 
