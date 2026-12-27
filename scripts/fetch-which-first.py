@@ -36,6 +36,37 @@ def main():
         else:
             problems[name] = 'no Commons record'
         time.sleep(1.5)
+    listing = {}
+    from PIL import Image
+    import io
+    review = os.path.join(ROOT, 'media/wf-review')
+    for key, query in data.get('search', {}).items():
+        if key in data['files'] or os.path.exists(os.path.join(review, key + '-0.jpg')):
+            continue
+        os.makedirs(review, exist_ok=True)
+        answer = fp.api(generator='search', gsrsearch=query + ' filetype:bitmap', gsrnamespace='6', gsrlimit='8',
+                        prop='imageinfo', iiprop='url|extmetadata|mime', iiurlwidth='330')
+        pages = sorted(answer.get('query', {}).get('pages', []), key=lambda x: x.get('index', 0))
+        n = 0
+        for page in pages:
+            ii = page.get('imageinfo', [{}])[0]
+            if ii.get('mime') != 'image/jpeg' or not fp.record(page['title'], ii)['ad_use_ok']:
+                continue
+            try:
+                im = Image.open(io.BytesIO(fp.get(ii['thumburl']))).convert('RGB')
+                im.thumbnail((330, 330))
+                im.save(os.path.join(review, '%s-%d.jpg' % (key, n)), 'JPEG', quality=70)
+                listing.setdefault(key, []).append(page['title'])
+                n += 1
+            except Exception as err:
+                print('review skip', page['title'], err)
+            time.sleep(1.5)
+            if n == 4:
+                break
+        print('review', key, n)
+    if listing:
+        with open(os.path.join(review, 'listing.json'), 'w', encoding='utf8') as f:
+            json.dump(listing, f, indent=1, ensure_ascii=False)
     for pack in data['packs']:
         for pair in pack['pairs']:
             for item in pair:

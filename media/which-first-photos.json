@@ -913,5 +913,30 @@
    ]
   }
  ],
- "files": {}
+ "files": {},
+ "search": {
+  "benz": "Benz Patent Motorwagen replica museum",
+  "rocket": "Stephenson Rocket Science Museum locomotive photo",
+  "ipod": "iPod first generation 2001 device",
+  "famicom": "Nintendo Famicom Console Set Evan-Amos",
+  "prius": "Toyota Prius NHW10 sedan",
+  "voyager": "Voyager spacecraft cleanroom JPL 1977",
+  "jwst": "James Webb Space Telescope mirror cleanroom photo",
+  "walkman": "Sony Walkman TPS-L2",
+  "switch": "Nintendo Switch console photo Joy-Con",
+  "dreamcast": "Sega Dreamcast console Evan-Amos",
+  "playstation": "PSX console with controller Evan-Amos",
+  "millau": "Viaduc de Millau photo",
+  "petronas": "Petronas Twin Towers Kuala Lumpur",
+  "chrysler": "Chrysler Building Manhattan",
+  "cn-tower": "CN Tower Toronto skyline",
+  "cd": "compact disc close-up photo",
+  "minidisc": "Sony MiniDisc player disc",
+  "ibmpc": "IBM PC 5150 computer",
+  "thinkpad": "IBM ThinkPad 700C laptop",
+  "next": "NeXTcube computer",
+  "fram": "Fram ship museum Oslo",
+  "louvre": "Pyramide du Louvre cour Napoleon",
+  "burj-khalifa": "Burj Khalifa building Dubai day"
+ }
 }
