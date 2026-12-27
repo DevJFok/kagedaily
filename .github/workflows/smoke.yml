@@ -34,6 +34,10 @@ jobs:
           ASKED: ${{ inputs.target }}
         run: |
           target="${ASKED:-$(cat scripts/smoke/run)}"
+          # "prod-play <game>" in scripts/smoke/run plays that one game on the live site (owner's request only).
+          case "$target" in
+            "prod-play "*) echo "play=1" >> "$GITHUB_OUTPUT"; echo "games=${target#prod-play }" >> "$GITHUB_OUTPUT"; target=prod ;;
+          esac
           if [ "$target" != "prod" ]; then target=staging; fi
           echo "target=$target" >> "$GITHUB_OUTPUT"
       - name: Check for the token
@@ -59,6 +63,8 @@ jobs:
         if: steps.token.outputs.ready == 'true'
         env:
           TARGET: ${{ steps.pick.outputs.target }}
+          PLAY_LIVE: ${{ steps.pick.outputs.play }}
+          GAMES: ${{ steps.pick.outputs.games }}
           APPCHECK_DEBUG_TOKEN: ${{ steps.pick.outputs.target == 'prod' && secrets.APPCHECK_DEBUG_TOKEN_PROD || secrets.APPCHECK_DEBUG_TOKEN_STAGING }}
         run: node scripts/smoke/smoke.js
       - uses: actions/upload-artifact@v4

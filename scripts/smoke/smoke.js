@@ -10,7 +10,8 @@ const { chromium } = require('playwright');
 
 const TARGET = process.env.TARGET === 'prod' ? 'prod' : 'staging';
 const BASE = process.env.BASE || (TARGET === 'prod' ? 'https://kagedaily.com' : 'https://staging.kagedaily.com');
-const PLAY = TARGET === 'staging';
+// PLAY_LIVE=1 plays the chosen games on production, only when the owner asks (it puts a score on the live board).
+const PLAY = TARGET === 'staging' || (process.env.PLAY_LIVE === '1' && !!process.env.GAMES);
 const TOKEN = process.env.APPCHECK_DEBUG_TOKEN || '';
 const OUT = process.env.OUT || 'smoke-shots';
 const ONLY = (process.env.GAMES || '').split(',').filter(Boolean);
@@ -106,7 +107,12 @@ async function orderUp(p) {
   if (!PLAY) return;
   for (let i = 0; i < 90; i++) {
     if (await seen(p, '#nextTopicBtn')) await p.click('#nextTopicBtn');
-    else if (await seen(p, '#resultTopics')) return;
+    else if (await seen(p, '#resultTopics')) {
+      await sleep(8000);
+      const text = (await p.locator('body').innerText()).split('\n').filter((l) => /beat|other (score|player)|saved|points/i.test(l));
+      console.log('::notice title=' + TARGET + ' orderup results::' + clean(text.join(' | ')));
+      return;
+    }
     else if ((await seen(p, '#placeBtn')) && (await p.locator('#placeBtn').isEnabled())) await p.click('#placeBtn');
     await sleep(1500);
   }
