@@ -122,13 +122,13 @@
   "ad_use_ok": true
  },
  "images/benz.jpg": {
-  "author": "supplied by Carl Benz to William Worby Beaumont",
+  "author": "Supplied by Benz to William Worby Beaumont and used in his book Motor Vehicles and Motors (1900)",
   "licence": "Public domain",
   "licence_url": "",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Benz_Patent-Motorwagen_Nr_2.jpg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:1885Benz.jpg",
   "ad_use_ok": true,
-  "file": "File:Benz Patent-Motorwagen Nr 2.jpg",
-  "requested": null
+  "file": "File:1885Benz.jpg",
+  "requested": "File:1885Benz.jpg"
  },
  "images/berlin-wall-1989.jpg": {
   "author": "Unknown photographer, Reproduction by Lear 21 at English Wikipedia .",
@@ -209,6 +209,15 @@
   "file": "File:Compactcassette.jpg",
   "requested": null
  },
+ "images/cd.jpg": {
+  "author": "derivative work: Dzucconi ( talk ) CD_autolev_crop.jpg : Ubern00b",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source_url": "https://commons.wikimedia.org/wiki/File:CD_autolev_crop_new.jpg",
+  "ad_use_ok": true,
+  "file": "File:CD autolev crop new.jpg",
+  "requested": "File:CD autolev crop new.jpg"
+ },
  "images/challenger.jpg": {
   "author": "Kennedy Space Center",
   "licence": "Public domain",
@@ -222,6 +231,24 @@
   "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
   "source_url": "https://commons.wikimedia.org/wiki/File:IAEA_02790015_(5613115146).jpg",
   "ad_use_ok": true
+ },
+ "images/chrysler.jpg": {
+  "author": "w:User:Overand derivative work: Overand ( talk )",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Chrysler_Building_by_David_Shankbone_Retouched.jpg",
+  "ad_use_ok": true,
+  "file": "File:Chrysler Building by David Shankbone Retouched.jpg",
+  "requested": "File:Chrysler Building by David Shankbone Retouched.jpg"
+ },
+ "images/cn-tower.jpg": {
+  "author": "Robert Taylor from Stirling, Canada",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:CN_Tower_1976.jpg",
+  "ad_use_ok": true,
+  "file": "File:CN Tower 1976.jpg",
+  "requested": "File:CN Tower 1976.jpg"
  },
  "images/colosseum.jpg": {
   "author": "FeaturedPics",
@@ -304,6 +331,15 @@
   "file": "File:Delorean DMC-12 side.jpg",
   "requested": null
  },
+ "images/dreamcast.jpg": {
+  "author": "Evan-Amos",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Dreamcast-Console-Set.jpg",
+  "ad_use_ok": true,
+  "file": "File:Dreamcast-Console-Set.jpg",
+  "requested": "File:Dreamcast-Console-Set.jpg"
+ },
  "images/dx7.jpg": {
   "author": "Yamaha DX7.jpg : Leo-setä Yamaha DX7 Table 4 f.jpg : iixorbiusii and Georgfotoart derivative work: Pittigrilli",
   "licence": "CC BY 4.0",
@@ -369,10 +405,10 @@
   "author": "Evan-Amos",
   "licence": "Public domain",
   "licence_url": "",
-  "source_url": "https://commons.wikimedia.org/wiki/File:NES-Console-Set.png",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Nintendo-Famicom-Console-Set-FL.jpg",
   "ad_use_ok": true,
-  "file": "File:NES-Console-Set.png",
-  "requested": null
+  "file": "File:Nintendo-Famicom-Console-Set-FL.jpg",
+  "requested": "File:Nintendo-Famicom-Console-Set-FL.jpg"
  },
  "images/fiat500.jpg": {
   "author": "IFCAR",
@@ -382,6 +418,15 @@
   "ad_use_ok": true,
   "file": "File:1970 Fiat 500 L -- 2011 DC 1.jpg",
   "requested": null
+ },
+ "images/fram.jpg": {
+  "author": "Unknown Unknown , Archival Photograph by Mr. Steve Nicklas, NOS, NGS",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Amundsen-Fram.jpg",
+  "ad_use_ok": true,
+  "file": "File:Amundsen-Fram.jpg",
+  "requested": "File:Amundsen-Fram.jpg"
  },
  "images/gameboy.jpg": {
   "author": "Transfrom JPEG version and remove white background. Original by Evan-Amos .",
@@ -478,6 +523,15 @@
   "file": "File:Hubble 2009 close-up 2.jpg",
   "requested": null
  },
+ "images/ibmpc.jpg": {
+  "author": "Unknown author",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source_url": "https://commons.wikimedia.org/wiki/File:IBM_PC_5150.jpg",
+  "ad_use_ok": true,
+  "file": "File:IBM PC 5150.jpg",
+  "requested": "File:IBM PC 5150.jpg"
+ },
  "images/imac.jpg": {
   "author": "Alterations by David Fuchs ; original by Rama , licensed CC-by-SA",
   "licence": "CC BY-SA 4.0",
@@ -497,13 +551,13 @@
   "requested": null
  },
  "images/ipod.jpg": {
-  "author": "Kyro",
-  "licence": "CC BY 3.0",
-  "licence_url": "https://creativecommons.org/licenses/by/3.0",
-  "source_url": "https://commons.wikimedia.org/wiki/File:IPod_family.png",
+  "author": "Aaron Logan",
+  "licence": "CC BY 2.5",
+  "licence_url": "https://creativecommons.org/licenses/by/2.5",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Lightmatter_ipod_1G.jpg",
   "ad_use_ok": true,
-  "file": "File:IPod family.png",
-  "requested": null
+  "file": "File:Lightmatter ipod 1G.jpg",
+  "requested": "File:Lightmatter ipod 1G.jpg"
  },
  "images/iss.jpg": {
   "author": "NASA",
@@ -524,13 +578,13 @@
   "requested": null
  },
  "images/jwst.jpg": {
-  "author": "NASA",
+  "author": "NASA/MSFC/David Higginbotham/Emmett Given",
   "licence": "Public domain",
   "licence_url": "",
-  "source_url": "https://commons.wikimedia.org/wiki/File:JWST_spacecraft_model_3.png",
+  "source_url": "https://commons.wikimedia.org/wiki/File:James_Webb_Space_Telescope_Mirror37.jpg",
   "ad_use_ok": true,
-  "file": "File:JWST spacecraft model 3.png",
-  "requested": null
+  "file": "File:James Webb Space Telescope Mirror37.jpg",
+  "requested": "File:James Webb Space Telescope Mirror37.jpg"
  },
  "images/kon-tiki.jpg": {
   "author": "Bahnfrend",
@@ -568,6 +622,15 @@
   "file": "File:London-Eye-2009.JPG",
   "requested": null
  },
+ "images/louvre.jpg": {
+  "author": "Benh LIEU SONG ( Flickr )",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Louvre_Museum_Wikimedia_Commons.jpg",
+  "ad_use_ok": true,
+  "file": "File:Louvre Museum Wikimedia Commons.jpg",
+  "requested": "File:Louvre Museum Wikimedia Commons.jpg"
+ },
  "images/mac128.jpg": {
   "author": "Sailko",
   "licence": "CC BY 3.0",
@@ -603,6 +666,15 @@
   "ad_use_ok": true,
   "file": "File:Morris Mini-Minor 1959 (621 AOK).jpg",
   "requested": null
+ },
+ "images/minidisc.jpg": {
+  "author": "Evan-Amos",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Memorex-minidisc.jpg",
+  "ad_use_ok": true,
+  "file": "File:Memorex-minidisc.jpg",
+  "requested": "File:Memorex-minidisc.jpg"
  },
  "images/minimoog.jpg": {
   "author": "Krash",
@@ -676,6 +748,15 @@
   "file": "File:USS Nautilus SSN-571 -underway.jpg",
   "requested": null
  },
+ "images/next.jpg": {
+  "author": "User:Coolcaesar at en.wikipedia",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source_url": "https://commons.wikimedia.org/wiki/File:First_Web_Server.jpg",
+  "ad_use_ok": true,
+  "file": "File:First Web Server.jpg",
+  "requested": "File:First Web Server.jpg"
+ },
  "images/odyssey.jpg": {
   "author": "Evan-Amos",
   "licence": "Public domain",
@@ -701,6 +782,15 @@
   "source_url": "https://commons.wikimedia.org/wiki/File:Attack_on_Pearl_Harbor_Japanese_planes_view.jpg",
   "ad_use_ok": true
  },
+ "images/petronas.jpg": {
+  "author": "David Block ( pitti )",
+  "licence": "CC BY-SA 2.5",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Petronas_Towers_at_sunset.JPG",
+  "ad_use_ok": true,
+  "file": "File:Petronas Towers at sunset.JPG",
+  "requested": "File:Petronas Towers at sunset.JPG"
+ },
  "images/phonograph.jpg": {
   "author": "Levin C. Handy (per http://hdl.loc.gov/loc.pnp/cwpbh.04326 )",
   "licence": "Public domain",
@@ -719,14 +809,23 @@
   "file": "File:Italy - Pisa - Leaning Tower.jpg",
   "requested": null
  },
- "images/prius.jpg": {
-  "author": "© M 93",
-  "licence": "CC BY-SA 3.0 de",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Toyota_Prius_2.0_HEV_Limited_(V)_%E2%80%93_f_18112022.jpg",
+ "images/playstation.jpg": {
+  "author": "Evan-Amos",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source_url": "https://commons.wikimedia.org/wiki/File:PSX-Console-wController.jpg",
   "ad_use_ok": true,
-  "file": "File:Toyota Prius 2.0 HEV Limited (V) – f 18112022.jpg",
-  "requested": null
+  "file": "File:PSX-Console-wController.jpg",
+  "requested": "File:PSX-Console-wController.jpg"
+ },
+ "images/prius.jpg": {
+  "author": "Damian B Oh",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:1998_Toyota_Prius_NHW10_Silver_Strara_Metallic_(front).jpg",
+  "ad_use_ok": true,
+  "file": "File:1998 Toyota Prius NHW10 Silver Strara Metallic (front).jpg",
+  "requested": "File:1998 Toyota Prius NHW10 Silver Strara Metallic (front).jpg"
  },
  "images/qe2.jpg": {
   "author": "Own work by Balou46 . Cropped by HefePine23",
@@ -756,13 +855,13 @@
   "requested": null
  },
  "images/rocket.jpg": {
-  "author": "Unknown author",
-  "licence": "Public domain",
-  "licence_url": "",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Stephenson%27s_Rocket_drawing.jpg",
+  "author": "Benjamin Smith",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:York_-_National_Railway_Museum_-_1934_replica_of_Rocket_-_1.jpg",
   "ad_use_ok": true,
-  "file": "File:Stephenson's Rocket drawing.jpg",
-  "requested": null
+  "file": "File:York - National Railway Museum - 1934 replica of Rocket - 1.jpg",
+  "requested": "File:York - National Railway Museum - 1934 replica of Rocket - 1.jpg"
  },
  "images/rushmore.jpg": {
   "author": "Thomas Wolf , www.foto-tw.de",
@@ -860,6 +959,15 @@
   "ad_use_ok": true,
   "file": "File:Fender Stratocaster 004-2.jpg",
   "requested": null
+ },
+ "images/switch.jpg": {
+  "author": "Evan-Amos",
+  "licence": "Public domain",
+  "licence_url": "",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Nintendo-Switch-wJoyCons-BlRd-Standing-FL.jpg",
+  "ad_use_ok": true,
+  "file": "File:Nintendo-Switch-wJoyCons-BlRd-Standing-FL.jpg",
+  "requested": "File:Nintendo-Switch-wJoyCons-BlRd-Standing-FL.jpg"
  },
  "images/sx70.jpg": {
   "author": "Thomas Backa from Turku, Finland",
@@ -989,6 +1097,15 @@
   "ad_use_ok": true,
   "file": "File:Voyager spacecraft model.png",
   "requested": null
+ },
+ "images/walkman.jpg": {
+  "author": "Binarysequence",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Original_Sony_Walkman_TPS-L2.JPG",
+  "ad_use_ok": true,
+  "file": "File:Original Sony Walkman TPS-L2.JPG",
+  "requested": "File:Original Sony Walkman TPS-L2.JPG"
  },
  "images/washington.jpg": {
   "author": "Greyfiveys",
