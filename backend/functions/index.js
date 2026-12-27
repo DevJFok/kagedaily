@@ -111,7 +111,7 @@ function scoreSources() {
   };
 }
 
-// Records when a round started (staging only), so the score endpoint can tell an impossible time.
+// Records when a round started, so the score endpoint can tell an impossible time.
 if (roundStart.startChecksEnabled(process.env)) {
   exports.start = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(10) }, async (req, res) => {
     cors(req, res);
