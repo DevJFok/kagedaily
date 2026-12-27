@@ -1,10 +1,31 @@
 {
-  "review": {},
-  "replace": {
-    "iphone-17": "File:Black iPhone 17.jpg",
-    "chanel-no5": "File:CHANEL N°5.jpg"
-  },
-  "remove": {
-    "grand-seiko-snowflake": "Looks like a brand advertising shot uploaded under a brand-like account, so the licence can't be trusted, and Commons has no other photo of this model."
-  }
+ "review": {
+  "hersheys-kisses": "Hershey's Kisses chocolate",
+  "tim-tam": "Tim Tam biscuits",
+  "pilsner-urquell": "Pilsner Urquell bottle",
+  "maldon-salt": "Maldon sea salt",
+  "walkers-shortbread": "Walkers shortbread",
+  "laphroaig-10": "Laphroaig 10 bottle",
+  "yamazaki-12": "Yamazaki 12 whisky bottle",
+  "zildjian-cymbal": "Zildjian cymbal",
+  "buck-110": "Buck 110 knife",
+  "airstream": "Airstream travel trailer",
+  "ducati-panigale-v4": "Ducati Panigale V4",
+  "embraer-e195-e2": "Embraer E195-E2",
+  "rm-williams-boots": "R.M. Williams boots",
+  "ritter-sport": "Ritter Sport chocolate",
+  "lurpak": "Lurpak butter",
+  "fazioli-grand": "Fazioli grand piano",
+  "big-green-egg": "Big Green Egg grill",
+  "mahindra-thar": "Mahindra Thar Roxx",
+  "royal-delft": "Royal Delft vase",
+  "tusker-lager": "Tusker lager bottle"
+ },
+ "replace": {
+  "iphone-17": "File:Black iPhone 17.jpg",
+  "chanel-no5": "File:CHANEL N°5.jpg"
+ },
+ "remove": {
+  "grand-seiko-snowflake": "Looks like a brand advertising shot uploaded under a brand-like account, so the licence can't be trusted, and Commons has no other photo of this model."
+ }
 }
