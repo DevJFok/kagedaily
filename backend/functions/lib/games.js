@@ -34,7 +34,7 @@ const REGISTRY = [
     played_key: 'orderup_played', scores_key: 'orderup_scores', item_type: 'topic', items_per_day: 2,
   }),
   g({
-    id: 'breach', name: 'Breach', on_leaderboard: true, par: 300, stats_bucket: 10, colour: '#39ffb0', max_score: 400,
+    id: 'breach', name: 'Breach', status: 'archived', on_leaderboard: false, par: 300, stats_bucket: 10, colour: '#39ffb0', max_score: 400,
     logo: 'breach/logo.svg', tagline: 'Outthink the crowd',
     blurb: 'Crack a code from clues, then defend your own.',
     played_key: 'breach_played', scores_key: 'breach_scores', items_per_day: 2,

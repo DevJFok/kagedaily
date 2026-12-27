@@ -28,7 +28,7 @@
   // Only send people back to an archived game on this site.
   function nextPage() {
     var next = new URLSearchParams(location.search).get('next') || '';
-    return /^\/(entendre|which-first|gallery|stock)\/(index\.html)?([?#].*)?$/.test(next) ? next : '';
+    return /^\/(entendre|which-first|gallery|stock|breach)\/(index\.html)?([?#].*)?$/.test(next) ? next : '';
   }
   function digest(text) {
     return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (buf) {

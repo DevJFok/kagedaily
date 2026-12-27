@@ -97,7 +97,7 @@ function mustReplace(s, from, to, label) {
 }
 require('fs').writeFileSync(path.join(OUT, 'assets', 'games.js'), require('./build-games').text((g) => !g.staging_only));
 // Staging-only games are not copied above; this also takes their tile, help text and admin button out of shared pages.
-for (const page of ['index.html', 'admin/index.html']) edit(page, (s) =>
+for (const page of ['index.html', 'admin/index.html', 'archive/index.html']) edit(page, (s) =>
   s.replace(/[ \t]*(<!--|\/\*) breach:start (-->|\*\/)[\s\S]*?(<!--|\/\*) breach:end (-->|\*\/)\n?/g, ''));
 // App Check for the two newer game pages.
 for (const page of ['orderup/index.html', 'stock/index.html']) edit(page, (s) => {

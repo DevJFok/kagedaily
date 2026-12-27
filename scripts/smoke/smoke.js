@@ -120,6 +120,9 @@ async function orderUp(p) {
 }
 
 async function breach(p) {
+  // Breach is in the password-protected Archive; let the robot past that soft lock.
+  await p.evaluate((hash) => localStorage.setItem('kd_archive_ok', hash), '341b5ac6691b9ea4f59f8803c434139e894f5e14347f4959fe97d7ad16f7f7f9');
+  await p.goto(BASE + '/breach/', { waitUntil: 'load', timeout: 45000 });
   // With no day loaded in the admin page there is nothing to play.
   await need(p, '#crack:not([hidden]), #play:not([hidden]), #done:not([hidden]), h1:has-text("No target today")');
   if (!PLAY || (await p.locator('h1').innerText()).includes('No target today')) return;
