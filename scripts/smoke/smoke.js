@@ -146,6 +146,41 @@ async function breach(p) {
   await need(p, '#done');
 }
 
+// Two players on separate browser profiles: the host makes a room, the guest joins by number, the host starts.
+async function rooms(p) {
+  if (!PLAY) return;
+  const guestContext = await p.context().browser().newContext({ viewport: { width: 390, height: 844 } });
+  await withToken(guestContext);
+  const guest = await guestContext.newPage();
+  try {
+    for (const [game, live] of [['word-chain', '#input'], ['madehere', '#lockBtn'], ['staircase', '#playArea, #input']]) {
+      try {
+        for (const [page, name] of [[p, 'Robot'], [guest, 'Robot Two']]) {
+          await page.goto(BASE + '/' + game + '/', { waitUntil: 'load', timeout: 45000 });
+          await need(page, '#privateRoom', 45000);
+          await page.click('#privateRoom');
+          await need(page, page === p ? '#roomCreate' : '#roomJoin');
+          await page.click(page === p ? '#roomCreate' : '#roomJoin');
+          await page.fill('#roomName', name);
+          if (page !== p) await page.fill('#roomCodeInput', (await p.locator('#lobbyCode').innerText()).trim());
+          await page.click('#roomFormGo');
+          await need(page, '#lobbyCode');
+        }
+        await p.locator('#lobbyStart:not([disabled])').waitFor({ timeout: 20000 });
+        await p.click('#lobbyStart');
+        await need(p, live, 45000);
+        await need(guest, live, 45000);
+        console.log('::notice title=' + TARGET + ' ' + game + ' room::created, joined and started OK');
+      } catch (e) {
+        const note = await p.locator('#roomFormErr').textContent().catch(() => '');
+        throw new Error(game + ' room: ' + e.message.split('\n')[0] + ' ' + (note || ''));
+      }
+    }
+  } finally {
+    await guestContext.close();
+  }
+}
+
 const PAGES = [
   ['home', '', async (p) => need(p, '.pill')],
   ['staircase', 'staircase/', wordGame],
@@ -153,19 +188,23 @@ const PAGES = [
   ['madehere', 'madehere/', madeHere],
   ['orderup', 'orderup/', orderUp],
   ['breach', 'breach/', breach, 'staging'],
+  ['rooms', 'word-chain/', rooms],
   ['leaderboard', 'leaderboard.html', async (p) => need(p, '.board-card, .board-empty')],
 ];
+
+// Only our own pages get the token, never a third-party frame.
+async function withToken(context) {
+  if (!TOKEN) return;
+  await context.addInitScript(([name, token]) => {
+    if (window.location.hostname === name) window.FIREBASE_APPCHECK_DEBUG_TOKEN = token;
+  }, [host, TOKEN]);
+}
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
-  if (TOKEN) {
-    // Only our own pages get the token, never a third-party frame.
-    await context.addInitScript(([name, token]) => {
-      if (window.location.hostname === name) window.FIREBASE_APPCHECK_DEBUG_TOKEN = token;
-    }, [host, TOKEN]);
-  }
+  await withToken(context);
   let failed = 0;
   for (const [name, url, check, only] of PAGES) {
     if ((only && only !== TARGET) || (ONLY.length && !ONLY.includes(name))) continue;
