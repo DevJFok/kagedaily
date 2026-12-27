@@ -1344,7 +1344,8 @@ if (breach.breachEnabled(process.env)) {
       const store = createBreachStore(admin.firestore());
       const today = gameDate(new Date());
       const day = await store.day(today);
-      if (!day) return res.status(503).json({ ok: false, error: 'no puzzle today' });
+      // Not a server fault: no day has been added in the admin page yet.
+      if (!day) return res.json({ ok: false, error: 'no puzzle today' });
       let run;
       let replay = null;
       let status = 200;
