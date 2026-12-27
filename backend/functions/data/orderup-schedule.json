@@ -53,10 +53,10 @@
  ],
  "2027-01-10": [
   "us-state-area",
-  "largest-cities"
+  "us-cities"
  ],
  "2027-01-11": [
-  "highest-grossing-films",
-  "tallest-buildings"
+  "country-gdp",
+  "mlb-home-runs"
  ]
 }

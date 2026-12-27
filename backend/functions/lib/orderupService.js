@@ -44,6 +44,7 @@ const LEVELS = {
   'country-population': 1, 'country-area': 1, 'us-state-population': 1, 'us-state-area': 1,
   'tallest-buildings': 3, 'highest-mountains': 3, 'busiest-airports': 3, 'spotify-streams': 3, 'youtube-views': 3,
   'nfl-passing': 3, 'nfl-rushing': 3, 'nba-rebounds': 3, 'planet-moons': 3, 'suspension-bridges': 3,
+  'coffee-production': 3, 'forest-area': 3, 'rail-tunnels': 3, 'deserts': 3, 'deepest-lakes': 3, 'lake-volume': 3, 'tallest-statues': 3, 'nba-assists': 3, 'nhl-points': 3,
 };
 const levelOf = (topic) => LEVELS[topic.id] || 2;
 const easiestFirst = (list) => list.slice().sort((a, b) => levelOf(a) - levelOf(b));
