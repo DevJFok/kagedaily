@@ -658,6 +658,15 @@
   "file": "File:Sega-Mega-Drive-JP-Mk1-Console-Set.jpg",
   "requested": null
  },
+ "images/millau.jpg": {
+  "author": "Stefan Krause, Germany",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Creissels_et_Viaduct_de_Millau.jpg",
+  "ad_use_ok": true,
+  "file": "File:Creissels et Viaduct de Millau.jpg",
+  "requested": "File:Creissels et Viaduct de Millau.jpg"
+ },
  "images/mini.jpg": {
   "author": "DeFacto",
   "licence": "CC BY-SA 2.5",
@@ -1020,6 +1029,15 @@
   "ad_use_ok": true,
   "file": "File:Etherwave Theremin Kit.jpg",
   "requested": null
+ },
+ "images/thinkpad.jpg": {
+  "author": "Raymangold22",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source_url": "https://commons.wikimedia.org/wiki/File:IBM_ThinkPad_701C_keyboard.jpg",
+  "ad_use_ok": true,
+  "file": "File:IBM ThinkPad 701C keyboard.jpg",
+  "requested": "File:IBM ThinkPad 701C keyboard.jpg"
  },
  "images/titanic-1912.jpg": {
   "author": "Francis Godolphin Osbourne Stuart",
