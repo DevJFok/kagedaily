@@ -9,6 +9,8 @@ const items = require('./items');
 
 const TOPICS = 'kagedaily_orderup_topics';
 const SCHEDULE = 'kagedaily_orderup_schedule';
+// Topics picked ahead in the code. An admin pick for the same date wins.
+const PLAN = require('../data/orderup-schedule.json');
 const RUNS = 'kagedaily_orderup_runs';
 const PICKS = 'kagedaily_orderup_picks';
 const SYNCED = 'kagedaily_items_sync/orderup';
@@ -43,7 +45,7 @@ function createOrderUpStore(db) {
     const found = await ref.get();
     if (isDay(found)) return found.data();
     const [all, picked] = await Promise.all([topics(), db.doc(`${PICKS}/${date}`).get()]);
-    const chosen = topicsForDate(all, date, picked.exists ? picked.data().topic_ids : null);
+    const chosen = topicsForDate(all, date, picked.exists ? picked.data().topic_ids : PLAN[date]);
     if (!chosen) return null;
     const built = buildDay(chosen, date);
     return db.runTransaction(async (tx) => {
@@ -122,7 +124,7 @@ function createOrderUpStore(db) {
       const [fixed, picked] = await Promise.all([db.doc(`${SCHEDULE}/${date}`).get(), db.doc(`${PICKS}/${date}`).get()]);
       const ids = picked.exists ? picked.data().topic_ids : null;
       if (isDay(fixed)) return { date, topic_ids: fixed.data().topics.map((t) => t.topic_id), picked: !!ids, locked: true };
-      const chosen = topicsForDate(all, date, ids) || [];
+      const chosen = topicsForDate(all, date, ids || PLAN[date]) || [];
       return { date, topic_ids: chosen.map((t) => t.id), picked: !!ids, locked: false };
     }));
   }

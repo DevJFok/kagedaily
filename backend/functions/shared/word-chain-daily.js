@@ -20,8 +20,28 @@
     return Math.abs(h);
   }
 
+  // Days picked ahead: date -> [letter, theme]. An admin entry for the same date wins.
+  var PLAN = {
+    '2026-12-28': ['s', 'animal'],
+    '2026-12-29': ['m', 'food'],
+    '2026-12-30': ['b', 'city'],
+    '2026-12-31': ['t', 'color'],
+    '2027-01-01': ['c', 'occupation'],
+    '2027-01-02': ['l', 'body part'],
+    '2027-01-03': ['p', 'plants'],
+    '2027-01-04': ['a', 'things in space'],
+    '2027-01-05': ['r', 'animal'],
+    '2027-01-06': ['h', 'food'],
+    '2027-01-07': ['f', 'city'],
+    '2027-01-08': ['d', 'color'],
+    '2027-01-09': ['g', 'occupation'],
+    '2027-01-10': ['w', 'body part'],
+    '2027-01-11': ['e', 'plants']
+  };
+
   // Deterministic a–z pick from the calendar day so every player shares the same letter.
   function letterForDate(dateStr) {
+    if (PLAN[dateStr]) return PLAN[dateStr][0];
     var letter = LETTERS.charAt(hashDate(dateStr) % LETTERS.length);
     // Q, X and Z are too hard for a daily round (the admin can still schedule them). Only those days are re-picked.
     return 'qxz'.indexOf(letter) < 0 ? letter : EASY.charAt(hashDate(dateStr) % EASY.length);
@@ -32,6 +52,7 @@
   var THEMES = ['animal', 'plants', 'city', 'body part', 'color', 'food', 'occupation', 'things in space'];
 
   function themeForDate(dateStr) {
+    if (PLAN[dateStr]) return PLAN[dateStr][1];
     return THEMES[hashDate('theme ' + dateStr) % THEMES.length];
   }
 
