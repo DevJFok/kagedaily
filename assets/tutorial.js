@@ -18,7 +18,7 @@
     ],
     'which-first': [
       { title: 'Pick the earlier one', img: 'which-first-1', steps: ['Today’s theme.', 'Two pictures with their names. Tap the one that came first.', 'Your score.'] },
-      { title: 'Then how far apart', img: 'which-first-2', steps: ['The years appear, with who took each photo.', 'Guess the number of years between them for a bonus.', 'Right order: 100 to 180 points, later rounds worth more. Bonus: 40.'] },
+      { title: 'Then how far apart', img: 'which-first-2', steps: ['The years appear, with who took each photo.', 'Guess the number of years between them for a bonus.', 'Right order: 30 points. Right gap: 10 more. 200 in all.'] },
     ],
     orderup: [
       { title: 'Place the block', img: 'orderup-1', steps: ['Drag the new block to where it belongs, highest on top.', 'Or move it with the arrows.', 'Press Place it.', 'What the next correct block is worth.'] },

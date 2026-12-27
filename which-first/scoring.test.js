@@ -6,21 +6,21 @@ var fs = require('fs');
 var path = require('path');
 
 assert.strictEqual(scoring.ROUNDS, 5);
-assert.strictEqual(scoring.POINTS_PER_CORRECT, 100);
-assert.strictEqual(scoring.ROUND_MULTIPLIER_STEP, 0.2);
+assert.strictEqual(scoring.POINTS_PER_CORRECT, 30);
+assert.strictEqual(scoring.ROUND_MULTIPLIER_STEP, 0);
 
-assert.strictEqual(scoring.roundMultiplier(0), 1.0);
-assert.strictEqual(scoring.roundMultiplier(1), 1.2);
-assert.strictEqual(scoring.roundMultiplier(2), 1.4);
-assert.strictEqual(scoring.roundMultiplier(3), 1.6);
-assert.strictEqual(scoring.roundMultiplier(4), 1.8);
+assert.strictEqual(scoring.roundMultiplier(0), 1);
+assert.strictEqual(scoring.roundMultiplier(1), 1);
+assert.strictEqual(scoring.roundMultiplier(2), 1);
+assert.strictEqual(scoring.roundMultiplier(3), 1);
+assert.strictEqual(scoring.roundMultiplier(4), 1);
 
-assert.strictEqual(scoring.pointsForRound(0), 100);
-assert.strictEqual(scoring.pointsForRound(1), 120);
-assert.strictEqual(scoring.pointsForRound(2), 140);
-assert.strictEqual(scoring.pointsForRound(3), 160);
-assert.strictEqual(scoring.pointsForRound(4), 180);
-assert.strictEqual(scoring.maxScoreForRounds(5), 900);
+assert.strictEqual(scoring.pointsForRound(0), 30);
+assert.strictEqual(scoring.pointsForRound(1), 30);
+assert.strictEqual(scoring.pointsForRound(2), 30);
+assert.strictEqual(scoring.pointsForRound(3), 30);
+assert.strictEqual(scoring.pointsForRound(4), 30);
+assert.strictEqual(scoring.maxScoreForRounds(5), 200);
 
 assert.strictEqual(scoring.normalizeAnswer('a'), 'a');
 assert.strictEqual(scoring.normalizeAnswer('B'), 'b');
@@ -60,24 +60,24 @@ var perfect = scoring.scoreFromResults([
   { correct: true }, { correct: true }, { correct: true },
   { correct: true }, { correct: true },
 ]);
-assert.strictEqual(perfect.score, 700);
+assert.strictEqual(perfect.score, 150);
 assert.strictEqual(perfect.correct, 5);
-assert.strictEqual(perfect.maxScore, 900);
+assert.strictEqual(perfect.maxScore, 200);
 assert.strictEqual(perfect.wrong, 0);
 
 var mixed = scoring.scoreFromResults([
   { correct: true }, { correct: false }, { correct: true },
   { correct: true }, { correct: false },
 ]);
-// R1 100 + R3 140 + R4 160
-assert.strictEqual(mixed.score, 400);
+// three right at 30 each
+assert.strictEqual(mixed.score, 90);
 assert.strictEqual(mixed.wrong, 2);
 
 var lateOnly = scoring.scoreFromResults([
   { correct: false }, { correct: false }, { correct: false },
   { correct: false }, { correct: true },
 ]);
-assert.strictEqual(lateOnly.score, 180);
+assert.strictEqual(lateOnly.score, 30);
 
 var line = scoring.revealLine({
   a: { date: '1969-07-20', datePrecision: 'day' },

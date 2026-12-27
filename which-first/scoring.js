@@ -1,13 +1,13 @@
-/* Which First scoring: base POINTS × round multiplier. Successive rounds +0.2×. */
+/* Which First scoring, on the same scale as MadeHere: five rounds of up to 40 (30 for the order, 10 for the gap), 200 in all. */
 (function (root) {
   'use strict';
 
   var ROUNDS = 5;
-  var POINTS_PER_CORRECT = 100;
-  // Round 1 = 1.0×, round 2 = 1.2×, … round 5 = 1.8× (keep base for leaderboard scale).
-  var ROUND_MULTIPLIER_STEP = 0.2;
+  var POINTS_PER_CORRECT = 30;
+  // Every round is worth the same.
+  var ROUND_MULTIPLIER_STEP = 0;
   // Extra points for also guessing how many years apart the two moments are.
-  var GAP_BONUS = 40;
+  var GAP_BONUS = 10;
   var MONTHS = [
     'January', 'February', 'March', 'April', 'May', 'June',
     'July', 'August', 'September', 'October', 'November', 'December',
@@ -87,7 +87,7 @@
     return !!(g && e && g === e);
   }
 
-  // 0-based round index → multiplier (1.0, 1.2, 1.4, 1.6, 1.8).
+  // Kept so callers can ask per round; every round is 1×.
   function roundMultiplier(roundIndex) {
     var i = Number(roundIndex);
     if (!isFinite(i) || i < 0) i = 0;

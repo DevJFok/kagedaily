@@ -50,5 +50,5 @@ test('years-apart choices include the answer once', () => {
       assert.equal(c.filter((n) => n === gap).length, 1);
     }
   }
-  assert.equal(scoring.scoreFromResults([{ correct: true, gapCorrect: true }, { correct: false, gapCorrect: true }]).score, 180);
+  assert.equal(scoring.scoreFromResults([{ correct: true, gapCorrect: true }, { correct: false, gapCorrect: true }]).score, 50);
 });
