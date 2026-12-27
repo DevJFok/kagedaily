@@ -329,3 +329,9 @@ body.pre-start .hud, body.pre-start .kd-menu, body.pre-start .kd-finish { visibi
 /* Results: Share is the main button. */
 #end .card { max-height: calc(100% - 20px); overflow-y: auto; }
 #end .card .btn:not(.primary) { background: transparent; color: #eef6ef; border: 1px solid rgba(238, 246, 239, 0.35); box-shadow: none; padding-top: 9px; padding-bottom: 9px; }
+
+/* Start popup */
+body.pre-start header.top { display: none; }
+.start { padding-bottom: 6vh; }
+.start .card { max-width: 400px; margin: 0 auto; }
+body { --kd-accent: #d4b06a; --kd-accent-ink: #1b1710; }

@@ -234,6 +234,7 @@
   }
 
   function render() {
+    $('startBtn').textContent = state.day_over ? 'See result' : 'Play today';
     $('title').textContent = state.title;
     $('kicker').textContent = (PRACTICE ? 'OrderUp practice · topic ' : 'OrderUp · topic ') + (state.round + 1) + ' of ' + state.topics + ' · highest to lowest';
     $('stats').hidden = false;
@@ -491,8 +492,11 @@
     var done = state.day_over;
     var clean = state.won && !state.rounds[state.round].forgiven;
     $('result-title').textContent = done ? 'Today’s OrderUp' : clean ? 'Perfect stack!' : state.won ? 'Stack complete!' : 'Topic over';
-    $('resultCount').textContent = done ? state.day_score + (state.day_score === 1 ? ' point' : ' points') : state.placed + ' / ' + state.total;
-    $('resultScore').textContent = done ? '' : '+' + state.score + ' points · ' + state.day_score + ' so far';
+    var placed = done ? state.rounds.reduce(function (sum, r) { return sum + r.placed; }, 0) : state.placed;
+    $('resultScore').textContent = String(done ? state.day_score : state.score);
+    $('resultCount').textContent = placed + '/' + (done ? state.total * state.topics : state.total);
+    $('resultThird').textContent = String(done ? root.KDPopups.streak(read('orderup_played', []), state.date) : state.day_score);
+    $('resultThirdLabel').textContent = done ? 'streak' : 'today';
     var list = $('resultTopics');
     list.textContent = '';
     if (done) state.rounds.forEach(function (r) {
@@ -506,7 +510,7 @@
     var next = done ? nextGame(state.date) : null;
     $('nextGameBtn').hidden = !next;
     if (next) {
-      $('nextGameBtn').textContent = 'Next game: ' + next.name;
+      $('nextGameBtn').textContent = 'Next game';
       $('nextGameBtn').href = '../' + next.path;
     }
     $('resultNote').textContent = done ? 'New rankings arrive at midnight New York time.' : 'Topic ' + (state.round + 2) + ' of ' + state.topics + ' is next.';
@@ -555,6 +559,11 @@
   $('resultsBtn').onclick = function () { if (state.day_over) showResult(); else nextTopic(); };
   $('nextTopicBtn').onclick = nextTopic;
   $('retry').onclick = load;
+  $('resultClose').onclick = function () { $('result').close(); };
+  $('startBtn').onclick = function () {
+    $('startGate').hidden = true;
+    if (state && state.day_over) showResult();
+  };
 
   // Each account has its own run, so reload when the player signs in or out.
   if (root.SiteChrome) {
@@ -569,7 +578,7 @@
     document.body.classList.add('kd-practice');
     firstVisit = false;
     P.bar(P.daily);
-    $('practiceLink').hidden = true;
+    $('startGate').hidden = true;
   }
   load();
 })(window);

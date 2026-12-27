@@ -1,0 +1,49 @@
+/* Start and results popups, the same on every live game. */
+.kd-card { box-sizing: border-box; }
+:root { --kd-accent: #f0c56a; --kd-accent-ink: #1b1710; }
+.kd-start .kd-logo { display: block; width: 64px; height: 64px; margin: 0 auto; object-fit: contain; border-radius: 14px; }
+.kd-start h2 { margin: 8px 0 6px; font-size: 1.75rem; line-height: 1.15; }
+.kd-start .meta { margin: 0 0 4px; }
+.kd-start .kd-fine { margin: 12px 0 0; font-size: 0.72rem; line-height: 1.35; opacity: 0.7; }
+.kd-card .kd-buttons { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.kd-card .kd-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+.kd-card .kd-buttons > .btn:not(#_):not(#__), .kd-card .kd-actions > .btn:not(#_):not(#__) {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+  width: 100%; height: 48px; min-height: 0; margin: 0; padding: 0 8px; border-radius: 999px;
+  font: 700 1rem/1.15 Outfit, system-ui, sans-serif; text-align: center; text-decoration: none;
+  background: transparent; color: inherit; border: 1.5px solid rgba(128, 128, 128, 0.55); box-shadow: none; transform: none;
+}
+.kd-card .kd-actions > .btn:not(#_):not(#__) { width: calc(50% - 4px); height: 42px; font-size: 0.93rem; }
+.kd-card .kd-buttons > .btn.primary:not(#_):not(#__), .kd-card .kd-actions > .btn.primary:not(#_):not(#__) {
+  background: var(--kd-accent); border-color: var(--kd-accent); color: var(--kd-accent-ink);
+}
+.kd-card .kd-actions > .btn.primary:not(#_):not(#__) { width: 100%; }
+.kd-card .kd-buttons > .btn[hidden]:not(#_):not(#__), .kd-card .kd-actions > .btn[hidden]:not(#_):not(#__) { display: none; }
+body.kd-practice .kd-start [data-practice]:not(#_) { display: none !important; }
+
+.kd-stats { display: flex; align-items: flex-end; gap: 6px; margin: 6px 0 2px; }
+.kd-stats > div { flex: 1 1 0; min-width: 0; }
+.kd-stats b { display: block; margin: 0; font-size: 1.75rem; line-height: 1.15; font-weight: 800; overflow-wrap: anywhere; }
+.kd-stats b.long { font-size: 1.1rem; line-height: 1.8; }
+.kd-stats span { display: block; font-size: 0.75rem; opacity: 0.8; }
+
+/* Results fit the screen. */
+body #end .card.kd-card:not(#_) { padding: 14px 16px; }
+.kd-results h2 { margin: 0 28px 2px; font-size: 1.25rem; }
+.kd-results .beat, .kd-results #saveNote:not(#_) { min-height: 1rem; margin: 2px 0; font-size: 0.78rem; font-weight: 600; opacity: 0.8; }
+.kd-results #saveNote[hidden] { display: none; }
+.kd-results .score-curve { width: 100%; margin: 2px auto 0; }
+.kd-results .score-curve svg { width: 100%; height: min(104px, 15vh); }
+.kd-results .score-curve .sc-note { margin: 2px 0 0; font-size: 0.82rem; }
+@media (max-height: 620px) {
+  body #end .card.kd-card:not(#_) { padding: 10px 14px; }
+  .kd-results h2 { font-size: 1.1rem; }
+  .kd-stats b { font-size: 1.4rem; }
+  .kd-results .score-curve svg { height: 68px; }
+  .kd-card .kd-actions { gap: 6px; }
+  .kd-card .kd-actions > .btn:not(#_):not(#__) { height: 38px; width: calc(50% - 3px); }
+  .kd-card .kd-actions > .btn.primary:not(#_):not(#__) { width: 100%; }
+  .kd-start .kd-logo { width: 48px; height: 48px; }
+  .kd-card .kd-buttons { gap: 8px; }
+  .kd-card .kd-buttons > .btn:not(#_):not(#__) { height: 44px; }
+}

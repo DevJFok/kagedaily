@@ -412,3 +412,12 @@ body.pre-start .letter-block { display: none; }
 body.keyboard-open .theme-box { margin: 0 0 4px; padding: 3px 8px; }
 body.keyboard-open .theme-box strong { font-size: 0.95rem; }
 .chain-word.themed::after { content: "⭐"; margin-left: 4px; }
+
+/* Start popup: the card carries the title and theme. */
+body.pre-start header.top, body.pre-start .theme-box { display: none; }
+.start-gate .card { max-width: 400px; margin: auto; flex: 0 0 auto; }
+.end-lengths { display: flex; justify-content: center; gap: 16px; font-size: 0.85rem; }
+.end-lengths i { font-style: normal; font-weight: 700; }
+body { --kd-accent: #d4894a; --kd-accent-ink: #1b1210; }
+.start-gate:not([hidden]) { padding-left: 0; padding-right: 0; }
+.start-gate .card { width: 100%; }
