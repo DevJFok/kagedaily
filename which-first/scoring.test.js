@@ -20,7 +20,7 @@ assert.strictEqual(scoring.pointsForRound(1), 120);
 assert.strictEqual(scoring.pointsForRound(2), 140);
 assert.strictEqual(scoring.pointsForRound(3), 160);
 assert.strictEqual(scoring.pointsForRound(4), 180);
-assert.strictEqual(scoring.maxScoreForRounds(5), 700);
+assert.strictEqual(scoring.maxScoreForRounds(5), 900);
 
 assert.strictEqual(scoring.normalizeAnswer('a'), 'a');
 assert.strictEqual(scoring.normalizeAnswer('B'), 'b');
@@ -62,7 +62,7 @@ var perfect = scoring.scoreFromResults([
 ]);
 assert.strictEqual(perfect.score, 700);
 assert.strictEqual(perfect.correct, 5);
-assert.strictEqual(perfect.maxScore, 700);
+assert.strictEqual(perfect.maxScore, 900);
 assert.strictEqual(perfect.wrong, 0);
 
 var mixed = scoring.scoreFromResults([

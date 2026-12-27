@@ -1,4 +1,4 @@
-/* Which First daily play — 5 rounds; tap which image came first. */
+/* Which First daily play — 5 rounds; tap which came first, then guess how far apart. */
 (function (root) {
   'use strict';
 
@@ -6,8 +6,9 @@
   var SCORES_KEY = 'which_first_scores';
   var PROGRESS_KEY = 'which_first_progress';
   var SITE_URL = 'https://kagedaily.com/which-first/';
-  // Staging testing: allow unlimited replays of the same day.
-  var ALLOW_REPLAY = true;
+  // Practice: another day's pack, nothing saved or counted. See assets/practice.js.
+  var P = root.KagePractice;
+  var practising = !!(P && P.active);
   var ROOM_ROUND_MS = 30 * 60 * 1000;
 
   var $ = function (id) { return document.getElementById(id); };
@@ -20,7 +21,6 @@
     results: [],
     finished: false,
     locked: false,
-    pendingAdvance: false,
   };
 
   function loadSchedule() {
@@ -87,20 +87,8 @@
     setJson(SCORES_KEY, scores);
   }
 
-  function clearDay() {
-    var date = state.date;
-    if (!date) return;
-    setJson(PLAYED_KEY, getJson(PLAYED_KEY, []).filter(function (d) { return d !== date; }));
-    var scores = getJson(SCORES_KEY, {});
-    delete scores[date];
-    setJson(SCORES_KEY, scores);
-    var progress = getJson(PROGRESS_KEY, {});
-    delete progress[date];
-    setJson(PROGRESS_KEY, progress);
-  }
-
   function saveProgress() {
-    if (roomCode || !state.date) return;
+    if (roomCode || practising || !state.date) return;
     var progress = getJson(PROGRESS_KEY, {});
     progress[state.date] = {
       packId: state.pack && state.pack.id,
@@ -176,37 +164,136 @@
     if (!pair) return;
     setThemeLabels(state.pack);
     $('round-tag').textContent = 'Round ' + (state.round + 1) + ' / ' + total;
-    $('img-a').src = pair.a.src;
-    $('img-a').alt = pair.a.caption || 'Image A';
-    $('cap-a').textContent = pair.a.caption || '';
-    $('img-b').src = pair.b.src;
-    $('img-b').alt = pair.b.caption || 'Image B';
-    $('cap-b').textContent = pair.b.caption || '';
+    ['a', 'b'].forEach(function (side) {
+      var img = pair[side];
+      $('img-' + side).src = img.src;
+      $('img-' + side).alt = img.caption || 'Picture';
+      $('cap-' + side).textContent = img.caption || '';
+      $('date-' + side).hidden = true;
+      $('credit-' + side).textContent = '';
+    });
     clearChoiceMarks();
     setChoiceEnabled(true);
+    $('prompt').textContent = 'Which came first?';
+    $('prompt').className = 'prompt';
+    $('after').hidden = true;
     state.locked = false;
-    state.pendingAdvance = false;
     updateLiveScore();
     showScreen('play');
   }
 
+  function creditLink(src) {
+    var c = root.WhichFirstPuzzles.credit(src);
+    if (!c) return null;
+    var link = document.createElement('a');
+    link.textContent = 'Photo: ' + c.author + ' · ' + c.licence;
+    if (/^https:\/\//.test(c.source_url || '')) link.href = c.source_url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    return link;
+  }
+
+  // After the pick: dates and credits go on the pictures, then the years-apart question.
+  function showReveal(result) {
+    var pair = currentPair();
+    var sc = root.WhichFirstScoring;
+    var expected = result.expected;
+    $('shot-' + result.guess).classList.add('is-selected', result.correct ? 'is-correct' : 'is-wrong');
+    $('shot-' + expected).classList.add('is-correct');
+    ['a', 'b'].forEach(function (side) {
+      var tag = $('date-' + side);
+      tag.textContent = sc.formatDisplayDate(pair[side]) + (side === expected ? ' · first' : '');
+      tag.hidden = false;
+      var credit = creditLink(pair[side].src);
+      $('credit-' + side).textContent = '';
+      if (credit) $('credit-' + side).appendChild(credit);
+    });
+    $('prompt').textContent = result.correct ? 'Correct! +' + sc.pointsForRound(state.round) : 'Not quite.';
+    $('prompt').className = 'prompt ' + (result.correct ? 'ok' : 'bad');
+    showGap(result);
+    $('after').hidden = false;
+  }
+
+  function showGap(result) {
+    var pair = currentPair();
+    var sc = root.WhichFirstScoring;
+    var gap = sc.yearsApart(pair);
+    var answered = typeof result.gapCorrect === 'boolean';
+    var box = $('gapChoices');
+    box.textContent = '';
+    sc.gapChoices(gap, root.WhichFirstDaily.mix(state.date + '|' + pair.id)).forEach(function (n) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'gap-btn';
+      b.textContent = sc.gapLabel(n);
+      b.disabled = answered;
+      if (answered && n === gap) b.classList.add('is-correct');
+      if (answered && n === result.gapPick && n !== gap) b.classList.add('is-wrong');
+      b.addEventListener('click', function () { answerGap(n); });
+      box.appendChild(b);
+    });
+    $('gapTitle').textContent = !answered
+      ? 'Bonus: how many years apart? +' + sc.GAP_BONUS
+      : (result.gapCorrect ? 'Bonus won: +' + sc.GAP_BONUS : 'No bonus: ' + sc.gapLabel(gap).toLowerCase() + ' apart.');
+    $('continueRound').textContent = state.round + 1 >= sc.ROUNDS ? 'See results' : 'Next round';
+    $('continueRound').hidden = !answered;
+  }
+
+  function answerGap(n) {
+    var result = state.results[state.round];
+    if (!result || typeof result.gapCorrect === 'boolean') return;
+    result.gapPick = n;
+    result.gapCorrect = n === root.WhichFirstScoring.yearsApart(currentPair());
+    updateLiveScore();
+    saveProgress();
+    showGap(result);
+  }
+
+  function nextRound() {
+    if (state.finished) return;
+    var result = state.results[state.round];
+    if (!result || typeof result.gapCorrect !== 'boolean') return;
+    if (state.round + 1 >= root.WhichFirstScoring.ROUNDS) {
+      finish();
+      return;
+    }
+    state.round += 1;
+    saveProgress();
+    renderRound();
+  }
+
   function buildReveal() {
     var list = $('revealList');
-    list.innerHTML = '';
+    list.textContent = '';
+    var credits = $('creditList');
+    credits.textContent = '';
+    var sc = root.WhichFirstScoring;
     (state.pack.pairs || []).forEach(function (pair, i) {
       var li = document.createElement('li');
-      var result = state.results[i];
-      var mark = result && result.correct ? '✓' : '✗';
-      var pts = root.WhichFirstScoring.pointsForRound(i);
-      var ptsNote = result && result.correct ? ('+' + pts) : ('0/' + pts);
-      var line = root.WhichFirstScoring.revealLine(pair);
-      li.innerHTML = '<strong>R' + (i + 1) + ' ' + mark + ' ' + ptsNote + '</strong> — ' + line;
+      var result = state.results[i] || {};
+      var pts = (result.correct ? sc.pointsForRound(i) : 0) + (result.gapCorrect ? sc.GAP_BONUS : 0);
+      var head = document.createElement('strong');
+      head.textContent = (result.correct ? '✓' : '✗') + ' +' + pts;
+      var first = sc.expectedAnswer(pair);
+      var early = pair[first];
+      var late = pair[first === 'a' ? 'b' : 'a'];
+      li.appendChild(head);
+      li.appendChild(document.createTextNode(' ' + early.caption + ' (' + sc.yearFromImage(early) + ') → ' +
+        late.caption + ' (' + sc.yearFromImage(late) + ')'));
       list.appendChild(li);
+      [early, late].forEach(function (img) {
+        var link = creditLink(img.src);
+        if (!link) return;
+        var item = document.createElement('li');
+        item.appendChild(document.createTextNode(img.caption + '. '));
+        item.appendChild(link);
+        credits.appendChild(item);
+      });
     });
   }
 
   function shareText(summary) {
-    var glyphs = state.results.map(function (r) { return r.correct ? '🟩' : '🟥'; }).join('');
+    var glyphs = state.results.map(function (r) { return (r.correct ? '🟩' : '🟥') + (r.gapCorrect ? '⭐' : ''); }).join('');
     return 'Which First ' + state.date + '\n' + glyphs + '\n' + summary.score + '/' + summary.maxScore + '\n' + SITE_URL;
   }
 
@@ -223,6 +310,10 @@
     setChoiceEnabled(false);
     var summary = scoreNow();
     updateLiveScore();
+    if (practising) {
+      P.finished('Practice over', summary.score + ' points · ' + summary.correct + ' of ' + summary.total + ' in the right order. Nothing was saved.');
+      return;
+    }
     if (!roomCode) {
       markPlayed(summary.score);
       saveProgress();
@@ -233,68 +324,31 @@
     buildReveal();
     if (roomCode) {
       $('saveNote').textContent = 'Private room round — score shared with the room.';
-      $('againEnd').hidden = true;
+      $('practiceEnd').hidden = true;
       if ($('privateRoomEnd')) $('privateRoomEnd').hidden = true;
       $('end').hidden = false;
       if (root.WhichFirstRooms) root.WhichFirstRooms.finished(summary.score, {});
       return;
     }
     try {
-      // Posts the multiplied total (base × round multipliers) for leaderboard compatibility.
       var theme = scoreCategory(state.pack && state.pack.theme, 'which first');
       if (root.postScore) {
         root.postScore(state.date, theme, 'which first', summary.score, 'daily', '00001', 'which-first');
       }
     } catch (e) { /* never stops the results card */ }
-    $('saveNote').textContent = root.postScore ? 'Score saved.' : 'Score kept on this device.';
-    $('againEnd').hidden = !ALLOW_REPLAY;
+    $('saveNote').textContent = 'Score kept on this device.';
+    $('practiceEnd').hidden = false;
     if ($('privateRoomEnd')) $('privateRoomEnd').hidden = false;
     $('end').hidden = false;
   }
 
-  function showRoundResult(pair, ok, expected) {
-    var title = $('roundResultTitle');
-    title.textContent = ok ? 'Correct' : 'Not quite';
-    title.classList.remove('ok', 'bad');
-    title.classList.add(ok ? 'ok' : 'bad');
-    var pts = root.WhichFirstScoring.pointsForRound(state.round);
-    $('roundResultStatus').textContent = ok
-      ? ('You picked the earlier moment. +' + pts)
-      : ('The earlier image was ' + (expected === 'a' ? 'A' : 'B') + '. +0');
-
-    var list = $('dateReveal');
-    list.innerHTML = '';
-    [
-      { side: 'a', img: pair.a },
-      { side: 'b', img: pair.b },
-    ].forEach(function (entry) {
-      var li = document.createElement('li');
-      if (entry.side === expected) li.classList.add('is-first');
-      var dateText = root.WhichFirstScoring.formatDisplayDate(entry.img) || '—';
-      var cap = entry.img.caption || ('Image ' + entry.side.toUpperCase());
-      li.innerHTML =
-        '<strong>' + entry.side.toUpperCase() + ' — ' + cap + '</strong>' +
-        '<span class="date-value">' + dateText + '</span>';
-      list.appendChild(li);
-    });
-
-    var lastRound = state.round + 1 >= root.WhichFirstScoring.ROUNDS;
-    $('continueRound').textContent = lastRound ? 'See results' : 'Next round';
-    state.pendingAdvance = true;
-    $('roundResult').hidden = false;
-  }
-
-  function dismissRoundResult() {
-    if ($('roundResult').hidden) return;
-    $('roundResult').hidden = true;
-    if (!state.pendingAdvance) return;
-    state.pendingAdvance = false;
-    if (state.round + 1 >= root.WhichFirstScoring.ROUNDS) {
-      finish();
-      return;
-    }
-    state.round += 1;
-    renderRound();
+  // The first right and first wrong answer ever in practice get a word of explanation.
+  function teach(result) {
+    var kind = result.correct ? 'right' : 'wrong';
+    if (!practising || !P.first('which-first', kind)) return;
+    P.popup(result.correct
+      ? { title: 'That’s right', text: 'The one you tapped came first. Now guess how many years apart they are for a bonus.' }
+      : { title: 'Not this one', text: 'The other picture came first. Both years are now on the pictures, and you can still win the bonus below.' });
   }
 
   function answer(side) {
@@ -308,34 +362,33 @@
     state.locked = true;
     setChoiceEnabled(false);
     clearChoiceMarks();
-    var pickId = guess === 'a' ? 'shot-a' : 'shot-b';
-    var rightId = expected === 'a' ? 'shot-a' : 'shot-b';
-    $(pickId).classList.add('is-selected');
-    $(pickId).classList.add(ok ? 'is-correct' : 'is-wrong');
-    if (!ok && rightId) $(rightId).classList.add('is-correct');
-    state.results.push({
-      pairId: pair.id,
-      guess: guess,
-      expected: expected,
-      correct: ok,
-    });
+    var result = { pairId: pair.id, guess: guess, expected: expected, correct: ok };
+    state.results[state.round] = result;
     updateLiveScore();
     saveProgress();
-    showRoundResult(pair, ok, expected);
+    showReveal(result);
+    teach(result);
+  }
+
+  // Today's pack, or for practice any other one.
+  function pickRound(opts) {
+    var daily = root.WhichFirstDaily;
+    var resolved = daily.resolveDaily(root.WhichFirstPuzzles, opts.date, remoteSchedule);
+    var pinned = opts.packId && root.WhichFirstPuzzles.getPackById(opts.packId);
+    if (pinned) resolved = { pack: pinned, date: opts.date || resolved.date, missing: false };
+    var seed = resolved.date;
+    if (practising && !opts.roomCode) {
+      var todays = resolved.pack && resolved.pack.id;
+      var others = root.WhichFirstPuzzles.packs().filter(function (p) { return p.id !== todays; });
+      if (others.length) resolved = { pack: others[Math.floor(Math.random() * others.length)], date: resolved.date };
+      seed = 'practice ' + Math.random();
+    }
+    return { pack: daily.arrange(resolved.pack, seed), date: resolved.date, missing: resolved.missing };
   }
 
   function startDaily(opts) {
     opts = opts || {};
-    var resolved = root.WhichFirstDaily.resolveDaily(root.WhichFirstPuzzles, opts.date, remoteSchedule);
-    if (opts.packId && root.WhichFirstPuzzles.getPackById) {
-      var pinned = root.WhichFirstPuzzles.getPackById(opts.packId);
-      if (pinned) resolved = {
-        pack: pinned,
-        date: opts.date || resolved.date,
-        scheduled: opts.packId,
-        missing: false
-      };
-    }
+    var resolved = pickRound(opts);
     if (!resolved.pack || !resolved.pack.pairs || resolved.pack.pairs.length < root.WhichFirstScoring.ROUNDS) {
       $('loading').hidden = false;
       $('loading').textContent = resolved.missing
@@ -349,66 +402,47 @@
     state.results = [];
     state.finished = false;
     state.locked = false;
-    state.pendingAdvance = false;
     roomCode = opts.roomCode || null;
-    $('roundResult').hidden = true;
+    $('loading').hidden = true;
 
-    if (!opts.forceNew && !roomCode) {
+    if (!roomCode && !practising) {
       var saved = getJson(PROGRESS_KEY, {})[state.date];
-      if (saved && saved.packId === state.pack.id && saved.finished) {
-        state.round = root.WhichFirstScoring.ROUNDS;
-        state.results = saved.results || [];
-        state.finished = true;
-        updateLiveScore();
-        showScreen('play');
-        finish();
-        return;
-      }
-      if (saved && saved.packId === state.pack.id && !saved.finished && Array.isArray(saved.results)) {
+      if (saved && saved.packId === state.pack.id && Array.isArray(saved.results)) {
         state.results = saved.results.slice();
-        state.round = Math.min(saved.round || state.results.length, root.WhichFirstScoring.ROUNDS - 1);
-        if (state.results.length >= root.WhichFirstScoring.ROUNDS) {
+        if (saved.finished) {
+          state.round = root.WhichFirstScoring.ROUNDS - 1;
+          showScreen('play');
           finish();
           return;
         }
-        // Resume after the last answered round.
-        if (state.results.length > state.round) {
-          state.round = Math.min(state.results.length, root.WhichFirstScoring.ROUNDS - 1);
+        state.round = Math.min(saved.round || 0, root.WhichFirstScoring.ROUNDS - 1);
+        var done = state.results[state.round];
+        if (done) {
+          // Back to the reveal the player left from.
+          renderRound();
+          state.locked = true;
+          setChoiceEnabled(false);
+          showReveal(done);
+          return;
         }
       }
     }
-
-    $('loading').hidden = true;
     renderRound();
   }
 
   function startRoom(code, puzzle) {
-    startDaily({
-      forceNew: true,
-      roomCode: code,
-      packId: puzzle && puzzle.packId,
-      date: puzzle && puzzle.date
-    });
+    startDaily({ roomCode: code, packId: puzzle && puzzle.packId, date: puzzle && puzzle.date });
   }
 
   function bind() {
     $('play-daily').addEventListener('click', function () { startDaily(); });
     $('home-link').addEventListener('click', function () { location.href = '../index.html'; });
-    $('how-btn').addEventListener('click', function () { $('how').hidden = false; });
-    $('closeHow').addEventListener('click', function () { $('how').hidden = true; });
-    $('closeHowBtn').addEventListener('click', function () { $('how').hidden = true; });
+    $('how-btn').addEventListener('click', function () { $('howto').showModal(); });
     $('shot-a').addEventListener('click', function () { answer('a'); });
     $('shot-b').addEventListener('click', function () { answer('b'); });
-    $('closeRoundResult').addEventListener('click', dismissRoundResult);
-    $('continueRound').addEventListener('click', dismissRoundResult);
+    $('continueRound').addEventListener('click', nextRound);
     $('closeEnd').addEventListener('click', function () { $('end').hidden = true; });
     $('homeEnd').addEventListener('click', function () { location.href = '../index.html'; });
-    $('againEnd').addEventListener('click', function () {
-      if (!ALLOW_REPLAY) return;
-      $('end').hidden = true;
-      clearDay();
-      startDaily({ forceNew: true });
-    });
     $('share').addEventListener('click', function () {
       var summary = scoreNow();
       var text = shareText(summary);
@@ -435,12 +469,12 @@
       loadSchedule(),
     ]).then(function () {
       $('loading').hidden = true;
-      renderHome();
-      var played = getJson(PLAYED_KEY, []);
-      var today = root.WhichFirstDaily.gameDate(new Date());
-      if (played.indexOf(today) >= 0) {
-        // Stay on home; Play today reopens results via saved progress.
+      if (practising) {
+        P.bar(function () { P.finished('Practice over', 'Nothing was saved.'); });
+        startDaily();
+        return;
       }
+      renderHome();
       if (!root.PrivateRooms) return;
       root.PrivateRooms.mount({
         gameId: 'which-first',
@@ -459,8 +493,7 @@
         },
         hideOverlays: function () {
           if ($('end')) $('end').hidden = true;
-          if ($('how')) $('how').hidden = true;
-          if ($('roundResult')) $('roundResult').hidden = true;
+          if ($('howto') && $('howto').open) $('howto').close();
         },
         onCloseToStart: function () {
           if (state.finished) {

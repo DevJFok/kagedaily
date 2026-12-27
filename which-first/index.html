@@ -6,11 +6,11 @@
 <script src="/assets/archive-gate.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Which First · Kage Daily</title>
-<meta name="description" content="Two images each round. Tap which moment came first. Five rounds, one daily pack.">
+<meta name="description" content="Two pictures each round. Tap which came first, then guess how far apart. A new theme daily.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kage Daily">
 <meta property="og:title" content="Which First · Kage Daily">
-<meta property="og:description" content="Two images each round. Tap which moment came first. Five rounds, one daily pack.">
+<meta property="og:description" content="Two pictures each round. Tap which came first, then guess how far apart. A new theme daily.">
 <meta property="og:url" content="https://kagedaily.com/which-first/">
 <meta property="og:image" content="https://kagedaily.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -18,11 +18,13 @@
 <meta property="og:image:alt" content="Kage Daily">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Which First · Kage Daily">
-<meta name="twitter:description" content="Two images each round. Tap which moment came first. Five rounds, one daily pack.">
+<meta name="twitter:description" content="Two pictures each round. Tap which came first, then guess how far apart. A new theme daily.">
 <meta name="twitter:image" content="https://kagedaily.com/assets/og-image.png">
 <link rel="stylesheet" href="../assets/site-chrome.css">
 <link rel="stylesheet" href="../assets/private-rooms.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../assets/tutorial.css">
+<link rel="stylesheet" href="../assets/practice.css">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/assets/site.webmanifest">
@@ -57,10 +59,13 @@
         <span class="stat">Score <strong id="home-best">—</strong></span>
       </div>
     </div>
-    <p class="lead">Each round shows two moments side by side. Tap the one that came <em>first</em>. Five rounds, ten images — easy to hard — fewer wrong answers score higher.</p>
+    <p class="lead">Two pictures. Tap the one that came <em>first</em>, then guess how many years apart they are. Five rounds, easy to hard.</p>
     <p class="home-theme" id="home-theme" hidden></p>
     <div class="mode-actions">
-      <button type="button" class="btn primary" id="play-daily">Play today</button>
+      <div class="kd-play-row">
+        <button type="button" class="btn primary" id="play-daily">Play today</button>
+        <button type="button" class="btn" data-practice id="practiceStart">Practice</button>
+      </div>
       <button type="button" class="btn" id="privateRoom">Private room</button>
       <button type="button" class="btn ghost" id="how-btn">How to play</button>
       <button type="button" class="btn ghost" id="home-link">Back home</button>
@@ -75,43 +80,39 @@
     <p class="prompt" id="prompt">Which came first?</p>
     <p class="theme-label" id="theme-label" hidden></p>
     <div class="pair" id="pair" role="group" aria-label="Tap which image came first">
-      <button type="button" class="shot" id="shot-a" data-side="a" aria-label="Select image A as earlier">
-        <img id="img-a" alt="" width="960" height="640" decoding="async">
-        <span class="shot-meta">
-          <span class="shot-label">A</span>
-          <span class="shot-cap" id="cap-a"></span>
-        </span>
-      </button>
-      <button type="button" class="shot" id="shot-b" data-side="b" aria-label="Select image B as earlier">
-        <img id="img-b" alt="" width="960" height="640" decoding="async">
-        <span class="shot-meta">
-          <span class="shot-label">B</span>
-          <span class="shot-cap" id="cap-b"></span>
-        </span>
-      </button>
+      <div class="shot-col">
+        <button type="button" class="shot" id="shot-a" data-side="a">
+          <span class="shot-pic">
+            <img id="img-a" alt="" width="720" height="480" decoding="async">
+            <span class="shot-date" id="date-a" hidden></span>
+          </span>
+          <span class="shot-meta"><span class="shot-cap" id="cap-a"></span></span>
+        </button>
+        <p class="shot-credit" id="credit-a"></p>
+      </div>
+      <div class="shot-col">
+        <button type="button" class="shot" id="shot-b" data-side="b">
+          <span class="shot-pic">
+            <img id="img-b" alt="" width="720" height="480" decoding="async">
+            <span class="shot-date" id="date-b" hidden></span>
+          </span>
+          <span class="shot-meta"><span class="shot-cap" id="cap-b"></span></span>
+        </button>
+        <p class="shot-credit" id="credit-b"></p>
+      </div>
+    </div>
+    <div class="after" id="after" hidden>
+      <p class="gap-title" id="gapTitle" role="status"></p>
+      <div class="gap-choices" id="gapChoices"></div>
+      <button type="button" class="btn primary" id="continueRound" hidden>Next round</button>
     </div>
   </section>
 </div>
 
-<div class="overlay" id="how" hidden>
-  <div class="card">
-    <button type="button" class="close" id="closeHow" aria-label="Close">&times;</button>
-    <h2>How to play</h2>
-    <p>You get five rounds under one daily theme (shown near “Which came first?”). Each round shows two images side by side, with a short caption under each. Early rounds have wide year gaps; later rounds get closer in time. Every image that day fits that theme only.</p>
-    <p>Tap the image that happened <strong>first</strong>. After each pick, a popup shows both dates and whether you were right — dismiss it to continue. Correct answers score a 100-point base, scaled by round (1.0× → 1.8×, +0.2× each round; max 700).</p>
-    <button type="button" class="btn primary" id="closeHowBtn">Got it</button>
-  </div>
-</div>
-
-<div class="overlay" id="roundResult" hidden>
-  <div class="card round-result-card">
-    <button type="button" class="close" id="closeRoundResult" aria-label="Close">&times;</button>
-    <h2 id="roundResultTitle">Correct</h2>
-    <p class="round-result-status" id="roundResultStatus"></p>
-    <ul class="date-reveal" id="dateReveal" aria-label="Dates for this round"></ul>
-    <button type="button" class="btn primary" id="continueRound">Continue</button>
-  </div>
-</div>
+<dialog class="howto-dialog" id="howto" aria-labelledby="howto-title">
+  <h2 id="howto-title">How to play Which First</h2>
+  <form method="dialog"><button>Got it</button></form>
+</dialog>
 
 <div class="overlay" id="end" hidden>
   <div class="card">
@@ -125,10 +126,11 @@
       <div class="end-meta" id="endMeta"></div>
     </div>
     <ul class="reveal-list" id="revealList" aria-label="Correct order"></ul>
+    <details class="credits"><summary>Photo credits</summary><ul id="creditList"></ul></details>
     <div class="beat" id="saveNote" role="status"></div>
     <button type="button" class="btn primary" id="share">Share results</button>
     <button type="button" class="btn" id="privateRoomEnd">Private room</button>
-    <button type="button" class="btn" id="againEnd" hidden>Play again</button>
+    <button type="button" class="btn" data-practice id="practiceEnd">Practice</button>
     <button type="button" class="btn" id="homeEnd">Back home</button>
   </div>
 </div>
@@ -191,6 +193,8 @@
 <script src="puzzles.js"></script>
 <script src="daily.js"></script>
 <script src="scoring.js"></script>
+<script src="../assets/practice.js"></script>
+<script src="../assets/tutorial.js"></script>
 <script src="app.js"></script>
 <script>
   if (window.SiteChrome) window.SiteChrome.init();

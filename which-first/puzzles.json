@@ -4,7 +4,6 @@
       "id": "inventors-v1",
       "theme": "Inventors",
       "title": "Inventors",
-      "blurb": "Five pairs of inventions and inventor milestones — one theme for the day. Tap which came first; gaps shrink from centuries to months.",
       "pairs": [
         {
           "id": "print-and-phone",
@@ -29,7 +28,7 @@
         {
           "id": "rail-and-flight",
           "a": {
-            "src": "images/stephenson-rocket-1829.jpg",
+            "src": "images/rocket.jpg",
             "caption": "Stephenson’s Rocket locomotive",
             "variance": "stephenson-rocket",
             "date": "1829-10-01",
@@ -112,7 +111,6 @@
       "id": "milestones-v1",
       "theme": "Milestones",
       "title": "Milestones",
-      "blurb": "Five pairs of well-known moments, easy to hard. For each pair, decide which image came first.",
       "pairs": [
         {
           "id": "print-and-phone",
@@ -132,7 +130,7 @@
             "datePrecision": "year",
             "year": 1880
           },
-          "answer": "after"
+          "answer": "a"
         },
         {
           "id": "walls-and-ships",
@@ -152,7 +150,7 @@
             "datePrecision": "day",
             "year": 1912
           },
-          "answer": "before"
+          "answer": "b"
         },
         {
           "id": "flight",
@@ -172,7 +170,7 @@
             "datePrecision": "day",
             "year": 1969
           },
-          "answer": "after"
+          "answer": "a"
         },
         {
           "id": "war-and-orbit",
@@ -192,7 +190,7 @@
             "datePrecision": "day",
             "year": 1957
           },
-          "answer": "after"
+          "answer": "a"
         },
         {
           "id": "same-year-disasters",
@@ -212,19 +210,1174 @@
             "datePrecision": "day",
             "year": 1986
           },
-          "answer": "after"
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "landmarks-v1",
+      "theme": "Landmarks",
+      "title": "Landmarks",
+      "pairs": [
+        {
+          "id": "colosseum-burj-khalifa",
+          "a": {
+            "src": "images/colosseum.jpg",
+            "caption": "The Colosseum",
+            "year": 80,
+            "date": "0080-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/burj-khalifa.jpg",
+            "caption": "Burj Khalifa",
+            "year": 2010,
+            "date": "2010-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "hagia-sophia-pisa",
+          "a": {
+            "src": "images/hagia-sophia.jpg",
+            "caption": "Hagia Sophia",
+            "year": 537,
+            "date": "0537-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/pisa.jpg",
+            "caption": "Leaning Tower of Pisa",
+            "year": 1372,
+            "date": "1372-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "taj-mahal-sydney-opera",
+          "a": {
+            "src": "images/taj-mahal.jpg",
+            "caption": "Taj Mahal",
+            "year": 1653,
+            "date": "1653-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/sydney-opera.jpg",
+            "caption": "Sydney Opera House",
+            "year": 1973,
+            "date": "1973-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "eiffel-golden-gate",
+          "a": {
+            "src": "images/eiffel.jpg",
+            "caption": "Eiffel Tower",
+            "year": 1889,
+            "date": "1889-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/golden-gate.jpg",
+            "caption": "Golden Gate Bridge",
+            "year": 1937,
+            "date": "1937-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "liberty-tower-bridge",
+          "a": {
+            "src": "images/liberty.jpg",
+            "caption": "Statue of Liberty",
+            "year": 1886,
+            "date": "1886-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/tower-bridge.jpg",
+            "caption": "Tower Bridge",
+            "year": 1894,
+            "date": "1894-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "transport-v1",
+      "theme": "Getting around",
+      "title": "Getting around",
+      "pairs": [
+        {
+          "id": "rocket-shinkansen",
+          "a": {
+            "src": "images/rocket.jpg",
+            "caption": "Stephenson’s Rocket",
+            "year": 1829,
+            "date": "1829-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/shinkansen.jpg",
+            "caption": "First bullet train",
+            "year": 1964,
+            "date": "1964-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "benz-a380",
+          "a": {
+            "src": "images/benz.jpg",
+            "caption": "Benz Patent-Motorwagen",
+            "year": 1886,
+            "date": "1886-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/a380.jpg",
+            "caption": "Airbus A380",
+            "year": 2005,
+            "date": "2005-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "model-t-mini",
+          "a": {
+            "src": "images/model-t.jpg",
+            "caption": "Ford Model T",
+            "year": 1908,
+            "date": "1908-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/mini.jpg",
+            "caption": "The original Mini",
+            "year": 1959,
+            "date": "1959-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "concorde-shuttle",
+          "a": {
+            "src": "images/concorde.jpg",
+            "caption": "Concorde",
+            "year": 1969,
+            "date": "1969-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/shuttle.jpg",
+            "caption": "Space Shuttle Columbia launch",
+            "year": 1981,
+            "date": "1981-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "dc3-vespa",
+          "a": {
+            "src": "images/dc3.jpg",
+            "caption": "Douglas DC-3",
+            "year": 1935,
+            "date": "1935-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/vespa.jpg",
+            "caption": "Vespa scooter",
+            "year": 1946,
+            "date": "1946-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "gadgets-v1",
+      "theme": "Gadgets",
+      "title": "Gadgets",
+      "pairs": [
+        {
+          "id": "brownie-ipad",
+          "a": {
+            "src": "images/brownie.jpg",
+            "caption": "Kodak Brownie camera",
+            "year": 1900,
+            "date": "1900-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/ipad.jpg",
+            "caption": "Apple iPad",
+            "year": 2010,
+            "date": "2010-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "sx70-apple-watch",
+          "a": {
+            "src": "images/sx70.jpg",
+            "caption": "Polaroid SX-70",
+            "year": 1972,
+            "date": "1972-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/apple-watch.jpg",
+            "caption": "Apple Watch",
+            "year": 2015,
+            "date": "2015-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "walkman-ipod",
+          "a": {
+            "src": "images/walkman.jpg",
+            "caption": "Sony Walkman",
+            "year": 1979,
+            "date": "1979-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/ipod.jpg",
+            "caption": "Apple iPod",
+            "year": 2001,
+            "date": "2001-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "c64-tamagotchi",
+          "a": {
+            "src": "images/c64.jpg",
+            "caption": "Commodore 64",
+            "year": 1982,
+            "date": "1982-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/tamagotchi.jpg",
+            "caption": "Tamagotchi",
+            "year": 1996,
+            "date": "1996-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "mac128-gameboy",
+          "a": {
+            "src": "images/mac128.jpg",
+            "caption": "Apple Macintosh",
+            "year": 1984,
+            "date": "1984-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/gameboy.jpg",
+            "caption": "Nintendo Game Boy",
+            "year": 1989,
+            "date": "1989-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "consoles-v1",
+      "theme": "Game consoles",
+      "title": "Game consoles",
+      "pairs": [
+        {
+          "id": "odyssey-switch",
+          "a": {
+            "src": "images/odyssey.jpg",
+            "caption": "Magnavox Odyssey",
+            "year": 1972,
+            "date": "1972-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/switch.jpg",
+            "caption": "Nintendo Switch",
+            "year": 2017,
+            "date": "2017-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "atari2600-wii",
+          "a": {
+            "src": "images/atari2600.jpg",
+            "caption": "Atari 2600",
+            "year": 1977,
+            "date": "1977-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/wii.jpg",
+            "caption": "Nintendo Wii",
+            "year": 2006,
+            "date": "2006-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "famicom-dreamcast",
+          "a": {
+            "src": "images/famicom.jpg",
+            "caption": "Nintendo Famicom",
+            "year": 1983,
+            "date": "1983-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/dreamcast.jpg",
+            "caption": "Sega Dreamcast",
+            "year": 1998,
+            "date": "1998-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "megadrive-playstation",
+          "a": {
+            "src": "images/megadrive.jpg",
+            "caption": "Sega Mega Drive",
+            "year": 1988,
+            "date": "1988-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/playstation.jpg",
+            "caption": "Sony PlayStation",
+            "year": 1994,
+            "date": "1994-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "n64-xbox",
+          "a": {
+            "src": "images/n64.jpg",
+            "caption": "Nintendo 64",
+            "year": 1996,
+            "date": "1996-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/xbox.jpg",
+            "caption": "Microsoft Xbox",
+            "year": 2001,
+            "date": "2001-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "space-v1",
+      "theme": "Space",
+      "title": "Space",
+      "pairs": [
+        {
+          "id": "sputnik-jwst",
+          "a": {
+            "src": "images/sputnik.jpg",
+            "caption": "Sputnik 1",
+            "year": 1957,
+            "date": "1957-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/jwst.jpg",
+            "caption": "James Webb Space Telescope",
+            "year": 2021,
+            "date": "2021-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "apollo11-curiosity",
+          "a": {
+            "src": "images/apollo11.jpg",
+            "caption": "Apollo 11 on the Moon",
+            "year": 1969,
+            "date": "1969-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/curiosity.jpg",
+            "caption": "Curiosity rover lands on Mars",
+            "year": 2012,
+            "date": "2012-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "mir-falcon-heavy",
+          "a": {
+            "src": "images/mir.jpg",
+            "caption": "Mir space station",
+            "year": 1986,
+            "date": "1986-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/falcon-heavy.jpg",
+            "caption": "First Falcon Heavy launch",
+            "year": 2018,
+            "date": "2018-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "skylab-iss",
+          "a": {
+            "src": "images/skylab.jpg",
+            "caption": "Skylab station",
+            "year": 1973,
+            "date": "1973-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/iss.jpg",
+            "caption": "International Space Station begins",
+            "year": 1998,
+            "date": "1998-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "shuttle-hubble",
+          "a": {
+            "src": "images/shuttle.jpg",
+            "caption": "Space Shuttle Columbia launch",
+            "year": 1981,
+            "date": "1981-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/hubble.jpg",
+            "caption": "Hubble Space Telescope",
+            "year": 1990,
+            "date": "1990-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "spans-v1",
+      "theme": "Bridges and towers",
+      "title": "Bridges and towers",
+      "pairs": [
+        {
+          "id": "brooklyn-millau",
+          "a": {
+            "src": "images/brooklyn.jpg",
+            "caption": "Brooklyn Bridge",
+            "year": 1883,
+            "date": "1883-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/millau.jpg",
+            "caption": "Millau Viaduct",
+            "year": 2004,
+            "date": "2004-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "washington-london-eye",
+          "a": {
+            "src": "images/washington.jpg",
+            "caption": "Washington Monument",
+            "year": 1884,
+            "date": "1884-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/london-eye.jpg",
+            "caption": "London Eye",
+            "year": 2000,
+            "date": "2000-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "harbour-bridge-petronas",
+          "a": {
+            "src": "images/harbour-bridge.jpg",
+            "caption": "Sydney Harbour Bridge",
+            "year": 1932,
+            "date": "1932-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/petronas.jpg",
+            "caption": "Petronas Towers",
+            "year": 1998,
+            "date": "1998-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "chrysler-space-needle",
+          "a": {
+            "src": "images/chrysler.jpg",
+            "caption": "Chrysler Building",
+            "year": 1930,
+            "date": "1930-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/space-needle.jpg",
+            "caption": "Space Needle",
+            "year": 1962,
+            "date": "1962-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "gateway-cn-tower",
+          "a": {
+            "src": "images/gateway.jpg",
+            "caption": "Gateway Arch",
+            "year": 1965,
+            "date": "1965-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/cn-tower.jpg",
+            "caption": "CN Tower",
+            "year": 1976,
+            "date": "1976-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "music-v1",
+      "theme": "Making music",
+      "title": "Making music",
+      "pairs": [
+        {
+          "id": "phonograph-cd",
+          "a": {
+            "src": "images/phonograph.jpg",
+            "caption": "Edison’s phonograph",
+            "year": 1877,
+            "date": "1877-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/cd.jpg",
+            "caption": "Compact disc",
+            "year": 1982,
+            "date": "1982-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "theremin-minidisc",
+          "a": {
+            "src": "images/theremin.jpg",
+            "caption": "Theremin",
+            "year": 1920,
+            "date": "1920-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/minidisc.jpg",
+            "caption": "MiniDisc",
+            "year": 1992,
+            "date": "1992-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "hammond-minimoog",
+          "a": {
+            "src": "images/hammond.jpg",
+            "caption": "Hammond organ",
+            "year": 1935,
+            "date": "1935-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/minimoog.jpg",
+            "caption": "Minimoog synthesizer",
+            "year": 1970,
+            "date": "1970-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "stratocaster-tr808",
+          "a": {
+            "src": "images/stratocaster.jpg",
+            "caption": "Fender Stratocaster",
+            "year": 1954,
+            "date": "1954-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/tr808.jpg",
+            "caption": "Roland TR-808",
+            "year": 1980,
+            "date": "1980-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "cassette-dx7",
+          "a": {
+            "src": "images/cassette.jpg",
+            "caption": "Compact cassette",
+            "year": 1963,
+            "date": "1963-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/dx7.jpg",
+            "caption": "Yamaha DX7",
+            "year": 1983,
+            "date": "1983-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "cars-v1",
+      "theme": "Cars",
+      "title": "Cars",
+      "pairs": [
+        {
+          "id": "modelt-model-s",
+          "a": {
+            "src": "images/modelt.jpg",
+            "caption": "Ford Model T",
+            "year": 1908,
+            "date": "1908-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/model-s.jpg",
+            "caption": "Tesla Model S",
+            "year": 2012,
+            "date": "2012-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "jeep-prius",
+          "a": {
+            "src": "images/jeep.jpg",
+            "caption": "Wartime Willys Jeep",
+            "year": 1941,
+            "date": "1941-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/prius.jpg",
+            "caption": "Toyota Prius",
+            "year": 1997,
+            "date": "1997-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "corvette-veyron",
+          "a": {
+            "src": "images/corvette.jpg",
+            "caption": "First Chevrolet Corvette",
+            "year": 1953,
+            "date": "1953-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/veyron.jpg",
+            "caption": "Bugatti Veyron",
+            "year": 2005,
+            "date": "2005-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "2cv-delorean",
+          "a": {
+            "src": "images/2cv.jpg",
+            "caption": "Citroën 2CV",
+            "year": 1948,
+            "date": "1948-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/delorean.jpg",
+            "caption": "DeLorean",
+            "year": 1981,
+            "date": "1981-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "fiat500-mustang",
+          "a": {
+            "src": "images/fiat500.jpg",
+            "caption": "Fiat 500",
+            "year": 1957,
+            "date": "1957-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/mustang.jpg",
+            "caption": "First Ford Mustang",
+            "year": 1964,
+            "date": "1964-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "aircraft-v1",
+      "theme": "Aircraft",
+      "title": "Aircraft",
+      "pairs": [
+        {
+          "id": "wright-a380b",
+          "a": {
+            "src": "images/wright.jpg",
+            "caption": "Wright Flyer",
+            "year": 1903,
+            "date": "1903-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/a380b.jpg",
+            "caption": "Airbus A380",
+            "year": 2005,
+            "date": "2005-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "spirit-b787",
+          "a": {
+            "src": "images/spirit.jpg",
+            "caption": "Spirit of St. Louis",
+            "year": 1927,
+            "date": "1927-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/b787.jpg",
+            "caption": "Boeing 787 Dreamliner",
+            "year": 2009,
+            "date": "2009-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "spitfire-f16",
+          "a": {
+            "src": "images/spitfire.jpg",
+            "caption": "Supermarine Spitfire",
+            "year": 1936,
+            "date": "1936-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/f16.jpg",
+            "caption": "F-16 fighter",
+            "year": 1974,
+            "date": "1974-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "b52-concordeb",
+          "a": {
+            "src": "images/b52.jpg",
+            "caption": "B-52 bomber",
+            "year": 1952,
+            "date": "1952-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/concordeb.jpg",
+            "caption": "Concorde",
+            "year": 1969,
+            "date": "1969-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "sr71-b747",
+          "a": {
+            "src": "images/sr71.jpg",
+            "caption": "SR-71 Blackbird",
+            "year": 1964,
+            "date": "1964-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/b747.jpg",
+            "caption": "Boeing 747 jumbo jet",
+            "year": 1969,
+            "date": "1969-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "computers-v1",
+      "theme": "Computers",
+      "title": "Computers",
+      "pairs": [
+        {
+          "id": "eniac-raspi",
+          "a": {
+            "src": "images/eniac.jpg",
+            "caption": "ENIAC",
+            "year": 1945,
+            "date": "1945-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/raspi.jpg",
+            "caption": "Raspberry Pi",
+            "year": 2012,
+            "date": "2012-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "apple2-imac",
+          "a": {
+            "src": "images/apple2.jpg",
+            "caption": "Apple II",
+            "year": 1977,
+            "date": "1977-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/imac.jpg",
+            "caption": "First iMac",
+            "year": 1998,
+            "date": "1998-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "ibmpc-thinkpad",
+          "a": {
+            "src": "images/ibmpc.jpg",
+            "caption": "IBM Personal Computer",
+            "year": 1981,
+            "date": "1981-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/thinkpad.jpg",
+            "caption": "IBM ThinkPad 701C",
+            "year": 1995,
+            "date": "1995-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "alto-osborne",
+          "a": {
+            "src": "images/alto.jpg",
+            "caption": "Xerox Alto",
+            "year": 1973,
+            "date": "1973-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/osborne.jpg",
+            "caption": "Osborne 1 portable",
+            "year": 1981,
+            "date": "1981-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "macb-next",
+          "a": {
+            "src": "images/macb.jpg",
+            "caption": "Apple Macintosh",
+            "year": 1984,
+            "date": "1984-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/next.jpg",
+            "caption": "NeXT Computer",
+            "year": 1988,
+            "date": "1988-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "ships-v1",
+      "theme": "Ships",
+      "title": "Ships",
+      "pairs": [
+        {
+          "id": "constitution-qe2",
+          "a": {
+            "src": "images/constitution.jpg",
+            "caption": "USS Constitution",
+            "year": 1797,
+            "date": "1797-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/qe2.jpg",
+            "caption": "Queen Elizabeth 2 liner",
+            "year": 1967,
+            "date": "1967-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "victory-queen-mary",
+          "a": {
+            "src": "images/victory.jpg",
+            "caption": "HMS Victory",
+            "year": 1765,
+            "date": "1765-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/queen-mary.jpg",
+            "caption": "RMS Queen Mary",
+            "year": 1934,
+            "date": "1934-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "great-britain-kon-tiki",
+          "a": {
+            "src": "images/great-britain.jpg",
+            "caption": "SS Great Britain",
+            "year": 1843,
+            "date": "1843-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/kon-tiki.jpg",
+            "caption": "Kon-Tiki raft",
+            "year": 1947,
+            "date": "1947-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "cutty-sark-fram",
+          "a": {
+            "src": "images/cutty-sark.jpg",
+            "caption": "Cutty Sark",
+            "year": 1869,
+            "date": "1869-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/fram.jpg",
+            "caption": "Polar ship Fram",
+            "year": 1892,
+            "date": "1892-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "trieste-nautilus",
+          "a": {
+            "src": "images/trieste.jpg",
+            "caption": "Bathyscaphe Trieste",
+            "year": 1953,
+            "date": "1953-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/nautilus.jpg",
+            "caption": "Nuclear submarine Nautilus",
+            "year": 1954,
+            "date": "1954-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        }
+      ]
+    },
+    {
+      "id": "monuments-v1",
+      "theme": "Monuments",
+      "title": "Monuments",
+      "pairs": [
+        {
+          "id": "brandenburg-bilbao",
+          "a": {
+            "src": "images/brandenburg.jpg",
+            "caption": "Brandenburg Gate",
+            "year": 1791,
+            "date": "1791-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/bilbao.jpg",
+            "caption": "Guggenheim Bilbao",
+            "year": 1997,
+            "date": "1997-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "arc-louvre",
+          "a": {
+            "src": "images/arc.jpg",
+            "caption": "Arc de Triomphe",
+            "year": 1836,
+            "date": "1836-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/louvre.jpg",
+            "caption": "Louvre Pyramid",
+            "year": 1989,
+            "date": "1989-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "big-ben-guggenheim",
+          "a": {
+            "src": "images/big-ben.jpg",
+            "caption": "Big Ben’s tower",
+            "year": 1859,
+            "date": "1859-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/guggenheim.jpg",
+            "caption": "Guggenheim Museum, New York",
+            "year": 1959,
+            "date": "1959-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "sacre-coeur-rushmore",
+          "a": {
+            "src": "images/sacre-coeur.jpg",
+            "caption": "Sacré-Cœur, Paris",
+            "year": 1914,
+            "date": "1914-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/rushmore.jpg",
+            "caption": "Mount Rushmore",
+            "year": 1941,
+            "date": "1941-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
+        },
+        {
+          "id": "lincoln-empire",
+          "a": {
+            "src": "images/lincoln.jpg",
+            "caption": "Lincoln Memorial",
+            "year": 1922,
+            "date": "1922-01-01",
+            "datePrecision": "year"
+          },
+          "b": {
+            "src": "images/empire.jpg",
+            "caption": "Empire State Building",
+            "year": 1931,
+            "date": "1931-01-01",
+            "datePrecision": "year"
+          },
+          "answer": "a"
         }
       ]
     }
   ],
-  "schedule": {
-    "2026-12-10": "inventors-v1",
-    "2026-12-11": "inventors-v1",
-    "2026-12-12": "inventors-v1",
-    "2026-12-13": "inventors-v1",
-    "2026-12-14": "inventors-v1",
-    "2026-12-15": "inventors-v1",
-    "2026-12-16": "inventors-v1",
-    "2026-12-17": "inventors-v1"
-  }
+  "schedule": {}
 }

@@ -6,6 +6,8 @@
   var POINTS_PER_CORRECT = 100;
   // Round 1 = 1.0×, round 2 = 1.2×, … round 5 = 1.8× (keep base for leaderboard scale).
   var ROUND_MULTIPLIER_STEP = 0.2;
+  // Extra points for also guessing how many years apart the two moments are.
+  var GAP_BONUS = 40;
   var MONTHS = [
     'January', 'February', 'March', 'April', 'May', 'June',
     'July', 'August', 'September', 'October', 'November', 'December',
@@ -100,7 +102,7 @@
     var n = rounds == null ? ROUNDS : Number(rounds);
     if (!isFinite(n) || n < 0) n = 0;
     var total = 0;
-    for (var i = 0; i < n; i += 1) total += pointsForRound(i);
+    for (var i = 0; i < n; i += 1) total += pointsForRound(i) + GAP_BONUS;
     return total;
   }
 
@@ -113,6 +115,7 @@
         correct += 1;
         score += pointsForRound(i);
       }
+      if (r && r.gapCorrect) score += GAP_BONUS;
     });
     return {
       correct: correct,
@@ -121,6 +124,31 @@
       score: score,
       maxScore: maxScoreForRounds(ROUNDS),
     };
+  }
+
+  function yearsApart(pair) {
+    if (!pair) return null;
+    var a = yearFromImage(pair.a);
+    var b = yearFromImage(pair.b);
+    return a === null || b === null ? null : Math.abs(a - b);
+  }
+
+  function gapLabel(n) {
+    if (n === 0) return 'Same year';
+    return n === 1 ? '1 year' : n + ' years';
+  }
+
+  // Three answers for "how far apart?", smallest first. The seed decides where the true one sits.
+  function gapChoices(gap, seed) {
+    var spot = Math.abs(Number(seed) || 0) % 3;
+    if (gap < 4) spot = 0;
+    var bigger = Math.round(gap * 1.8) + 3;
+    var biggest = Math.round(gap * 3) + 9;
+    var smaller = Math.round(gap * 0.55);
+    var smallest = Math.round(gap * 0.25);
+    if (spot === 0) return [gap, bigger, biggest];
+    if (spot === 1) return [smaller, gap, bigger];
+    return [smallest, smaller, gap];
   }
 
   function revealLine(pair) {
@@ -150,6 +178,10 @@
     maxScoreForRounds: maxScoreForRounds,
     scoreFromResults: scoreFromResults,
     revealLine: revealLine,
+    GAP_BONUS: GAP_BONUS,
+    yearsApart: yearsApart,
+    gapLabel: gapLabel,
+    gapChoices: gapChoices,
   };
   root.WhichFirstScoring = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

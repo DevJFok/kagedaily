@@ -16,16 +16,20 @@
       { title: 'Drop your pin', img: 'madehere-1', steps: ['The product. Where is it made?', 'Drag to turn the globe, pinch to zoom, tap to drop your pin.', 'Lock in when you’re happy.'] },
       { title: 'See how close', img: 'madehere-2', steps: ['Your distance from the nearest valid site.', 'Points for this product: up to 35. The right continent or landing within 400 km helps. A pin within 25 km earns 5 extra. Five products, 200 at most.'] },
     ],
+    'which-first': [
+      { title: 'Pick the earlier one', img: 'which-first-1', steps: ['Today’s theme.', 'Two pictures with their names. Tap the one that came first.', 'Your score.'] },
+      { title: 'Then how far apart', img: 'which-first-2', steps: ['The years appear, with who took each photo.', 'Guess the number of years between them for a bonus.', 'Right order: 100 to 180 points, later rounds worth more. Bonus: 40.'] },
+    ],
     orderup: [
       { title: 'Place the block', img: 'orderup-1', steps: ['Drag the new block to where it belongs, highest on top.', 'Or move it with the arrows.', 'Press Place it.', 'What the next correct block is worth.'] },
       { title: 'Right and wrong', img: 'orderup-2', steps: ['Red: a miss. Miss your very first block of a topic and you still carry on, with no points for it.', 'Green: in its right place. After that first block, a miss ends the topic.', 'Each correct block is worth one more point than the last: 420 a day at most.'] },
     ],
   };
   var SEEN = 'kd_tutorial_';
-  var GAME_KEYS = { 'word-chain': 'word_chain_', staircase: 'staircase_', madehere: 'madehere_', orderup: 'orderup_' };
+  var GAME_KEYS = { 'word-chain': 'word_chain_', staircase: 'staircase_', madehere: 'madehere_', orderup: 'orderup_', 'which-first': 'which_first_' };
 
   function gameFromPath(path) {
-    var m = /\/(word-chain|staircase|madehere|orderup)\//.exec(String(path || ''));
+    var m = /\/(word-chain|staircase|madehere|orderup|which-first)\//.exec(String(path || ''));
     return m ? m[1] : '';
   }
 
