@@ -104,10 +104,11 @@ async function madeHere(p) {
 // Drops every block where it starts; a mistake ends that topic, which is fine here.
 async function orderUp(p) {
   await need(p, '#active');
+  if (await seen(p, '#startBtn')) await p.click('#startBtn');
   if (!PLAY) return;
   for (let i = 0; i < 90; i++) {
     if (await seen(p, '#nextTopicBtn')) await p.click('#nextTopicBtn');
-    else if (await seen(p, '#resultTopics')) {
+    else if (await seen(p, '#shareBtn')) {
       await sleep(8000);
       const text = (await p.locator('body').innerText()).split('\n').filter((l) => /beat|other (score|player)|saved|points/i.test(l));
       console.log('::notice title=' + TARGET + ' orderup results::' + clean(text.join(' | ')));

@@ -31,6 +31,7 @@
 <script defer src="/assets/analytics.js"></script>
 <link rel="stylesheet" href="../assets/tutorial.css">
 <link rel="stylesheet" href="../assets/practice.css">
+<link rel="stylesheet" href="../assets/popups.css">
 </head>
 <body class="has-site-chrome">
 <header class="site-chrome" data-chrome>
@@ -83,16 +84,16 @@
 </div>
 
 <div class="overlay-card" id="start" >
-  <div class="card">
-    <p class="emoji" id="startEmoji">🌍</p>
+  <div class="card kd-card kd-start">
+    <img class="kd-logo" src="../assets/madehere-logo.svg" alt="">
     <h2>MadeHere</h2>
     <p class="meta" id="startMeta"></p>
-    <div class="kd-play-row">
+    <div class="kd-buttons">
       <button type="button" class="btn primary" id="playDaily">Play today</button>
       <button type="button" class="btn" data-practice id="playPractice">Practice</button>
+      <a class="btn" href="../index.html">Back home</a>
     </div>
-    <a class="btn ghost" href="../index.html">Back home</a>
-    <p class="meta">Brand and product names belong to their owners. Kage Daily is not affiliated with or endorsed by them.</p>
+    <p class="kd-fine">Brand and product names belong to their owners. Kage Daily is not affiliated with or endorsed by them.</p>
   </div>
 </div>
 
@@ -114,19 +115,18 @@
 </div>
 
 <div class="overlay-card" id="end" hidden>
-  <div class="card">
+  <div class="card kd-card kd-results">
     <h2 id="endTitle">Today’s MadeHere</h2>
-    <div class="final" id="endScore">0</div>
-    <p class="label">total score</p>
-    <p class="meta" id="endStreak">Streak 0</p>
-    <p class="meta" id="endHigh">High score 0</p>
+    <div class="kd-stats"><div><b id="endScore">0</b><span>score</span></div><div><b id="endStreak">0</b><span>streak</span></div><div><b id="endHigh">0</b><span>best</span></div></div>
     <p class="meta" id="saveNote" role="status" hidden></p>
     <div class="score-curve" id="scoreCurve" hidden></div>
-    <button type="button" class="btn primary" id="shareBtn">Share result</button>
-    <a class="btn" id="nextGame" hidden>Next game</a>
-    <button type="button" class="btn" id="privateRoomEnd">Private room</button>
-    <button type="button" class="btn" data-practice id="practiceAgain">Practice</button>
-    <a class="btn ghost" href="../index.html">Back home</a>
+    <div class="kd-actions">
+      <button type="button" class="btn primary" id="shareBtn">Share result</button>
+      <a class="btn" id="nextGame" hidden>Next game</a>
+      <button type="button" class="btn" id="privateRoomEnd">Private room</button>
+      <button type="button" class="btn" data-practice id="practiceAgain">Practice</button>
+      <a class="btn" href="../index.html">Back home</a>
+    </div>
   </div>
 </div>
 

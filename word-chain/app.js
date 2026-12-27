@@ -106,6 +106,14 @@
     var on = !!themeSet();
     $('themeBox').hidden = !on;
     if (on) $('themeName').textContent = state.daily.theme;
+    $('gateTheme').hidden = !on;
+    if (on) {
+      var bold = document.createElement('b');
+      bold.style.textTransform = 'capitalize';
+      bold.textContent = state.daily.theme;
+      $('gateTheme').textContent = '';
+      $('gateTheme').append('Theme: ', bold, ' ⭐ counts double');
+    }
   }
 
   function updateLiveStats() {
@@ -488,16 +496,14 @@
 
   function fillEndCard(s) {
     var counts = root.WordChainScoring.lengthCounts(state.chain);
-    var letters = state.chain.reduce(function (sum, w) { return sum + w.length; }, 0);
     var longest = state.chain.reduce(function (best, w) { return w.length > best.length ? w : best; }, '');
     $('finalTotal').textContent = String(s.score);
     $('endShort').textContent = String(counts.short);
     $('endMid').textContent = String(counts.mid);
     $('endBig').textContent = String(counts.long);
-    $('endLongest').textContent = longest ? 'Longest word: ' + longest.toUpperCase() + ' (' + longest.length + ')' : '';
-    $('endFormula').textContent = state.chain.length
-      ? letters + ' letters × longest ' + longest.length + (s.bonus ? ' + ' + s.bonus + ' bonus' : '')
-        + (s.themeBonus ? ' + ' + s.themeBonus + ' theme' : '') : '';
+    $('endWords').textContent = String(state.chain.length);
+    $('endLongest').textContent = longest ? longest.toLowerCase() : '—';
+    $('endLongest').className = longest.length > 6 ? 'long' : '';
   }
 
   function showCurve(score, post) {

@@ -29,6 +29,7 @@
 <script defer src="/assets/analytics.js"></script>
 <link rel="stylesheet" href="../assets/tutorial.css">
 <link rel="stylesheet" href="../assets/practice.css">
+<link rel="stylesheet" href="../assets/popups.css">
 </head>
 <body class="has-site-chrome">
 <header class="site-chrome" data-chrome>
@@ -62,7 +63,6 @@
     <div class="stat fire" id="fire"><b id="combo">+1</b><small id="nextWorth">next</small></div>
   </div>
   <p class="meta" id="meta"></p>
-  <button type="button" class="kd-practice-link" id="practiceLink" data-practice>Practice</button>
   <p class="status" id="status" role="status"></p>
   <p class="hint" id="hint" hidden>Drag the new block: highest goes on top.</p>
   <button type="button" class="btn" id="retry" hidden>Try again</button>
@@ -80,20 +80,35 @@
   </div>
 </main>
 
-<dialog class="howto-dialog" id="result" aria-labelledby="result-title">
+<div class="kd-cover" id="startGate">
+  <div class="card kd-card kd-start">
+    <img class="kd-logo" src="logo.svg" alt="">
+    <h2>OrderUp</h2>
+    <div class="kd-buttons">
+      <button type="button" class="btn primary" id="startBtn">Play today</button>
+      <button type="button" class="btn" data-practice id="practiceStart">Practice</button>
+      <a class="btn" href="../index.html">Back home</a>
+    </div>
+  </div>
+</div>
+
+<dialog class="howto-dialog kd-card kd-results" id="result" aria-labelledby="result-title">
+  <button type="button" class="kd-close" id="resultClose" aria-label="Close">&times;</button>
   <h2 id="result-title">Result</h2>
-  <p class="final" id="resultCount"></p>
-  <p class="meta" id="resultScore"></p>
-  <ul class="meta" id="resultTopics" style="list-style:none;padding:0"></ul>
-  <p class="meta" id="resultSource"></p>
-  <p class="meta" id="resultNote"></p>
+  <div class="kd-stats"><div><b id="resultScore">0</b><span>score</span></div><div><b id="resultCount">0</b><span>placed</span></div><div><b id="resultThird">0</b><span id="resultThirdLabel">streak</span></div></div>
   <div class="score-curve" id="scoreCurve" hidden></div>
-  <a class="btn primary" id="nextGameBtn" hidden>Next game</a>
-  <button type="button" class="btn primary" id="nextTopicBtn" hidden>Next topic</button>
-  <button type="button" class="btn primary" id="shareBtn">Share result</button>
-  <button type="button" class="btn" data-practice>Practice</button>
-  <form method="dialog"><button class="btn">Close</button></form>
-  <p class="meta"><a href="../index.html">Back home</a></p>
+  <div class="kd-actions">
+    <button type="button" class="btn primary" id="nextTopicBtn" hidden>Next topic</button>
+    <button type="button" class="btn primary" id="shareBtn">Share result</button>
+    <a class="btn" id="nextGameBtn" hidden>Next game</a>
+    <button type="button" class="btn" data-practice>Practice</button>
+    <a class="btn" href="../index.html">Back home</a>
+  </div>
+  <details class="kd-details"><summary>Details</summary>
+    <ul class="meta" id="resultTopics" style="list-style:none;padding:0"></ul>
+    <p class="meta" id="resultSource"></p>
+    <p class="meta" id="resultNote"></p>
+  </details>
 </dialog>
 
 <dialog class="howto-dialog" id="howto" aria-labelledby="howto-title">
@@ -113,6 +128,7 @@
 <script src="../assets/score-curve.js"></script>
 <script src="../assets/practice.js"></script>
 <script src="../assets/tutorial.js"></script>
+<script src="../assets/popups.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

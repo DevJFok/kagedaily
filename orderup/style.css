@@ -70,3 +70,12 @@ a.btn { text-align: center; text-decoration: none; }
 #resultTopics li { margin: 0 0 6px; }
 #resultTopics a, #resultSource a { color: var(--ink); }
 body .site-chrome { background: var(--ink); color: #fff; }
+
+/* Start popup and results */
+.kd-cover { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; overflow-y: auto; padding: 62px 12px 12px; background: var(--bg); }
+.kd-cover .card { width: 100%; max-width: 400px; margin: auto; padding: 22px 18px; background: #fff; color: var(--ink); border: var(--line); border-radius: 20px; text-align: center; }
+body .howto-dialog.kd-results { padding: 14px 16px; max-height: calc(100dvh - 24px); }
+body .howto-dialog.kd-results .kd-close:not(#_) { position: absolute; top: 6px; right: 8px; width: 32px; padding: 0; background: transparent; border: 0; color: var(--ink); font-size: 1.7rem; line-height: 1; }
+.kd-details { margin-top: 8px; font-size: 13px; }
+.kd-details summary { cursor: pointer; font-weight: 700; text-decoration: underline; }
+body { --kd-accent: #ffd447; --kd-accent-ink: #17233b; }

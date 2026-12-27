@@ -275,7 +275,7 @@
     link.hidden = !next;
     if (next) {
       link.href = '../' + next.path;
-      link.textContent = 'Next game: ' + next.name;
+      link.textContent = 'Next game';
     }
   }
 
@@ -306,8 +306,8 @@
       ? 'Room round'
       : (state.mode === 'practice' ? 'Practice complete' : 'Today’s MadeHere');
     $('endScore').textContent = String(state.total);
-    $('endStreak').textContent = 'Streak ' + (streak.count || 0);
-    $('endHigh').textContent = 'High score ' + high;
+    $('endStreak').textContent = String(streak.count || 0);
+    $('endHigh').textContent = String(high);
     $('saveNote').hidden = !(roomCode || (state.mode === 'daily' && root.postScore));
     $('saveNote').textContent = roomCode
       ? 'Private room round — score shared with the room.'

@@ -32,6 +32,7 @@
 <script defer src="/assets/analytics.js"></script>
 <link rel="stylesheet" href="../assets/tutorial.css">
 <link rel="stylesheet" href="../assets/practice.css">
+<link rel="stylesheet" href="../assets/popups.css">
 </head>
 <body class="has-site-chrome ui-arcade">
 <header class="site-chrome" data-chrome>
@@ -84,11 +85,17 @@
     </div>
 
     <div class="start-gate" id="startGate" hidden>
-      <div class="kd-play-row">
-        <button type="button" class="btn primary" id="startBtn">Play</button>
-        <button type="button" class="btn" data-practice id="practiceStart">Practice</button>
+      <div class="card kd-card kd-start">
+        <img class="kd-logo" src="../assets/word-chain-logo.svg" alt="">
+        <h2>Word Chain</h2>
+        <p class="meta" id="gateTheme" hidden></p>
+        <div class="kd-buttons">
+          <button type="button" class="btn primary" id="startBtn">Play today</button>
+          <button type="button" class="btn" data-practice id="practiceStart">Practice</button>
+          <button type="button" class="btn" id="privateRoom">Private room</button>
+          <a class="btn" href="../index.html">Back home</a>
+        </div>
       </div>
-      <button type="button" class="btn" id="privateRoom">Private room</button>
     </div>
 
     <div id="playArea" hidden>
@@ -135,35 +142,21 @@
 </div>
 
 <div class="overlay" id="end" hidden>
-  <div class="card">
+  <div class="card kd-card kd-results">
     <button type="button" class="close" id="closeEnd" aria-label="Close">&times;</button>
     <h2 id="endTitle">Time's up!</h2>
-    <div class="final" id="finalTotal">0</div>
-    <div class="label">final score</div>
-    <div class="end-breakdown" aria-label="Words by length">
-      <div class="stat">
-        <span class="stat-num" id="endShort">0</span>
-        <span class="stat-label">⬜ 1-5</span>
-      </div>
-      <div class="stat">
-        <span class="stat-num" id="endMid">0</span>
-        <span class="stat-label">🟨 6-7</span>
-      </div>
-      <div class="stat">
-        <span class="stat-num" id="endBig">0</span>
-        <span class="stat-label">🟩 8+</span>
-      </div>
-    </div>
-    <p class="end-formula" id="endLongest"></p>
-    <p class="end-formula" id="endFormula"></p>
+    <div class="kd-stats"><div><b id="finalTotal">0</b><span>score</span></div><div><b id="endWords">0</b><span>words</span></div><div><b id="endLongest">—</b><span>longest</span></div></div>
+    <div class="end-lengths" aria-label="Words by length"><span>⬜ <i id="endShort">0</i></span><span>🟨 <i id="endMid">0</i></span><span>🟩 <i id="endBig">0</i></span></div>
     <div class="beat" id="saveNote" role="status"></div>
     <div class="score-curve" id="scoreCurve" hidden></div>
-    <button type="button" class="btn primary" id="share">Share results</button>
-    <button type="button" class="btn" id="nextGame">Next: MadeHere</button>
-    <button type="button" class="btn" id="privateRoomEnd">Private room</button>
-    <button type="button" class="btn" id="againEnd" hidden>Play again</button>
-    <button type="button" class="btn" data-practice>Practice</button>
-    <button type="button" class="btn" id="homeEnd">Back home</button>
+    <div class="kd-actions">
+      <button type="button" class="btn primary" id="share">Share results</button>
+      <button type="button" class="btn" id="nextGame">Next game</button>
+      <button type="button" class="btn" id="privateRoomEnd">Private room</button>
+      <button type="button" class="btn" id="againEnd" hidden>Play again</button>
+      <button type="button" class="btn" data-practice>Practice</button>
+      <button type="button" class="btn" id="homeEnd">Back home</button>
+    </div>
   </div>
 </div>
 
@@ -238,6 +231,7 @@
 <script src="scoring.js"></script>
 <script src="../assets/practice.js"></script>
 <script src="../assets/tutorial.js"></script>
+<script src="../assets/popups.js"></script>
 <script src="app.js"></script>
 <script>
   if (window.SiteChrome) window.SiteChrome.init();

@@ -591,9 +591,15 @@
     var num = document.querySelector('#score .score-num');
     if (num) num.textContent = String(total);
     $('saveNote').textContent = '';
+    showRecord(total);
     $('end').hidden = false;
     showCurve(total);
     showExamples();
+  }
+
+  function showRecord(total) {
+    $('endStreak').textContent = String(root.KDPopups.streak(getJson(PLAYED_KEY, []), state.daily.date));
+    $('endBest').textContent = String(root.KDPopups.best(getJson(SCORES_KEY, {}), total));
   }
 
   function reopenResults() {
@@ -604,6 +610,7 @@
     $('endTitle').textContent = 'Results';
     $('finalTotal').textContent = String(total);
     $('saveNote').textContent = '';
+    showRecord(total);
     $('end').hidden = false;
     root.ScoreCurve.show({ game: 'staircase', date: state.daily.date, a: state.daily.category, b: state.daily.scoreB, score: total, post: false });
   }
