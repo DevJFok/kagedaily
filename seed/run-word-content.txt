@@ -1,1 +1,1 @@
-idle
+seed/word-content-wordchain5.json

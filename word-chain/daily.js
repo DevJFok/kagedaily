@@ -47,7 +47,8 @@
 
   // Theme of the day: a word in this category counts double. Only categories with plenty of words.
   // The admin can schedule any other category for a date.
-  var THEMES = ['animal', 'plants', 'city', 'body part', 'color', 'food', 'occupation', 'things in space'];
+  var THEMES = ['animal', 'plants', 'city', 'body part', 'color', 'food', 'occupation', 'things in space',
+    'emotion', 'school', 'ocean', 'building', 'music'];
 
   function themeForDate(dateStr) {
     if (PLAN[dateStr]) return PLAN[dateStr][1];

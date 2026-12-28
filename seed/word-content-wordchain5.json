@@ -1,0 +1,2704 @@
+{
+ "note": "Word Chain: 5 new theme categories (emotion, school, ocean, building, music). Staging apply via run-word-content.txt.",
+ "new_categories": [
+  "emotion",
+  "school",
+  "ocean",
+  "building",
+  "music"
+ ],
+ "category_docs": [
+  {
+   "name": "emotion",
+   "path": [
+    "emotion",
+    "",
+    ""
+   ],
+   "level": 1,
+   "parent": null,
+   "word_count": 0,
+   "status": "live"
+  },
+  {
+   "name": "school",
+   "path": [
+    "school",
+    "",
+    ""
+   ],
+   "level": 1,
+   "parent": null,
+   "word_count": 0,
+   "status": "live"
+  },
+  {
+   "name": "ocean",
+   "path": [
+    "ocean",
+    "",
+    ""
+   ],
+   "level": 1,
+   "parent": null,
+   "word_count": 0,
+   "status": "live"
+  },
+  {
+   "name": "building",
+   "path": [
+    "building",
+    "",
+    ""
+   ],
+   "level": 1,
+   "parent": null,
+   "word_count": 0,
+   "status": "live"
+  },
+  {
+   "name": "music",
+   "path": [
+    "music",
+    "",
+    ""
+   ],
+   "level": 1,
+   "parent": null,
+   "word_count": 0,
+   "status": "live"
+  }
+ ],
+ "words": [
+  {
+   "word": "abyss",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "adoration",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "affection",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "airport",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "album",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "algae",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "amplifier",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "amusement",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "anchor",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "anemone",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "anger",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "annoyance",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "anthem",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "anxiety",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "apartment",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "aquarium",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "arena",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "art",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "assignment",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "attendance",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "awe",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "backpack",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "bakery",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "ballad",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "band",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "banjo",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "bank",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "barn",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "barnacle",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "barracuda",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "bass",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "bay",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "beach",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "beat",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "bell",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "binder",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "bliss",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "blues",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "boat",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "book",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "boredom",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "brewery",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "bridge",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "bungalow",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "buoy",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "bus",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "cabin",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "cafe",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "cafeteria",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "calculator",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "calm",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "campus",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "casino",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "castle",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "cathedral",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "cello",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "chair",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "chalk",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "chalkboard",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "chapel",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "cheer",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "choir",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "chord",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "chorus",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "church",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "cinema",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "clam",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "clarinet",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "class",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "classroom",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "clinic",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "coast",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "college",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "composer",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "concert",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "condo",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "conductor",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "confusion",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "contentment",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "coral",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "cottage",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "country",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "courthouse",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "crab",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "crayon",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "curiosity",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "current",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "cuttlefish",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "delight",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "depot",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "desk",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "despair",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "detention",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "diner",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "diploma",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "disco",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "disgust",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "diver",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "dolphin",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "dread",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "drum",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "drummer",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "duet",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "duplex",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "ecstasy",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "eel",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "elation",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "embarrassment",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "empathy",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "encore",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "english",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "envy",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "eraser",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "essay",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "euphoria",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "exam",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "excitement",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "factory",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "fear",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "fish",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "flute",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "foam",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "folder",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "folk",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "fort",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "foundry",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "frustration",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "funk",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "fury",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "gallery",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "garage",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "gazebo",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "gig",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "glee",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "globe",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "gloom",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "glue",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "grade",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "graduation",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "gratitude",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "greenhouse",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "grief",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "guilt",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "guitar",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "guitarist",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "gulf",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "gull",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "gym",
+   "categories": [
+    "building",
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "hangar",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "happiness",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "harbor",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "harmony",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "harp",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "hate",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "headphones",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "history",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "home",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "homework",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "hook",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "hope",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "horror",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "hospital",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "hostel",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "hotel",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "house",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "hut",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "igloo",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "inn",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "irritation",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "island",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "jail",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "jazz",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "jealousy",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "jellyfish",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "jitters",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "joy",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "kelp",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "key",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "kindergarten",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "kiosk",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "krill",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "lagoon",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "lecture",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "lesson",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "library",
+   "categories": [
+    "building",
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "lighthouse",
+   "categories": [
+    "building",
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "lobster",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "locker",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "loneliness",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "longing",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "love",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "lunch",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "lyric",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "mall",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "manatee",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "mansion",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "manta",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "map",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "marker",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "market",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "marlin",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "math",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "melody",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "metal",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "microphone",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "mill",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "misery",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "monastery",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "mosque",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "motel",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "museum",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "music",
+   "categories": [
+    "music",
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "mussel",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "narwhal",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "nervousness",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "nostalgia",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "note",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "notebook",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "oboe",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "observatory",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "ocean",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "octopus",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "office",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "opera",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "optimism",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "orca",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "orchestra",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "organ",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "otter",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "oyster",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "palace",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "panic",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "paper",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "passion",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "pavilion",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "pearl",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "pelican",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "pen",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "pencil",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "penguin",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "pharmacy",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "pianist",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "piano",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "pitch",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "pity",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "plankton",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "playground",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "playlist",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "pop",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "porpoise",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "port",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "prawn",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "pride",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "principal",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "prison",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "project",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "pupil",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "quartet",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "quiz",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "radio",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "rage",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "rap",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "rapper",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "recess",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "record",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "reef",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "reggae",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "regret",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "relief",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "remix",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "remorse",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "report",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "restaurant",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "rhythm",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "rock",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "ruler",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "sadness",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "sail",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "salt",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "sample",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "sand",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "satisfaction",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "saxophone",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "scale",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "scallop",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "school",
+   "categories": [
+    "building",
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "science",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "scissors",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "sea",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "seahorse",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "seal",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "seaweed",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "semester",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "shame",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "shark",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "shed",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "shell",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "ship",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "shock",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "shop",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "shore",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "shrimp",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "shrine",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "silo",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "singer",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "single",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "skyscraper",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "snorkel",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "solo",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "song",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "sorrow",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "soul",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "speaker",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "sponge",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "squid",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "stadium",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "stage",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "starfish",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "station",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "stingray",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "store",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "student",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "surf",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "surfer",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "surprise",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "swordfish",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "sympathy",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "synagogue",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "teacher",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "techno",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "temple",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "tempo",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "tent",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "term",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "terminal",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "terror",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "test",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "textbook",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "theater",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "tide",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "tour",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "tower",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "track",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "trench",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "trio",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "trumpet",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "trust",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "tuba",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "tuition",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "tuna",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "tune",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "turtle",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "tutor",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "ukulele",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "unease",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "uniform",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "university",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "urchin",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "verse",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "vexation",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "villa",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "vinyl",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "violin",
+   "categories": [
+    "music"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "walrus",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "warehouse",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "wave",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "whale",
+   "categories": [
+    "ocean"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "whiteboard",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "windmill",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "winery",
+   "categories": [
+    "building"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "wonder",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "worry",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "yearbook",
+   "categories": [
+    "school"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "yearning",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  },
+  {
+   "word": "zeal",
+   "categories": [
+    "emotion"
+   ],
+   "why": "word chain themes"
+  }
+ ]
+}
