@@ -50,9 +50,28 @@ async function listCollection(token, project, collection, allowProd) {
   throw new Error('refusing partial read of ' + collection);
 }
 
-async function loadPayloadFromFirestore(token, projectId, allowProd) {
+// Reads only the words named in the batch. The whole list is past the paging limit and the free daily reads.
+async function getWords(token, project, words, allowProd) {
+  assertProjectAllowed(project, { allowProd });
+  const db = `projects/${project}/databases/(default)/documents`;
+  const found = [];
+  for (let i = 0; i < words.length; i += 300) {
+    const res = await fetch(`https://firestore.googleapis.com/v1/${db}:batchGet`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ documents: words.slice(i, i + 300).map((w) => `${db}/kagedaily_words/${w}`) }),
+    });
+    if (!res.ok) throw new Error(`batchGet words failed: ${res.status} ${await res.text()}`);
+    for (const row of await res.json()) {
+      if (row.found) found.push({ id: row.found.name.split('/').pop(), fields: row.found.fields || {} });
+    }
+  }
+  return found;
+}
+
+async function loadPayloadFromFirestore(token, projectId, allowProd, names) {
   const [wordDocs, banDocs] = await Promise.all([
-    listCollection(token, projectId, 'kagedaily_words', allowProd),
+    getWords(token, projectId, names, allowProd),
     listCollection(token, projectId, 'kagedaily_banned', allowProd),
   ]);
   const words = wordDocs.map((d) => ({
@@ -105,7 +124,8 @@ async function main() {
   );
   const batch = JSON.parse(fs.readFileSync(batchPath, 'utf8'));
 
-  const payload = await loadPayloadFromFirestore(token, projectId, projectId === PROD_PROJECT && allowProd);
+  const names = [...new Set(batch.words.map((w) => String(w.word || '').trim().toLowerCase()).filter((w) => /^[a-z]+$/.test(w)))];
+  const payload = await loadPayloadFromFirestore(token, projectId, projectId === PROD_PROJECT && allowProd, names);
   const proposal = proposeWordContentExpand({ batch, payload });
 
   const report = {
