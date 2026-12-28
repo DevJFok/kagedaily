@@ -283,6 +283,9 @@
         entries = merged.entries;
         me = merged.me;
       }
+      // The player's own row comes first, so it is in view on every page.
+      if (me) body.appendChild(playerCard(view, me, true));
+      else body.appendChild(el('p', 'board-empty', 'Your rank shows here after you finish today’s game.'));
       if (oneGame && me && me.rank != null) {
         var rank = el('div', 'board-card board-myrank');
         rank.appendChild(el('span', '', 'Your ' + gameLabel(view) + ' rank'));
@@ -294,8 +297,6 @@
       boardPage = Math.min(Math.max(boardPage, 0), pages - 1);
       entries.slice(boardPage * PAGE_SIZE, (boardPage + 1) * PAGE_SIZE).forEach(function (e) { body.appendChild(playerCard(view, e, !!me && !e.bot && e.rank === me.rank && e.name === me.name)); });
       if (pages > 1) body.appendChild(pager(payload, pages, entries.length));
-      if (me) body.appendChild(playerCard(view, me, true));
-      else body.appendChild(el('p', 'board-empty', 'Your rank shows here after you finish today’s game.'));
     }
 
     function loadLeaderboard() {

@@ -2,6 +2,7 @@
 const admin = require('firebase-admin');
 const { applyScore, bucketSizeFor } = require('./statsService');
 const { scoreOf } = require('./leaderboardService');
+const { saveRow } = require('./boardSummary');
 
 if (!admin.apps.length) admin.initializeApp();
 
@@ -9,7 +10,8 @@ function createFirestoreStore() {
   const firestore = admin.firestore();
   return {
     async commitIfNew({ ledgerPath, dailyPath, scorePath, scoreDoc, ledgerDoc, statsPath, score, leaderboard }) {
-      return firestore.runTransaction(async (tx) => {
+      let row = null;
+      const result = await firestore.runTransaction(async (tx) => {
         // All reads come before any write, as Firestore transactions require.
         const ledger = await tx.get(firestore.doc(ledgerPath));
         if (ledger.exists) return 'duplicate';
@@ -56,10 +58,13 @@ function createFirestoreStore() {
             profileSnap && profileSnap.exists ? profileSnap.data() : null,
           );
           tx.set(lbRef, entry);
+          row = entry;
           if (profileRef && leaderboard.profileDoc) tx.set(profileRef, leaderboard.profileDoc(entry), { merge: true });
         }
         return 'added';
       });
+      if (result === 'added' && row) await saveRow(firestore, scoreDoc.date, row);
+      return result;
     },
   };
 }

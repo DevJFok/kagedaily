@@ -10,6 +10,7 @@ const {
   writesForCategoryDocs,
 } = require('../lib/dictionaryExpand');
 const { proposeWordContentExpand } = require('../lib/wordContentExpand');
+const { proposeRemovals } = require('../lib/wordContentRemove');
 const { buildWordPayload } = require('../lib/wordPayload');
 const { fieldCategories } = require('../lib/categories');
 
@@ -124,9 +125,11 @@ async function main() {
   );
   const batch = JSON.parse(fs.readFileSync(batchPath, 'utf8'));
 
-  const names = [...new Set(batch.words.map((w) => String(w.word || '').trim().toLowerCase()).filter((w) => /^[a-z]+$/.test(w)))];
+  const names = [...new Set(batch.words.concat(batch.remove || []).map((w) => String(w.word || '').trim().toLowerCase()).filter((w) => /^[a-z]+$/.test(w)))];
   const payload = await loadPayloadFromFirestore(token, projectId, projectId === PROD_PROJECT && allowProd, names);
   const proposal = proposeWordContentExpand({ batch, payload });
+  proposal.additions.push(...proposeRemovals(batch.remove, payload));
+  proposal.counts.removals = proposal.additions.filter((a) => a.removed).length;
 
   const report = {
     mode: 'word_content',

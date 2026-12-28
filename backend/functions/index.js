@@ -12,7 +12,7 @@ const { withinLimit, clientKey } = require('./lib/rateLimit');
 const { createRateLimitStore } = require('./lib/rateLimitStore');
 const { maxInstancesFor, projectId, STAGING_PROJECT } = require('./lib/instanceLimits');
 const {
-  gamesFor, leaderboardPlayersPath, leaderboardEntryPath, profilePath,
+  gamesFor, leaderboardEntryPath, profilePath,
   BOARD_GAMES, formatBoard, normalizeLimit, normalizeView, publicHandle,
 } = require('./lib/leaderboardService');
 const {
@@ -221,6 +221,7 @@ const { onDocumentUpdated } = require('firebase-functions/v2/firestore');
 const { intake } = require('./lib/intake');
 const { createIntakeStore, createDecisionStore } = require('./lib/reviewStore');
 const { fixReason } = require('./lib/approval');
+const boardSummary = require('./lib/boardSummary');
 const { decideReview, undoReview } = require('./lib/reviewService');
 const { buildWordPayload } = require('./lib/wordPayload');
 const { buildGalleryImagePayload } = require('./lib/galleryImagePayload');
@@ -526,11 +527,7 @@ exports.leaderboard = onRequest({ region: 'us-central1', cors: false, maxInstanc
   const view = normalizeView(req.query.view);
   const user = await verifiedUser(req);
   try {
-    const snap = await admin.firestore().collection(leaderboardPlayersPath(date)).get();
-    const docs = snap.docs.map((d) => {
-      const data = d.data() || {};
-      return { ...data, uid: data.uid || d.id };
-    });
+    const docs = await boardSummary.readRows(admin.firestore(), date);
     const board = formatBoard(docs, limit, view, user ? user.uid : null);
     res.set('Cache-Control', user ? 'private, no-store' : 'public, max-age=30, must-revalidate');
     return res.json({
@@ -575,11 +572,14 @@ exports.profile = onRequest({ region: 'us-central1', cors: false, maxInstances: 
     const now = new Date();
     const today = gameDate(now);
     const lbRef = admin.firestore().doc(leaderboardEntryPath(today, user.uid));
-    await admin.firestore().runTransaction(async (tx) => {
+    const row = await admin.firestore().runTransaction(async (tx) => {
       const lbSnap = await tx.get(lbRef);
       tx.set(ref, { handle, updated_at: now }, { merge: true });
-      if (lbSnap.exists) tx.set(lbRef, { name: handle, updated_at: now }, { merge: true });
+      if (!lbSnap.exists) return null;
+      tx.set(lbRef, { name: handle, updated_at: now }, { merge: true });
+      return { ...lbSnap.data(), name: handle, uid: user.uid };
     });
+    if (row) await boardSummary.saveRow(admin.firestore(), today, row);
     return res.json({ ok: true, handle });
   } catch (err) {
     console.error('profile failed', err && err.message);
