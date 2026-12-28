@@ -18,6 +18,7 @@ MEDIA = os.path.join(ROOT, 'backend/functions/data/media.json')
 REQUESTS = os.path.join(ROOT, 'media/photo-requests.json')
 PHOTOS = os.path.join(ROOT, 'madehere/photos')
 REVIEW = os.path.join(ROOT, 'media/review')
+TOPICS = os.path.join(ROOT, 'orderup/photos')
 # Licences that allow use in an ad-supported game. Anything with NC or ND is refused.
 ALLOWED = re.compile(r'^(CC0|CC BY( SA)?( [\d.]+)?( \w\w)?|Public domain|PD.*|No restrictions|Attribution)$', re.I)
 
@@ -131,6 +132,46 @@ def gallery_records(media):
             print('gallery: no Commons record for', path, title)
 
 
+def topic_photos(media, wanted, problems):
+    """One photo for each OrderUp topic. The request is a Commons file ("File:Name") or a search; a search
+    takes the first photograph whose licence allows ad use. Someone still looks at each before it goes live."""
+    os.makedirs(TOPICS, exist_ok=True)
+    started = time.time()
+    for tid, query in wanted.items():
+        key = 'topic:' + tid
+        path = os.path.join(TOPICS, tid + '.webp')
+        if (media.get(key) or {}).get('requested') == query and os.path.exists(path):
+            continue
+        if time.time() - started > 25 * 60:
+            print('topic photos stopped at the time limit, before', tid)
+            break
+        try:
+            if query.startswith('File:'):
+                source = dict(titles=query, redirects='1')
+            else:
+                source = dict(generator='search', gsrsearch=query + ' filetype:bitmap', gsrnamespace='6', gsrlimit='8')
+            answer = api(prop='imageinfo', iiprop='url|extmetadata|mime', iiurlwidth='500', **source)
+            pages = sorted(answer.get('query', {}).get('pages', []), key=lambda x: x.get('index', 0))
+            for page in pages:
+                ii = (page.get('imageinfo') or [{}])[0]
+                if ii.get('mime') != 'image/jpeg':
+                    continue
+                entry = record(page['title'], ii)
+                if not entry['ad_use_ok'] or entry['restrictions']:
+                    continue
+                size, size_bytes = save(get(ii.get('thumburl') or ii['url']), path)
+                entry.update({'requested': query, 'path': '/orderup/photos/%s.webp' % tid, 'width': size[0],
+                              'height': size[1], 'bytes': size_bytes, 'modified': 'resized', 'game': 'orderup'})
+                media[key] = entry
+                print(tid, entry['file'], entry['licence'])
+                break
+            else:
+                problems[key] = 'no usable photo for: ' + query
+        except Exception as err:
+            problems[key] = str(err)
+        time.sleep(3)
+
+
 def main():
     os.makedirs(PHOTOS, exist_ok=True)
     products = json.load(open(PRODUCTS))['products']
@@ -178,6 +219,7 @@ def main():
         except Exception as err:
             problems[pid] = str(err)
         time.sleep(1.5)
+    topic_photos(media, requests.get('topics', {}), problems)
     gallery_records(media)
     listing = {}
     started = time.time()
