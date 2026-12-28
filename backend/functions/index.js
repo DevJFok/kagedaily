@@ -220,6 +220,7 @@ const crypto = require('crypto');
 const { onDocumentUpdated } = require('firebase-functions/v2/firestore');
 const { intake } = require('./lib/intake');
 const { createIntakeStore, createDecisionStore } = require('./lib/reviewStore');
+const { fixReason } = require('./lib/approval');
 const { decideReview, undoReview } = require('./lib/reviewService');
 const { buildWordPayload } = require('./lib/wordPayload');
 const { buildGalleryImagePayload } = require('./lib/galleryImagePayload');
@@ -645,11 +646,13 @@ exports.adminReviews = onRequest({ region: 'us-central1', cors: false, maxInstan
   try {
     // Pending docs without game are treated as Entendre (legacy intake before game tagging).
     const snap = await admin.firestore().collection('kagedaily_reviews').where('status', '==', 'pending').limit(200).get();
+    const tree = await createDecisionStore().loadTree();
     const reviews = snap.docs.map((d) => {
       const r = d.data();
+      const reason = fixReason(r.category_to_add || String(r.categories || ''), tree);
       return {
         id: d.id, word: r.word || '', categories: r.categories || '', category_to_add: r.category_to_add || '',
-        plural: r.plural || '', singular: r.singular || '', needs_fix: !!r.needs_fix, created_at: millis(r.created_at),
+        plural: r.plural || '', singular: r.singular || '', needs_fix: !!reason, fix_reason: reason, created_at: millis(r.created_at),
         game: reviewGameOf(r.game),
       };
     }).filter((r) => r.game === game);
