@@ -1,20 +1,14 @@
 {
- "review": {
-  "fazioli-grand-a": "Fazioli F278",
-  "fazioli-grand-b": "Fazioli piano keyboard",
-  "fazioli-grand-c": "Fazioli pianoforte",
-  "royal-delft-a": "Royal Delft Porceleyne Fles vase",
-  "royal-delft-b": "Delftware painting Porceleyne Fles",
-  "royal-delft-c": "Delft blue pottery painted plate",
-  "tusker-lager-a": "Tusker beer bottle",
-  "tusker-lager-b": "Tusker lager Kenya",
-  "tusker-lager-c": "Tusker Malt Lager"
- },
- "replace": {
-  "iphone-17": "File:Black iPhone 17.jpg",
-  "chanel-no5": "File:CHANEL N°5.jpg"
- },
- "remove": {
-  "grand-seiko-snowflake": "Looks like a brand advertising shot uploaded under a brand-like account, so the licence can't be trusted, and Commons has no other photo of this model."
- }
+  "review": {
+    "fazioli-grand-cat": "Category:Fazioli",
+    "lea-perrins-a": "Lea & Perrins Worcestershire",
+    "lea-perrins-b": "Worcestershire sauce bottle"
+  },
+  "replace": {
+    "iphone-17": "File:Black iPhone 17.jpg",
+    "chanel-no5": "File:CHANEL N°5.jpg"
+  },
+  "remove": {
+    "grand-seiko-snowflake": "Looks like a brand advertising shot uploaded under a brand-like account, so the licence can't be trusted, and Commons has no other photo of this model."
+  }
 }
