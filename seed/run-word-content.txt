@@ -1,1 +1,1 @@
-seed/word-content-names.json
+idle
