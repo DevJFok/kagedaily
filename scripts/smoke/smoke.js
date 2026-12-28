@@ -39,10 +39,22 @@ async function scoreSaved(p) {
   expect(/Score saved/.test(note), 'the score did not save: ' + note);
 }
 
+// A start or results popup has to fit a small phone without scrolling.
+async function fits(p, sel, what) {
+  const size = p.viewportSize();
+  await p.setViewportSize({ width: 375, height: 667 });
+  await sleep(800);
+  const over = await p.locator(sel).first().evaluate((n) => n.scrollHeight - n.clientHeight);
+  await p.screenshot({ path: path.join(OUT, what.replace(/\W+/g, '-') + '.png') }).catch(() => {});
+  await p.setViewportSize(size);
+  expect(over <= 1, what + ' scrolls by ' + over + 'px');
+}
+
 // Staircase and Word Chain: start, try one word, finish early.
 async function wordGame(p) {
   await need(p, '#startBtn');
   if (!PLAY) return;
+  await fits(p, '.kd-start', 'start popup');
   await p.click('#startBtn');
   await need(p, '#input');
   // Break it: junk is refused, a reload does not restart the round, and a second tab closes when this one finishes.
@@ -64,6 +76,8 @@ async function wordGame(p) {
   await p.click((await seen(p, '#finish')) ? '#finish' : '#kdFinish');
   await need(p, '#end');
   await scoreSaved(p);
+  await sleep(2000);
+  await fits(p, '#end .card', 'results popup');
   await sleep(500);
   expect(await other.locator('#input').isDisabled(), 'a second tab could still play after the round finished');
   await other.close();
@@ -93,6 +107,8 @@ async function madeHere(p) {
   }
   await need(p, '#end');
   await scoreSaved(p);
+  await sleep(2000);
+  await fits(p, '#end .card', 'results popup');
   await p.reload();
   await need(p, '#playDaily');
   await sleep(1500);
@@ -110,6 +126,7 @@ async function orderUp(p) {
     if (await seen(p, '#nextTopicBtn')) await p.click('#nextTopicBtn');
     else if (await seen(p, '#shareBtn')) {
       await sleep(8000);
+      await fits(p, '#result', 'results popup');
       const text = (await p.locator('body').innerText()).split('\n').filter((l) => /beat|other (score|player)|saved|points/i.test(l));
       console.log('::notice title=' + TARGET + ' orderup results::' + clean(text.join(' | ')));
       return;
