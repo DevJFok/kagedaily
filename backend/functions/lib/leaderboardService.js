@@ -115,6 +115,12 @@ function buildEntry({ uid, name, gameId, score, otherScores, otherScore, previou
   const games = gamesFor();
   const scores = emptyScores();
   let total = 0;
+  // When each game's score was first saved, to break ties.
+  const reached = {};
+  games.forEach((g) => {
+    const at = g === gameId ? now.getTime() : previous && previous[`${g}_at`];
+    if (at) reached[`${g}_at`] = at;
+  });
   games.forEach((g) => {
     let v = null;
     if (g === gameId) {
@@ -136,6 +142,7 @@ function buildEntry({ uid, name, gameId, score, otherScores, otherScore, previou
     name: handle,
     ...scores,
     total,
+    ...reached,
     updated_at: now,
   };
 }
@@ -157,9 +164,9 @@ function dayMaxes(docs) {
 
 const PAR = Object.fromEntries(registry.REGISTRY.map((x) => [x.id, x.par]));
 
-// A game is worth 0-100: the score over that game's par, or over the day's best when someone beat par.
+// A game is worth 0-100: the score over that game's par (100 for every live game).
 function gamePoints(score, max, par) {
-  const full = Math.max(max || 0, par || 0);
+  const full = par || max || 0;
   if (typeof score !== 'number' || !(full > 0)) return 0;
   return Math.max(0, Math.min(100, Math.round((100 * score) / full)));
 }
@@ -179,6 +186,8 @@ function compareOverall(a, b, maxes) {
   const ob = overallScore(b, maxes);
   if (ob !== oa) return ob - oa;
   if (gamesPlayed(b) !== gamesPlayed(a)) return gamesPlayed(b) - gamesPlayed(a);
+  const at = (row) => Math.max(0, ...BOARD_GAMES.map((g) => row[`${g}_at`] || 0)) || Infinity;
+  if (at(a) !== at(b)) return at(a) - at(b);
   return String(a.name || '').localeCompare(String(b.name || ''));
 }
 
@@ -187,6 +196,8 @@ function compareGame(field) {
     const va = typeof a[field] === 'number' ? a[field] : -1;
     const vb = typeof b[field] === 'number' ? b[field] : -1;
     if (vb !== va) return vb - va;
+    const ta = a[`${field}_at`] || Infinity, tb = b[`${field}_at`] || Infinity;
+    if (ta !== tb) return ta - tb; // the same score: whoever got there first
     return String(a.name || '').localeCompare(String(b.name || ''));
   };
 }
@@ -226,7 +237,7 @@ function publicRow(row, view, rank, maxes) {
 // MadeHere moved to a 200-point game; rows saved on the old scale are shown converted.
 function madeHereScale(row) {
   const s = row && row.madehere;
-  return typeof s === 'number' && s > 200 ? { ...row, madehere: Math.min(200, Math.round(s * 200 / 26200)) } : row;
+  return typeof s === 'number' && s > 200 ? { ...row, madehere: Math.min(100, Math.round(s * 100 / 26200)) } : row;
 }
 
 function rankAll(allDocs, view) {

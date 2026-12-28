@@ -1,15 +1,16 @@
-/* Staircase scoring: each filled valid rung scores BASE + word length
- * (3-letter → 13, 12-letter → 22), plus RARE_BONUS for an uncommon word. Popularity is not used for points. */
+/* Staircase scoring: each filled step scores 8, plus 2 for an uncommon word, up to 100 in all.
+ * Popularity is not used for points. */
 (function (root) {
   'use strict';
 
-  var BASE_POINTS = 10;
-  var RARE_BONUS = 5;
+  var BASE_POINTS = 8;
+  var RARE_BONUS = 2;
+  var MAX_SCORE = 100;
 
   function pointsForWord(word, rare) {
     var w = String(word || '').trim().toLowerCase();
     if (!w) return 0;
-    return BASE_POINTS + w.length + (rare ? RARE_BONUS : 0);
+    return BASE_POINTS + (rare ? RARE_BONUS : 0);
   }
 
   // One everyday answer of this length: what players enter most, then the commonest word.
@@ -36,7 +37,7 @@
       if (!word) return;
       total += pointsForWord(word, typeof isRare === 'function' && isRare(word));
     });
-    return total;
+    return Math.min(MAX_SCORE, total);
   }
 
   function isValidWord(word, categoryWords, length) {
@@ -52,6 +53,7 @@
     scoreForFills: scoreForFills,
     pointsForWord: pointsForWord,
     RARE_BONUS: RARE_BONUS,
+    MAX_SCORE: MAX_SCORE,
     exampleWord: exampleWord,
     isValidWord: isValidWord,
   };

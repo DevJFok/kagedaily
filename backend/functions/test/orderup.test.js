@@ -44,7 +44,7 @@ test('no value is sent before the first placement, and later topics stay hidden'
   assert.ok(view(day, after).stack.every((b) => b.display));
 });
 
-test('two perfect topics score 420', () => {
+test('two perfect topics score 100', () => {
   let run = freshRun();
   for (let k = 0; k < 2; k++) {
     for (let step = 1; step <= 20; step++) {
@@ -54,7 +54,7 @@ test('two perfect topics score 420', () => {
     }
   }
   assert.ok(dayOver(run));
-  assert.equal(totalScore(run), 420);
+  assert.equal(totalScore(run), 100);
 });
 
 // A wrong slot for the next block: any position other than the right one.
@@ -71,7 +71,7 @@ test('a miss on the first placement is forgiven once per topic and earns nothing
   assert.equal(totalScore(second.run), 2);
   let run = first.run;
   for (let step = 2; step <= 20; step++) run = judge(day, run, 0, step, rightIndex(run)).run;
-  assert.equal(totalScore(run), 209);
+  assert.equal(totalScore(run), 48);
   assert.equal(judge(day, run, 1, 1, wrongIndex(run, 1)).run.rounds[1].forgiven, true);
 });
 

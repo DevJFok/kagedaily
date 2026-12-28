@@ -77,20 +77,22 @@ test('buildEntry keeps previous scores when other score docs are missing', () =>
 
 test('overall equal-weight ranking ignores raw Word Chain scale', () => {
   const docs = [
-    { name: 'HiEnt', 'word-chain': 9000, staircase: 10, total: 9010 },
-    { name: 'Balanced', 'word-chain': 4500, staircase: 50, total: 4550 },
-    { name: 'HiStr', 'word-chain': 1000, staircase: 100, total: 1100 },
+    { name: 'HiEnt', 'word-chain': 90, staircase: 10, total: 100 },
+    { name: 'Balanced', 'word-chain': 45, staircase: 50, total: 95 },
+    { name: 'HiStr', 'word-chain': 11, staircase: 100, total: 111 },
   ];
   const maxes = dayMaxes(docs);
-  assert.equal(maxes['word-chain'], 9000);
-  assert.equal(maxes.staircase, 100);
-  // Balanced: 0.5 + 0.5 = 1.0; HiEnt: 1 + 0.1 = 1.1; HiStr: ~0.11 + 1 = 1.11
+  // Each game counts its own score out of 100: HiStr 111, HiEnt 100, Balanced 95.
   assert.ok(overallScore(docs[2], maxes) > overallScore(docs[1], maxes));
   const ranked = formatEntries(docs, 10, 'overall');
-  assert.equal(ranked[0].name, 'HiStr');
-  assert.equal(ranked[1].name, 'HiEnt');
-  assert.equal(ranked[2].name, 'Balanced');
+  assert.deepEqual(ranked.map((r) => r.name), ['HiStr', 'HiEnt', 'Balanced']);
   assert.equal(ranked[0].uid, undefined);
+});
+
+test('a tie goes to whoever got there first', () => {
+  const rows = [{ name: 'Late', madehere: 100, madehere_at: 2000 }, { name: 'Early', madehere: 100, madehere_at: 1000 }];
+  assert.deepEqual(rankAll(rows, 'madehere').map((r) => r.name), ['Early', 'Late']);
+  assert.deepEqual(rankAll(rows, 'overall').map((r) => r.name), ['Early', 'Late']);
 });
 
 test('per-game views rank that game only', () => {
@@ -132,6 +134,7 @@ test('signed-in daily scores write a leaderboard entry, profile, and merge games
   assert.deepEqual(store.docs.get(leaderboardEntryPath('2026-12-09', 'acct-1')), {
     uid: 'acct-1', name: 'AlexKim',
     entendre: 4200, staircase: null, gallery: null, 'which-first': null, 'word-chain': null, madehere: null,
+    entendre_at: now.getTime(),
     total: 4200, updated_at: now,
   });
   assert.equal(store.docs.get(profilePath('acct-1')).handle, 'AlexKim');
@@ -144,6 +147,7 @@ test('signed-in daily scores write a leaderboard entry, profile, and merge games
   assert.deepEqual(store.docs.get(leaderboardEntryPath('2026-12-09', 'acct-1')), {
     uid: 'acct-1', name: 'AlexKim',
     entendre: 4200, staircase: 70, gallery: null, 'which-first': null, 'word-chain': null, madehere: null,
+    entendre_at: now.getTime(), staircase_at: now.getTime(),
     total: 4270, updated_at: now,
   });
 
@@ -163,6 +167,7 @@ test('signed-in daily scores write a leaderboard entry, profile, and merge games
   assert.deepEqual(store.docs.get(leaderboardEntryPath('2026-12-09', 'acct-1')), {
     uid: 'acct-1', name: 'AlexKim',
     entendre: 4200, staircase: 70, gallery: 1600, 'which-first': 700, 'word-chain': 42, madehere: null,
+    entendre_at: now.getTime(), staircase_at: now.getTime(), gallery_at: now.getTime(), 'which-first_at': now.getTime(), 'word-chain_at': now.getTime(),
     total: 4200 + 70 + 1600 + 700 + 42, updated_at: now,
   });
 });
@@ -212,17 +217,17 @@ test('dayMax still works for a single field', () => {
   assert.equal(dayMax([{ entendre: 3 }, { entendre: 9 }], 'entendre'), 9);
 });
 
-test('MadeHere rows saved on the old scale are ranked on the 200-point scale', () => {
-  const rows = rankAll([{ name: 'Old', madehere: 13100 }, { name: 'New', madehere: 150 }], 'madehere');
-  assert.deepEqual(rows.map((r) => [r.name, r.score]), [['New', 150], ['Old', 100]]);
+test('MadeHere rows saved on the old scale are ranked on the 100-point scale', () => {
+  const rows = rankAll([{ name: 'Old', madehere: 13100 }, { name: 'New', madehere: 80 }], 'madehere');
+  assert.deepEqual(rows.map((r) => [r.name, r.score]), [['New', 80], ['Old', 50]]);
 });
 
-test('each game is worth 0-100 against the higher of par and the day’s best', () => {
+test('each game is worth 0-100 against its par', () => {
   const { gamePoints } = require('../lib/leaderboardService');
   assert.equal(gamePoints(8, 8, 100), 8); // the day's best no longer earns full marks below par
   assert.equal(gamePoints(70, 70, 100), 70);
   assert.equal(gamePoints(1247, 1247, 900), 100);
-  assert.equal(gamePoints(900, 1247, 900), 72);
+  assert.equal(gamePoints(72, 1247, 100), 72);
   assert.equal(gamePoints(0, 0, 100), 0);
   assert.equal(gamePoints(null, 50, 100), 0);
 });

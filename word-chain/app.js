@@ -401,12 +401,10 @@
     state.chain.push(res.word);
     state.used.add(res.word);
     persistChain();
-    var b = root.WordChainScoring.wordBonus(res.word, state.chain.length - 1, state.daily.letter, commonLists);
-    var why = [];
-    if (b.length) why.push('long +' + b.length);
-    if (b.rarity) why.push((b.rarity > 3 ? 'rare +' : 'uncommon +') + b.rarity);
-    if (b.letter) why.push('today’s letter +' + b.letter);
-    if (themed(res.word)) why.unshift('⭐ theme word, counts double');
+    var b = root.WordChainScoring.wordBonus(res.word, commonLists);
+    var why = ['+' + (res.word.length * (themed(res.word) ? 2 : 1) + b.total)];
+    if (b.rarity) why.push('uncommon word');
+    if (themed(res.word)) why.push('⭐ theme word, letters count double');
     say((state.chain.length >= 3 ? '🔥 ' : '') + 'chain ' + state.chain.length + (why.length ? ' · ' + why.join(' · ') : ''), 'ok');
     updateLiveStats();
     updateRequired();

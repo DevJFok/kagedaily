@@ -16,9 +16,9 @@ function orderUpEnabled(env = process.env) {
   return [STAGING_PROJECT, PROD_PROJECT].includes(projectId(env));
 }
 
-// 1 point for the first correct placement, 2 for the second, up to 20: 210 in all.
+// 2 points for each of the first ten correct placements, 3 for each of the next ten: 50 a topic, 100 a day.
 function scoreFor(placed) {
-  return (placed * (placed + 1)) / 2;
+  return Math.min(placed, 10) * 2 + Math.max(0, placed - 10) * 3;
 }
 
 function shuffle(list, random = Math.random) {
@@ -104,7 +104,7 @@ function buildDay(topics, date, random) {
 
 const freshRound = () => ({ placed: 0, over: false, won: false, forgiven: false });
 // A forgiven first block counts as placed but earns nothing.
-const roundScore = (r) => scoreFor(r.placed) - (r.forgiven && r.placed > 0 ? 1 : 0) - (r.lost || 0); // lost: practice misses
+const roundScore = (r) => scoreFor(r.placed) - (r.forgiven && r.placed > 0 ? scoreFor(1) : 0) - (r.lost || 0); // lost: practice misses
 // A day already opened keeps the number of topics it was built with.
 function freshRun(count = PER_DAY) {
   return { rounds: Array.from({ length: count }, freshRound), recorded: false };

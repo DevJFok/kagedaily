@@ -8,7 +8,7 @@ const g = (o) => Object.assign({
 const REGISTRY = [
   g({ id: 'entendre', name: 'Entendre', status: 'archived' }),
   g({
-    id: 'staircase', name: 'Staircase', on_leaderboard: true, par: 100, stats_bucket: 10, colour: '#3ed66b',
+    id: 'staircase', name: 'Staircase', on_leaderboard: true, par: 100, stats_bucket: 5, max_score: 100, colour: '#3ed66b',
     logo: 'assets/staircase-logo.png', tagline: 'Climb the lengths',
     blurb: 'Pick your step. Stretch for more.',
     played_key: 'staircase_played', scores_key: 'staircase_scores', item_type: 'category', items_per_day: 1,
@@ -16,19 +16,19 @@ const REGISTRY = [
   g({ id: 'gallery', name: 'Gallery', status: 'archived' }),
   g({ id: 'which-first', name: 'Which First', status: 'archived' }),
   g({
-    id: 'word-chain', name: 'Word Chain', on_leaderboard: true, par: 900, stats_bucket: 25, colour: '#ff7ab6',
+    id: 'word-chain', name: 'Word Chain', on_leaderboard: true, par: 100, stats_bucket: 5, max_score: 100, colour: '#ff7ab6',
     logo: 'assets/word-chain-logo.svg', tagline: 'One minute of words',
     blurb: 'New word, old ending. Keep the chain alive.',
     played_key: 'word_chain_played', scores_key: 'word_chain_scores',
   }),
   g({
-    id: 'madehere', name: 'MadeHere', on_leaderboard: true, par: 175, stats_bucket: 10, colour: '#4da3ff', max_score: 200,
+    id: 'madehere', name: 'MadeHere', on_leaderboard: true, par: 100, stats_bucket: 5, colour: '#4da3ff', max_score: 100,
     logo: 'assets/madehere-logo.svg', tagline: 'Pin the factory',
     blurb: 'Where’s that made?',
     played_key: 'madehere_played', scores_key: 'madehere_scores', item_type: 'product', items_per_day: 5,
   }),
   g({
-    id: 'orderup', name: 'OrderUp', on_leaderboard: true, par: 100, stats_bucket: 10, colour: '#ffd54a', max_score: 420,
+    id: 'orderup', name: 'OrderUp', on_leaderboard: true, par: 100, stats_bucket: 5, colour: '#ffd54a', max_score: 100,
     logo: 'orderup/logo.svg', tagline: 'Stack the ranking',
     blurb: 'Rank it like you know it.',
     played_key: 'orderup_played', scores_key: 'orderup_scores', item_type: 'topic', items_per_day: 2,

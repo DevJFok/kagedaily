@@ -2,18 +2,19 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const scoring = require('./scoring.js');
 
-test('rung score is 10 + word length', () => {
-  assert.equal(scoring.BASE_POINTS, 10);
-  assert.equal(scoring.pointsForWord('cat'), 13); // 3 → 13
-  assert.equal(scoring.pointsForWord('hippopotamus'), 22); // 12 → 22
-  assert.equal(scoring.pointsForWord('lily'), 14);
+test('a step scores 8, whatever the length', () => {
+  assert.equal(scoring.BASE_POINTS, 8);
+  assert.equal(scoring.pointsForWord('cat'), 8);
+  assert.equal(scoring.pointsForWord('hippopotamus'), 8);
   assert.equal(scoring.pointsForWord(''), 0);
 });
 
-test('score counts filled rungs only', () => {
-  // lily(4)=14 + tulip(5)=15
-  assert.equal(scoring.scoreForFills({ 4: 'lily', 5: 'tulip' }), 29);
+test('score counts filled rungs only and stops at 100', () => {
+  assert.equal(scoring.scoreForFills({ 4: 'lily', 5: 'tulip' }), 16);
   assert.equal(scoring.scoreForFills({}), 0);
+  const many = {};
+  for (let n = 3; n <= 20; n++) many[n] = 'x'.repeat(n);
+  assert.equal(scoring.scoreForFills(many), 100);
 });
 
 test('isValidWord checks category membership and length', () => {
@@ -24,17 +25,14 @@ test('isValidWord checks category membership and length', () => {
   assert.equal(scoring.isValidWord('rose', words, 4), false);
 });
 
-test('scoreForFills ignores popularity counts (length formula only)', () => {
-  const fills = { 3: 'red', 4: 'blue' };
-  const counts = { red: 10, tan: 1, blue: 2, cyan: 8 };
-  // red: 13, blue: 14 — counts argument accepted but unused
-  assert.equal(scoring.scoreForFills(fills, counts), 27);
+test('scoreForFills ignores popularity counts', () => {
+  assert.equal(scoring.scoreForFills({ 3: 'red', 4: 'blue' }, { red: 10, blue: 2 }), 16);
 });
 
 test('an uncommon word earns the bonus', () => {
   const rare = (w) => w === 'okapi';
-  assert.equal(scoring.pointsForWord('okapi', true), 20);
-  assert.equal(scoring.scoreForFills({ 3: 'cat', 5: 'okapi' }, rare), 13 + 20);
+  assert.equal(scoring.pointsForWord('okapi', true), 10);
+  assert.equal(scoring.scoreForFills({ 3: 'cat', 5: 'okapi' }, rare), 18);
 });
 
 test('the example word is the most played common one, else the commonest', () => {

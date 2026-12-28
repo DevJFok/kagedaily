@@ -89,12 +89,12 @@ test('MadeHere daily scores are accepted on both projects', async () => {
   const store = createMemoryStore();
   const body = daily({
     game_id: 'madehere', category_a: 'madehere', category_b: 'daily',
-    request_id: 'mh-1', score: 164, uid: 'acct-m',
+    request_id: 'mh-1', score: 82, uid: 'acct-m',
   });
   const accepted = await submitScore(store, body, now);
   assert.equal(accepted.status, 200);
-  assert.equal(store.docs.get('scores/madehere/acct-m/2026-12-02').score, 164);
-  assert.equal(store.docs.get('leaderboards/2026-12-02/players/acct-m').madehere, 164);
+  assert.equal(store.docs.get('scores/madehere/acct-m/2026-12-02').score, 82);
+  assert.equal(store.docs.get('leaderboards/2026-12-02/players/acct-m').madehere, 82);
 });
 
 test('rejects invalid scores before touching the store', async () => {

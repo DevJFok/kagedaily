@@ -28,14 +28,14 @@ const post = (game_id, extra) => ({ game_id, mode: 'daily', date: '2026-12-25', 
 test('MadeHere is scored from the pins, each product once', async () => {
   const pin = { id: 'a', lat: 48.2, lon: 16.37 };
   const out = await verifyScore(post('madehere', { proof: { pins: [pin, pin, { id: 'zzz', lat: 1, lon: 1 }, { id: 'b', lat: 'x' }] } }), deps());
-  assert.strictEqual(out.body.score, 40);
+  assert.strictEqual(out.body.score, 20);
   assert.strictEqual(out.body.category_b, 'dailyplus');
 });
 
 test('Staircase counts only words in the category, one per step', async () => {
   const out = await verifyScore(post('staircase', { category_a: 'color', proof: { words: ['red', 'cat', 'blue', 'crimson', 'red', 'nonsense'] } }), deps());
-  // red 13, blue 14, crimson 17: all common words.
-  assert.strictEqual(out.body.score, 44);
+  // red, blue, crimson: three common words, 8 each.
+  assert.strictEqual(out.body.score, 24);
 });
 
 test('Staircase refuses a category other than the scheduled one', async () => {
@@ -48,8 +48,8 @@ test('Word Chain follows the links and ignores unknown words', async () => {
   const good = await verifyScore(post('word-chain', { proof: { chain: ['car', 'rat', 'tiger'] } }), d);
   const broken = await verifyScore(post('word-chain', { proof: { chain: ['car', 'tiger', 'rat'] } }), d);
   const invented = await verifyScore(post('word-chain', { proof: { chain: ['cqqqqqqqqr'] } }), d);
-  assert.strictEqual(good.body.score, 11 * 5);
-  assert.strictEqual(broken.body.score, 3 * 3);
+  assert.strictEqual(good.body.score, 11);
+  assert.strictEqual(broken.body.score, 3);
   assert.strictEqual(invented.body.score, 0);
   assert.strictEqual(good.body.category_a, 'c');
 });
