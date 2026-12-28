@@ -35,6 +35,22 @@ function createIntakeStore() {
         .where('word', '==', word).where('categories', '==', cats).limit(1).get();
       return !snap.empty;
     },
+    // One document per day: { words: { "<game>|<word>": times } }.
+    async tallyRefused(date, refused) {
+      const words = {};
+      for (const r of refused) words[`${r.game}|${r.word}`] = (words[`${r.game}|${r.word}`] || 0) + 1;
+      for (const key of Object.keys(words)) words[key] = admin.firestore.FieldValue.increment(words[key]);
+      await firestore.doc(`kagedaily_refused/${date}`).set({ words, date }, { merge: true });
+    },
+    // The most refused words over the last `days` days.
+    async topRefused(days, limit) {
+      const snap = await firestore.collection('kagedaily_refused').orderBy('date', 'desc').limit(days).get();
+      const total = {};
+      snap.docs.forEach((d) => Object.entries(d.data().words || {}).forEach(([k, n]) => { total[k] = (total[k] || 0) + Number(n || 0); }));
+      const rows = Object.entries(total).map(([k, count]) => ({ game: k.split('|')[0], word: k.split('|')[1], count }))
+        .sort((a, b) => b.count - a.count || a.word.localeCompare(b.word));
+      return { days: snap.size, total: rows.reduce((s, r) => s + r.count, 0), words: rows.slice(0, limit) };
+    },
     async writeReviews(rows) {
       const batch = firestore.batch();
       rows.forEach((r) => {

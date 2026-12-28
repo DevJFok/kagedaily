@@ -496,7 +496,8 @@
       feedback('wrong', 'Step taken', 'The ' + len + '-letter step already has a word. Each step takes one.');
       return;
     }
-    if (!root.StaircaseScoring.isValidWord(word, state.daily.words, len)) {
+    var banned = root.EntendreRemote && root.EntendreRemote.blocked;
+    if ((banned && banned.has(word)) || !root.StaircaseScoring.isValidWord(word, state.daily.words, len)) {
       reject('Not in this category.', word);
       if (PRACTICE) { feedback('wrong', 'Not this one', '“' + word + '” isn’t in the ' + root.StaircaseDaily.label(state.daily.category) + ' list, so it can’t fill a step.'); return; }
       if (root.ReviewQueue) root.ReviewQueue.add(word, state.daily.category, 'staircase');

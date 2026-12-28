@@ -56,8 +56,11 @@ async function staircaseScore(proof, date, category, deps) {
   const fills = {};
   for (const word of clean(proof.words)) {
     if (!WORD.test(word) || word.length < 3 || fills[word.length]) continue;
-    const doc = await deps.word(word);
-    if (doc && normalizeCategories(doc.categories).includes(category)) fills[word.length] = word;
+    // The word itself or the singular it is a plural of may be what is filed under the category.
+    for (const form of [word, ...staircase.singulars(word)]) {
+      const doc = await deps.word(form);
+      if (doc && normalizeCategories(doc.categories).includes(category)) { fills[word.length] = word; break; }
+    }
   }
   const { common } = wordLists();
   return { ok: true, score: staircase.scoreForFills(fills, (w) => !common.has(w)) };
@@ -85,8 +88,9 @@ async function wordChainScore(proof, date, deps) {
     if (!extra.has(word) && !(await deps.word(word))) continue;
     counted.push(word);
     // The word itself or its simple singular may be what is filed under the theme.
-    if (await filed(word) || (word.length > 3 && word.endsWith('s') && await filed(word.slice(0, -1)))
-      || (word.length > 4 && word.endsWith('es') && await filed(word.slice(0, -2)))) themed.add(word);
+    for (const form of [word, ...wordChain.singulars(word)]) {
+      if (await filed(form)) { themed.add(word); break; }
+    }
   }
   return { ok: true, score: wordChain.scoreFromChain(counted, letter, { common, familiar }, (w) => themed.has(w)).score, letter };
 }

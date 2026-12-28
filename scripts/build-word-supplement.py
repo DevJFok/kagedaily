@@ -1,7 +1,7 @@
 """Writes the two word lists Word Chain uses on top of the shared word database.
 
 word-chain/extra-words.js  Everyday words the database or WordNet misses (took, women, because):
-                           in the public-domain ENABLE list AND among wordfreq's 40,000 most frequent words.
+                           in the public-domain ENABLE list AND among wordfreq's 90,000 most frequent words.
 word-chain/uncommon.txt    Words one step less common than Staircase's list (Zipf 2.0 to 2.8). They earn
                            "uncommon"; anything rarer earns "rare". Staircase's own list counts as common.
 scripts/word-supplement-block.txt holds profanity and slurs (rating 2 in the MIT-licensed `cuss` package)
@@ -26,9 +26,11 @@ def read(path):
 with open(sys.argv[1]) as f:
     enable = set(f.read().split())
 blocked = read('scripts/word-supplement-block.txt')
-extra = sorted(w for w in top_n_list('en', 40000) if w in enable and w not in blocked and re.fullmatch('[a-z]{2,30}', w))
+# Inflections of a blocked word are blocked too.
+blocked |= {w + e for w in set(blocked) for e in ('s', 'es', 'ed', 'er', 'ers', 'ing')}
+extra = sorted(w for w in top_n_list('en', 90000) if w in enable and w not in blocked and re.fullmatch('[a-z]{2,30}', w))
 with open(os.path.join(ROOT, 'word-chain/extra-words.js'), 'w') as out:
-    out.write('/* Everyday words: ENABLE (public domain) filtered to wordfreq\'s top 40,000 (CC BY-SA 4.0). '
+    out.write('/* Everyday words: ENABLE (public domain) filtered to wordfreq\'s top 90,000 (CC BY-SA 4.0). '
               'Built by scripts/build-word-supplement.py. */\n'
               "(function (root) {\n  root.WordChainExtra = '" + ' '.join(extra) + "'.split(' ');\n"
               '  if (typeof module !== \'undefined\' && module.exports) module.exports = root.WordChainExtra;\n'

@@ -57,7 +57,23 @@
   }
 
   // Each word maps to one key per singular/plural pair: the singular form when the sheet lists one, else the word itself.
-  function canonicalForm(w) { w = norm(w); return remote.singular[w] || w; }
+  function canonicalForm(w) {
+    w = norm(w);
+    if (remote.singular[w]) return remote.singular[w];
+    var base = singulars(w).filter(function (s) { return remote.approved.has(s); })[0];
+    return base || w;
+  }
+
+  // The singular forms a regular plural could come from: cats, boxes, cherries, wolves.
+  function singulars(w) {
+    var out = [], n = w.length, sib = /(s|x|z|ch|sh)$/;
+    function add(s) { if (s.length >= 3 && out.indexOf(s) === -1) out.push(s); }
+    if (n > 4 && w.slice(-3) === 'ies') add(w.slice(0, -3) + 'y');
+    if (n > 4 && w.slice(-3) === 'ves') { add(w.slice(0, -3) + 'f'); add(w.slice(0, -3) + 'fe'); }
+    if (w.slice(-2) === 'es' && (sib.test(w.slice(0, -2)) || /o$/.test(w.slice(0, -2)))) add(w.slice(0, -2));
+    if (w.slice(-1) === 's' && !sib.test(w.slice(0, -1))) add(w.slice(0, -1));
+    return out;
+  }
 
   function labelFor(term) { return term.charAt(0).toUpperCase() + term.slice(1); }
 
@@ -99,8 +115,7 @@
   // A plural or -ed/-ing form counts as its base word, for curated lists.
   function curatedHas(set, w) {
     if (set.has(w)) return true;
-    if (w.length > 3 && w.endsWith('s') && set.has(w.slice(0, -1))) return true;
-    if (w.length > 4 && w.endsWith('es') && set.has(w.slice(0, -2))) return true;
+    if (singulars(w).some(function (s) { return set.has(s); })) return true;
     if (w.length > 4 && w.endsWith('ed') && set.has(w.slice(0, -2))) return true;
     if (w.length > 5 && w.endsWith('ing') && set.has(w.slice(0, -3))) return true;
     return false;
@@ -117,11 +132,14 @@
   function wrapWords() {
     var W = root.Words;
     if (!W || typeof W.isDictionaryWord !== 'function' || typeof W.fits !== 'function') return;
-    var origDict = W.isDictionaryWord, origFits = W.fits;
+    var origDict = W.isDictionaryWord, origFits = W.fits, extra = null;
     W.isDictionaryWord = function (w) {
       w = norm(w);
       if (remote.blocked.has(w)) return Promise.resolve(false);
       if (remote.approved.has(w)) return Promise.resolve(true);
+      // Everyday words the database and WordNet miss (word-chain/extra-words.js).
+      if (!extra && root.WordChainExtra) extra = new Set(root.WordChainExtra);
+      if (extra && extra.has(w)) return Promise.resolve(true);
       return origDict(w);
     };
     W.fits = function (w, term) {

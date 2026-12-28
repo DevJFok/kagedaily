@@ -40,10 +40,21 @@
     return Math.min(MAX_SCORE, total);
   }
 
+  // The singular forms a regular plural could come from: cats, boxes, cherries, wolves.
+  function singulars(w) {
+    var out = [], n = w.length, sib = /(s|x|z|ch|sh)$/;
+    function add(s) { if (s.length >= 3 && out.indexOf(s) === -1) out.push(s); }
+    if (n > 4 && w.slice(-3) === 'ies') add(w.slice(0, -3) + 'y');
+    if (n > 4 && w.slice(-3) === 'ves') { add(w.slice(0, -3) + 'f'); add(w.slice(0, -3) + 'fe'); }
+    if (w.slice(-2) === 'es' && (sib.test(w.slice(0, -2)) || /o$/.test(w.slice(0, -2)))) add(w.slice(0, -2));
+    if (w.slice(-1) === 's' && !sib.test(w.slice(0, -1))) add(w.slice(0, -1));
+    return out;
+  }
+
   function isValidWord(word, categoryWords, length) {
     var w = String(word || '').trim().toLowerCase();
     if (!/^[a-z]+$/.test(w) || w.length !== length) return false;
-    return !!(categoryWords && categoryWords.has(w));
+    return !!(categoryWords && (categoryWords.has(w) || singulars(w).some(function (s) { return categoryWords.has(s); })));
   }
 
   var api = {
@@ -56,6 +67,7 @@
     MAX_SCORE: MAX_SCORE,
     exampleWord: exampleWord,
     isValidWord: isValidWord,
+    singulars: singulars,
   };
   root.StaircaseScoring = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

@@ -119,12 +119,22 @@
   }
 
   // Whether a word belongs to the theme. has(word) says if the word list files it under the category;
+  // The singular forms a regular plural could come from: cats, boxes, cherries, wolves.
+  function singulars(w) {
+    var out = [], n = w.length, sib = /(s|x|z|ch|sh)$/;
+    function add(s) { if (s.length >= 3 && out.indexOf(s) === -1) out.push(s); }
+    if (n > 4 && w.slice(-3) === 'ies') add(w.slice(0, -3) + 'y');
+    if (n > 4 && w.slice(-3) === 'ves') { add(w.slice(0, -3) + 'f'); add(w.slice(0, -3) + 'fe'); }
+    if (w.slice(-2) === 'es' && (sib.test(w.slice(0, -2)) || /o$/.test(w.slice(0, -2)))) add(w.slice(0, -2));
+    if (w.slice(-1) === 's' && !sib.test(w.slice(0, -1))) add(w.slice(0, -1));
+    return out;
+  }
+
   // a simple plural counts too.
   function isThemed(word, has) {
     var w = norm(word);
     if (!w || typeof has !== 'function') return false;
-    return !!(has(w) || (w.length > 3 && w.slice(-1) === 's' && has(w.slice(0, -1)))
-      || (w.length > 4 && w.slice(-2) === 'es' && has(w.slice(0, -2))));
+    return !!(has(w) || singulars(w).some(function (x) { return has(x); }));
   }
 
   // themed(word) is optional. A themed word's letters count a second time.
@@ -182,6 +192,7 @@
     longestWordLength: longestWordLength,
     scoreFromChain: scoreFromChain,
     isThemed: isThemed,
+    singulars: singulars,
     wordBonus: wordBonus,
   };
   root.WordChainScoring = api;
