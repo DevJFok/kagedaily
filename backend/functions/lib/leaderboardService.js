@@ -274,13 +274,15 @@ function stripUid(row) {
 }
 
 // Public rows for the homepage. Optional meUid adds `me` (full-board rank, even outside the limit).
-function formatBoard(docs, limit, view, meUid, date) {
+// extra(uid), if given, adds fields (streak, champion) to each row before the uid is removed.
+function formatBoard(docs, limit, view, meUid, date, extra) {
   const ranked = rankAll(docs, view, date);
-  const entries = ranked.slice(0, normalizeLimit(limit)).map(stripUid);
+  const open = (row) => stripUid(extra && row.uid ? { ...row, ...extra(row.uid) } : row);
+  const entries = ranked.slice(0, normalizeLimit(limit)).map(open);
   let me = null;
   if (meUid) {
     const found = ranked.find((row) => row.uid === meUid);
-    me = found ? stripUid(found) : null;
+    me = found ? open(found) : null;
   }
   return { entries, me };
 }

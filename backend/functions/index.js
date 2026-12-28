@@ -13,8 +13,10 @@ const { createRateLimitStore } = require('./lib/rateLimitStore');
 const { maxInstancesFor, projectId, STAGING_PROJECT } = require('./lib/instanceLimits');
 const {
   gamesFor, leaderboardEntryPath, profilePath,
-  BOARD_GAMES, formatBoard, normalizeLimit, normalizeView, publicHandle,
+  BOARD_GAMES, formatBoard, normalizeLimit, normalizeView, publicHandle, rankAll,
 } = require('./lib/leaderboardService');
+const rewards = require('./lib/rewards');
+const pastDays = new Map();
 const {
   seedProducts, publicProduct, validateProduct, dailyIds, liveProducts, catalogSeedKey,
 } = require('./lib/madeHereCatalog');
@@ -528,7 +530,20 @@ exports.leaderboard = onRequest({ region: 'us-central1', cors: false, maxInstanc
   const user = await verifiedUser(req);
   try {
     const docs = await boardSummary.readRows(admin.firestore(), date);
-    const board = formatBoard(docs, limit, view, user ? user.uid : null, date);
+    // Flames and the champion are extras: if they can't be read, the board still shows.
+    let extra, champion = null;
+    try {
+      const day = rewards.cachedDays((d) => boardSummary.readRows(admin.firestore(), d), gameDate(new Date()), pastDays, Date.now());
+      const uids = rankAll(docs, view, date).map((row) => row.uid).filter(Boolean).slice(0, limit);
+      if (user) uids.push(user.uid);
+      const run = await rewards.streaks(day, date, [...new Set(uids)]);
+      const best = await rewards.champion(day, date);
+      if (best) champion = { name: best.name };
+      extra = (uid) => ({ streak: run.get(uid) || 0, champion: !!best && uid === best.uid });
+    } catch (err) {
+      console.error('rewards read failed', err && err.message);
+    }
+    const board = formatBoard(docs, limit, view, user ? user.uid : null, date, extra);
     res.set('Cache-Control', user ? 'private, no-store' : 'public, max-age=30, must-revalidate');
     return res.json({
       ok: true,
@@ -536,6 +551,7 @@ exports.leaderboard = onRequest({ region: 'us-central1', cors: false, maxInstanc
       period: 'daily',
       view,
       games: BOARD_GAMES,
+      champion,
       metric: view === 'overall' ? 'points_out_of_100_per_game' : view,
       entries: board.entries,
       me: board.me,

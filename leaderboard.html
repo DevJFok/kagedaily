@@ -63,8 +63,15 @@
   .board-parts > span { display: flex; justify-content: space-between; gap: 8px; }
   .board-mine { border-color: var(--accent-text); }
   .board-you-label { display: inline-block; margin-left: 6px; padding: 0 5px; border: 1px solid #f0c56a; border-radius: 6px; color: #f0c56a; font-size: 11px; font-weight: 700; line-height: 1.5; }
-  .board-myrank { text-align: center; color: var(--muted); }
-  .board-myrank b { display: block; color: var(--accent); font-size: 30px; }
+  .board-myrank { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 100px; text-align: center; color: var(--muted); text-decoration: none; }
+  .board-myrank b { color: var(--accent); font-size: 36px; line-height: 48px; }
+  a.board-myrank b { font-size: 28px; }
+  a.board-myrank:focus-visible { border-color: var(--cream); outline: none; }
+  .board-champ { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; padding: 8px 12px; border: 1px solid #6b55b0; border-radius: 14px; background: #241c3a; }
+  .board-champ[hidden] { display: none; }
+  .board-champ span { display: block; font-size: 12px; color: #cfc4ee; }
+  .board-champ b { font-size: 17px; }
+  .board-name .flame, .board-name .emblem { margin-left: 6px; vertical-align: middle; }
   .board-empty { margin: 8px 0; font-size: 13px; color: var(--muted); }
   .foot { margin-top: 32px; font-size: 13px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
   .foot a:hover, .foot a:focus-visible { color: var(--cream); }
@@ -113,8 +120,9 @@
         <h1 id="board-title">Today’s leaderboard</h1>
         <p class="board-note" id="board-note">Equal-weight Overall · NY day</p>
       </div>
+      <div class="board-champ" id="board-champ" hidden></div>
       <div class="board-tabs" role="tablist" aria-label="Leaderboard views">
-        <button type="button" class="board-tab" role="tab" id="tab-overall" data-view="overall" aria-selected="true">All</button>
+        <button type="button" class="board-tab" role="tab" id="tab-overall" data-view="overall" aria-selected="true">Overall</button>
       </div>
       <div class="board-handle" id="handle-row" hidden>
         <label>Leaderboard name
@@ -144,6 +152,7 @@
 <script src="assets/site-chrome.js"></script>
 <script src="assets/games.js"></script>
 <script src="assets/bots.js"></script>
+<script src="assets/rewards.js"></script>
 <script>
   (function () {
     var TZ = 'America/New_York';
@@ -207,6 +216,8 @@
       var row = el('span', 'board-line');
       row.appendChild(el('span', 'board-rank', e.rank != null ? String(e.rank) : '—'));
       var name = el('span', 'board-name', (e.rank === 1 ? '\u{1F451} ' : '') + (e.name || 'Player'));
+      if (e.champion && window.KDRewards) name.insertAdjacentHTML('beforeend', window.KDRewards.emblem(22));
+      if (e.streak > 1 && window.KDRewards) name.insertAdjacentHTML('beforeend', window.KDRewards.flame(e.streak, 20));
       if (you) name.appendChild(el('span', 'board-you-label', 'You'));
       row.appendChild(name);
       var score = all ? e.overall : (typeof e.score === 'number' ? e.score : e[view]);
@@ -262,6 +273,21 @@
       return nav;
     }
 
+    // One box, the same height on every tab: the player's rank, or a way to go and play.
+    function rankBox(view, oneGame, me) {
+      var played = !!(me && me.rank != null);
+      var box = el(played ? 'div' : 'a', 'board-card board-myrank');
+      if (played) {
+        box.appendChild(el('span', '', 'Your ' + (oneGame ? gameLabel(view) : 'overall') + ' rank'));
+        box.appendChild(el('b', '', '#' + me.rank));
+      } else {
+        box.href = oneGame ? view + '/' : 'index.html';
+        box.appendChild(el('span', '', 'Haven’t played ' + (oneGame ? gameLabel(view) + ' ' : '') + 'today'));
+        box.appendChild(el('b', '', 'Play now ›'));
+      }
+      return box;
+    }
+
     function renderLeaderboard(payload) {
       var body = document.getElementById('board-body');
       var note = document.getElementById('board-note');
@@ -283,15 +309,16 @@
         entries = merged.entries;
         me = merged.me;
       }
-      // The player's own row comes first, so it is in view on every page.
-      if (me) body.appendChild(playerCard(view, me, true));
-      else body.appendChild(el('p', 'board-empty', 'Your rank shows here after you finish today’s game.'));
-      if (oneGame && me && me.rank != null) {
-        var rank = el('div', 'board-card board-myrank');
-        rank.appendChild(el('span', '', 'Your ' + gameLabel(view) + ' rank'));
-        rank.appendChild(el('b', '', '#' + me.rank));
-        body.appendChild(rank);
+      var champ = document.getElementById('board-champ');
+      champ.hidden = !(payload && payload.champion && window.KDRewards);
+      if (!champ.hidden) {
+        champ.innerHTML = window.KDRewards.emblem(44);
+        var who = el('div');
+        who.appendChild(el('span', '', 'Last week’s champion'));
+        who.appendChild(el('b', '', payload.champion.name));
+        champ.appendChild(who);
       }
+      body.appendChild(rankBox(view, oneGame, me));
       // The player's own row in the list is tagged too, not only their card underneath.
       var pages = Math.max(1, Math.ceil(entries.length / PAGE_SIZE));
       boardPage = Math.min(Math.max(boardPage, 0), pages - 1);
