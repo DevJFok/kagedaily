@@ -1,9 +1,9 @@
 // Computer players: three a day, always shown with a robot emoji. Their names and scores are worked out from the
 // date, so everyone sees the same ones from the start of the day. Nothing is saved or sent to the server.
 (function (root) {
-  var MARK = '🤖 ';
+  var MARK = ' 🤖'; // after the name
   // An easy, a middle and a strong one, in the leaderboard's 0-100 points for a game.
-  var RANGES = [[20, 40], [45, 64], [66, 84]];
+  var RANGES = [[8, 22], [23, 38], [39, 55]];
   var FIRST = ['Amber', 'Brisk', 'Copper', 'Dusty', 'Ember', 'Fable', 'Gentle', 'Hazel', 'Indigo', 'Jolly', 'Lunar', 'Maple',
     'Nimble', 'Ocean', 'Pepper', 'Quiet', 'Rusty', 'Silver', 'Tidal', 'Velvet', 'Wander', 'Zesty'];
   var LAST = ['Otter', 'Falcon', 'Badger', 'Heron', 'Lynx', 'Marten', 'Puffin', 'Fox', 'Ibis', 'Koala', 'Newt', 'Owl',
@@ -29,7 +29,7 @@
         name = FIRST[h % FIRST.length] + LAST[Math.floor(h / FIRST.length) % LAST.length];
       } while (taken[name]);
       taken[name] = true;
-      var bot = { name: MARK + name, overall: 0, points: {}, scores: {} };
+      var bot = { name: name + MARK, overall: 0, points: {}, scores: {} };
       games().forEach(function (g) {
         var pts = range[0] + hash(date + '|' + g.id + '|' + i) % (range[1] - range[0] + 1);
         bot.points[g.id] = pts;

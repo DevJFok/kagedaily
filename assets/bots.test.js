@@ -8,7 +8,7 @@ test('the same date gives the same three marked bots, and another date different
   const a = B.day('2026-12-27');
   assert.deepEqual(a, B.day('2026-12-27'));
   assert.equal(a.length, 3);
-  assert.ok(a.every((b) => b.name.startsWith('🤖 ')));
+  assert.ok(a.every((b) => b.name.endsWith(' 🤖')));
   assert.equal(new Set(a.map((b) => b.name)).size, 3);
   assert.notDeepEqual(a.map((b) => b.name), B.day('2026-12-28').map((b) => b.name));
   assert.ok(a[0].overall < a[1].overall && a[1].overall < a[2].overall);

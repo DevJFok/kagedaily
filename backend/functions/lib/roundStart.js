@@ -1,9 +1,10 @@
 // When a round started, so a score posted impossibly soon (or long after a timed round) can be refused.
 // The limits are far looser than any real player: they stop instant scripted posts without blocking slow phones.
-// Staging only until it is approved for production (production also needs the /api/start rewrite).
+// On for staging and production; off anywhere else (local runs, tests).
 const { projectId, STAGING_PROJECT } = require('./instanceLimits');
+const PRODUCTION_PROJECT = 'kagedaily';
 
-const startChecksEnabled = (env) => projectId(env) === STAGING_PROJECT;
+const startChecksEnabled = (env) => [STAGING_PROJECT, PRODUCTION_PROJECT].includes(projectId(env));
 
 const TIMED = ['staircase', 'word-chain'];
 // A 60 second round, plus room for a slow connection or a page left in the background.
