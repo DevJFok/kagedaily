@@ -215,7 +215,12 @@ async function rooms(p) {
         await p.bringToFront();
         await p.goto(BASE + '/' + game + '/', { waitUntil: 'load', timeout: 45000 });
         await sleep(6000);
-        await p.click('#privateRoom');
+        // Once today's round is played, the room button is on the results popup instead of the start popup.
+        if (await seen(p, '#privateRoom')) await p.click('#privateRoom');
+        else {
+          if (!(await seen(p, '#privateRoomEnd'))) await p.locator('#reopen:visible, #playDaily:visible').first().click();
+          await p.click('#privateRoomEnd');
+        }
         await need(p, '#roomCreate');
         await p.click('#roomCreate');
         await p.fill('#roomName', 'Robot');

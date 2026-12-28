@@ -21,6 +21,7 @@
 
   // Days picked ahead: date -> [letter, theme]. An admin entry for the same date wins.
   var PLAN = {
+    '2026-12-27': ['y', 'food'], // kept: q, x and z went live partway through this day
     '2026-12-28': ['s', 'animal'],
     '2026-12-29': ['m', 'food'],
     '2026-12-30': ['b', 'city'],
