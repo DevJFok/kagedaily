@@ -90,7 +90,7 @@
     }
     if (last && last.date === o.date && last.score === o.score) {
       draw(last.stats, o.score, o.game, o.date);
-      if (o.onSaved) { if (last.saved) o.onSaved(true); else post(last.stats); }
+      if (o.onSaved) { if (last.saved) o.onSaved(true); else if (o.post !== false) post(last.stats); }
       return Promise.resolve();
     }
     var get = root.scoreStats ? root.scoreStats(o.date, o.a, o.b, o.score, 'daily', o.game) : Promise.resolve(null);

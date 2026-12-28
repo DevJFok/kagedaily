@@ -98,10 +98,31 @@
     return null;
   }
 
+  // Categories picked ahead. An admin entry for the same date wins.
+  var PLAN = {
+    '2026-12-28': 'fruit',
+    '2026-12-29': 'sport',
+    '2026-12-30': 'vehicle',
+    '2026-12-31': 'tree',
+    '2027-01-01': 'clothing',
+    '2027-01-02': 'bird',
+    '2027-01-03': 'country',
+    '2027-01-04': 'instrument',
+    '2027-01-05': 'vegetable',
+    '2027-01-06': 'fish',
+    '2027-01-07': 'flower',
+    '2027-01-08': 'drink',
+    '2027-01-09': 'furniture',
+    '2027-01-10': 'insect',
+    '2027-01-11': 'weather'
+  };
+
   // exclude: optional { a, b } from Entendre's archive for the same date.
   function pickDaily(curated, dateStr, exclude) {
     var all = playableCategories(curated);
     if (!all.length) return null;
+    var planned = PLAN[dateStr] && forCategory(curated, dateStr, PLAN[dateStr]);
+    if (planned) return planned;
     var preferred = all.filter(function (c) {
       return !exclude || (c.name !== exclude.a && c.name !== exclude.b);
     });

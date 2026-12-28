@@ -4,7 +4,6 @@
 
   var GAME_TZ = 'America/New_York';
   var LETTERS = 'abcdefghijklmnopqrstuvwxyz';
-  var EASY = 'abcdefghijklmnoprstuvwy';
 
   function gameDate(d) {
     return new Intl.DateTimeFormat('en-CA', {
@@ -20,11 +19,30 @@
     return Math.abs(h);
   }
 
+  // Days picked ahead: date -> [letter, theme]. An admin entry for the same date wins.
+  var PLAN = {
+    '2026-12-27': ['y', 'food'], // kept: q, x and z went live partway through this day
+    '2026-12-28': ['s', 'animal'],
+    '2026-12-29': ['m', 'food'],
+    '2026-12-30': ['b', 'city'],
+    '2026-12-31': ['t', 'color'],
+    '2027-01-01': ['c', 'occupation'],
+    '2027-01-02': ['q', 'body part'],
+    '2027-01-03': ['p', 'plants'],
+    '2027-01-04': ['a', 'things in space'],
+    '2027-01-05': ['r', 'animal'],
+    '2027-01-06': ['x', 'food'],
+    '2027-01-07': ['f', 'city'],
+    '2027-01-08': ['d', 'color'],
+    '2027-01-09': ['z', 'occupation'],
+    '2027-01-10': ['w', 'body part'],
+    '2027-01-11': ['e', 'plants']
+  };
+
   // Deterministic a–z pick from the calendar day so every player shares the same letter.
   function letterForDate(dateStr) {
-    var letter = LETTERS.charAt(hashDate(dateStr) % LETTERS.length);
-    // Q, X and Z are too hard for a daily round (the admin can still schedule them). Only those days are re-picked.
-    return 'qxz'.indexOf(letter) < 0 ? letter : EASY.charAt(hashDate(dateStr) % EASY.length);
+    if (PLAN[dateStr]) return PLAN[dateStr][0];
+    return LETTERS.charAt(hashDate(dateStr) % LETTERS.length);
   }
 
   // Theme of the day: a word in this category counts double. Only categories with plenty of words.
@@ -32,13 +50,14 @@
   var THEMES = ['animal', 'plants', 'city', 'body part', 'color', 'food', 'occupation', 'things in space'];
 
   function themeForDate(dateStr) {
+    if (PLAN[dateStr]) return PLAN[dateStr][1];
     return THEMES[hashDate('theme ' + dateStr) % THEMES.length];
   }
 
   // A private room game gets its own letter and theme. rand is for tests.
   function randomRound(rand) {
     var r = typeof rand === 'function' ? rand : Math.random;
-    return { letter: EASY.charAt(Math.floor(r() * EASY.length)), theme: THEMES[Math.floor(r() * THEMES.length)] };
+    return { letter: LETTERS.charAt(Math.floor(r() * LETTERS.length)), theme: THEMES[Math.floor(r() * THEMES.length)] };
   }
 
   // Scheduled themes from the same rows as the letters: { 'YYYY-MM-DD': 'category' }.

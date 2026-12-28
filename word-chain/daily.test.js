@@ -40,9 +40,8 @@ test('resolveDaily prefers admin letter over hash pick', () => {
   assert.notEqual(resolved.letter, hashed);
 });
 
-test('the automatic pick never lands on q, x or z', () => {
-  for (let i = 0; i < 400; i++) {
-    const date = new Date(Date.UTC(2027, 0, 1 + i)).toISOString().slice(0, 10);
-    assert.doesNotMatch(daily.letterForDate(date), /[qxz]/);
-  }
+test('every letter a to z can be the automatic pick', () => {
+  const seen = new Set();
+  for (let i = 0; i < 400; i++) seen.add(daily.letterForDate(new Date(Date.UTC(2028, 0, 1 + i)).toISOString().slice(0, 10)));
+  assert.equal(seen.size, 26);
 });
