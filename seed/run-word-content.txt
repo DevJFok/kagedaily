@@ -1,1 +1,2 @@
 seed/word-content-wordchain5.json
+rerun 1
