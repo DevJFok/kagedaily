@@ -66,7 +66,6 @@
   .streak-count { font-size: 12px; color: var(--accent); }
   .tabs { display: flex; gap: 6px; margin-bottom: 8px; }
   .tabs button { flex: 1; font: inherit; font-size: 12px; color: var(--cream); background: transparent; border: 1px solid rgba(244, 239, 230, 0.18); border-radius: 999px; padding: 7px 2px; cursor: pointer; white-space: nowrap; }
-  .tabs button:first-child { flex: 0.6; }
   .tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #1b1710; font-weight: 700; }
   table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 3px 4px; font-size: 11.5px; text-align: center; margin: 0 -3px; }
   th { font-weight: 500; color: var(--muted); }
@@ -84,6 +83,26 @@
   .rank { display: inline-block; margin-top: 8px; font-size: 13px; color: var(--muted); }
   .foot { display: flex; justify-content: space-between; margin-top: 26px; font-size: 13px; color: var(--muted); white-space: nowrap; }
   .foot a:hover, .rank:hover { color: var(--cream); }
+  .streak-pill { display: flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 10px; border: 0; border-radius: 999px; background: #221f1c; color: var(--cream); font: 600 12px Outfit, system-ui, sans-serif; cursor: pointer; }
+  .streak-pill:focus-visible { outline: 2px solid var(--cream); }
+  @media (max-width: 400px) { .streak-pill span { display: none; } .streak-pill { padding: 0 6px; } }
+  .streak-screen { width: min(340px, calc(100vw - 28px)); padding: 18px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); color: var(--cream); text-align: center; }
+  .streak-screen::backdrop { background: rgba(0, 0, 0, 0.7); }
+  .streak-screen h2 { margin: 0 0 8px; font-size: 20px; }
+  .streak-note { margin: 4px 0 14px; font-size: 14px; color: var(--muted); }
+  .streak-big b { display: block; font-size: 18px; }
+  .streak-sub { margin: 0 0 8px; font-size: 13px; font-weight: 600; }
+  .streak-kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; font-size: 12px; color: var(--muted); }
+  .streak-kinds .flame { display: block; margin: 0 auto 4px; }
+  .streak-screen .pill { width: 100%; border: 0; font: 700 15px Outfit, system-ui, sans-serif; cursor: pointer; }
+  .bests { margin-top: 18px; }
+  .bests-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .best { padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+  .best span { display: block; font-size: 12px; color: var(--muted); }
+  .best b { display: block; font-size: 26px; font-variant-numeric: tabular-nums; }
+  .best small { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .best-new { border: 2px solid var(--accent); }
+  .best-new small { color: var(--accent); }
   [hidden] { display: none !important; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .chart { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; padding: 12px 10px; border: 1px solid rgba(244, 239, 230, 0.12); border-radius: 14px; background: #211e1b; }
@@ -100,7 +119,6 @@
   .dayrow .go { padding: 5px 16px; border-radius: 9px; background: #f0c56a; color: #1c160a; font-size: 13px; font-weight: 700; text-decoration: none; }
   .tabs { gap: 4px; flex-wrap: wrap; }
   .tabs button { flex: 1 1 auto; font-size: 11px; }
-  .tabs button:first-child { flex: 0 0 34px; }
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -124,6 +142,7 @@
   </div>
   <a class="site-chrome-brand" href="index.html">Kage Daily</a>
   <div class="site-chrome-right">
+    <button type="button" class="streak-pill" id="streak-pill" aria-haspopup="dialog" hidden></button>
     <span class="site-auth-status" id="auth-status" hidden></span>
     <button type="button" class="site-auth-btn" id="auth-btn" hidden>Sign in with Google</button>
   </div>
@@ -150,6 +169,11 @@
       <div id="scores"></div>
       <a class="rank" id="rank" href="leaderboard.html">See where you rank</a>
     </section>
+
+    <section class="bests" id="bests" aria-labelledby="bests-title" hidden>
+      <h2 class="label" id="bests-title">Your personal bests</h2>
+      <div class="bests-grid" id="bests-grid"></div>
+    </section>
   </main>
 
   <footer class="foot">
@@ -160,6 +184,14 @@
     <a href="contact.html">Contact</a>
   </footer>
 </div>
+<dialog class="streak-screen" id="streak-screen" aria-labelledby="streak-title">
+  <h2 id="streak-title">Daily streak</h2>
+  <div class="streak-big" id="streak-big"></div>
+  <p class="streak-note" id="streak-note"></p>
+  <p class="streak-sub">The flame changes as the streak grows</p>
+  <div class="streak-kinds" id="streak-kinds"></div>
+  <form method="dialog"><button class="pill">Close</button></form>
+</dialog>
 <script src="entendre/firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -168,6 +200,7 @@
 <script src="assets/scale100.js"></script>
 <script src="assets/site-chrome.js"></script>
 <script src="assets/games.js"></script>
+<script src="assets/rewards.js"></script>
 <script src="assets/home.js"></script>
 <script>
   (function () {
@@ -236,7 +269,7 @@
     GAMES.forEach(function (g) { COLOURS[g.id] = g.colour; });
     var picked = null; // day tapped in the chart; null means today
 
-    // On the "All" view every game counts 0-100 (score against the game's par), so no game swamps the others.
+    // On the "Overall" view every game counts 0-100 (score against the game's par), so no game swamps the others.
     function points(g, v) { return v == null || !g.par ? v : Math.max(0, Math.min(100, Math.round(100 * v / g.par))); }
     function dayScore(shown, day) {
       var sum = null;
@@ -309,7 +342,7 @@
 
       var tabs = document.getElementById('tabs');
       tabs.innerHTML = '';
-      [{ id: 'all', name: 'All' }].concat(GAMES).forEach(function (t) {
+      [{ id: 'all', name: 'Overall' }].concat(GAMES).forEach(function (t) {
         var b = el('button', '', t.name);
         b.type = 'button';
         b.setAttribute('role', 'tab');
@@ -331,7 +364,60 @@
       function any(day) { return lists.some(function (l) { return l.indexOf(day) >= 0; }); }
       var streak = 0;
       for (var j = any(today) ? 0 : 1; any(shift(today, -j)); j++) streak++;
-      document.getElementById('streak-count').textContent = streak > 0 ? streak + '-day streak' : '';
+      // The pill by the menu shows the overall streak, so the line here is only for a single game.
+      document.getElementById('streak-count').textContent = shown && streak > 0 ? streak + '-day streak' : '';
+      streakPill(today);
+      bests(today);
+    }
+
+    function daysInARow(today) {
+      var lists = GAMES.map(playedList);
+      function any(day) { return lists.some(function (l) { return l.indexOf(day) >= 0; }); }
+      var n = 0;
+      for (var j = any(today) ? 0 : 1; any(shift(today, -j)); j++) n++;
+      return { days: n, today: any(today) };
+    }
+
+    function streakPill(today) {
+      var pill = document.getElementById('streak-pill');
+      var run = daysInARow(today);
+      pill.hidden = !run.days || !window.KDRewards;
+      if (pill.hidden) return;
+      pill.innerHTML = window.KDRewards.flame(run.days, 20) + '<span>streak</span>';
+      pill.setAttribute('aria-label', run.days + '-day streak');
+      pill.onclick = function () {
+        var days = run.days + (run.days === 1 ? ' day' : ' days') + ' in a row';
+        var big = document.getElementById('streak-big');
+        big.innerHTML = window.KDRewards.flame(run.days, 110);
+        big.appendChild(el('b', '', days));
+        document.getElementById('streak-note').textContent = run.today ? 'Play any game tomorrow to keep it going.' : 'Play any game today to keep it going.';
+        document.getElementById('streak-kinds').innerHTML = [[3, '1+ days'], [7, '7+ days'], [30, '30+ days']].map(function (k) {
+          return '<div>' + window.KDRewards.flame(k[0], 48) + window.KDRewards.colours(k[0]).name + '<br>' + k[1] + '</div>';
+        }).join('');
+        document.getElementById('streak-screen').showModal();
+      };
+    }
+
+    // Each game's best score out of 100 and the first day it was reached.
+    function bests(today) {
+      var grid = document.getElementById('bests-grid');
+      grid.innerHTML = '';
+      GAMES.forEach(function (g) {
+        var best = null, on = null;
+        playedList(g).slice().sort().forEach(function (d) {
+          var v = points(g, scoreOn(g, d));
+          if (v != null && (best == null || v > best)) { best = v; on = d; }
+        });
+        if (best == null) return;
+        var fresh = on === today && playedList(g).some(function (d) { return d < today; });
+        var card = el('div', 'best' + (fresh ? ' best-new' : ''));
+        card.appendChild(el('span', '', g.name));
+        card.appendChild(el('b', '', String(best)));
+        card.appendChild(el('small', '', fresh ? 'New best today' : on === today ? 'Today'
+          : new Date(on + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })));
+        grid.appendChild(card);
+      });
+      document.getElementById('bests').hidden = !grid.children.length;
     }
 
     // The intro is for first-time visitors: hidden once seen, or if this device has played anything before.
