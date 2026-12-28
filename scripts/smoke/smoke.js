@@ -154,6 +154,7 @@ async function breach(p) {
 async function finishRoomRound(game, page) {
   await page.bringToFront();
   if (game === 'word-chain' || game === 'staircase') {
+    await need(page, '#finish:visible, #kdFinish:visible');
     const finish = (await seen(page, '#finish')) ? '#finish' : '#kdFinish';
     await page.click(finish);
     try { await need(page, '#roomResults', 8000); }
@@ -215,8 +216,12 @@ async function rooms(p) {
           await p.locator('#lobbyStart:not([disabled])').waitFor({ timeout: 20000 });
           step = 'start';
           await p.click('#lobbyStart');
-          await need(p, live, 45000);
-          await need(guest, live, 45000);
+          // The board is already drawn behind the lobby, so wait for the lobby to close first.
+          for (const page of [p, guest]) {
+            await page.locator('#lobby').waitFor({ state: 'hidden', timeout: 30000 });
+            await need(page, live, 45000);
+          }
+          await sleep(2000);
           await p.screenshot({ path: path.join(OUT, 'room-' + game + '-play.png') });
           step = 'host finish';
           await finishRoomRound(game, p);
