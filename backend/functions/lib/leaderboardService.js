@@ -234,14 +234,26 @@ function publicRow(row, view, rank, maxes) {
 }
 
 // Full ranking for a view (keeps uid for the sticky “you” lookup).
-// MadeHere moved to a 200-point game; rows saved on the old scale are shown converted.
-function madeHereScale(row) {
-  const s = row && row.madehere;
-  return typeof s === 'number' && s > 200 ? { ...row, madehere: Math.min(100, Math.round(s * 100 / 26200)) } : row;
+// Every live game is out of 100 from SCALE_FROM. Rows saved on the older scales are shown converted. A score
+// saved by the current code carries `<game>_at`, so one without it on an old day is on the old scale.
+const SCALE_FROM = '2026-12-28';
+const OLD_MAX = { madehere: 200, staircase: 100, 'word-chain': 900, orderup: 420 };
+
+function toCurrentScale(row, date) {
+  let out = row;
+  Object.keys(OLD_MAX).forEach((g) => {
+    let v = row && row[g];
+    if (typeof v !== 'number') return;
+    const thousands = g === 'madehere' && v > 200; // MadeHere's first scale
+    if (!thousands && !(date && date <= SCALE_FROM && !row[`${g}_at`])) return;
+    if (thousands) v = (v * 200) / 26200;
+    out = { ...out, [g]: Math.min(100, Math.round((v * 100) / OLD_MAX[g])) };
+  });
+  return out;
 }
 
-function rankAll(allDocs, view) {
-  const docs = allDocs.map(madeHereScale);
+function rankAll(allDocs, view, date) {
+  const docs = allDocs.map((row) => toCurrentScale(row, date));
   const v = normalizeView(view);
   if (BOARD_GAMES.includes(v)) {
     const field = v;
@@ -262,8 +274,8 @@ function stripUid(row) {
 }
 
 // Public rows for the homepage. Optional meUid adds `me` (full-board rank, even outside the limit).
-function formatBoard(docs, limit, view, meUid) {
-  const ranked = rankAll(docs, view);
+function formatBoard(docs, limit, view, meUid, date) {
+  const ranked = rankAll(docs, view, date);
   const entries = ranked.slice(0, normalizeLimit(limit)).map(stripUid);
   let me = null;
   if (meUid) {

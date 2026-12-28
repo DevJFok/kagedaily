@@ -46,8 +46,12 @@ function summarize(stats, score) {
   return { n, mean, sd, beat: (below + same / 2) / n, buckets };
 }
 
+// Games that moved to 100 points start a fresh count, so one day never mixes two scales.
+const RESCALED = ['madehere', 'staircase', 'word-chain', 'orderup'];
+
 function statsPathFor(gameId, date, a, b) {
-  return `stats/${gameId}/daily/${date}_${a}_${b}`;
+  const scale = RESCALED.includes(gameId) && date >= '2026-12-28' ? '_100' : '';
+  return `stats/${gameId}/daily/${date}_${a}_${b}${scale}`;
 }
 
 // Endless has no daily reset and always uses the same pair, so its stats cover every endless round ever played on that pair.

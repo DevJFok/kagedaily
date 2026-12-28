@@ -528,7 +528,7 @@ exports.leaderboard = onRequest({ region: 'us-central1', cors: false, maxInstanc
   const user = await verifiedUser(req);
   try {
     const docs = await boardSummary.readRows(admin.firestore(), date);
-    const board = formatBoard(docs, limit, view, user ? user.uid : null);
+    const board = formatBoard(docs, limit, view, user ? user.uid : null, date);
     res.set('Cache-Control', user ? 'private, no-store' : 'public, max-age=30, must-revalidate');
     return res.json({
       ok: true,

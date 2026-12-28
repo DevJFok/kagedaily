@@ -209,7 +209,10 @@
       if (typeof v !== 'number') v = read(g.scores, {})[day];
       if (typeof v !== 'number') return null;
       // An account's scores from before every game was out of 100.
-      if ((account[g.id] || {})[day] === v && day < window.KDScale.SINCE) v = window.KDScale.convert(g.id, v);
+      // On the changeover day this browser's copy (already converted) shows which scale the account's score is on.
+      var local = read(g.scores, {})[day];
+      if ((account[g.id] || {})[day] === v && (day < window.KDScale.SINCE
+        || (day === window.KDScale.SINCE && local === window.KDScale.convert(g.id, v)))) v = window.KDScale.convert(g.id, v);
       return Math.round(v);
     }
     function playedList(g) { return read(g.played, []).concat(Object.keys(account[g.id] || {})); }

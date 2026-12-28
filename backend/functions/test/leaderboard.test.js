@@ -241,3 +241,12 @@ test('the labels the games post scores under pass score validation', () => {
   assert.ok(isValidCategoryName(a), a);
   assert.ok(isValidCategoryName(b), b);
 });
+
+test('rows from the changeover day keep their rank on the 100-point scale', () => {
+  const rows = rankAll([
+    { name: 'OldChain', 'word-chain': 450 },
+    { name: 'NewChain', 'word-chain': 60, 'word-chain_at': 5 },
+  ], 'word-chain', '2026-12-28');
+  assert.deepEqual(rows.map((r) => [r.name, r.score]), [['NewChain', 60], ['OldChain', 50]]);
+  assert.equal(rankAll([{ name: 'Later', orderup: 90 }], 'orderup', '2026-12-29')[0].score, 90);
+});
