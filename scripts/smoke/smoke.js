@@ -150,63 +150,97 @@ async function breach(p) {
   await need(p, '#done');
 }
 
-// Two players on separate browser profiles: the host makes a room, the guest joins by number, the host starts.
+// Plays a room round to its end.
+async function finishRoomRound(game, page) {
+  await page.bringToFront();
+  if (game === 'word-chain' || game === 'staircase') {
+    const finish = (await seen(page, '#finish')) ? '#finish' : '#kdFinish';
+    await page.click(finish);
+    await sleep(600);
+    if (!(await seen(page, '#roomResults')) && (await seen(page, finish))) await page.click(finish);
+  }
+  if (game === 'orderup') {
+    for (let k = 0; k < 30 && !(await seen(page, '#roomResults')); k++) {
+      if ((await seen(page, '#placeBtn')) && (await page.locator('#placeBtn').isEnabled())) await page.click('#placeBtn');
+      await sleep(900);
+    }
+  }
+  if (game === 'madehere') {
+    for (let round = 0; round < 5; round++) {
+      await need(page, '#lockBtn');
+      await sleep(1500);
+      const box = await page.locator('#globeWrap').boundingBox();
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+      await page.locator('#lockBtn:not([disabled])').waitFor({ timeout: 10000 });
+      await page.click('#lockBtn');
+      await need(page, '#revealClose');
+      await page.click('#revealClose');
+      if (round < 4) await page.click('#nextBtn');
+      else if (await seen(page, '#nextBtn')) await page.click('#nextBtn');
+    }
+  }
+}
+
+// Two players on separate browser profiles: the host makes a room, the guest joins by number, both play, then
+// the host starts another game in the same room. Room rounds never post to the leaderboard.
 async function rooms(p) {
   if (!PLAY) return;
   const guestContext = await p.context().browser().newContext({ viewport: { width: 390, height: 844 } });
   await withToken(guestContext);
   const guest = await guestContext.newPage();
+  const failed = [];
   try {
-    for (const [game, live] of [['word-chain', '#input'], ['madehere', '#lockBtn'], ['staircase', '#playArea, #input']]) {
+    const games = [['word-chain', '#input'], ['madehere', '#lockBtn'], ['staircase', '#input'], ['orderup', '#placeBtn']];
+    for (const [game, live] of games) {
       try {
-        // Word Chain offers rooms before the round; MadeHere and Staircase only once today's round is finished,
-        // so run those two games before this check.
+        await p.bringToFront();
         await p.goto(BASE + '/' + game + '/', { waitUntil: 'load', timeout: 45000 });
         await sleep(6000);
-        if (await seen(p, '#privateRoom')) await p.click('#privateRoom');
-        else {
-          if (!(await seen(p, '#privateRoomEnd'))) await p.locator('#playDaily:visible, #reopen:visible').first().click();
-          await need(p, '#privateRoomEnd');
-          await p.click('#privateRoomEnd');
-        }
+        await p.click('#privateRoom');
         await need(p, '#roomCreate');
         await p.click('#roomCreate');
         await p.fill('#roomName', 'Robot');
         await p.click('#roomFormGo');
-        await need(p, '#lobbyCode');
+        await need(p, '#lobbyCode', 45000);
         const code = (await p.locator('#lobbyCode').innerText()).trim();
+        await guest.bringToFront();
         await guest.goto(BASE + '/' + game + '/?room=' + code, { waitUntil: 'load', timeout: 45000 });
         await need(guest, '#roomName', 45000);
         await guest.fill('#roomName', 'Robot Two');
         await guest.click('#roomFormGo');
         await need(guest, '#lobbyCode');
-        await p.locator('#lobbyStart:not([disabled])').waitFor({ timeout: 20000 });
-        await p.click('#lobbyStart');
-        await need(p, live, 45000);
-        await need(guest, live, 45000);
-        // Word Chain also offers another game in the same room. Staging only until it is released.
-        if (game === 'word-chain') {
-          await need(p, '#themeBox');
-          for (const page of [p, guest]) await page.click('#finish');
-          await need(p, '#roomAgain:not([disabled])', 30000);
-          const board = await p.locator('#roomRank').innerText();
-          expect(board.includes('\u{1F451}'), 'no crown on the room results: ' + board);
-          await p.click('#roomAgain');
-          for (const page of [p, guest]) await need(page, '#lobby', 20000);
+        for (let again = 0; again < 2; again++) {
+          await p.bringToFront();
           await p.locator('#lobbyStart:not([disabled])').waitFor({ timeout: 20000 });
           await p.click('#lobbyStart');
-          for (const page of [p, guest]) await need(page, '#input:not([disabled])', 30000);
-          console.log('::notice title=' + TARGET + ' play again::a second game started in the same room');
+          await need(p, live, 45000);
+          await need(guest, live, 45000);
+          await p.screenshot({ path: path.join(OUT, 'room-' + game + '-play.png') });
+          await finishRoomRound(game, p);
+          await finishRoomRound(game, guest);
+          await p.bringToFront();
+          await need(p, '#roomAgain:not([disabled])', 60000);
+          const board = await p.locator('#roomRank').innerText();
+          expect(board.includes('\u{1F451}'), 'no crown on the room results: ' + board);
+          await p.screenshot({ path: path.join(OUT, 'room-' + game + '-results.png') });
+          if (!again) {
+            await p.click('#roomAgain');
+            for (const page of [p, guest]) await need(page, '#lobby', 20000);
+          }
         }
-        console.log('::notice title=' + TARGET + ' ' + game + ' room::created, joined and started OK');
+        await guest.click('#roomResultsLeave');
+        await p.click('#roomResultsLeave');
+        console.log('::notice title=' + TARGET + ' ' + game + ' room::two games played in one room OK');
       } catch (e) {
         const note = await p.locator('#roomFormErr').textContent().catch(() => '');
-        throw new Error(game + ' room: ' + e.message.split('\n')[0] + ' ' + (note || ''));
+        failed.push(game + ' room: ' + e.message.split('\n')[0] + ' ' + (note || ''));
+        console.log('::error title=' + TARGET + ' ' + game + ' room::' + clean(failed[failed.length - 1]));
       }
     }
   } finally {
     await guestContext.close();
   }
+  expect(!failed.length, failed.join(' | '));
 }
 
 // A first visit opens the How to play pages; the arrows move through them.
