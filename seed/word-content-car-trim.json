@@ -1,0 +1,72 @@
+{
+ "note": "Drop odd meanings from car, and halves of two-word names from building. Words stay.",
+ "words": [],
+ "remove": [
+  {
+   "word": "berlin",
+   "categories": [
+    "car"
+   ]
+  },
+  {
+   "word": "machine",
+   "categories": [
+    "car"
+   ]
+  },
+  {
+   "word": "finisher",
+   "categories": [
+    "car"
+   ]
+  },
+  {
+   "word": "heap",
+   "categories": [
+    "car"
+   ]
+  },
+  {
+   "word": "hack",
+   "categories": [
+    "car"
+   ]
+  },
+  {
+   "word": "bus",
+   "categories": [
+    "car"
+   ]
+  },
+  {
+   "word": "burj",
+   "categories": [
+    "building"
+   ]
+  },
+  {
+   "word": "angkor",
+   "categories": [
+    "building"
+   ]
+  },
+  {
+   "word": "sagrada",
+   "categories": [
+    "building"
+   ]
+  },
+  {
+   "word": "forbidden",
+   "categories": [
+    "building"
+   ]
+  },
+  {
+   "word": "pisa",
+   "categories": [
+    "building"
+   ]
+  }
+ ]
+}
