@@ -639,6 +639,15 @@ exports.adminReviews = onRequest({ region: 'us-central1', cors: false, maxInstan
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   if (!(await adminUid(req))) return res.status(403).json({ ok: false, error: 'admin only' });
   const want = String(req.query.game || 'entendre').trim().toLowerCase();
+  if (want === 'refused') {
+    try {
+      res.set('Cache-Control', 'no-store');
+      return res.json({ ok: true, ...(await createIntakeStore().topRefused(7, 100)) });
+    } catch (err) {
+      console.error('admin refused read failed', err && err.message);
+      return res.status(500).json({ ok: false, error: 'server error' });
+    }
+  }
   if (!['entendre', 'staircase', 'word-chain', 'wordchain'].includes(want)) {
     return res.status(400).json({ ok: false, error: 'unknown game' });
   }

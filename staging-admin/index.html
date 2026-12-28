@@ -144,6 +144,15 @@
     <button id="pickWhichFirst" type="button">Which First</button>
   </div>
 
+  <details id="refusedSection" class="secondary-block">
+    <summary>Refused words, last 7 days</summary>
+    <div class="msg" id="refusedMsg"></div>
+    <table id="refusedTable" hidden>
+      <thead><tr><th>Word</th><th>Game</th><th>Times</th></tr></thead>
+      <tbody id="refusedRows"></tbody>
+    </table>
+  </details>
+
   <section id="bannedSection">
     <h2>Banned words</h2>
     <p class="note">Shared across games. Banned words cannot be played or re-submitted for review. Same admin access as approve/reject.</p>
@@ -1217,6 +1226,21 @@
       sayBanned(e.message === 'admin only' ? 'This account is not an admin on the staging project.' : 'Could not load banned words: ' + e.message);
     });
   }
+
+  function loadRefused() {
+    $('refusedMsg').textContent = 'Loading…';
+    api('/api/admin/reviews?game=refused').then(function (j) {
+      var rows = $('refusedRows'); rows.textContent = '';
+      (j.words || []).forEach(function (w) {
+        var tr = document.createElement('tr');
+        tr.appendChild(cell(w.word)); tr.appendChild(cell(w.game)); tr.appendChild(cell(String(w.count)));
+        rows.appendChild(tr);
+      });
+      $('refusedTable').hidden = !(j.words && j.words.length);
+      $('refusedMsg').textContent = j.total ? j.total + ' refusals in ' + j.days + ' days' : 'Nothing refused yet.';
+    }).catch(function (e) { $('refusedMsg').textContent = 'Could not load: ' + e.message; });
+  }
+  $('refusedSection').addEventListener('toggle', function () { if ($('refusedSection').open) loadRefused(); });
 
   function banWord() {
     var word = ($('banWord').value || '').trim().toLowerCase();

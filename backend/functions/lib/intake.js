@@ -23,6 +23,14 @@ async function intake(store, { deviceKey, date, items, now }) {
   const room = DAILY_CAP - used;
   if (room <= 0) return { status: 429, body: { ok: false, error: 'daily limit reached' } };
 
+  // Every refused word is counted, repeats included, so coverage can be measured. Words only, no player data.
+  const refused = items.slice(0, BATCH_MAX).map((item) => ({ word: norm(item && item.word), game: gameOf(item) }))
+    .filter((r) => /^[a-z]{2,30}$/.test(r.word)).slice(0, room);
+  if (refused.length && store.tallyRefused) {
+    // A failed count never stops the words from reaching review.
+    try { await store.tallyRefused(date, refused); } catch (e) { console.error('refused tally failed', e && e.message); }
+  }
+
   const rows = [];
   const seen = {};
   let skipped = 0;
