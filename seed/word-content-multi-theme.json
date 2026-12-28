@@ -1,0 +1,2326 @@
+{
+"note": "2026-12-28: review-queue adds plus missing second themes",
+"new_categories": [],
+"category_docs": [],
+"words": [
+{
+"word": "aaa",
+"categories": [
+"brand"
+],
+"why": "review queue"
+},
+{
+"word": "ackee",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "aguacate",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "aidan",
+"categories": [
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "alder",
+"categories": [
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "alligator",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "anders",
+"categories": [
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "anjou",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "annon",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "antelope",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "apricots",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "ash",
+"categories": [
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "avocado",
+"categories": [
+"color"
+],
+"why": "fits a second theme"
+},
+{
+"word": "avocados",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "ban",
+"categories": [
+"brand"
+],
+"why": "review queue"
+},
+{
+"word": "bananas",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "barack",
+"categories": [
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "barbacoa",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "bartlett",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "beechnut",
+"categories": [
+"plants"
+],
+"why": "implied by nut"
+},
+{
+"word": "berries",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "bilberries",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "birria",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "bison",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "bistecca",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "blackberries",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "blueberries",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "bluet",
+"categories": [
+"plants"
+],
+"why": "implied by flower"
+},
+{
+"word": "bobo",
+"categories": [
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "books",
+"categories": [
+"entertainment"
+],
+"why": "review queue"
+},
+{
+"word": "bosc",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "boutonniere",
+"categories": [
+"clothing"
+],
+"why": "review queue"
+},
+{
+"word": "boysenberries",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "brazil",
+"categories": [
+"plants"
+],
+"why": "implied by nut"
+},
+{
+"word": "bre",
+"categories": [
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "bree",
+"categories": [
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "bri",
+"categories": [
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "brick",
+"categories": [
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "bulgogi",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "butterbean",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "buttercrunch",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "calf",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "cantaloupes",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "capicollo",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "capocollo",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "caribou",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "carnitas",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "carvel",
+"categories": [
+"brand"
+],
+"why": "review queue"
+},
+{
+"word": "carvels",
+"categories": [
+"brand"
+],
+"why": "review queue"
+},
+{
+"word": "casaba",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "cat",
+"categories": [
+"name"
+],
+"why": "implied by female name"
+},
+{
+"word": "cecina",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "cervelat",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "chanel",
+"categories": [
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "charqui",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "cherimolla",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "cherimoyas",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "chicharron",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "chile",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "chili",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "chilli",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "chilly",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "chincapin",
+"categories": [
+"plants"
+],
+"why": "implied by nut"
+},
+{
+"word": "chinkapin",
+"categories": [
+"plants"
+],
+"why": "implied by nut"
+},
+{
+"word": "choi",
+"categories": [
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "chokeberry",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "chou",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "clementine",
+"categories": [
+"color"
+],
+"why": "review queue"
+},
+{
+"word": "clementines",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "clingstone",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "cloudberries",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "cob",
+"categories": [
+"plants"
+],
+"why": "implied by nut"
+},
+{
+"word": "coco",
+"categories": [
+"name"
+],
+"why": "implied by female name"
+},
+{
+"word": "cocoanut",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "collards",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "cos",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "cow",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "coypus",
+"categories": [
+"animal",
+"mammal"
+],
+"why": "review queue"
+},
+{
+"word": "cranberries",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "crocodile",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "crookneck",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "cuke",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "currants",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "damson",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "damsons",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "date",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "dates",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "delta",
+"categories": [
+"brand"
+],
+"why": "fits a second theme"
+},
+{
+"word": "dewberries",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "dikdik",
+"categories": [
+"animal",
+"mammal"
+],
+"why": "review queue"
+},
+{
+"word": "dikdiks",
+"categories": [
+"animal",
+"mammal"
+],
+"why": "review queue"
+},
+{
+"word": "doner",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "dragonfruit",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "durians",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "edda",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "eddy",
+"categories": [
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "eggfruit",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "elderberries",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "elk",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "emu",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "escarole",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "evo",
+"categories": [
+"brand"
+],
+"why": "review queue"
+},
+{
+"word": "feijoas",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "finocchio",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "finocchiona",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "flageolet",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "flytrap",
+"categories": [
+"plants"
+],
+"why": "review queue"
+},
+{
+"word": "fok",
+"categories": [
+"name"
+],
+"why": "implied by last name"
+},
+{
+"word": "ford",
+"categories": [
+"name"
+],
+"why": "fits a second theme"
+},
+{
+"word": "fordhooks",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "frankfurt",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "frasier",
+"categories": [
+"entertainment"
+],
+"why": "implied by tv show"
+},
+{
+"word": "freestone",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "friends",
+"categories": [
+"entertainment"
+],
+"why": "review queue"
+},
+{
+"word": "fries",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "frog",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "galbi",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "gaura",
+"categories": [
+"plants"
+],
+"why": "implied by flower"
+},
+{
+"word": "genipap",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "gherkin",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "goat",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "godetia",
+"categories": [
+"plants"
+],
+"why": "implied by flower"
+},
+{
+"word": "godfather",
+"categories": [
+"entertainment"
+],
+"why": "implied by movie title"
+},
+{
+"word": "gooseberries",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "grapefruits",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "grapes",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "green",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "greengage",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "greengages",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "greens",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "guanabana",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "guavas",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "guess",
+"categories": [
+"brand"
+],
+"why": "fits a second theme"
+},
+{
+"word": "guineafowl",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "handkerchief",
+"categories": [
+"clothing"
+],
+"why": "review queue"
+},
+{
+"word": "hanger",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "hanna",
+"categories": [
+"name"
+],
+"why": "implied by female name"
+},
+{
+"word": "hermoine",
+"categories": [
+"name"
+],
+"why": "implied by female name"
+},
+{
+"word": "hog",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "honeydew",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "honeydews",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "horse",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "huckleberries",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "iceberg",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "impatiens",
+"categories": [
+"plants"
+],
+"why": "implied by flower"
+},
+{
+"word": "india",
+"categories": [
+"name"
+],
+"why": "fits a second theme"
+},
+{
+"word": "ixora",
+"categories": [
+"plants"
+],
+"why": "implied by flower"
+},
+{
+"word": "jackfruits",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "jak",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "jalen",
+"categories": [
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "jaws",
+"categories": [
+"entertainment"
+],
+"why": "implied by movie title"
+},
+{
+"word": "johannah",
+"categories": [
+"name"
+],
+"why": "implied by female name"
+},
+{
+"word": "julienne",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "jump",
+"categories": [
+"movie title"
+],
+"why": "review queue"
+},
+{
+"word": "jumpsuits",
+"categories": [
+"clothing"
+],
+"why": "review queue"
+},
+{
+"word": "kalamata",
+"categories": [
+"food"
+],
+"why": "implied by pizza topping"
+},
+{
+"word": "kalanchoe",
+"categories": [
+"plants"
+],
+"why": "implied by flower"
+},
+{
+"word": "kangaroo",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "kat",
+"categories": [
+"name"
+],
+"why": "implied by female name"
+},
+{
+"word": "kiwifruit",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "kiwis",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "kobe",
+"categories": [
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "kofta",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "kumquats",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "labrador",
+"categories": [
+"animal",
+"dog",
+"mammal"
+],
+"why": "review queue"
+},
+{
+"word": "lansa",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "lansat",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "lanseh",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "lanset",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "lauryn",
+"categories": [
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "lebron",
+"categories": [
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "lechon",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "leechee",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "lennox",
+"categories": [
+"brand"
+],
+"why": "review queue"
+},
+{
+"word": "lichi",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "lilyofthevalley",
+"categories": [
+"plants"
+],
+"why": "implied by flower"
+},
+{
+"word": "limewire",
+"categories": [
+"brand"
+],
+"why": "review queue"
+},
+{
+"word": "lincoln",
+"categories": [
+"name"
+],
+"why": "fits a second theme"
+},
+{
+"word": "lingonberries",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "lisianthus",
+"categories": [
+"plants"
+],
+"why": "implied by flower"
+},
+{
+"word": "litchee",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "loganberries",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "london",
+"categories": [
+"entertainment",
+"movie title"
+],
+"why": "review queue"
+},
+{
+"word": "longans",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "lowdown",
+"categories": [],
+"why": "review queue"
+},
+{
+"word": "lux",
+"categories": [
+"name"
+],
+"why": "implied by female name"
+},
+{
+"word": "lychee",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "lychees",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "mandarins",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "mangosteens",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "marielle",
+"categories": [
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "mcintosh",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "melons",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "mercedes",
+"categories": [
+"name"
+],
+"why": "fits a second theme"
+},
+{
+"word": "monocle",
+"categories": [
+"clothing"
+],
+"why": "review queue"
+},
+{
+"word": "moose",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "mulberries",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "murphy",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "muscatel",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "nectarines",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "nemo",
+"categories": [
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "nerine",
+"categories": [
+"plants"
+],
+"why": "implied by flower"
+},
+{
+"word": "nestle",
+"categories": [
+"brand"
+],
+"why": "review queue"
+},
+{
+"word": "oppenheimer",
+"categories": [
+"entertainment",
+"movie title",
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "osteospermum",
+"categories": [
+"plants"
+],
+"why": "implied by flower"
+},
+{
+"word": "ostrich",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "oz",
+"categories": [
+"movie title",
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "pam",
+"categories": [
+"brand"
+],
+"why": "review queue"
+},
+{
+"word": "pandora",
+"categories": [
+"brand"
+],
+"why": "review queue"
+},
+{
+"word": "panfish",
+"categories": [
+"animal"
+],
+"why": "implied by fish"
+},
+{
+"word": "papayas",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "paris",
+"categories": [
+"name"
+],
+"why": "fits a second theme"
+},
+{
+"word": "passionfruit",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "patriot",
+"categories": [
+"entertainment"
+],
+"why": "implied by movie title"
+},
+{
+"word": "paulina",
+"categories": [
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "pecorino",
+"categories": [
+"food"
+],
+"why": "implied by pizza topping"
+},
+{
+"word": "penguin",
+"categories": [
+"brand"
+],
+"why": "review queue"
+},
+{
+"word": "peonies",
+"categories": [
+"plants"
+],
+"why": "implied by flower"
+},
+{
+"word": "perilla",
+"categories": [
+"food"
+],
+"why": "implied by herb"
+},
+{
+"word": "periwinkles",
+"categories": [
+"plants"
+],
+"why": "implied by flower"
+},
+{
+"word": "persimmons",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "phoebe",
+"categories": [
+"name"
+],
+"why": "implied by female name"
+},
+{
+"word": "phoenix",
+"categories": [
+"animal"
+],
+"why": "fits a second theme"
+},
+{
+"word": "physalises",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "pieplant",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "pig",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "pigeon",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "pignolia",
+"categories": [
+"plants"
+],
+"why": "implied by nut"
+},
+{
+"word": "pincushion",
+"categories": [
+"plants"
+],
+"why": "implied by flower"
+},
+{
+"word": "pineapples",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "pineberry",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "pippin",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "plantains",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "po",
+"categories": [
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "polo",
+"categories": [
+"brand"
+],
+"why": "fits a second theme"
+},
+{
+"word": "pomegranate",
+"categories": [
+"color"
+],
+"why": "review queue"
+},
+{
+"word": "pomegranates",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "pomelos",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "potherb",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "poussin",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "pri",
+"categories": [
+"name"
+],
+"why": "implied by female name"
+},
+{
+"word": "prune",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "pulmonaria",
+"categories": [
+"plants"
+],
+"why": "implied by flower"
+},
+{
+"word": "pulse",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "quantong",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "queen",
+"categories": [
+"entertainment",
+"movie title"
+],
+"why": "review queue"
+},
+{
+"word": "quinces",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "quintin",
+"categories": [
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "raisin",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "ram",
+"categories": [
+"brand"
+],
+"why": "fits a second theme"
+},
+{
+"word": "rambutans",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "raspberries",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "rei",
+"categories": [
+"brand"
+],
+"why": "review queue"
+},
+{
+"word": "reindeer",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "ribs",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "rillettes",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "rooster",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "rosaline",
+"categories": [
+"name"
+],
+"why": "implied by female name"
+},
+{
+"word": "salak",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "salesforce",
+"categories": [
+"brand"
+],
+"why": "review queue"
+},
+{
+"word": "sapota",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "sapotes",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "saskatoon",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "satay",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "saucisson",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "savoury",
+"categories": [
+"plants"
+],
+"why": "implied by herb"
+},
+{
+"word": "savoy",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "scarves",
+"categories": [
+"clothing"
+],
+"why": "review queue"
+},
+{
+"word": "scuppernong",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "shadberry",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "shawarma",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "she",
+"categories": [
+"entertainment",
+"movie title"
+],
+"why": "review queue"
+},
+{
+"word": "sheep",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "shiba",
+"categories": [
+"animal",
+"dog",
+"mammal"
+],
+"why": "review queue"
+},
+{
+"word": "shows",
+"categories": [
+"entertainment"
+],
+"why": "review queue"
+},
+{
+"word": "shroom",
+"categories": [
+"food"
+],
+"why": "review queue"
+},
+{
+"word": "skirt",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "sky",
+"categories": [
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "sloes",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "snap",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "snapple",
+"categories": [
+"food"
+],
+"why": "review queue"
+},
+{
+"word": "sneaker",
+"categories": [
+"clothing"
+],
+"why": "review queue"
+},
+{
+"word": "sneakers",
+"categories": [
+"clothing"
+],
+"why": "review queue"
+},
+{
+"word": "soccer",
+"categories": [
+"entertainment"
+],
+"why": "review queue"
+},
+{
+"word": "sorb",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "souchong",
+"categories": [
+"plants"
+],
+"why": "implied by herb"
+},
+{
+"word": "soursops",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "spiedini",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "spud",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "starfruit",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "steph",
+"categories": [
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "strawberries",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "sucuk",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "sultana",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "sunchoke",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "sunny",
+"categories": [
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "supreme",
+"categories": [
+"brand"
+],
+"why": "fits a second theme"
+},
+{
+"word": "susan",
+"categories": [
+"plants"
+],
+"why": "implied by flower"
+},
+{
+"word": "susans",
+"categories": [
+"plants"
+],
+"why": "implied by flower"
+},
+{
+"word": "swimming",
+"categories": [
+"entertainment"
+],
+"why": "review queue"
+},
+{
+"word": "swine",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "tab",
+"categories": [
+"brand"
+],
+"why": "review queue"
+},
+{
+"word": "tabasco",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "talkshow",
+"categories": [
+"entertainment"
+],
+"why": "implied by tv show"
+},
+{
+"word": "tamarinds",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "tangerines",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "tasso",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "tater",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "tbone",
+"categories": [],
+"why": "review queue"
+},
+{
+"word": "theodora",
+"categories": [
+"name"
+],
+"why": "implied by female name"
+},
+{
+"word": "tomahawk",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "tomatoes",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "tracksuit",
+"categories": [
+"clothing"
+],
+"why": "review queue"
+},
+{
+"word": "tracksuits",
+"categories": [
+"clothing"
+],
+"why": "review queue"
+},
+{
+"word": "trotters",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "turtle",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "ugli",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "uglis",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "ups",
+"categories": [
+"brand"
+],
+"why": "review queue"
+},
+{
+"word": "veg",
+"categories": [
+"plants"
+],
+"why": "implied by vegetable"
+},
+{
+"word": "wagyu",
+"categories": [
+"food"
+],
+"why": "implied by meat"
+},
+{
+"word": "watermelon",
+"categories": [
+"color"
+],
+"why": "review queue"
+},
+{
+"word": "watermelons",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "wheat",
+"categories": [
+"bread"
+],
+"why": "review queue"
+},
+{
+"word": "willy",
+"categories": [
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "wire",
+"categories": [
+"entertainment"
+],
+"why": "implied by tv show"
+},
+{
+"word": "wwt",
+"categories": [
+"brand"
+],
+"why": "review queue"
+},
+{
+"word": "yuzu",
+"categories": [
+"plants"
+],
+"why": "implied by fruit"
+},
+{
+"word": "zack",
+"categories": [
+"name"
+],
+"why": "review queue"
+},
+{
+"word": "zayn",
+"categories": [
+"name"
+],
+"why": "review queue"
+}
+]
+}

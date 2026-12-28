@@ -93,7 +93,7 @@ jobs:
           node scripts/apply-word-content.js
           --project kagedaily
           --i-understand-production
-          --batch ../../seed/dict-expand-batch-broad.json
+          --batch "../../$(grep -o '^seed/[a-z0-9-]*[.]json' ../../seed/run-word-content.txt || echo seed/dict-expand-batch-broad.json)"
           --apply
           --force-large
           --out ../../seed/word-content-apply-report.json
