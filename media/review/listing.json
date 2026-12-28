@@ -1,32 +1,19 @@
 {
- "fazioli-grand-a": [],
- "fazioli-grand-b": [],
- "fazioli-grand-c": [],
- "royal-delft-a": [
+ "fazioli-grand-cat": [],
+ "lea-perrins-a": [
   {
    "n": 0,
-   "file": "File:De Porceleyne Fles 0349.JPG",
-   "author": "Muesse",
-   "licence": "CC BY 3.0"
+   "file": "File:Lea & Perrins worcestershire sauce 150ml.jpg",
+   "author": "photo: Qurren ( talk ) Taken with Canon IXY 10S",
+   "licence": "CC BY-SA 3.0"
   }
  ],
- "royal-delft-b": [],
- "royal-delft-c": [],
- "tusker-lager-a": [
+ "lea-perrins-b": [
   {
    "n": 0,
-   "file": "File:Tusker beer bottle with beer glass, Wikimania 2025 (01).jpg",
-   "author": "Bahnfrend",
-   "licence": "CC BY-SA 4.0"
+   "file": "File:Dimitri Torterat - Bottle of Worcestershire sauce.jpg",
+   "author": "Dimitri “Diti” Torterat",
+   "licence": "CC BY 2.0 fr"
   }
- ],
- "tusker-lager-b": [
-  {
-   "n": 0,
-   "file": "File:Tusker Lager.jpg",
-   "author": "Floydcommatyke",
-   "licence": "CC0"
-  }
- ],
- "tusker-lager-c": []
+ ]
 }
