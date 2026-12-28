@@ -248,5 +248,5 @@ test('rows from the changeover day keep their rank on the 100-point scale', () =
     { name: 'NewChain', 'word-chain': 60, 'word-chain_at': 5 },
   ], 'word-chain', '2026-12-28');
   assert.deepEqual(rows.map((r) => [r.name, r.score]), [['NewChain', 60], ['OldChain', 50]]);
-  assert.equal(rankAll([{ name: 'Later', orderup: 90 }], 'orderup', '2026-12-29')[0].score, 90);
+  assert.equal(rankAll([{ name: 'Later', madehere: 90 }], 'madehere', '2026-12-29')[0].score, 90);
 });
