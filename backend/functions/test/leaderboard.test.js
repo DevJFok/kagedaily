@@ -113,7 +113,7 @@ test('per-game views rank that game only', () => {
 
 test('normalizeLimit and normalizeView', () => {
   assert.equal(normalizeLimit(undefined), 20);
-  assert.equal(normalizeLimit(999), 50);
+  assert.equal(normalizeLimit(999), 500);
   assert.equal(normalizeView('Staircase'), 'staircase');
   assert.equal(normalizeView('madehere'), 'madehere');
   assert.equal(normalizeView('word-chain'), 'word-chain');

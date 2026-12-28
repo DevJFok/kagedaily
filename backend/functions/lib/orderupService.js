@@ -3,6 +3,7 @@
 // after its block has been placed (or that topic has ended). A mistake ends only that topic. 
 // The day opens with an easy ranking, then a medium or hard one, and each topic opens with blocks that are far apart.
 // No Firebase imports here, so the rules can be tested with an in-memory store.
+const FACTS = require('./orderupFacts');
 const { projectId, STAGING_PROJECT, PROD_PROJECT } = require('./instanceLimits');
 
 const { iconFor } = require('./orderupIcons');
@@ -146,6 +147,7 @@ function view(day, run, round = currentRound(run)) {
     day_score: totalScore(run),
     title: topic.title,
     value_label: topic.value_label,
+    fact: r.over ? FACTS[topic.topic_id] || null : null,
     as_of: topic.as_of,
     source_url: topic.source_url,
     total: PLACEMENTS,

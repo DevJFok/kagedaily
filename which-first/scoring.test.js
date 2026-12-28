@@ -6,7 +6,7 @@ var fs = require('fs');
 var path = require('path');
 
 assert.strictEqual(scoring.ROUNDS, 5);
-assert.strictEqual(scoring.POINTS_PER_CORRECT, 30);
+assert.strictEqual(scoring.POINTS_PER_CORRECT, 35);
 assert.strictEqual(scoring.ROUND_MULTIPLIER_STEP, 0);
 
 assert.strictEqual(scoring.roundMultiplier(0), 1);
@@ -15,11 +15,11 @@ assert.strictEqual(scoring.roundMultiplier(2), 1);
 assert.strictEqual(scoring.roundMultiplier(3), 1);
 assert.strictEqual(scoring.roundMultiplier(4), 1);
 
-assert.strictEqual(scoring.pointsForRound(0), 30);
-assert.strictEqual(scoring.pointsForRound(1), 30);
-assert.strictEqual(scoring.pointsForRound(2), 30);
-assert.strictEqual(scoring.pointsForRound(3), 30);
-assert.strictEqual(scoring.pointsForRound(4), 30);
+assert.strictEqual(scoring.pointsForRound(0), 35);
+assert.strictEqual(scoring.pointsForRound(1), 35);
+assert.strictEqual(scoring.pointsForRound(2), 35);
+assert.strictEqual(scoring.pointsForRound(3), 35);
+assert.strictEqual(scoring.pointsForRound(4), 35);
 assert.strictEqual(scoring.maxScoreForRounds(5), 200);
 
 assert.strictEqual(scoring.normalizeAnswer('a'), 'a');
@@ -60,7 +60,7 @@ var perfect = scoring.scoreFromResults([
   { correct: true }, { correct: true }, { correct: true },
   { correct: true }, { correct: true },
 ]);
-assert.strictEqual(perfect.score, 150);
+assert.strictEqual(perfect.score, 175);
 assert.strictEqual(perfect.correct, 5);
 assert.strictEqual(perfect.maxScore, 200);
 assert.strictEqual(perfect.wrong, 0);
@@ -69,15 +69,15 @@ var mixed = scoring.scoreFromResults([
   { correct: true }, { correct: false }, { correct: true },
   { correct: true }, { correct: false },
 ]);
-// three right at 30 each
-assert.strictEqual(mixed.score, 90);
+// three right at 35 each
+assert.strictEqual(mixed.score, 105);
 assert.strictEqual(mixed.wrong, 2);
 
 var lateOnly = scoring.scoreFromResults([
   { correct: false }, { correct: false }, { correct: false },
   { correct: false }, { correct: true },
 ]);
-assert.strictEqual(lateOnly.score, 30);
+assert.strictEqual(lateOnly.score, 35);
 
 var line = scoring.revealLine({
   a: { date: '1969-07-20', datePrecision: 'day' },

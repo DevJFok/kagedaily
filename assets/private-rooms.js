@@ -1,4 +1,4 @@
-/* Shared private rooms (browser). 2–4 friends play one daily puzzle together via Firebase Realtime Database.
+/* Shared private rooms (browser). 2–10 friends play one daily puzzle together via Firebase Realtime Database.
  * Each game mounts with PrivateRooms.mount({ gameId, getPuzzle, startRound, ... }).
  * Pure timing/capacity rules live in rooms-logic.js (RoomLogic). */
 (function (root) {
@@ -9,7 +9,7 @@
     'no-room': 'No room has that number.',
     started: 'That game has already started.',
     expired: 'That room has closed.',
-    full: 'That room is full (4 players).',
+    full: 'That room is full (10 players).',
     'wrong-game': 'That room is for a different game.'
   };
 

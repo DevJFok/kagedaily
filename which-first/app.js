@@ -53,6 +53,7 @@
   }
 
   function showScreen(id) {
+    document.body.classList.toggle('pre-start', id === 'home');
     ['home', 'play'].forEach(function (name) {
       var el = $(name);
       if (el) el.hidden = name !== id;
@@ -99,17 +100,6 @@
     setJson(PROGRESS_KEY, progress);
   }
 
-  function bestScore() {
-    var scores = getJson(SCORES_KEY, {});
-    var best = null;
-    Object.keys(scores).forEach(function (d) {
-      var n = Number(scores[d]);
-      if (!isFinite(n)) return;
-      if (best === null || n > best) best = n;
-    });
-    return best;
-  }
-
   function packTheme(pack) {
     if (!pack) return '';
     return String(pack.theme || pack.title || '').trim();
@@ -140,8 +130,6 @@
   }
 
   function renderHome() {
-    var best = bestScore();
-    $('home-best').textContent = best === null ? '—' : String(best);
     var resolved = root.WhichFirstDaily.resolveDaily(root.WhichFirstPuzzles, null, remoteSchedule);
     setThemeLabels(resolved && resolved.pack);
     showScreen('home');
@@ -193,22 +181,25 @@
     return link;
   }
 
-  // After the pick: dates and credits go on the pictures, then the years-apart question.
+  // After the pick. When the game is about to end, the years stay hidden until the bonus is answered.
   function showReveal(result) {
     var pair = currentPair();
     var sc = root.WhichFirstScoring;
     var expected = result.expected;
+    var last = sc.endsGame(result, state.round);
+    var answered = typeof result.gapCorrect === 'boolean';
+    var reveal = !last || answered;
     $('shot-' + result.guess).classList.add('is-selected', result.correct ? 'is-correct' : 'is-wrong');
     $('shot-' + expected).classList.add('is-correct');
     ['a', 'b'].forEach(function (side) {
       var tag = $('date-' + side);
-      tag.textContent = sc.formatDisplayDate(pair[side]) + (side === expected ? ' · first' : '');
-      tag.hidden = false;
-      var credit = creditLink(pair[side].src);
+      tag.textContent = reveal ? sc.formatDisplayDate(pair[side]) + (side === expected ? ' · first' : '') : '';
+      tag.hidden = !reveal;
+      var credit = reveal ? creditLink(pair[side].src) : null;
       $('credit-' + side).textContent = '';
       if (credit) $('credit-' + side).appendChild(credit);
     });
-    $('prompt').textContent = result.correct ? 'Correct! +' + sc.pointsForRound(state.round) : 'Not quite.';
+    $('prompt').textContent = result.correct ? 'Correct! +' + sc.pointsForRound(state.round) : 'Not quite. That ends the run.';
     $('prompt').className = 'prompt ' + (result.correct ? 'ok' : 'bad');
     showGap(result);
     $('after').hidden = false;
@@ -217,43 +208,50 @@
   function showGap(result) {
     var pair = currentPair();
     var sc = root.WhichFirstScoring;
-    var gap = sc.yearsApart(pair);
+    var last = sc.endsGame(result, state.round);
     var answered = typeof result.gapCorrect === 'boolean';
     var box = $('gapChoices');
     box.textContent = '';
-    sc.gapChoices(gap, root.WhichFirstDaily.mix(state.date + '|' + pair.id)).forEach(function (n) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'gap-btn';
-      b.textContent = sc.gapLabel(n);
-      b.disabled = answered;
-      if (answered && n === gap) b.classList.add('is-correct');
-      if (answered && n === result.gapPick && n !== gap) b.classList.add('is-wrong');
-      b.addEventListener('click', function () { answerGap(n); });
-      box.appendChild(b);
-    });
-    $('gapTitle').textContent = !answered
-      ? 'Bonus: how many years apart? +' + sc.GAP_BONUS
-      : (result.gapCorrect ? 'Bonus won: +' + sc.GAP_BONUS : 'No bonus: ' + sc.gapLabel(gap).toLowerCase() + ' apart.');
-    $('continueRound').textContent = state.round + 1 >= sc.ROUNDS ? 'See results' : 'Next round';
-    $('continueRound').hidden = !answered;
+    $('gapTitle').hidden = !last;
+    box.hidden = !last;
+    if (last) {
+      var gap = sc.yearsApart(pair);
+      sc.gapChoices(gap, root.WhichFirstDaily.mix(state.date + '|' + pair.id)).forEach(function (n) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'gap-btn';
+        b.textContent = sc.gapLabel(n);
+        b.disabled = answered;
+        if (answered && n === gap) b.classList.add('is-correct');
+        if (answered && n === result.gapPick && n !== gap) b.classList.add('is-wrong');
+        b.addEventListener('click', function () { answerGap(n); });
+        box.appendChild(b);
+      });
+      $('gapTitle').textContent = !answered
+        ? 'Bonus: how many years apart? +' + sc.GAP_BONUS
+        : (result.gapCorrect ? 'Bonus won: +' + sc.GAP_BONUS : 'No bonus: ' + sc.gapLabel(gap).toLowerCase() + ' apart.');
+    }
+    $('continueRound').textContent = last ? 'See results' : 'Next round';
+    $('continueRound').hidden = last && !answered;
   }
 
   function answerGap(n) {
     var result = state.results[state.round];
     if (!result || typeof result.gapCorrect === 'boolean') return;
+    if (!root.WhichFirstScoring.endsGame(result, state.round)) return;
     result.gapPick = n;
     result.gapCorrect = n === root.WhichFirstScoring.yearsApart(currentPair());
     updateLiveScore();
     saveProgress();
-    showGap(result);
+    showReveal(result);
   }
 
   function nextRound() {
     if (state.finished) return;
     var result = state.results[state.round];
-    if (!result || typeof result.gapCorrect !== 'boolean') return;
-    if (state.round + 1 >= root.WhichFirstScoring.ROUNDS) {
+    if (!result) return;
+    if (root.WhichFirstScoring.endsGame(result, state.round)) {
+      if (typeof result.gapCorrect !== 'boolean') return;
       finish();
       return;
     }
@@ -269,8 +267,9 @@
     credits.textContent = '';
     var sc = root.WhichFirstScoring;
     (state.pack.pairs || []).forEach(function (pair, i) {
+      var result = state.results[i];
+      if (!result) return; // pairs never reached stay unrevealed
       var li = document.createElement('li');
-      var result = state.results[i] || {};
       var pts = (result.correct ? sc.pointsForRound(i) : 0) + (result.gapCorrect ? sc.GAP_BONUS : 0);
       var head = document.createElement('strong');
       head.textContent = (result.correct ? '✓' : '✗') + ' +' + pts;
@@ -293,7 +292,11 @@
   }
 
   function shareText(summary) {
-    var glyphs = state.results.map(function (r) { return (r.correct ? '🟩' : '🟥') + (r.gapCorrect ? '⭐' : ''); }).join('');
+    var glyphs = '';
+    for (var i = 0; i < root.WhichFirstScoring.ROUNDS; i++) {
+      var r = state.results[i];
+      glyphs += !r ? '⬛' : (r.correct ? '🟩' : '🟥') + (r.gapCorrect ? '⭐' : '');
+    }
     return 'Which First ' + state.date + '\n' + glyphs + '\n' + summary.score + '/' + summary.maxScore + '\n' + SITE_URL;
   }
 
@@ -311,16 +314,19 @@
     var summary = scoreNow();
     updateLiveScore();
     if (practising) {
-      P.finished('Practice over', summary.score + ' points · ' + summary.correct + ' of ' + summary.total + ' in the right order. Nothing was saved.');
+      P.finished('Practice over', summary.score + ' points · ' + summary.correct + ' of ' + root.WhichFirstScoring.ROUNDS + ' in the right order. Nothing was saved.');
       return;
     }
     if (!roomCode) {
       markPlayed(summary.score);
       saveProgress();
     }
-    $('endTitle').textContent = summary.correct === summary.total ? 'Perfect!' : 'Results';
+    var clean = summary.correct === root.WhichFirstScoring.ROUNDS;
+    var bonus = state.results.some(function (r) { return r && r.gapCorrect; });
+    $('endTitle').textContent = clean ? 'Perfect run!' : 'Run over';
     $('finalTotal').textContent = String(summary.score);
-    $('endMeta').textContent = summary.correct + ' of ' + summary.total + ' correct';
+    $('endCorrect').textContent = summary.correct + '/' + root.WhichFirstScoring.ROUNDS;
+    $('endBonus').textContent = bonus ? '+' + root.WhichFirstScoring.GAP_BONUS : '0';
     buildReveal();
     if (roomCode) {
       $('saveNote').textContent = 'Private room round — score shared with the room.';
@@ -347,8 +353,8 @@
     var kind = result.correct ? 'right' : 'wrong';
     if (!practising || !P.first('which-first', kind)) return;
     P.popup(result.correct
-      ? { title: 'That’s right', text: 'The one you tapped came first. Now guess how many years apart they are for a bonus.' }
-      : { title: 'Not this one', text: 'The other picture came first. Both years are now on the pictures, and you can still win the bonus below.' });
+      ? { title: 'That’s right', text: 'The one you tapped came first. Keep going: one wrong pick ends the run.' }
+      : { title: 'Not this one', text: 'The other picture came first, so this run is over. Guess the years between them for a bonus.' });
   }
 
   function answer(side) {
@@ -436,7 +442,6 @@
 
   function bind() {
     $('play-daily').addEventListener('click', function () { startDaily(); });
-    $('home-link').addEventListener('click', function () { location.href = '../index.html'; });
     $('how-btn').addEventListener('click', function () { $('howto').showModal(); });
     $('shot-a').addEventListener('click', function () { answer('a'); });
     $('shot-b').addEventListener('click', function () { answer('b'); });

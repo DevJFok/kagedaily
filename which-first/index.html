@@ -6,11 +6,11 @@
 <script src="/assets/archive-gate.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Which First · Kage Daily</title>
-<meta name="description" content="Two pictures each round. Tap which came first, then guess how far apart. A new theme daily.">
+<meta name="description" content="Two pictures each round. Tap which came first. One wrong pick ends the run. A new theme daily.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kage Daily">
 <meta property="og:title" content="Which First · Kage Daily">
-<meta property="og:description" content="Two pictures each round. Tap which came first, then guess how far apart. A new theme daily.">
+<meta property="og:description" content="Two pictures each round. Tap which came first. One wrong pick ends the run. A new theme daily.">
 <meta property="og:url" content="https://kagedaily.com/which-first/">
 <meta property="og:image" content="https://kagedaily.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -18,13 +18,17 @@
 <meta property="og:image:alt" content="Kage Daily">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Which First · Kage Daily">
-<meta name="twitter:description" content="Two pictures each round. Tap which came first, then guess how far apart. A new theme daily.">
+<meta name="twitter:description" content="Two pictures each round. Tap which came first. One wrong pick ends the run. A new theme daily.">
 <meta name="twitter:image" content="https://kagedaily.com/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site-chrome.css">
 <link rel="stylesheet" href="../assets/private-rooms.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="../assets/tutorial.css">
 <link rel="stylesheet" href="../assets/practice.css">
+<link rel="stylesheet" href="../assets/popups.css">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/assets/site.webmanifest">
@@ -52,23 +56,18 @@
 <div class="wrap" id="app">
   <div class="loading" id="loading">Loading today’s Which First…</div>
 
-  <section class="screen" id="home" hidden>
-    <div class="hud">
-      <h1 class="brand-mark">Which First</h1>
-      <div class="stats" aria-label="Your stats">
-        <span class="stat">Score <strong id="home-best">—</strong></span>
-      </div>
-    </div>
-    <p class="lead">Two pictures. Tap the one that came <em>first</em>, then guess how many years apart they are. Five rounds, easy to hard.</p>
-    <p class="home-theme" id="home-theme" hidden></p>
-    <div class="mode-actions">
-      <div class="kd-play-row">
+  <section class="screen start-gate" id="home" hidden>
+    <div class="card kd-card kd-start">
+      <img class="kd-logo" src="../assets/which-first-logo.svg" alt="">
+      <h2>Which First</h2>
+      <p class="meta" id="home-theme" hidden></p>
+      <div class="kd-buttons">
         <button type="button" class="btn primary" id="play-daily">Play today</button>
         <button type="button" class="btn" data-practice id="practiceStart">Practice</button>
+        <button type="button" class="btn" id="privateRoom">Private room</button>
+        <button type="button" class="btn" id="how-btn">How to play</button>
+        <a class="btn" href="../index.html">Back home</a>
       </div>
-      <button type="button" class="btn" id="privateRoom">Private room</button>
-      <button type="button" class="btn ghost" id="how-btn">How to play</button>
-      <button type="button" class="btn ghost" id="home-link">Back home</button>
     </div>
   </section>
 
@@ -115,23 +114,18 @@
 </dialog>
 
 <div class="overlay" id="end" hidden>
-  <div class="card">
+  <div class="card kd-card kd-results">
     <button type="button" class="close" id="closeEnd" aria-label="Close">&times;</button>
     <h2 id="endTitle">Results</h2>
-    <div class="end-top">
-      <div class="end-left">
-        <div class="final" id="finalTotal">0</div>
-        <div class="label">final score</div>
-      </div>
-      <div class="end-meta" id="endMeta"></div>
-    </div>
-    <ul class="reveal-list" id="revealList" aria-label="Correct order"></ul>
-    <details class="credits"><summary>Photo credits</summary><ul id="creditList"></ul></details>
+    <div class="kd-stats"><div><b id="finalTotal">0</b><span>score</span></div><div><b id="endCorrect">0/5</b><span>in order</span></div><div><b id="endBonus">0</b><span>bonus</span></div></div>
     <div class="beat" id="saveNote" role="status"></div>
-    <button type="button" class="btn primary" id="share">Share results</button>
-    <button type="button" class="btn" id="privateRoomEnd">Private room</button>
-    <button type="button" class="btn" data-practice id="practiceEnd">Practice</button>
-    <button type="button" class="btn" id="homeEnd">Back home</button>
+    <div class="kd-actions">
+      <button type="button" class="btn primary" id="share">Share results</button>
+      <button type="button" class="btn" data-practice id="practiceEnd">Practice</button>
+      <button type="button" class="btn" id="privateRoomEnd">Private room</button>
+      <button type="button" class="btn" id="homeEnd">Back home</button>
+    </div>
+    <details class="credits"><summary>Answers and photo credits</summary><ul class="reveal-list" id="revealList" aria-label="Correct order"></ul><ul id="creditList"></ul></details>
   </div>
 </div>
 
@@ -139,7 +133,7 @@
   <div class="card">
     <button type="button" class="close" id="roomChoiceClose" aria-label="Close">&times;</button>
     <h2>Private room</h2>
-    <div class="label">play with up to 4 friends</div>
+    <div class="label">up to 10 players</div>
     <div class="beat" id="roomNote"></div>
     <button type="button" class="btn primary" id="roomCreate">Create room</button>
     <button type="button" class="btn" id="roomJoin">Join room</button>
@@ -193,6 +187,7 @@
 <script src="puzzles.js"></script>
 <script src="daily.js"></script>
 <script src="scoring.js"></script>
+<script src="../assets/popups.js"></script>
 <script src="../assets/practice.js"></script>
 <script src="../assets/tutorial.js"></script>
 <script src="app.js"></script>

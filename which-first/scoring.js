@@ -1,13 +1,14 @@
-/* Which First scoring, on the same scale as MadeHere: five rounds of up to 40 (30 for the order, 10 for the gap), 200 in all. */
+/* Which First scoring, on the same scale as MadeHere: 35 for each picture pair in the right order, plus one 25-point years-apart bonus, 200 in all.
+ * A wrong pick ends the game. The bonus is asked once: on that last wrong pair, or on round five after a clean run. */
 (function (root) {
   'use strict';
 
   var ROUNDS = 5;
-  var POINTS_PER_CORRECT = 30;
+  var POINTS_PER_CORRECT = 35;
   // Every round is worth the same.
   var ROUND_MULTIPLIER_STEP = 0;
-  // Extra points for also guessing how many years apart the two moments are.
-  var GAP_BONUS = 10;
+  // Extra points for also guessing how many years apart the last two moments are.
+  var GAP_BONUS = 25;
   var MONTHS = [
     'January', 'February', 'March', 'April', 'May', 'June',
     'July', 'August', 'September', 'October', 'November', 'December',
@@ -102,8 +103,8 @@
     var n = rounds == null ? ROUNDS : Number(rounds);
     if (!isFinite(n) || n < 0) n = 0;
     var total = 0;
-    for (var i = 0; i < n; i += 1) total += pointsForRound(i) + GAP_BONUS;
-    return total;
+    for (var i = 0; i < n; i += 1) total += pointsForRound(i);
+    return n ? total + GAP_BONUS : 0;
   }
 
   function scoreFromResults(results) {
@@ -124,6 +125,11 @@
       score: score,
       maxScore: maxScoreForRounds(ROUNDS),
     };
+  }
+
+  // The game ends on the first wrong pick, or after the last round.
+  function endsGame(result, round) {
+    return !!result && (!result.correct || round >= ROUNDS - 1);
   }
 
   function yearsApart(pair) {
@@ -180,6 +186,7 @@
     revealLine: revealLine,
     GAP_BONUS: GAP_BONUS,
     yearsApart: yearsApart,
+    endsGame: endsGame,
     gapLabel: gapLabel,
     gapChoices: gapChoices,
   };

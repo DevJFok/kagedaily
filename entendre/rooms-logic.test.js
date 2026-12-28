@@ -28,11 +28,12 @@ test('isRoomCode rejects the daily code and non-numbers', () => {
   assert.strictEqual(R.isRoomCode('abcde'), false);
 });
 
-test('start needs 2 to 4 players while waiting', () => {
+test('start needs 2 to 10 players while waiting', () => {
   const p = n => Object.fromEntries(Array.from({ length: n }, (_, i) => ['u' + i, { name: 'p' + i }]));
   assert.strictEqual(R.canStart(p(1), 'waiting'), false);
   assert.strictEqual(R.canStart(p(2), 'waiting'), true);
-  assert.strictEqual(R.canStart(p(4), 'waiting'), true);
+  assert.strictEqual(R.canStart(p(10), 'waiting'), true);
+  assert.strictEqual(R.canStart(p(11), 'waiting'), false);
   assert.strictEqual(R.canStart(p(2), 'playing'), false);
 });
 
@@ -42,8 +43,8 @@ test('join is refused for missing, started, expired or full rooms', () => {
   assert.strictEqual(R.canJoin(null, 'x', now), 'no-room');
   assert.strictEqual(R.canJoin({ status: 'playing', createdAt: now, players: p(1) }, 'x', now), 'started');
   assert.strictEqual(R.canJoin({ status: 'waiting', createdAt: now - R.LOBBY_MS, players: p(1) }, 'x', now), 'expired');
-  assert.strictEqual(R.canJoin({ status: 'waiting', createdAt: now, players: p(4) }, 'x', now), 'full');
-  assert.strictEqual(R.canJoin({ status: 'waiting', createdAt: now, players: p(4) }, 'u1', now), null); // already inside
+  assert.strictEqual(R.canJoin({ status: 'waiting', createdAt: now, players: p(10) }, 'x', now), 'full');
+  assert.strictEqual(R.canJoin({ status: 'waiting', createdAt: now, players: p(10) }, 'u1', now), null); // already inside
   assert.strictEqual(R.canJoin({ status: 'waiting', createdAt: now, players: p(2) }, 'x', now), null);
 });
 

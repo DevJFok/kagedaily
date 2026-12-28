@@ -26,7 +26,7 @@ const BOARD_GAMES = registry.ids((g) => g.on_leaderboard && (g.id !== 'orderup' 
 
 const VIEWS = ['overall'].concat(BOARD_GAMES);
 const DEFAULT_LIMIT = 20;
-const MAX_LIMIT = 50;
+const MAX_LIMIT = 500;
 const { isOffensive } = require('./nameFilter');
 const HANDLE_RE = /^[A-Za-z][A-Za-z0-9_-]{2,15}$/;
 

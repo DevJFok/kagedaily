@@ -409,3 +409,13 @@ body.has-site-chrome > .site-auth-error { flex: 0 0 auto; width: 100%; }
 .howto-dialog h2 { margin: 0 0 10px; font-size: 1.25rem; }
 .howto-dialog button { min-height: 44px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
 .howto-dialog form button { width: 100%; background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+
+/* Start and results popups, matching the live games. */
+body { --kd-accent: var(--accent); --kd-accent-ink: var(--accent-ink); }
+.start-gate { justify-content: center; align-items: center; }
+.start-gate .card { margin: auto; flex: 0 0 auto; text-align: center; max-width: 400px; width: 100%; }
+.kd-card h2, .kd-card .meta { font-family: Newsreader, "Palatino Linotype", Palatino, Georgia, serif; }
+.kd-card .kd-buttons > .btn, .kd-card .kd-actions > .btn { margin-top: 0; }
+.kd-results { text-align: center; }
+.kd-results .credits { text-align: left; margin: 6px 0 0; }
+.kd-results .reveal-list { margin-top: 4px; }

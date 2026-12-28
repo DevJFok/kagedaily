@@ -139,3 +139,12 @@ test('a day runs easy to hard and each topic opens with far-apart blocks', () =>
     assert.ok(Math.min(Math.abs(order[2] - order[0]), Math.abs(order[2] - order[1])) >= 8);
   }
 });
+
+test('the fun fact is sent only once a topic is finished, and every topic has one', () => {
+  const facts = require('../lib/orderupFacts');
+  for (const t of require('../data/orderup-topics.json').topics) assert.ok(facts[t.id], t.id);
+  assert.equal(view(day, freshRun()).fact, null);
+  const one = judge(day, freshRun(), 0, 1, rightIndex(freshRun())).run;
+  const over = judge(day, one, 0, 2, wrongIndex(one)).run;
+  assert.equal(view(day, over, 0).fact, facts[day.topics[0].topic_id]);
+});

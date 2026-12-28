@@ -17,8 +17,8 @@
       { title: 'See how close', img: 'madehere-2', steps: ['Your distance from the nearest valid site.', 'Points for this product: up to 35. The right continent or landing within 400 km helps. A pin within 25 km earns 5 extra. Five products, 200 at most.'] },
     ],
     'which-first': [
-      { title: 'Pick the earlier one', img: 'which-first-1', steps: ['Today’s theme.', 'Two pictures with their names. Tap the one that came first.', 'Your score.'] },
-      { title: 'Then how far apart', img: 'which-first-2', steps: ['The years appear, with who took each photo.', 'Guess the number of years between them for a bonus.', 'Right order: 30 points. Right gap: 10 more. 200 in all.'] },
+      { title: 'Pick the earlier one', img: 'which-first-1', steps: ['Today’s theme.', 'Two pictures with their names. Tap the one that came first.', 'One wrong pick ends the run.'] },
+      { title: 'One bonus', img: 'which-first-2', steps: ['Asked once, on your last pair, before the years show.', 'Guess the number of years between them.', 'Each right pair: 35 points. Right gap: 25 more. 200 in all.'] },
     ],
     orderup: [
       { title: 'Place the block', img: 'orderup-1', steps: ['Drag the new block to where it belongs, highest on top.', 'Or move it with the arrows.', 'Press Place it.', 'What the next correct block is worth.'] },

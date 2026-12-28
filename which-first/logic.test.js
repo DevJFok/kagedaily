@@ -50,5 +50,13 @@ test('years-apart choices include the answer once', () => {
       assert.equal(c.filter((n) => n === gap).length, 1);
     }
   }
-  assert.equal(scoring.scoreFromResults([{ correct: true, gapCorrect: true }, { correct: false, gapCorrect: true }]).score, 50);
+  assert.equal(scoring.scoreFromResults([{ correct: true, gapCorrect: true }, { correct: false, gapCorrect: true }]).score, 85);
+});
+
+test('one wrong pick ends the run, and a clean run ends at round five', () => {
+  assert.equal(scoring.endsGame({ correct: false }, 0), true);
+  assert.equal(scoring.endsGame({ correct: true }, 0), false);
+  assert.equal(scoring.endsGame({ correct: true }, scoring.ROUNDS - 1), true);
+  const clean = Array.from({ length: 5 }, (_, i) => ({ correct: true, gapCorrect: i === 4 ? true : undefined }));
+  assert.equal(scoring.scoreFromResults(clean).score, 200);
 });
