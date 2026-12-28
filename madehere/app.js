@@ -289,7 +289,7 @@
       return;
     }
     var high = Math.max(scoring.toCurrentScale(readJson(HIGH_KEY, 0) || 0), state.total);
-    writeJson(HIGH_KEY, high);
+    if (!roomCode) writeJson(HIGH_KEY, high);
     var streak = readJson(STREAK_KEY, { count: 0, lastDate: '' });
     if (state.mode === 'daily' && !roomCode) {
       var played = readJson(PLAYED_KEY, []);
@@ -485,11 +485,14 @@
       apiName: 'MadeHereRooms',
       nickKey: 'madehere_nick',
       untimed: true,
+      playAgain: true,
       gameDate: function () { return today(); },
       getPuzzle: function () {
         if (!catalog.length) throw new Error('Today’s MadeHere products are not ready yet.');
         var date = today();
-        return { date: date, ids: dailyProducts(date).map(function (p) { return p.id; }) };
+        // Never today's or this week's products, and a new set every game.
+        var picked = dailyApi.pickPractice(notToday(catalog, date), dailyApi.ROUNDS, Date.now());
+        return { date: date, ids: picked.map(function (p) { return p.id; }) };
       },
       startRound: function (code, puzzle) {
         startRoom(code, puzzle);
@@ -499,7 +502,8 @@
         show('start', false);
         show('reveal', false);
       },
-      onCloseToStart: function () {
+      onCloseToStart: function (playedRound) {
+        if (playedRound) { root.location.reload(); return; }
         roomCode = null;
         if (state && state.done) show('end', true);
         else show('start', true);

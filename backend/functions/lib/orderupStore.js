@@ -138,7 +138,14 @@ function createOrderUpStore(db) {
     return true;
   }
 
-  return { copyOnce, topics, day, pastDays, readDay, run, place, markRecorded, saveTopic, schedule, setDay };
+  // The topic ids a date has, or has been given: fixed day, then the admin's pick, then the code's plan.
+  async function planned(date) {
+    const [fixed, picked] = await Promise.all([db.doc(`${SCHEDULE}/${date}`).get(), db.doc(`${PICKS}/${date}`).get()]);
+    if (isDay(fixed)) return fixed.data().topics.map((t) => t.topic_id);
+    return picked.exists ? picked.data().topic_ids : PLAN[date];
+  }
+
+  return { planned, copyOnce, topics, day, pastDays, readDay, run, place, markRecorded, saveTopic, schedule, setDay };
 }
 
 module.exports = { createOrderUpStore };

@@ -578,7 +578,7 @@
   function finish() {
     if (state.finished || !state.daily) return;
     state.finished = true;
-    markFinished();
+    if (!roomCode) markFinished(); // a room round doesn't use up the daily round
     lockPlay();
     if (PRACTICE) {
       $('reopen').hidden = true;
@@ -779,11 +779,6 @@
     }
   }
 
-  function todayPuzzlePayload() {
-    if (!state.daily) return null;
-    return { category: state.daily.category, date: state.daily.date };
-  }
-
   function startRoom(code, puzzle, deadlineMs) {
     var curated = root.EntendreRemote && root.EntendreRemote.curated;
     var date = (puzzle && puzzle.date) || root.StaircaseDaily.gameDate(new Date());
@@ -840,19 +835,14 @@
       nickKey: 'staircase_nick',
       roundMs: DURATION_MS,
       gameDate: function () { return root.StaircaseDaily.gameDate(new Date()); },
+      playAgain: true,
       getPuzzle: function () {
-        return ready.then(function () {
-          var p = todayPuzzlePayload();
-          if (p) return p;
-          return loadSchedule().then(function (schedule) {
-            var date = root.StaircaseDaily.gameDate(new Date());
-            var resolved = root.StaircaseDaily.resolveDaily(
-              root.EntendreRemote.curated, date, schedule, entendreExclude(date)
-            );
-            if (!resolved.daily) throw new Error('Today’s staircase is not ready yet.');
-            state.daily = resolved.daily;
-            return todayPuzzlePayload();
-          });
+        // A random category that is not this week's daily one, new every game.
+        return loadSchedule().then(function (schedule) {
+          var date = root.StaircaseDaily.gameDate(new Date());
+          var pick = practiceDaily(schedule, date);
+          if (!pick) throw new Error('No room category is ready yet.');
+          return { category: pick.category, date: date };
         });
       },
       startRound: function (code, puzzle, deadlineMs) {
@@ -861,8 +851,8 @@
       hideOverlays: function () {
         if ($('end')) $('end').hidden = true;
       },
-      onCloseToStart: function () {
-        /* stay on the game board */
+      onCloseToStart: function (playedRound) {
+        if (playedRound) root.location.reload();
       }
     });
   });

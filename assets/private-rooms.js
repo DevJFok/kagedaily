@@ -31,6 +31,7 @@
     var lobbyTick = null, resultsTick = null, busy = false, myDone = false;
     var myDetail = null, viewUid = null, roundInfo = null, myName = '';
     var formMode = 'create';
+    var playedRound = false; // a room round replaced the board, so leaving should start the page fresh
 
     function cfg() { return root.ENTENDRE_FIREBASE || {}; }
     function enabled() {
@@ -74,7 +75,7 @@
 
     function closeToStart() {
       showOnly(null);
-      if (typeof opts.onCloseToStart === 'function') opts.onCloseToStart();
+      if (typeof opts.onCloseToStart === 'function') opts.onCloseToStart(playedRound);
       else if ($('start')) $('start').hidden = false;
     }
 
@@ -311,6 +312,7 @@
       setTimeout(function () {
         if (code !== roundCode) return;
         showOnly(null);
+        playedRound = true;
         opts.startRound(roundCode, puzzle, deadline);
       }, wait);
     }
