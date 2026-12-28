@@ -38,6 +38,6 @@ test('the first start wins', async () => {
 
 test('archived games are marked so their score posts are refused', () => {
   const { isArchived } = require('../lib/games');
-  for (const id of ['entendre', 'gallery', 'which-first', 'stock']) assert.ok(isArchived(id), id);
-  for (const id of ['staircase', 'word-chain', 'madehere', 'orderup', 'breach', 'nope']) assert.ok(!isArchived(id), id);
+  for (const id of ['entendre', 'gallery', 'which-first', 'stock', 'breach']) assert.ok(isArchived(id), id);
+  for (const id of ['staircase', 'word-chain', 'madehere', 'orderup', 'nope']) assert.ok(!isArchived(id), id);
 });
