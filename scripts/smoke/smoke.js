@@ -156,8 +156,8 @@ async function finishRoomRound(game, page) {
   if (game === 'word-chain' || game === 'staircase') {
     const finish = (await seen(page, '#finish')) ? '#finish' : '#kdFinish';
     await page.click(finish);
-    await sleep(600);
-    if (!(await seen(page, '#roomResults')) && (await seen(page, finish))) await page.click(finish);
+    try { await need(page, '#roomResults', 8000); }
+    catch (e) { await page.click(finish, { timeout: 3000 }).catch(() => {}); }
   }
   if (game === 'orderup') {
     for (let k = 0; k < 30 && !(await seen(page, '#roomResults')); k++) {
@@ -192,6 +192,7 @@ async function rooms(p) {
   try {
     const games = [['word-chain', '#input'], ['madehere', '#lockBtn'], ['staircase', '#input'], ['orderup', '#placeBtn']];
     for (const [game, live] of games) {
+      let step = 'open';
       try {
         await p.bringToFront();
         await p.goto(BASE + '/' + game + '/', { waitUntil: 'load', timeout: 45000 });
@@ -212,12 +213,16 @@ async function rooms(p) {
         for (let again = 0; again < 2; again++) {
           await p.bringToFront();
           await p.locator('#lobbyStart:not([disabled])').waitFor({ timeout: 20000 });
+          step = 'start';
           await p.click('#lobbyStart');
           await need(p, live, 45000);
           await need(guest, live, 45000);
           await p.screenshot({ path: path.join(OUT, 'room-' + game + '-play.png') });
+          step = 'host finish';
           await finishRoomRound(game, p);
+          step = 'guest finish';
           await finishRoomRound(game, guest);
+          step = 'results';
           await p.bringToFront();
           await need(p, '#roomAgain:not([disabled])', 60000);
           const board = await p.locator('#roomRank').innerText();
@@ -233,7 +238,7 @@ async function rooms(p) {
         console.log('::notice title=' + TARGET + ' ' + game + ' room::two games played in one room OK');
       } catch (e) {
         const note = await p.locator('#roomFormErr').textContent().catch(() => '');
-        failed.push(game + ' room: ' + e.message.split('\n')[0] + ' ' + (note || ''));
+        failed.push(game + ' room at ' + step + ': ' + e.message.split('\n').slice(0, 12).join(' ') + ' ' + (note || ''));
         console.log('::error title=' + TARGET + ' ' + game + ' room::' + clean(failed[failed.length - 1]));
       }
     }
