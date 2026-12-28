@@ -12,7 +12,11 @@
   var firstVisit = !read('orderup_seen', 0) && !read('orderup_played', []).length;
   // Practice: past rankings, nothing saved or counted. See assets/practice.js.
   var P = root.KagePractice;
-  var PRACTICE = !!(P && P.active);
+  var PRACTICE = !!(P && P.active) && !/[?&]room=/.test(root.location.search);
+  // Private room: one topic for everyone, two minutes, judged by the server like the daily game.
+  var ROOM_MS = 120000;
+  var room = null;    // { topic, seed, placed, forgiven, over, deadline, done } while a room game is on
+  var roomTimer = 0;
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -27,7 +31,7 @@
   function write(key, v) { try { root.localStorage.setItem(key, JSON.stringify(v)); } catch (e) { /* private mode */ } }
 
   // App Check starts after the page loads, so the first request can be a moment early: retry a 401.
-  function call(method, body, tries) {
+  function call(method, body, tries, query) {
     var acct = root.EntendreAccount;
     return acct.ensurePlayer().then(function (user) {
       if (!user) throw new Error('no player');
@@ -39,11 +43,11 @@
         init.headers['Content-Type'] = 'text/plain;charset=utf-8';
         init.body = JSON.stringify(body);
       }
-      return root.fetch(API + (PRACTICE && method === 'GET' ? '?practice=1' : ''), init);
+      return root.fetch(API + (query || (PRACTICE && method === 'GET' ? '?practice=1' : '')), init);
     }).then(function (res) {
-      if (res.status === 401 && (tries || 0) < 6) return wait(700).then(function () { return call(method, body, (tries || 0) + 1); });
+      if (res.status === 401 && (tries || 0) < 6) return wait(700).then(function () { return call(method, body, (tries || 0) + 1, query); });
       return res.json().then(function (data) {
-        if (!data || (!data.stack && !data.error)) throw new Error('bad reply ' + res.status);
+        if (!data || (!data.stack && !data.topic && !data.error)) throw new Error('bad reply ' + res.status);
         data.status = res.status;
         return data;
       });
@@ -79,7 +83,7 @@
 
   // The homepage reads these to mark the game as played.
   function remember() {
-    if (PRACTICE || !state.day_over) return;
+    if (PRACTICE || room || !state.day_over) return;
     var played = read('orderup_played', []);
     if (played.indexOf(state.date) < 0) write('orderup_played', played.concat(state.date));
     var scores = read('orderup_scores', {});
@@ -247,6 +251,10 @@
     else $('meta').textContent = 'data: ' + state.as_of;
     $('barTitle').textContent = state.title;
     $('barCount').textContent = state.placed + '/' + state.total;
+    if (room) {
+      $('kicker').textContent = 'OrderUp private room · highest to lowest';
+      clock();
+    }
     var label = String(state.value_label || 'value').toLowerCase();
     $('topLabel').textContent = '▲ Highest ' + label;
     $('bottomLabel').textContent = '▼ Lowest ' + label;
@@ -421,7 +429,12 @@
     try { handle = root.EntendreAccount.localHandle() || ''; } catch (e) { handle = ''; }
     var move = { date: state.date, round: state.round, step: state.placed + 1, index: index, display_name: handle };
     if (PRACTICE) move.practice = state.practice;
+    if (room) move = { room: { topic: room.topic, seed: room.seed, placed: room.placed, forgiven: room.forgiven, over: room.over }, step: move.step, index: index };
+    var game = loadRun;
     call('POST', move).then(function (data) {
+      if (game !== loadRun) return; // the room moved on to another game
+      if (room && room.done) return; // time ran out while this was being checked
+      if (room && data.room) { room.placed = data.room.placed; room.forgiven = data.room.forgiven; room.over = data.room.over; }
       if (!data.stack) {
         busy = false;
         if (data.error === 'new day') { message('A new ranking is up.'); load(); return; }
@@ -434,7 +447,7 @@
       state = data;
       remember();
       firstVisit = false;
-      if (!PRACTICE && data.day_over && window.KageGuest) {
+      if (!PRACTICE && !room && data.day_over && window.KageGuest) {
         var player = window.EntendreAccount.session && window.EntendreAccount.session();
         if (player && player.isAnonymous) window.KageGuest.announce(handle);
       }
@@ -465,6 +478,7 @@
         message('');
       }
     }).catch(function () {
+      if (game !== loadRun || (room && room.done)) return;
       busy = false;
       $('placeBtn').disabled = false;
       message('Couldn’t check that. Try again.');
@@ -483,6 +497,7 @@
 
   function showResult() {
     clearTimeout(resultTimer);
+    if (room) { finishRoom(); return; }
     if (!state || !state.over) return;
     if (PRACTICE && state.day_over) {
       P.finished('Both topics filled', 'You scored ' + state.day_score + ' points in practice. Nothing was saved.');
@@ -523,6 +538,53 @@
       if (state.won) [0, 350, 700].forEach(function (t) { setTimeout(function () { confetti(root.innerWidth / 2, root.innerHeight / 3, 45); }, t); });
     }
     if (done && root.ScoreCurve) root.ScoreCurve.show({ game: 'orderup', date: state.date, a: 'orderup', b: 'daily', score: state.day_score });
+  }
+
+  // Time left, shown on the bar that stays on screen.
+  function clock() {
+    if (!room || !state || !state.stack) return;
+    var left = Math.max(0, Math.ceil((room.deadline - Date.now()) / 1000));
+    var time = Math.floor(left / 60) + ':' + ('0' + (left % 60)).slice(-2);
+    $('barCount').textContent = state.placed + '/' + state.total + ' · ' + time;
+    $('meta').textContent = time + ' left';
+  }
+
+  function finishRoom() {
+    if (!room || room.done) return;
+    room.done = true;
+    clearInterval(roomTimer);
+    clearTimeout(resultTimer);
+    busy = true;
+    $('dock').hidden = true;
+    if (root.OrderUpRooms) root.OrderUpRooms.finished(state && state.score ? state.score : 0, {});
+  }
+
+  function startRoom(puzzle, deadline) {
+    var game = ++loadRun;
+    clearInterval(roomTimer);
+    clearTimeout(resultTimer);
+    room = { topic: puzzle.topic, seed: puzzle.seed, placed: 0, forgiven: false, over: false, deadline: deadline || Date.now() + ROOM_MS, done: false };
+    state = null;
+    busy = true;
+    firstVisit = false;
+    $('startGate').hidden = true;
+    $('board').hidden = true;
+    $('dock').hidden = true;
+    $('title').textContent = 'Loading the room’s ranking…';
+    message('');
+    roomTimer = setInterval(function () {
+      if (Date.now() >= room.deadline) finishRoom(); else clock();
+    }, 500);
+    call('POST', { room: { topic: room.topic, seed: room.seed, placed: 0, forgiven: false, over: false } }).then(function (data) {
+      if (game !== loadRun || room.done) return;
+      if (!data.stack) throw new Error(data.error);
+      state = data;
+      busy = false;
+      render();
+      root.scrollTo(0, 0);
+    }).catch(function () {
+      if (game === loadRun) message('Couldn’t load the room’s ranking.');
+    });
   }
 
   function shareText() {
@@ -571,6 +633,30 @@
       onAuthChange: function () {
         var user = root.EntendreAccount.current && root.EntendreAccount.current();
         if (user && uid && user.uid !== uid) { uid = user.uid; load(); }
+      }
+    });
+  }
+  if (root.PrivateRooms && !PRACTICE) {
+    root.PrivateRooms.mount({
+      gameId: 'orderup',
+      apiName: 'OrderUpRooms',
+      nickKey: 'orderup_nick',
+      roundMs: ROOM_MS,
+      playAgain: true,
+      getPuzzle: function () {
+        return call('GET', null, 0, '?room=new').then(function (data) {
+          if (!data.topic) throw new Error('No room ranking is ready yet.');
+          return { topic: data.topic, seed: data.seed };
+        });
+      },
+      startRound: function (code, puzzle, deadline) { startRoom(puzzle, deadline); },
+      hideOverlays: function () {
+        clearTimeout(resultTimer);
+        if ($('result').open) $('result').close();
+      },
+      onCloseToStart: function (playedRound) {
+        if (playedRound) { root.location.reload(); return; }
+        $('startGate').hidden = false;
       }
     });
   }

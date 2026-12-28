@@ -19,7 +19,7 @@
 }
 .kd-card .kd-actions > .btn.primary:not(#_):not(#__) { width: 100%; }
 .kd-card .kd-buttons > .btn[hidden]:not(#_):not(#__), .kd-card .kd-actions > .btn[hidden]:not(#_):not(#__) { display: none; }
-body.kd-practice .kd-start [data-practice]:not(#_) { display: none !important; }
+body.kd-practice .kd-start #privateRoom:not(#_), body.kd-practice .kd-start [data-practice]:not(#_) { display: none !important; }
 
 .kd-stats { display: flex; align-items: flex-end; gap: 6px; margin: 6px 0 2px; }
 .kd-stats > div { flex: 1 1 0; min-width: 0; }

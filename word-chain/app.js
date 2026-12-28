@@ -732,6 +732,8 @@
       .catch(function () { return null; });
   }
 
+  var todays = null; // today's letter and theme, which rooms leave alone
+
   function start() {
     state.used = new Set();
     state.chain = [];
@@ -776,6 +778,7 @@
         daily = { date: daily.date, letter: round.letter, theme: round.theme };
       }
       state.daily = daily;
+      todays = daily;
       beginAfterDict(daily);
     }, function () {
       $('loading').textContent = 'Could not load the word list.';
@@ -835,6 +838,7 @@
       getPuzzle: function () {
         // Every room game has its own letter and theme, so friends can play again and again.
         var round = root.WordChainDaily.randomRound();
+        for (var i = 0; todays && i < 20 && (round.letter === todays.letter || round.theme === todays.theme); i++) round = root.WordChainDaily.randomRound();
         return { date: root.WordChainDaily.gameDate(new Date()), letter: round.letter, theme: round.theme };
       },
       startRound: function (code, puzzle, deadlineMs) {
@@ -843,7 +847,8 @@
       hideOverlays: function () {
         if ($('end')) $('end').hidden = true;
       },
-      onCloseToStart: function () {
+      onCloseToStart: function (playedRound) {
+        if (playedRound) { root.location.reload(); return; }
         if (!state.started && $('startGate')) $('startGate').hidden = false;
       }
     });

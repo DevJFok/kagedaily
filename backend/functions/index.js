@@ -21,6 +21,7 @@ const {
 const { orderUpEnabled, view, dayOver, totalScore, readyTopics, checkTopic, PER_DAY } = require('./lib/orderupService');
 const { createOrderUpStore } = require('./lib/orderupStore');
 const orderUpPractice = require('./lib/orderupPractice');
+const orderUpRoom = require('./lib/orderupRoom');
 const feedback = require('./lib/feedback');
 const photos = require('./lib/madeHerePhotos');
 const media = require('./lib/media');
@@ -1280,6 +1281,7 @@ exports.adminFeedback = onRequest({ region: 'us-central1', cors: false, maxInsta
 // OrderUp. GET /api/orderup returns today's run; POST judges one placement { round, step, index }.
 // The player is identified by their ID token (Google or anonymous): one run per player per day.
 if (orderUpEnabled(process.env)) {
+  let roomPool = null; // one day's room topics, kept while this instance runs
   exports.orderup = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(10) }, async (req, res) => {
     cors(req, res);
     if (req.method === 'OPTIONS') return res.status(204).end();
@@ -1299,6 +1301,13 @@ if (orderUpEnabled(process.env)) {
       if (!day) return res.status(503).json({ ok: false, error: 'no puzzle today' });
       // Practice plays past days' topics and writes nothing.
       const sent = req.method === 'POST' ? bodyOf(req) : null;
+      if (sent ? sent.room !== undefined : req.query.room === 'new') {
+        if (!roomPool || roomPool.date !== today) {
+          roomPool = { date: today, topics: await orderUpRoom.pool(await store.topics(), day, store.planned) };
+        }
+        const out = orderUpRoom.handle({ today: day, body: sent, topics: roomPool.topics });
+        return res.status(out.status).json(out.body);
+      }
       if (sent ? sent.practice !== undefined : req.query.practice === '1') {
         const out = await orderUpPractice.handle({ today: day, body: sent, readDay: store.readDay, pastDays: store.pastDays });
         return res.status(out.status).json(out.body);
