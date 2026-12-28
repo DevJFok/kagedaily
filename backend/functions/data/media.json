@@ -3045,26 +3045,6 @@
   "modified": "resized",
   "game": "orderup"
  },
- "topic:mlb-home-runs": {
-  "source": "wikimedia",
-  "source_url": "https://commons.wikimedia.org/wiki/File:Zack_Greinke_on_July_29,_2009.jpg",
-  "file": "File:Zack Greinke on July 29, 2009.jpg",
-  "author": "Keith Allison on Flickr",
-  "licence": "CC BY-SA 2.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
-  "restrictions": "",
-  "ad_use_ok": true,
-  "mime": "image/jpeg",
-  "date_checked": "2026-12-28",
-  "checked_by": "script, from the Commons record",
-  "requested": "baseball ball",
-  "path": "/orderup/photos/mlb-home-runs.webp",
-  "width": 500,
-  "height": 505,
-  "bytes": 43524,
-  "modified": "resized",
-  "game": "orderup"
- },
  "topic:nba-assists": {
   "source": "wikimedia",
   "source_url": "https://commons.wikimedia.org/wiki/File:Crisler_Arena,_UM_Basketball,_wide_angle_court_view,_vs_Indiana_1993.jpg",
