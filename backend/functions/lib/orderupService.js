@@ -4,6 +4,7 @@
 // The day opens with an easy ranking, then a medium or hard one, and each topic opens with blocks that are far apart.
 // No Firebase imports here, so the rules can be tested with an in-memory store.
 const FACTS = require('./orderupFacts');
+const media = require('./media');
 const { projectId, STAGING_PROJECT, PROD_PROJECT } = require('./instanceLimits');
 
 const { iconFor } = require('./orderupIcons');
@@ -14,6 +15,13 @@ const PER_DAY = 2;
 
 function orderUpEnabled(env = process.env) {
   return [STAGING_PROJECT, PROD_PROJECT].includes(projectId(env));
+}
+
+// Our copy of the topic's photo, with its credit (see scripts/fetch-photos.py).
+function factPhoto(topicId, records = media.records) {
+  const m = records[`topic:${topicId}`];
+  if (!media.complete(m)) return null;
+  return { src: m.path, credit: `${m.author} \u00b7 ${m.licence} \u00b7 resized`, page: m.source_url };
 }
 
 // 2 points for each of the first ten correct placements, 3 for each of the next ten: 50 a topic, 100 a day.
@@ -148,6 +156,7 @@ function view(day, run, round = currentRound(run)) {
     title: topic.title,
     value_label: topic.value_label,
     fact: r.over ? FACTS[topic.topic_id] || null : null,
+    fact_photo: r.over ? factPhoto(topic.topic_id) : null,
     as_of: topic.as_of,
     source_url: topic.source_url,
     total: PLACEMENTS,

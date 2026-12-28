@@ -23,6 +23,34 @@
     locked: false,
   };
 
+  var facts = {};
+  var factTimer = 0;
+  fetch('facts.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { facts = j; }).catch(function () {});
+
+  // One fun fact for each pair, with the picture it is about, shown once the years are out.
+  function showFact(pair) {
+    var entry = facts[pair.id];
+    var img = entry && [pair.a, pair.b].filter(function (x) { return x.src.indexOf('/' + entry[0] + '.jpg') >= 0; })[0];
+    if (!img) return;
+    $('factPhoto').src = img.src;
+    $('factPhoto').alt = img.caption || '';
+    $('factTitle').textContent = img.caption || '';
+    $('factText').textContent = entry[1];
+    var link = creditLink(img.src);
+    $('factCredit').textContent = '';
+    if (link) $('factCredit').appendChild(link);
+    $('factPop').showModal();
+  }
+
+  function factSoon(pair) {
+    clearTimeout(factTimer);
+    var round = state.round;
+    factTimer = setTimeout(function () {
+      if (state.finished || state.round !== round || $('play').hidden || document.querySelector('dialog[open]')) return;
+      showFact(pair);
+    }, 900);
+  }
+
   function loadSchedule() {
     var day = root.WhichFirstDaily.gameDate(new Date());
     var url = '/api/archive?game=which-first&day=' + encodeURIComponent(day);
@@ -203,6 +231,7 @@
     $('prompt').className = 'prompt ' + (result.correct ? 'ok' : 'bad');
     showGap(result);
     $('after').hidden = false;
+    if (reveal) factSoon(pair);
   }
 
   function showGap(result) {
