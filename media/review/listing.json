@@ -1,155 +1,32 @@
 {
- "hersheys-kisses": [
+ "fazioli-grand-a": [],
+ "fazioli-grand-b": [],
+ "fazioli-grand-c": [],
+ "royal-delft-a": [
   {
    "n": 0,
-   "file": "File:Hershey's KISSES Chocolate Flavors Written on Paper Plume.jpg",
-   "author": "Kfarren23",
+   "file": "File:De Porceleyne Fles 0349.JPG",
+   "author": "Muesse",
+   "licence": "CC BY 3.0"
+  }
+ ],
+ "royal-delft-b": [],
+ "royal-delft-c": [],
+ "tusker-lager-a": [
+  {
+   "n": 0,
+   "file": "File:Tusker beer bottle with beer glass, Wikimania 2025 (01).jpg",
+   "author": "Bahnfrend",
    "licence": "CC BY-SA 4.0"
   }
  ],
- "tim-tam": [
+ "tusker-lager-b": [
   {
    "n": 0,
-   "file": "File:Tim tam.jpg",
-   "author": "Unknown author",
-   "licence": "CC BY-SA 3.0"
-  }
- ],
- "pilsner-urquell": [
-  {
-   "n": 0,
-   "file": "File:A bottle of Pilsner Urquell.jpg",
-   "author": "M4r51n",
-   "licence": "CC BY-SA 4.0"
-  }
- ],
- "maldon-salt": [
-  {
-   "n": 0,
-   "file": "File:Maldon Sea Salt flakes.jpg",
-   "author": "Couiros22",
-   "licence": "CC BY-SA 4.0"
-  }
- ],
- "walkers-shortbread": [
-  {
-   "n": 0,
-   "file": "File:Walkers Shortbread cookies.jpg",
-   "author": "Glane23",
-   "licence": "CC BY-SA 4.0"
-  }
- ],
- "laphroaig-10": [
-  {
-   "n": 0,
-   "file": "File:Laphroaig 10.jpg",
-   "author": "Thomon",
-   "licence": "CC BY-SA 4.0"
-  }
- ],
- "yamazaki-12": [
-  {
-   "n": 0,
-   "file": "File:The Yamazaki Single Malt Whisky Aged 12 years.JPG",
-   "author": "Look Sharp!",
-   "licence": "CC BY-SA 3.0"
-  }
- ],
- "zildjian-cymbal": [
-  {
-   "n": 0,
-   "file": "File:2006-07-06 Crash Zildjian 14.jpg",
-   "author": "Stephan Czuratis ( Jazz-face )",
-   "licence": "CC BY-SA 2.5"
-  }
- ],
- "buck-110": [
-  {
-   "n": 0,
-   "file": "File:Buck 110 (4969712716).jpg",
-   "author": "James Case from Philadelphia, Mississippi, U.S.A.",
-   "licence": "CC BY 2.0"
-  }
- ],
- "airstream": [
-  {
-   "n": 0,
-   "file": "File:Airstream travel trailer, Lakolk beach, Rømø island, Denmark (2024-08-19).jpg",
-   "author": "Olgierd Rudak",
-   "licence": "CC BY-SA 4.0"
-  }
- ],
- "ducati-panigale-v4": [
-  {
-   "n": 0,
-   "file": "File:Ducati Panigale V4 - Tuning World Bodensee 2018, Friedrichshafen (OW1A0484).jpg",
-   "author": "Matti Blume",
-   "licence": "CC BY-SA 4.0"
-  }
- ],
- "embraer-e195-e2": [
-  {
-   "n": 0,
-   "file": "File:Embraer E195-E2, Air Show 2019, Le Bourget (SIAE0998).jpg",
-   "author": "Matti Blume",
-   "licence": "CC BY-SA 4.0"
-  }
- ],
- "rm-williams-boots": [
-  {
-   "n": 0,
-   "file": "File:Boots in the RM Williams factory shop September 2025.jpg",
-   "author": "Nick-D",
-   "licence": "CC BY-SA 4.0"
-  }
- ],
- "ritter-sport": [
-  {
-   "n": 0,
-   "file": "File:Ritter Sport dark chocolate with marzipan 2.jpg",
-   "author": "Mx. Granger",
+   "file": "File:Tusker Lager.jpg",
+   "author": "Floydcommatyke",
    "licence": "CC0"
   }
  ],
- "lurpak": [
-  {
-   "n": 0,
-   "file": "File:Lurpak Butter 250g unsalted UK market.jpg",
-   "author": "Charles01",
-   "licence": "CC BY-SA 3.0"
-  }
- ],
- "fazioli-grand": [
-  {
-   "n": 0,
-   "file": "File:Alberto Portugheis 70th birthday concert.jpg",
-   "author": "Mcaughtry",
-   "licence": "CC BY-SA 3.0"
-  }
- ],
- "big-green-egg": [
-  {
-   "n": 0,
-   "file": "File:Xl big green egg.jpg",
-   "author": "Mfield",
-   "licence": "CC BY-SA 4.0"
-  }
- ],
- "mahindra-thar": [
-  {
-   "n": 0,
-   "file": "File:Mahindra Thar ROXX on dirt.jpg",
-   "author": "The Drivers Hub",
-   "licence": "CC BY 4.0"
-  }
- ],
- "royal-delft": [
-  {
-   "n": 0,
-   "file": "File:Delft blue tulip vase pyramid.jpg",
-   "author": "Adenosine Triphosphate",
-   "licence": "CC BY-SA 4.0"
-  }
- ],
- "tusker-lager": []
+ "tusker-lager-c": []
 }
