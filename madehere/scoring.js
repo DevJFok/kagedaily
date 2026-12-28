@@ -9,13 +9,13 @@
   // Share emoji by closeness out of 100 (distance only, before bonuses). Keep in sync
   // with the project note "kage-daily-scoring-notes".
   var BANDS = [[100, '🎯'], [95, '🔥'], [85, '👑'], [70, '👏'], [50, '👍'], [25, '😐'], [0, '😬']];
-  // A round is worth up to 35 (distance, helped by continent/country), plus 5 for a perfect pin: 40.
-  // Five rounds: 200.
-  var MAX_ROUND = 35;
-  var PERFECT_BONUS = 5;
-  var CONTINENT_BONUS = 2;
-  var COUNTRY_BONUS = 4;
-  var MAX_GAME = 200;
+  // A round is worth up to 17 (distance, helped by continent/country), or 20 for a perfect pin.
+  // Five rounds: 100.
+  var MAX_ROUND = 17;
+  var PERFECT_BONUS = 3;
+  var CONTINENT_BONUS = 1;
+  var COUNTRY_BONUS = 2;
+  var MAX_GAME = 100;
   var OLD_MAX_GAME = 26200;
 
   function toRad(d) { return d * Math.PI / 180; }

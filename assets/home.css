@@ -1,4 +1,9 @@
-.slides { touch-action: pan-y; }
+.slides { touch-action: pan-y; position: relative; }
+.slide-arrow { position: absolute; top: 102px; width: 36px; height: 36px; padding: 0 0 4px; border-radius: 50%; border: 1px solid rgba(244, 239, 230, 0.4); background: rgba(0, 0, 0, 0.6); color: #fff; font: 600 24px/1 system-ui, sans-serif; cursor: pointer; z-index: 2; }
+.slide-arrow.prev { left: 6px; }
+.slide-arrow.next { right: 6px; }
+.trending-title { margin: 8px 0 0; }
+.bar-score.bar-play { background: #f0c56a; color: #1b1710; padding: 9px 20px; }
 .slide { position: relative; height: 340px; border-radius: 18px; overflow: hidden; border: 1px solid #38342e; }
 .slide[hidden] { display: none; }
 .slide-shot { height: 240px; }

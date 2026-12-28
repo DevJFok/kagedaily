@@ -24,7 +24,7 @@ const BOARD_GAMES = registry.ids((g) => g.on_leaderboard && (g.id !== 'orderup' 
 
 const VIEWS = ['overall'].concat(BOARD_GAMES);
 const DEFAULT_LIMIT = 20;
-const MAX_LIMIT = 50;
+const MAX_LIMIT = 500;
 const { isOffensive } = require('./nameFilter');
 const HANDLE_RE = /^[A-Za-z][A-Za-z0-9_-]{2,15}$/;
 
@@ -113,6 +113,12 @@ function buildEntry({ uid, name, gameId, score, otherScores, otherScore, previou
   const games = gamesFor();
   const scores = emptyScores();
   let total = 0;
+  // When each game's score was first saved, to break ties.
+  const reached = {};
+  games.forEach((g) => {
+    const at = g === gameId ? now.getTime() : previous && previous[`${g}_at`];
+    if (at) reached[`${g}_at`] = at;
+  });
   games.forEach((g) => {
     let v = null;
     if (g === gameId) {
@@ -134,6 +140,7 @@ function buildEntry({ uid, name, gameId, score, otherScores, otherScore, previou
     name: handle,
     ...scores,
     total,
+    ...reached,
     updated_at: now,
   };
 }
@@ -155,9 +162,9 @@ function dayMaxes(docs) {
 
 const PAR = Object.fromEntries(registry.REGISTRY.map((x) => [x.id, x.par]));
 
-// A game is worth 0-100: the score over that game's par, or over the day's best when someone beat par.
+// A game is worth 0-100: the score over that game's par (100 for every live game).
 function gamePoints(score, max, par) {
-  const full = Math.max(max || 0, par || 0);
+  const full = par || max || 0;
   if (typeof score !== 'number' || !(full > 0)) return 0;
   return Math.max(0, Math.min(100, Math.round((100 * score) / full)));
 }
@@ -177,6 +184,8 @@ function compareOverall(a, b, maxes) {
   const ob = overallScore(b, maxes);
   if (ob !== oa) return ob - oa;
   if (gamesPlayed(b) !== gamesPlayed(a)) return gamesPlayed(b) - gamesPlayed(a);
+  const at = (row) => Math.max(0, ...BOARD_GAMES.map((g) => row[`${g}_at`] || 0)) || Infinity;
+  if (at(a) !== at(b)) return at(a) - at(b);
   return String(a.name || '').localeCompare(String(b.name || ''));
 }
 
@@ -185,6 +194,8 @@ function compareGame(field) {
     const va = typeof a[field] === 'number' ? a[field] : -1;
     const vb = typeof b[field] === 'number' ? b[field] : -1;
     if (vb !== va) return vb - va;
+    const ta = a[`${field}_at`] || Infinity, tb = b[`${field}_at`] || Infinity;
+    if (ta !== tb) return ta - tb; // the same score: whoever got there first
     return String(a.name || '').localeCompare(String(b.name || ''));
   };
 }
@@ -221,14 +232,26 @@ function publicRow(row, view, rank, maxes) {
 }
 
 // Full ranking for a view (keeps uid for the sticky “you” lookup).
-// MadeHere moved to a 200-point game; rows saved on the old scale are shown converted.
-function madeHereScale(row) {
-  const s = row && row.madehere;
-  return typeof s === 'number' && s > 200 ? { ...row, madehere: Math.min(200, Math.round(s * 200 / 26200)) } : row;
+// Every live game is out of 100 from SCALE_FROM. Rows saved on the older scales are shown converted. A score
+// saved by the current code carries `<game>_at`, so one without it on an old day is on the old scale.
+const SCALE_FROM = '2026-12-28';
+const OLD_MAX = { madehere: 200, staircase: 100, 'word-chain': 900, orderup: 420 };
+
+function toCurrentScale(row, date) {
+  let out = row;
+  Object.keys(OLD_MAX).forEach((g) => {
+    let v = row && row[g];
+    if (typeof v !== 'number') return;
+    const thousands = g === 'madehere' && v > 200; // MadeHere's first scale
+    if (!thousands && !(date && date <= SCALE_FROM && !row[`${g}_at`])) return;
+    if (thousands) v = (v * 200) / 26200;
+    out = { ...out, [g]: Math.min(100, Math.round((v * 100) / OLD_MAX[g])) };
+  });
+  return out;
 }
 
-function rankAll(allDocs, view) {
-  const docs = allDocs.map(madeHereScale);
+function rankAll(allDocs, view, date) {
+  const docs = allDocs.map((row) => toCurrentScale(row, date));
   const v = normalizeView(view);
   if (BOARD_GAMES.includes(v)) {
     const field = v;
@@ -249,8 +272,8 @@ function stripUid(row) {
 }
 
 // Public rows for the homepage. Optional meUid adds `me` (full-board rank, even outside the limit).
-function formatBoard(docs, limit, view, meUid) {
-  const ranked = rankAll(docs, view);
+function formatBoard(docs, limit, view, meUid, date) {
+  const ranked = rankAll(docs, view, date);
   const entries = ranked.slice(0, normalizeLimit(limit)).map(stripUid);
   let me = null;
   if (meUid) {

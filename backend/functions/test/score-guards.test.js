@@ -6,14 +6,14 @@ const { createMemoryStore } = require('../lib/memoryStore');
 const now = new Date('2026-12-25T18:00:00Z');
 const post = (over) => submitScore(createMemoryStore(), {
   game_id: 'word-chain', date: '2026-12-25', category_a: 'word chain', category_b: 'daily',
-  score: 500, mode: 'daily', request_id: 'r', ...over,
+  score: 50, mode: 'daily', request_id: 'r', ...over,
 }, now);
 
 test('a score above the game ceiling is refused', async () => {
   assert.strictEqual((await post({ score: 100000 })).status, 400);
-  assert.strictEqual((await post({ game_id: 'staircase', score: 901 })).status, 400);
-  assert.strictEqual((await post({ game_id: 'madehere', score: 201 })).status, 400);
-  assert.strictEqual((await post({ game_id: 'madehere', score: 200 })).status, 200);
+  assert.strictEqual((await post({ game_id: 'staircase', score: 101 })).status, 400);
+  assert.strictEqual((await post({ game_id: 'madehere', score: 101 })).status, 400);
+  assert.strictEqual((await post({ game_id: 'madehere', score: 100 })).status, 200);
 });
 
 test('a daily score must be dated within a day of the game day', async () => {

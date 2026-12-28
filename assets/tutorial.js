@@ -4,21 +4,21 @@
   'use strict';
   var GUIDES = {
     'word-chain': [
-      { title: 'Start', img: 'word-chain-1', steps: ['Today’s theme. Words in it count double.', 'Play starts a one-minute round. Your first word starts with the day’s letter.', 'Practice uses another letter and theme. Nothing is saved.'] },
+      { title: 'Start', img: 'word-chain-1', steps: ['Today’s theme. Words in it count double. A point a letter, 3 extra for an uncommon word, 100 at most.', 'Play starts a one-minute round. Your first word starts with the day’s letter.', 'Practice uses another letter and theme. Nothing is saved.'] },
       { title: 'Build the chain', img: 'word-chain-2', steps: ['Each word starts with the last letter of the one before.', 'A ⭐ marks a theme word.', 'The next letter you need.', 'Type a word, then Enter. Finish ends early.'] },
       { title: 'Scoring', lines: ['Total letters × the longest word’s length.', 'Plus, for each word: 2 per letter past five, 3 if uncommon or 6 if rare, and 5 if it starts with the day’s letter (after your first).', 'A theme word’s letters and bonuses count twice.', 'Example: apple, eagle, engine is 16 letters × 6 = 96, plus 2 for engine = 98. With an animal theme, eagle adds 30 more: 128.'] },
     ],
     staircase: [
-      { title: 'Climb the steps', img: 'staircase-1', steps: ['Today’s category. Every word must belong to it.', 'What that step scored or is worth.', 'Each step takes one word of its length. Gold means an uncommon word.', 'Type a word, then Enter. Steps can be filled in any order.'] },
+      { title: 'Climb the steps', img: 'staircase-1', steps: ['Today’s category. Every word must belong to it.', 'What that step scored or is worth: 8, or 10 for an uncommon word. 100 at most.', 'Each step takes one word of its length. Gold means an uncommon word.', 'Type a word, then Enter. Steps can be filled in any order.'] },
       { title: 'Scoring', lines: ['Each filled step: 10 points plus the number of letters.', 'An uncommon word earns 5 more.', 'You have one minute.'] },
     ],
     madehere: [
       { title: 'Drop your pin', img: 'madehere-1', steps: ['The product. Where is it made?', 'Drag to turn the globe, pinch to zoom, tap to drop your pin.', 'Lock in when you’re happy.'] },
-      { title: 'See how close', img: 'madehere-2', steps: ['Your distance from the nearest valid site.', 'Points for this product: up to 35. The right continent or landing within 400 km helps. A pin within 25 km earns 5 extra. Five products, 200 at most.'] },
+      { title: 'See how close', img: 'madehere-2', steps: ['Your distance from the nearest valid site.', 'Points for this product: up to 20. The right continent or landing within 400 km helps, and a pin within 25 km gets all 20. Five products, 100 at most.'] },
     ],
     orderup: [
       { title: 'Place the block', img: 'orderup-1', steps: ['Drag the new block to where it belongs, highest on top.', 'Or move it with the arrows.', 'Press Place it.', 'What the next correct block is worth.'] },
-      { title: 'Right and wrong', img: 'orderup-2', steps: ['Red: a miss. Miss your very first block of a topic and you still carry on, with no points for it.', 'Green: in its right place. After that first block, a miss ends the topic.', 'Each correct block is worth one more point than the last: 420 a day at most.'] },
+      { title: 'Right and wrong', img: 'orderup-2', steps: ['Red: a miss. Miss your very first block of a topic and you still carry on, with no points for it.', 'Green: in its right place. After that first block, a miss ends the topic.', 'Blocks 1 to 10 earn 2 points, 11 to 20 earn 3: 50 a topic, 100 a day.'] },
     ],
   };
   var SEEN = 'kd_tutorial_';

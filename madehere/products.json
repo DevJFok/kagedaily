@@ -2191,6 +2191,380 @@
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Corona_Extra_bottle.jpg?width=500",
       "image_page": "https://commons.wikimedia.org/wiki/File:Corona_Extra_bottle.jpg",
       "image_credit": "Kimjon12 · CC BY-SA 4.0"
+    },
+    {
+      "id": "hersheys-kisses",
+      "name": "Hershey's Kisses",
+      "emoji": "🍫",
+      "fact": "The Kisses come from a Pennsylvania town that shares the company's name.",
+      "locations": [
+        {
+          "lat": 40.29,
+          "lon": -76.65,
+          "city": "Hershey",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hershey's_KISSES_Chocolate_Flavors_Written_on_Paper_Plume.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Hershey's_KISSES_Chocolate_Flavors_Written_on_Paper_Plume.jpg",
+      "image_credit": "Kfarren23 · CC BY-SA 4.0"
+    },
+    {
+      "id": "tim-tam",
+      "name": "Tim Tam biscuits",
+      "emoji": "🍪",
+      "fact": "Tim Tams are named after the horse that won the 1958 Kentucky Derby.",
+      "locations": [
+        {
+          "lat": -33.75,
+          "lon": 150.84,
+          "city": "Sydney",
+          "country": "Australia",
+          "continent": "Oceania"
+        },
+        {
+          "lat": -27.47,
+          "lon": 153.03,
+          "city": "Brisbane",
+          "country": "Australia",
+          "continent": "Oceania"
+        },
+        {
+          "lat": -34.93,
+          "lon": 138.6,
+          "city": "Adelaide",
+          "country": "Australia",
+          "continent": "Oceania"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tim_tam.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Tim_tam.jpg",
+      "image_credit": "Unknown author · CC BY-SA 3.0"
+    },
+    {
+      "id": "pilsner-urquell",
+      "name": "Pilsner Urquell beer",
+      "emoji": "🍺",
+      "fact": "The first golden pilsner was brewed in Plzeň in 1842.",
+      "locations": [
+        {
+          "lat": 49.75,
+          "lon": 13.39,
+          "city": "Plzeň",
+          "country": "Czech Republic",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/A_bottle_of_Pilsner_Urquell.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:A_bottle_of_Pilsner_Urquell.jpg",
+      "image_credit": "M4r51n · CC BY-SA 4.0"
+    },
+    {
+      "id": "maldon-salt",
+      "name": "Maldon sea salt",
+      "emoji": "🧂",
+      "fact": "Maldon's flaky crystals form as seawater is gently heated in shallow pans.",
+      "locations": [
+        {
+          "lat": 51.73,
+          "lon": 0.68,
+          "city": "Maldon",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Maldon_Sea_Salt_flakes.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Maldon_Sea_Salt_flakes.jpg",
+      "image_credit": "Couiros22 · CC BY-SA 4.0"
+    },
+    {
+      "id": "walkers-shortbread",
+      "name": "Walkers shortbread",
+      "emoji": "🍪",
+      "fact": "Joseph Walker started the family bakery in Scotland in 1898.",
+      "locations": [
+        {
+          "lat": 57.47,
+          "lon": -3.23,
+          "city": "Aberlour",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Walkers_Shortbread_cookies.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Walkers_Shortbread_cookies.jpg",
+      "image_credit": "Glane23 · CC BY-SA 4.0"
+    },
+    {
+      "id": "laphroaig-10",
+      "name": "Laphroaig 10 whisky",
+      "emoji": "🥃",
+      "fact": "This smoky single malt has been distilled on the island of Islay since 1815.",
+      "locations": [
+        {
+          "lat": 55.63,
+          "lon": -6.15,
+          "city": "Port Ellen",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Laphroaig_10.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Laphroaig_10.jpg",
+      "image_credit": "Thomon · CC BY-SA 4.0"
+    },
+    {
+      "id": "yamazaki-12",
+      "name": "Yamazaki 12 whisky",
+      "emoji": "🥃",
+      "fact": "Yamazaki, opened in 1923, was Japan's first malt whisky distillery.",
+      "locations": [
+        {
+          "lat": 34.89,
+          "lon": 135.67,
+          "city": "Shimamoto",
+          "country": "Japan",
+          "continent": "Asia"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/The_Yamazaki_Single_Malt_Whisky_Aged_12_years.JPG?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:The_Yamazaki_Single_Malt_Whisky_Aged_12_years.JPG",
+      "image_credit": "Look Sharp! · CC BY-SA 3.0"
+    },
+    {
+      "id": "zildjian-cymbal",
+      "name": "Zildjian cymbal",
+      "emoji": "🥁",
+      "fact": "The Zildjian family's cymbal making goes back to 1623 in Constantinople.",
+      "locations": [
+        {
+          "lat": 42.16,
+          "lon": -70.79,
+          "city": "Norwell",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2006-07-06_Crash_Zildjian_14.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:2006-07-06_Crash_Zildjian_14.jpg",
+      "image_credit": "Stephan Czuratis · CC BY-SA 2.5"
+    },
+    {
+      "id": "buck-110",
+      "name": "Buck 110 folding knife",
+      "emoji": "🔪",
+      "fact": "The 110 Folding Hunter arrived in the 1960s and is still in production.",
+      "locations": [
+        {
+          "lat": 47.72,
+          "lon": -116.95,
+          "city": "Post Falls",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Buck_110_(4969712716).jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Buck_110_(4969712716).jpg",
+      "image_credit": "James Case · CC BY 2.0"
+    },
+    {
+      "id": "airstream",
+      "name": "Airstream travel trailer",
+      "emoji": "🚐",
+      "fact": "Airstream has built its silver trailers in Jackson Center, Ohio since 1952.",
+      "locations": [
+        {
+          "lat": 40.44,
+          "lon": -84.04,
+          "city": "Jackson Center",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Airstream_travel_trailer,_Lakolk_beach,_R%C3%B8m%C3%B8_island,_Denmark_(2024-08-19).jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Airstream_travel_trailer,_Lakolk_beach,_R%C3%B8m%C3%B8_island,_Denmark_(2024-08-19).jpg",
+      "image_credit": "Olgierd Rudak · CC BY-SA 4.0"
+    },
+    {
+      "id": "ducati-panigale-v4",
+      "name": "Ducati Panigale V4",
+      "emoji": "🏍️",
+      "fact": "The Panigale takes its name from Borgo Panigale, the district where Ducati's factory stands.",
+      "locations": [
+        {
+          "lat": 44.51,
+          "lon": 11.29,
+          "city": "Bologna",
+          "country": "Italy",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ducati_Panigale_V4_-_Tuning_World_Bodensee_2018,_Friedrichshafen_(OW1A0484).jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Ducati_Panigale_V4_-_Tuning_World_Bodensee_2018,_Friedrichshafen_(OW1A0484).jpg",
+      "image_credit": "Matti Blume · CC BY-SA 4.0"
+    },
+    {
+      "id": "embraer-e195-e2",
+      "name": "Embraer E195-E2 jet",
+      "emoji": "✈️",
+      "fact": "This is the largest airliner in Embraer's E2 family.",
+      "locations": [
+        {
+          "lat": -23.23,
+          "lon": -45.86,
+          "city": "São José dos Campos",
+          "country": "Brazil",
+          "continent": "South America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Embraer_E195-E2,_Air_Show_2019,_Le_Bourget_(SIAE0998).jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Embraer_E195-E2,_Air_Show_2019,_Le_Bourget_(SIAE0998).jpg",
+      "image_credit": "Matti Blume · CC BY-SA 4.0"
+    },
+    {
+      "id": "rm-williams-boots",
+      "name": "R.M. Williams boots",
+      "emoji": "🥾",
+      "fact": "The classic boot is known for an upper cut from a single piece of leather.",
+      "locations": [
+        {
+          "lat": -34.77,
+          "lon": 138.64,
+          "city": "Adelaide",
+          "country": "Australia",
+          "continent": "Oceania"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Boots_in_the_RM_Williams_factory_shop_September_2025.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Boots_in_the_RM_Williams_factory_shop_September_2025.jpg",
+      "image_credit": "Nick-D · CC BY-SA 4.0"
+    },
+    {
+      "id": "ritter-sport",
+      "name": "Ritter Sport chocolate",
+      "emoji": "🍫",
+      "fact": "The square bar was designed to fit in a sports jacket pocket.",
+      "locations": [
+        {
+          "lat": 48.63,
+          "lon": 9.13,
+          "city": "Waldenbuch",
+          "country": "Germany",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ritter_Sport_dark_chocolate_with_marzipan_2.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Ritter_Sport_dark_chocolate_with_marzipan_2.jpg",
+      "image_credit": "Mx. Granger · CC0"
+    },
+    {
+      "id": "lurpak",
+      "name": "Lurpak butter",
+      "emoji": "🧈",
+      "fact": "Lurpak is named after the lur, an ancient Nordic horn shown on its pack.",
+      "locations": [
+        {
+          "lat": 56.36,
+          "lon": 8.62,
+          "city": "Holstebro",
+          "country": "Denmark",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lurpak_Butter_250g_unsalted_UK_market.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Lurpak_Butter_250g_unsalted_UK_market.jpg",
+      "image_credit": "Charles01 · CC BY-SA 3.0"
+    },
+    {
+      "id": "lea-perrins",
+      "name": "Lea & Perrins Worcestershire sauce",
+      "emoji": "🍶",
+      "fact": "Two chemists first sold the sauce in Worcester in 1837.",
+      "locations": [
+        {
+          "lat": 52.19,
+          "lon": -2.22,
+          "city": "Worcester",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lea_%26_Perrins_worcestershire_sauce_150ml.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Lea_%26_Perrins_worcestershire_sauce_150ml.jpg",
+      "image_credit": "Qurren · CC BY-SA 3.0"
+    },
+    {
+      "id": "big-green-egg",
+      "name": "Big Green Egg grill",
+      "emoji": "🍖",
+      "fact": "The company is based in Atlanta, but its ceramic cookers are made in Mexico.",
+      "locations": [
+        {
+          "lat": 25.69,
+          "lon": -100.32,
+          "city": "Monterrey",
+          "country": "Mexico",
+          "continent": "North America"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Xl_big_green_egg.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Xl_big_green_egg.jpg",
+      "image_credit": "Mfield · CC BY-SA 4.0"
+    },
+    {
+      "id": "mahindra-thar",
+      "name": "Mahindra Thar",
+      "emoji": "🚙",
+      "fact": "The second-generation Thar passed 100,000 units about two and a half years after launch.",
+      "locations": [
+        {
+          "lat": 19.99,
+          "lon": 73.79,
+          "city": "Nashik",
+          "country": "India",
+          "continent": "Asia"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mahindra_Thar_ROXX_on_dirt.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Mahindra_Thar_ROXX_on_dirt.jpg",
+      "image_credit": "The Drivers Hub · CC BY 4.0"
+    },
+    {
+      "id": "royal-delft",
+      "name": "Royal Delft pottery",
+      "emoji": "🏺",
+      "fact": "Royal Delft has been making Delft Blue pottery since 1653.",
+      "locations": [
+        {
+          "lat": 52.0,
+          "lon": 4.37,
+          "city": "Delft",
+          "country": "Netherlands",
+          "continent": "Europe"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/De_Porceleyne_Fles_0349.JPG?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:De_Porceleyne_Fles_0349.JPG",
+      "image_credit": "Muesse · CC BY 3.0"
+    },
+    {
+      "id": "tusker-lager",
+      "name": "Tusker lager",
+      "emoji": "🍺",
+      "fact": "Tusker has been brewed in Kenya since 1922.",
+      "locations": [
+        {
+          "lat": -1.25,
+          "lon": 36.87,
+          "city": "Nairobi",
+          "country": "Kenya",
+          "continent": "Africa"
+        }
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tusker_beer_bottle_with_beer_glass,_Wikimania_2025_(01).jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Tusker_beer_bottle_with_beer_glass,_Wikimania_2025_(01).jpg",
+      "image_credit": "Bahnfrend · CC BY-SA 4.0"
     }
   ]
 }

@@ -74,6 +74,9 @@
     .board { padding: 18px 20px; }
     .board-head h1 { font-size: 22px; }
   }
+  .board-pager { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 10px; font-size: 0.9rem; }
+  .board-pager button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid rgba(128, 128, 128, 0.55); background: transparent; color: inherit; font: 700 0.9rem Outfit, system-ui, sans-serif; cursor: pointer; }
+  .board-pager button:disabled { opacity: 0.35; cursor: default; }
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -236,6 +239,29 @@
       return card;
     }
 
+    var PAGE_SIZE = 25;
+    var boardPage = 0, shownKey = '';
+
+    function pager(payload, pages, total) {
+      var nav = el('nav', 'board-pager');
+      nav.setAttribute('aria-label', 'Leaderboard pages');
+      var button = function (text, to) {
+        var b = el('button', '', text);
+        b.type = 'button';
+        b.disabled = to < 0 || to >= pages;
+        b.onclick = function () {
+          boardPage = to;
+          renderLeaderboard(payload);
+          document.getElementById('board-note').scrollIntoView({ block: 'nearest' });
+        };
+        return b;
+      };
+      nav.appendChild(button('Previous', boardPage - 1));
+      nav.appendChild(el('span', '', (boardPage * PAGE_SIZE + 1) + '\u2013' + Math.min(total, (boardPage + 1) * PAGE_SIZE) + ' of ' + total));
+      nav.appendChild(button('Next', boardPage + 1));
+      return nav;
+    }
+
     function renderLeaderboard(payload) {
       var body = document.getElementById('board-body');
       var note = document.getElementById('board-note');
@@ -244,6 +270,7 @@
       var me = payload && payload.me ? payload.me : null;
       var dateLabel = payload && payload.date ? payload.date + ' (NY)' : 'today (NY)';
       var oneGame = GAME_IDS.indexOf(view) >= 0;
+      if (shownKey !== view + dateLabel) { shownKey = view + dateLabel; boardPage = 0; }
       note.textContent = (oneGame ? gameLabel(view) + ' only · ' : 'Each game out of 100, added up · tap a name · ') + dateLabel;
       body.textContent = '';
 
@@ -252,10 +279,13 @@
       }
       // Computer players (assets/bots.js) take their places in the ranking, marked with a robot.
       if (window.KDBots && payload && payload.date) {
-        var merged = window.KDBots.merge({ entries: entries, me: me }, oneGame ? view : 'overall', payload.date, 20);
+        var merged = window.KDBots.merge({ entries: entries, me: me }, oneGame ? view : 'overall', payload.date, 500);
         entries = merged.entries;
         me = merged.me;
       }
+      // The player's own row comes first, so it is in view on every page.
+      if (me) body.appendChild(playerCard(view, me, true));
+      else body.appendChild(el('p', 'board-empty', 'Your rank shows here after you finish today’s game.'));
       if (oneGame && me && me.rank != null) {
         var rank = el('div', 'board-card board-myrank');
         rank.appendChild(el('span', '', 'Your ' + gameLabel(view) + ' rank'));
@@ -263,15 +293,16 @@
         body.appendChild(rank);
       }
       // The player's own row in the list is tagged too, not only their card underneath.
-      entries.forEach(function (e) { body.appendChild(playerCard(view, e, !!me && !e.bot && e.rank === me.rank && e.name === me.name)); });
-      if (me) body.appendChild(playerCard(view, me, true));
-      else body.appendChild(el('p', 'board-empty', 'Your rank shows here after you finish today’s game.'));
+      var pages = Math.max(1, Math.ceil(entries.length / PAGE_SIZE));
+      boardPage = Math.min(Math.max(boardPage, 0), pages - 1);
+      entries.slice(boardPage * PAGE_SIZE, (boardPage + 1) * PAGE_SIZE).forEach(function (e) { body.appendChild(playerCard(view, e, !!me && !e.bot && e.rank === me.rank && e.name === me.name)); });
+      if (pages > 1) body.appendChild(pager(payload, pages, entries.length));
     }
 
     function loadLeaderboard() {
       var today = nyDateString(new Date());
       var url = '/api/leaderboard?date=' + encodeURIComponent(today)
-        + '&view=' + encodeURIComponent(boardView) + '&limit=20';
+        + '&view=' + encodeURIComponent(boardView) + '&limit=500';
       if (!window.fetch) {
         renderLeaderboard({ date: today, view: boardView, entries: [], me: null });
         return;

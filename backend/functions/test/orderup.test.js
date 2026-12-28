@@ -44,7 +44,7 @@ test('no value is sent before the first placement, and later topics stay hidden'
   assert.ok(view(day, after).stack.every((b) => b.display));
 });
 
-test('two perfect topics score 420', () => {
+test('two perfect topics score 100', () => {
   let run = freshRun();
   for (let k = 0; k < 2; k++) {
     for (let step = 1; step <= 20; step++) {
@@ -54,7 +54,7 @@ test('two perfect topics score 420', () => {
     }
   }
   assert.ok(dayOver(run));
-  assert.equal(totalScore(run), 420);
+  assert.equal(totalScore(run), 100);
 });
 
 // A wrong slot for the next block: any position other than the right one.
@@ -71,7 +71,7 @@ test('a miss on the first placement is forgiven once per topic and earns nothing
   assert.equal(totalScore(second.run), 2);
   let run = first.run;
   for (let step = 2; step <= 20; step++) run = judge(day, run, 0, step, rightIndex(run)).run;
-  assert.equal(totalScore(run), 209);
+  assert.equal(totalScore(run), 48);
   assert.equal(judge(day, run, 1, 1, wrongIndex(run, 1)).run.rounds[1].forgiven, true);
 });
 
@@ -138,4 +138,13 @@ test('a day runs easy to hard and each topic opens with far-apart blocks', () =>
     assert.ok(Math.abs(order[0] - order[1]) >= 18);
     assert.ok(Math.min(Math.abs(order[2] - order[0]), Math.abs(order[2] - order[1])) >= 8);
   }
+});
+
+test('the fun fact is sent only once a topic is finished, and every topic has one', () => {
+  const facts = require('../lib/orderupFacts');
+  for (const t of require('../data/orderup-topics.json').topics) assert.ok(facts[t.id], t.id);
+  assert.equal(view(day, freshRun()).fact, null);
+  const one = judge(day, freshRun(), 0, 1, rightIndex(freshRun())).run;
+  const over = judge(day, one, 0, 2, wrongIndex(one)).run;
+  assert.equal(view(day, over, 0).fact, facts[day.topics[0].topic_id]);
 });

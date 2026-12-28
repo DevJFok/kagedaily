@@ -56,6 +56,16 @@ function mergeCategories(existing, cats) {
   return normalizeCategories([].concat(parseCategoriesField(existing), cats || []));
 }
 
+// Why approving this category field as it stands would be refused, or '' when it would go through.
+// Worked out each time the list is read, so a flag saved before a fix does not stay on the row.
+function fixReason(field, tree) {
+  const all = norm(field).split(',').map(norm).filter(Boolean);
+  if (!all.length) return 'add a category';
+  const valid = knownCategories(tree);
+  const unknown = all.filter((c) => !/^word-chain:[a-z]$/.test(c) && !valid[c]);
+  return unknown.length ? 'unknown category: ' + unknown.join(', ') : '';
+}
+
 // Review row fields, in order: word, _, status, category_to_add, plural, singular.
 // Returns the rows to keep in review, the words to ban, and the approved entries to write.
 function processReviewRows(rows, { tree, words, banned }) {
@@ -109,4 +119,4 @@ function processReviewRows(rows, { tree, words, banned }) {
   return { keep, ban, add, words };
 }
 
-module.exports = { processReviewRows, buildAncestors, expandCategories, typeOf, mergeCategories, knownCategories };
+module.exports = { processReviewRows, buildAncestors, expandCategories, typeOf, mergeCategories, knownCategories, fixReason };

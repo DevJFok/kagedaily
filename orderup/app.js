@@ -244,7 +244,7 @@
     $('stats').hidden = false;
     $('placedCount').textContent = state.placed + '/' + state.total;
     $('points').textContent = state.day_score;
-    $('combo').textContent = state.over ? '✓' : '+' + (state.placed + 1);
+    $('combo').textContent = state.over ? '✓' : '+' + (state.placed < 10 ? 2 : 3);
     $('nextWorth').textContent = state.over ? 'done' : 'next';
     $('meta').textContent = '';
     if (state.over) sourceInto($('meta'), 'Source: ', state.source_url, state.as_of);
@@ -396,7 +396,7 @@
 
   function praise(name) {
     if (!PRACTICE || !P.first('orderup', 'right')) return false;
-    P.popup({ title: 'That’s the spot!', text: name + ' is in the right place. Each correct block is worth more than the last.' });
+    P.popup({ title: 'That’s the spot!', text: name + ' is in the right place. The first ten blocks earn 2 points each, the next ten earn 3.' });
     return true;
   }
 
@@ -512,6 +512,15 @@
     $('resultCount').textContent = placed + '/' + (done ? state.total * state.topics : state.total);
     $('resultThird').textContent = String(done ? root.KDPopups.streak(read('orderup_played', []), state.date) : state.day_score);
     $('resultThirdLabel').textContent = done ? 'streak' : 'today';
+    $('resultFunFact').hidden = !state.fact;
+    var photo = state.fact_photo;
+    $('resultFactFigure').hidden = !photo;
+    if (photo) {
+      $('resultFactPhoto').src = photo.src;
+      $('resultFactCredit').textContent = 'Photo: ' + photo.credit;
+      $('resultFactCredit').href = photo.page;
+    }
+    $('resultFact').textContent = state.fact ? 'Fun fact: ' + state.fact : '';
     var list = $('resultTopics');
     list.textContent = '';
     if (done) state.rounds.forEach(function (r) {

@@ -1003,7 +1003,7 @@
       var rows = $(targetRowsId); rows.textContent = '';
       j.reviews.forEach(function (r) {
         var tr = document.createElement('tr');
-        var word = cell(r.word); if (r.needs_fix) { var f = document.createElement('div'); f.className = 'flag'; f.textContent = 'needs fix'; word.appendChild(f); }
+        var word = cell(r.word); if (r.needs_fix) { var f = document.createElement('div'); f.className = 'flag'; f.textContent = r.fix_reason ? 'needs fix: ' + r.fix_reason : 'needs fix'; word.appendChild(f); }
         tr.appendChild(word);
         tr.appendChild(cell(Array.isArray(r.categories) ? r.categories.join(', ') : r.categories));
         var catPrefill = r.category_to_add || (Array.isArray(r.categories) ? r.categories.join(', ') : r.categories);

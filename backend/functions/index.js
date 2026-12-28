@@ -12,7 +12,7 @@ const { withinLimit, clientKey } = require('./lib/rateLimit');
 const { createRateLimitStore } = require('./lib/rateLimitStore');
 const { maxInstancesFor, projectId, STAGING_PROJECT } = require('./lib/instanceLimits');
 const {
-  gamesFor, leaderboardPlayersPath, leaderboardEntryPath, profilePath,
+  gamesFor, leaderboardEntryPath, profilePath,
   BOARD_GAMES, formatBoard, normalizeLimit, normalizeView, publicHandle,
 } = require('./lib/leaderboardService');
 const {
@@ -218,6 +218,8 @@ const crypto = require('crypto');
 const { onDocumentUpdated } = require('firebase-functions/v2/firestore');
 const { intake } = require('./lib/intake');
 const { createIntakeStore, createDecisionStore } = require('./lib/reviewStore');
+const { fixReason } = require('./lib/approval');
+const boardSummary = require('./lib/boardSummary');
 const { decideReview, undoReview } = require('./lib/reviewService');
 const { buildWordPayload } = require('./lib/wordPayload');
 const { buildGalleryImagePayload } = require('./lib/galleryImagePayload');
@@ -523,12 +525,8 @@ exports.leaderboard = onRequest({ region: 'us-central1', cors: false, maxInstanc
   const view = normalizeView(req.query.view);
   const user = await verifiedUser(req);
   try {
-    const snap = await admin.firestore().collection(leaderboardPlayersPath(date)).get();
-    const docs = snap.docs.map((d) => {
-      const data = d.data() || {};
-      return { ...data, uid: data.uid || d.id };
-    });
-    const board = formatBoard(docs, limit, view, user ? user.uid : null);
+    const docs = await boardSummary.readRows(admin.firestore(), date);
+    const board = formatBoard(docs, limit, view, user ? user.uid : null, date);
     res.set('Cache-Control', user ? 'private, no-store' : 'public, max-age=30, must-revalidate');
     return res.json({
       ok: true,
@@ -572,11 +570,14 @@ exports.profile = onRequest({ region: 'us-central1', cors: false, maxInstances: 
     const now = new Date();
     const today = gameDate(now);
     const lbRef = admin.firestore().doc(leaderboardEntryPath(today, user.uid));
-    await admin.firestore().runTransaction(async (tx) => {
+    const row = await admin.firestore().runTransaction(async (tx) => {
       const lbSnap = await tx.get(lbRef);
       tx.set(ref, { handle, updated_at: now }, { merge: true });
-      if (lbSnap.exists) tx.set(lbRef, { name: handle, updated_at: now }, { merge: true });
+      if (!lbSnap.exists) return null;
+      tx.set(lbRef, { name: handle, updated_at: now }, { merge: true });
+      return { ...lbSnap.data(), name: handle, uid: user.uid };
     });
+    if (row) await boardSummary.saveRow(admin.firestore(), today, row);
     return res.json({ ok: true, handle });
   } catch (err) {
     console.error('profile failed', err && err.message);
@@ -643,11 +644,13 @@ exports.adminReviews = onRequest({ region: 'us-central1', cors: false, maxInstan
   try {
     // Pending docs without game are treated as Entendre (legacy intake before game tagging).
     const snap = await admin.firestore().collection('kagedaily_reviews').where('status', '==', 'pending').limit(200).get();
+    const tree = await createDecisionStore().loadTree();
     const reviews = snap.docs.map((d) => {
       const r = d.data();
+      const reason = fixReason(r.category_to_add || String(r.categories || ''), tree);
       return {
         id: d.id, word: r.word || '', categories: r.categories || '', category_to_add: r.category_to_add || '',
-        plural: r.plural || '', singular: r.singular || '', needs_fix: !!r.needs_fix, created_at: millis(r.created_at),
+        plural: r.plural || '', singular: r.singular || '', needs_fix: !!reason, fix_reason: reason, created_at: millis(r.created_at),
         game: reviewGameOf(r.game),
       };
     }).filter((r) => r.game === game);

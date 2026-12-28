@@ -1,10 +1,59 @@
 {
-  "review": {},
-  "replace": {
-    "iphone-17": "File:Black iPhone 17.jpg",
-    "chanel-no5": "File:CHANEL N°5.jpg"
-  },
-  "remove": {
-    "grand-seiko-snowflake": "Looks like a brand advertising shot uploaded under a brand-like account, so the licence can't be trusted, and Commons has no other photo of this model."
-  }
+ "review": {},
+ "replace": {
+  "iphone-17": "File:Black iPhone 17.jpg",
+  "chanel-no5": "File:CHANEL N°5.jpg"
+ },
+ "remove": {
+  "grand-seiko-snowflake": "Looks like a brand advertising shot uploaded under a brand-like account, so the licence can't be trusted, and Commons has no other photo of this model."
+ },
+ "topics": {
+  "tallest-buildings": "Burj Khalifa Dubai skyline photo",
+  "highest-grossing-films": "movie theater auditorium seats",
+  "richest-people": "gold bars bullion",
+  "largest-cities": "Jakarta skyline",
+  "country-population": "Shibuya crossing crowd",
+  "country-area": "Earth from space Apollo 17 blue marble",
+  "longest-rivers": "Nile river Aswan felucca",
+  "highest-mountains": "Mount Everest from Kala Patthar",
+  "largest-islands": "Greenland fjord icebergs",
+  "largest-lakes": "Lake Superior shoreline",
+  "company-revenue": "container ship port cranes",
+  "busiest-airports": "airport terminal Atlanta aircraft gates",
+  "instagram-followers": "smartphone taking photo in hand",
+  "youtube-subscribers": "television studio camera",
+  "spotify-streams": "headphones close-up desk",
+  "youtube-views": "microphone recording studio",
+  "video-games": "Nintendo Game Boy console",
+  "game-consoles": "PlayStation 2 console",
+  "nba-points": "basketball hoop net",
+  "nfl-passing": "leather american football close-up",
+  "us-state-area": "Denali Alaska landscape",
+  "us-state-population": "California coast aerial",
+  "nfl-rushing": "American football stadium field yard lines",
+  "nba-rebounds": "basketball on court floor",
+  "animated-films": "film projector cinema",
+  "planet-moons": "Jupiter moon Ganymede Juno",
+  "suspension-bridges": "Akashi Kaikyo Bridge",
+  "country-gdp": "New York Stock Exchange building facade",
+  "coffee-production": "coffee cherries on branch",
+  "coastlines": "Lofoten coast Norway",
+  "forest-area": "taiga forest Russia",
+  "military-spending": "aircraft carrier at sea",
+  "us-cities": "Manhattan skyline",
+  "mlb-home-runs": "baseball ball",
+  "nba-assists": "basketball arena game court",
+  "nhl-points": "ice hockey rink",
+  "languages": "Rosetta Stone British Museum",
+  "rail-tunnels": "Gotthard Base Tunnel portal",
+  "deserts": "Sahara sand dunes",
+  "deepest-lakes": "Lake Baikal ice",
+  "lake-volume": "Lake Baikal Olkhon shore",
+  "tiktok-followers": "ring light smartphone filming",
+  "x-followers": "smartphone social media in hand",
+  "co2-emissions": "power station cooling towers smoke",
+  "oil-production": "oil pumpjack",
+  "stadiums": "Michigan Stadium aerial",
+  "tallest-statues": "Statue of Unity Gujarat"
+ }
 }

@@ -98,6 +98,10 @@
   <button type="button" class="kd-close" id="resultClose" aria-label="Close">&times;</button>
   <h2 id="result-title">Result</h2>
   <div class="kd-stats"><div><b id="resultScore">0</b><span>score</span></div><div><b id="resultCount">0</b><span>placed</span></div><div><b id="resultThird">0</b><span id="resultThirdLabel">streak</span></div></div>
+  <div class="ou-funfact" id="resultFunFact" hidden>
+    <figure id="resultFactFigure" hidden><img id="resultFactPhoto" alt=""><figcaption><a id="resultFactCredit" target="_blank" rel="noopener"></a></figcaption></figure>
+    <p class="ou-fact" id="resultFact"></p>
+  </div>
   <div class="score-curve" id="scoreCurve" hidden></div>
   <div class="kd-actions">
     <button type="button" class="btn primary" id="nextTopicBtn" hidden>Next topic</button>
@@ -118,7 +122,7 @@
   <div class="card">
     <button type="button" class="close" id="roomChoiceClose" aria-label="Close">&times;</button>
     <h2>Private room</h2>
-    <div class="label">play with up to 4 friends</div>
+    <div class="label">up to 10 players</div>
     <div class="beat" id="roomNote"></div>
     <button type="button" class="btn primary" id="roomCreate">Create room</button>
     <button type="button" class="btn" id="roomJoin">Join room</button>
@@ -171,6 +175,7 @@
 <script src="../entendre/review-queue.js"></script>
 <script src="../entendre/account.js"></script>
 <script src="../assets/games.js"></script>
+<script src="../assets/scale100.js"></script>
 <script src="../assets/site-chrome.js"></script>
 <script src="../assets/bots.js"></script>
 <script src="../assets/score-curve.js"></script>

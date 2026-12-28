@@ -107,26 +107,15 @@
     return max;
   }
 
-  // Per-word bonuses on top of the base product.
-  // Length: +2 for every letter past five. Rarity: +3 for a less common word, +6 for a rare one.
-  // "Uncommon" and "rare" come from the same wordfreq lists Staircase uses; 1 and 2 letter words are common.
-  // Letter: +5 when a later word also starts with today's letter.
-  var LENGTH_FREE = 5;
-  var LENGTH_STEP = 2;
-  var UNCOMMON_BONUS = 3;
-  var RARE_BONUS = 6;
-  var LETTER_BONUS = 5;
+  // A word earns a point a letter, plus 3 if it is uncommon. "Uncommon" uses the same wordfreq list as
+  // Staircase; 1 and 2 letter words are common. A round tops out at 100.
+  var RARE_BONUS = 3;
+  var MAX_SCORE = 100;
 
-  function wordBonus(word, index, dailyLetter, lists) {
+  function wordBonus(word, lists) {
     var w = norm(word);
-    var length = Math.max(0, w.length - LENGTH_FREE) * LENGTH_STEP;
-    var rarity = 0;
-    if (w.length >= 3 && lists && lists.common && !lists.common.has(w)) {
-      rarity = lists.familiar && lists.familiar.has(w) ? UNCOMMON_BONUS : RARE_BONUS;
-    }
-    var letter = index > 0 && dailyLetter && w.charAt(0) === String(dailyLetter).toLowerCase()
-      ? LETTER_BONUS : 0;
-    return { length: length, rarity: rarity, letter: letter, total: length + rarity + letter };
+    var rarity = w.length >= 3 && lists && lists.common && !lists.common.has(w) ? RARE_BONUS : 0;
+    return { rarity: rarity, total: rarity };
   }
 
   // Whether a word belongs to the theme. has(word) says if the word list files it under the category;
@@ -138,34 +127,28 @@
       || (w.length > 4 && w.slice(-2) === 'es' && has(w.slice(0, -2))));
   }
 
-  // themed(word) is optional. A themed word's share of the score (its letters x longest, plus its bonuses)
-  // counts a second time.
+  // themed(word) is optional. A themed word's letters count a second time.
   function scoreFromChain(chain, dailyLetter, lists, themed) {
     var wordCount = chain && chain.length ? chain.length : 0;
-    var avg = averageWordLength(chain);
-    var longest = longestWordLength(chain);
-    // Words x average length is the number of letters, so this is always a whole number.
-    var letters = 0;
-    for (var n = 0; n < wordCount; n++) letters += String(chain[n]).length;
-    var base = letters * longest;
-    var bonus = 0;
-    for (var i = 0; i < wordCount; i++) bonus += wordBonus(chain[i], i, dailyLetter, lists).total;
-    var themeBonus = 0, themeCount = 0;
-    for (var t = 0; t < wordCount && themed; t++) {
-      if (!themed(chain[t])) continue;
-      themeCount++;
-      themeBonus += String(chain[t]).length * longest + wordBonus(chain[t], t, dailyLetter, lists).total;
+    var letters = 0, bonus = 0, themeBonus = 0, themeCount = 0;
+    for (var i = 0; i < wordCount; i++) {
+      var length = String(chain[i]).length;
+      letters += length;
+      bonus += wordBonus(chain[i], lists).total;
+      if (themed && themed(chain[i])) {
+        themeCount++;
+        themeBonus += length;
+      }
     }
-    var score = base + bonus + themeBonus;
     return {
-      base: base,
+      base: letters,
       bonus: bonus,
       themeBonus: themeBonus,
       themeCount: themeCount,
       wordCount: wordCount,
-      averageWordLength: avg,
-      longestWordLength: longest,
-      score: score,
+      averageWordLength: averageWordLength(chain),
+      longestWordLength: longestWordLength(chain),
+      score: Math.min(MAX_SCORE, letters + bonus + themeBonus),
     };
   }
 

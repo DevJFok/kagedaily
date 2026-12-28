@@ -165,6 +165,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="entendre/account.js"></script>
+<script src="assets/scale100.js"></script>
 <script src="assets/site-chrome.js"></script>
 <script src="assets/games.js"></script>
 <script src="assets/home.js"></script>
@@ -204,8 +205,11 @@
       var v = (account[g.id] || {})[day];
       if (typeof v !== 'number') v = read(g.scores, {})[day];
       if (typeof v !== 'number') return null;
-      // MadeHere scores saved on the old scale (thousands) are shown on the 200-point scale.
-      if (g.id === 'madehere' && v > 200) v = Math.min(200, Math.round(v * 200 / 26200));
+      // An account's scores from before every game was out of 100.
+      // On the changeover day this browser's copy (already converted) shows which scale the account's score is on.
+      var local = read(g.scores, {})[day];
+      if ((account[g.id] || {})[day] === v && (day < window.KDScale.SINCE
+        || (day === window.KDScale.SINCE && local === window.KDScale.convert(g.id, v)))) v = window.KDScale.convert(g.id, v);
       return Math.round(v);
     }
     function playedList(g) { return read(g.played, []).concat(Object.keys(account[g.id] || {})); }

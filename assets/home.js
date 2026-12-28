@@ -22,7 +22,10 @@
     return two(Math.floor(secs / 3600)) + ':' + two(Math.floor(secs / 60) % 60) + ':' + two(secs % 60);
   }
 
-  var api = { slides: slides, toMidnight: toMidnight, clock: clock };
+  // Shown as rows under the slideshow, played or not.
+  var TRENDING = ['madehere', 'word-chain'];
+
+  var api = { TRENDING: TRENDING, slides: slides, toMidnight: toMidnight, clock: clock };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
   var doc = root.document;
@@ -101,18 +104,26 @@
     var items = slides(opts.games, opts.isDone);
     var done = opts.games.filter(opts.isDone);
 
-    bars.textContent = '';
-    done.forEach(function (g) {
-      var bar = el('a', 'bar-done theme-' + g.id);
-      bar.href = g.id + '/';
-      bar.appendChild(img('', g.logo));
+    function bar(g, trending) {
+      var played = opts.isDone(g);
+      var row = el('a', 'bar-done theme-' + g.id);
+      row.href = g.id + '/';
+      row.appendChild(img('', g.logo));
       var words = el('span', 'bar-words');
-      words.appendChild(el('strong', '', g.name));
+      words.appendChild(el('strong', '', g.name + (trending ? ' \u{1F525}' : '')));
       words.appendChild(el('span', '', g.blurb));
-      bar.appendChild(words);
-      bar.appendChild(el('span', 'bar-score', '✓ ' + opts.score(g)));
-      bars.appendChild(bar);
-    });
+      row.appendChild(words);
+      row.appendChild(el('span', played ? 'bar-score' : 'bar-score bar-play', played ? '✓ ' + opts.score(g) : 'Play'));
+      return row;
+    }
+
+    bars.textContent = '';
+    done.forEach(function (g) { if (TRENDING.indexOf(g.id) < 0) bars.appendChild(bar(g, false)); });
+    var hot = TRENDING.map(function (id) { return opts.games.filter(function (g) { return g.id === id; })[0]; }).filter(Boolean);
+    if (hot.length) {
+      bars.appendChild(el('h2', 'label trending-title', 'Trending today'));
+      hot.forEach(function (g) { bars.appendChild(bar(g, true)); });
+    }
 
     // Redraw the top only when what it shows has changed, so coming back to the tab doesn't jump.
     var next = opts.today + ':' + items.map(function (i) { return i.id; }).join();
@@ -148,6 +159,16 @@
     var stage = el('div', 'slides');
     var cards = items.map(function (g) { return g.id === 'board' ? boardSlide() : gameSlide(g); });
     cards.forEach(function (c) { stage.appendChild(c); });
+    if (items.length > 1) {
+      [['prev', '\u2039', -1, 'Previous game'], ['next', '\u203A', 1, 'Next game']].forEach(function (a) {
+        var b = el('button', 'slide-arrow ' + a[0], a[1]);
+        b.type = 'button';
+        b.setAttribute('aria-label', a[3]);
+        // A tap on an arrow is not a swipe, and should not leave the slideshow paused by focus.
+        b.addEventListener('click', function () { show(at + a[2]); start(); b.blur(); });
+        stage.appendChild(b);
+      });
+    }
     hero.appendChild(stage);
 
     var dots = el('div', 'dots');

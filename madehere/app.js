@@ -94,7 +94,7 @@
     var productIds = products.map(function (p) { return p.id; });
     var saved = mode === 'daily' && !roomCode ? readJson(STATE_KEY, null) : null;
     // A round saved on the old scale is converted once, so totals never mix scales.
-    if (saved && saved.total > scoring.MAX_GAME) {
+    if (saved && saved.total > 200) { // from before scores were capped at 200
       saved.total = scoring.toCurrentScale(saved.total);
       (saved.results || []).forEach(function (r) { r.score = Math.round(r.score * scoring.MAX_ROUND / 5240); });
     }
@@ -204,15 +204,15 @@
     persist();
   }
 
-  // Practice: losing more than 20 of the 35 points counts as a wrong answer.
+  // Practice: losing more than 10 of the 17 points counts as a wrong answer.
   function practiceFeedback(result) {
     if (!P || state.mode !== 'practice') return;
-    var wrong = scoring.MAX_ROUND - result.score > 20;
+    var wrong = scoring.MAX_ROUND - result.score > 10;
     if (!P.first('madehere', wrong ? 'wrong' : 'right')) return;
     var far = scoring.formatDistance(result.km);
     P.popup(wrong
-      ? { title: 'Too far off', text: 'Your pin was ' + far + ' from the nearest place this is made, so it scored ' + result.score + ' of 35. The closer the pin, the more points.' }
-      : { title: 'Nice pin!', text: 'You were ' + far + ' from a place this is made and scored ' + result.score + ' of 35.' });
+      ? { title: 'Too far off', text: 'Your pin was ' + far + ' from the nearest place this is made, so it scored ' + result.score + ' of 20. The closer the pin, the more points.' }
+      : { title: 'Nice pin!', text: 'You were ' + far + ' from a place this is made and scored ' + result.score + ' of 20.' });
   }
 
   function showPhoto(product) {
@@ -334,7 +334,7 @@
     var day = state.mode === 'practice' ? 'practice' : new Date(state.date + 'T12:00:00Z')
       .toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
     var rounds = (state.results || []).map(function (r) { return S.emojiFor(S.closeness(r.km)); }).join('');
-    return ['MadeHere ' + day + ' · ' + Number(state.total) + '/200', rounds, 'Can you beat me? ' + siteUrl()].join('\n');
+    return ['MadeHere ' + day + ' · ' + Number(state.total) + '/100', rounds, 'Can you beat me? ' + siteUrl()].join('\n');
   }
 
   function share() {

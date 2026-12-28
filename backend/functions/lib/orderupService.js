@@ -3,6 +3,8 @@
 // after its block has been placed (or that topic has ended). A mistake ends only that topic. 
 // The day opens with an easy ranking, then a medium or hard one, and each topic opens with blocks that are far apart.
 // No Firebase imports here, so the rules can be tested with an in-memory store.
+const FACTS = require('./orderupFacts');
+const media = require('./media');
 const { projectId, STAGING_PROJECT, PROD_PROJECT } = require('./instanceLimits');
 
 const { iconFor } = require('./orderupIcons');
@@ -15,9 +17,16 @@ function orderUpEnabled(env = process.env) {
   return [STAGING_PROJECT, PROD_PROJECT].includes(projectId(env));
 }
 
-// 1 point for the first correct placement, 2 for the second, up to 20: 210 in all.
+// Our copy of the topic's photo, with its credit (see scripts/fetch-photos.py).
+function factPhoto(topicId, records = media.records) {
+  const m = records[`topic:${topicId}`];
+  if (!media.complete(m)) return null;
+  return { src: m.path, credit: `${m.author} \u00b7 ${m.licence} \u00b7 resized`, page: m.source_url };
+}
+
+// 2 points for each of the first ten correct placements, 3 for each of the next ten: 50 a topic, 100 a day.
 function scoreFor(placed) {
-  return (placed * (placed + 1)) / 2;
+  return Math.min(placed, 10) * 2 + Math.max(0, placed - 10) * 3;
 }
 
 function shuffle(list, random = Math.random) {
@@ -103,7 +112,7 @@ function buildDay(topics, date, random) {
 
 const freshRound = () => ({ placed: 0, over: false, won: false, forgiven: false });
 // A forgiven first block counts as placed but earns nothing.
-const roundScore = (r) => scoreFor(r.placed) - (r.forgiven && r.placed > 0 ? 1 : 0) - (r.lost || 0); // lost: practice misses
+const roundScore = (r) => scoreFor(r.placed) - (r.forgiven && r.placed > 0 ? scoreFor(1) : 0) - (r.lost || 0); // lost: practice misses
 // A day already opened keeps the number of topics it was built with.
 function freshRun(count = PER_DAY) {
   return { rounds: Array.from({ length: count }, freshRound), recorded: false };
@@ -146,6 +155,8 @@ function view(day, run, round = currentRound(run)) {
     day_score: totalScore(run),
     title: topic.title,
     value_label: topic.value_label,
+    fact: r.over ? FACTS[topic.topic_id] || null : null,
+    fact_photo: r.over ? factPhoto(topic.topic_id) : null,
     as_of: topic.as_of,
     source_url: topic.source_url,
     total: PLACEMENTS,

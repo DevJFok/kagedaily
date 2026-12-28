@@ -89,3 +89,15 @@
   font-size: 1.05rem;
 }
 #roomList .btn { margin-top: 10px; }
+
+/* Room for ten players without scrolling. */
+.room-players { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; margin-bottom: 8px; }
+.room-players li { padding: 4px 2px; font-size: 0.92rem; overflow-wrap: anywhere; min-width: 0; }
+.room-rank { margin-bottom: 8px; }
+.room-rank li { padding: 3px 2px; font-size: 0.92rem; }
+.room-rank .room-list-btn { padding: 1px 10px; font-size: 0.75rem; }
+@media (max-height: 620px) {
+  #lobby .card { padding-top: 10px; padding-bottom: 10px; }
+  #lobby .room-code { font-size: 1.7rem; margin: 0 0 4px; }
+  #lobby #lobbyShareNote, #lobby #lobbyStatus { margin: 2px 0 4px; }
+}
