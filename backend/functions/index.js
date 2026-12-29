@@ -463,11 +463,6 @@ function sendReleased(res, archiveRows, maxAge) {
 
 exports.archive = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(3) }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
-  // Temporary, staging only: shows which address headers arrive, to fix what the rate limit counts by.
-  if (process.env.GCLOUD_PROJECT === 'swift-implement-516522-s8' && req.query.debug === 'ip') {
-    res.set('Cache-Control', 'no-store');
-    return res.json({ forwarded: req.get('x-forwarded-for') || '', fastly: req.get('fastly-client-ip') || '' });
-  }
   try {
     const game = String(req.query.game || 'entendre').trim().toLowerCase();
     if (game === 'staircase') {
