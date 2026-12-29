@@ -66,7 +66,7 @@
         n([30, 439, 345, 487], 'below', [42, 333], 'Play the same round with friends.'),
         n([30, 539, 345, 587], 'below', [42, 333], 'Back to all the games.')] },
       { img: 'orderup-1', notes: [
-        n([16, 68, 182, 110], 'below', [10, 200], 'Today’s topic: what you’re ranking.'),
+        n([16, 86, 181, 112], 'below', [10, 200], 'Today’s topic: what you’re ranking.'),
         n([272, 63, 363, 85], 'below', [220, 372], 'Your 5 lives. A miss costs one.'),
         n([41, 375, 364, 445], 'above', [10, 242], 'Drag the new block to where it belongs, highest on top.'),
         n([264, 386, 351, 428], 'above', [250, 372], 'Or move it with the arrows.'),
