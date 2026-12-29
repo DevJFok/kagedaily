@@ -20,7 +20,9 @@
   var room = null;    // the server's room run, plus { deadline, done } while a room game is on
   var ROUND_POPUP_MS = 2000;
   var announced = {}; // round popups already shown, so none comes back
-  var lifeTimer = 0;
+  var gaining = false;  // a life is on its way back: its heart stays dark until it lands
+  var lifeTimers = [];
+  var lifeNodes = [];
   var roomTimer = 0;
 
   function el(tag, cls, text) {
@@ -75,6 +77,7 @@
       if (!data.stack) throw new Error(data.status + ' ' + data.error);
       state = data;
       remember();
+      settleLife();
       clearRoundPopup();
       busy = false;
       render();
@@ -274,15 +277,95 @@
     box.hidden = !hasLives();
     if (!hasLives()) return;
     var out = '';
-    for (var i = 0; i < state.max_lives; i++) out += heart(i < state.lives);
+    for (var i = 0; i < state.max_lives; i++) out += heart(i < state.lives - (gaining ? 1 : 0));
     box.innerHTML = out;
     box.setAttribute('aria-label', state.lives + ' of ' + state.max_lives + ' lives');
   }
 
+  function segments(filled, spark) {
+    [].forEach.call($('segs').children, function (seg, i) {
+      seg.classList.toggle('on', i < filled);
+      seg.classList.toggle('spark', !!spark && i === filled - 1);
+    });
+  }
+
+  // The row under the title: the streak toward a life back (not shown with all lives) and the round.
+  var drawnStreak = 0;
+  function streakBar() {
+    $('streakRow').hidden = !hasLives();
+    if (!hasLives()) return;
+    $('roundOf').textContent = 'Round ' + state.round_no + ' of 4';
+    if (gaining) return; // the life-back animation is drawing the bar
+    var streak = state.streak || 0;
+    var near = streak === 2;
+    $('streak').classList.toggle('off', state.lives === state.max_lives || state.over);
+    $('streak').classList.toggle('near', near);
+    $('streakLabel').textContent = near ? '1 more for a life' : 'Streak';
+    segments(streak, streak > drawnStreak);
+    drawnStreak = streak;
+  }
+
+  // Ends the life-back animation where it would have finished. The next placement calls this.
+  function settleLife() {
+    lifeTimers.forEach(clearTimeout);
+    lifeTimers = [];
+    lifeNodes.forEach(function (n) { n.remove(); });
+    lifeNodes = [];
+    $('lifeUp').hidden = true;
+    if (!gaining) return;
+    gaining = false;
+    hearts();
+    streakBar();
+  }
+
+  function later(fn, ms) { lifeTimers.push(setTimeout(fn, ms)); }
+
+  // Three in a row: the full bar goes up in smoke, a heart flies to the empty one, then the bar starts again.
+  // gaining is already set, so render() has left the heart dark.
   function lifeGained() {
-    clearTimeout(lifeTimer);
-    $('lifeUp').hidden = false;
-    lifeTimer = setTimeout(function () { $('lifeUp').hidden = true; }, 1800);
+    var N = root.KDNinja;
+    var still = !N || N.still;
+    var bar = $('segs');
+    $('streak').classList.remove('off', 'near');
+    $('streakLabel').textContent = 'Streak';
+    segments(3, !still);
+    drawnStreak = 0;
+    function land() {
+      gaining = false;
+      hearts();
+      var back = $('hearts').children[state.lives - 1];
+      if (back && !still) back.classList.add('pop');
+      $('lifeUp').hidden = false;
+      segments(0);
+      $('streakLabel').textContent = 'Life back';
+      later(function () {
+        $('lifeUp').hidden = true;
+        streakBar();
+      }, 1100);
+    }
+    if (still) { land(); return; }
+    later(function () {
+      segments(0);
+      [0.15, 0.5, 0.85].forEach(function (x) { N.puff(bar, bar.offsetWidth * x, bar.offsetHeight / 2); });
+    }, 300);
+    later(function () {
+      var to = $('hearts').children[state.lives - 1];
+      if (!to) { land(); return; }
+      var from = bar.getBoundingClientRect(), end = to.getBoundingClientRect();
+      var fly = el('span', 'ou-fly');
+      fly.innerHTML = heart(true);
+      fly.style.left = end.left + 'px';
+      fly.style.top = end.top + 'px';
+      document.body.appendChild(fly);
+      lifeNodes.push(fly);
+      var dx = from.left + from.width / 2 - end.left, dy = from.top - end.top;
+      play(fly, [
+        { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(1.6)' },
+        { transform: 'translate(' + dx / 2 + 'px,' + (dy / 2 - 28) + 'px) scale(1.5)' },
+        { transform: 'none' },
+      ], { duration: 450, easing: 'ease-in', fill: 'both' });
+      later(function () { fly.remove(); land(); }, 450);
+    }, 650);
   }
 
   function clearRoundPopup() {
@@ -329,10 +412,12 @@
   function render() {
     $('startBtn').textContent = state.day_over ? 'See result' : 'Play today';
     $('title').textContent = state.title;
-    $('kicker').textContent = (PRACTICE ? 'OrderUp practice · ' : 'OrderUp · ') + (hasLives()
-      ? 'Round ' + state.round_no + ' of 4'
-      : 'topic ' + (state.round + 1) + ' of ' + state.topics + ' · highest to lowest');
+    var mode = PRACTICE ? 'OrderUp practice · ' : room ? 'OrderUp room · ' : 'OrderUp · ';
+    $('kicker').textContent = hasLives()
+      ? mode.replace(' · ', '')
+      : mode + 'topic ' + (state.round + 1) + ' of ' + state.topics + ' · highest to lowest';
     hearts();
+    streakBar();
     $('stats').hidden = false;
     $('placedCount').textContent = state.placed + ' of ' + state.total;
     $('placedFill').style.transform = 'scaleX(' + (state.total ? state.placed / state.total : 0) + ')';
@@ -345,7 +430,6 @@
     $('barTitle').textContent = state.title;
     // The bar that stays on screen carries the lives too, once the hearts have scrolled away.
     $('barCount').textContent = state.placed + '/' + state.total + (hasLives() ? ' · ♥ ' + state.lives : '');
-    if (room) $('kicker').textContent = 'OrderUp room · Round ' + state.round_no + ' of 4';
     var label = String(state.value_label || 'value').toLowerCase();
     $('topLabel').textContent = 'Highest ' + label;
     $('bottomLabel').textContent = 'Lowest ' + label;
@@ -470,6 +554,7 @@
     list.insertBefore(wrong, list.children[index] || null);
     paint();
     hearts(); // the life goes the moment the block turns red
+    streakBar(); // and the streak empties
     $('hint').hidden = true;
     message('Not quite. ' + block.name + ': ' + block.display);
     centre(wrong);
@@ -514,6 +599,7 @@
   function submit() {
     if (busy || !state || state.over) return;
     var index = activeIndex();
+    settleLife(); // never waits on the life-back animation
     busy = true;
     $('placeBtn').disabled = true;
     message('Checking…');
@@ -562,6 +648,7 @@
         });
       }
       busy = false;
+      gaining = !!data.life;
       render();
       if (data.life) lifeGained();
       if (data.correct) { celebrate(placedName, gained); praise(placedName); }
@@ -575,7 +662,7 @@
       } else if (data.correct) {
         message('Correct. Next block is at the bottom.');
         nextBlockArrives();
-        announceRound(1300); // after the block and the score have landed
+        announceRound(data.life ? 2000 : 1300); // after the block, the score and any life have landed
       } else {
         message('');
       }
@@ -677,6 +764,8 @@
     clearInterval(roomTimer);
     clearTimeout(resultTimer);
     clearRoundPopup();
+    settleLife();
+    drawnStreak = 0;
     room = { topic: puzzle.topic, seed: puzzle.seed, placed: 0, lives: 5, correct: 0, streak: 0, points: 0, deadline: deadline || Date.now() + ROOM_MS, done: false };
     state = null;
     busy = true;

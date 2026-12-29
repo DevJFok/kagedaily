@@ -224,3 +224,26 @@ body.kd-ninja.kd-g-page .lb-pop .lb-pic { background: #1b2236; color: #f4efe6; }
 .ou-round-card span { display: block; font: 600 1.05rem var(--kd-text); }
 @keyframes ou-round-in { from { opacity: 0; transform: scale(0.8); } }
 @media (prefers-reduced-motion: reduce) { .ou-round-card { animation: none; } }
+
+/* OrderUp: the streak bar toward a life back */
+.ou-streak-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin: 0 0 8px; }
+.ou-streak-row[hidden] { display: none; }
+.ou-streak-row > b { font-size: 0.85rem; white-space: nowrap; }
+.ou-streak { display: flex; flex-direction: column; gap: 4px; font: 700 0.75rem var(--kd-text); }
+.ou-streak.off { visibility: hidden; } /* keeps its place, so nothing shifts when a life is lost */
+.ou-streak.near > #streakLabel { color: #ff7a45; }
+.ou-segs { position: relative; display: flex; gap: 5px; }
+.ou-segs > i { position: relative; width: 47px; height: 11px; border-radius: 3px; background: #2a3350; box-shadow: inset 0 0 0 1px #6b7391; }
+.ou-segs > i::before { content: ''; position: absolute; inset: 0; border-radius: 3px; background: #3ed66b; transform: scaleX(0); transform-origin: left; transition: transform 0.25s ease-out; }
+.ou-segs > i:nth-child(2)::before { background: #f0c56a; }
+.ou-segs > i:nth-child(3)::before { background: #ff7a45; }
+.ou-segs > i.on::before { transform: scaleX(1); }
+.ou-segs > i.spark::after { content: ''; position: absolute; right: -2px; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; animation: ou-spark 0.4s ease-out 0.2s both; }
+@keyframes ou-spark { from { opacity: 1; box-shadow: 0 0 0 0 #fff6d5, 0 0 0 0 #fff6d5, 0 0 0 0 #fff6d5; } to { opacity: 0; box-shadow: 7px -9px 0 -1px #fff6d5, 10px 0 0 -1px #fff6d5, 7px 9px 0 -1px #fff6d5; } }
+.ou-streak.near .ou-segs { animation: ou-shake 1.4s ease-in-out infinite; }
+@keyframes ou-shake { 0%, 70%, 100% { transform: none; } 76%, 88% { transform: translateX(-1px); } 82%, 94% { transform: translateX(1px); } }
+.ou-fly { position: fixed; z-index: 75; pointer-events: none; }
+.ou-fly svg, .ou-hearts svg { display: block; }
+.ou-hearts svg.pop { animation: ou-pop 0.35s ease-out; }
+@keyframes ou-pop { 40% { transform: scale(1.6); } }
+@media (prefers-reduced-motion: reduce) { .ou-segs > i::before { transition: none; } .ou-segs > i.spark::after { display: none; } .ou-streak.near .ou-segs, .ou-hearts svg.pop { animation: none; } }
