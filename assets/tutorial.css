@@ -1,4 +1,4 @@
-.howto-dialog.tut { box-sizing: border-box; padding: 10px; }
+.howto-dialog.tut { box-sizing: border-box; padding: 10px; touch-action: pan-x pan-y; } /* no pinch or double-tap zoom on the popup: it broke the drawing on iPhone */
 /* The picture says which game it is; the title stays for screen readers. */
 .howto-dialog.tut h2 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 .tut-page[hidden] { display: none; }
@@ -34,4 +34,15 @@
 @container (max-width: 250px) {
   .tut-notes li { font-size: 8.5px; line-height: 1.2; padding: 2px 5px; gap: 4px; border-width: 1.5px; }
   .tut-notes li::before { width: 13px; height: 13px; font-size: 9px; }
+}
+/* A phone on its side: the picture on the left, the arrows and buttons beside it, so it stays readable. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .howto-dialog.tut { --tut-w: calc((92dvh - 24px) * 0.615); width: min(calc(var(--tut-w) + 250px), calc(100vw - 28px)); max-height: calc(100dvh - 8px); }
+  .howto-dialog.tut[open] { display: grid; grid-template-columns: var(--tut-w) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 12px; }
+  .tut-page { grid-column: 1; grid-row: 1 / -1; }
+  .tut-frame { margin: 0; }
+  .tut-page.tut-text { height: calc(var(--tut-w) * 1.626); }
+  .howto-dialog.tut .tut-nav { grid-column: 2; grid-row: 2; }
+  .howto-dialog.tut form.tut-actions { grid-column: 2; grid-row: 3; flex-direction: column; }
+  .howto-dialog.tut form.tut-actions button { flex: 0 0 auto; }
 }
