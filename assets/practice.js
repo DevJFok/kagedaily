@@ -94,10 +94,13 @@
   };
 
   // The closing popup: reset or go to today's puzzle.
+  api.home = function () { root.location.href = '../index.html'; };
+
   api.finished = function (title, text) {
     api.popup({ title: title, text: text, actions: [
       { label: 'Reset practice', primary: true, run: api.reset },
       { label: 'Play daily', run: api.daily },
+      { label: 'Back home', run: api.home },
     ] });
   };
 

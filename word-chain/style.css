@@ -451,3 +451,12 @@ body.kd-live.kd-g-chain .kd-slot { min-height: 46px; padding: 3px 10px; }
 .kd-ninja.kd-g-chain .kd-stats b { overflow-wrap: normal; word-break: normal; }
 .kd-ninja.kd-g-chain .kd-stats div:nth-child(3) b { font-size: clamp(0.75rem, 4.2vw, 1.25rem); }
 @media (max-width: 360px) { .kd-ninja.kd-g-chain #input::placeholder { font-size: 0.82rem; } }
+
+/* Short board (keyboard up on a small phone): shrink the trail so the whole ninja fits above the latest word. */
+body.kd-tight.kd-g-chain .chain { -webkit-mask-image: none; mask-image: none; }
+body.kd-tight.kd-g-chain .need-stats-row { display: none; }
+body.kd-tight.kd-g-chain .chain-word { min-height: 32px; margin-bottom: 2px; padding-top: 1px; padding-bottom: 1px; }
+body.kd-tight.kd-g-chain .kd-slot { min-height: 38px; padding-top: 1px; padding-bottom: 1px; }
+body.kd-tight.kd-g-chain .kd-slot .need-letter:not(#_) { height: 30px; min-height: 30px; }
+body.kd-tight.kd-g-chain .trail { padding-bottom: 4px; }
+body.kd-tight.kd-g-chain .kd-ninja-fig { scale: 0.8; transform-origin: 50% 83%; }

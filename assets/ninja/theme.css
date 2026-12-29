@@ -176,7 +176,9 @@ body.kd-ninja.kd-g-home h2.label { color: #cfd4df; font-family: var(--kd-text); 
 body.kd-ninja.kd-g-home .chart, body.kd-ninja.kd-g-home .dayrow, body.kd-ninja.kd-g-home .best { background: rgba(27, 34, 54, 0.9); border-color: rgba(244, 239, 230, 0.16); }
 body.kd-ninja.kd-g-home .chart .col.sel .lab { background: var(--kd-gold); color: var(--kd-ink); }
 body.kd-ninja.kd-g-home .rank { padding: 8px 16px; border-radius: 999px; background: var(--kd-paper); color: var(--kd-ink); font-weight: 700; text-decoration: none; box-shadow: 0 4px 0 var(--kd-lip); }
-body.kd-ninja.kd-g-home .streak-pill { background: var(--kd-paper); color: var(--kd-ink); box-shadow: 0 3px 0 var(--kd-lip); }
+body.kd-ninja.kd-g-home .streak-pill { justify-content: center; flex: none; width: 40px; height: 40px; padding: 0; border-radius: 50%; background: var(--kd-paper); color: var(--kd-ink); box-shadow: 0 3px 0 var(--kd-lip); }
+/* Shown when today's puzzle fails to load: a plain button was white text on white here. */
+body.kd-ninja #retry:not(#_) { background: var(--kd-red); color: var(--kd-on-red); border: 0; box-shadow: 0 4px 0 var(--kd-red-lip); }
 body.kd-ninja.kd-g-home .streak-screen { background: var(--kd-paper); color: var(--kd-ink); border: 0; border-bottom: 6px solid var(--kd-red); border-radius: 22px; }
 body.kd-ninja.kd-g-home .streak-screen h2 { font-family: var(--kd-title); color: var(--kd-ink); }
 body.kd-ninja.kd-g-home .streak-note, body.kd-ninja.kd-g-home .streak-kinds { color: #6c6154; }
@@ -246,3 +248,6 @@ body.kd-ninja.kd-g-page .lb-pop .lb-pic { background: #1b2236; color: #f4efe6; }
 .ou-hearts svg.pop { animation: ou-pop 0.35s ease-out; }
 @keyframes ou-pop { 40% { transform: scale(1.6); } }
 @media (prefers-reduced-motion: reduce) { .ou-segs > i::before { transition: none; } .ou-segs > i.spark::after { display: none; } .ou-streak.near .ou-segs, .ou-hearts svg.pop { animation: none; } }
+
+/* Narrowest phones: the title sits between the buttons, not dead centre, so the streak flame cannot cover it. */
+@media (max-width: 360px) { body.kd-ninja.kd-g-home .site-chrome:not(#_) { grid-template-columns: auto minmax(0, 1fr) auto; } }
