@@ -43,3 +43,5 @@ body.kd-ninja.kd-pages .kd-pair a.kd-play { flex: 1 1 0; min-width: 0; margin: 0
 body.kd-ninja.kd-pages .kd-pair a.kd-back { background: #f7efe0; color: #241d14; }
 /* Privacy: more room between the blocks. */
 .kd-pages .kd-jump ~ .kd-card { margin: 26px 0; }
+/* Recaps: the day's date stays at the top until the next day takes its place. */
+body.kd-ninja.kd-pages .kd-day > h2 { position: sticky; top: 0; z-index: 20; margin: 14px -14px 10px; padding: 12px 14px; background: #f7efe0; color: #241d14; text-align: center; box-shadow: 0 4px 0 var(--kd-lip); }
