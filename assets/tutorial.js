@@ -6,12 +6,14 @@
   // at: the spot being explained [left, top, right, bottom]. Its note sits right against that spot, on the
   // side given, spanning x (and centred on y for a note to the left or right).
   function n(at, side, x, text, y) { return { at: at, side: side, x: x, text: text, y: y }; }
-  // Each picture is shown twice: with its notes over it, then on its own. Scoring is the last page.
+  // First the start buttons, then each game picture twice: with its notes, then on its own. Scoring is last.
   var GUIDES = {
     'word-chain': [
-      { img: 'word-chain-1', notes: [
-        n([34, 316, 341, 364], 'above', [70, 305], 'Play starts a one-minute round. Your first word starts with the day’s letter.'),
-        n([34, 374, 341, 422], 'below', [70, 305], 'Practice uses another letter and theme. Nothing is saved.')] },
+      { img: 'word-chain-start', once: true, notes: [
+        n([34, 253, 341, 301], 'below', [42, 333], 'A one-minute round, starting with the day’s letter.'),
+        n([34, 353, 341, 401], 'below', [42, 333], 'Practice first. Nothing is saved.'),
+        n([34, 453, 341, 501], 'below', [42, 333], 'Play the same round with friends.'),
+        n([34, 553, 341, 601], 'below', [42, 333], 'Back to all the games.')] },
       { img: 'word-chain-2', notes: [
         n([8, 118, 367, 180], 'below', [75, 300], 'Today’s theme. Words in it count double.'),
         n([82, 300, 97, 328], 'right', [110, 282], 'Each word starts with the last letter of the one before.', 313),
@@ -21,6 +23,11 @@
       { title: 'Scoring', lines: ['A point for each letter.', 'An uncommon word: 3 extra.', 'A ⭐ theme word: its letters count twice.', '100 at most.', 'You have one minute.'] },
     ],
     staircase: [
+      { img: 'staircase-start', once: true, notes: [
+        n([34, 220, 341, 268], 'below', [42, 333], 'Today’s scored round. One go a day.'),
+        n([34, 320, 341, 368], 'below', [42, 333], 'Practice first. Nothing is saved.'),
+        n([34, 420, 341, 468], 'below', [42, 333], 'Play the same round with friends.'),
+        n([34, 520, 341, 568], 'below', [42, 333], 'Back to all the games.')] },
       { img: 'staircase-1', notes: [
         n([132, 138, 243, 184], 'right', [252, 370], 'Today’s category. Every word must belong to it.', 161),
         n([14, 233, 361, 404], 'below', [15, 362], 'Start at any length and jump between lengths in any order. One word each.'),
@@ -28,9 +35,15 @@
       { title: 'Scoring', lines: ['Each word: 8 points.', 'An uncommon word: 10 points, shown in gold.', '100 at most.', 'You have one minute.'] },
     ],
     madehere: [
+      { img: 'madehere-start', once: true, notes: [
+        n([26, 191, 349, 239], 'below', [42, 333], 'Today’s scored round. One go a day.'),
+        n([26, 291, 349, 339], 'below', [42, 333], 'Practice first. Nothing is saved.'),
+        n([26, 391, 349, 439], 'below', [42, 333], 'Play the same round with friends.'),
+        n([26, 491, 349, 539], 'below', [42, 333], 'Back to all the games.')] },
       { img: 'madehere-1', notes: [
-        n([22, 72, 353, 138], 'below', [30, 235], 'The product. Where is it made?'),
-        n([207, 303, 243, 353], 'below', [55, 320], 'Drag to turn the globe, pinch to zoom, press to drop your pin.'),
+        n([22, 72, 353, 138], 'below', [30, 300], 'The product you’re guessing. Where is it made?'),
+        n([60, 385, 315, 460], 'below', [60, 315], 'Drag to turn the globe. Pinch to zoom.'),
+        n([207, 303, 243, 353], 'left', [40, 196], 'Press to drop your pin.', 328),
         n([192, 609, 342, 653], 'above', [130, 355], 'Lock in when you’re happy.')] },
       { img: 'madehere-2', notes: [
         n([52, 206, 324, 226], 'above', [60, 315], 'Your distance from the nearest valid site.'),
@@ -47,13 +60,20 @@
       { title: 'Scoring', lines: ['Each right pair: 15 points.', 'The right years apart: 25 more.', '100 in all.'] },
     ],
     orderup: [
+      { img: 'orderup-start', once: true, notes: [
+        n([30, 239, 345, 287], 'below', [42, 333], 'Today’s scored round. One go a day.'),
+        n([30, 339, 345, 387], 'below', [42, 333], 'Practice first. Nothing is saved.'),
+        n([30, 439, 345, 487], 'below', [42, 333], 'Play the same round with friends.'),
+        n([30, 539, 345, 587], 'below', [42, 333], 'Back to all the games.')] },
       { img: 'orderup-1', notes: [
+        n([16, 68, 182, 110], 'below', [10, 200], 'Today’s topic: what you’re ranking.'),
+        n([272, 63, 363, 85], 'below', [220, 372], 'Your 5 lives. A miss costs one.'),
         n([41, 375, 364, 445], 'above', [10, 242], 'Drag the new block to where it belongs, highest on top.'),
         n([264, 386, 351, 428], 'above', [250, 372], 'Or move it with the arrows.'),
         n([16, 499, 359, 557], 'below', [110, 265], 'Press Place it.'),
         n([44, 470, 181, 492], 'right', [192, 370], 'What the next correct block is worth.', 481)] },
       { img: 'orderup-2', notes: [
-        n([16, 134, 167, 164], 'below', [15, 300], 'Streak: 3 right in a row wins a life back.'),
+        n([10, 131, 175, 169], 'below', [15, 300], 'Streak: 3 right in a row wins a life back.'),
         n([46, 310, 359, 362], 'above', [40, 335], 'Red: a miss costs a life. The block moves to its correct spot and you carry on.'),
         n([46, 371, 359, 423], 'below', [40, 335], 'Green: in its right place.')] },
       { title: 'Scoring', lines: ['Blocks 1 to 5: 2 points each.', 'Blocks 6 to 10: 4 points each.', 'Blocks 11 to 15: 6 points each.', 'Blocks 16 to 20: 8 points each.', 'A miss scores 0. 100 in all.', '5 lives. 3 right in a row earns one back, up to 5.'] },
@@ -90,7 +110,8 @@
     (GUIDES[game] || []).forEach(function (p) {
       if (!p.img) { out.push(p); return; }
       out.push(p);
-      out.push({ img: p.img, clean: true });
+      // The start screen is spread out to fit its notes, so it has no clean copy.
+      if (!p.once) out.push({ img: p.img, clean: true });
     });
     return out;
   }

@@ -251,3 +251,6 @@ body.kd-ninja.kd-g-page .lb-pop .lb-pic { background: #1b2236; color: #f4efe6; }
 
 /* Narrowest phones: the title sits between the buttons, not dead centre, so the streak flame cannot cover it. */
 @media (max-width: 360px) { body.kd-ninja.kd-g-home .site-chrome:not(#_) { grid-template-columns: auto minmax(0, 1fr) auto; } }
+
+/* Home on phones: the button reads "Sign in" so it and the streak flame fit beside the title. */
+@media (max-width: 480px) { body.kd-ninja.kd-g-home .site-chrome .sc-long { display: none; } }
