@@ -26,7 +26,11 @@ test('each picture shows with notes, then clean, and scoring comes last', () => 
     const pages = T.pagesFor(game);
     pages.forEach((p, i) => {
       if (p.img && !p.clean) {
-        assert.equal(p.marks.length, p.notes.length, game);
+        for (const note of p.notes) {
+          assert.ok(note.text && ['above', 'below', 'left', 'right'].includes(note.side), game);
+          assert.ok(note.side === 'above' || note.side === 'below' || note.y > 0, game);
+          assert.ok(note.x[0] >= 0 && note.x[1] <= 375 && note.x[1] > note.x[0], game);
+        }
         assert.deepEqual(pages[i + 1], { img: p.img, clean: true });
       }
     });
