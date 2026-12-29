@@ -408,11 +408,41 @@ async function fixes(p) {
   await p.unroute('**/api/orderup**');
 }
 
+// Nothing the page can load before pinning may say where a product is made.
+async function answersHidden(p) {
+  const found = await p.evaluate(async () => {
+    const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+    const list = await (await fetch('/api/madehere-products?day=' + day)).text();
+    const file = await fetch('products.json', { cache: 'no-store' });
+    return { products: JSON.parse(list).products.length, leak: /"(locations|fact)"/.test(list), file: file.status };
+  });
+  expect(found.products > 0, 'no MadeHere products came back');
+  expect(!found.leak, 'the MadeHere list still carries answers');
+  expect(found.file === 404, 'madehere/products.json is still published (' + found.file + ')');
+}
+
+// About, Privacy and Contact, and the headers every page should carry.
+async function textPages(p) {
+  for (const name of ['about', 'privacy', 'contact']) {
+    const res = await p.goto(BASE + '/' + name + '.html', { waitUntil: 'load', timeout: 45000 });
+    const headers = res.headers();
+    expect(headers['x-content-type-options'] === 'nosniff', name + ' has no nosniff header');
+    expect(/frame-ancestors/.test(headers['content-security-policy'] || ''), name + ' can be framed by other sites');
+    await need(p, 'h1');
+    const html = await p.content();
+    expect(html.includes('kagedaily.support@gmail.com'), name + ' is missing the support address');
+    expect(!html.includes('hello@kagedaily.com'), name + ' still shows the old address');
+    await narrow(p);
+  }
+}
+
 const PAGES = [
   ['home', '', async (p) => need(p, '.pill')],
   ['staircase', 'staircase/', wordGame],
   ['word-chain', 'word-chain/', wordGame],
   ['madehere', 'madehere/', madeHere],
+  ['answers', 'madehere/', answersHidden, 'staging'],
+  ['pages', 'about.html', textPages, 'staging'],
   ['orderup', 'orderup/', orderUp],
   ['breach', 'breach/', breach, 'staging'],
   ['rooms', 'word-chain/', rooms],

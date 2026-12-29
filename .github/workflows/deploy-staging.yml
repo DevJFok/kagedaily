@@ -11,6 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   id-token: write
 
@@ -28,6 +29,26 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Deploying the functions one at a time takes an hour, so it is skipped when nothing they are built from has
+      # changed since the last deploy that passed. Running the workflow by hand always deploys them.
+      - name: Check whether the server code changed
+        id: server
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          changed=true
+          last="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deploy-staging.yml/runs?branch=staging-platform&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // ""' || true)"
+          if [ "$EVENT" = "push" ] && [ -n "$last" ] && git cat-file -e "$last^{commit}" 2>/dev/null; then
+            if git diff --quiet "$last" HEAD -- backend firebase.json scripts/deploy-functions-batched.sh .github/workflows/deploy-staging.yml; then
+              changed=false
+              echo "::notice title=Deploy staging::Server code unchanged since ${last:0:7}, so only the site is deployed."
+            fi
+          fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@v4
         with:
@@ -71,6 +92,7 @@ jobs:
         run: npx --yes firebase-tools@latest deploy --only hosting,firestore:rules,database --project "$FIREBASE_PROJECT" --non-interactive --force
 
       - name: Deploy Cloud Functions in CPU-safe batches
+        if: steps.server.outputs.changed == 'true'
         env:
           BATCH_SIZE: "1"
           BATCH_PAUSE_SECS: "45"
