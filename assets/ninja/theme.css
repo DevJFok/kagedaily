@@ -194,3 +194,18 @@ body.kd-ninja.kd-g-page .lb-pop input { background: #fff; color: var(--kd-ink); 
 body.kd-ninja.kd-g-page .lb-pop .lb-go { background: var(--kd-red); color: #fff; }
 body.kd-ninja.kd-g-page .lb-pop .lb-nav button { color: var(--kd-ink); border-color: var(--kd-lip); }
 body.kd-ninja.kd-g-page .lb-pop .lb-pic { background: #1b2236; color: #f4efe6; }
+
+/* Score hit */
+.kd-fly, .kd-streak, .kd-spark, .kd-plus { position: fixed; pointer-events: none; z-index: 60; }
+.kd-fly { width: 0; height: 0; }
+.kd-fly .kd-thrown { left: 0; top: 0; }
+.kd-fly-out { animation: kd-fly-out 0.58s ease-in forwards; }
+@keyframes kd-fly-out { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
+.kd-streak { height: 3px; margin-top: -1.5px; width: 0; transform-origin: 0 50%; border-radius: 2px; background: linear-gradient(90deg, rgba(255,246,221,0), rgba(255,246,221,0.75)); }
+.kd-spark { width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #f0c56a; animation: kd-spark 0.4s ease-out forwards; }
+:root[data-look="xmas"] .kd-spark { background: #fff; }
+@keyframes kd-spark { from { opacity: 1; } to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.4); } }
+.kd-plus { transform: translate(-100%, -50%); font: 800 1.25rem/1 Outfit, system-ui, sans-serif; color: #3ed66b; text-shadow: 0 1px 3px rgba(0,0,0,0.75); white-space: nowrap; animation: kd-plus 1.1s ease-out forwards; }
+.kd-plus-still { animation: none; }
+@keyframes kd-plus { 0% { opacity: 0; transform: translate(-100%, -50%); } 12% { opacity: 1; } 65% { opacity: 1; } 100% { opacity: 0; transform: translate(-100%, calc(-50% - 24px)); } }
+.kd-hit-num { display: inline-block; transform-origin: 80% 50%; }

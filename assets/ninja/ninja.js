@@ -116,6 +116,111 @@
     return el;
   }
 
+  /* ---- Score hit: a shuriken (snowball at Christmas) flies from what earned the points to the score.
+     o = { el: the number, from: element or its box, before, after, delay }. Drawn over the page and never takes a tap. ---- */
+  var current = null;
+
+  function boxOf(x) { return x && (x.getBoundingClientRect ? x.getBoundingClientRect() : x); }
+
+  function hit(o) {
+    if (current) current.stop();
+    var el = o && o.el, gain = o ? o.after - o.before : 0;
+    if (!el || !(gain > 0)) return;
+    var dead = false, timers = [], nodes = [], pop = null, shown = String(o.before);
+    // The number is only touched while nothing else has written to it since.
+    function write(v) { if (el.textContent === shown) { shown = String(v); el.textContent = shown; } }
+    function later(fn, ms) { timers.push(root.setTimeout(fn, ms)); }
+    function add(node, x, y) {
+      node.style.left = x + 'px';
+      node.style.top = y + 'px';
+      doc.body.appendChild(node);
+      nodes.push(node);
+      return node;
+    }
+    function span(cls, text) {
+      var n = doc.createElement('span');
+      n.className = cls;
+      n.setAttribute('aria-hidden', 'true');
+      if (text) n.textContent = text;
+      return n;
+    }
+    function frames(ms, step, done) {
+      var t0 = null;
+      root.requestAnimationFrame(function frame(now) {
+        if (dead) return;
+        if (t0 === null) t0 = now;
+        var k = Math.min(1, (now - t0) / ms);
+        step(k);
+        if (k < 1) root.requestAnimationFrame(frame); else if (done) done();
+      });
+    }
+    var self = current = {
+      stop: function () {
+        if (dead) return;
+        dead = true;
+        timers.forEach(root.clearTimeout);
+        nodes.forEach(function (n) { n.remove(); });
+        if (pop) pop.cancel();
+        write(o.after);
+        el.classList.remove('kd-hit-num');
+        if (current === self) current = null;
+      }
+    };
+    // Where the score is, kept on screen for a long page that has scrolled it away.
+    function aim() {
+      var r = el.getBoundingClientRect();
+      var view = root.visualViewport;
+      var top = (view ? view.offsetTop : 0) + 18;
+      return { x: r.left + r.width / 2, y: Math.max(top, r.top + r.height / 2), left: r.left };
+    }
+    function plus(t) {
+      var n = span('kd-plus' + (still ? ' kd-plus-still' : ''), '+' + gain);
+      add(n, Math.max(4, t.left - 8), t.y);
+    }
+
+    var start = boxOf(o.from);
+    el.textContent = shown;
+    if (still || !start) {
+      write(o.after);
+      plus(aim());
+      later(self.stop, 1100);
+      return;
+    }
+    later(function () {
+      var t = aim();
+      var a = { x: start.left + start.width / 2, y: start.top + start.height / 2 };
+      var dx = t.x - a.x, dy = t.y - a.y;
+      var streak = add(span('kd-streak'), a.x, a.y);
+      var thrown = add(span('kd-fly'), a.x, a.y);
+      thrown.appendChild(star());
+      streak.style.transform = 'rotate(' + Math.atan2(dy, dx) + 'rad)';
+      var len = Math.sqrt(dx * dx + dy * dy);
+      frames(220, function (k) {
+        var x = a.x + dx * k, y = a.y + dy * k, tail = Math.min(len * k, len * 0.45);
+        thrown.style.left = x + 'px';
+        thrown.style.top = y + 'px';
+        thrown.style.transform = 'rotate(' + Math.round(720 * k) + 'deg)';
+        streak.style.left = (x - (len ? dx / len : 0) * tail) + 'px';
+        streak.style.top = (y - (len ? dy / len : 0) * tail) + 'px';
+        streak.style.width = tail + 'px';
+      }, function () {
+        streak.remove();
+        thrown.classList.add('kd-fly-out');
+        el.classList.add('kd-hit-num');
+        if (el.animate) pop = el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.55)', offset: 0.4 }, { transform: 'scale(1)' }], { duration: 350, easing: 'ease-out' });
+        frames(300, function (k) { write(Math.round(o.before + gain * k)); });
+        for (var i = 0; i < 8; i++) {
+          var s = span('kd-spark');
+          s.style.setProperty('--dx', Math.round(Math.cos(i * Math.PI / 4) * 24) + 'px');
+          s.style.setProperty('--dy', Math.round(Math.sin(i * Math.PI / 4) * 24) + 'px');
+          add(s, t.x, t.y);
+        }
+        plus(t);
+        later(self.stop, 1100);
+      });
+    }, o.delay || 0);
+  }
+
   /* ---- Popups: a head peeks over some, a ninja sits on others. ---- */
   var PEEK = '.howto-dialog, #reveal .card';
   var SIT = '.kd-start, .kd-results';
@@ -253,7 +358,7 @@
     paint();
   }
 
-  root.KDNinja = { xmas: xmas, still: still, ninja: ninja, star: star, puff: puff, head: head, kunaiSvg: kunaiSvg, place: soon };
+  root.KDNinja = { xmas: xmas, still: still, ninja: ninja, star: star, puff: puff, head: head, kunaiSvg: kunaiSvg, place: soon, hit: hit };
 
   function boot() {
     scene();
