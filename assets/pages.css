@@ -7,10 +7,11 @@ body.kd-ninja.kd-pages h2 { margin: 22px 0 8px; font-size: 20px; color: var(--kd
 .kd-pages .lead { margin: 0 0 10px; text-align: center; color: var(--kd-onsky); }
 .kd-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 6px; padding: 0; list-style: none; }
 .kd-chips li, .kd-chips a { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #f7efe0; color: #241d14; font-weight: 600; font-size: 13px; text-decoration: none; }
-.kd-chips a { box-shadow: 0 3px 0 var(--kd-lip); padding: 8px 14px; }
+.kd-pages .kd-jump li { padding: 0; background: none; }
+body.kd-ninja.kd-pages .wrap .kd-chips.kd-jump a { display: inline-block; padding: 8px 14px; border-radius: 999px; background: #f7efe0; color: #241d14; box-shadow: 0 3px 0 var(--kd-lip); text-decoration: none; }
 .kd-card { margin: 12px 0; padding: 14px 16px; border-radius: 16px; background: #f7efe0; color: #241d14; box-shadow: 0 5px 0 var(--kd-lip); scroll-margin-top: 12px; overflow-wrap: break-word; }
 .kd-card p { margin: 8px 0; color: #241d14; }
-.kd-card a { color: #8a1c24; font-weight: 600; }
+body.kd-ninja.kd-pages .wrap .kd-card a:not(.kd-play) { color: #8a1c24; font-weight: 600; }
 body.kd-ninja.kd-pages .kd-card h2, body.kd-ninja.kd-pages .kd-card h3 { margin: 0 0 6px; color: #241d14; font-family: var(--kd-title); font-size: 19px; }
 .kd-card ul { margin: 8px 0; padding-left: 20px; }
 .kd-game-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
