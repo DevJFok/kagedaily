@@ -11,7 +11,7 @@
   var MY_SCORES_API = '/api/my-scores';
   var PROFILE_API = '/api/profile';
   var HANDLE_KEY = 'kagedaily_handle';
-  var HANDLE_RE = /^[A-Za-z][A-Za-z0-9_-]{2,15}$/;
+  var HANDLE_RE = /^[A-Za-z0-9_-]{3,16}$/;
   var ADJECTIVES = [
     'Swift', 'Bright', 'Calm', 'Bold', 'Keen', 'Lucky', 'Quiet', 'Wild', 'Clever', 'Brave',
     'Nimble', 'Sunny', 'Cosmic', 'Hidden', 'Rapid', 'Gentle', 'Mighty', 'Silver', 'Coral', 'Amber'
@@ -76,11 +76,33 @@
   function signIn() {
     if (!init()) return Promise.reject(new Error('Sign-in is not set up yet.'));
     var provider = new root.firebase.auth.GoogleAuthProvider();
-    return auth.signInWithPopup(provider).catch(function (e) {
+    // A guest who signs in keeps the same account id, so their scores, streak and name come with them.
+    // If that Google account already exists, sign in to it as it is.
+    var guest = auth.currentUser;
+    var popup = guest && guest.isAnonymous && guest.linkWithPopup
+      ? guest.linkWithPopup(provider).then(afterLink, function (e) {
+        if (e && e.code === 'auth/credential-already-in-use' && e.credential) return auth.signInWithCredential(e.credential);
+        throw e;
+      })
+      : auth.signInWithPopup(provider);
+    return popup.catch(function (e) {
       if (e && (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment')) {
         return auth.signInWithRedirect(provider);
       }
       throw e;
+    });
+  }
+
+  // Linking does not fire the auth state listener, and the old token still says guest.
+  function afterLink(cred) {
+    var u = cred.user;
+    var google = (u.providerData || [])[0] || {};
+    var named = !u.displayName && google.displayName && u.updateProfile
+      ? u.updateProfile({ displayName: google.displayName }) : Promise.resolve();
+    return named.then(function () { return u.getIdToken(true); }).then(function () {
+      var signed = current();
+      listeners.forEach(function (cb) { try { cb(signed); } catch (e) { /* ignore listener errors */ } });
+      return cred;
     });
   }
 
@@ -147,7 +169,7 @@
 
   // Saves a chosen handle for Google (or anonymous) players. Updates today's board row on the server.
   function saveHandle(raw) {
-    var handle = setLocalHandle(raw);
+    var handle = validHandle(raw);
     if (!handle) return Promise.reject(new Error('bad handle'));
     return ensurePlayer().then(function (u) {
       return u.getIdToken().then(function (token) {
@@ -159,7 +181,7 @@
       });
     }).then(function (res) { return res.json(); })
       .then(function (body) {
-        if (!(body && body.ok && body.handle)) throw new Error('save failed');
+        if (!(body && body.ok && body.handle)) throw new Error((body && body.error) || 'save failed');
         writeStoredHandle(body.handle);
         return body.handle;
       });

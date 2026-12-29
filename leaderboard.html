@@ -36,21 +36,45 @@
   }
   a { color: inherit; }
   .wrap { max-width: 960px; margin: 0 auto; padding: 8px 16px 32px; }
-  .board { margin: 0; padding: 14px; border-radius: 12px; background: var(--panel); border: 0.5px solid var(--line); }
-  .board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
-  .board-head h1 { font-size: 18px; font-weight: 500; margin: 0; }
-  .board-note { font-size: 13px; color: var(--muted); margin: 0; }
+  .board { margin: 0; padding: 14px 12px; border-radius: 12px; background: var(--panel); border: 0.5px solid var(--line); }
+  .board-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .board-title { display: flex; align-items: center; gap: 6px; }
+  .board-head h1 { font-size: 16px; font-weight: 600; margin: 0; white-space: nowrap; }
+  .board-note { font-size: 13px; color: var(--muted); margin: 8px 0 10px; }
+  .board-help { flex: none; width: 24px; height: 24px; padding: 0; border-radius: 50%; border: 1px solid var(--muted); background: transparent; color: var(--cream); font: 700 13px Outfit, system-ui, sans-serif; cursor: pointer; }
+  .name-tag { margin-left: auto; min-height: 32px; padding: 0 8px; border-radius: 18px; border: 1px solid #f0c56a; background: #221f1c; color: var(--cream); font: 600 11.5px Outfit, system-ui, sans-serif; white-space: nowrap; cursor: pointer; }
+  .name-tag[hidden] { display: none; }
+  .name-tag span { color: #fff; }
+  .board-help:focus-visible, .name-tag:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+  .lb-pop { width: min(330px, calc(100vw - 24px)); padding: 20px; border: 1px solid #38332d; border-radius: 20px; background: var(--panel); color: var(--cream); font-family: inherit; text-align: center; }
+  .lb-pop::backdrop { background: rgba(0, 0, 0, 0.72); }
+  .lb-pop h2 { margin: 0 0 12px; font-size: 19px; }
+  .lb-pop p { margin: 0 0 12px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+  .lb-pop input { width: 100%; min-height: 46px; margin: 0 0 8px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--cream); font: inherit; font-size: 16px; }
+  .lb-pop input[aria-invalid="true"] { border-color: #e8685a; }
+  .lb-pop .lb-error { color: #ff8a7a; text-align: left; min-height: 0; }
+  .lb-pop .lb-error:empty { display: none; }
+  .lb-go { display: block; width: 100%; min-height: 46px; border: 0; border-radius: 22px; background: var(--accent); color: #1c160a; font: 700 15px Outfit, system-ui, sans-serif; cursor: pointer; }
+  .lb-go:disabled { opacity: 0.45; cursor: default; }
+  .lb-quiet { min-height: 40px; margin-top: 4px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
+  .lb-big { display: block; margin: -6px 0 10px; color: var(--accent); font-size: 22px; font-weight: 700; }
+  .lb-pic { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 160px; margin: 0 0 12px; padding: 14px 10px; border: 1px solid #38332d; border-radius: 14px; background: var(--bg); }
+  .lb-pic .board-card { margin: 0; text-align: center; }
+  .lb-pic .board-line { text-align: left; }
+  .lb-pic .name-tag { display: inline-flex; align-items: center; gap: 4px; margin: 0; outline: 2px solid #fff; outline-offset: 4px; pointer-events: none; }
+  .lb-pic .board-tab { padding: 0 9px; font-size: 12px; pointer-events: none; }
+  .lb-text { min-height: 40px; }
+  .lb-nav { display: flex; align-items: center; justify-content: space-between; margin: 0 0 10px; }
+  .lb-nav button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid #38332d; background: transparent; color: var(--cream); font-size: 20px; cursor: pointer; }
+  .lb-nav button:disabled { opacity: 0.3; cursor: default; }
+  .lb-dots { display: flex; gap: 6px; }
+  .lb-dots i { width: 8px; height: 8px; border-radius: 50%; background: #4a443c; }
+  .lb-dots i.on { background: var(--accent); }
   .board-tabs { display: flex; gap: 7px; margin: 0 0 12px; overflow-x: auto; scrollbar-width: none; }
   .board-tabs::-webkit-scrollbar { display: none; }
   .board-tab { flex: none; min-height: 36px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
   .board-tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #1c160a; font-weight: 700; }
   .board-tab:focus-visible { border-color: var(--cream); outline: none; }
-  .board-handle { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; font-size: 13px; color: var(--muted); }
-  .board-handle[hidden] { display: none !important; }
-  .board-handle label { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .board-handle input { min-height: 32px; min-width: 10ch; max-width: 16ch; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--cream); font: inherit; font-size: 13px; }
-  .board-handle button { min-height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--muted); background: transparent; color: var(--cream); font: inherit; font-size: 13px; cursor: pointer; }
-  .board-handle button:hover, .board-handle button:focus-visible { border-color: var(--cream); outline: none; }
   .board-card, .board-tab { -webkit-tap-highlight-color: transparent; }
   .board-card { display: block; width: 100%; margin: 0 0 8px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: #221f1c; color: var(--cream); font: inherit; font-size: 14px; text-align: left; font-variant-numeric: tabular-nums; }
   button.board-card { cursor: pointer; }
@@ -80,6 +104,7 @@
     .wrap { padding: 12px 24px 40px; }
     .board { padding: 18px 20px; }
     .board-head h1 { font-size: 22px; }
+    .name-tag { font-size: 14px; }
   }
   .board-pager { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 10px; font-size: 0.9rem; }
   .board-pager button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid rgba(128, 128, 128, 0.55); background: transparent; color: inherit; font: 700 0.9rem Outfit, system-ui, sans-serif; cursor: pointer; }
@@ -117,19 +142,16 @@
   <main>
     <section class="board" aria-labelledby="board-title">
       <div class="board-head">
-        <h1 id="board-title">Today’s leaderboard</h1>
-        <p class="board-note" id="board-note">Equal-weight Overall · NY day</p>
+        <span class="board-title">
+          <h1 id="board-title">Today’s leaderboard</h1>
+          <button type="button" class="board-help" id="board-help" aria-label="How the leaderboard works">?</button>
+        </span>
+        <button type="button" class="name-tag" id="name-tag" hidden></button>
       </div>
+      <p class="board-note" id="board-note">Each game out of 100, added up · tap a name</p>
       <div class="board-champ" id="board-champ" hidden></div>
       <div class="board-tabs" role="tablist" aria-label="Leaderboard views">
         <button type="button" class="board-tab" role="tab" id="tab-overall" data-view="overall" aria-selected="true">Overall</button>
-      </div>
-      <div class="board-handle" id="handle-row" hidden>
-        <label>Leaderboard name
-          <input id="handle-input" maxlength="16" autocomplete="nickname" spellcheck="false" placeholder="YourHandle">
-        </label>
-        <button type="button" id="handle-save">Save name</button>
-        <span id="handle-status" role="status"></span>
       </div>
       <div id="board-body">
         <p class="board-empty" id="board-empty">Loading today’s scores…</p>
@@ -153,6 +175,7 @@
 <script src="assets/games.js"></script>
 <script src="assets/bots.js"></script>
 <script src="assets/rewards.js"></script>
+<script src="assets/board-name.js"></script>
 <script>
   (function () {
     var TZ = 'America/New_York';
@@ -297,7 +320,7 @@
       var dateLabel = payload && payload.date ? payload.date + ' (NY)' : 'today (NY)';
       var oneGame = GAME_IDS.indexOf(view) >= 0;
       if (shownKey !== view + dateLabel) { shownKey = view + dateLabel; boardPage = 0; }
-      note.textContent = (oneGame ? gameLabel(view) + ' only · ' : 'Each game out of 100, added up · tap a name · ') + dateLabel;
+      note.textContent = oneGame ? gameLabel(view) + ' only' : 'Each game out of 100, added up · tap a name';
       body.textContent = '';
 
       if (!entries.length) {
@@ -319,6 +342,7 @@
         champ.appendChild(who);
       }
       body.appendChild(rankBox(view, oneGame, me));
+      if (names) names.board(me);
       // The player's own row in the list is tagged too, not only their card underneath.
       var pages = Math.max(1, Math.ceil(entries.length / PAGE_SIZE));
       boardPage = Math.min(Math.max(boardPage, 0), pages - 1);
@@ -362,25 +386,10 @@
         });
     }
 
-    function renderHandleRow() {
-      var row = document.getElementById('handle-row');
-      var input = document.getElementById('handle-input');
-      var status = document.getElementById('handle-status');
-      if (!signedIn() || !acct) {
-        row.hidden = true;
-        return;
-      }
-      row.hidden = false;
-      status.textContent = '';
-      if (acct.loadHandle) {
-        acct.loadHandle().then(function (h) { if (h) input.value = h; });
-      } else if (acct.localHandle) {
-        input.value = acct.localHandle();
-      }
-    }
+    var names = window.KDBoardName && window.KDBoardName.mount(loadLeaderboard);
 
     function refresh() {
-      renderHandleRow();
+      if (names) names.refresh();
       loadLeaderboard();
     }
 
@@ -394,22 +403,8 @@
       });
     });
 
-    document.getElementById('handle-save').addEventListener('click', function () {
-      var input = document.getElementById('handle-input');
-      var status = document.getElementById('handle-status');
-      status.textContent = 'Saving…';
-      if (!(acct && acct.saveHandle)) { status.textContent = 'Couldn’t save.'; return; }
-      acct.saveHandle(input.value).then(function (h) {
-        input.value = h;
-        status.textContent = 'Saved.';
-        loadLeaderboard();
-      }, function () {
-        status.textContent = 'Use 3–16 letters/numbers (start with a letter).';
-      });
-    });
-
     if (window.SiteChrome) window.SiteChrome.init({ onAuthChange: refresh });
-    renderHandleRow();
+    if (names) names.refresh();
     setBoardTabs();
     loadLeaderboard();
   })();

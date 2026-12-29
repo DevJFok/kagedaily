@@ -26,7 +26,7 @@ test('MadeHere joins the leaderboard on both projects', () => {
 test('publicHandle accepts chosen handles and rejects junk', () => {
   assert.equal(publicHandle('SwiftOtter12'), 'SwiftOtter12');
   assert.equal(publicHandle('ab'), '');
-  assert.equal(publicHandle('1abc'), '');
+  assert.equal(publicHandle('1abc'), '1abc'); // no start-with-a-letter rule
   assert.equal(publicHandle('Alex Rivera'), '');
   assert.equal(publicHandle(''), '');
 });

@@ -127,10 +127,24 @@
 
     var storage;
     try { storage = root.localStorage; } catch (e) { return; }
-    if (!root.__noTutorial && box.showModal && !box.open && isNewPlayer(game, storage, root.location.search)) {
-      try { storage.setItem(SEEN + game, '1'); } catch (e) { return; }
-      box.showModal();
+    if (root.__noTutorial || !box.showModal || box.open || !isNewPlayer(game, storage, root.location.search)) return;
+    var touched = false;
+    var note = function () { touched = true; };
+    function seen() { try { storage.setItem(SEEN + game, '1'); return true; } catch (e) { return false; } }
+    function open() {
+      doc.removeEventListener('pointerdown', note, true);
+      doc.removeEventListener('keydown', note, true);
+      // Never over a round the player has already started.
+      if (!touched && !box.open && seen()) box.showModal();
     }
+    var acct = root.EntendreAccount;
+    if (!acct || !acct.ready || !acct.init()) { open(); return; }
+    doc.addEventListener('pointerdown', note, true);
+    doc.addEventListener('keydown', note, true);
+    // A signed-in player who has played this game on another device goes straight to the start screen.
+    acct.ready().then(function () { return acct.current() ? acct.loadScores(game) : null; }).then(function (scores) {
+      if (scores && Object.keys(scores).length) seen(); else open();
+    }, open);
   }
 
   // Runs before the game's own script, which may save something for a first-time player.
