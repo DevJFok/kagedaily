@@ -121,9 +121,16 @@
     return String(Math.round(km));
   }
 
-  // The answer line runs green to yellow to red with the points the distance earns.
+  // The answer line runs green, light green, yellow, orange, then red for a guess 6,000 km or more out.
+  // The same colours are on the How to play scoring page (assets/tutorial.js).
+  var LINE_STOPS = [[25, [63, 214, 106]], [500, [168, 211, 95]], [1500, [242, 194, 92]], [3000, [232, 132, 63]], [6000, [229, 72, 77]]];
   function lineColor(km) {
-    return 'hsl(' + Math.round(closeness(km) * 1.2) + ', 85%, 55%)';
+    var i = 0;
+    while (i < LINE_STOPS.length - 1 && km > LINE_STOPS[i][0]) i++;
+    var to = LINE_STOPS[i], from = LINE_STOPS[Math.max(0, i - 1)];
+    var t = to === from ? 0 : Math.max(0, Math.min(1, (km - from[0]) / (to[0] - from[0])));
+    if (!(km >= 0)) { from = to = LINE_STOPS[LINE_STOPS.length - 1]; t = 0; }
+    return 'rgb(' + from[1].map(function (c, n) { return Math.round(c + (to[1][n] - c) * t); }).join(', ') + ')';
   }
 
   function formatDistance(km) {

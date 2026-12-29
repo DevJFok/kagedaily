@@ -6,14 +6,18 @@
   // at: the spot being explained [left, top, right, bottom]. Its note sits right against that spot, on the
   // side given, spanning x (and centred on y for a note to the left or right).
   function n(at, side, x, text, y) { return { at: at, side: side, x: x, text: text, y: y }; }
+  // The start screen: its four buttons numbered, two notes above them and two below, joined by solid lines.
+  function startPage(img, left, right, tops) {
+    var words = [['Play today’s puzzle', 'Your score goes on the leaderboard.'], ['Practice', 'Infinite practice. Scores aren’t submitted.'],
+      ['Private room', 'Play with friends.'], ['Back home', 'Return to homepage.']];
+    return { img: img, once: true, start: true, notes: words.map(function (w, i) {
+      return { at: [left, tops[i], right, tops[i] + 48], title: w[0], text: w[1], side: i < 2 ? 'above' : 'below', x: i % 2 ? [196, 356] : [19, 179] };
+    }) };
+  }
   // First the start buttons, then each game picture twice: with its notes, then on its own. Scoring is last.
   var GUIDES = {
     'word-chain': [
-      { img: 'word-chain-start', once: true, notes: [
-        n([34, 253, 341, 301], 'below', [42, 333], 'A one-minute round, starting with the day’s letter.'),
-        n([34, 353, 341, 401], 'below', [42, 333], 'Practice first. Nothing is saved.'),
-        n([34, 453, 341, 501], 'below', [42, 333], 'Play the same round with friends.'),
-        n([34, 553, 341, 601], 'below', [42, 333], 'Back to all the games.')] },
+      startPage('word-chain-start', 34, 341, [316, 374, 432, 490]),
       { img: 'word-chain-2', notes: [
         n([8, 118, 367, 180], 'below', [75, 300], 'Today’s theme. Words in it count double.'),
         n([82, 300, 97, 328], 'right', [110, 282], 'Each word starts with the last letter of the one before.', 313),
@@ -26,11 +30,7 @@
         { label: 'Uncommon word: 3 extra', word: 'egret ⭐', points: 13 }], foot: 'One minute. 100 at most.' },
     ],
     staircase: [
-      { img: 'staircase-start', once: true, notes: [
-        n([34, 220, 341, 268], 'below', [42, 333], 'Today’s scored round. One go a day.'),
-        n([34, 320, 341, 368], 'below', [42, 333], 'Practice first. Nothing is saved.'),
-        n([34, 420, 341, 468], 'below', [42, 333], 'Play the same round with friends.'),
-        n([34, 520, 341, 568], 'below', [42, 333], 'Back to all the games.')] },
+      startPage('staircase-start', 34, 341, [283, 341, 399, 457]),
       { img: 'staircase-1', notes: [
         n([132, 138, 243, 184], 'right', [252, 370], 'Today’s category. Every word must belong to it.', 161),
         n([14, 233, 361, 404], 'below', [15, 362], 'Start at any length and jump between lengths in any order. One word each.'),
@@ -40,11 +40,7 @@
         { label: 'An uncommon word turns gold', tiles: 'KUMQUAT', gold: true, points: 10 }], foot: 'One minute. 100 at most.' },
     ],
     madehere: [
-      { img: 'madehere-start', once: true, notes: [
-        n([26, 191, 349, 239], 'below', [42, 333], 'Today’s scored round. One go a day.'),
-        n([26, 291, 349, 339], 'below', [42, 333], 'Practice first. Nothing is saved.'),
-        n([26, 391, 349, 439], 'below', [42, 333], 'Play the same round with friends.'),
-        n([26, 491, 349, 539], 'below', [42, 333], 'Back to all the games.')] },
+      startPage('madehere-start', 26, 349, [254, 312, 370, 428]),
       { img: 'madehere-1', notes: [
         n([22, 72, 353, 138], 'below', [30, 300], 'The product you’re guessing. Where is it made?'),
         n([60, 385, 315, 460], 'below', [60, 315], 'Drag to turn the globe. Pinch to zoom.'),
@@ -53,7 +49,9 @@
       { img: 'madehere-2', notes: [
         n([52, 206, 324, 226], 'above', [60, 315], 'Your distance from the nearest valid site.'),
         n([166, 228, 210, 252], 'below', [90, 285], 'Points for this product.')] },
-      { title: 'Scoring', lines: ['Each product: up to 20 points.', 'The right continent, or landing within 400 km, helps.', 'A pin within 25 km gets all 20.', 'Five products, 100 at most.'] },
+      { title: 'Scoring', sub: 'Closer pin, more points.', art: 'map',
+        chip: 'Right country +2 · right continent +1', foot: '5 products, 5 guesses',
+        pins: [{ km: 25, points: 20 }, { km: 500, points: 14 }, { km: 1500, points: 9 }, { km: 3000, points: 5 }, { km: 6000, points: 1 }] },
     ],
     'which-first': [
       { img: 'which-first-1', notes: [
@@ -65,11 +63,7 @@
       { title: 'Scoring', lines: ['Each right pair: 15 points.', 'The right years apart: 25 more.', '100 in all.'] },
     ],
     orderup: [
-      { img: 'orderup-start', once: true, notes: [
-        n([30, 239, 345, 287], 'below', [42, 333], 'Today’s scored round. One go a day.'),
-        n([30, 339, 345, 387], 'below', [42, 333], 'Practice first. Nothing is saved.'),
-        n([30, 439, 345, 487], 'below', [42, 333], 'Play the same round with friends.'),
-        n([30, 539, 345, 587], 'below', [42, 333], 'Back to all the games.')] },
+      startPage('orderup-start', 30, 345, [302, 360, 418, 476]),
       { img: 'orderup-1', notes: [
         n([16, 86, 181, 112], 'below', [10, 200], 'Today’s topic: what you’re ranking.'),
         n([272, 63, 363, 85], 'below', [220, 372], 'Your 5 lives. A miss costs one.'),
@@ -81,7 +75,9 @@
         n([10, 131, 175, 169], 'below', [15, 300], 'Streak: 3 right in a row wins a life back.'),
         n([46, 310, 359, 362], 'above', [40, 335], 'Red: a miss costs a life. The block moves to its correct spot and you carry on.'),
         n([46, 371, 359, 423], 'below', [40, 335], 'Green: in its right place.')] },
-      { title: 'Scoring', lines: ['Blocks 1 to 5: 2 points each.', 'Blocks 6 to 10: 4 points each.', 'Blocks 11 to 15: 6 points each.', 'Blocks 16 to 20: 8 points each.', 'A miss scores 0. 100 in all.', '5 lives. 3 right in a row earns one back, up to 5.'] },
+      { title: 'Scoring', sub: 'Climb the stack.', art: 'stack',
+        blocks: [{ range: '16–20', points: 8 }, { range: '11–15', points: 6 }, { range: '6–10', points: 4 }, { range: '1–5', points: 2 }],
+        miss: 'A miss costs a life.', streak: 'Streak of 3: regain a lost heart' },
     ],
   };
 
@@ -168,6 +164,110 @@
     return card;
   }
 
+  function svgEl(tag, attrs, text) {
+    var n = root.document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    if (text) n.textContent = text;
+    return n;
+  }
+
+  // MadeHere: the factory in the middle and a guess at each distance, in the colours the game draws its line.
+  function mapArt(p) {
+    var card = el('div', 'tut-examples tut-art');
+    var svg = svgEl('svg', { viewBox: '0 0 270 290', class: 'tut-map', role: 'img',
+      'aria-label': p.pins.map(function (q) { return q.km + ' km: ' + q.points + ' points'; }).join(', ') });
+    svg.appendChild(svgEl('rect', { width: 270, height: 290, rx: 12, fill: '#24304f' }));
+    svg.appendChild(svgEl('path', { d: 'M20 50q40-35 90-15t80 5q55 0 60 45t-35 60q-20 55-70 40t-55 20q-55 10-60-40t-10-115z', fill: '#35523f' }));
+    var colors = ['#3fd66a', '#a8d35f', '#f2c25c', '#e8843f', '#e5484d'];
+    // Each pin: its direction, and where its label sits. Far lines are shortened so 25 km stays clear of the middle.
+    var spot = [[-90, 0, -23], [-4, 6, 25], [55, 4, 24], [128, 0, 24], [222, 24, -23]];
+    var cx = 135, cy = 148;
+    var at = p.pins.map(function (q, i) {
+      var r = 30 + Math.sqrt(q.km) * 1.36, a = spot[i][0] * Math.PI / 180;
+      return [Math.round(cx + r * Math.cos(a)), Math.round(cy + r * Math.sin(a))];
+    });
+    at.forEach(function (xy, i) {
+      svg.appendChild(svgEl('path', { d: 'M' + cx + ' ' + cy + 'L' + xy[0] + ' ' + xy[1], stroke: colors[i], 'stroke-width': 3, 'stroke-dasharray': '6 4', fill: 'none' }));
+    });
+    svg.appendChild(svgEl('text', { x: cx, y: cy + 10, 'text-anchor': 'middle', 'font-size': 28 }, '🎯'));
+    at.forEach(function (xy, i) {
+      var q = p.pins[i], lx = xy[0] + spot[i][1], ly = xy[1] + spot[i][2];
+      svg.appendChild(svgEl('circle', { cx: xy[0], cy: xy[1], r: 8, fill: colors[i], stroke: '#fff', 'stroke-width': 2 }));
+      svg.appendChild(svgEl('rect', { x: lx - 52, y: ly - 13, width: 104, height: 26, rx: 13, fill: colors[i] }));
+      svg.appendChild(svgEl('text', { x: lx, y: ly + 5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#14210f' },
+        q.km.toLocaleString('en-US') + ' km  +' + q.points));
+    });
+    card.appendChild(svg);
+    card.appendChild(el('p', 'tut-chip', p.chip));
+    card.appendChild(el('p', 'tut-ex-foot', p.foot));
+    return card;
+  }
+
+  // OrderUp: what each set of five blocks pays, the lives, and the streak that wins one back.
+  function stackArt(p) {
+    var card = el('div', 'tut-examples tut-art');
+    p.blocks.forEach(function (b, i) {
+      var row = el('p', 'tut-block tut-block-' + i);
+      row.appendChild(el('span', '', '⠿ Blocks ' + b.range));
+      row.appendChild(el('b', '', '+' + b.points + ' each'));
+      card.appendChild(row);
+    });
+    card.appendChild(el('p', 'tut-hearts', '❤️❤️❤️❤️❤️'));
+    card.appendChild(el('p', 'tut-ex-foot', p.miss));
+    var streak = el('p', 'tut-streak');
+    ['✓', '✓', '✓'].forEach(function (c) { streak.appendChild(el('i', '', c)); });
+    streak.appendChild(el('b', '', '→ +1 ❤️'));
+    card.appendChild(streak);
+    card.appendChild(el('p', 'tut-ex-foot', p.streak));
+    return card;
+  }
+
+  // Lines from each start button out to the edge and along to its note.
+  function leaders(notes) {
+    var svg = svgEl('svg', { class: 'tut-leaders', viewBox: '0 0 375 610', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
+    notes.forEach(function (note, i) {
+      var b = note.at, odd = i % 2, edge = odd ? b[2] : b[0], out = odd ? 362 : 13, mid = (b[1] + b[3]) / 2 - 57;
+      var end = note.side === 'above' ? notes[0].at[1] - 57 - 92 : notes[3].at[3] - 57 + 40;
+      var d = 'M' + edge + ' ' + mid + 'H' + out + 'V' + end + 'H' + (odd ? 352 : 23);
+      svg.appendChild(svgEl('path', { d: d, class: 'tut-leader-edge' }));
+      svg.appendChild(svgEl('path', { d: d, class: 'tut-leader' }));
+    });
+    return svg;
+  }
+
+  function startOverlay(shot, notes) {
+    shot.appendChild(leaders(notes));
+    notes.forEach(function (note, i) {
+      var b = note.at;
+      var ring = el('span', 'tut-ring tut-ring-start');
+      ring.style.left = pct((b[0] - 2) / 3.75);
+      ring.style.top = pct((b[1] - 59) / 6.1);
+      ring.style.width = pct((b[2] - b[0] + 4) / 3.75);
+      ring.style.height = pct((b[3] - b[1] + 4) / 6.1);
+      shot.appendChild(ring);
+      var num = el('span', 'tut-num tut-num-button', String(i + 1));
+      num.style.left = pct((b[0] + 6) / 3.75);
+      num.style.top = pct(((b[1] + b[3]) / 2 - 57) / 6.1);
+      shot.appendChild(num);
+    });
+    var list = el('ol', 'tut-start-notes');
+    notes.forEach(function (note, i) {
+      var li = el('li');
+      li.style.left = pct(note.x[0] / 3.75);
+      li.style.width = pct((note.x[1] - note.x[0]) / 3.75);
+      // The two above end a little over the first button, so they grow upward; the two below start under the last.
+      if (note.side === 'above') li.style.bottom = pct((667 - notes[0].at[1] + 62) / 6.1);
+      else li.style.top = pct((notes[3].at[3] - 57 + 14) / 6.1);
+      li.appendChild(el('span', 'tut-num', String(i + 1)));
+      var words = el('span');
+      words.appendChild(el('b', '', note.title));
+      words.appendChild(root.document.createTextNode(note.text));
+      li.appendChild(words);
+      list.appendChild(li);
+    });
+    shot.appendChild(list);
+  }
+
   function mount() {
     var doc = root.document;
     var box = doc.getElementById('howto');
@@ -179,7 +279,11 @@
       if (!p.img) {
         s.className += ' tut-text';
         s.appendChild(el('h3', '', p.title));
-        if (p.examples) { s.appendChild(el('p', 'tut-sub', p.sub)); s.appendChild(examples(p)); return s; }
+        if (p.sub) {
+          s.appendChild(el('p', 'tut-sub', p.sub));
+          s.appendChild(p.examples ? examples(p) : p.art === 'map' ? mapArt(p) : stackArt(p));
+          return s;
+        }
         var list = el('ul', 'tut-list');
         p.lines.forEach(function (t) { list.appendChild(el('li', '', t)); });
         s.appendChild(list);
@@ -191,7 +295,8 @@
       img.alt = p.clean ? 'The game screen' : 'The game screen with numbered notes';
       img.width = 500; img.height = 813; img.loading = 'lazy';
       shot.appendChild(img);
-      if (!p.clean) {
+      if (p.start) startOverlay(shot, p.notes);
+      else if (!p.clean) {
         var NS = 'http://www.w3.org/2000/svg';
         var svg = root.document.createElementNS(NS, 'svg');
         svg.setAttribute('class', 'tut-shade');

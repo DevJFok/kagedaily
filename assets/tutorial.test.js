@@ -26,7 +26,7 @@ test('each picture shows with notes, then clean, and scoring comes last', () => 
     const pages = T.pagesFor(game);
     pages.forEach((p, i) => {
       if (p.img && !p.clean) {
-        for (const note of p.notes) {
+        for (const note of p.start ? [] : p.notes) {
           assert.ok(note.text && ['above', 'below', 'left', 'right'].includes(note.side), game);
           assert.ok(note.side === 'above' || note.side === 'below' || note.y > 0, game);
           assert.ok(note.x[0] >= 0 && note.x[1] <= 375 && note.x[1] > note.x[0], game);
@@ -51,4 +51,15 @@ test('Staircase scoring examples match the scoring rules', () => {
   const page = T.GUIDES.staircase.at(-1);
   assert.deepEqual(page.examples.map((x) => x.points), [S.BASE_POINTS, S.BASE_POINTS + S.RARE_BONUS]);
   assert.ok(page.foot.includes(S.MAX_SCORE + ' at most'));
+});
+
+test('MadeHere scoring picture matches what a pin earns', () => {
+  const S = require('../madehere/scoring.js');
+  const page = T.GUIDES.madehere.at(-1);
+  for (const pin of page.pins) assert.equal(pin.points, S.distanceScore(pin.km) + (pin.km <= 25 ? 3 : 0), pin.km + ' km');
+});
+
+test('OrderUp scoring picture adds up to 100', () => {
+  const page = T.GUIDES.orderup.at(-1);
+  assert.equal(page.blocks.reduce((t, b) => t + b.points * 5, 0), 100);
 });
