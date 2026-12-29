@@ -289,12 +289,11 @@
     });
   }
 
-  // The row under the title: the streak toward a life back (not shown with all lives) and the round.
+  // The row under the title: the streak toward a life back, not shown with all lives.
   var drawnStreak = 0;
   function streakBar() {
     $('streakRow').hidden = !hasLives();
     if (!hasLives()) return;
-    $('roundOf').textContent = 'Round ' + state.round_no + ' of 4';
     if (gaining) return; // the life-back animation is drawing the bar
     var streak = state.streak || 0;
     var near = streak === 2;
@@ -413,9 +412,9 @@
     $('startBtn').textContent = state.day_over ? 'See result' : 'Play today';
     $('title').textContent = state.title;
     var mode = PRACTICE ? 'OrderUp practice · ' : room ? 'OrderUp room · ' : 'OrderUp · ';
-    $('kicker').textContent = hasLives()
-      ? mode.replace(' · ', '')
-      : mode + 'topic ' + (state.round + 1) + ' of ' + state.topics + ' · highest to lowest';
+    $('kicker').textContent = mode + (hasLives()
+      ? 'Round ' + state.round_no + ' of 4'
+      : 'topic ' + (state.round + 1) + ' of ' + state.topics + ' · highest to lowest');
     hearts();
     streakBar();
     $('stats').hidden = false;
