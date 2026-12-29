@@ -1,1 +1,1 @@
-idle
+seed/word-content-restore.json
