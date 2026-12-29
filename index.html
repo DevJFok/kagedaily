@@ -390,7 +390,7 @@
       var run = daysInARow(today);
       pill.hidden = !run.days || !window.KDRewards;
       if (pill.hidden) return;
-      pill.innerHTML = window.KDRewards.flame(run.days, 20) + '<span>streak</span>';
+      pill.innerHTML = window.KDRewards.flame(run.days, 22);
       pill.setAttribute('aria-label', run.days + '-day streak');
       pill.onclick = function () {
         var days = run.days + (run.days === 1 ? ' day' : ' days') + ' in a row';

@@ -163,6 +163,7 @@
       { label: 'Continue playing', primary: true, run: keepPlaying },
       { label: 'Reset practice', run: P.reset },
       { label: 'Play daily', run: P.daily },
+      { label: 'Back home', run: P.home },
     ] });
   }
 
@@ -253,17 +254,27 @@
     var gap = maxLen > 20 ? 2 : maxLen > 14 ? 3 : 6;
     var tile = Math.floor((avail - gap * Math.max(0, maxLen - 1)) / maxLen);
     tile = Math.max(8, Math.min(42, tile));
+    // Steps stay square. With the keyboard up the list scrolls instead of squashing them.
     var tileH = tile;
     if (host) host.style.rowGap = rows > 22 ? '1px' : rows > 14 ? '2px' : '';
-    if (host && host.clientHeight) {
-      tileH = Math.floor((host.clientHeight - 4 - (parseFloat(getComputedStyle(host).rowGap) || 4) * (rows - 1)) / rows);
-      tileH = Math.max(5, Math.min(Math.max(tile, 20), tileH));
-    }
-    if (host) host.classList.toggle('tiny', tile < 16 || tileH < 14);
+    if (host) host.classList.toggle('tiny', tile < 16);
     document.documentElement.style.setProperty('--tile', tile + 'px');
     document.documentElement.style.setProperty('--tile-h', tileH + 'px');
     document.documentElement.style.setProperty('--tile-font', Math.floor(Math.min(tileH * 0.62, tile * 0.8)) + 'px');
     document.documentElement.style.setProperty('--slot-gap', gap + 'px');
+    keepInView();
+  }
+
+  // Scrolls the ladder, never the page, so the step being typed can be seen.
+  function keepInView() {
+    var host = $('stairs');
+    if (!host || state.finished) return;
+    var rung = host.querySelector('.rung.typing');
+    if (!rung) return;
+    var box = host.getBoundingClientRect(), at = rung.getBoundingClientRect();
+    var room = Math.min(at.height + 4, Math.max(0, (box.height - at.height) / 2));
+    if (at.top - room < box.top) host.scrollTop -= box.top - at.top + room;
+    else if (at.bottom + room > box.bottom) host.scrollTop += at.bottom + room - box.bottom;
   }
 
   // While typing, the letters show up in the step that matches their length.
@@ -283,6 +294,7 @@
         if (slots[j].textContent !== ch) slots[j].textContent = ch;
       }
     }
+    keepInView();
   }
 
   function setLive(on) {

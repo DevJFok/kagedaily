@@ -81,6 +81,7 @@
       { label: 'Continue playing', primary: true, run: keepPlaying },
       { label: 'Reset practice', run: P.reset },
       { label: 'Play daily', run: P.daily },
+      { label: 'Back home', run: P.home },
     ] });
   }
 
@@ -270,6 +271,19 @@
     return fig;
   }
 
+  // The ninja on the latest word must show whole. A short board tightens up first, then scrolls as far as needed.
+  function fitNinja(host, last, end) {
+    var body = document.body;
+    body.classList.remove('kd-tight');
+    if (!root.KDNinja || !last || !host.clientHeight) { host.scrollTop = host.scrollHeight; return; }
+    var head = function () { return last.offsetTop - (body.classList.contains('kd-tight') ? 46 : 56); };
+    if (end.offsetTop + end.offsetHeight - head() > host.clientHeight) body.classList.add('kd-tight');
+    host.scrollTop = host.scrollHeight;
+    var trailTop = last.offsetParent ? last.offsetParent.offsetTop - host.offsetTop : 0;
+    var top = trailTop + head();
+    if (host.scrollTop > top) host.scrollTop = Math.max(0, top);
+  }
+
   // Runs a(progress 0..1) over ms, stopping as soon as another move starts.
   function tween(run, ms, step, done) {
     var from = null;
@@ -289,11 +303,14 @@
     var dir = to.x < from.x ? -1 : 1;
     fig.at(from.x, from.y);
     if (N.still) { fig.at(to.x, to.y); return; }
-    if (themedWord) {
+    // No room to jump (the last word has scrolled away): vanish and reappear instead, never half off the top.
+    var board = trail.parentNode;
+    var tight = from.y - 56 < board.scrollTop;
+    if (themedWord || tight) {
       fig.pose('seal');
       var twice = document.createElement('b');
       twice.className = 'kd-twice';
-      twice.textContent = 'x2';
+      twice.textContent = themedWord ? 'x2' : '';
       twice.style.left = (to.x + 18) + 'px';
       twice.style.top = (to.y - 40) + 'px';
       tween(run, 110, function () {}, function () {
@@ -301,7 +318,7 @@
         fig.at(to.x, to.y);
         fig.pose('idle');
         N.puff(trail, to.x, to.y - 18);
-        trail.appendChild(twice);
+        if (themedWord) trail.appendChild(twice);
       });
       return;
     }
@@ -401,13 +418,21 @@
         throwAndJump(trail, fig, before, at, themed(state.chain[count - 1]));
       }
     }
+    var last = state.chain.length ? nodes[state.chain.length - 1] : null;
+    fitNinja(host, last, end);
+    drawPath(trail, nodes);
     // A resumed chain is built while the board is still hidden, so draw again once it has a size.
     if (root.ResizeObserver) {
       if (trailWatch) trailWatch.disconnect();
-      trailWatch = new root.ResizeObserver(function () { drawPath(trail, nodes); });
+      var height = host.clientHeight;
+      trailWatch = new root.ResizeObserver(function () {
+        // The keyboard opening changes the board's height, so fit again.
+        if (host.clientHeight !== height) { height = host.clientHeight; fitNinja(host, last, end); }
+        drawPath(trail, nodes);
+      });
       trailWatch.observe(trail);
+      trailWatch.observe(host);
     }
-    host.scrollTop = host.scrollHeight;
   }
 
   function drawPath(trail, nodes) {

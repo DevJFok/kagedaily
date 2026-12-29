@@ -74,13 +74,29 @@
     return svg(24, 24, '-12 -12 24 24', '<path d="M0,-11 L2.8,-2.8 L11,0 L2.8,2.8 L0,11 L-2.8,2.8 L-11,0 L-2.8,-2.8Z" fill="#cfd6e2" stroke="#10131a" stroke-width="1.4" stroke-linejoin="round"/><circle r="2.2" fill="#10131a"/>', 'kd-thrown');
   }
 
-  // The pin for MadeHere: its tip is at the bottom middle of the box.
+  // The pin for MadeHere: the point that counts is at the bottom middle of the box.
+  var canes = 0;
+  // A candy cane planted in a little heap of snow: stripes, a shaded side and a shine make it look round.
+  function caneSvg() {
+    var id = 'kdc' + (++canes), d = 'M0,-4 L0,-34 A10,10 0 0 0 -20,-34 L-20,-27';
+    function line(extra) { return '<path d="' + d + '" fill="none" stroke-linecap="round" ' + extra + '/>'; }
+    return '<svg class="kd-kunai" width="40" height="52" viewBox="-20 -52 40 52" overflow="visible" aria-hidden="true"><defs>'
+      + '<pattern id="' + id + 's" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)"><rect width="8" height="8" fill="#fbf7f2"/><rect width="8" height="3.8" fill="#d11f2c"/></pattern>'
+      + '<mask id="' + id + 'm" maskUnits="userSpaceOnUse" x="-60" y="-70" width="100" height="90">' + line('stroke="#fff" stroke-width="10"') + '</mask>'
+      + '<filter id="' + id + 'b" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="1.1"/></filter></defs>'
+      + '<ellipse cx="5" cy="3" rx="16" ry="5.5" fill="#000" opacity=".4" filter="url(#' + id + 'b)"/><ellipse cx="0" cy="0" rx="15" ry="6.5" fill="#cfdde8"/>'
+      + '<g transform="rotate(-14)">' + line('stroke="#5a0d13" stroke-width="11"')
+      + '<g mask="url(#' + id + 'm)"><rect x="-60" y="-70" width="100" height="90" fill="url(#' + id + 's)"/>'
+      + line('transform="translate(3.6,1.6)" stroke="#3b0408" stroke-width="5.5" opacity=".55" filter="url(#' + id + 'b)"')
+      + line('transform="translate(-4,-1)" stroke="#3b0408" stroke-width="2.6" opacity=".35" filter="url(#' + id + 'b)"')
+      + line('transform="translate(-1.7,-.8)" stroke="#fff" stroke-width="2.2" opacity=".95" filter="url(#' + id + 'b)"') + '</g></g>'
+      + '<path d="M-15,0 C-12,-2 -8,3 -4,0 C0,-3 4,3 8,0 C11,-2 14,-1 15,0 C14,9 -14,9 -15,0Z" fill="#fff"/><ellipse cx="0" cy="-.3" rx="6" ry="1.6" fill="#9db4c6" opacity=".8"/></svg>';
+  }
   function kunaiSvg() {
-    var art = xmas
-      ? '<path d="M-2,-3.5H-34a9,9 0 0 0 0,18v-6a3,3 0 0 1 0,-5H-2a3.5,3.5 0 0 0 0,-7Z" fill="#fff" stroke="#d8323a" stroke-width="2.4"/><path d="M-10,-3l-4,6M-20,-3l-4,6M-30,-3l-4,6" stroke="#d8323a" stroke-width="3.4"/>'
-      : '<path d="M0,0 L-15,-6 L-24,0 L-15,6Z" fill="#d5dce8" stroke="#10131a" stroke-width="1.5" stroke-linejoin="round"/><path d="M0,0 L-24,0" stroke="#8e99ab" stroke-width="1.2"/><rect x="-37" y="-2.6" width="13" height="5.2" rx="1.5" fill="#d9543f" stroke="#10131a"/><circle cx="-41.5" cy="0" r="4.5" fill="none" stroke="#d5dce8" stroke-width="2.2"/>';
-    // Drawn pointing right, then stood on its tip and leant a little.
-    return '<svg class="kd-kunai" width="40" height="52" viewBox="-20 -52 40 52" aria-hidden="true"><g transform="rotate(72)">' + art + '</g></svg>';
+    if (xmas) return caneSvg();
+    var art = '<path d="M0,0 L-15,-6 L-24,0 L-15,6Z" fill="#d5dce8" stroke="#10131a" stroke-width="1.5" stroke-linejoin="round"/><path d="M0,0 L-24,0" stroke="#8e99ab" stroke-width="1.2"/><rect x="-37" y="-2.6" width="13" height="5.2" rx="1.5" fill="#d9543f" stroke="#10131a"/><circle cx="-41.5" cy="0" r="4.5" fill="none" stroke="#d5dce8" stroke-width="2.2"/>';
+    // Drawn pointing right, then stood on its tip and leant a little, in a dark hole where it went in.
+    return '<svg class="kd-kunai" width="40" height="52" viewBox="-20 -52 40 52" overflow="visible" aria-hidden="true"><ellipse cx="0" cy="0" rx="8.5" ry="4" fill="#05080c" stroke="#7d9a96" stroke-width="1"/><g transform="rotate(72)">' + art + '</g></svg>';
   }
 
   // Smoke (or snow) puff, centred on (x, y) inside host.
