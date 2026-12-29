@@ -20,7 +20,10 @@
         n([310, 348, 334, 374], 'below', [228, 368], 'A ⭐ marks a theme word.'),
         n([176, 448, 214, 488], 'left', [4, 168], 'The next letter you need.', 462),
         n([16, 559, 359, 607], 'above', [20, 350], 'Type a word, then Enter. Finish ends early.')] },
-      { title: 'Scoring', lines: ['A point for each letter.', 'An uncommon word: 3 extra.', 'A ⭐ theme word: its letters count twice.', '100 at most.', 'You have one minute.'] },
+      { title: 'Scoring', sub: 'Longer words, more points.', examples: [
+        { label: 'One point a letter', word: 'apple', points: 5 },
+        { label: '⭐ Theme word: its letters count twice', word: 'eagle ⭐', points: 10 },
+        { label: 'Uncommon word: 3 extra', word: 'egret ⭐', points: 13 }], foot: 'One minute. 100 at most.' },
     ],
     staircase: [
       { img: 'staircase-start', once: true, notes: [
@@ -32,7 +35,9 @@
         n([132, 138, 243, 184], 'right', [252, 370], 'Today’s category. Every word must belong to it.', 161),
         n([14, 233, 361, 404], 'below', [15, 362], 'Start at any length and jump between lengths in any order. One word each.'),
         n([16, 559, 299, 607], 'above', [20, 300], 'Type a word, then Enter.')] },
-      { title: 'Scoring', lines: ['Each word: 8 points.', 'An uncommon word: 10 points, shown in gold.', '100 at most.', 'You have one minute.'] },
+      { title: 'Scoring', sub: 'Every step pays. Rare words pay more.', examples: [
+        { label: 'A word on any step', tiles: 'MANGO', points: 8 },
+        { label: 'An uncommon word turns gold', tiles: 'KUMQUAT', gold: true, points: 10 }], foot: 'One minute. 100 at most.' },
     ],
     madehere: [
       { img: 'madehere-start', once: true, notes: [
@@ -145,6 +150,24 @@
     return n;
   }
 
+  // The scoring page as worked examples: each word the way it looks in the game, and what it pays.
+  function examples(p) {
+    var card = el('div', 'tut-examples');
+    p.examples.forEach(function (x) {
+      card.appendChild(el('p', 'tut-ex-label', x.label));
+      var row = el('div', 'tut-ex-row');
+      if (x.tiles) {
+        var tiles = el('span', 'tut-tiles' + (x.gold ? ' gold' : ''));
+        x.tiles.split('').forEach(function (c) { tiles.appendChild(el('i', '', c)); });
+        row.appendChild(tiles);
+      } else row.appendChild(el('b', 'tut-word', x.word));
+      row.appendChild(el('span', 'tut-ex-points', '+' + x.points));
+      card.appendChild(row);
+    });
+    card.appendChild(el('p', 'tut-ex-foot', p.foot));
+    return card;
+  }
+
   function mount() {
     var doc = root.document;
     var box = doc.getElementById('howto');
@@ -156,6 +179,7 @@
       if (!p.img) {
         s.className += ' tut-text';
         s.appendChild(el('h3', '', p.title));
+        if (p.examples) { s.appendChild(el('p', 'tut-sub', p.sub)); s.appendChild(examples(p)); return s; }
         var list = el('ul', 'tut-list');
         p.lines.forEach(function (t) { list.appendChild(el('li', '', t)); });
         s.appendChild(list);

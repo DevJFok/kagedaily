@@ -46,3 +46,27 @@
   .howto-dialog.tut form.tut-actions { grid-column: 2; grid-row: 3; flex-direction: column; }
   .howto-dialog.tut form.tut-actions button { flex: 0 0 auto; }
 }
+/* Scoring as worked examples: fills the page with a dark panel. */
+.tut-page.tut-text:not([hidden]):has(.tut-examples) { display: flex; flex-direction: column; text-align: center; padding: 8px 4px; }
+.tut-page.tut-text:has(.tut-examples) h3 { margin: 0; }
+.tut-sub { margin: 4px 0 10px; font-size: 0.9rem; opacity: 0.8; }
+.tut-examples { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 14px 12px; border-radius: 14px; background: #1c2238; color: #f4efe6; text-align: left; }
+.tut-examples p { margin: 0; }
+.tut-ex-label { font-size: 0.9rem; }
+.tut-ex-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.tut-tiles { display: flex; gap: 3px; min-width: 0; }
+.tut-tiles i { width: 28px; height: 30px; border-radius: 6px; background: #3fd66a; color: #10240f; font: 800 14px/30px sans-serif; font-style: normal; text-align: center; }
+.tut-tiles.gold i { background: #ffc531; }
+.tut-word { padding: 6px 12px; border-radius: 9px; background: #f4ecd9; color: #221a14; font-size: 1.05rem; }
+.tut-ex-points { font-size: 1.4rem; font-weight: 800; color: #f2c25c; }
+.tut-examples .tut-ex-foot { text-align: center; font-size: 0.8rem; opacity: 0.85; }
+@media (max-height: 620px) {
+  .tut-page.tut-text:not([hidden]):has(.tut-examples) { padding: 2px; }
+  .tut-sub { margin: 2px 0 6px; font-size: 0.8rem; }
+  .tut-examples { gap: 3px; padding: 8px 10px; }
+  .tut-ex-label { font-size: 0.75rem; }
+  .tut-ex-row { margin-bottom: 3px; }
+  .tut-word { padding: 3px 10px; font-size: 0.9rem; }
+  .tut-tiles i { width: 22px; height: 24px; font-size: 12px; line-height: 24px; }
+  .tut-ex-points { font-size: 1.1rem; }
+}
