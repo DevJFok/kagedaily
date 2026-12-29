@@ -1,5 +1,5 @@
 // Builds the staging site into staging-site/. Run from the repo root: node scripts/build-staging-site.js
-// Staging rules: no AdSense, no search indexing, no writes to any production endpoint, reads from staging sheets,
+// Staging rules: no AdSense scripts (the account tag stays, it loads nothing), no search indexing, no writes to any production endpoint, reads from staging sheets,
 // and no links that send a player to the production site.
 const fs = require('fs');
 const path = require('path');
@@ -56,8 +56,6 @@ function htmlStaging(s) {
   s = s.replace(/<body([^>]*)>/i, (m) => m + '\n' + BANNER);
   s = s.replace(/<script[^>]*src="[^"]*googlesyndication[^"]*"[^>]*><\/script>/gi, '');
   s = s.replace(/<script src="ads\.js"><\/script>\s*/g, '');
-  // AdSense account tag belongs to production only.
-  s = s.replace(/<meta name="google-adsense-account"[^>]*>\s*/gi, '');
   return s;
 }
 
