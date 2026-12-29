@@ -28,3 +28,12 @@ body.kd-ninja.kd-pages a.kd-play { display: block; margin: 12px 0 2px; padding: 
 .kd-adslot { min-height: 280px; margin: 16px 0; display: flex; flex-direction: column; align-items: center; border: 1px dashed rgba(248, 236, 216, 0.4); border-radius: 12px; }
 .kd-adslot[hidden] { display: none; }
 .kd-adslot span { margin-top: 6px; font-size: 12px; color: var(--kd-onsky); }
+/* Guides and recaps */
+.kd-pages .kd-by { margin: 0 0 6px; text-align: center; font-size: 13px; color: var(--kd-onsky); opacity: 0.85; }
+body.kd-ninja.kd-pages main > a.kd-play { margin-top: 16px; }
+.kd-ladder { margin: 10px 0 6px; padding: 0 !important; list-style: none; }
+.kd-ladder li { display: flex; gap: 2px; margin-bottom: 3px; }
+.kd-ladder span { width: calc((100% - 22px) / 12); max-width: 26px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 4px; background: #3ed66b; color: #06210f; font-weight: 800; font-size: clamp(10px, 3.2vw, 14px); }
+.kd-ladder li.rare span { background: #ffc531; color: #2b1d00; }
+.kd-card .kd-key { font-size: 13px; color: #5b5146; }
+.kd-pages .kd-foot a { padding: 8px 8px; }

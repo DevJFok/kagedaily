@@ -173,6 +173,7 @@ body.kd-ninja.kd-g-home .dots button[aria-current="true"] span { background: var
 body.kd-ninja.kd-g-home .bar-done { background: var(--kd-paper); color: var(--kd-ink); box-shadow: 0 4px 0 var(--kd-lip); }
 body.kd-ninja.kd-g-home .bar-done .bar-words span { color: #6c6154; }
 body.kd-ninja.kd-g-home h2.label { color: #cfd4df; font-family: var(--kd-text); }
+body.kd-ninja.kd-g-home .intro h2.label { color: var(--kd-ink); font-size: 14px; font-weight: 800; }
 body.kd-ninja.kd-g-home .chart, body.kd-ninja.kd-g-home .dayrow, body.kd-ninja.kd-g-home .best { background: rgba(27, 34, 54, 0.9); border-color: rgba(244, 239, 230, 0.16); }
 body.kd-ninja.kd-g-home .chart .col.sel .lab { background: var(--kd-gold); color: var(--kd-ink); }
 body.kd-ninja.kd-g-home .rank { padding: 8px 16px; border-radius: 999px; background: var(--kd-paper); color: var(--kd-ink); font-weight: 700; text-decoration: none; box-shadow: 0 4px 0 var(--kd-lip); }

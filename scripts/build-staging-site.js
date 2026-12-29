@@ -67,6 +67,8 @@ for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html',
   if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
 }
 copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
+copyDir(path.join(ROOT, 'guides'), path.join(OUT, 'guides'));
+copyDir(path.join(ROOT, 'recaps'), path.join(OUT, 'recaps'));
 copyDir(path.join(ROOT, 'entendre'), path.join(OUT, 'entendre'));
 copyDir(path.join(ROOT, 'archive'), path.join(OUT, 'archive'));
 copyDir(path.join(ROOT, 'staircase'), path.join(OUT, 'staircase'));
@@ -89,7 +91,7 @@ fs.copyFileSync(path.join(ROOT, 'staging-admin', 'index.html'), path.join(OUT, '
 fs.copyFileSync(path.join(ROOT, 'staging-admin', 'breach.html'), path.join(OUT, 'admin', 'breach.html'));
 fs.rmSync(path.join(OUT, 'CNAME'), { force: true }); // staging is not a custom domain build
 
-for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html', 'contact.html', 'feedback.html', 'archive/index.html', 'entendre/index.html', 'staircase/index.html', 'gallery/index.html', 'which-first/index.html', 'word-chain/index.html', 'madehere/index.html', 'orderup/index.html', 'stock/index.html', 'breach/index.html']) edit(f, htmlStaging);
+for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html', 'contact.html', 'feedback.html', 'archive/index.html', 'entendre/index.html', 'staircase/index.html', 'gallery/index.html', 'which-first/index.html', 'word-chain/index.html', 'madehere/index.html', 'orderup/index.html', 'stock/index.html', 'breach/index.html', 'guides/index.html', 'guides/staircase.html', 'guides/word-chain.html', 'guides/madehere.html', 'guides/orderup.html', 'recaps/index.html', 'recaps/week-of-27-december.html']) edit(f, htmlStaging);
 require('fs').writeFileSync(path.join(OUT, 'assets', 'games.js'), require('./build-games').text());
 
 fs.rmSync(path.join(OUT, 'entendre', 'ads.js'), { force: true });

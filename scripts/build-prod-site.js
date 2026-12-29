@@ -73,6 +73,8 @@ if (!/^(google\.com, pub-\d+, DIRECT, f08c47fec0942fa0\n)+$/.test(adsTxt)) {
   throw new Error('production build did not copy a valid ads.txt');
 }
 copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
+copyDir(path.join(ROOT, 'guides'), path.join(OUT, 'guides'));
+copyDir(path.join(ROOT, 'recaps'), path.join(OUT, 'recaps'));
 copyDir(path.join(ROOT, 'entendre'), path.join(OUT, 'entendre'));
 copyDir(path.join(ROOT, 'staircase'), path.join(OUT, 'staircase'));
 copyDir(path.join(ROOT, 'gallery'), path.join(OUT, 'gallery'));
@@ -199,7 +201,7 @@ const CANONICAL = {
   'index.html': '', 'leaderboard.html': 'leaderboard', 'about.html': 'about', 'privacy.html': 'privacy',
   'contact.html': 'contact', 'archive/index.html': 'archive/', 'staircase/index.html': 'staircase/',
   'word-chain/index.html': 'word-chain/', 'madehere/index.html': 'madehere/', 'entendre/index.html': 'entendre/',
-  'gallery/index.html': 'gallery/', 'which-first/index.html': 'which-first/', 'orderup/index.html': 'orderup/',
+  'gallery/index.html': 'gallery/', 'guides/index.html': 'guides/', 'guides/staircase.html': 'guides/staircase', 'guides/word-chain.html': 'guides/word-chain', 'guides/madehere.html': 'guides/madehere', 'guides/orderup.html': 'guides/orderup', 'recaps/index.html': 'recaps/', 'recaps/week-of-27-december.html': 'recaps/week-of-27-december', 'which-first/index.html': 'which-first/', 'orderup/index.html': 'orderup/',
 };
 for (const [file, url] of Object.entries(CANONICAL)) {
   edit(file, (s) => {

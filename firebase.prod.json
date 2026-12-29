@@ -213,7 +213,7 @@
         ]
       },
       {
-        "regex": "^(/|/(about|contact|privacy|leaderboard|staircase|word-chain|madehere|orderup|stock|entendre|gallery|which-first|archive|admin)/?)$",
+        "regex": "^(/|/(about|contact|privacy|leaderboard|staircase|word-chain|madehere|orderup|stock|entendre|gallery|which-first|archive|admin|guides(/[a-z0-9-]+)?|recaps(/[a-z0-9-]+)?)/?)$",
         "headers": [
           {
             "key": "Cache-Control",
