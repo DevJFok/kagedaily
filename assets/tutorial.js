@@ -2,35 +2,86 @@
  * Builds on each game's own #howto dialog, and opens it by itself on a player's first visit. */
 (function (root) {
   'use strict';
-  // Where things are on the 375 x 667 screen each picture was taken from (its top 57px are cut off).
-  function at(x, y) { return [Math.round(x / 3.75 * 10) / 10, Math.round((y - 57) / 6.1 * 10) / 10]; }
-  // Each picture is shown twice: with numbered notes over it, then on its own. Scoring is the last page.
+  // Positions are on the 375 x 667 screen each picture was taken from (its top 57px are cut off).
+  // at: the spot being explained [left, top, right, bottom]. Its note sits right against that spot, on the
+  // side given, spanning x (and centred on y for a note to the left or right).
+  function n(at, side, x, text, y) { return { at: at, side: side, x: x, text: text, y: y }; }
+  // Each picture is shown twice: with its notes over it, then on its own. Scoring is the last page.
   var GUIDES = {
     'word-chain': [
-      { img: 'word-chain-1', marks: [at(300, 299), at(336, 344), at(306, 402)], notes: ['Today’s theme. Words in it count double.', 'Play starts a one-minute round. Your first word starts with the day’s letter.', 'Practice uses another letter and theme. Nothing is saved.'], bottom: 1 },
-      { img: 'word-chain-2', marks: [at(196, 240), at(345, 236), at(322, 340), at(150, 584)], notes: ['Each word starts with the last letter of the one before.', 'A ⭐ marks a theme word.', 'The next letter you need.', 'Type a word, then Enter. Finish ends early.'], top: 50 },
+      { img: 'word-chain-1', notes: [
+        n([34, 316, 341, 364], 'above', [70, 305], 'Play starts a one-minute round. Your first word starts with the day’s letter.'),
+        n([34, 374, 341, 422], 'below', [70, 305], 'Practice uses another letter and theme. Nothing is saved.')] },
+      { img: 'word-chain-2', notes: [
+        n([8, 118, 367, 180], 'below', [75, 300], 'Today’s theme. Words in it count double.'),
+        n([82, 300, 97, 328], 'right', [110, 282], 'Each word starts with the last letter of the one before.', 313),
+        n([310, 348, 334, 374], 'below', [228, 368], 'A ⭐ marks a theme word.'),
+        n([176, 448, 214, 488], 'left', [4, 168], 'The next letter you need.', 462),
+        n([16, 559, 359, 607], 'above', [20, 350], 'Type a word, then Enter. Finish ends early.')] },
       { title: 'Scoring', lines: ['A point for each letter.', 'An uncommon word: 3 extra.', 'A ⭐ theme word: its letters count twice.', '100 at most.', 'You have one minute.'] },
     ],
     staircase: [
-      { img: 'staircase-1', marks: [at(256, 122), at(330, 269), at(22, 570)], notes: ['Today’s category. Every word must belong to it.', 'Start at any length and jump between lengths in any order. One word each.', 'Type a word, then Enter.'], bottom: 19 },
+      { img: 'staircase-1', notes: [
+        n([132, 138, 243, 184], 'right', [252, 370], 'Today’s category. Every word must belong to it.', 161),
+        n([14, 233, 361, 404], 'below', [15, 362], 'Start at any length and jump between lengths in any order. One word each.'),
+        n([16, 559, 299, 607], 'above', [20, 300], 'Type a word, then Enter.')] },
       { title: 'Scoring', lines: ['Each word: 8 points.', 'An uncommon word: 10 points, shown in gold.', '100 at most.', 'You have one minute.'] },
     ],
     madehere: [
-      { img: 'madehere-1', marks: [at(300, 92), at(188, 266), at(312, 628)], notes: ['The product. Where is it made?', 'Drag to turn the globe, pinch to zoom, press to drop your pin.', 'Lock in when you’re happy.'], bottom: 13 },
-      { img: 'madehere-2', marks: [at(36, 216), at(232, 239)], notes: ['Your distance from the nearest valid site.', 'Points for this product.'], top: 42 },
+      { img: 'madehere-1', notes: [
+        n([22, 72, 353, 138], 'below', [30, 235], 'The product. Where is it made?'),
+        n([207, 303, 243, 353], 'below', [55, 320], 'Drag to turn the globe, pinch to zoom, press to drop your pin.'),
+        n([192, 609, 342, 653], 'above', [130, 355], 'Lock in when you’re happy.')] },
+      { img: 'madehere-2', notes: [
+        n([52, 206, 324, 226], 'above', [60, 315], 'Your distance from the nearest valid site.'),
+        n([166, 228, 210, 252], 'below', [90, 285], 'Points for this product.')] },
       { title: 'Scoring', lines: ['Each product: up to 20 points.', 'The right continent, or landing within 400 km, helps.', 'A pin within 25 km gets all 20.', 'Five products, 100 at most.'] },
     ],
     'which-first': [
-      { img: 'which-first-1', marks: [at(262, 125), at(188, 240), at(348, 75)], notes: ['Today’s theme.', 'Two pictures with their names. Tap the one that came first.', 'Your score. One wrong pick ends the run.'], top: 50 },
-      { img: 'which-first-2', marks: [at(36, 401)], notes: ['Asked once, on your last pair: guess the number of years between them.'], bottom: 8 },
+      { img: 'which-first-1', notes: [
+        n([140, 118, 236, 134], 'left', [8, 132], 'Today’s theme.', 118),
+        n([12, 143, 363, 337], 'below', [60, 315], 'Two pictures with their names. Tap the one that came first.'),
+        n([332, 62, 366, 92], 'below', [243, 373], 'Your score. A wrong pick ends it.')] },
+      { img: 'which-first-2', notes: [
+        n([12, 398, 363, 447], 'below', [50, 325], 'Asked once, on your last pair: guess the number of years between them.')] },
       { title: 'Scoring', lines: ['Each right pair: 35 points.', 'The right years apart: 25 more.', '200 in all.'] },
     ],
     orderup: [
-      { img: 'orderup-1', marks: [at(215, 478), at(352, 448), at(330, 556), at(356, 160)], notes: ['Drag the new block to where it belongs, highest on top.', 'Or move it with the arrows.', 'Press Place it.', 'What the next correct block is worth.'], top: 24 },
-      { img: 'orderup-2', marks: [at(248, 404), at(248, 465)], notes: ['Red: a miss. Miss your very first block of a topic and you still carry on, with no points for it.', 'Green: in its right place. After that first block, a miss ends the topic.'], bottom: 2 },
+      { img: 'orderup-1', notes: [
+        n([41, 383, 364, 453], 'above', [10, 242], 'Drag the new block to where it belongs, highest on top.'),
+        n([264, 394, 351, 436], 'above', [250, 372], 'Or move it with the arrows.'),
+        n([16, 507, 359, 565], 'below', [110, 265], 'Press Place it.'),
+        n([44, 478, 181, 500], 'right', [192, 370], 'What the next correct block is worth.', 489)] },
+      { img: 'orderup-2', notes: [
+        n([46, 317, 359, 369], 'above', [40, 335], 'Red: a miss. Miss your very first block of a topic and you still carry on, with no points for it.'),
+        n([46, 378, 359, 430], 'below', [40, 335], 'Green: in its right place. After that first block, a miss ends the topic.')] },
       { title: 'Scoring', lines: ['Blocks 1 to 10: 2 points each.', 'Blocks 11 to 20: 3 points each.', '50 a topic, 100 a day.'] },
     ],
   };
+
+  function pct(v) { return Math.round(v * 1000) / 1000 + '%'; }
+
+  // Where a note's card goes, as CSS on the picture, and where its pointer sits along the card's edge.
+  function place(note) {
+    var at = note.at, left = note.x[0], right = note.x[1], gap = 9;
+    var css = { left: pct(left / 3.75), width: pct((right - left) / 3.75) };
+    if (note.side === 'below') css.top = pct((at[3] + gap - 57) / 6.1);
+    else if (note.side === 'above') css.bottom = pct((667 - at[1] + gap) / 6.1);
+    else css.top = pct((note.y - 57) / 6.1);
+    var along = ((at[0] + at[2]) / 2 - left) / (right - left) * 100;
+    return { css: css, along: pct(Math.max(8, Math.min(92, along))) };
+  }
+
+  // The dimming over the picture, with a clear window over every spot being explained.
+  function shade(notes) {
+    var d = 'M0 0H375V610H0Z';
+    notes.forEach(function (note) {
+      [note.at].concat(note.also || []).forEach(function (b) {
+        d += 'M' + (b[0] - 3) + ' ' + (b[1] - 60) + 'H' + (b[2] + 3) + 'V' + (b[3] - 54) + 'H' + (b[0] - 3) + 'Z';
+      });
+    });
+    return d;
+  }
 
   // One entry per page: a picture with notes, the same picture clean, then any text page.
   function pagesFor(game) {
@@ -62,7 +113,7 @@
     return true;
   }
 
-  var api = { GUIDES: GUIDES, pagesFor: pagesFor, gameFromPath: gameFromPath, isNewPlayer: isNewPlayer };
+  var api = { GUIDES: GUIDES, pagesFor: pagesFor, place: place, gameFromPath: gameFromPath, isNewPlayer: isNewPlayer };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
   function el(tag, cls, text) {
@@ -88,25 +139,43 @@
         s.appendChild(list);
         return s;
       }
-      var shot = el('div', 'tut-frame' + (p.clean ? '' : ' tut-marked'));
+      var shot = el('div', 'tut-frame');
       var img = el('img', 'tut-shot');
       img.src = '../assets/tutorial/' + p.img + '.webp';
       img.alt = p.clean ? 'The game screen' : 'The game screen with numbered notes';
       img.width = 500; img.height = 813; img.loading = 'lazy';
       shot.appendChild(img);
       if (!p.clean) {
-        p.marks.forEach(function (m, i) {
-          var badge = el('span', 'tut-badge', String(i + 1));
-          badge.style.left = m[0] + '%';
-          badge.style.top = m[1] + '%';
-          badge.setAttribute('aria-hidden', 'true');
-          shot.appendChild(badge);
+        var NS = 'http://www.w3.org/2000/svg';
+        var svg = root.document.createElementNS(NS, 'svg');
+        svg.setAttribute('class', 'tut-shade');
+        svg.setAttribute('viewBox', '0 0 375 610');
+        svg.setAttribute('preserveAspectRatio', 'none');
+        svg.setAttribute('aria-hidden', 'true');
+        var path = root.document.createElementNS(NS, 'path');
+        path.setAttribute('d', shade(p.notes));
+        path.setAttribute('fill-rule', 'evenodd');
+        svg.appendChild(path);
+        shot.appendChild(svg);
+        p.notes.forEach(function (note) {
+          [note.at].concat(note.also || []).forEach(function (b) {
+            var ring = el('span', 'tut-ring');
+            ring.style.left = pct((b[0] - 3) / 3.75);
+            ring.style.top = pct((b[1] - 60) / 6.1);
+            ring.style.width = pct((b[2] - b[0] + 6) / 3.75);
+            ring.style.height = pct((b[3] - b[1] + 6) / 6.1);
+            shot.appendChild(ring);
+          });
         });
-        var notes = el('ol', 'tut-notes');
-        if (p.top !== undefined) notes.style.top = p.top + '%';
-        else notes.style.bottom = p.bottom + '%';
-        p.notes.forEach(function (t) { notes.appendChild(el('li', '', t)); });
-        shot.appendChild(notes);
+        var list2 = el('ol', 'tut-notes');
+        p.notes.forEach(function (note) {
+          var li = el('li', 'tut-' + note.side, note.text);
+          var where = place(note);
+          Object.keys(where.css).forEach(function (k) { li.style[k] = where.css[k]; });
+          li.style.setProperty('--along', where.along);
+          list2.appendChild(li);
+        });
+        shot.appendChild(list2);
       }
       s.appendChild(shot);
       return s;
