@@ -255,3 +255,18 @@ body.kd-ninja.kd-g-page .lb-pop .lb-pic { background: #1b2236; color: #f4efe6; }
 
 /* Home on phones: the button reads "Sign in" so it and the streak flame fit beside the title. */
 @media (max-width: 480px) { body.kd-ninja.kd-g-home .site-chrome .sc-long { display: none; } }
+
+/* "About this game": under the board between rounds, gone during one. */
+.kd-about { box-sizing: border-box; width: calc(100% - 24px); max-width: 520px; margin: 16px auto 24px; padding: 16px; border-radius: 16px; background: #f7efe0; color: #241d14; font: 15px/1.5 var(--kd-text, system-ui), sans-serif; text-align: left; flex: 0 0 auto; }
+.kd-about h2 { margin: 0 0 8px; font-size: 18px; color: #241d14; }
+.kd-about p { margin: 0 0 8px; color: #241d14; }
+.kd-about p:last-child { margin-bottom: 0; }
+body.kd-round .kd-about { display: none; }
+/* Pages that are otherwise locked to the screen scroll to reach the text; the game keeps its full height. */
+html:has(body:not(.kd-round) > #app ~ .kd-about) { position: static !important; height: auto !important; overflow-y: auto !important; }
+body:not(.kd-round):has(> #app ~ .kd-about) { position: relative !important; top: 0 !important; left: 0 !important; height: auto !important; max-height: none !important; overflow: visible !important; }
+body:not(.kd-round) > #app:has(~ .kd-about) { flex: 0 0 auto !important; height: calc(var(--vvh, 100dvh) - var(--kd-app-top, 56px)); }
+/* A start or results card belongs to the first screen, so it scrolls away with it instead of covering the text. */
+body:not(.kd-round) > #app ~ #start:not(#_), body:not(.kd-round) > #app ~ #end.overlay-card:not(#_), body.kd-ninja.kd-g-orderup:not(.kd-round) .kd-cover { position: absolute; top: 0; bottom: auto; height: var(--vvh, 100dvh); }
+/* OrderUp is an ordinary scrolling page: keep the text below the first screen so the start card doesn't dim it. */
+body.kd-ninja.kd-g-orderup:not(.kd-round) > main.wrap { min-height: calc(var(--vvh, 100dvh) - 56px); }

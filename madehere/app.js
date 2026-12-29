@@ -142,6 +142,7 @@
       finish();
       return;
     }
+    document.body.classList.add('kd-round');
     show('start', false);
     show('end', false);
     show('reveal', false);
@@ -354,6 +355,7 @@
   }
 
   function finish() {
+    document.body.classList.remove('kd-round');
     state.done = true;
     globe.setLocked(true);
     if (state.mode === 'practice') {

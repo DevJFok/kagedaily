@@ -409,6 +409,7 @@
   }
 
   function render() {
+    document.body.classList.toggle('kd-round', !state.day_over && $('startGate').hidden);
     $('startBtn').textContent = state.day_over ? 'See result' : 'Play today';
     $('title').textContent = state.title;
     var mode = PRACTICE ? 'OrderUp practice · ' : room ? 'OrderUp room · ' : 'OrderUp · ';
@@ -754,6 +755,7 @@
   function finishRoom() {
     if (!room || room.done) return;
     room.done = true;
+    document.body.classList.remove('kd-round');
     clearInterval(roomTimer);
     clearTimeout(resultTimer);
     clearRoundPopup();
@@ -835,7 +837,7 @@
   $('resultClose').onclick = function () { $('result').close(); };
   $('startBtn').onclick = function () {
     $('startGate').hidden = true;
-    if (state && state.day_over) showResult(); else announceRound();
+    if (state && state.day_over) showResult(); else { document.body.classList.add('kd-round'); announceRound(); }
   };
 
   // Each account has its own run, so reload when the player signs in or out.
