@@ -32,8 +32,11 @@
 <link rel="stylesheet" href="../assets/practice.css">
 <link rel="stylesheet" href="../assets/popups.css">
 <script defer src="/assets/analytics.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/ninja/theme.css">
+<script src="../assets/ninja/season.js"></script>
 </head>
-<body class="has-site-chrome ui-arcade">
+<body class="kd-ninja kd-g-staircase has-site-chrome ui-arcade">
 <header class="site-chrome" data-chrome>
   <div class="site-chrome-left">
     <button type="button" class="site-menu-btn" id="site-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
@@ -60,7 +63,6 @@
     <button type="button" class="kd-menu" id="kdMenu" aria-label="Show menu">≡</button>
     <button type="button" class="kd-finish" id="kdFinish">Finish</button>
     <div class="hud">
-      <div class="timer" id="timer" aria-live="off">1:00</div>
       <div class="score" id="score" aria-label="Score">
         <span class="score-star" aria-hidden="true">★</span>
         <span class="score-num">0</span>
@@ -84,7 +86,11 @@
   </div>
 
   <main id="game" hidden>
-    <h1 class="category" id="category">Category:</h1>
+    <div class="kd-banner">
+      <small id="themeKicker">Today’s theme</small>
+      <h1 class="category kd-banner-title" id="category"></h1>
+    </div>
+    <div class="kd-clock"><span class="kd-track"><i class="kd-fill" id="kdFill"></i></span><div class="timer" id="timer" aria-live="off">1:00</div></div>
 
     <section class="stairs" id="stairs" aria-label="Word rungs"></section>
     <div class="msg" id="msg" role="status"></div>
@@ -176,6 +182,7 @@
   <form method="dialog"><button>Got it</button></form>
 </dialog>
 
+<script src="../assets/ninja/ninja.js"></script>
 <script src="../entendre/remote.js"></script>
 <script src="../entendre/review-queue.js"></script>
 <script src="../entendre/firebase-config.js"></script>

@@ -31,8 +31,11 @@
 <link rel="stylesheet" href="../assets/practice.css">
 <link rel="stylesheet" href="../assets/popups.css">
 <script defer src="/assets/analytics.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/ninja/theme.css">
+<script src="../assets/ninja/season.js"></script>
 </head>
-<body class="has-site-chrome">
+<body class="kd-ninja kd-g-orderup has-site-chrome">
 <header class="site-chrome" data-chrome>
   <div class="site-chrome-left">
     <button type="button" class="site-menu-btn" id="site-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
@@ -56,14 +59,12 @@
 <p class="site-auth-error" id="auth-error" role="status" hidden></p>
 
 <main class="wrap">
-  <p class="kicker" id="kicker">OrderUp · highest to lowest</p>
-  <h1 id="title">Loading today’s ranking…</h1>
-  <div class="stats" id="stats" hidden>
-    <div class="stat"><b id="placedCount">0/20</b><small>placed</small></div>
-    <div class="stat"><b id="points">0</b><small>points</small></div>
-    <div class="stat fire" id="fire"><b id="combo">+1</b><small id="nextWorth">next</small></div>
+  <div class="ou-head">
+    <p class="kicker" id="kicker">OrderUp · highest to lowest</p>
+    <div class="ou-points"><span aria-hidden="true">☆ Points</span><b id="points">0</b></div>
   </div>
-  <p class="meta" id="meta"></p>
+  <h1 id="title">Loading today’s ranking…</h1>
+  <div class="ou-progress" id="stats" hidden><span class="ou-bar"><i id="placedFill"></i></span><b id="placedCount">0 of 20</b></div>
   <p class="status" id="status" role="status"></p>
   <p class="hint" id="hint" hidden>Drag the new block: highest goes on top.</p>
   <button type="button" class="btn" id="retry" hidden>Try again</button>
@@ -74,6 +75,7 @@
     <ol class="stack" id="stack"></ol>
     <p class="end-label" id="bottomLabel"></p>
   </div>
+  <p class="ou-next"><span id="fire"><span id="nextWorth">Next is worth</span> <b id="combo">+2</b></span><span class="meta" id="meta"></span></p>
 
   <div class="dock" id="dock" hidden>
     <button type="button" class="btn primary" id="placeBtn">Place it</button>
@@ -168,6 +170,7 @@
   <form method="dialog"><button>Got it</button></form>
 </dialog>
 
+<script src="../assets/ninja/ninja.js"></script>
 <script src="../entendre/firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>

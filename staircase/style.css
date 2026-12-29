@@ -335,3 +335,18 @@ body.pre-start header.top { display: none; }
 .start { padding-bottom: 6vh; }
 .start .card { max-width: 400px; margin: 0 auto; }
 body { --kd-accent: #d4b06a; --kd-accent-ink: #1b1710; }
+
+/* Ninja night */
+.kd-ninja.kd-g-staircase .slot { background: rgba(244, 239, 230, 0.1); border: 1.5px solid rgba(244, 239, 230, 0.24); border-radius: 7px; box-shadow: none; color: var(--kd-onsky); }
+.kd-ninja.kd-g-staircase .rung.typing .slot { background: #fff0b8; border-color: #ffd54a; color: #3a342c; box-shadow: 0 0 10px rgba(255, 213, 74, 0.6); }
+.kd-ninja.kd-g-staircase .rung[data-filled="1"] .slot, .kd-ninja.kd-g-staircase .slot.flip.reveal { background: #3ed66b; border-color: #27a84e; color: #06300f; }
+.kd-ninja.kd-g-staircase .rung.gold[data-filled="1"] .slot, .kd-ninja.kd-g-staircase .rung.gold .slot.flip.reveal { background: #ffc531; border-color: #c48a00; color: #3d2a00; }
+.kd-ninja.kd-g-staircase .rung.example .slot { color: #aab1c0; }
+.kd-ninja.kd-g-staircase .stairs.tiny .slot { border-width: 1px; border-radius: 2px; }
+.kd-ninja.kd-g-staircase .stairs { padding-top: 2px; }
+.kd-ninja.kd-g-staircase .msg { color: #ff9c8a; }
+.kd-ninja.kd-g-staircase .plus { margin-left: 30px; color: var(--kd-gold); }
+.kd-ninja.kd-g-staircase .plus.over { margin-left: 0; right: 40px; }
+.kd-ask { position: absolute; z-index: 7; color: var(--kd-gold); font: 800 16px var(--kd-text); }
+.kd-head.kd-head-rung { position: absolute; top: -18px; z-index: 7; }
+body.kd-practice.kd-g-staircase .kd-banner-title { font-size: 2rem; }

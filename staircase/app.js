@@ -323,6 +323,86 @@
     }
   }
 
+  // The ninja sits on the step below the last word, teleports to each new one and is puzzled by a miss.
+  var sitAt = 0, ninjaTimers = [];
+  function later(fn, ms) { ninjaTimers.push(setTimeout(fn, ms)); }
+  function dropNinjaTimers() { ninjaTimers.forEach(clearTimeout); ninjaTimers = []; }
+
+  function rungOf(len) { return document.querySelector('#stairs .rung[data-len="' + len + '"]'); }
+
+  function spotOn(rung) {
+    var host = $('stairs');
+    var tiles = rung.querySelector('.slots').offsetWidth;
+    var gap = parseFloat(getComputedStyle(host).rowGap) || 4;
+    var scale = Math.max(0.68, Math.min(0.9, rung.offsetHeight / 34));
+    var room = host.clientWidth - tiles;
+    // The widest step has no space beside it, so there the ninja sits on top of its far end.
+    if (room < 36 * scale) return { x: host.clientWidth - 22 * scale, y: 1, scale: scale };
+    return { x: tiles + 16 * scale, y: rung.offsetHeight + (rung.nextElementSibling ? gap : 0), scale: scale };
+  }
+
+  function seatNinja(rung, pose) {
+    var N = root.KDNinja;
+    if (!N || !rung) return null;
+    var at = spotOn(rung);
+    var fig = N.ninja(pose || 'sit', { scale: at.scale, cape: 0.42 }).at(at.x, at.y);
+    if (!pose || pose === 'sit') fig.classList.add('kd-breathe');
+    rung.appendChild(fig);
+    return fig;
+  }
+
+  function clearNinja() {
+    var old = document.querySelectorAll('#stairs .kd-ninja-fig, #stairs .kd-ask');
+    for (var i = 0; i < old.length; i++) old[i].remove();
+  }
+
+  function teleport(from, to) {
+    var N = root.KDNinja;
+    dropNinjaTimers();
+    clearNinja();
+    sitAt = to;
+    if (!N) return;
+    var target = rungOf(to);
+    if (N.still) { seatNinja(target); return; }
+    var leaving = from && from !== to ? seatNinja(rungOf(from), 'seal') : null;
+    later(function () {
+      if (leaving) { var a = spotOn(leaving.parentNode); N.puff(leaving.parentNode, a.x, a.y - 14); leaving.remove(); }
+    }, 90);
+    later(function () {
+      var rung = rungOf(to);
+      if (!rung) return;
+      var b = spotOn(rung);
+      N.puff(rung, b.x, b.y - 14);
+      seatNinja(rung);
+    }, 170);
+  }
+
+  // The head pops up over the last tile once, the first time the bottom step is filled.
+  function peekBottom(len) {
+    var N = root.KDNinja, rung = rungOf(len);
+    if (!N || !rung || N.still) return;
+    var head = N.head(10);
+    head.classList.add('kd-head-rung');
+    head.style.left = (rung.querySelector('.slots').offsetWidth - 34) + 'px';
+    rung.appendChild(head);
+    setTimeout(function () { head.remove(); }, 3600);
+  }
+
+  function puzzled() {
+    var N = root.KDNinja, rung = rungOf(sitAt);
+    if (!N || !rung || !state.fills[sitAt]) return;
+    dropNinjaTimers();
+    clearNinja();
+    var fig = seatNinja(rung, 'confused');
+    var ask = document.createElement('b');
+    ask.className = 'kd-ask';
+    ask.textContent = '?';
+    ask.style.left = (parseFloat(fig.style.left) + 12) + 'px';
+    ask.style.top = (parseFloat(fig.style.top) - 40) + 'px';
+    rung.appendChild(ask);
+    later(function () { clearNinja(); seatNinja(rungOf(sitAt)); }, 1200);
+  }
+
   // opts.flipLen: Wordle-like flip for that newly accepted rung only.
   function renderStairs(opts) {
     opts = opts || {};
@@ -366,6 +446,10 @@
       rung.appendChild(slots);
       host.appendChild(rung);
     });
+    if (!flipLen) {
+      if (!state.fills[sitAt]) sitAt = Number(Object.keys(state.fills).pop()) || 0;
+      if (sitAt) seatNinja(rungOf(sitAt));
+    }
   }
 
   function persistFills() {
@@ -471,6 +555,7 @@
   function reject(message, word) {
     say(message);
     shake();
+    puzzled();
     clearTimeout(rejectTimer);
     rejectTimer = setTimeout(function () {
       var now = String($('input').value || '').trim();
@@ -507,7 +592,10 @@
     persistFills();
     say(isRare(word) ? 'Uncommon word! +' + root.StaircaseScoring.RARE_BONUS + ' bonus' : '');
     updateScore();
+    var from = sitAt;
     renderStairs({ flipLen: len });
+    teleport(from, len);
+    if (len === Math.max.apply(null, state.daily.lengths)) peekBottom(len);
     $('input').value = '';
     flashLenSuccess(len);
     floatPoints(len);
@@ -695,7 +783,8 @@
     }
     $('loading').hidden = true;
     showStart(false);
-    $('category').textContent = root.StaircaseDaily.label(daily.category) + ':';
+    $('category').textContent = root.StaircaseDaily.label(daily.category);
+    $('themeKicker').textContent = PRACTICE ? 'Practice theme' : roomCode ? 'Room theme' : 'Today’s theme';
     updateScore();
     renderStairs();
     unlockPlay();

@@ -52,9 +52,12 @@
     if (!state) return;
     var product = state.products[state.round];
     $('modeLabel').textContent = state.mode === 'practice' ? 'Practice' : 'Daily';
-    $('productName').textContent = (product.emoji ? product.emoji + ' ' : '') + product.name;
-    $('prompt').textContent = 'Pin where this finished product is manufactured or assembled.';
-    $('roundLabel').textContent = (state.round + 1) + ' / ' + state.products.length;
+    $('productEmoji').textContent = product.emoji || '';
+    $('productName').textContent = product.name;
+    $('prompt').textContent = 'Pin where it is made';
+    $('roundLabel').textContent = 'Round ' + (state.round + 1) + ' of ' + state.products.length;
+    var bars = $('roundBar').children;
+    for (var i = 0; i < bars.length; i++) bars[i].className = i < state.round ? 'done' : i === state.round ? 'now' : '';
     $('scoreLabel').textContent = String(state.total);
   }
 
@@ -193,7 +196,7 @@
     });
     // Pan to the answer first; the card slides up once the camera has stopped.
     var shown = state, round = state.round;
-    var line = { color: scoring.lineColor(result.km), label: scoring.formatDistance(result.km) };
+    var line = { color: scoring.lineColor(result.km), label: scoring.formatDistance(result.km), perfect: result.bonusWhy === 'perfect' };
     globe.lockReveal(pin, product.locations, result.site, line, function () {
       setTimeout(function () {
         if (state !== shown || state.round !== round) return;

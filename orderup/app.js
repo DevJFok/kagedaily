@@ -237,15 +237,23 @@
     return li;
   }
 
+  // The slim title bar appears only once the big title has scrolled away.
+  if (root.IntersectionObserver) {
+    new root.IntersectionObserver(function (seen) {
+      $('topicbar').classList.toggle('stuck', !seen[0].isIntersecting && seen[0].boundingClientRect.top < 0);
+    }).observe($('title'));
+  } else $('topicbar').classList.add('stuck');
+
   function render() {
     $('startBtn').textContent = state.day_over ? 'See result' : 'Play today';
     $('title').textContent = state.title;
     $('kicker').textContent = (PRACTICE ? 'OrderUp practice · topic ' : 'OrderUp · topic ') + (state.round + 1) + ' of ' + state.topics + ' · highest to lowest';
     $('stats').hidden = false;
-    $('placedCount').textContent = state.placed + '/' + state.total;
+    $('placedCount').textContent = state.placed + ' of ' + state.total;
+    $('placedFill').style.transform = 'scaleX(' + (state.total ? state.placed / state.total : 0) + ')';
     $('points').textContent = state.day_score;
-    $('combo').textContent = state.over ? '✓' : '+' + (state.placed < 10 ? 2 : 3);
-    $('nextWorth').textContent = state.over ? 'done' : 'next';
+    $('combo').textContent = '+' + (state.placed < 10 ? 2 : 3);
+    $('fire').hidden = !!state.over;
     $('meta').textContent = '';
     if (state.over) sourceInto($('meta'), 'Source: ', state.source_url, state.as_of);
     else $('meta').textContent = 'data: ' + state.as_of;
@@ -256,8 +264,8 @@
       clock();
     }
     var label = String(state.value_label || 'value').toLowerCase();
-    $('topLabel').textContent = '▲ Highest ' + label;
-    $('bottomLabel').textContent = '▼ Lowest ' + label;
+    $('topLabel').textContent = 'Highest ' + label;
+    $('bottomLabel').textContent = 'Lowest ' + label;
     var list = $('stack');
     list.innerHTML = '';
     // Blocks get smaller as the stack grows. This only changes between turns.

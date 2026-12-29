@@ -69,7 +69,7 @@
           'circle-opacity': ['interpolate', ['linear'], ['zoom'],
             1, ['case', ['<=', ['get', 'rank'], 3], 0.9, 0], 4, ['case', ['<=', ['get', 'rank'], 6], 0.95, 0.35], 6, 0.95],
           'circle-radius': lightRadius(0.8) } },
-        { id: 'answer-line', type: 'line', source: 'line', paint: { 'line-color': ['coalesce', ['get', 'color'], '#7fd8ff'], 'line-width': 3.5 } },
+        { id: 'answer-line', type: 'line', source: 'line', paint: { 'line-color': ['coalesce', ['get', 'color'], '#7fd8ff'], 'line-width': 3.5, 'line-dasharray': [2, 1.6] } },
       ],
     };
   }
@@ -107,9 +107,24 @@
       }
       return el;
     }
-    function setPinMarker(p) {
+    // The pin is a thrown kunai when the ninja art is on the page, a dot otherwise.
+    function pinElement(thrown) {
+      if (!root.KDNinja) return { element: dot('mine') };
+      var el = document.createElement('div');
+      el.className = 'mark-kunai' + (thrown && !root.KDNinja.still ? ' thrown' : '');
+      el.innerHTML = root.KDNinja.kunaiSvg();
+      return { element: el, anchor: 'bottom' };
+    }
+    function setPinMarker(p, thrown) {
       if (pinMarker) pinMarker.remove();
-      pinMarker = p ? new maplibre.Marker({ element: dot('mine') }).setLngLat([p.lon, p.lat]).addTo(map) : null;
+      pinMarker = p ? new maplibre.Marker(pinElement(thrown)).setLngLat([p.lon, p.lat]).addTo(map) : null;
+    }
+    function burst() {
+      if (!pinMarker) return;
+      var rings = document.createElement('span');
+      rings.className = 'mark-burst';
+      rings.innerHTML = '<i></i><i></i><i></i>';
+      pinMarker.getElement().appendChild(rings);
     }
     function setLine(features) {
       lineData = { type: 'FeatureCollection', features: features };
@@ -145,7 +160,7 @@
       if (locked) return;
       var p = at.wrap();
       pin = { lat: p.lat, lon: p.lng };
-      setPinMarker(pin);
+      setPinMarker(pin, true);
       onPin(pin);
     }
     // Touch is read here, because the browser only reports a "click" for a light, quick tap.
@@ -199,8 +214,9 @@
         var target = nearest || (sites && sites[0]);
         if (guess && target) {
           var path = greatCircle(guess, target);
-          setLine([{ type: 'Feature', properties: { color: line && line.color }, geometry: { type: 'LineString', coordinates: path } }]);
+          setLine(line && line.perfect ? [] : [{ type: 'Feature', properties: { color: line && line.color }, geometry: { type: 'LineString', coordinates: path } }]);
           focus(target, 3, function () {
+            if (line && line.perfect && locked) burst();
             // Once the camera stops, put the label on the part of the line that is on screen.
             if (line && locked) {
               var w = container.clientWidth, h = container.clientHeight, at = path[56];

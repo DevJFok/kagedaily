@@ -110,7 +110,7 @@
       row.href = g.id + '/';
       row.appendChild(img('', g.logo));
       var words = el('span', 'bar-words');
-      words.appendChild(el('strong', '', g.name + (trending ? ' \u{1F525}' : '')));
+      words.appendChild(el('strong', '', g.name));
       words.appendChild(el('span', '', g.blurb));
       row.appendChild(words);
       row.appendChild(el('span', played ? 'bar-score' : 'bar-score bar-play', played ? '✓ ' + opts.score(g) : 'Play'));
@@ -121,7 +121,7 @@
     done.forEach(function (g) { if (TRENDING.indexOf(g.id) < 0) bars.appendChild(bar(g, false)); });
     var hot = TRENDING.map(function (id) { return opts.games.filter(function (g) { return g.id === id; })[0]; }).filter(Boolean);
     if (hot.length) {
-      bars.appendChild(el('h2', 'label trending-title', 'Trending today'));
+      bars.appendChild(el('h2', 'label trending-title', 'Trending today \u{1F525}'));
       hot.forEach(function (g) { bars.appendChild(bar(g, true)); });
     }
 
