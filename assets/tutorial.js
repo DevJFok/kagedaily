@@ -222,7 +222,13 @@
       if (e.key === 'ArrowRight') show(at + 1);
     });
     var x = null, y = null;
-    box.addEventListener('touchstart', function (e) { x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true });
+    // Only a one-finger swipe on an unzoomed page turns it: a pinch, or a drag around a zoomed page, does not.
+    var zoomed = function () { return !!(root.visualViewport && root.visualViewport.scale > 1.01); };
+    box.addEventListener('touchstart', function (e) {
+      if (e.touches.length > 1 || zoomed()) { x = null; return; }
+      x = e.touches[0].clientX; y = e.touches[0].clientY;
+    }, { passive: true });
+    box.addEventListener('touchcancel', function () { x = null; }, { passive: true });
     box.addEventListener('touchend', function (e) {
       if (x === null) return;
       var dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y;
