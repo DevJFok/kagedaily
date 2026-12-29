@@ -133,6 +133,7 @@
   function updateRequired() {
     var letter = requiredLetter();
     $('needLetter').textContent = letter ? letter.toUpperCase() : '—';
+    $('input').placeholder = letter ? letter.toUpperCase() + '  type the whole word' : 'Type a word';
     var hint = $('needHint');
     if (!state.chain.length) {
       hint.textContent = 'First word starts with today’s letter';
@@ -236,6 +237,120 @@
   // The chain is a trail: words zigzag down the board on a dotted path that ends at the next letter.
   var needEl = null;
   var trailWatch = null;
+  var slotEl = null;
+  var ninjaRun = 0;
+
+  // The dashed slot is where the next word lands. It mirrors the typing; the box itself is never filled in for you.
+  function slotBox(need) {
+    if (!slotEl) {
+      slotEl = document.createElement('div');
+      slotEl.className = 'kd-slot';
+      slotEl.appendChild(need);
+      var rest = document.createElement('span');
+      rest.className = 'kd-slot-typed';
+      slotEl.appendChild(rest);
+    }
+    return slotEl;
+  }
+
+  function mirror() {
+    if (!slotEl) return;
+    var typed = String($('input').value || '').trim().toLowerCase();
+    var lead = typed && typed.charAt(0) === requiredLetter().toLowerCase();
+    needEl.classList.toggle('off', !!typed && !lead);
+    slotEl.lastChild.textContent = lead ? typed.slice(1) : typed;
+  }
+
+  // Where the ninja stands on a word, measured inside the trail.
+  function spot(el) { return { x: el.offsetLeft + Math.min(34, el.offsetWidth / 3), y: el.offsetTop + 1 }; }
+
+  function stand(at, pose) {
+    var fig = root.KDNinja.ninja(pose || 'idle', { scale: 0.95 }).at(at.x, at.y);
+    fig.classList.add('kd-breathe');
+    return fig;
+  }
+
+  // Runs a(progress 0..1) over ms, stopping as soon as another move starts.
+  function tween(run, ms, step, done) {
+    var from = null;
+    root.requestAnimationFrame(function frame(now) {
+      if (run !== ninjaRun) return;
+      if (from === null) from = now;
+      var k = Math.min(1, (now - from) / ms);
+      step(k);
+      if (k < 1) root.requestAnimationFrame(frame);
+      else if (done) done();
+    });
+  }
+
+  function throwAndJump(trail, fig, from, to, themedWord) {
+    var N = root.KDNinja;
+    var run = ++ninjaRun;
+    var dir = to.x < from.x ? -1 : 1;
+    fig.at(from.x, from.y);
+    if (N.still) { fig.at(to.x, to.y); return; }
+    if (themedWord) {
+      fig.pose('seal');
+      var twice = document.createElement('b');
+      twice.className = 'kd-twice';
+      twice.textContent = 'x2';
+      twice.style.left = (to.x + 18) + 'px';
+      twice.style.top = (to.y - 40) + 'px';
+      tween(run, 110, function () {}, function () {
+        N.puff(trail, from.x, from.y - 18);
+        fig.at(to.x, to.y);
+        fig.pose('idle');
+        N.puff(trail, to.x, to.y - 18);
+        trail.appendChild(twice);
+      });
+      return;
+    }
+    var star = N.star();
+    var hand = { x: from.x + 24 * dir, y: from.y - 23 };
+    var land = { x: to.x, y: to.y + 4 };
+    fig.style.transform = dir < 0 ? 'scaleX(-1)' : '';
+    tween(run, 150, function (k) { fig.pose(k < 0.4 ? 'ready' : k < 0.85 ? 'windup' : 'release'); }, function () {
+      trail.appendChild(star);
+      fig.pose('follow');
+      tween(run, 110, function (k) {
+        star.style.left = (hand.x + (land.x - hand.x) * k) + 'px';
+        star.style.top = (hand.y + (land.y - hand.y) * k) + 'px';
+        star.style.transform = 'rotate(' + 500 * k + 'deg)';
+      }, function () {
+        fig.pose('jump');
+        tween(run, 230, function (k) {
+          fig.at(from.x + (to.x - from.x) * k, from.y + (to.y - from.y) * k - Math.sin(Math.PI * k) * 34);
+        }, function () { star.remove(); fig.style.transform = ''; fig.pose('idle'); });
+      });
+    });
+  }
+
+  // A wrong word: the throw stalls halfway and drops.
+  function stall() {
+    var N = root.KDNinja, trail = document.querySelector('#chain .trail');
+    if (!N || N.still || !trail) return;
+    var fig = trail.querySelector('.kd-ninja-fig');
+    if (!fig || !slotEl) return;
+    var run = ++ninjaRun;
+    Array.prototype.forEach.call(trail.querySelectorAll('.kd-thrown'), function (n) { n.remove(); });
+    var at = { x: parseFloat(fig.style.left), y: parseFloat(fig.style.top) };
+    var goal = { x: slotEl.parentNode.offsetLeft + slotEl.parentNode.offsetWidth / 2, y: slotEl.parentNode.offsetTop };
+    var star = N.star();
+    var mid = { x: (at.x + goal.x) / 2, y: (at.y - 23 + goal.y) / 2 };
+    fig.pose('release');
+    trail.appendChild(star);
+    tween(run, 130, function (k) {
+      star.style.left = (at.x + (mid.x - at.x) * k) + 'px';
+      star.style.top = (at.y - 23 + (mid.y - at.y + 23) * k) + 'px';
+      star.style.transform = 'rotate(' + 300 * k + 'deg)';
+    }, function () {
+      fig.pose('idle');
+      tween(run, 320, function (k) {
+        star.style.top = (mid.y + 60 * k * k) + 'px';
+        star.style.opacity = String(1 - k);
+      }, function () { star.remove(); });
+    });
+  }
   function renderChain(fresh) {
     var host = $('chain');
     needEl = needEl || $('needLetter');
@@ -262,11 +377,30 @@
     });
     var end = document.createElement('div');
     end.className = 'trail-end ' + (!state.chain.length ? 'first' : (state.chain.length % 2 ? 'right' : 'left'));
-    end.appendChild(need);
+    if (!state.chain.length) {
+      var label = document.createElement('p');
+      label.className = 'kd-slot-label';
+      label.textContent = 'First word starts with';
+      end.appendChild(label);
+    }
+    end.appendChild(slotBox(need));
     trail.appendChild(end);
-    nodes.push(need);
+    nodes.push(end);
     host.appendChild(trail);
+    mirror();
     drawPath(trail, nodes);
+    ninjaRun++;
+    if (root.KDNinja && trail.offsetWidth) {
+      var count = state.chain.length;
+      var here = count ? nodes[count - 1] : end.lastChild;
+      var at = count ? spot(here) : { x: here.offsetLeft + 30, y: here.offsetTop + 2 };
+      var fig = stand(at);
+      trail.appendChild(fig);
+      if (fresh && count) {
+        var before = count > 1 ? spot(nodes[count - 2]) : { x: trail.offsetWidth / 2, y: at.y };
+        throwAndJump(trail, fig, before, at, themed(state.chain[count - 1]));
+      }
+    }
     // A resumed chain is built while the board is still hidden, so draw again once it has a size.
     if (root.ResizeObserver) {
       if (trailWatch) trailWatch.disconnect();
@@ -284,7 +418,7 @@
     var d = '';
     for (var i = 1; i < nodes.length; i++) {
       var from = nodes[i - 1];
-      var to = nodes[i] === needEl ? needEl.parentNode : nodes[i];
+      var to = nodes[i];
       var x = from.offsetLeft + ((i - 1) % 2 ? 0 : from.offsetWidth);
       var y = from.offsetTop + from.offsetHeight / 2;
       var endX = to.offsetLeft + to.offsetWidth / 2;
@@ -379,11 +513,12 @@
     if (!res.ok) {
       say(res.message, 'bad');
       replay(document.querySelector('.entry'), 'shake');
+      stall();
       // Empty the box after the shake, keeping anything typed since.
       var bad = $('input').value;
       setTimeout(function () {
         var input = $('input');
-        if (bad && input.value.indexOf(bad) === 0) { input.value = input.value.slice(bad.length); updateLenCounter(); }
+        if (bad && input.value.indexOf(bad) === 0) { input.value = input.value.slice(bad.length); updateLenCounter(); mirror(); }
       }, 400);
       if (res.reason !== 'empty') {
         var typed = '“' + root.WordChainScoring.norm(raw) + '” ';
@@ -417,6 +552,7 @@
   }
 
   function updateLenCounter() {
+    mirror();
     var el = $('lenCounter');
     var num = $('lenCounterNum');
     if (!el || !num) return;

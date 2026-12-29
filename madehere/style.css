@@ -217,3 +217,38 @@ body {
 #reveal .sites { font-size: 11.5px; margin: 4px 0; }
 #reveal .card .btn { flex: 0 0 auto; margin-top: auto; position: static; }
 
+
+/* Ninja night */
+.kd-ninja.kd-g-madehere .hud { display: block; text-align: center; padding: 4px 14px 2px; }
+.hud-top { display: flex; justify-content: space-between; align-items: flex-start; min-height: 40px; }
+.kd-ninja.kd-g-madehere .hud-top .kicker { margin-top: 4px; }
+.hud-score { text-align: right; line-height: 1; }
+.hud-score span { display: block; font: 700 0.68rem var(--kd-text); letter-spacing: 0.12em; text-transform: uppercase; color: #cfd4df; }
+.kd-ninja.kd-g-madehere .hud-score .score { color: var(--kd-gold); font-size: 2rem; line-height: 1.05; }
+.product-emoji { margin: -34px 0 0; font-size: 2rem; line-height: 1.1; min-height: 2.2rem; pointer-events: none; }
+.kd-ninja.kd-g-madehere .product { margin: 2px auto 0; font-size: clamp(1.6rem, 8vw, 2.25rem); line-height: 1.05; overflow-wrap: anywhere; letter-spacing: -0.01em; }
+.kd-ninja.kd-g-madehere .prompt { margin: 4px 0 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #cfd4df; }
+.round-bar { display: flex; gap: 5px; max-width: 240px; margin: 0 auto; }
+.round-bar i { flex: 1; height: 7px; border-radius: 4px; background: rgba(244, 239, 230, 0.2); }
+.round-bar i.done { background: var(--kd-gold); }
+.round-bar i.now { background: var(--kd-red); }
+.kd-ninja.kd-g-madehere .round { margin-top: 4px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.kd-ninja.kd-g-madehere #start:not([hidden]) ~ .stage .hud { visibility: hidden; }
+.kd-ninja.kd-g-madehere .dock .btn { min-width: 150px; }
+.kd-ninja.kd-g-madehere .dock .btn.primary { background: var(--kd-red); color: #fff; box-shadow: 0 4px 0 #a33b2a; border-radius: 16px; }
+.kd-ninja.kd-g-madehere .dock .btn:not(.primary) { background: var(--kd-paper); color: var(--kd-ink); box-shadow: 0 4px 0 var(--kd-lip); border: 0; border-radius: 16px; }
+.mark-kunai { width: 40px; height: 52px; }
+.mark-kunai svg { display: block; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.6)); transform-origin: 50% 100%; }
+.mark-kunai.thrown svg { animation: kd-fly 0.42s ease-out; }
+@keyframes kd-fly { 0% { transform: translate(70vw, -45vh); opacity: 0; } 15% { opacity: 1; } 55% { transform: translate(0, 0); } 70% { transform: rotate(9deg); } 85% { transform: rotate(-5deg); } 100% { transform: none; } }
+.mark-burst i { position: absolute; left: 20px; top: 52px; width: 14px; height: 14px; margin: -7px 0 0 -7px; border: 2.5px solid var(--kd-gold); border-radius: 50%; opacity: 0; pointer-events: none; animation: kd-ring 1s ease-out forwards; }
+.mark-burst i:nth-child(2) { animation-delay: 0.14s; }
+.mark-burst i:nth-child(3) { animation-delay: 0.28s; }
+@keyframes kd-ring { 0% { transform: scale(0.4); opacity: 1; } 100% { transform: scale(5); opacity: 0; } }
+@media (max-height: 640px) {
+  .kd-ninja.kd-g-madehere .product-emoji { display: none; }
+  .kd-ninja.kd-g-madehere .product { padding: 0 70px; margin-top: -36px; font-size: 1.3rem; min-height: 36px; }
+  .kd-ninja.kd-g-madehere .prompt { margin: 2px 0 4px; }
+  .kd-ninja.kd-g-madehere .round { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .mark-kunai.thrown svg, .mark-burst i { animation: none; } }
