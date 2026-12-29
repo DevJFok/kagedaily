@@ -179,7 +179,7 @@ function view(day, run, round = currentRound(run)) {
     won: r.won,
     score: roundScore(r),
     ...(lives ? {
-      lives: r.lives, max_lives: LIVES, correct_count: r.correct,
+      lives: r.lives, max_lives: LIVES, streak: r.streak, correct_count: r.correct,
       round_no: Math.min(4, Math.floor(r.placed / ROUND_SIZE) + 1), points_each: pointsFor(Math.min(PLACEMENTS, r.placed + 1)),
     } : {}),
     stack: stack.map((i) => ({ name: i.name, display: reveal ? i.display : null, given: i === topic.items[0], icon: icon(i) })),
