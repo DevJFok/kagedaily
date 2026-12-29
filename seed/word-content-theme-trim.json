@@ -1,0 +1,7362 @@
+{
+ "note": "Drop odd meanings from the theme categories. Words stay.",
+ "words": [],
+ "remove": [
+  {
+   "word": "aaron",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "abraham",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "academic",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "accused",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "ace",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "active",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "addition",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "address",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "adrian",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "adult",
+   "categories": [
+    "animal",
+    "occupation"
+   ]
+  },
+  {
+   "word": "affiliate",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "afghan",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "afghanistan",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "african",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "aim",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "air",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "alabama",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "alaska",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "alberta",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "alcoholic",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "alexander",
+   "categories": [
+    "occupation",
+    "plants"
+   ]
+  },
+  {
+   "word": "alfred",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "ali",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "alien",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "allah",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "ally",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "alternate",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "amateur",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "amazon",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "amen",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "america",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "american",
+   "categories": [
+    "animal",
+    "occupation"
+   ]
+  },
+  {
+   "word": "ana",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "ancient",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "andrew",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "angel",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "anger",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "angle",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "anthony",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "anti",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "antique",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "appointment",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "approach",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "arab",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "arabia",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "archer",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "arctic",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "area",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "arena",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "argentina",
+   "categories": [
+    "animal",
+    "city"
+   ]
+  },
+  {
+   "word": "arizona",
+   "categories": [
+    "animal",
+    "city"
+   ]
+  },
+  {
+   "word": "arkansas",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "armor",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "arrival",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "asian",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "ass",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "assault",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "asshole",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "ate",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "atmosphere",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "attraction",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "aunt",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "australia",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "australian",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "austria",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "austrian",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "authority",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "axis",
+   "categories": [
+    "plants"
+   ]
+  },
+  {
+   "word": "babe",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "baby",
+   "categories": [
+    "animal",
+    "occupation"
+   ]
+  },
+  {
+   "word": "bachelor",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "back",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "backup",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "bacteria",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "bangladesh",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "baptist",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "baron",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "base",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "basin",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "bass",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "bastard",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "batman",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "battlefield",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "bay",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "bear",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "beard",
+   "categories": [
+    "animal",
+    "occupation",
+    "plants"
+   ]
+  },
+  {
+   "word": "bearing",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "beast",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "beat",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "beauty",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "becoming",
+   "categories": [
+    "color"
+   ]
+  },
+  {
+   "word": "bed",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "beef",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "beginning",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "belgian",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "belgium",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "belly",
+   "categories": [
+    "animal",
+    "city"
+   ]
+  },
+  {
+   "word": "beloved",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "belt",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "benjamin",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "bent",
+   "categories": [
+    "city",
+    "plants"
+   ]
+  },
+  {
+   "word": "best",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "beta",
+   "categories": [
+    "plants"
+   ]
+  },
+  {
+   "word": "better",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "bird",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "bishop",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "bitch",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "black",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "blade",
+   "categories": [
+    "food",
+    "occupation"
+   ]
+  },
+  {
+   "word": "block",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "blonde",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "blood",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "blue",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "board",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "bobby",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "bomber",
+   "categories": [
+    "food",
+    "occupation"
+   ]
+  },
+  {
+   "word": "booking",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "border",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "bore",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "borough",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "bot",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "bottom",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "bound",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "boundary",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "boy",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "boyfriend",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "brain",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "brake",
+   "categories": [
+    "plants"
+   ]
+  },
+  {
+   "word": "brave",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "brazil",
+   "categories": [
+    "city",
+    "food",
+    "plants"
+   ]
+  },
+  {
+   "word": "brazilian",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "breast",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "brick",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "bride",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "britain",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "british",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "broad",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "broadway",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "brother",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "browser",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "brush",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "buddhist",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "buddy",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "bulgaria",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "bulgarian",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "bull",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "bully",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "bunny",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "burton",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "bush",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "business",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "butt",
+   "categories": [
+    "occupation",
+    "plants"
+   ]
+  },
+  {
+   "word": "butter",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "button",
+   "categories": [
+    "plants"
+   ]
+  },
+  {
+   "word": "caesar",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "calif",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "california",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "calling",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "campus",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "canada",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "canadian",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "cancer",
+   "categories": [
+    "animal",
+    "city"
+   ]
+  },
+  {
+   "word": "candidate",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "cannon",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "canon",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "cap",
+   "categories": [
+    "plants"
+   ]
+  },
+  {
+   "word": "capital",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "card",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "cardinal",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "career",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "caribbean",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "carolina",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "carter",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "cat",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "catch",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "catholic",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "celebrity",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "cemetery",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "center",
+   "categories": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "word": "centre",
+   "categories": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "word": "chad",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "champ",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "champagne",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "character",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "charity",
+   "categories": [
+    "plants"
+   ]
+  },
+  {
+   "word": "charles",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "cheat",
+   "categories": [
+    "occupation",
+    "plants"
+   ]
+  },
+  {
+   "word": "checked",
+   "categories": [
+    "color"
+   ]
+  },
+  {
+   "word": "cheese",
+   "categories": [
+    "plants"
+   ]
+  },
+  {
+   "word": "chess",
+   "categories": [
+    "plants"
+   ]
+  },
+  {
+   "word": "chick",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "chicken",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "child",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "chile",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "china",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "chinese",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "chosen",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "christ",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "christian",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "christopher",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "circuit",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "citation",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "citizen",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "city",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "civilian",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "classic",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "clear",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "clearing",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "client",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "closer",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "coat",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "cod",
+   "categories": [
+    "plants"
+   ]
+  },
+  {
+   "word": "colleague",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "collins",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "colombia",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "colonial",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "colony",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "colorado",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "common",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "commons",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "commonwealth",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "communist",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "company",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "competition",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "composite",
+   "categories": [
+    "plants"
+   ]
+  },
+  {
+   "word": "computer",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "con",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "concentrate",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "connecticut",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "connection",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "conservative",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "consumer",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "contact",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "contemporary",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "continent",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "convert",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "cookie",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "cooler",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "cooper",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "copper",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "core",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "corner",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "couch",
+   "categories": [
+    "color"
+   ]
+  },
+  {
+   "word": "count",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "counter",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "country",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "countryside",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "county",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "course",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "cousin",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "cow",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "cox",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "craft",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "crazy",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "creature",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "creek",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "creep",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "criminal",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "cross",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "crossing",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "crow",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "cuba",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "cuban",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "cube",
+   "categories": [
+    "plants"
+   ]
+  },
+  {
+   "word": "cunt",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "cup",
+   "categories": [
+    "plants"
+   ]
+  },
+  {
+   "word": "customer",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "cyrus",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "czech",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "dad",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "daddy",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "dakota",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "dame",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "dana",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "danger",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "daniel",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "dark",
+   "categories": [
+    "city",
+    "color"
+   ]
+  },
+  {
+   "word": "darkness",
+   "categories": [
+    "city",
+    "color"
+   ]
+  },
+  {
+   "word": "darling",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "date",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "daughter",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "david",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "dear",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "dec",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "deceased",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "defendant",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "delaware",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "democrat",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "demon",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "den",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "denmark",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "department",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "dependent",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "desert",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "desktop",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "desperate",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "destination",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "destiny",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "devil",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "devon",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "dick",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "dig",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "dip",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "direction",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "dish",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "distance",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "district",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "divide",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "divine",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "dog",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "doll",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "domain",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "domestic",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "don",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "donna",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "donor",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "dope",
+   "categories": [
+    "food",
+    "occupation"
+   ]
+  },
+  {
+   "word": "double",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "down",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "downtown",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "draft",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "dragon",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "draw",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "drone",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "drop",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "drunk",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "dry",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "dude",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "dug",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "duke",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "dump",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "dutch",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "dylan",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "earl",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "earth",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "east",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "edge",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "education",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "egypt",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "egyptian",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "elbow",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "elder",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "element",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "empire",
+   "categories": [
+    "city",
+    "food"
+   ]
+  },
+  {
+   "word": "employment",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "end",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "enemy",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "engagement",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "england",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "english",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "enterprise",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "entire",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "environment",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "equal",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "escape",
+   "categories": [
+    "plants"
+   ]
+  },
+  {
+   "word": "essex",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "ethnic",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "european",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "everyday",
+   "categories": [
+    "color"
+   ]
+  },
+  {
+   "word": "exile",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "exterior",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "extra",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "extreme",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "eye",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "face",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "factor",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "failure",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "fairy",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "fake",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "falls",
+   "categories": [
+    "plants"
+   ]
+  },
+  {
+   "word": "familiar",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "family",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "fan",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "fare",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "fate",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "father",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "fatty",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "favorite",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "favourite",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "fed",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "federal",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "fellow",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "female",
+   "categories": [
+    "animal",
+    "occupation"
+   ]
+  },
+  {
+   "word": "feminist",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "fence",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "field",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "figure",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "finish",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "finland",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "fish",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "flesh",
+   "categories": [
+    "plants"
+   ]
+  },
+  {
+   "word": "fletcher",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "flies",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "flip",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "florida",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "fool",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "foot",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "forward",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "fossil",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "fox",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "france",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "frank",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "franklin",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "fraud",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "freak",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "freeman",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "french",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "freshman",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "friend",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "fries",
+   "categories": [
+    "plants"
+   ]
+  },
+  {
+   "word": "fringe",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "frog",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "front",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "frontier",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "fry",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "fur",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "gabriel",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "gal",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "galaxy",
+   "categories": [
+    "plants"
+   ]
+  },
+  {
+   "word": "game",
+   "categories": [
+    "animal",
+    "occupation"
+   ]
+  },
+  {
+   "word": "gay",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "gem",
+   "categories": [
+    "food",
+    "occupation"
+   ]
+  },
+  {
+   "word": "generator",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "generic",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "geneva",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "genius",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "gentleman",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "george",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "georgia",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "german",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "germany",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "ghana",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "ghost",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "giant",
+   "categories": [
+    "animal",
+    "occupation"
+   ]
+  },
+  {
+   "word": "gig",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "girl",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "girlfriend",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "glad",
+   "categories": [
+    "plants"
+   ]
+  },
+  {
+   "word": "goal",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "goat",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "god",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "goddess",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "goose",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "gossip",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "grade",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "graduate",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "grandfather",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "grandma",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "grandmother",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "grandpa",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "grandson",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "grass",
+   "categories": [
+    "food",
+    "occupation"
+   ]
+  },
+  {
+   "word": "grateful",
+   "categories": [
+    "color"
+   ]
+  },
+  {
+   "word": "great",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "greece",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "greek",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "green",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "gregory",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "griffin",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "grind",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "grip",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "ground",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "grounds",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "guest",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "guinea",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "gun",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "guy",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "habitat",
+   "categories": [
+    "city",
+    "things in space"
+   ]
+  },
+  {
+   "word": "hack",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "ham",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "hampshire",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "hand",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "harbor",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "harbour",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "harper",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "have",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "haven",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "hawaii",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "hawk",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "hay",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "head",
+   "categories": [
+    "animal",
+    "occupation"
+   ]
+  },
+  {
+   "word": "heading",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "hearing",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "heart",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "heaven",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "heavy",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "hebrew",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "heel",
+   "categories": [
+    "food",
+    "occupation"
+   ]
+  },
+  {
+   "word": "heights",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "heir",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "hell",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "helmet",
+   "categories": [
+    "things in space"
+   ]
+  },
+  {
+   "word": "help",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "here",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "hero",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "hide",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "high",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "hindu",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "hip",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "hire",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "hispanic",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "hiv",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "holder",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "holmes",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "holy",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "home",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "homeland",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "homeless",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "homer",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "hometown",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "honey",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "hood",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "hope",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "horizon",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "horn",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "horse",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "host",
+   "categories": [
+    "animal",
+    "food",
+    "occupation"
+   ]
+  },
+  {
+   "word": "hostage",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "hub",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "humanitarian",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "humanity",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "hungary",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "husband",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "idaho",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "ideal",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "idiot",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "idol",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "illinois",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "immune",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "import",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "independent",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "india",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "indian",
+   "categories": [
+    "animal",
+    "occupation"
+   ]
+  },
+  {
+   "word": "indiana",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "indicator",
+   "categories": [
+    "color"
+   ]
+  },
+  {
+   "word": "individual",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "indonesia",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "indonesian",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "infant",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "inferior",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "influence",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "innocent",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "inside",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "instruction",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "instrument",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "intellectual",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "interior",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "intimate",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "investment",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "iowa",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "iran",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "iranian",
+   "categories": [
+    "animal",
+    "occupation"
+   ]
+  },
+  {
+   "word": "iraq",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "iraqi",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "ireland",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "irish",
+   "categories": [
+    "food",
+    "occupation"
+   ]
+  },
+  {
+   "word": "isaac",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "isis",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "israel",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "israeli",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "italian",
+   "categories": [
+    "animal",
+    "occupation"
+   ]
+  },
+  {
+   "word": "italy",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "jack",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "jacket",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "jacob",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "jamaica",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "japan",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "japanese",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "java",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "jerk",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "jerry",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "jersey",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "jets",
+   "categories": [
+    "color"
+   ]
+  },
+  {
+   "word": "jew",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "job",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "joel",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "john",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "johnny",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "jonathan",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "jordan",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "joseph",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "joshua",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "julian",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "jungle",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "junior",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "jurisdiction",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "juvenile",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "kansas",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "kennedy",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "kentucky",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "kenya",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "key",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "khan",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "kid",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "kill",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "killer",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "kingdom",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "knee",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "korea",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "korean",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "laboratory",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "lad",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "lady",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "lamb",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "lame",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "land",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "landmark",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "landscape",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "latin",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "lawn",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "layer",
+   "categories": [
+    "animal",
+    "city"
+   ]
+  },
+  {
+   "word": "lebanon",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "lecture",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "left",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "leo",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "lesbian",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "lesson",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "letter",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "liar",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "liberal",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "libya",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "lie",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "light",
+   "categories": [
+    "city",
+    "color"
+   ]
+  },
+  {
+   "word": "lighting",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "line",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "lion",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "lip",
+   "categories": [
+    "animal",
+    "plants"
+   ]
+  },
+  {
+   "word": "literature",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "liver",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "longer",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "lord",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "loser",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "lot",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "louisiana",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "love",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "lovely",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "lover",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "lucy",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "luke",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "machine",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "madame",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "magnitude",
+   "categories": [
+    "things in space"
+   ]
+  },
+  {
+   "word": "maiden",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "maine",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "malaysia",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "malaysian",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "male",
+   "categories": [
+    "animal",
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "mama",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "man",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "mandate",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "mandatory",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "manhattan",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "mansion",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "marc",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "march",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "maria",
+   "categories": [
+    "plants"
+   ]
+  },
+  {
+   "word": "married",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "marshall",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "martial",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "mary",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "maryland",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "matching",
+   "categories": [
+    "color"
+   ]
+  },
+  {
+   "word": "mate",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "material",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "matthew",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "maximum",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "may",
+   "categories": [
+    "plants"
+   ]
+  },
+  {
+   "word": "maya",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "mayor",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "meat",
+   "categories": [
+    "plants"
+   ]
+  },
+  {
+   "word": "medium",
+   "categories": [
+    "city",
+    "food",
+    "occupation"
+   ]
+  },
+  {
+   "word": "melissa",
+   "categories": [
+    "plants"
+   ]
+  },
+  {
+   "word": "member",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "mess",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "metropolitan",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "mexican",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "mexico",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "miami",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "michael",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "michigan",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "mick",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "mickey",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "middle",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "midst",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "midwest",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "min",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "mind",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "minimum",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "ministry",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "minnesota",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "minor",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "miss",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "missionary",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "mississippi",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "missouri",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "mistress",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "mixture",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "mod",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "moderate",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "modern",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "mom",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "mommy",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "mon",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "monkey",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "monster",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "montana",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "monument",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "more",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "morocco",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "moses",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "mother",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "mount",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "mouse",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "mouth",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "muhammad",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "mum",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "murderer",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "murphy",
+   "categories": [
+    "food",
+    "plants"
+   ]
+  },
+  {
+   "word": "muscle",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "muslim",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "must",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "mvp",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "myanmar",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "name",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "national",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "nationalist",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "natural",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "nature",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "navigation",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "nazi",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "nebraska",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "neighbor",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "neighborhood",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "nepal",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "nephew",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "nest",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "netherlands",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "neutral",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "nevada",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "nicholas",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "niece",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "nigeria",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "nigerian",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "nina",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "ninja",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "noah",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "noble",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "nobody",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "node",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "nominee",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "norman",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "north",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "northeast",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "northwest",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "norway",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "norwegian",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "notable",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "nude",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "nut",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "obama",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "occupation",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "office",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "ohio",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "oil",
+   "categories": [
+    "color"
+   ]
+  },
+  {
+   "word": "oklahoma",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "open",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "opener",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "opponent",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "opposite",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "opposition",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "orbit",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "ordinary",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "oregon",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "origin",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "ottawa",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "outline",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "outside",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "overhead",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "pain",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "paint",
+   "categories": [
+    "city",
+    "color"
+   ]
+  },
+  {
+   "word": "painter",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "painting",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "pakistan",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "pakistani",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "pal",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "palestine",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "palestinian",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "papa",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "para",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "paradise",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "parallel",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "parent",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "parish",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "park",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "part",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "partisan",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "parts",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "party",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "passenger",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "patch",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "path",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "patient",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "patrick",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "paul",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "peak",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "peanut",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "peer",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "pennsylvania",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "persian",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "personality",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "peru",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "pet",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "peter",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "philippines",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "phone",
+   "categories": [
+    "animal",
+    "color"
+   ]
+  },
+  {
+   "word": "pickup",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "pig",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "pill",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "pink",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "pitch",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "place",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "planet",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "plant",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "plaza",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "pledge",
+   "categories": [
+    "food",
+    "occupation"
+   ]
+  },
+  {
+   "word": "plot",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "plug",
+   "categories": [
+    "animal",
+    "food"
+   ]
+  },
+  {
+   "word": "point",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "poland",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "pole",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "polish",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "poll",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "polls",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "pop",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "port",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "portugal",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "portuguese",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "position",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "possession",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "possible",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "post",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "poster",
+   "categories": [
+    "animal",
+    "occupation"
+   ]
+  },
+  {
+   "word": "power",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "prayer",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "predecessor",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "premises",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "presence",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "preserve",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "presidency",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "prey",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "primary",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "primitive",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "prior",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "prisoner",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "processor",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "prof",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "profile",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "progressive",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "property",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "prospect",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "protestant",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "province",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "provincial",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "proximity",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "punk",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "pupil",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "puppet",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "puppy",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "pursued",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "quarter",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "queensland",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "rachel",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "racist",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "radical",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "radius",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "ram",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "rand",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "range",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "rat",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "ray",
+   "categories": [
+    "plants"
+   ]
+  },
+  {
+   "word": "reach",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "reader",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "realm",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "rear",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "rebecca",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "rebel",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "recipient",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "red",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "reef",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "refuge",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "refugee",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "region",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "regular",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "relation",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "relative",
+   "categories": [
+    "animal",
+    "occupation"
+   ]
+  },
+  {
+   "word": "relief",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "religious",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "reminder",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "repair",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "replacement",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "republican",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "reservation",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "reserve",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "residence",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "resident",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "resort",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "retreat",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "rex",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "right",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "rip",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "rival",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "roads",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "rock",
+   "categories": [
+    "food",
+    "occupation"
+   ]
+  },
+  {
+   "word": "rod",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "rogue",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "roman",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "romantic",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "roommate",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "root",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "rough",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "round",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "route",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "routine",
+   "categories": [
+    "color"
+   ]
+  },
+  {
+   "word": "royal",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "runner",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "russia",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "russian",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "ruth",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "sack",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "safety",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "same",
+   "categories": [
+    "color",
+    "occupation"
+   ]
+  },
+  {
+   "word": "samuel",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "sands",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "sang",
+   "categories": [
+    "plants"
+   ]
+  },
+  {
+   "word": "sarah",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "satan",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "satellite",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "saudi",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "savage",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "scale",
+   "categories": [
+    "plants"
+   ]
+  },
+  {
+   "word": "scenario",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "scene",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "scotland",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "scott",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "scratch",
+   "categories": [
+    "city",
+    "food",
+    "occupation"
+   ]
+  },
+  {
+   "word": "screw",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "seal",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "seasonal",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "seat",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "section",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "sector",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "secular",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "see",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "seed",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "self",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "senior",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "sensation",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "sensitive",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "service",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "services",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "seth",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "setting",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "shade",
+   "categories": [
+    "color"
+   ]
+  },
+  {
+   "word": "shadow",
+   "categories": [
+    "city",
+    "color"
+   ]
+  },
+  {
+   "word": "shah",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "shark",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "sheep",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "shit",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "shot",
+   "categories": [
+    "color",
+    "occupation"
+   ]
+  },
+  {
+   "word": "shower",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "side",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "sign",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "silly",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "simon",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "simple",
+   "categories": [
+    "occupation",
+    "plants"
+   ]
+  },
+  {
+   "word": "simpson",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "sin",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "singapore",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "sir",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "sister",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "site",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "situation",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "skies",
+   "categories": [
+    "color"
+   ]
+  },
+  {
+   "word": "skin",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "skirt",
+   "categories": [
+    "occupation",
+    "plants"
+   ]
+  },
+  {
+   "word": "slave",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "slip",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "snake",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "snap",
+   "categories": [
+    "food",
+    "plants"
+   ]
+  },
+  {
+   "word": "sneak",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "socialist",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "soil",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "solomon",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "somewhere",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "son",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "sooner",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "sort",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "soul",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "source",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "south",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "southeast",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "southwest",
+   "categories": [
+    "animal",
+    "city"
+   ]
+  },
+  {
+   "word": "spa",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "space",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "spain",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "spanish",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "special",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "specialty",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "sphere",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "spike",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "spine",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "spinning",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "spirit",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "sport",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "spot",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "spotted",
+   "categories": [
+    "animal",
+    "color"
+   ]
+  },
+  {
+   "word": "spouse",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "spring",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "square",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "squeeze",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "stand",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "standard",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "starter",
+   "categories": [
+    "food",
+    "occupation"
+   ]
+  },
+  {
+   "word": "state",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "station",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "steady",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "stick",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "stiff",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "stock",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "stop",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "straight",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "stranger",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "stuart",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "stunt",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "stupid",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "subsidiary",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "substitute",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "suburb",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "success",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "successor",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "sudan",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "suicide",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "suit",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "summit",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "sun",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "super",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "superior",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "superman",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "supernatural",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "superstar",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "supporter",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "surface",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "survivor",
+   "categories": [
+    "animal",
+    "occupation"
+   ]
+  },
+  {
+   "word": "susan",
+   "categories": [
+    "plants"
+   ]
+  },
+  {
+   "word": "suspect",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "swallow",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "sweden",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "swiss",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "switzerland",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "syria",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "syrian",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "table",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "tail",
+   "categories": [
+    "animal",
+    "occupation"
+   ]
+  },
+  {
+   "word": "taiwan",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "talent",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "talk",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "tape",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "target",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "taste",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "taxpayer",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "teammate",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "ted",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "tee",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "teen",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "teenager",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "tell",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "temporary",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "tendency",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "tender",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "tennessee",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "terminal",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "terrain",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "territorial",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "territory",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "terror",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "terrorist",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "texas",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "thai",
+   "categories": [
+    "animal",
+    "occupation"
+   ]
+  },
+  {
+   "word": "thailand",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "thankful",
+   "categories": [
+    "color"
+   ]
+  },
+  {
+   "word": "theater",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "theatre",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "theology",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "there",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "thick",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "thief",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "thomas",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "threat",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "throat",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "throne",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "tier",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "tiger",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "timothy",
+   "categories": [
+    "food",
+    "occupation"
+   ]
+  },
+  {
+   "word": "tip",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "toast",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "todd",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "toddler",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "tone",
+   "categories": [
+    "color"
+   ]
+  },
+  {
+   "word": "tool",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "tooth",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "top",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "tory",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "tough",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "tourist",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "town",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "township",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "toy",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "trade",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "trailer",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "transfer",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "treasury",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "treat",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "trend",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "trent",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "trinity",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "trunk",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "tuition",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "turkey",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "twins",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "type",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "ukraine",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "uncle",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "unfortunate",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "union",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "university",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "unknown",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "upside",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "usa",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "user",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "ussr",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "utah",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "vacuum",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "valve",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "vampire",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "vegan",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "venezuela",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "vent",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "venue",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "venus",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "vermont",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "vicinity",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "victim",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "victor",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "victorian",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "vietnam",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "vietnamese",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "view",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "village",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "villain",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "vintage",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "virgin",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "virginia",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "visitor",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "voluntary",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "voter",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "wake",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "wales",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "walk",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "ward",
+   "categories": [
+    "city",
+    "occupation"
+   ]
+  },
+  {
+   "word": "warner",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "wash",
+   "categories": [
+    "color"
+   ]
+  },
+  {
+   "word": "waste",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "watch",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "way",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "web",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "weird",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "welsh",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "west",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "western",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "whale",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "whip",
+   "categories": [
+    "food",
+    "occupation"
+   ]
+  },
+  {
+   "word": "white",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "whore",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "widow",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "wife",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "wild",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "wilderness",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "wing",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "winner",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "wire",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "wisconsin",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "wit",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "witness",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "wolf",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "woman",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "wool",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "work",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "worker",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "world",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "worthy",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "yahoo",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "yard",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "yemen",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "yorkshire",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "young",
+   "categories": [
+    "animal"
+   ]
+  },
+  {
+   "word": "youth",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "zealand",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "zombie",
+   "categories": [
+    "food",
+    "occupation"
+   ]
+  },
+  {
+   "word": "zone",
+   "categories": [
+    "city"
+   ]
+  }
+ ]
+}

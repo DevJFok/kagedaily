@@ -1,1 +1,1 @@
-seed/word-content-body-trim.json
+seed/word-content-theme-trim.json
