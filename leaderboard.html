@@ -72,6 +72,7 @@
   .lb-dots i.on { background: var(--accent); }
   .board-tabs { display: flex; gap: 7px; margin: 0 0 12px; overflow-x: auto; scrollbar-width: none; }
   .board-tabs::-webkit-scrollbar { display: none; }
+  .board-tabs.more { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 34px), rgba(0,0,0,0.35)); mask-image: linear-gradient(90deg, #000 calc(100% - 34px), rgba(0,0,0,0.35)); }
   .board-tab { flex: none; min-height: 36px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
   .board-tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #1c160a; font-weight: 700; }
   .board-tab:focus-visible { border-color: var(--cream); outline: none; }
@@ -197,6 +198,41 @@
       tab.textContent = g.label;
       document.querySelector('.board-tabs').appendChild(tab);
     });
+
+    // On phones the last tab in view is cut in half, so it is clear the row drags to more games.
+    var tabRow = document.querySelector('[role="tablist"]');
+    function fadeTabs() {
+      tabRow.classList.toggle('more', tabRow.scrollLeft + tabRow.clientWidth < tabRow.scrollWidth - 2);
+    }
+    function peekTabs() {
+      var tabs = Array.prototype.slice.call(tabRow.querySelectorAll('.board-tab'));
+      tabs.forEach(function (t) { t.style.minWidth = ''; t.style.width = ''; t.style.padding = ''; });
+      var room = tabRow.clientWidth;
+      if (room && window.innerWidth < 640) {
+        var widths = tabs.map(function (t) { return t.getBoundingClientRect().width; });
+        var before = 0, best = null;
+        widths.forEach(function (w, k) {
+          // How much wider (or narrower) each tab must be for tab k to sit exactly half in view.
+          var per = (room - before - w / 2) / (k + 0.5);
+          if (k > 0 && per >= -8 && (best === null || Math.abs(per) < Math.abs(best))) best = per;
+          before += w + 7;
+        });
+        if (best !== null) tabs.forEach(function (t, i) {
+          t.style.padding = '0';
+          t.style.minWidth = (widths[i] + best) + 'px';
+          t.style.width = (widths[i] + best) + 'px';
+        });
+      }
+      fadeTabs();
+    }
+    tabRow.addEventListener('scroll', fadeTabs, { passive: true });
+    tabRow.addEventListener('click', function (e) {
+      var t = e.target.closest('.board-tab');
+      if (t) t.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });
+    });
+    window.addEventListener('resize', peekTabs);
+    peekTabs();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(peekTabs);
     var GAME_IDS = GAMES.map(function (g) { return g.id; });
 
     function nyDateString(d) {

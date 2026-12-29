@@ -5,6 +5,39 @@
   function isTouch() {
     try { return !!root.matchMedia('(pointer: coarse)').matches; } catch (e) { return false; }
   }
+  // Our own blinking bar, because the box is never focused on a phone so there is no real one.
+  function addCaret(input) {
+    var box = input.parentNode;
+    var bar = document.createElement('span');
+    bar.className = 'kd-caret';
+    bar.setAttribute('aria-hidden', 'true');
+    box.classList.add('kd-caret-box');
+    box.appendChild(bar);
+    var measure = document.createElement('canvas').getContext('2d');
+    function place() {
+      var style = root.getComputedStyle(input);
+      var pad = parseFloat(style.paddingLeft) || 0;
+      var text = String(input.value).toLowerCase();
+      measure.font = style.fontStyle + ' ' + style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily;
+      var wide = text ? measure.measureText(text).width + (parseFloat(style.letterSpacing) || 0) * text.length : -3;
+      var most = input.offsetWidth - (parseFloat(style.paddingRight) || 0);
+      bar.style.left = (input.offsetLeft + Math.min(pad + wide + 1, most)) + 'px';
+      bar.style.top = (input.offsetTop + input.offsetHeight / 2) + 'px';
+      bar.hidden = input.disabled;
+    }
+    // The games also set the value in code (to clear it), which fires no event.
+    var native = Object.getOwnPropertyDescriptor(root.HTMLInputElement.prototype, 'value');
+    Object.defineProperty(input, 'value', {
+      configurable: true,
+      get: function () { return native.get.call(this); },
+      set: function (v) { native.set.call(this, v); place(); },
+    });
+    input.addEventListener('input', place);
+    if (root.MutationObserver) new root.MutationObserver(place).observe(input, { attributes: true, attributeFilter: ['disabled'] });
+    if (root.ResizeObserver) new root.ResizeObserver(place).observe(input);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    place();
+  }
   function mount(host, input, onEnter) {
     if (!isTouch() || !host || !input) return false;
     var pad = document.createElement('div');
@@ -114,6 +147,7 @@
     input.setAttribute('tabindex', '-1');
     input.style.pointerEvents = 'none';
     input.focus = function () {};
+    addCaret(input);
     // A paired hardware keyboard still works.
     document.addEventListener('keydown', function (e) {
       if (e.metaKey || e.ctrlKey || e.altKey || input.disabled || !input.offsetParent) return;

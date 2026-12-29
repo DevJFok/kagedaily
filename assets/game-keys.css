@@ -13,7 +13,15 @@ body.kd-live .kd-finish { margin-right: auto; font-size: 0.85rem; }
 body.kd-live .top { margin-bottom: 4px; }
 body.kd-live .actions { display: none; }
 body.kd-live .wrap { padding-bottom: 0; }
-body.kd-live .entry-field input { text-transform: uppercase; font-weight: 700; letter-spacing: 1px; }
+/* Typed words are lower case, like the keys; the letters on the board stay capitals. */
+.entry-field input { text-transform: lowercase; caret-color: #0a84ff; }
+.entry-field input::placeholder { text-transform: none; }
+body.kd-live .entry-field input { font-weight: 700; letter-spacing: 1px; }
+body.kd-live .entry-field input::placeholder { font-weight: 400; letter-spacing: 0; }
+.kd-caret-box { position: relative; }
+.kd-caret { position: absolute; width: 2px; height: 1.5em; margin-top: -0.75em; border-radius: 2px; background: #0a84ff; pointer-events: none; animation: kd-blink 1.06s steps(1) infinite; }
+.kd-caret[hidden] { display: none; }
+@keyframes kd-blink { 50% { opacity: 0; } }
 
 .kd-keys { display: none; }
 body.kd-live .kd-keys {

@@ -1,30 +1,47 @@
-/* The How to play popup as pages: screenshots with numbered arrows and a scoring page.
+/* The How to play popup as pages: each game screen with notes over it, the same screen clean, then scoring.
  * Builds on each game's own #howto dialog, and opens it by itself on a player's first visit. */
 (function (root) {
   'use strict';
+  // Where things are on the 375 x 667 screen each picture was taken from (its top 57px are cut off).
+  function at(x, y) { return [Math.round(x / 3.75 * 10) / 10, Math.round((y - 57) / 6.1 * 10) / 10]; }
+  // Each picture is shown twice: with numbered notes over it, then on its own. Scoring is the last page.
   var GUIDES = {
     'word-chain': [
-      { title: 'Start', img: 'word-chain-1', steps: ['Today’s theme. Words in it count double. A point a letter, 3 extra for an uncommon word, 100 at most.', 'Play starts a one-minute round. Your first word starts with the day’s letter.', 'Practice uses another letter and theme. Nothing is saved.'] },
-      { title: 'Build the chain', img: 'word-chain-2', steps: ['Each word starts with the last letter of the one before.', 'A ⭐ marks a theme word.', 'The next letter you need.', 'Type a word, then Enter. Finish ends early.'] },
-      { title: 'Scoring', lines: ['Total letters × the longest word’s length.', 'Plus, for each word: 2 per letter past five, 3 if uncommon or 6 if rare, and 5 if it starts with the day’s letter (after your first).', 'A theme word’s letters and bonuses count twice.', 'Example: apple, eagle, engine is 16 letters × 6 = 96, plus 2 for engine = 98. With an animal theme, eagle adds 30 more: 128.'] },
+      { img: 'word-chain-1', marks: [at(300, 299), at(336, 344), at(306, 402)], notes: ['Today’s theme. Words in it count double.', 'Play starts a one-minute round. Your first word starts with the day’s letter.', 'Practice uses another letter and theme. Nothing is saved.'], bottom: 1 },
+      { img: 'word-chain-2', marks: [at(196, 240), at(345, 236), at(322, 340), at(150, 584)], notes: ['Each word starts with the last letter of the one before.', 'A ⭐ marks a theme word.', 'The next letter you need.', 'Type a word, then Enter. Finish ends early.'], top: 50 },
+      { title: 'Scoring', lines: ['A point for each letter.', 'An uncommon word: 3 extra.', 'A ⭐ theme word: its letters count twice.', '100 at most.', 'You have one minute.'] },
     ],
     staircase: [
-      { title: 'Climb the steps', img: 'staircase-1', steps: ['Today’s category. Every word must belong to it.', 'What that step scored or is worth: 8, or 10 for an uncommon word. 100 at most.', 'Each step takes one word of its length. Gold means an uncommon word.', 'Type a word, then Enter. Steps can be filled in any order.'] },
-      { title: 'Scoring', lines: ['Each filled step: 10 points plus the number of letters.', 'An uncommon word earns 5 more.', 'You have one minute.'] },
+      { img: 'staircase-1', marks: [at(256, 122), at(330, 269), at(22, 570)], notes: ['Today’s category. Every word must belong to it.', 'Start at any length and jump between lengths in any order. One word each.', 'Type a word, then Enter.'], bottom: 19 },
+      { title: 'Scoring', lines: ['Each word: 8 points.', 'An uncommon word: 10 points, shown in gold.', '100 at most.', 'You have one minute.'] },
     ],
     madehere: [
-      { title: 'Drop your pin', img: 'madehere-1', steps: ['The product. Where is it made?', 'Drag to turn the globe, pinch to zoom, tap to drop your pin.', 'Lock in when you’re happy.'] },
-      { title: 'See how close', img: 'madehere-2', steps: ['Your distance from the nearest valid site.', 'Points for this product: up to 20. The right continent or landing within 400 km helps, and a pin within 25 km gets all 20. Five products, 100 at most.'] },
+      { img: 'madehere-1', marks: [at(300, 92), at(188, 266), at(312, 628)], notes: ['The product. Where is it made?', 'Drag to turn the globe, pinch to zoom, press to drop your pin.', 'Lock in when you’re happy.'], bottom: 13 },
+      { img: 'madehere-2', marks: [at(36, 216), at(232, 239)], notes: ['Your distance from the nearest valid site.', 'Points for this product.'], top: 42 },
+      { title: 'Scoring', lines: ['Each product: up to 20 points.', 'The right continent, or landing within 400 km, helps.', 'A pin within 25 km gets all 20.', 'Five products, 100 at most.'] },
     ],
     'which-first': [
-      { title: 'Pick the earlier one', img: 'which-first-1', steps: ['Today’s theme.', 'Two pictures with their names. Tap the one that came first.', 'One wrong pick ends the run.'] },
-      { title: 'One bonus', img: 'which-first-2', steps: ['Asked once, on your last pair, before the years show.', 'Guess the number of years between them.', 'Each right pair: 35 points. Right gap: 25 more. 200 in all.'] },
+      { img: 'which-first-1', marks: [at(262, 125), at(188, 240), at(348, 75)], notes: ['Today’s theme.', 'Two pictures with their names. Tap the one that came first.', 'Your score. One wrong pick ends the run.'], top: 50 },
+      { img: 'which-first-2', marks: [at(36, 401)], notes: ['Asked once, on your last pair: guess the number of years between them.'], bottom: 8 },
+      { title: 'Scoring', lines: ['Each right pair: 35 points.', 'The right years apart: 25 more.', '200 in all.'] },
     ],
     orderup: [
-      { title: 'Place the block', img: 'orderup-1', steps: ['Drag the new block to where it belongs, highest on top.', 'Or move it with the arrows.', 'Press Place it.', 'What the next correct block is worth.'] },
-      { title: 'Right and wrong', img: 'orderup-2', steps: ['Red: a miss. Miss your very first block of a topic and you still carry on, with no points for it.', 'Green: in its right place. After that first block, a miss ends the topic.', 'Blocks 1 to 10 earn 2 points, 11 to 20 earn 3: 50 a topic, 100 a day.'] },
+      { img: 'orderup-1', marks: [at(215, 478), at(352, 448), at(330, 556), at(356, 160)], notes: ['Drag the new block to where it belongs, highest on top.', 'Or move it with the arrows.', 'Press Place it.', 'What the next correct block is worth.'], top: 24 },
+      { img: 'orderup-2', marks: [at(248, 404), at(248, 465)], notes: ['Red: a miss. Miss your very first block of a topic and you still carry on, with no points for it.', 'Green: in its right place. After that first block, a miss ends the topic.'], bottom: 2 },
+      { title: 'Scoring', lines: ['Blocks 1 to 10: 2 points each.', 'Blocks 11 to 20: 3 points each.', '50 a topic, 100 a day.'] },
     ],
   };
+
+  // One entry per page: a picture with notes, the same picture clean, then any text page.
+  function pagesFor(game) {
+    var out = [];
+    (GUIDES[game] || []).forEach(function (p) {
+      if (!p.img) { out.push(p); return; }
+      out.push(p);
+      out.push({ img: p.img, clean: true });
+    });
+    return out;
+  }
   var SEEN = 'kd_tutorial_';
   var GAME_KEYS = { 'word-chain': 'word_chain_', staircase: 'staircase_', madehere: 'madehere_', orderup: 'orderup_', 'which-first': 'which_first_' };
 
@@ -45,7 +62,7 @@
     return true;
   }
 
-  var api = { GUIDES: GUIDES, gameFromPath: gameFromPath, isNewPlayer: isNewPlayer };
+  var api = { GUIDES: GUIDES, pagesFor: pagesFor, gameFromPath: gameFromPath, isNewPlayer: isNewPlayer };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
   function el(tag, cls, text) {
@@ -61,19 +78,37 @@
     var game = gameFromPath(root.location.pathname);
     if (!box || !GUIDES[game]) return;
     var form = box.querySelector('form');
-    var pages = GUIDES[game].map(function (p) {
+    var pages = pagesFor(game).map(function (p) {
       var s = el('section', 'tut-page');
-      s.appendChild(el('h3', '', p.title));
-      if (p.img) {
-        var img = el('img', 'tut-shot');
-        img.src = '../assets/tutorial/' + p.img + '.webp';
-        img.alt = 'Game screen with numbered arrows';
-        img.width = 500; img.height = 813; img.loading = 'lazy';
-        s.appendChild(img);
+      if (!p.img) {
+        s.className += ' tut-text';
+        s.appendChild(el('h3', '', p.title));
+        var list = el('ul', 'tut-list');
+        p.lines.forEach(function (t) { list.appendChild(el('li', '', t)); });
+        s.appendChild(list);
+        return s;
       }
-      var list = el(p.img ? 'ol' : 'ul', 'tut-list');
-      (p.steps || p.lines).forEach(function (t) { list.appendChild(el('li', '', t)); });
-      s.appendChild(list);
+      var shot = el('div', 'tut-frame' + (p.clean ? '' : ' tut-marked'));
+      var img = el('img', 'tut-shot');
+      img.src = '../assets/tutorial/' + p.img + '.webp';
+      img.alt = p.clean ? 'The game screen' : 'The game screen with numbered notes';
+      img.width = 500; img.height = 813; img.loading = 'lazy';
+      shot.appendChild(img);
+      if (!p.clean) {
+        p.marks.forEach(function (m, i) {
+          var badge = el('span', 'tut-badge', String(i + 1));
+          badge.style.left = m[0] + '%';
+          badge.style.top = m[1] + '%';
+          badge.setAttribute('aria-hidden', 'true');
+          shot.appendChild(badge);
+        });
+        var notes = el('ol', 'tut-notes');
+        if (p.top !== undefined) notes.style.top = p.top + '%';
+        else notes.style.bottom = p.bottom + '%';
+        p.notes.forEach(function (t) { notes.appendChild(el('li', '', t)); });
+        shot.appendChild(notes);
+      }
+      s.appendChild(shot);
       return s;
     });
     if (form && !/[?&]practice=1/.test(root.location.search)) {
@@ -107,6 +142,8 @@
     pages.forEach(function (p) { box.insertBefore(p, form); });
     box.insertBefore(nav, form);
     box.classList.add('tut');
+    var done = form && form.querySelector('button:not(.tut-practice)');
+    if (done) done.textContent = 'Play';
     show(0);
 
     prev.onclick = function () { show(at - 1); };

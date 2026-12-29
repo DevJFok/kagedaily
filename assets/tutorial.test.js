@@ -20,3 +20,24 @@ test('opens only for someone new to the game, and not over a room invite', () =>
   assert.equal(T.isNewPlayer('word-chain', store({ 'kd_tutorial_word-chain': '1' }), ''), false);
   assert.equal(T.isNewPlayer('word-chain', store({}), '?room=12345'), false);
 });
+
+test('each picture shows with notes, then clean, and scoring comes last', () => {
+  for (const game of Object.keys(T.GUIDES)) {
+    const pages = T.pagesFor(game);
+    pages.forEach((p, i) => {
+      if (p.img && !p.clean) {
+        assert.equal(p.marks.length, p.notes.length, game);
+        assert.deepEqual(pages[i + 1], { img: p.img, clean: true });
+      }
+    });
+    assert.equal(pages[pages.length - 1].title, 'Scoring', game);
+  }
+});
+
+test('Staircase scoring page matches the scoring rules', () => {
+  const S = require('../staircase/scoring.js');
+  const text = T.GUIDES.staircase.at(-1).lines.join(' ');
+  assert.ok(text.includes(S.BASE_POINTS + ' points'));
+  assert.ok(text.includes(S.BASE_POINTS + S.RARE_BONUS + ' points'));
+  assert.ok(text.includes(S.MAX_SCORE + ' at most'));
+});

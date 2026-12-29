@@ -279,6 +279,11 @@
     var pinch0 = 0;
     var dist0 = dist;
     var tapSlop = 16;
+    // A finger that rests before lifting rolls further than a quick tap, and still means "pin here".
+    var holdMs = 250;
+    var holdSlop = 36;
+    var downAt = 0;
+    var held = false;
     var lastX = 0;
     var lastY = 0;
     var pin = null;
@@ -581,6 +586,8 @@
         suppressTap = false;
         startX = e.clientX;
         startY = e.clientY;
+        downAt = e.timeStamp;
+        held = false;
         lastX = e.clientX;
         lastY = e.clientY;
       } else if (Object.keys(pointers).length === 2) {
@@ -605,7 +612,9 @@
       }
       if (!dragging) return;
       var travel = Math.hypot(e.clientX - startX, e.clientY - startY);
-      if (!rotating && travel < tapSlop) return;
+      // Still inside the tap circle this long after touching down: this is a press, so give it more room.
+      if (!rotating && e.timeStamp - downAt >= holdMs) held = true;
+      if (!rotating && travel < (held ? holdSlop : tapSlop)) return;
       if (!rotating) {
         rotating = true;
         lastX = startX;
@@ -639,11 +648,13 @@
       }
       if (Object.keys(pointers).length === 0) {
         var travel = was ? Math.hypot(e.clientX - startX, e.clientY - startY) : tapSlop + 1;
-        var canPin = was && !suppressTap && !rotating && travel <= tapSlop && !locked;
+        var pressed = held || e.timeStamp - downAt >= holdMs;
+        var canPin = was && !suppressTap && !rotating && travel <= (pressed ? holdSlop : tapSlop) && !locked;
         dragging = false;
         rotating = false;
         if (canPin) {
-          var hit = pick(e.clientX, e.clientY);
+          // A press pins where the finger first landed, not where it rolled to.
+          var hit = pressed ? pick(startX, startY) : pick(e.clientX, e.clientY);
           if (hit) {
             pin = hit;
             draw();
@@ -655,6 +666,8 @@
     }
     canvas.addEventListener('pointerup', endPointer);
     canvas.addEventListener('pointercancel', endPointer);
+    // A long press must not open the browser's own menu, which would cancel the touch.
+    canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
     canvas.addEventListener('wheel', function (e) {
       e.preventDefault();

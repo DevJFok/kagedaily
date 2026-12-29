@@ -1,6 +1,7 @@
 'use strict';
 
 var assert = require('assert');
+var test = require('node:test');
 var globe = require('./globe.js');
 
 function north(q) {
@@ -57,3 +58,12 @@ assert.ok(Math.abs(n2.x) < 1e-5);
 assert.ok(n2.y > 0);
 
 console.log('madehere/globe-drag.test.js ok');
+
+test('a held press still pins, a drag does not', () => {
+  const { isPin } = require('./map.js');
+  assert.equal(isPin(80, 4), true);
+  assert.equal(isPin(5000, 0), true);
+  assert.equal(isPin(600, 30), true);
+  assert.equal(isPin(80, 30), false);
+  assert.equal(isPin(600, 60), false);
+});
