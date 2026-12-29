@@ -95,62 +95,62 @@ require('fs').writeFileSync(path.join(OUT, 'assets', 'games.js'), require('./bui
 fs.rmSync(path.join(OUT, 'entendre', 'ads.js'), { force: true });
 
 // App Check, game page: the token wrapper loads before review-queue.js; the App Check library loads after account.js.
-fs.copyFileSync(path.join(ROOT, 'staging-extras', 'appcheck.js'), path.join(OUT, 'entendre', 'appcheck.js'));
+fs.copyFileSync(path.join(ROOT, 'staging-extras', 'appcheck.js'), path.join(OUT, 'assets', 'appcheck.js'));
 const appCheckAdded = edit('entendre/index.html', (s) => {
   const queueTag = '<script src="review-queue.js"></script>';
-  const accountTag = '<script src="account.js"></script>';
+  const accountTag = '<script src="../assets/account.js"></script>';
   if (!s.includes(queueTag)) throw new Error('staging build could not find review-queue.js in entendre/index.html');
   if (!s.includes(accountTag)) throw new Error('staging build could not find account.js in entendre/index.html');
-  return s.replace(queueTag, '<script src="appcheck.js"></script>\n' + queueTag)
+  return s.replace(queueTag, '<script src="../assets/appcheck.js"></script>\n' + queueTag)
     .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
 });
 const staircaseAppCheckAdded = edit('staircase/index.html', (s) => {
   const queueTag = '<script src="../entendre/review-queue.js"></script>';
-  const accountTag = '<script src="../entendre/account.js"></script>';
+  const accountTag = '<script src="../assets/account.js"></script>';
   if (!s.includes(queueTag) || !s.includes(accountTag)) throw new Error('staging build could not place App Check in staircase/index.html');
-  return s.replace(queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag)
+  return s.replace(queueTag, '<script src="../assets/appcheck.js"></script>\n' + queueTag)
     .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
 });
 const galleryAppCheckAdded = edit('gallery/index.html', (s) => {
   const queueTag = '<script src="../entendre/review-queue.js"></script>';
-  const accountTag = '<script src="../entendre/account.js"></script>';
+  const accountTag = '<script src="../assets/account.js"></script>';
   if (!s.includes(queueTag) || !s.includes(accountTag)) throw new Error('staging build could not place App Check in gallery/index.html');
-  return s.replace(queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag)
+  return s.replace(queueTag, '<script src="../assets/appcheck.js"></script>\n' + queueTag)
     .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
 });
 const whichFirstAppCheckAdded = edit('which-first/index.html', (s) => {
   const queueTag = '<script src="../entendre/review-queue.js"></script>';
-  const accountTag = '<script src="../entendre/account.js"></script>';
+  const accountTag = '<script src="../assets/account.js"></script>';
   if (!s.includes(queueTag) || !s.includes(accountTag)) throw new Error('staging build could not place App Check in which-first/index.html');
-  return s.replace(queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag)
+  return s.replace(queueTag, '<script src="../assets/appcheck.js"></script>\n' + queueTag)
     .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
 });
 const wordChainAppCheckAdded = edit('word-chain/index.html', (s) => {
   const queueTag = '<script src="../entendre/review-queue.js"></script>';
-  const accountTag = '<script src="../entendre/account.js"></script>';
+  const accountTag = '<script src="../assets/account.js"></script>';
   if (!s.includes(queueTag) || !s.includes(accountTag)) throw new Error('staging build could not place App Check in word-chain/index.html');
-  return s.replace(queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag)
+  return s.replace(queueTag, '<script src="../assets/appcheck.js"></script>\n' + queueTag)
     .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
 });
 const madeHereAppCheckAdded = edit('madehere/index.html', (s) => {
   const queueTag = '<script src="../entendre/review-queue.js"></script>';
-  const accountTag = '<script src="../entendre/account.js"></script>';
+  const accountTag = '<script src="../assets/account.js"></script>';
   if (!s.includes(queueTag) || !s.includes(accountTag)) throw new Error('staging build could not place App Check in madehere/index.html');
-  return s.replace(queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag)
+  return s.replace(queueTag, '<script src="../assets/appcheck.js"></script>\n' + queueTag)
     .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
 });
 for (const page of ['orderup/index.html', 'stock/index.html', 'breach/index.html']) edit(page, (s) => {
   const queueTag = '<script src="../entendre/review-queue.js"></script>';
-  const accountTag = '<script src="../entendre/account.js"></script>';
-  return mustReplace(mustReplace(s, queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag, 'place App Check in ' + page),
+  const accountTag = '<script src="../assets/account.js"></script>';
+  return mustReplace(mustReplace(s, queueTag, '<script src="../assets/appcheck.js"></script>\n' + queueTag, 'place App Check in ' + page),
     accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>', 'place the App Check library in ' + page);
 });
 // App Check, homepage + leaderboard: the library and appcheck.js load after account.js, so /api/my-scores and /api/profile carry the token.
 function addHomeAppCheck(file) {
   return edit(file, (s) => {
-    const accountTag = '<script src="entendre/account.js"></script>';
-    if (!s.includes(accountTag)) throw new Error('staging build could not find entendre/account.js in ' + file);
-    return s.replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>\n<script src="entendre/appcheck.js"></script>');
+    const accountTag = '<script src="assets/account.js"></script>';
+    if (!s.includes(accountTag)) throw new Error('staging build could not find assets/account.js in ' + file);
+    return s.replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>\n<script src="assets/appcheck.js"></script>');
   });
 }
 const homeAppCheckAdded = addHomeAppCheck('index.html');
@@ -158,9 +158,9 @@ const leaderboardAppCheckAdded = addHomeAppCheck('leaderboard.html');
 addHomeAppCheck('feedback.html');
 ['about.html', 'privacy.html', 'contact.html'].forEach(addHomeAppCheck);
 const archiveAppCheckAdded = edit('archive/index.html', (s) => {
-  const accountTag = '<script src="/entendre/account.js"></script>';
-  if (!s.includes(accountTag)) throw new Error('staging build could not find /entendre/account.js in archive/index.html');
-  return s.replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>\n<script src="/entendre/appcheck.js"></script>');
+  const accountTag = '<script src="/assets/account.js"></script>';
+  if (!s.includes(accountTag)) throw new Error('staging build could not find /assets/account.js in archive/index.html');
+  return s.replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>\n<script src="/assets/appcheck.js"></script>');
 });
 
 const reviewChanged = edit('entendre/review-queue.js', (s) =>
@@ -171,7 +171,7 @@ const reviewChanged = edit('entendre/review-queue.js', (s) =>
 const stagingWebConfigPath = path.join(ROOT, 'infra', 'firebase-web-staging.json');
 const stagingWebConfig = fs.existsSync(stagingWebConfigPath) ? JSON.parse(fs.readFileSync(stagingWebConfigPath, 'utf8')) : {};
 const stagingFirebase = { ...stagingWebConfig, databaseURL: STAGING_DB_URL, scoresInDatabase: false };
-const firebaseChanged = edit('entendre/firebase-config.js', (s) =>
+const firebaseChanged = edit('assets/firebase-config.js', (s) =>
   s.replace(/window\.ENTENDRE_FIREBASE = \{[\s\S]*?\};/, 'window.ENTENDRE_FIREBASE = ' + JSON.stringify(stagingFirebase) + '; // staging project only'));
 const remoteChanged = edit('entendre/remote.js', (s) =>
   s.split(PROD_SHEET).join(STAGING_SHEET).split(PROD_ARCHIVE).join(STAGING_ARCHIVE)
@@ -185,6 +185,10 @@ const remoteChanged = edit('entendre/remote.js', (s) =>
     throw new Error('staging build did not set the word and archive APIs');
   }
 }
+
+// These three moved from entendre/ to assets/. A copy stays at the old address for one release, so pages a
+// browser has cached still work.
+for (const f of ['firebase-config.js', 'account.js', 'appcheck.js']) fs.copyFileSync(path.join(OUT, 'assets', f), path.join(OUT, 'entendre', f));
 
 // Links to the production site (back buttons, share links, page links) point at staging instead.
 let linksRepointed = 0;
