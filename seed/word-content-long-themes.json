@@ -1,0 +1,47 @@
+{
+ "note": "Long words so building, music, ocean and school can be Staircase themes (staging).",
+ "words": [
+  {
+   "word": "conservatory",
+   "categories": [
+    "building"
+   ]
+  },
+  {
+   "word": "headquarters",
+   "categories": [
+    "building"
+   ]
+  },
+  {
+   "word": "instrumental",
+   "categories": [
+    "music"
+   ]
+  },
+  {
+   "word": "synthesizers",
+   "categories": [
+    "music"
+   ]
+  },
+  {
+   "word": "submersible",
+   "categories": [
+    "ocean"
+   ]
+  },
+  {
+   "word": "oceanography",
+   "categories": [
+    "ocean"
+   ]
+  },
+  {
+   "word": "scholarship",
+   "categories": [
+    "school"
+   ]
+  }
+ ]
+}

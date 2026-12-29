@@ -851,7 +851,7 @@
       if (r.scheduled) taken[r.scheduled] = true;
       if (!i) todays = Object.assign({}, taken);
     }
-    var all = D.playableCategories(curated);
+    var all = D.sharedCategories(curated);
     var pool = all.filter(function (c) { return !taken[c.name]; });
     // With too few categories to skip the whole week, only today's is off limits.
     if (!pool.length) pool = all.filter(function (c) { return !todays[c.name]; });

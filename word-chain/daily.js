@@ -45,14 +45,17 @@
     return LETTERS.charAt(hashDate(dateStr) % LETTERS.length);
   }
 
-  // Theme of the day: a word in this category counts double. Only categories with plenty of words.
-  // The admin can schedule any other category for a date.
+  // One theme list for Word Chain and Staircase (staircase/daily.js holds the same list; a test keeps them equal).
   var THEMES = ['animal', 'plants', 'city', 'body part', 'color', 'food', 'occupation', 'things in space',
-    'emotion', 'school', 'ocean', 'building', 'music'];
+    'emotion', 'school', 'ocean', 'building', 'music',
+    'fruit', 'sport', 'vehicle', 'tree', 'clothing', 'bird', 'country', 'instrument', 'vegetable', 'fish',
+    'flower', 'drink', 'furniture', 'insect', 'weather'];
 
+  // Days go through the list in order. Staircase reads the same list half a turn ahead, so the two never match.
   function themeForDate(dateStr) {
     if (PLAN[dateStr]) return PLAN[dateStr][1];
-    return THEMES[hashDate('theme ' + dateStr) % THEMES.length];
+    var n = Math.round((Date.parse(dateStr) - Date.parse('2027-01-12')) / 86400000) || 0;
+    return THEMES[((n % THEMES.length) + THEMES.length) % THEMES.length];
   }
 
   // A private room game gets its own letter and theme. rand is for tests.

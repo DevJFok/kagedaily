@@ -7,6 +7,7 @@ const { isArchived } = require('./lib/games');
 const { verifyScore, VERIFIED } = require('./lib/verifyScore');
 const roundStart = require('./lib/roundStart');
 const wordChainDaily = require('./shared/word-chain-daily');
+const staircaseDaily = require('./shared/staircase-daily');
 const { createFirestoreStore } = require('./lib/firestoreStore');
 const { withinLimit, clientKey } = require('./lib/rateLimit');
 const { createRateLimitStore } = require('./lib/rateLimitStore');
@@ -939,6 +940,15 @@ exports.adminArchive = onRequest({ ...ADMIN_WORD_SCAN, maxInstances: maxInstance
   }
 });
 
+// Staircase and Word Chain never share a theme on one day. A null argument means "what is scheduled now".
+async function sameThemeError(date, staircase, wordChain) {
+  const read = async (col) => (await admin.firestore().doc(`${col}/${date}`).get()).data() || {};
+  const a = (staircase === null ? (await read('kagedaily_staircase_archive')).category : staircase)
+    || staircaseDaily.autoCategory(date);
+  const b = (wordChain === null ? (await read(LETTER_ARCHIVE)).theme : wordChain) || wordChainDaily.themeForDate(date);
+  return a === b ? `Staircase and Word Chain can’t both use “${a}” on ${date}. Change the other game first.` : '';
+}
+
 exports.adminArchiveSet = onRequest({ ...ADMIN_WORD_SCAN, maxInstances: maxInstancesFor(2) }, async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
   const uid = await adminUid(req);
@@ -952,6 +962,8 @@ exports.adminArchiveSet = onRequest({ ...ADMIN_WORD_SCAN, maxInstances: maxInsta
       if (!checked.ok) return res.status(400).json(checked);
       const v = checked.value;
       const ref = admin.firestore().doc(`kagedaily_staircase_archive/${v.date}`);
+      const clash = await sameThemeError(v.date, v.clear ? '' : v.category, null);
+      if (clash) return res.status(400).json({ ok: false, error: clash });
       if (v.clear) {
         await ref.delete();
         return res.json({ ok: true, game: 'staircase', cleared: v.date });
@@ -976,6 +988,8 @@ exports.adminArchiveSet = onRequest({ ...ADMIN_WORD_SCAN, maxInstances: maxInsta
       if (!checked.ok) return res.status(400).json(checked);
       const v = checked.value;
       const ref = admin.firestore().doc(`${LETTER_ARCHIVE}/${v.date}`);
+      const clash = await sameThemeError(v.date, null, v.clear ? '' : v.theme);
+      if (clash) return res.status(400).json({ ok: false, error: clash });
       if (v.clear) {
         await ref.delete();
         return res.json({ ok: true, game: 'word-chain', cleared: v.date });

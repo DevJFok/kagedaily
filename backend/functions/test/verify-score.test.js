@@ -10,6 +10,7 @@ const shared = path.join(__dirname, '../shared');
 test('the server scores with the same rules and word lists as the games', () => {
   [['madehere/scoring.js', 'madehere-scoring.js'], ['staircase/scoring.js', 'staircase-scoring.js'],
     ['word-chain/scoring.js', 'word-chain-scoring.js'], ['word-chain/daily.js', 'word-chain-daily.js'],
+    ['staircase/daily.js', 'staircase-daily.js'],
     ['word-chain/extra-words.js', 'word-chain-extra.js'], ['staircase/common.txt', 'common.txt'],
     ['word-chain/uncommon.txt', 'uncommon.txt']].forEach(([game, copy]) => {
     assert.ok(fs.readFileSync(path.join(root, game)).equals(fs.readFileSync(path.join(shared, copy))), copy);

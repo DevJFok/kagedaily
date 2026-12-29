@@ -98,6 +98,12 @@
     return null;
   }
 
+  // The same theme list as Word Chain (word-chain/daily.js).
+  var THEMES = ['animal', 'plants', 'city', 'body part', 'color', 'food', 'occupation', 'things in space',
+    'emotion', 'school', 'ocean', 'building', 'music',
+    'fruit', 'sport', 'vehicle', 'tree', 'clothing', 'bird', 'country', 'instrument', 'vegetable', 'fish',
+    'flower', 'drink', 'furniture', 'insect', 'weather'];
+
   // Categories picked ahead. An admin entry for the same date wins.
   var PLAN = {
     '2026-12-28': 'fruit',
@@ -117,18 +123,45 @@
     '2027-01-11': 'weather'
   };
 
+  // Playable categories from the shared list; every playable one only if none of those is.
+  function sharedCategories(curated) {
+    var all = playableCategories(curated);
+    var shared = all.filter(function (c) { return THEMES.indexOf(c.name) !== -1; });
+    return shared.length ? shared : all;
+  }
+
+  function themeIndex(dateStr) {
+    var n = Math.round((Date.parse(dateStr) - Date.parse('2027-01-12')) / 86400000) || 0;
+    return ((n % THEMES.length) + THEMES.length) % THEMES.length;
+  }
+
+  // The category a date gets when nobody has scheduled one.
+  function autoCategory(dateStr) {
+    return PLAN[dateStr] || THEMES[(themeIndex(dateStr) + THEMES.length / 2) % THEMES.length];
+  }
+
   // exclude: optional { a, b } from Entendre's archive for the same date.
   function pickDaily(curated, dateStr, exclude) {
-    var all = playableCategories(curated);
+    var all = sharedCategories(curated);
     if (!all.length) return null;
     var planned = PLAN[dateStr] && forCategory(curated, dateStr, PLAN[dateStr]);
     if (planned) return planned;
+    var byName = {};
+    all.forEach(function (c) { byName[c.name] = c; });
+    // Start at today's place in the list and walk on past anything not playable yet.
+    var start = (themeIndex(dateStr) + THEMES.length / 2) % THEMES.length;
+    var wordChain = THEMES[themeIndex(dateStr)];
+    var excluded = function (name) { return !!exclude && (name === exclude.a || name === exclude.b); };
+    for (var i = 0; i < THEMES.length * 2; i++) {
+      var name = THEMES[(start + i) % THEMES.length];
+      // First time round also avoids Entendre's pair for the day.
+      if (byName[name] && name !== wordChain && (i >= THEMES.length || !excluded(name))) return dailyFrom(byName[name], dateStr);
+    }
     var preferred = all.filter(function (c) {
       return !exclude || (c.name !== exclude.a && c.name !== exclude.b);
     });
     var pool = preferred.length ? preferred : all;
-    var pick = pool[hashDate(dateStr) % pool.length];
-    return dailyFrom(pick, dateStr);
+    return dailyFrom(pool[hashDate(dateStr) % pool.length], dateStr);
   }
 
   function label(cat) {
@@ -179,7 +212,8 @@
     SCORE_B: SCORE_B, MIN_LEN: MIN_LEN, MAX_LEN: MAX_LEN, LADDER_RUNGS: LADDER_RUNGS,
     gameDate: gameDate, hashDate: hashDate, lengthsFor: lengthsFor,
     missingLadderLengths: missingLadderLengths, hasFullLadder: hasFullLadder,
-    playableCategories: playableCategories, forCategory: forCategory, pickDaily: pickDaily,
+    playableCategories: playableCategories, sharedCategories: sharedCategories,
+    THEMES: THEMES, autoCategory: autoCategory, forCategory: forCategory, pickDaily: pickDaily,
     parseSchedule: parseSchedule, resolveDaily: resolveDaily, label: label,
   };
   root.StaircaseDaily = api;
