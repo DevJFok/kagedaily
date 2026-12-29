@@ -694,6 +694,8 @@
     }
     var box = $('result');
     var done = state.day_over;
+    // The server saved the score before it sent this, so the board is up to date.
+    if (done && !room && !PRACTICE && root.KDPodium) root.KDPodium.check('orderup', state.date);
     var lives = hasLives();
     var clean = lives ? state.correct_count === state.total : state.won && !state.rounds[state.round].forgiven;
     $('result-title').textContent = lives

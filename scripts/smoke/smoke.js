@@ -456,6 +456,11 @@ const PAGES = [
 async function withToken(context, tutorial) {
   // The first-visit How to play popup would cover the buttons; one check below looks at it on purpose.
   if (!tutorial) await context.addInitScript(() => { window.__noTutorial = true; });
+  // Mark the robot's rounds as test rounds, and close the top-three popup if it lands there.
+  await context.addInitScript(() => {
+    try { localStorage.setItem('kd_test', '1'); } catch (e) { /* no storage on this page */ }
+    setInterval(() => { const box = document.querySelector('dialog.kd-podium'); if (box) box.close(); }, 250);
+  });
   if (!TOKEN) return;
   await context.addInitScript(([name, token]) => {
     if (window.location.hostname === name) window.FIREBASE_APPCHECK_DEBUG_TOKEN = token;

@@ -40,6 +40,7 @@ async function madeHereScore(proof, date, uid, deps) {
   const kept = uid ? await deps.madeHerePins(uid, date) : {};
   let score = 0;
   let counted = 0;
+  const km = {};
   for (const pin of proof.pins.slice(0, 10)) {
     const product = pin && left.get(pin.id);
     if (!product || typeof pin.lat !== 'number' || typeof pin.lon !== 'number'
@@ -49,12 +50,14 @@ async function madeHereScore(proof, date, uid, deps) {
     if (!first) continue;
     counted += 1;
     const at = { lat: first.lat, lon: first.lon, continent: madeHere.continentOf(first.lat, first.lon) };
-    score += madeHere.scorePin(at, product).score;
+    const result = madeHere.scorePin(at, product);
+    score += result.score;
+    km[product.id] = Math.round(result.km * 10) / 10;
   }
   // None of the pins is for this day's products: the page was on a different puzzle, so record nothing.
   if (proof.pins.length && left.size === day.products.length) return refuse('wrong products');
   if (proof.pins.length && !counted) return refuse('no recorded pins');
-  return { ok: true, score: Math.min(score, madeHere.MAX_GAME) };
+  return { ok: true, score: Math.min(score, madeHere.MAX_GAME), pinKm: km };
 }
 
 async function staircaseScore(proof, date, category, deps) {
@@ -121,7 +124,7 @@ async function verifyScore(body, deps) {
   // The results curve is kept per pair, so the pair is fixed by the game too.
   next.category_b = { madehere: 'dailyplus', staircase: 'staircase', 'word-chain': 'word chain' }[game];
   if (game === 'madehere') next.category_a = 'madehere';
-  return { ok: true, body: next };
+  return out.pinKm ? { ok: true, body: next, pinKm: out.pinKm } : { ok: true, body: next };
 }
 
 module.exports = { verifyScore, VERIFIED, MAX_WORDS };

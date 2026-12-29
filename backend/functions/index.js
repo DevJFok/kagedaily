@@ -23,6 +23,7 @@ const {
 } = require('./lib/madeHereCatalog');
 const madeHereReveal = require('./lib/madeHereReveal');
 const { playerRequest } = require('./lib/playerAdmin');
+const { podiumFor } = require('./lib/podium');
 const { orderUpEnabled, view, dayOver, totalScore, readyTopics, checkTopic, PER_DAY } = require('./lib/orderupService');
 const { createOrderUpStore } = require('./lib/orderupStore');
 const orderUpPractice = require('./lib/orderupPractice');
@@ -72,7 +73,7 @@ function cors(req, res) {
     res.set('Vary', 'Origin');
   }
   res.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Firebase-AppCheck');
+  res.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Firebase-AppCheck, X-KD-Test');
 }
 
 // Checks the App Check token and logs the result. Returns true when the request may continue.
@@ -98,7 +99,7 @@ async function verifiedUser(req) {
   if (!m) return null;
   try {
     const decoded = await admin.auth().verifyIdToken(m[1]);
-    return { uid: decoded.uid, anonymous: !!(decoded.firebase && decoded.firebase.sign_in_provider === 'anonymous') };
+    return { uid: decoded.uid, anonymous: !!(decoded.firebase && decoded.firebase.sign_in_provider === 'anonymous'), admin: decoded.admin === true };
   } catch (e) {
     return null;
   }
@@ -165,10 +166,13 @@ exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: ma
     // Archived games are admin-only now and take no new scores.
     const asked = String(body.game_id || 'entendre').trim().toLowerCase();
     if (isArchived(asked)) return res.status(400).json({ ok: false, error: 'game is archived' });
+    // Admins and the test robot are marked, so their rounds don't count in rankings of real players.
+    let test = req.get('X-KD-Test') === '1';
     if (body.uid) {
       const user = await verifiedUser(req);
       if (!user) return res.status(401).json({ ok: false, error: 'sign-in token required' });
       body.uid = user.uid;
+      test = test || user.admin;
       // Keep client display_name (chosen/random handle). Do not replace with Google account name.
     }
     const checked = await verifyScore(body, scoreSources());
@@ -179,7 +183,7 @@ exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: ma
       const late = roundStart.timingError(asked, body.proof, at, Date.now());
       if (late) return res.status(400).json({ ok: false, error: late });
     }
-    const result = await submitScore(createFirestoreStore(), checked.body, new Date());
+    const result = await submitScore(createFirestoreStore(), checked.body, new Date(), { test, pinKm: checked.pinKm });
     return res.status(result.status).json(result.body);
   } catch (err) {
     console.error('score submit failed', err && err.message);
@@ -597,6 +601,9 @@ exports.leaderboard = onRequest({ region: 'us-central1', cors: false, maxInstanc
       metric: view === 'overall' ? 'points_out_of_100_per_game' : view,
       entries: board.entries,
       me: board.me,
+      // Asked for once when a round ends; only today's board has a podium.
+      podium: req.query.podium === '1' && user && date === gameDate(new Date()) && BOARD_GAMES.includes(view)
+        ? podiumFor(docs, view, user.uid, date) : undefined,
     });
   } catch (err) {
     console.error('leaderboard read failed', err && err.message);
@@ -1406,8 +1413,10 @@ if (orderUpEnabled(process.env)) {
     if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'orderup', limit: 120, now: new Date() }))) {
       return res.status(429).json({ ok: false, error: 'too many requests' });
     }
-    const uid = await verifiedUid(req);
-    if (!uid) return res.status(401).json({ ok: false, error: 'sign-in token required' });
+    const player = await verifiedUser(req);
+    if (!player) return res.status(401).json({ ok: false, error: 'sign-in token required' });
+    const uid = player.uid;
+    const test = player.admin || req.get('X-KD-Test') === '1';
     try {
       const store = createOrderUpStore(admin.firestore());
       await store.copyOnce();
@@ -1449,7 +1458,7 @@ if (orderUpEnabled(process.env)) {
           const saved = await submitScore(createFirestoreStore(), {
             game_id: 'orderup', date: today, category_a: 'orderup', category_b: 'daily', score: totalScore(run),
             mode: 'daily', uid, request_id: `orderup-${today}-${uid}`.slice(0, 64), display_name: handle,
-          }, new Date(), { server: true });
+          }, new Date(), { server: true, test });
           if (saved.status === 200) await store.markRecorded(today, uid);
         } catch (err) {
           console.error('orderup score save failed', err && err.message);

@@ -86,6 +86,7 @@
         var ok = !!(res && res.ok);
         if (ok && stats) write(key, { date: o.date, score: o.score, stats: stats, saved: true });
         if (o.onSaved) o.onSaved(ok);
+        if (ok && root.KDPodium) root.KDPodium.check(o.game, o.date);
       }, function () { if (o.onSaved) o.onSaved(false); });
     }
     if (last && last.date === o.date && last.score === o.score) {

@@ -112,7 +112,7 @@ function emptyScores(env = process.env) {
 
 // Builds the entry written under leaderboards/{date}/players/{uid}.
 // otherScores: { [gameId]: number|null } for every game except the one being saved.
-function buildEntry({ uid, name, gameId, score, otherScores, otherScore, previous, profile, now }) {
+function buildEntry({ uid, name, gameId, score, otherScores, otherScore, previous, profile, now, flags }) {
   const games = gamesFor();
   const scores = emptyScores();
   let total = 0;
@@ -144,8 +144,20 @@ function buildEntry({ uid, name, gameId, score, otherScores, otherScore, previou
     ...scores,
     total,
     ...reached,
+    // Kept for the top-three popup and recaps: the closest MadeHere pin, and whether this is a test account.
+    ...keptFlags(previous, flags),
     updated_at: now,
   };
+}
+
+function keptFlags(previous, flags) {
+  const out = {};
+  const test = !!((previous && previous.test) || (flags && flags.test));
+  if (test) out.test = true;
+  // A test row keeps its distance so the popup can be tried; anything counting real players skips `test` rows.
+  const km = flags && typeof flags.pinKm === 'number' ? flags.pinKm : previous && previous.madehere_km;
+  if (typeof km === 'number') out.madehere_km = km;
+  return out;
 }
 
 function dayMax(docs, field) {
