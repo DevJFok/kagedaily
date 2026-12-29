@@ -1,0 +1,1476 @@
+{
+ "note": "Drop odd meanings from body part. Words stay.",
+ "words": [],
+ "remove": [
+  {
+   "word": "ala",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "ans",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "bag",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "bob",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "can",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "cns",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "dug",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "haw",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "ink",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "mps",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "mug",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "nib",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "nut",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "orb",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "peg",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "pes",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "pin",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "pit",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "pot",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "ras",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "ray",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "res",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "rod",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "xxx",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "yap",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "afro",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "area",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "axis",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "ball",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "band",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "bang",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "bean",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "buff",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "bulb",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "chop",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "clay",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "clot",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "come",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "cone",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "crop",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "curl",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "dock",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "dome",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "down",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "flag",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "flap",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "fold",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "fork",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "form",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "fuzz",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "gall",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "gene",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "germ",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "gore",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "hole",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "hood",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "keel",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "left",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "lien",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "lock",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "milk",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "mitt",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "perm",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "pile",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "poll",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "pulp",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "pump",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "puss",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "ruff",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "seat",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "seed",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "slit",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "snot",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "spit",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "spur",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "tool",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "trap",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "tube",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "vane",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "veil",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "vent",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "wall",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "zone",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "aster",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "atlas",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "attic",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "blade",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "braid",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "brush",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "build",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "butch",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "canal",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "costa",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "drool",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "fiber",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "fibre",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "float",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "fluke",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "frame",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "gorge",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "graft",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "hooks",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "humor",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "humour",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "index",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "juice",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "layer",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "mummy",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "optic",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "quick",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "queue",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "ridge",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "right",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "roach",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "shaft",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "shape",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "shunt",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "smear",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "stern",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "stick",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "stiff",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "stump",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "style",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "tunic",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "acumen",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "allele",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "beaver",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "bridge",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "button",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "bypass",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "cannon",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "carina",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "cement",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "center",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "centre",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "column",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "corona",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "corpse",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "corpus",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "facial",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "figure",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "fillet",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "fringe",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "girdle",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "groove",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "halter",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "hammer",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "hiatus",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "lambda",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "mantle",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "marcel",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "matrix",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "member",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "middle",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "mohawk",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "noodle",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "nozzle",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "pearly",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "person",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "plaque",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "pocket",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "portal",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "rattle",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "region",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "saddle",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "sheath",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "siphon",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "snatch",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "stifle",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "stigma",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "sucker",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "suture",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "system",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "ticker",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "waters",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "agonist",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "anatomy",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "beehive",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "blister",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "capsule",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "chamber",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "channel",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "chassis",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "chopper",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "clapper",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "dribble",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "feature",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "fissure",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "grinder",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "haircut",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "hormone",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "insulin",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "isthmus",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "leaflet",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "nucleus",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "opening",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "parting",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "passage",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "pathway",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "process",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "remains",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "spindle",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "sticker",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "adhesion",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "anterior",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "burnside",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "dominant",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "eminence",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "filament",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "imperial",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "landmark",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "modifier",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "oxytocin",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "physique",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "ponytail",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "receptor",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "specimen",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "apparatus",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "endocrine",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "hairstyle",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "horseback",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "labyrinth",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "melatonin",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "pacemaker",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "partition",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "permanent",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "radiation",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "recessive",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "secretion",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "structure",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "whitehead",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "adrenaline",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "antagonist",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "chromosome",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "contractor",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "hemisphere",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "investment",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "melancholy",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "passageway",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "suppressor",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "toothbrush",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "transplant",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "vegetation",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "corporation",
+   "categories": [
+    "body part"
+   ]
+  },
+  {
+   "word": "articulation",
+   "categories": [
+    "body part"
+   ]
+  }
+ ]
+}
