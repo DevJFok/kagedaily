@@ -1351,15 +1351,16 @@ if (orderUpEnabled(process.env)) {
       let status = 200;
       let handle = '';
       let round;
+      let life = false;
       if (req.method === 'POST') {
         const body = bodyOf(req);
         if (body.date !== today) return res.status(409).json({ ok: false, error: 'new day' });
         handle = publicHandle(body.display_name);
         round = Number(body.round);
-        ({ run, correct, status, slip = null } = await store.place(day, uid, round, Number(body.step), Number(body.index)));
+        ({ run, correct, status, slip = null, life = false } = await store.place(day, uid, round, Number(body.step), Number(body.index)));
         if (status === 400) return res.status(400).json({ ok: false, error: 'bad placement' });
       } else {
-        run = await store.run(today, uid, day.topics.length);
+        run = await store.run(day, uid);
       }
       if (dayOver(run) && !run.recorded) {
         try {
@@ -1373,14 +1374,14 @@ if (orderUpEnabled(process.env)) {
         }
       }
       // After a placement, show the topic just played, even if it has ended.
-      return res.status(status).json({ ...view(day, run, status === 200 ? round : undefined), correct, slip });
+      return res.status(status).json({ ...view(day, run, status === 200 ? round : undefined), correct, slip, life });
     } catch (err) {
       console.error('orderup failed', err && err.message);
       return res.status(500).json({ ok: false, error: 'server error' });
     }
   });
 
-  // Admin: list and edit topics, and pick each day's two.
+  // Admin: list and edit topics, and pick each day's topic.
   exports.adminOrderUp = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(2) }, async (req, res) => {
     if (req.method !== 'GET' && req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
     const uid = await adminUid(req);
@@ -1411,7 +1412,7 @@ if (orderUpEnabled(process.env)) {
           ids = Array.isArray(body.topic_ids) ? body.topic_ids.map(String) : [];
           const ready = new Set(readyTopics(await store.topics()).map((t) => t.id));
           if (ids.length !== PER_DAY || new Set(ids).size !== PER_DAY || !ids.every((id) => ready.has(id))) {
-            return res.status(400).json({ ok: false, error: 'choose two different approved topics' });
+            return res.status(400).json({ ok: false, error: 'choose an approved topic' });
           }
         }
         if (!(await store.setDay(date, ids))) return res.status(409).json({ ok: false, error: 'someone has already opened that day, so it can’t change' });

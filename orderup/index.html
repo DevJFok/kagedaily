@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OrderUp · Kage Daily</title>
-<meta name="description" content="Put 20 blocks in order, highest to lowest. Two new rankings every day.">
+<meta name="description" content="Put 20 blocks in order, highest to lowest, with 5 lives. A new ranking every day.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kage Daily">
 <meta property="og:title" content="OrderUp · Kage Daily">
-<meta property="og:description" content="Put 20 blocks in order, highest to lowest. Two new rankings every day.">
+<meta property="og:description" content="Put 20 blocks in order, highest to lowest, with 5 lives. A new ranking every day.">
 <meta property="og:url" content="https://kagedaily.com/orderup/">
 <meta property="og:image" content="https://kagedaily.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -16,7 +16,7 @@
 <meta property="og:image:alt" content="Kage Daily">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OrderUp · Kage Daily">
-<meta name="twitter:description" content="Put 20 blocks in order, highest to lowest. Two new rankings every day.">
+<meta name="twitter:description" content="Put 20 blocks in order, highest to lowest, with 5 lives. A new ranking every day.">
 <meta name="twitter:image" content="https://kagedaily.com/assets/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,10 +60,16 @@
 
 <main class="wrap">
   <div class="ou-head">
-    <p class="kicker" id="kicker">OrderUp · highest to lowest</p>
-    <div class="ou-points"><span aria-hidden="true">☆ Points</span><b id="points">0</b></div>
+    <div class="ou-titles">
+      <p class="kicker" id="kicker">OrderUp · highest to lowest</p>
+      <h1 id="title">Loading today’s ranking…</h1>
+    </div>
+    <div class="ou-side">
+      <div class="ou-hearts" id="hearts" role="img" hidden></div>
+      <div class="ou-points"><span aria-hidden="true">☆ Points</span><b id="points">0</b></div>
+      <span class="ou-life" id="lifeUp" role="status" hidden>+1 life</span>
+    </div>
   </div>
-  <h1 id="title">Loading today’s ranking…</h1>
   <div class="ou-progress" id="stats" hidden><span class="ou-bar"><i id="placedFill"></i></span><b id="placedCount">0 of 20</b></div>
   <p class="status" id="status" role="status"></p>
   <p class="hint" id="hint" hidden>Drag the new block: highest goes on top.</p>
@@ -99,7 +105,7 @@
 <dialog class="howto-dialog kd-card kd-results" id="result" aria-labelledby="result-title">
   <button type="button" class="kd-close" id="resultClose" aria-label="Close">&times;</button>
   <h2 id="result-title">Result</h2>
-  <div class="kd-stats"><div><b id="resultScore">0</b><span>score</span></div><div><b id="resultCount">0</b><span>placed</span></div><div><b id="resultThird">0</b><span id="resultThirdLabel">streak</span></div></div>
+  <div class="kd-stats"><div><b id="resultScore">0</b><span>score</span></div><div><b id="resultCount">0</b><span id="resultCountLabel">correct</span></div><div><b id="resultThird">0</b><span id="resultThirdLabel">streak</span></div></div>
   <div class="ou-funfact" id="resultFunFact" hidden>
     <figure id="resultFactFigure" hidden><img id="resultFactPhoto" alt=""><figcaption><a id="resultFactCredit" target="_blank" rel="noopener"></a></figcaption></figure>
     <p class="ou-fact" id="resultFact"></p>

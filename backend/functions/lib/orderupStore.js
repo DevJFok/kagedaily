@@ -4,7 +4,7 @@
 //   kagedaily_orderup_schedule/{date}   the day's topics and block order, fixed once the first player arrives
 //   kagedaily_orderup_runs/{date_uid}   how far one player got (one run per player per day)
 // Finished scores are saved like every other game, under scores/orderup/{uid}/{date}.
-const { topicsForDate, buildDay, freshRun, judge } = require('./orderupService');
+const { PER_DAY, topicsForDate, buildDay, freshRun, judge, usesLives } = require('./orderupService');
 const items = require('./items');
 
 const TOPICS = 'kagedaily_orderup_topics';
@@ -17,8 +17,8 @@ const SYNCED = 'kagedaily_items_sync/orderup';
 let checked = false; // once per running instance
 
 // Days and runs saved by the old one-topic version are treated as not there.
-const runOf = (snap, count) => (snap.exists && Array.isArray(snap.data().rounds) && snap.data().rounds.length === count
-  ? snap.data() : freshRun(count));
+const runOf = (snap, day) => (snap.exists && Array.isArray(snap.data().rounds) && snap.data().rounds.length === day.topics.length
+  ? snap.data() : freshRun(day.topics.length, usesLives(day)));
 const isDay = (snap) => snap.exists && Array.isArray(snap.data().topics);
 
 function createOrderUpStore(db) {
@@ -67,14 +67,14 @@ function createOrderUpStore(db) {
     return isDay(snap) ? snap.data() : null;
   }
 
-  async function run(date, uid, count) {
-    return runOf(await runRef(date, uid).get(), count);
+  async function run(today, uid) {
+    return runOf(await runRef(today.date, uid).get(), today);
   }
 
   async function place(today, uid, round, step, index) {
     const ref = runRef(today.date, uid);
     return db.runTransaction(async (tx) => {
-      const result = judge(today, runOf(await tx.get(ref), today.topics.length), round, step, index);
+      const result = judge(today, runOf(await tx.get(ref), today), round, step, index);
       if (result.correct !== null) tx.set(ref, { ...result.run, date: today.date, uid, updated_at: new Date() });
       return result;
     });
@@ -142,7 +142,8 @@ function createOrderUpStore(db) {
   async function planned(date) {
     const [fixed, picked] = await Promise.all([db.doc(`${SCHEDULE}/${date}`).get(), db.doc(`${PICKS}/${date}`).get()]);
     if (isDay(fixed)) return fixed.data().topics.map((t) => t.topic_id);
-    return picked.exists ? picked.data().topic_ids : PLAN[date];
+    const ids = picked.exists ? picked.data().topic_ids : PLAN[date];
+    return ids && ids.slice(0, PER_DAY); // picks saved when a day had two topics
   }
 
   return { planned, copyOnce, topics, day, pastDays, readDay, run, place, markRecorded, saveTopic, schedule, setDay };

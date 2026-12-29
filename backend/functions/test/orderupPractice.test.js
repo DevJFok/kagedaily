@@ -15,32 +15,35 @@ const call = (body) => practice.handle({ ...deps, body });
 test('practice takes past topics only, never one from today', () => {
   for (let i = 0; i < 20; i++) {
     const refs = practice.pick([today, past, older], today);
-    assert.equal(refs.length, 2);
+    assert.equal(refs.length, 1);
     assert.ok(refs.every((r) => r < '2026-01-02' && !r.endsWith(':c') && !r.endsWith(':e')), String(refs));
   }
 });
 
 test('today and unknown topics are refused', async () => {
-  for (const refs of [['2026-01-02:e'], ['2026-01-01:e'], ['2026-01-01:c'], ['nonsense'], ['2026-01-01:a', '2026-01-01:a'], [{}]]) {
+  for (const refs of [['2026-01-02:e'], ['2026-01-01:e'], ['2026-01-01:c'], ['nonsense'], ['2026-01-01:a', '2026-01-01:b'], [{}]]) {
     assert.equal((await call({ practice: { refs } })).status, 400, JSON.stringify(refs));
   }
 });
 
-test('a miss keeps the block and scores nothing for it; both topics can be filled', async () => {
+test('practice runs on lives: misses cost one and the game ends at none', async () => {
   let res = await call(null);
   assert.equal(res.status, 200);
-  assert.equal(res.body.placed, 0);
-  let misses = 0;
-  for (let i = 0; i < 45 && !res.body.day_over; i++) {
+  assert.deepEqual([res.body.placed, res.body.lives], [0, 5]);
+  for (let i = 0; i < 20 && !res.body.day_over; i++) {
     const s = res.body;
-    if (s.over) { res = await call({ practice: s.practice }); continue; } // the next topic
     res = await call({ practice: s.practice, round: s.round, step: s.placed + 1, index: 0 });
     assert.equal(res.status, 200);
-    if (res.body.slip) misses++;
+    assert.equal(res.body.lives <= 5, true);
   }
   assert.equal(res.body.day_over, true);
-  assert.equal(res.body.placed, 20);
-  assert.ok(misses > 0 && res.body.day_score < 420);
+  assert.ok(res.body.lives === 0 || res.body.placed === 20);
+  assert.ok(res.body.day_score < 100);
+});
+
+test('a made-up practice run is held inside the rules', () => {
+  assert.deepEqual(practice.heldRound({ placed: 99, lives: 50, correct: 3, streak: 9, points: 9999 }),
+    { placed: 0, lives: 5, correct: 0, streak: 0, points: 0, over: false, won: false });
 });
 
 test('nothing to practise in a new install', async () => {

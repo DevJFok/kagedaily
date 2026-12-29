@@ -1,10 +1,10 @@
 // OrderUp private rooms: one topic that is not in this week's puzzles, the same block order for everyone in the
 // room (from a shared seed), judged like the daily game. The browser holds its run, so a room writes nothing.
-const { PLACEMENTS, view, judge, buildDay, readyTopics, topicsForDate } = require('./orderupService');
+const { view, judge, buildDay, readyTopics, topicsForDate } = require('./orderupService');
+const { heldRound } = require('./orderupPractice');
 
 const ID = /^[a-z0-9-]{1,60}$/;
 const DAYS_HELD_BACK = 8; // today and the next seven
-const whole = (v, max) => (Number.isInteger(v) && v >= 0 && v <= max ? v : 0);
 
 function seeded(seed) {
   let a = seed >>> 0;
@@ -27,7 +27,8 @@ async function pool(topics, today, planned) {
   const held = new Set();
   for (const date of datesFrom(today.date, DAYS_HELD_BACK)) {
     const picks = await planned(date);
-    (topicsForDate(all, date, picks) || []).forEach((t) => held.add(t.id));
+    // Every pick is held back, including the second one on a day that still has two.
+    (picks && picks.length ? picks : (topicsForDate(all, date) || []).map((t) => t.id)).forEach((id) => held.add(id));
   }
   const banned = new Set((today.topics || []).map((t) => t.topic_id));
   const free = all.filter((t) => !held.has(t.id) && !banned.has(t.id));
@@ -35,7 +36,7 @@ async function pool(topics, today, planned) {
   return free.length ? free : all.filter((t) => !banned.has(t.id));
 }
 
-// body is null for a new room topic; otherwise { room: { topic, seed, placed, forgiven, over }, step?, index? }.
+// body is null for a new room topic; otherwise { room: { topic, seed, placed, lives, correct, streak, points }, step?, index? }.
 function handle({ today, body, topics, random = Math.random }) {
   if (!body) {
     if (!topics.length) return { status: 404, body: { ok: false, error: 'no room topic yet' } };
@@ -46,20 +47,21 @@ function handle({ today, body, topics, random = Math.random }) {
   const topic = ID.test(input.topic || '') && topics.find((t) => t.id === input.topic);
   if (!topic || !Number.isInteger(input.seed) || input.seed < 0) return { status: 400, body: { ok: false, error: 'bad room game' } };
   const day = buildDay([topic], today.date, seeded(input.seed));
-  const placed = whole(input.placed, PLACEMENTS);
-  let run = { rounds: [{ placed, over: input.over === true || placed === PLACEMENTS, won: placed === PLACEMENTS, forgiven: input.forgiven === true && placed > 0 }] };
+  let run = { rounds: [heldRound(input)] };
   let correct = null;
   let slip = null;
+  let life = false;
   if (body.step !== undefined) {
     const out = judge(day, run, 0, Number(body.step), Number(body.index));
     if (out.status === 400) return { status: 400, body: { ok: false, error: 'bad placement' } };
     ({ run, correct } = out);
     slip = out.slip || null;
+    life = !!out.life;
     if (out.status !== 200) return { status: out.status, body: { ok: false, error: 'out of step' } };
   }
   const r = run.rounds[0];
-  const room = { topic: topic.id, seed: input.seed, placed: r.placed, forgiven: r.forgiven, over: r.over };
-  return { status: 200, body: { ...view(day, run, 0), correct, slip, room } };
+  const room = { topic: topic.id, seed: input.seed, placed: r.placed, lives: r.lives, correct: r.correct, streak: r.streak, points: r.points };
+  return { status: 200, body: { ...view(day, run, 0), correct, slip, life, room } };
 }
 
 module.exports = { pool, handle, datesFrom, seeded };

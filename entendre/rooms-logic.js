@@ -51,10 +51,12 @@
   }
 
   // Players sorted by score, highest first. Players with no score yet go last.
-  function rankPlayers(players) {
+  // timeUp: a player still going counts with the points so far.
+  function rankPlayers(players, timeUp) {
     var list = Object.keys(players || {}).map(function (uid) {
       var p = players[uid] || {};
-      return { uid: uid, name: p.name || 'player', score: typeof p.score === 'number' ? p.score : null };
+      var score = typeof p.score === 'number' ? p.score : timeUp && typeof p.sofar === 'number' ? p.sofar : null;
+      return { uid: uid, name: p.name || 'player', score: score };
     });
     list.sort(function (a, b) {
       if (a.score === null && b.score === null) return a.name < b.name ? -1 : 1;

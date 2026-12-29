@@ -17,7 +17,7 @@ test('everyone in a room gets the same blocks, scored like the daily game', () =
   const topics = readyTopics(seed).slice(0, 3);
   const pick = room.handle({ today, body: null, topics, random: () => 0.5 }).body;
   const ask = (state, extra) => room.handle({ today, topics, body: { room: state, ...extra } }).body;
-  const start = { topic: pick.topic, seed: pick.seed, placed: 0, forgiven: false, over: false };
+  const start = { topic: pick.topic, seed: pick.seed, placed: 0, lives: 5, correct: 0, streak: 0, points: 0 };
   const first = ask(start);
   assert.deepStrictEqual(ask(start).next, first.next);
   const day = buildDay([topics.find((t) => t.id === pick.topic)], today.date, room.seeded(pick.seed));
@@ -34,7 +34,8 @@ test('everyone in a room gets the same blocks, scored like the daily game', () =
   const block = day.topics[0].items[4];
   const right = stackOf(day.topics[0], 3).filter((i) => i.value > block.value).length;
   const miss = ask(state, { step: 4, index: right === 0 ? 1 : 0 });
-  assert.strictEqual(miss.room.over, true);
+  assert.strictEqual(miss.room.lives, 4);
+  assert.strictEqual(miss.over, false);
   assert.strictEqual(miss.score, 6);
 });
 
