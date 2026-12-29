@@ -10,6 +10,12 @@
   var dailyApi = root.MadeHereDaily;
   var scoring = root.MadeHereScoring;
 
+  // Pins already sent belong to the guest account, so signing in waits until the round is done.
+  root.KageSignInBlock = function () {
+    var midRound = state && state.mode === 'daily' && !state.done && !roomCode && state.results && state.results.length > 0;
+    return midRound ? 'Finish this round first, then sign in.' : '';
+  };
+
   function $(id) { return document.getElementById(id); }
   function readJson(key, fallback) {
     try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); }

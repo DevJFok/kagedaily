@@ -356,8 +356,8 @@
     var gap = parseFloat(getComputedStyle(host).rowGap) || 4;
     var scale = Math.max(0.68, Math.min(0.9, rung.offsetHeight / 34));
     var room = host.clientWidth - tiles;
-    // The widest step has no space beside it, so there the ninja sits on top of its far end.
-    if (room < 36 * scale) return { x: host.clientWidth - 22 * scale, y: 1, scale: scale };
+    // A step as wide as the ladder has no space beside it, so it gets no ninja rather than one on the letters.
+    if (room < 36 * scale) return null;
     return { x: tiles + 16 * scale, y: rung.offsetHeight + (rung.nextElementSibling ? gap : 0), scale: scale };
   }
 
@@ -365,6 +365,7 @@
     var N = root.KDNinja;
     if (!N || !rung) return null;
     var at = spotOn(rung);
+    if (!at) return null;
     var fig = N.ninja(pose || 'sit', { scale: at.scale, cape: 0.42 }).at(at.x, at.y);
     if (!pose || pose === 'sit') fig.classList.add('kd-breathe');
     rung.appendChild(fig);
@@ -386,26 +387,15 @@
     if (N.still) { seatNinja(target); return; }
     var leaving = from && from !== to ? seatNinja(rungOf(from), 'seal') : null;
     later(function () {
-      if (leaving) { var a = spotOn(leaving.parentNode); N.puff(leaving.parentNode, a.x, a.y - 14); leaving.remove(); }
+      if (leaving) { var a = spotOn(leaving.parentNode); if (a) N.puff(leaving.parentNode, a.x, a.y - 14); leaving.remove(); }
     }, 90);
     later(function () {
       var rung = rungOf(to);
       if (!rung) return;
       var b = spotOn(rung);
-      N.puff(rung, b.x, b.y - 14);
+      if (b) N.puff(rung, b.x, b.y - 14);
       seatNinja(rung);
     }, 170);
-  }
-
-  // The head pops up over the last tile once, the first time the bottom step is filled.
-  function peekBottom(len) {
-    var N = root.KDNinja, rung = rungOf(len);
-    if (!N || !rung || N.still) return;
-    var head = N.head(10);
-    head.classList.add('kd-head-rung');
-    head.style.left = (rung.querySelector('.slots').offsetWidth - 34) + 'px';
-    rung.appendChild(head);
-    setTimeout(function () { head.remove(); }, 3600);
   }
 
   function puzzled() {
@@ -414,6 +404,7 @@
     dropNinjaTimers();
     clearNinja();
     var fig = seatNinja(rung, 'confused');
+    if (!fig) return;
     var ask = document.createElement('b');
     ask.className = 'kd-ask';
     ask.textContent = '?';
@@ -619,7 +610,6 @@
     var from = sitAt;
     renderStairs({ flipLen: len });
     teleport(from, len);
-    if (len === Math.max.apply(null, state.daily.lengths)) peekBottom(len);
     $('input').value = '';
     flashLenSuccess(len);
     floatPoints(len);
