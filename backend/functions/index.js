@@ -15,6 +15,7 @@ const { maxInstancesFor, projectId, STAGING_PROJECT } = require('./lib/instanceL
 const {
   gamesFor, leaderboardEntryPath, profilePath,
   BOARD_GAMES, formatBoard, normalizeLimit, normalizeView, publicHandle, rankAll,
+  boardRows,
 } = require('./lib/leaderboardService');
 const rewards = require('./lib/rewards');
 const pastDays = new Map();
@@ -166,7 +167,8 @@ exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: ma
     // Archived games are admin-only now and take no new scores.
     const asked = String(body.game_id || 'entendre').trim().toLowerCase();
     if (isArchived(asked)) return res.status(400).json({ ok: false, error: 'game is archived' });
-    // Admins and the test robot are marked, so their rounds don't count in rankings of real players.
+    // The test robot is kept off the board. It and admins are also left out of saved pin distances.
+    const robot = req.get('X-KD-Test') === '1';
     let test = req.get('X-KD-Test') === '1';
     if (body.uid) {
       const user = await verifiedUser(req);
@@ -183,7 +185,7 @@ exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: ma
       const late = roundStart.timingError(asked, body.proof, at, Date.now());
       if (late) return res.status(400).json({ ok: false, error: late });
     }
-    const result = await submitScore(createFirestoreStore(), checked.body, new Date(), { test, pinKm: checked.pinKm });
+    const result = await submitScore(createFirestoreStore(), checked.body, new Date(), { test, robot, pinKm: checked.pinKm });
     return res.status(result.status).json(result.body);
   } catch (err) {
     console.error('score submit failed', err && err.message);
@@ -575,11 +577,11 @@ exports.leaderboard = onRequest({ region: 'us-central1', cors: false, maxInstanc
   const view = normalizeView(req.query.view);
   const user = await verifiedUser(req);
   try {
-    const docs = await boardSummary.readRows(admin.firestore(), date);
+    const docs = boardRows(await boardSummary.readRows(admin.firestore(), date), user && user.uid);
     // Flames and the champion are extras: if they can't be read, the board still shows.
     let extra, champion = null;
     try {
-      const day = rewards.cachedDays((d) => boardSummary.readRows(admin.firestore(), d), gameDate(new Date()), pastDays, Date.now());
+      const day = rewards.cachedDays((d) => boardSummary.readRows(admin.firestore(), d).then((rows) => boardRows(rows)), gameDate(new Date()), pastDays, Date.now());
       const uids = rankAll(docs, view, date).map((row) => row.uid).filter(Boolean).slice(0, limit);
       if (user) uids.push(user.uid);
       const run = await rewards.streaks(day, date, [...new Set(uids)]);
@@ -1458,7 +1460,7 @@ if (orderUpEnabled(process.env)) {
           const saved = await submitScore(createFirestoreStore(), {
             game_id: 'orderup', date: today, category_a: 'orderup', category_b: 'daily', score: totalScore(run),
             mode: 'daily', uid, request_id: `orderup-${today}-${uid}`.slice(0, 64), display_name: handle,
-          }, new Date(), { server: true, test });
+          }, new Date(), { server: true, test, robot: req.get('X-KD-Test') === '1' });
           if (saved.status === 200) await store.markRecorded(today, uid);
         } catch (err) {
           console.error('orderup score save failed', err && err.message);

@@ -84,7 +84,7 @@ async function submitScore(store, body, now, options = {}) {
           previous,
           profile,
           now,
-          flags: { test: options.test, pinKm: Number.isFinite(closest) ? closest : undefined },
+          flags: { robot: options.robot, pinKm: Number.isFinite(closest) ? closest : undefined },
         });
       },
       profileDoc(entry) {

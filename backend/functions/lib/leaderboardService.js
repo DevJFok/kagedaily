@@ -150,11 +150,14 @@ function buildEntry({ uid, name, gameId, score, otherScores, otherScore, previou
   };
 }
 
+// The test robot's rounds are saved like anyone's but only the robot itself sees its row.
+function boardRows(docs, uid) {
+  return docs.filter((d) => !d.robot || (!!uid && d.uid === uid));
+}
+
 function keptFlags(previous, flags) {
   const out = {};
-  const test = !!((previous && previous.test) || (flags && flags.test));
-  if (test) out.test = true;
-  // A test row keeps its distance so the popup can be tried; anything counting real players skips `test` rows.
+  if ((previous && previous.robot) || (flags && flags.robot)) out.robot = true;
   const km = flags && typeof flags.pinKm === 'number' ? flags.pinKm : previous && previous.madehere_km;
   if (typeof km === 'number') out.madehere_km = km;
   return out;
@@ -306,6 +309,7 @@ function formatEntries(docs, limit, view) {
 }
 
 module.exports = {
+  boardRows,
   GAMES,
   VIEWS,
   BOARD_GAMES,

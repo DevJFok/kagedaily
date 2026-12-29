@@ -1,5 +1,5 @@
 /* After a daily game is saved: a short congratulation if the score is in today's top three of real players
- * (MadeHere also for the closest single pin). One look at the board, once per game per day. */
+ * (MadeHere also for the day's closest single pin). One look at the board, once per game per day. */
 (function (root) {
   'use strict';
   var NAMES = { staircase: 'Staircase', 'word-chain': 'Word Chain', madehere: 'MadeHere', orderup: 'OrderUp' };
@@ -8,7 +8,7 @@
   function lines(game, p) {
     var out = [];
     if (p && PLACE[p.place]) out.push([PLACE[p.place][0], PLACE[p.place][1] + ' in ' + NAMES[game] + ' today']);
-    if (p && PLACE[p.pin_place]) out.push(['\u{1F4CD}', PLACE[p.pin_place][1] + ' closest pin today, ' + Math.round(p.pin_km * 10) / 10 + ' km away']);
+    if (p && p.pin_place === 1) out.push(['\u{1F4CD}', 'Closest pin today, ' + Math.round(p.pin_km * 10) / 10 + ' km away']);
     return out;
   }
   if (typeof module !== 'undefined' && module.exports) { module.exports = { lines: lines }; return; }
@@ -26,7 +26,7 @@
       box.appendChild(n);
       return n;
     }
-    add('h2', 'margin:0 0 10px;font-size:24px;color:#241d14', 'Top three!').id = 'kd-podium-title';
+    add('h2', 'margin:0 0 10px;font-size:24px;color:#241d14', found.length === 1 && /^Closest pin/.test(found[0][1]) ? 'Closest pin!' : 'Top three!').id = 'kd-podium-title';
     found.forEach(function (l) {
       add('p', 'margin:6px 0;font-size:44px;line-height:1', l[0]);
       add('p', 'margin:0 0 10px;font-size:17px;font-weight:700;color:#241d14', l[1]);

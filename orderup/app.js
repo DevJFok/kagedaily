@@ -497,10 +497,11 @@
       var band = visibleBand();
       var top = Math.max(band.top, Math.min(band.bottom - a.offsetHeight, y - grab));
       var want = top - list.getBoundingClientRect().top;
-      var mid = want + a.offsetHeight / 2;
+      // Judged by the block's leading edge: it is taller than the others, so its middle can never get above the top one.
+      var bottom = want + a.offsetHeight;
       var p, n;
-      while ((p = a.previousElementSibling) && mid < p.offsetTop + p.offsetHeight / 2) slide(function () { list.insertBefore(p, a.nextElementSibling); });
-      while ((n = a.nextElementSibling) && mid > n.offsetTop + n.offsetHeight / 2) slide(function () { list.insertBefore(n, a); });
+      while ((p = a.previousElementSibling) && want < p.offsetTop + p.offsetHeight / 2) slide(function () { list.insertBefore(p, a.nextElementSibling); });
+      while ((n = a.nextElementSibling) && bottom > n.offsetTop + n.offsetHeight / 2) slide(function () { list.insertBefore(n, a); });
       var max = list.offsetHeight - a.offsetHeight;
       a.style.transform = 'translateY(' + (Math.max(0, Math.min(max, want)) - a.offsetTop) + 'px)' + (motion ? ' rotate(2.5deg) scale(1.03)' : '');
     }

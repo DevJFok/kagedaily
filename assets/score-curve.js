@@ -32,9 +32,7 @@
   function message(stats) {
     if (!stats) return 'Couldn’t load the other scores.';
     if (!stats.n) return 'You’re the first player today.';
-    // Computer players are counted too, so with them the line speaks of scores, not players.
-    var what = stats.bots ? 'score' : 'player';
-    var others = stats.n === 1 ? '1 other ' + what : stats.n + ' other ' + what + 's';
+    var others = stats.n === 1 ? '1 other player' : stats.n + ' other players';
     return 'You beat ' + Math.round((stats.beat || 0) * 100) + '% of ' + others + ' today.';
   }
 
@@ -61,7 +59,6 @@
 
   function draw(stats, score, game, date) {
     var el = box();
-    if (root.KDBots) stats = root.KDBots.addTo(stats, score, game, date);
     if (!el) return;
     el.hidden = false;
     el.innerHTML = (stats ? '<svg viewBox="0 0 140 84" role="img" aria-label="Today’s scores with yours marked">'
