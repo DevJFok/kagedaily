@@ -24,7 +24,7 @@ function createMemoryStore() {
         if (!paths.length && leaderboard.otherScorePath) {
           arg = scoreOf(docs.get(leaderboard.otherScorePath) || null);
         }
-        const entry = leaderboard.build(previous, arg, profile);
+        const entry = leaderboard.build(previous, arg, profile, leaderboard.claimPath ? docs.get(leaderboard.claimPath) || null : null);
         docs.set(leaderboard.entryPath, entry);
         if (leaderboard.profilePath && leaderboard.profileDoc) {
           docs.set(leaderboard.profilePath, { ...(profile || {}), ...leaderboard.profileDoc(entry) });

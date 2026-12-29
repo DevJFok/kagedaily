@@ -6,6 +6,7 @@ const { statsPathFor, endlessStatsPathFor } = require('./statsService');
 const {
   gamesFor, leaderboardEntryPath, otherGameScorePaths, profilePath, buildEntry, publicHandle,
 } = require('./leaderboardService');
+const { claimPath } = require('./handles');
 
 // The most a round of each game can plausibly score. A browser posts these scores, so anything higher is refused.
 const CEILING = { madehere: 100, staircase: 100, 'word-chain': 100 };
@@ -68,10 +69,12 @@ async function submitScore(store, body, now, options = {}) {
       entryPath: leaderboardEntryPath(value.date, value.uid),
       otherScorePaths: otherGameScorePaths(gameId, value.uid, value.date),
       profilePath: profilePath(value.uid),
-      build(previous, otherScores, profile) {
+      claimPath: handle ? claimPath(handle) : null,
+      build(previous, otherScores, profile, claim) {
         return buildEntry({
           uid: value.uid,
-          name: handle,
+          // A name another player has chosen is not handed out again.
+          name: claim && claim.uid !== value.uid ? '' : handle,
           gameId,
           score: value.score,
           otherScores,
@@ -81,7 +84,7 @@ async function submitScore(store, body, now, options = {}) {
         });
       },
       profileDoc(entry) {
-        return { handle: entry.name, updated_at: now };
+        return { handle: entry.name, handle_lower: entry.name.toLowerCase(), updated_at: now };
       },
     };
   }

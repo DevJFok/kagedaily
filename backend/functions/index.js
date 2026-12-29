@@ -222,6 +222,7 @@ const { intake } = require('./lib/intake');
 const { createIntakeStore, createDecisionStore } = require('./lib/reviewStore');
 const { fixReason } = require('./lib/approval');
 const boardSummary = require('./lib/boardSummary');
+const handles = require('./lib/handles');
 const { decideReview, undoReview } = require('./lib/reviewService');
 const { buildWordPayload } = require('./lib/wordPayload');
 const { buildGalleryImagePayload } = require('./lib/galleryImagePayload');
@@ -580,20 +581,24 @@ exports.profile = onRequest({ region: 'us-central1', cors: false, maxInstances: 
       const handle = publicHandle(snap.exists ? (snap.data() || {}).handle : '');
       return res.json({ ok: true, handle: handle || null });
     }
+    // Guests keep the name they were given; choosing one needs a Google sign-in.
+    if (user.anonymous) return res.status(403).json({ ok: false, error: 'sign in' });
     const body = bodyOf(req);
     const handle = publicHandle(body.handle || body.display_name);
     if (!handle) return res.status(400).json({ ok: false, error: 'bad handle' });
     const now = new Date();
     const today = gameDate(now);
-    const lbRef = admin.firestore().doc(leaderboardEntryPath(today, user.uid));
-    const row = await admin.firestore().runTransaction(async (tx) => {
-      const lbSnap = await tx.get(lbRef);
-      tx.set(ref, { handle, updated_at: now }, { merge: true });
-      if (!lbSnap.exists) return null;
-      tx.set(lbRef, { name: handle, updated_at: now }, { merge: true });
-      return { ...lbSnap.data(), name: handle, uid: user.uid };
+    const db = admin.firestore();
+    const row = await handles.claim(db, {
+      uid: user.uid,
+      handle,
+      now,
+      profilePath: profilePath(user.uid),
+      entryPath: leaderboardEntryPath(today, user.uid),
+      todayRows: await boardSummary.readRows(db, today),
     });
-    if (row) await boardSummary.saveRow(admin.firestore(), today, row);
+    if (row.taken) return res.status(409).json({ ok: false, error: 'taken' });
+    if (row.entry) await boardSummary.saveRow(db, today, row.entry);
     return res.json({ ok: true, handle });
   } catch (err) {
     console.error('profile failed', err && err.message);

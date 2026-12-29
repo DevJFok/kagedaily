@@ -27,6 +27,7 @@ function createFirestoreStore() {
         let otherSnaps = [];
         let profileRef = null;
         let profileSnap = null;
+        let claimSnap = null;
         if (leaderboard) {
           lbRef = firestore.doc(leaderboard.entryPath);
           lbSnap = await tx.get(lbRef);
@@ -42,6 +43,7 @@ function createFirestoreStore() {
             profileRef = firestore.doc(leaderboard.profilePath);
             profileSnap = await tx.get(profileRef);
           }
+          if (leaderboard.claimPath) claimSnap = await tx.get(firestore.doc(leaderboard.claimPath));
         }
 
         tx.set(firestore.doc(ledgerPath), ledgerDoc);
@@ -56,6 +58,7 @@ function createFirestoreStore() {
             lbSnap.exists ? lbSnap.data() : null,
             otherScores,
             profileSnap && profileSnap.exists ? profileSnap.data() : null,
+            claimSnap && claimSnap.exists ? claimSnap.data() : null,
           );
           tx.set(lbRef, entry);
           row = entry;

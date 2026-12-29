@@ -26,7 +26,7 @@ const VIEWS = ['overall'].concat(BOARD_GAMES);
 const DEFAULT_LIMIT = 20;
 const MAX_LIMIT = 500;
 const { isOffensive } = require('./nameFilter');
-const HANDLE_RE = /^[A-Za-z][A-Za-z0-9_-]{2,15}$/;
+const HANDLE_RE = /^[A-Za-z0-9_-]{3,16}$/;
 
 const ADJECTIVES = [
   'Swift', 'Bright', 'Calm', 'Bold', 'Keen', 'Lucky', 'Quiet', 'Wild', 'Clever', 'Brave',
@@ -71,7 +71,7 @@ function otherGameScorePath(gameId, uid, date) {
   return gameScorePath(otherGame(gameId), uid, date);
 }
 
-// Chosen / random handles: 3–16 chars, letter start, then letters/digits/_/-.
+// Chosen / random handles: 3–16 letters, digits, _ or -.
 function publicHandle(raw) {
   const cleaned = String(raw == null ? '' : raw).trim().slice(0, 16);
   if (HANDLE_RE.test(cleaned) && !isOffensive(cleaned)) return cleaned;
@@ -95,9 +95,10 @@ function scoreOf(doc) {
 }
 
 function resolveName({ name, previous, profile }) {
-  return publicHandle(name)
+  // The saved name wins, so a browser cannot post under a different one than the player chose.
+  return publicHandle(profile && profile.handle)
+    || publicHandle(name)
     || publicHandle(previous && previous.name)
-    || publicHandle(profile && profile.handle)
     || '';
 }
 
