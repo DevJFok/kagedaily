@@ -412,9 +412,10 @@
     $('startBtn').textContent = state.day_over ? 'See result' : 'Play today';
     $('title').textContent = state.title;
     var mode = PRACTICE ? 'OrderUp practice · ' : room ? 'OrderUp room · ' : 'OrderUp · ';
-    $('kicker').textContent = mode + (hasLives()
-      ? 'Round ' + state.round_no + ' of 4'
-      : 'topic ' + (state.round + 1) + ' of ' + state.topics + ' · highest to lowest');
+    // With lives, only the round popup names the round.
+    $('kicker').textContent = hasLives()
+      ? mode.replace(' · ', '')
+      : mode + 'topic ' + (state.round + 1) + ' of ' + state.topics + ' · highest to lowest';
     hearts();
     streakBar();
     $('stats').hidden = false;
