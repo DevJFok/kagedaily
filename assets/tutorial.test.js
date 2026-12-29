@@ -46,10 +46,9 @@ test('every game starts by explaining all four start buttons', () => {
   }
 });
 
-test('Staircase scoring page matches the scoring rules', () => {
+test('Staircase scoring examples match the scoring rules', () => {
   const S = require('../staircase/scoring.js');
-  const text = T.GUIDES.staircase.at(-1).lines.join(' ');
-  assert.ok(text.includes(S.BASE_POINTS + ' points'));
-  assert.ok(text.includes(S.BASE_POINTS + S.RARE_BONUS + ' points'));
-  assert.ok(text.includes(S.MAX_SCORE + ' at most'));
+  const page = T.GUIDES.staircase.at(-1);
+  assert.deepEqual(page.examples.map((x) => x.points), [S.BASE_POINTS, S.BASE_POINTS + S.RARE_BONUS]);
+  assert.ok(page.foot.includes(S.MAX_SCORE + ' at most'));
 });
