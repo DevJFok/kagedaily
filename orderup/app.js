@@ -18,7 +18,7 @@
   var ROOM_MS = 600000;
   var ROOM_KEYS = ['topic', 'seed', 'placed', 'lives', 'correct', 'streak', 'points'];
   var room = null;    // the server's room run, plus { deadline, done } while a room game is on
-  var ROUND_POPUP_MS = 2000;
+  var ROUND_POPUP_MS = 1000;
   var announced = {}; // round popups already shown, so none comes back
   var gaining = false;  // a life is on its way back: its heart stays dark until it lands
   var lifeTimers = [];

@@ -5,7 +5,7 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const NAME = /^[A-Za-z0-9_-]{3,32}$/;
 const fail = (status, error) => ({ status, body: { ok: false, error } });
 
-// body: { action: 'preview' | 'delete', email } or { ..., name, date } or { ..., uid }. Deleting takes the uid only.
+// body: { action: 'preview' | 'delete', email } or { ..., name } (date optional) or { ..., uid }. Deleting takes the uid only.
 async function playerRequest({ body, adminUid, deps }) {
   const { action } = body || {};
   if (action !== 'preview' && action !== 'delete') return fail(400, 'bad request');
@@ -16,12 +16,13 @@ async function playerRequest({ body, adminUid, deps }) {
     if (email) {
       try { uid = (await deps.auth.getUserByEmail(email)).uid; }
       catch (e) { if (e.code === 'auth/user-not-found' || e.code === 'auth/invalid-email') return fail(404, 'no account with that email'); throw e; }
-    } else if (NAME.test(name) && DATE.test(String(body.date || ''))) {
-      const ids = await findByName(deps.db, name, body.date);
+    } else if (NAME.test(name)) {
+      const date = DATE.test(String(body.date || '')) ? body.date : '';
+      const ids = await findByName(deps.db, name, date);
       if (ids.length > 1) return fail(409, 'more than one player has that name: ' + ids.join(', '));
-      if (!ids.length) return fail(404, 'no player with that name on that date');
+      if (!ids.length) return fail(404, 'no player with that name');
       uid = ids[0];
-    } else return fail(400, 'give an email, or a leaderboard name and date');
+    } else return fail(400, 'give an email, or a leaderboard name');
   }
   if (!/^[A-Za-z0-9:_-]{6,128}$/.test(uid)) return fail(400, 'that is not a player id');
   let account = null;

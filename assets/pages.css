@@ -37,3 +37,9 @@ body.kd-ninja.kd-pages main > a.kd-play { margin-top: 16px; }
 .kd-ladder li.rare span { background: #ffc531; color: #2b1d00; }
 .kd-card .kd-key { font-size: 13px; color: #5b5146; }
 .kd-pages .kd-foot a { padding: 8px 8px; }
+/* Two equal buttons under a guide: back to the list, and play. */
+.kd-pair { display: flex; gap: 10px; margin-top: 16px; }
+body.kd-ninja.kd-pages .kd-pair a.kd-play { flex: 1 1 0; min-width: 0; margin: 0; display: flex; align-items: center; justify-content: center; }
+body.kd-ninja.kd-pages .kd-pair a.kd-back { background: #f7efe0; color: #241d14; }
+/* Privacy: more room between the blocks. */
+.kd-pages .kd-jump ~ .kd-card { margin: 26px 0; }

@@ -180,10 +180,9 @@
 <section id="playerAdmin" hidden>
   <button type="button" id="playerBack">Back</button>
   <h1>Delete player</h1>
-  <p class="note">For "Delete my data" emails. Signed-in players: use their email. Guests: use their leaderboard name and a date they played.</p>
+  <p class="note">For "Delete my data" emails. Signed-in players: use their email. Guests: use their leaderboard name.</p>
   <p><input id="playerEmail" type="email" placeholder="email" autocomplete="off"></p>
-  <p><input id="playerName" type="text" placeholder="leaderboard name" autocomplete="off" spellcheck="false">
-     <input id="playerDate" type="date" aria-label="date they played"></p>
+  <p><input id="playerName" type="text" placeholder="leaderboard name" autocomplete="off" spellcheck="false"></p>
   <p><button type="button" id="playerFind">Find</button></p>
   <div class="msg" id="playerMsg"></div>
   <ul id="playerPaths" style="padding-left:18px;overflow-wrap:anywhere;font-size:0.85rem"></ul>
@@ -669,10 +668,11 @@
   }
   $('pickPlayer').onclick = function () { clearPlayer(); $('playerMsg').textContent = ''; showView('player'); };
   $('playerBack').onclick = function () { showView('picker'); };
-  ['playerEmail', 'playerName', 'playerDate'].forEach(function (id) { $(id).oninput = clearPlayer; });
-  $('playerFind').onclick = function () {
+  ['playerEmail', 'playerName'].forEach(function (id) { $(id).oninput = clearPlayer; });
+  $('playerFind').onclick = function () { findPlayer({ action: 'preview', email: $('playerEmail').value, name: $('playerName').value }); };
+  function findPlayer(ask) {
     clearPlayer();
-    askPlayer({ action: 'preview', email: $('playerEmail').value, name: $('playerName').value, date: $('playerDate').value }).then(function (data) {
+    askPlayer(ask).then(function (data) {
       playerFound = data.player;
       $('playerMsg').textContent = (playerFound.email || 'Guest') + ': ' + playerFound.records + ' record(s)' + (playerFound.account ? ' and a sign-in account.' : '.');
       playerFound.paths.forEach(function (p) {
@@ -681,8 +681,22 @@
         $('playerPaths').appendChild(li);
       });
       $('playerDelete').hidden = !(playerFound.records || playerFound.account);
-    }, function () {});
-  };
+    }, function (e) {
+      // Guests on different days can share a random name: look at each one before deleting.
+      var many = /more than one player has that name: (.+)/.exec(e.message);
+      if (!many) return;
+      $('playerMsg').textContent = 'More than one player has that name. Pick one to see what is kept:';
+      many[1].split(', ').forEach(function (uid) {
+        var li = document.createElement('li');
+        var pick = document.createElement('button');
+        pick.type = 'button';
+        pick.textContent = uid;
+        pick.onclick = function () { findPlayer({ action: 'preview', uid: uid }); };
+        li.appendChild(pick);
+        $('playerPaths').appendChild(li);
+      });
+    });
+  }
   $('playerDelete').onclick = function () {
     if (!playerFound || !window.confirm('Delete this player for good? This can’t be undone.')) return;
     var uid = playerFound.uid;
