@@ -74,6 +74,12 @@
     };
   }
 
+  // Lifting the finger drops a pin unless it was dragging. A finger that has rested a moment rolls
+  // further than a quick tap, so a longer press is allowed more movement.
+  function isPin(ms, moved) {
+    return moved <= (ms >= 250 ? 36 : 16);
+  }
+
   function createMap(container, opts) {
     var maplibre = root.maplibregl;
     if (!maplibre) throw new Error('MapLibre did not load');
@@ -135,12 +141,38 @@
     }
 
     map.on('load', function () { ready = true; map.getSource('line').setData(lineData); });
-    map.on('click', function (e) {
+    function drop(at) {
       if (locked) return;
-      var p = e.lngLat.wrap();
+      var p = at.wrap();
       pin = { lat: p.lat, lon: p.lng };
       setPinMarker(pin);
       onPin(pin);
+    }
+    // Touch is read here, because the browser only reports a "click" for a light, quick tap.
+    var area = map.getCanvasContainer();
+    var press = null, touchedAt = 0;
+    area.addEventListener('touchstart', function (e) {
+      touchedAt = Date.now();
+      press = null;
+      if (e.touches.length !== 1) return;
+      var t = e.touches[0], box = area.getBoundingClientRect();
+      press = { x: t.clientX, y: t.clientY, at: e.timeStamp, far: 0, to: map.unproject([t.clientX - box.left, t.clientY - box.top]) };
+    }, { passive: true });
+    area.addEventListener('touchmove', function (e) {
+      if (!press) return;
+      var t = e.touches[0];
+      press.far = Math.max(press.far, Math.hypot(t.clientX - press.x, t.clientY - press.y));
+      if (e.touches.length !== 1 || !isPin(e.timeStamp - press.at, press.far)) press = null;
+    }, { passive: true });
+    area.addEventListener('touchend', function (e) {
+      touchedAt = Date.now();
+      if (press && !e.touches.length && isPin(e.timeStamp - press.at, press.far)) drop(press.to);
+      press = null;
+    }, { passive: true });
+    area.addEventListener('touchcancel', function () { press = null; }, { passive: true });
+    area.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    map.on('click', function (e) {
+      if (Date.now() - touchedAt > 800) drop(e.lngLat); // a mouse
     });
 
     return {
@@ -189,6 +221,6 @@
     };
   }
 
-  root.MadeHereMap = { create: createMap, greatCircle: greatCircle };
+  root.MadeHereMap = { create: createMap, greatCircle: greatCircle, isPin: isPin };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.MadeHereMap;
 })(typeof window !== 'undefined' ? window : globalThis);

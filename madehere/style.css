@@ -53,6 +53,9 @@ body {
   flex: 1;
   min-height: 0;
   touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 #globe, #overlay {
   position: absolute;
