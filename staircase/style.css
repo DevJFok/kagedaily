@@ -350,3 +350,14 @@ body { --kd-accent: #d4b06a; --kd-accent-ink: #1b1710; }
 .kd-ask { position: absolute; z-index: 7; color: var(--kd-gold); font: 800 16px var(--kd-text); }
 .kd-head.kd-head-rung { position: absolute; top: -18px; z-index: 7; }
 body.kd-practice.kd-g-staircase .kd-banner-title { font-size: 2rem; }
+
+/* Short screens: the score sits on one line and the steps close up, so more of the ladder shows. */
+@media (max-height: 720px) {
+  body.kd-ninja.kd-g-staircase .top { margin-bottom: 2px; }
+  body.kd-ninja.kd-g-staircase .top .score { display: flex; flex-direction: row; align-items: baseline; gap: 8px; padding-top: 0; padding-bottom: 0; line-height: 1.1; }
+  body.kd-ninja.kd-g-staircase.kd-live .stairs { gap: 2px; }
+  body.kd-ninja.kd-g-staircase.kd-live .top .score .score-num { font-size: 1.4rem; line-height: 22px; }
+  body.kd-ninja.kd-g-staircase.kd-live .category { margin: 0 0 2px; }
+}
+/* The Christmas lights hang along the top edge: keep the score below them. */
+html[data-look="xmas"] body.kd-ninja.kd-g-staircase.kd-live .wrap { padding-top: 18px; }

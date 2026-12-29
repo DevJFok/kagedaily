@@ -79,6 +79,8 @@ copyDir(path.join(ROOT, 'gallery'), path.join(OUT, 'gallery'));
 copyDir(path.join(ROOT, 'which-first'), path.join(OUT, 'which-first'));
 copyDir(path.join(ROOT, 'word-chain'), path.join(OUT, 'word-chain'));
 copyDir(path.join(ROOT, 'madehere'), path.join(OUT, 'madehere'));
+// The answers are never published; the page asks the server one pin at a time.
+fs.rmSync(path.join(OUT, 'madehere', 'products.json'), { force: true });
 copyDir(path.join(ROOT, 'archive'), path.join(OUT, 'archive'));
 copyDir(path.join(ROOT, 'orderup'), path.join(OUT, 'orderup'));
 copyDir(path.join(ROOT, 'stock'), path.join(OUT, 'stock'));
@@ -163,6 +165,7 @@ function addHomeAppCheck(file) {
 const homeAppCheckAdded = addHomeAppCheck('index.html');
 const leaderboardAppCheckAdded = addHomeAppCheck('leaderboard.html');
 addHomeAppCheck('feedback.html');
+['about.html', 'privacy.html', 'contact.html'].forEach(addHomeAppCheck);
 const archiveAppCheckAdded = edit('archive/index.html', (s) => {
   const accountTag = '<script src="/entendre/account.js"></script>';
   if (!s.includes(accountTag)) throw new Error('could not place App Check in archive/index.html');

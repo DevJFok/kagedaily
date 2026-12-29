@@ -28,24 +28,32 @@ const refuse = (error) => ({ ok: false, error });
 const clean = (words) => (Array.isArray(words) ? words.slice(0, MAX_WORDS) : [])
   .map((w) => String(w == null ? '' : w).trim().toLowerCase());
 
-// deps: madeHereDay(date) -> { products } | null, word(w) -> { categories } | null,
+// deps: madeHereDay(date) -> { products } | null, madeHerePins(uid, date) -> { id: { lat, lon } },
+//       word(w) -> { categories } | null,
 //       scheduled(game, date) -> the admin's category or letter for that date, or ''.
-async function madeHereScore(proof, date, deps) {
+async function madeHereScore(proof, date, uid, deps) {
   if (!Array.isArray(proof.pins) || !proof.pins.length) return refuse('missing pins');
   const day = await deps.madeHereDay(date);
   if (!day) return refuse('no puzzle for that date');
   const left = new Map(day.products.map((p) => [p.id, p]));
+  // Only pins the server recorded when it showed the answer count, at the place it recorded.
+  const kept = uid ? await deps.madeHerePins(uid, date) : {};
   let score = 0;
+  let counted = 0;
   for (const pin of proof.pins.slice(0, 10)) {
     const product = pin && left.get(pin.id);
     if (!product || typeof pin.lat !== 'number' || typeof pin.lon !== 'number'
       || !(Math.abs(pin.lat) <= 90) || !(Math.abs(pin.lon) <= 180)) continue;
     left.delete(pin.id);
-    const at = { lat: pin.lat, lon: pin.lon, continent: madeHere.continentOf(pin.lat, pin.lon) };
+    const first = kept[pin.id];
+    if (!first) continue;
+    counted += 1;
+    const at = { lat: first.lat, lon: first.lon, continent: madeHere.continentOf(first.lat, first.lon) };
     score += madeHere.scorePin(at, product).score;
   }
   // None of the pins is for this day's products: the page was on a different puzzle, so record nothing.
   if (proof.pins.length && left.size === day.products.length) return refuse('wrong products');
+  if (proof.pins.length && !counted) return refuse('no recorded pins');
   return { ok: true, score: Math.min(score, madeHere.MAX_GAME) };
 }
 
@@ -104,7 +112,7 @@ async function verifyScore(body, deps) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return refuse('wrong date');
   const proof = body.proof && typeof body.proof === 'object' ? body.proof : {};
   const category = String(body.category_a || '').trim().toLowerCase();
-  const out = game === 'madehere' ? await madeHereScore(proof, date, deps)
+  const out = game === 'madehere' ? await madeHereScore(proof, date, body.uid, deps)
     : game === 'staircase' ? await staircaseScore(proof, date, category, deps)
       : await wordChainScore(proof, date, deps);
   if (!out.ok) return out;

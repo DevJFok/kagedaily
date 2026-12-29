@@ -21,6 +21,7 @@ const pastDays = new Map();
 const {
   seedProducts, publicProduct, validateProduct, dailyIds, liveProducts, catalogSeedKey,
 } = require('./lib/madeHereCatalog');
+const madeHereReveal = require('./lib/madeHereReveal');
 const { orderUpEnabled, view, dayOver, totalScore, readyTopics, checkTopic, PER_DAY } = require('./lib/orderupService');
 const { createOrderUpStore } = require('./lib/orderupStore');
 const orderUpPractice = require('./lib/orderupPractice');
@@ -112,6 +113,7 @@ function scoreSources() {
   return {
     // Today's five are chosen here if nobody has loaded the game yet.
     madeHereDay: (date) => madeHereStore().day(date, gameDate(new Date())),
+    madeHerePins: (uid, date) => madeHereReveal.createPinStore(db).read(uid, date),
     word: (word) => read(`kagedaily_words/${word}`),
     scheduled: async (game, date) => {
       if (game === 'staircase') return String(((await read(`kagedaily_staircase_archive/${date}`)) || {}).category || '').trim().toLowerCase().replace(/\s+/g, ' ');
@@ -385,9 +387,42 @@ function madeHereStore() {
   return madeHere;
 }
 
+// POST: one pin in, that product's places and fact out. See lib/madeHereReveal.js.
+async function madeHerePin(req, res) {
+  cors(req, res);
+  if (!(await appCheckAllows(req, 'score'))) return res.status(401).json({ ok: false, error: 'app check failed' });
+  if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'pin', limit: 60, now: new Date() }))) {
+    return res.status(429).json({ ok: false, error: 'too many requests' });
+  }
+  try {
+    const db = admin.firestore();
+    const out = await madeHereReveal.reveal({
+      body: bodyOf(req),
+      uid: await verifiedUid(req),
+      today: gameDate(new Date()),
+      store: madeHereStore(),
+      pins: madeHereReveal.createPinStore(db),
+      plannedIds: (date) => madeHerePlanned(db, date),
+    });
+    res.set('Cache-Control', 'no-store');
+    return res.status(out.status).json(out.body);
+  } catch (err) {
+    console.error('madehere pin failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+}
+
+// The ids picked ahead for a date, by the admin or in the code.
+async function madeHerePlanned(db, date) {
+  const snap = await db.doc(`${MADEHERE_ARCHIVE}/${date}`).get();
+  return (snap.exists && snap.data().product_ids) || require('./lib/madeHereDays').PLAN[date] || [];
+}
+
 exports.madeHereProducts = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(3) }, async (req, res) => {
-  if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   if (!madeHereScheduleEnabled()) return res.status(400).json({ ok: false, error: 'unknown game' });
+  if (req.method === 'OPTIONS') { cors(req, res); return res.status(204).end(); }
+  if (req.method === 'POST') return madeHerePin(req, res);
+  if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   try {
     const db = admin.firestore();
     const photoId = String((req.query && req.query.photo) || '');
@@ -406,8 +441,12 @@ exports.madeHereProducts = onRequest({ region: 'us-central1', cors: false, maxIn
       store.catalog(),
       /^\d{4}-\d{2}-\d{2}$/.test(date) && date <= today ? store.day(date, today) : null,
     ]);
+    // Neither list carries an answer. "held" marks products practice and rooms must leave alone.
+    const held = await madeHereReveal.heldIds(store, today, (d) => madeHerePlanned(db, d));
+    const open = (p) => ({ ...madeHereReveal.withoutAnswer(p), ...(held.has(p.id) ? { held: true } : {}) });
     res.set('Cache-Control', 'public, max-age=60, s-maxage=60');
-    return res.json({ ok: true, products, day: day ? { date: day.date, products: media.withCurrentPhotos(day.products, products) } : null });
+    return res.json({ ok: true, products: products.map(open),
+      day: day ? { date: day.date, products: media.withCurrentPhotos(day.products, products).map(madeHereReveal.withoutAnswer) } : null });
   } catch (err) {
     console.error('madehere catalog read failed', err && err.message);
     return res.status(500).json({ ok: false, error: 'server error' });
@@ -423,6 +462,11 @@ function sendReleased(res, archiveRows, maxAge) {
 
 exports.archive = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(3) }, async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  // Temporary, staging only: shows which address headers arrive, to fix what the rate limit counts by.
+  if (process.env.GCLOUD_PROJECT === 'swift-implement-516522-s8' && req.query.debug === 'ip') {
+    res.set('Cache-Control', 'no-store');
+    return res.json({ forwarded: req.get('x-forwarded-for') || '', fastly: req.get('fastly-client-ip') || '' });
+  }
   try {
     const game = String(req.query.game || 'entendre').trim().toLowerCase();
     if (game === 'staircase') {
