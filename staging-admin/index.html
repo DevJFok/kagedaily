@@ -135,6 +135,7 @@
     <!-- breach:end -->
     <button id="pickSchedule" type="button">Schedule</button>
     <button id="pickFeedback" type="button">Feedback</button>
+    <button id="pickPlayer" type="button">Delete player</button>
     <button id="pickWords" type="button">Word DB</button>
     <button id="pickArchive" type="button" aria-expanded="false" aria-controls="archivePicker">Archive</button>
   </div>
@@ -174,6 +175,19 @@
   <h1>Feedback</h1>
   <div class="msg" id="feedbackMsg"></div>
   <ul id="feedbackList" style="list-style:none;padding:0"></ul>
+</section>
+
+<section id="playerAdmin" hidden>
+  <button type="button" id="playerBack">Back</button>
+  <h1>Delete player</h1>
+  <p class="note">For "Delete my data" emails. Signed-in players: use their email. Guests: use their leaderboard name and a date they played.</p>
+  <p><input id="playerEmail" type="email" placeholder="email" autocomplete="off"></p>
+  <p><input id="playerName" type="text" placeholder="leaderboard name" autocomplete="off" spellcheck="false">
+     <input id="playerDate" type="date" aria-label="date they played"></p>
+  <p><button type="button" id="playerFind">Find</button></p>
+  <div class="msg" id="playerMsg"></div>
+  <ul id="playerPaths" style="padding-left:18px;overflow-wrap:anywhere;font-size:0.85rem"></ul>
+  <p><button type="button" id="playerDelete" hidden>Delete everything listed</button></p>
 </section>
 
 <section id="wordsAdmin" hidden>
@@ -518,7 +532,7 @@
   var galleryPacks = []; // [{ id, theme, subjects }]
   var whichFirstPacks = []; // [{ id, theme, pairs }]
   var madeHereProducts = []; // daily products [{ id, name }]
-  var ADMIN_VIEWS = ['picker', 'entendre', 'staircase', 'gallery', 'which-first', 'word-chain', 'madehere', 'orderup', 'schedule', 'words', 'feedback'];
+  var ADMIN_VIEWS = ['picker', 'entendre', 'staircase', 'gallery', 'which-first', 'word-chain', 'madehere', 'orderup', 'schedule', 'words', 'feedback', 'player'];
 
   function say(text) { $('msg').textContent = text || ''; }
   function sayArchive(id, text) { $(id).textContent = text || ''; }
@@ -608,6 +622,7 @@
     $('scheduleAdmin').hidden = next !== 'schedule';
     $('wordsAdmin').hidden = next !== 'words';
     $('feedbackAdmin').hidden = next !== 'feedback';
+    $('playerAdmin').hidden = next !== 'player';
   }
 
   // Messages come from the public, so they only ever go into textContent.
@@ -641,6 +656,43 @@
       });
     }, function (e) { $('feedbackMsg').textContent = e.message; });
   }
+  var playerFound = null; // the player on screen, so Delete removes exactly what was shown
+  function clearPlayer() {
+    playerFound = null;
+    $('playerDelete').hidden = true;
+    $('playerPaths').textContent = '';
+  }
+  function askPlayer(body) {
+    $('playerMsg').textContent = body.action === 'delete' ? 'Deleting…' : 'Looking…';
+    return api('/api/admin/player', { method: 'POST', body: JSON.stringify(body) })
+      .catch(function (e) { $('playerMsg').textContent = e.message; throw e; });
+  }
+  $('pickPlayer').onclick = function () { clearPlayer(); $('playerMsg').textContent = ''; showView('player'); };
+  $('playerBack').onclick = function () { showView('picker'); };
+  ['playerEmail', 'playerName', 'playerDate'].forEach(function (id) { $(id).oninput = clearPlayer; });
+  $('playerFind').onclick = function () {
+    clearPlayer();
+    askPlayer({ action: 'preview', email: $('playerEmail').value, name: $('playerName').value, date: $('playerDate').value }).then(function (data) {
+      playerFound = data.player;
+      $('playerMsg').textContent = (playerFound.email || 'Guest') + ': ' + playerFound.records + ' record(s)' + (playerFound.account ? ' and a sign-in account.' : '.');
+      playerFound.paths.forEach(function (p) {
+        var li = document.createElement('li');
+        li.textContent = p;
+        $('playerPaths').appendChild(li);
+      });
+      $('playerDelete').hidden = !(playerFound.records || playerFound.account);
+    }, function () {});
+  };
+  $('playerDelete').onclick = function () {
+    if (!playerFound || !window.confirm('Delete this player for good? This can’t be undone.')) return;
+    var uid = playerFound.uid;
+    $('playerDelete').hidden = true;
+    askPlayer({ action: 'delete', uid: uid }).then(function () {
+      clearPlayer();
+      $('playerMsg').textContent = 'Deleted.';
+    }, function () {});
+  };
+
   $('pickFeedback').onclick = openFeedback;
   $('feedbackBack').onclick = function () { showView('picker'); };
 

@@ -22,6 +22,7 @@ const {
   seedProducts, publicProduct, validateProduct, dailyIds, liveProducts, catalogSeedKey,
 } = require('./lib/madeHereCatalog');
 const madeHereReveal = require('./lib/madeHereReveal');
+const { playerRequest } = require('./lib/playerAdmin');
 const { orderUpEnabled, view, dayOver, totalScore, readyTopics, checkTopic, PER_DAY } = require('./lib/orderupService');
 const { createOrderUpStore } = require('./lib/orderupStore');
 const orderUpPractice = require('./lib/orderupPractice');
@@ -1367,6 +1368,32 @@ exports.adminFeedback = onRequest({ region: 'us-central1', cors: false, maxInsta
     return res.json({ ok: true });
   } catch (err) {
     console.error('adminFeedback failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// Delete one player's data, for "Delete my data" requests. Admins only; see lib/playerAdmin.js.
+exports.adminPlayer = onRequest({ region: 'us-central1', cors: false, timeoutSeconds: 120, maxInstances: maxInstancesFor(1) }, async (req, res) => {
+  if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  const uid = await adminUid(req);
+  if (!uid) return res.status(403).json({ ok: false, error: 'admin only' });
+  res.set('Cache-Control', 'no-store');
+  try {
+    const project = process.env.GCLOUD_PROJECT;
+    const out = await playerRequest({
+      body: bodyOf(req),
+      adminUid: uid,
+      deps: {
+        db: admin.firestore(),
+        rtdb: admin.app().database(`https://${project}-default-rtdb.firebaseio.com`),
+        auth: admin.auth(),
+        remove: admin.firestore.FieldValue.delete(),
+        field: (...names) => new admin.firestore.FieldPath(...names),
+      },
+    });
+    return res.status(out.status).json(out.body);
+  } catch (err) {
+    console.error('adminPlayer failed', err && err.message);
     return res.status(500).json({ ok: false, error: 'server error' });
   }
 });

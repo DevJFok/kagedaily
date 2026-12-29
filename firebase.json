@@ -202,6 +202,13 @@
         }
       },
       {
+        "source": "/api/admin/player",
+        "function": {
+          "functionId": "adminPlayer",
+          "region": "us-central1"
+        }
+      },
+      {
         "source": "/api/admin/feedback",
         "function": {
           "functionId": "adminFeedback",
