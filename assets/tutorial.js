@@ -44,7 +44,7 @@
         n([332, 62, 366, 92], 'below', [243, 373], 'Your score. A wrong pick ends it.')] },
       { img: 'which-first-2', notes: [
         n([12, 398, 363, 447], 'below', [50, 325], 'Asked once, on your last pair: guess the number of years between them.')] },
-      { title: 'Scoring', lines: ['Each right pair: 35 points.', 'The right years apart: 25 more.', '200 in all.'] },
+      { title: 'Scoring', lines: ['Each right pair: 15 points.', 'The right years apart: 25 more.', '100 in all.'] },
     ],
     orderup: [
       { img: 'orderup-1', notes: [

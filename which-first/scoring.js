@@ -1,10 +1,10 @@
-/* Which First scoring, on the same scale as MadeHere: 35 for each picture pair in the right order, plus one 25-point years-apart bonus, 200 in all.
+/* Which First scoring, out of 100 like the other games: 15 for each picture pair in the right order, plus one 25-point years-apart bonus.
  * A wrong pick ends the game. The bonus is asked once: on that last wrong pair, or on round five after a clean run. */
 (function (root) {
   'use strict';
 
   var ROUNDS = 5;
-  var POINTS_PER_CORRECT = 35;
+  var POINTS_PER_CORRECT = 15;
   // Every round is worth the same.
   var ROUND_MULTIPLIER_STEP = 0;
   // Extra points for also guessing how many years apart the last two moments are.
