@@ -316,6 +316,98 @@ async function practice(p) {
   await need(p, '#send');
 }
 
+// The 28 Dec fixes, checked in practice rounds so nothing is saved.
+const WORDS = { a: 'apple', b: 'bear', c: 'cat', d: 'dog', e: 'elephant', f: 'fish', g: 'goat', h: 'hat', i: 'ice', j: 'jam', k: 'kite', l: 'lion', m: 'moon', n: 'nose', o: 'orange', p: 'pear', q: 'queen', r: 'rabbit', s: 'snake', t: 'tiger', u: 'urn', v: 'van', w: 'wolf', x: 'xray', y: 'yellow', z: 'zoo' };
+// Practice tips are "tap anywhere to close"; the other popups are dialogs.
+async function closePopups(p) {
+  for (let i = 0; i < 4 && (await p.getByText('Tap anywhere to close').first().isVisible()); i++) {
+    await p.getByText('Tap anywhere to close').first().click();
+    await sleep(600);
+  }
+  await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach((d) => d.close()));
+}
+
+async function startPractice(p, game) {
+  await p.goto(BASE + '/' + game + '/?practice=1', { waitUntil: 'load', timeout: 45000 });
+  await need(p, '#kdPracticeBar');
+  await sleep(1500);
+  const start = p.locator('#startBtn:visible, #playDaily:visible').first();
+  if (await start.count()) await start.click({ timeout: 5000 }).catch(() => {});
+}
+
+async function fixes(p) {
+  if (TARGET !== 'staging') return;
+  await p.setViewportSize({ width: 375, height: 667 });
+
+  await startPractice(p, 'staircase');
+  // Practice reuses past days, so there may be nothing to play yet.
+  if (await p.locator('#input').isVisible()) {
+    await p.fill('#input', 'abcdefghij');
+    await sleep(500);
+    const slot = await p.locator('#stairs .slot').first().boundingBox();
+    expect(Math.abs(slot.width - slot.height) <= 1.5, 'Staircase steps are not square while typing: ' + slot.width + ' x ' + slot.height);
+  } else console.log('::warning title=' + TARGET + ' fixes::no Staircase practice category, so the square steps were not checked');
+
+  await startPractice(p, 'word-chain');
+  await need(p, '#input');
+  for (let i = 0; i < 3; i++) {
+    const letter = (await p.locator('#needLetter').innerText()).trim().toLowerCase();
+    await p.fill('#input', WORDS[letter] || 'apple');
+    await p.press('#input', 'Enter');
+    await sleep(1500);
+    await closePopups(p);
+  }
+  const ninja = p.locator('#chain .kd-ninja-fig');
+  if (await ninja.count()) {
+    const top = (await ninja.first().boundingBox()).y;
+    const edge = (await p.locator('#chain').boundingBox()).y;
+    expect(top >= edge - 2, 'the Word Chain ninja is cut off by ' + Math.round(edge - top) + 'px');
+  }
+  await closePopups(p);
+  await p.locator('#finish:visible, #kdFinish:visible').first().click();
+  const home = p.getByRole('button', { name: 'Back home' }).last();
+  await home.waitFor({ state: 'visible', timeout: 15000 });
+  await home.click();
+  await need(p, '.pill');
+
+  await startPractice(p, 'madehere');
+  await need(p, '#lockBtn');
+  await sleep(1500);
+  const globe = await p.locator('#globeWrap').boundingBox();
+  await p.mouse.click(globe.x + globe.width / 2, globe.y + globe.height / 2);
+  await need(p, '.kd-kunai', 10000);
+  await p.screenshot({ path: path.join(OUT, 'fix-pin.png') });
+
+  await startPractice(p, 'orderup');
+  await need(p, '.ou-round');
+  await p.locator('.ou-round').waitFor({ state: 'hidden', timeout: 15000 });
+  await need(p, '#hearts');
+  await need(p, '#streakRow');
+
+  // The streak flame sits beside the title, not over it.
+  await p.goto(BASE + '/', { waitUntil: 'load', timeout: 45000 });
+  await need(p, '.pill');
+  await sleep(1500);
+  for (const width of [320, 375, 390]) {
+    await p.setViewportSize({ width, height: 700 });
+    const gap = await p.evaluate(() => {
+      const pill = document.getElementById('streak-pill');
+      pill.hidden = false;
+      if (window.KDRewards) pill.innerHTML = window.KDRewards.flame(12, 22);
+      return pill.getBoundingClientRect().left - document.querySelector('.site-chrome-brand').getBoundingClientRect().right;
+    });
+    expect(gap >= 0, 'the streak flame covers the title by ' + Math.round(-gap) + 'px at ' + width + ' wide');
+  }
+
+  // Try again only shows when today's ranking cannot load, so make that happen.
+  await p.route('**/api/orderup**', (r) => r.abort());
+  await p.goto(BASE + '/orderup/?practice=1', { waitUntil: 'load', timeout: 45000 });
+  await need(p, '#retry', 30000);
+  const colour = await p.locator('#retry').evaluate((n) => getComputedStyle(n).backgroundColor);
+  expect(colour !== 'rgba(0, 0, 0, 0)', 'Try again has no button colour');
+  await p.unroute('**/api/orderup**');
+}
+
 const PAGES = [
   ['home', '', async (p) => need(p, '.pill')],
   ['staircase', 'staircase/', wordGame],
@@ -326,6 +418,7 @@ const PAGES = [
   ['rooms', 'word-chain/', rooms],
   ['tutorial', '', tutorial],
   ['practice', '', practice],
+  ['fixes', '', fixes, 'staging'],
   ['leaderboard', 'leaderboard.html', async (p) => need(p, '.board-card, .board-empty')],
 ];
 
