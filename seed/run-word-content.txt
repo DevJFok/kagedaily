@@ -1,1 +1,1 @@
-seed/word-content-new-theme-cuts.json
+idle
