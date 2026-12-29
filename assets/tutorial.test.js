@@ -31,10 +31,18 @@ test('each picture shows with notes, then clean, and scoring comes last', () => 
           assert.ok(note.side === 'above' || note.side === 'below' || note.y > 0, game);
           assert.ok(note.x[0] >= 0 && note.x[1] <= 375 && note.x[1] > note.x[0], game);
         }
-        assert.deepEqual(pages[i + 1], { img: p.img, clean: true });
+        if (!p.once) assert.deepEqual(pages[i + 1], { img: p.img, clean: true });
       }
     });
     assert.equal(pages[pages.length - 1].title, 'Scoring', game);
+  }
+});
+
+test('every game starts by explaining all four start buttons', () => {
+  for (const game of ['word-chain', 'staircase', 'madehere', 'orderup']) {
+    const first = T.pagesFor(game)[0];
+    assert.equal(first.img, game + '-start');
+    assert.equal(first.notes.length, 4, game);
   }
 });
 

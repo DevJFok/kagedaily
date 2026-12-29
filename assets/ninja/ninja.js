@@ -260,6 +260,26 @@
       });
     });
     place();
+    follow();
+  }
+
+  // A popup can move without changing size or telling anyone (a phone's toolbar sliding, a photo
+  // loading), so while one is open its figure is checked every frame and re-placed if it has moved.
+  var following = false;
+  function follow() {
+    if (following) return;
+    var open = false, moved = false;
+    placed.forEach(function (d) {
+      var r = d.card.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      open = true;
+      var key = [r.left, r.top, r.right].join();
+      if (key !== d.at) { d.at = key; moved = true; }
+    });
+    if (moved) place();
+    if (!open) return;
+    following = true;
+    root.requestAnimationFrame(function () { following = false; follow(); });
   }
 
   function place() {
