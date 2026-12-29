@@ -270,3 +270,6 @@ body:not(.kd-round) > #app:has(~ .kd-about) { flex: 0 0 auto !important; height:
 body:not(.kd-round) > #app ~ #start:not(#_), body:not(.kd-round) > #app ~ #end.overlay-card:not(#_), body.kd-ninja.kd-g-orderup:not(.kd-round) .kd-cover { position: absolute; top: 0; bottom: auto; height: var(--vvh, 100dvh); }
 /* OrderUp is an ordinary scrolling page: keep the text below the first screen so the start card doesn't dim it. */
 body.kd-ninja.kd-g-orderup:not(.kd-round) > main.wrap { min-height: calc(var(--vvh, 100dvh) - 56px); }
+/* Dragging on the home page and the word games no longer highlights text. Reading pages stay selectable. */
+body.kd-g-home, .kd-g-staircase #app, .kd-g-chain #app { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+body.kd-g-home input, body.kd-g-home textarea, .kd-g-staircase #app input, .kd-g-chain #app input { -webkit-user-select: text; user-select: text; }

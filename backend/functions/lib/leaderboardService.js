@@ -292,7 +292,14 @@ function stripUid(row) {
 // Public rows for the homepage. Optional meUid adds `me` (full-board rank, even outside the limit).
 // extra(uid), if given, adds fields (streak, champion) to each row before the uid is removed.
 function formatBoard(docs, limit, view, meUid, date, extra) {
+  // Equal scores share a place (1, 1, 1, 4). The order among them stays: whoever got there first.
   const ranked = rankAll(docs, view, date);
+  const scoreOn = (row) => (normalizeView(view) === 'overall' ? row.overall : row.score);
+  let place = 0;
+  ranked.forEach((row, i) => {
+    if (!i || scoreOn(row) !== scoreOn(ranked[i - 1])) place = i + 1;
+    row.rank = place;
+  });
   const open = (row) => stripUid(extra && row.uid ? { ...row, ...extra(row.uid) } : row);
   const entries = ranked.slice(0, normalizeLimit(limit)).map(open);
   let me = null;

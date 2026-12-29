@@ -158,3 +158,6 @@ body.kd-ninja.kd-g-orderup .overlay { background: rgba(14, 18, 30, 0.9); }
   .kd-g-orderup .arrows button { width: 36px; height: 36px; }
   .ou-next { padding-left: 22px; }
 }
+/* A missed block sits where it belongs but keeps a red edge and a cross, so it never reads as a right answer. */
+.kd-g-orderup .block.missed { border-color: #c4122f; background: #fbe3e6; color: var(--kd-ink); box-shadow: 0 3px 0 #c4122f; }
+.kd-g-orderup .block.missed::before { content: "✕"; order: 3; flex: 0 0 20px; height: 20px; border-radius: 50%; background: #c4122f; color: #fff; font-size: 12px; display: flex; align-items: center; justify-content: center; }

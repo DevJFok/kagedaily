@@ -353,7 +353,9 @@
     doc.body.insertBefore(box, doc.body.firstChild);
     if (xmas) {
       var lights = '';
-      for (var k = 0; k < 12; k++) {
+      // Enough strands to reach the right edge on any screen.
+      var strands = Math.max(12, Math.ceil((root.innerWidth || 780) / 65));
+      for (var k = 0; k < strands; k++) {
         var x = k * 65;
         lights += '<path d="M' + x + ',3 q32,8 65,0" fill="none" stroke="#2f7d5a" stroke-width="1.6"/>';
         [0.25, 0.5, 0.75].forEach(function (u, n) {
@@ -361,7 +363,7 @@
           lights += '<ellipse cx="' + (x + 65 * u) + '" cy="' + (6 + 16 * u * (1 - u)) + '" rx="2.2" ry="3" fill="' + c + '"/>';
         });
       }
-      doc.body.appendChild(svg(780, 16, '0 0 780 16', lights, 'kd-lights'));
+      doc.body.appendChild(svg(strands * 65, 16, '0 0 ' + strands * 65 + ' 16', lights, 'kd-lights'));
     }
   }
 

@@ -222,7 +222,9 @@
               var w = container.clientWidth, h = container.clientHeight, at = path[56];
               for (var i = 32; i <= 56; i++) {
                 var pt = map.project(path[i]);
-                if (pt.x > 80 && pt.x < w - 80 && pt.y > 40 && pt.y < h * 0.4) { at = path[i]; break; }
+                // The top corner holds the map's credit badge.
+                var badge = pt.y < 70 && pt.x > w - 210;
+                if (pt.x > 80 && pt.x < w - 80 && pt.y > 40 && pt.y < h * 0.4 && !badge) { at = path[i]; break; }
               }
               setLabel(at, line.label, line.color);
             }

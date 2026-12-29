@@ -212,6 +212,8 @@
     });
   }
 
+  function kindOf(b) { return b.given ? 'given' : b.miss ? 'missed' : 'placed'; }
+
   function blockNode(b, cls) {
     var li = el('li', 'block ' + cls);
     li.setAttribute('data-name', b.name);
@@ -440,7 +442,7 @@
     list.className = 'stack' + (state.placed >= 15 ? ' size-small' : state.placed >= 8 ? ' size-mid' : '');
     state.stack.forEach(function (b) {
       // The free starting block stays beige: the player did not place it.
-      list.appendChild(blockNode(b, b.given ? 'given' : 'placed'));
+      list.appendChild(blockNode(b, kindOf(b)));
     });
     if (state.missed) {
       var wrong = blockNode(state.missed, 'wrong');
@@ -457,6 +459,17 @@
     $('resultsBtn').hidden = !state.over;
     $('resultsBtn').textContent = state.day_over ? 'See result' : 'Next topic';
     arrowState();
+    keepInView();
+  }
+
+  // On a short screen a long topic title can push the new block under the bottom button: bring it up.
+  function keepInView() {
+    root.requestAnimationFrame(function () {
+      var a = $('active'), button = $('placeBtn');
+      if (!a || button.hidden || !$('startGate').hidden) return;
+      var over = a.getBoundingClientRect().bottom + 12 - button.getBoundingClientRect().top;
+      if (over > 0) root.scrollBy(0, over);
+    });
   }
 
   function activeIndex() { return Array.prototype.indexOf.call($('stack').children, $('active')); }
@@ -550,7 +563,7 @@
     // Show the values for blocks that had none before the first placement.
     before.forEach(function (b) {
       var at = have.indexOf(b.name);
-      if (at >= 0 && b.display) list.replaceChild(blockNode(b, b.given ? 'given' : 'placed'), list.children[at]);
+      if (at >= 0 && b.display) list.replaceChild(blockNode(b, kindOf(b)), list.children[at]);
     });
     var wrong = blockNode(block, 'wrong');
     list.insertBefore(wrong, list.children[index] || null);
@@ -837,7 +850,7 @@
   $('resultClose').onclick = function () { $('result').close(); };
   $('startBtn').onclick = function () {
     $('startGate').hidden = true;
-    if (state && state.day_over) showResult(); else { document.body.classList.add('kd-round'); announceRound(); }
+    if (state && state.day_over) showResult(); else { document.body.classList.add('kd-round'); announceRound(); keepInView(); }
   };
 
   // Each account has its own run, so reload when the player signs in or out.

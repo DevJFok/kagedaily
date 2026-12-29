@@ -264,6 +264,8 @@
   function practiceFeedback(result) {
     if (!P || state.mode !== 'practice') return;
     var wrong = scoring.MAX_ROUND - result.score > 10;
+    var close = result.km <= 500;
+    if (!wrong && !close) return;
     if (!P.first('madehere', wrong ? 'wrong' : 'right')) return;
     var far = scoring.formatDistance(result.km);
     P.popup(wrong
