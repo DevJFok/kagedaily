@@ -48,14 +48,14 @@
     ],
     orderup: [
       { img: 'orderup-1', notes: [
-        n([41, 383, 364, 453], 'above', [10, 242], 'Drag the new block to where it belongs, highest on top.'),
-        n([264, 394, 351, 436], 'above', [250, 372], 'Or move it with the arrows.'),
-        n([16, 507, 359, 565], 'below', [110, 265], 'Press Place it.'),
-        n([44, 478, 181, 500], 'right', [192, 370], 'What the next correct block is worth.', 489)] },
+        n([41, 337, 364, 407], 'above', [10, 242], 'Drag the new block to where it belongs, highest on top.'),
+        n([264, 348, 351, 390], 'above', [250, 372], 'Or move it with the arrows.'),
+        n([16, 461, 359, 519], 'below', [110, 265], 'Press Place it.'),
+        n([44, 432, 181, 454], 'right', [192, 370], 'What the next correct block is worth.', 443)] },
       { img: 'orderup-2', notes: [
-        n([46, 317, 359, 369], 'above', [40, 335], 'Red: a miss. Miss your very first block of a topic and you still carry on, with no points for it.'),
-        n([46, 378, 359, 430], 'below', [40, 335], 'Green: in its right place. After that first block, a miss ends the topic.')] },
-      { title: 'Scoring', lines: ['Blocks 1 to 10: 2 points each.', 'Blocks 11 to 20: 3 points each.', '50 a topic, 100 a day.'] },
+        n([46, 272, 359, 324], 'above', [40, 335], 'Red: a miss costs a life. The block moves to its correct spot and you carry on.'),
+        n([46, 333, 359, 385], 'below', [40, 335], 'Green: in its right place. 3 in a row wins a life back.')] },
+      { title: 'Scoring', lines: ['Blocks 1 to 5: 2 points each.', 'Blocks 6 to 10: 4 points each.', 'Blocks 11 to 15: 6 points each.', 'Blocks 16 to 20: 8 points each.', 'A miss scores 0. 100 in all.', '5 lives. 3 right in a row earns one back, up to 5.'] },
     ],
   };
 

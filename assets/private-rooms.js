@@ -364,7 +364,8 @@
       var ready = L.resultsReady(players, lastRoom.startAt, serverNow(), roomRoundMs());
       if (!ready) viewUid = null;
       showOnly('roomResults');
-      var list = L.rankPlayers(players);
+      var timeUp = serverNow() >= lastRoom.startAt + roomRoundMs() + L.RESULT_GRACE_MS;
+      var list = L.rankPlayers(players, timeUp);
       // Winner or winners get the crown, everyone else the clown, once all the scores are in.
       var best = list.length && list[0].score !== null ? list[0].score : null;
       var ol = $('roomRank');
@@ -575,7 +576,14 @@
     bind();
     openInvite();
 
-    var api = { finished: finished, enabled: enabled, open: openChoice };
+    // Points so far, shown for a player who is still going when a long round's time runs out.
+    function progress(total) {
+      if (!roomRef || myDone) return;
+      var mine = (lastRoom && lastRoom.players && lastRoom.players[uid]) || {};
+      roomRef.child('players/' + uid).update({ name: mine.name || myName || 'player', joinedAt: mine.joinedAt || stamp(), sofar: total }).catch(function () {});
+    }
+
+    var api = { finished: finished, progress: progress, enabled: enabled, open: openChoice };
     root[apiName] = api;
     return api;
   }

@@ -1,7 +1,6 @@
-// OrderUp practice: past days' topics, nothing saved. The browser holds the run and sends it back each turn,
-// so practice costs no writes. A miss keeps the block (the player chooses to carry on) but earns nothing for it.
-const { PLACEMENTS, PER_DAY, scoreFor, shuffle, stackOf, view, currentRound, dayOver } = require('./orderupService');
-const { iconFor } = require('./orderupIcons');
+// OrderUp practice: a past day's topic, played by the daily rules, nothing saved. The browser holds the run and
+// sends it back each turn, so practice costs no writes.
+const { PLACEMENTS, PER_DAY, LIVES, shuffle, view, judge } = require('./orderupService');
 
 const REF = /^(\d{4}-\d{2}-\d{2}):([a-z0-9-]{1,60})$/;
 const whole = (v, max) => (Number.isInteger(v) && v >= 0 && v <= max ? v : 0);
@@ -16,10 +15,20 @@ function pick(days, today, random = Math.random) {
   return shuffle([...out.values()], random).slice(0, PER_DAY);
 }
 
-// Rebuilds the two topics from what the browser sent. Anything malformed gives null.
+// A run as the browser sent it back, held inside what the rules allow. Also used by private rooms.
+function heldRound(input) {
+  const r = input || {};
+  const placed = whole(r.placed, PLACEMENTS);
+  const lives = Number.isInteger(r.lives) && r.lives >= 0 && r.lives <= LIVES ? r.lives : LIVES;
+  const correct = whole(r.correct, placed);
+  return { placed, lives, correct, streak: whole(r.streak, 2), points: whole(r.points, 100),
+    over: lives === 0 || placed === PLACEMENTS, won: placed === PLACEMENTS && lives > 0 };
+}
+
+// Rebuilds the game from what the browser sent. Anything malformed gives null.
 async function load(input, today, readDay) {
   const refs = input && Array.isArray(input.refs) ? input.refs : [];
-  if (!refs.length || refs.length > PER_DAY || new Set(refs).size !== refs.length) return null;
+  if (!refs.length || refs.length > PER_DAY) return null;
   const banned = new Set(today.topics.map((t) => t.topic_id));
   const topics = [];
   for (const ref of refs) {
@@ -30,29 +39,8 @@ async function load(input, today, readDay) {
     if (!topic) return null;
     topics.push(topic);
   }
-  const rounds = topics.map((_, i) => {
-    const r = (input.rounds && input.rounds[i]) || {};
-    const placed = whole(r.placed, PLACEMENTS);
-    return { placed, lost: whole(r.lost, scoreFor(placed)), over: placed === PLACEMENTS, won: placed === PLACEMENTS, forgiven: false };
-  });
-  return { refs, day: { date: today.date, topics }, run: { rounds, recorded: true } };
-}
-
-function judge(day, run, round, step, index) {
-  if (dayOver(run)) return { status: 200, run, correct: null, slip: null };
-  if (round !== currentRound(run) || step !== run.rounds[round].placed + 1) return { status: 409, run, correct: null, slip: null };
-  const r = run.rounds[round];
-  if (!Number.isInteger(index) || index < 0 || index > r.placed + 1) return { status: 400, run, correct: null, slip: null };
-  const topic = day.topics[round];
-  const block = topic.items[step];
-  const right = stackOf(topic, r.placed).filter((i) => i.value > block.value).length;
-  const correct = index === right;
-  const placed = r.placed + 1;
-  const done = placed === PLACEMENTS;
-  const rounds = run.rounds.slice();
-  rounds[round] = { placed, lost: (r.lost || 0) + (correct ? 0 : placed), over: done, won: done, forgiven: false };
-  const slip = correct ? null : { name: block.name, display: block.display, icon: iconFor(topic.topic_id, block), correct_index: right };
-  return { status: 200, run: { ...run, rounds }, correct, slip };
+  const rounds = topics.map((_, i) => heldRound(input.rounds && input.rounds[i]));
+  return { refs, day: { date: today.date, rules: 'lives', topics }, run: { rounds, recorded: true } };
 }
 
 // One request. body is null for a new practice game; with no step it only redraws the current one.
@@ -65,14 +53,15 @@ async function handle({ today, body, readDay, pastDays, random }) {
   let status = 200;
   let correct = null;
   let slip = null;
+  let life = false;
   let round;
   if (body && body.step !== undefined) {
     round = Number(body.round);
-    ({ run, status, correct, slip } = judge(game.day, run, round, Number(body.step), Number(body.index)));
+    ({ run, status, correct, slip = null, life = false } = judge(game.day, run, round, Number(body.step), Number(body.index)));
     if (status === 400) return { status, body: { ok: false, error: 'bad placement' } };
   }
-  const practice = { refs: game.refs, rounds: run.rounds.map((r) => ({ placed: r.placed, lost: r.lost || 0 })) };
-  return { status, body: { ...view(game.day, run, status === 200 ? round : undefined), correct, slip, practice } };
+  const practice = { refs: game.refs, rounds: run.rounds.map(({ placed, lives, correct: right, streak, points }) => ({ placed, lives, correct: right, streak, points })) };
+  return { status, body: { ...view(game.day, run, status === 200 ? round : undefined), correct, slip, life, practice } };
 }
 
-module.exports = { pick, load, judge, handle };
+module.exports = { pick, load, handle, heldRound };

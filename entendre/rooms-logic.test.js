@@ -74,3 +74,9 @@ test('results wait for every score, then fall back after the grace period', () =
   assert.strictEqual(R.resultsReady(players, start, 60000, 60000), false);
   assert.strictEqual(R.resultsReady(players, start, 60000 + R.RESULT_GRACE_MS, 60000), true);
 });
+
+test('after time is up, a player still going counts with the points so far', () => {
+  const players = { a: { name: 'A', score: 10 }, b: { name: 'B', sofar: 24 }, c: { name: 'C' } };
+  assert.deepStrictEqual(R.rankPlayers(players).map((p) => p.score), [10, null, null]);
+  assert.deepStrictEqual(R.rankPlayers(players, true).map((p) => [p.name, p.score]), [['B', 24], ['A', 10], ['C', null]]);
+});

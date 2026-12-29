@@ -57,6 +57,7 @@
             "joinedAt": { ".validate": "newData.isNumber()" },
             "score": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 6000" },
             "finishedAt": { ".validate": "newData.isNumber()" },
+            "sofar": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 6000" },
             "breakdown": {
               "$field": { ".validate": "$field.matches(/^(aOnlyCount|aOnlyPoints|bOnlyCount|entendreCount|multiplier|entendreMultiplier|total)$/) && newData.isNumber() && newData.val() >= 0" }
             },
