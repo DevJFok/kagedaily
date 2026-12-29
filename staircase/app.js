@@ -588,6 +588,7 @@
       if (root.ReviewQueue) root.ReviewQueue.add(word, state.daily.category, 'staircase');
       return;
     }
+    var scoreBefore = scoreNow();
     state.fills[len] = word;
     persistFills();
     say(isRare(word) ? 'Uncommon word! +' + root.StaircaseScoring.RARE_BONUS + ' bonus' : '');
@@ -599,6 +600,7 @@
     $('input').value = '';
     flashLenSuccess(len);
     floatPoints(len);
+    if (root.KDNinja) root.KDNinja.hit({ el: document.querySelector('#score .score-num') || $('score'), from: rungOf(len) && rungOf(len).querySelector('.slots'), before: scoreBefore, after: scoreNow() });
     if (len === Math.max.apply(null, state.daily.lengths) || Object.keys(state.fills).length === state.daily.lengths.length) confetti();
     $('input').focus();
     if (PRACTICE) {

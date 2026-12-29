@@ -533,6 +533,7 @@
       }
       return;
     }
+    var scoreBefore = state.chain.length ? statsNow().score : 0;
     state.chain.push(res.word);
     state.used.add(res.word);
     persistChain();
@@ -544,6 +545,11 @@
     updateLiveStats();
     updateRequired();
     renderChain(true);
+    // The score's shuriken leaves once the word's own throw has landed.
+    if (root.KDNinja) {
+      var words = document.querySelectorAll('#chain .chain-word');
+      root.KDNinja.hit({ el: document.querySelector('#score .score-num'), from: words[words.length - 1], before: scoreBefore, after: statsNow().score, delay: themed(res.word) ? 110 : 260 });
+    }
     replay($('needLetter'), 'jump');
     $('input').value = '';
     updateLenCounter();

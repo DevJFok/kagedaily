@@ -476,6 +476,10 @@
       busy = false;
       render();
       if (data.correct) { celebrate(placedName, gained); praise(placedName); }
+      if (data.correct && root.KDNinja) {
+        var placedBlock = [].filter.call($('stack').children, function (n) { return n.getAttribute('data-name') === placedName; })[0];
+        root.KDNinja.hit({ el: $('points'), from: placedBlock, before: state.day_score - gained, after: state.day_score });
+      }
       if (data.over) {
         message(data.correct ? 'All ' + data.total + ' placed!' : '');
         resultTimer = setTimeout(showResult, PAUSE_MS);

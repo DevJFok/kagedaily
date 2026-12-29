@@ -178,7 +178,8 @@
     $('lockBtn').hidden = true;
     $('clearPin').hidden = true;
     $('nextBtn').hidden = true;
-    $('scoreLabel').textContent = String(state.total);
+    // The score on the game screen moves once the answer card is closed.
+    owed = { before: state.total - result.score, after: state.total };
     $('revealKicker').textContent = product.name;
     $('revealTitle').textContent = result.site
       ? (result.site.city + ', ' + result.site.country)
@@ -247,14 +248,32 @@
   }
 
   // Closing the card shows the map with the answer pins and the Next button.
+  var owed = null;
+  function payScore(from) {
+    if (!owed) return;
+    var due = owed;
+    owed = null;
+    $('scoreLabel').textContent = String(due.after);
+    if (root.KDNinja && from) root.KDNinja.hit({ el: $('scoreLabel'), from: from, before: due.before, after: due.after });
+  }
+  // The pin's box, read before the globe clears it for the next round.
+  function pinBox() {
+    var pin = document.querySelector('.kd-kunai') || $('globe');
+    var box = pin && pin.getBoundingClientRect();
+    return box && box.width ? box : null;
+  }
+
   function closeReveal() {
     show('reveal', false);
     if (state && !state.done && state.results.length > state.round) $('nextBtn').hidden = false;
+    payScore(pinBox());
   }
 
   function nextRound() {
     show('reveal', false);
+    var from = pinBox();
     if (state.round + 1 >= state.products.length) {
+      payScore(null);
       finish();
       return;
     }
@@ -267,6 +286,7 @@
     $('nextBtn').hidden = true;
     setHud();
     persist();
+    payScore(from);
   }
 
   // The next game still to be played today, if any.
