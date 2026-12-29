@@ -226,9 +226,8 @@ body.kd-ninja.kd-g-page .lb-pop .lb-pic { background: #1b2236; color: #f4efe6; }
 @media (prefers-reduced-motion: reduce) { .ou-round-card { animation: none; } }
 
 /* OrderUp: the streak bar toward a life back */
-.ou-streak-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin: 0 0 8px; }
+.ou-streak-row { display: flex; margin: 0 0 8px; }
 .ou-streak-row[hidden] { display: none; }
-.ou-streak-row > b { font-size: 0.85rem; white-space: nowrap; }
 .ou-streak { display: flex; flex-direction: column; gap: 4px; font: 700 0.75rem var(--kd-text); }
 .ou-streak.off { visibility: hidden; } /* keeps its place, so nothing shifts when a life is lost */
 .ou-streak.near > #streakLabel { color: #ff7a45; }
