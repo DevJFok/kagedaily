@@ -141,7 +141,7 @@
     'word-chain': { lead: 'Start each word with the last letter of the one before.', art: 'chain', foot: '⭐ Theme words count double. You have one minute.' },
     staircase: { lead: 'Fill each step with a word from today’s category.', art: 'steps', foot: 'Any order, one word per step. You have one minute.' },
     madehere: { lead: 'Where was it made? Turn the globe and tap to drop your pin.', art: 'pin', foot: '5 products. The closer your pin, the more points.' },
-    orderup: { lead: 'Drag each new block into place, highest on top.', art: 'hearts', foot: 'A miss costs a life. 3 right in a row wins one back.' },
+    orderup: { lead: 'Drag each new block into place, highest on top.', art: 'hearts', foot: 'A miss costs a life. A streak of 3 wins one back.' },
   };
 
   var api = { INTROS: INTROS, GUIDES: GUIDES, pagesFor: pagesFor, place: place, gameFromPath: gameFromPath, isNewPlayer: isNewPlayer };
