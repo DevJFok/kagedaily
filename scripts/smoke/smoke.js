@@ -275,7 +275,7 @@ async function rooms(p) {
   expect(!failed.length, failed.join(' | '));
 }
 
-// A first visit opens the How to play pages; the arrows move through them.
+// A first visit opens the short How to play; the full guide's arrows move through its pages.
 async function tutorial(p) {
   if (TARGET !== 'staging') return;
   const context = await p.context().browser().newContext({ viewport: { width: 375, height: 667 } });
@@ -284,6 +284,11 @@ async function tutorial(p) {
     for (const game of ['word-chain', 'staircase', 'madehere', 'orderup']) {
       const page = await context.newPage();
       await page.goto(BASE + '/' + game + '/', { waitUntil: 'load', timeout: 45000 });
+      // A first visit gets one short page with a Play button; the full guide stays in the menu.
+      await need(page, '#howto-intro[open]');
+      await page.click('#howto-intro form button');
+      expect(!(await seen(page, '#howto-intro')), game + ' short How to play did not close');
+      await page.evaluate(() => document.getElementById('howto').showModal());
       await need(page, '#howto[open]');
       let pages = 1;
       while (await page.locator('#howto [aria-label="Next page"]').isEnabled()) {
@@ -297,7 +302,7 @@ async function tutorial(p) {
       await page.click('#howto form button:not(.tut-practice)');
       await page.reload();
       await sleep(2000);
-      expect(!(await seen(page, '#howto[open]')), game + ' tutorial opened again on a second visit');
+      expect(!(await seen(page, '#howto-intro')), game + ' tutorial opened again on a second visit');
       await page.close();
     }
   } finally {
