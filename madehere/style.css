@@ -222,6 +222,10 @@ body {
 #reveal .fact { font-size: 13px; line-height: 1.35; margin: 6px 0 0; }
 #reveal .sites { font-size: 11.5px; margin: 4px 0; }
 #reveal .card .btn { flex: 0 0 auto; margin-top: auto; position: static; }
+/* No frame around the answer's picture. A product without a photo shows its emoji large in the same space. */
+#reveal .photo img { background: transparent; }
+#reveal .card > .photo-fallback:not([hidden]) { container-type: size; align-items: center; margin: 6px 0 0; }
+#reveal .photo-fallback span { font-size: min(150px, 80cqh, 60cqw); line-height: 1; }
 
 
 /* Ninja night */
