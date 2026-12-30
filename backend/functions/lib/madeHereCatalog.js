@@ -14,7 +14,7 @@ const CONTINENTS = [
   'Africa', 'Antarctica', 'Asia', 'Europe', 'North America', 'Oceania', 'South America',
 ];
 const MIN_SITES = 1;
-const MAX_SITES = 4;
+const MAX_SITES = 5;
 
 function continentOf(lat, lon) {
   if (lat < -60) return 'Antarctica';
@@ -91,7 +91,7 @@ function validateProduct(body, opts) {
   if (fact.length > 500) return { ok: false, error: 'fact is too long' };
   const locations = Array.isArray(src.locations) ? src.locations : [];
   if (locations.length < MIN_SITES || locations.length > MAX_SITES) {
-    return { ok: false, error: 'add 1 to 4 manufacturing sites' };
+    return { ok: false, error: 'add 1 to 5 manufacturing sites' };
   }
   const sites = [];
   for (let i = 0; i < locations.length; i++) {

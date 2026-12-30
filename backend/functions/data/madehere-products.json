@@ -15,13 +15,6 @@
           "continent": "Asia"
         },
         {
-          "lat": 12.8406,
-          "lon": 80.1534,
-          "city": "Sriperumbudur",
-          "country": "India",
-          "continent": "Asia"
-        },
-        {
           "lat": 13.248,
           "lon": 77.713,
           "city": "Devanahalli",
@@ -83,15 +76,8 @@
       "id": "boeing-787",
       "name": "Boeing 787 Dreamliner",
       "emoji": "✈️",
-      "fact": "Boeing finishes 787s in Everett, Washington, and North Charleston, South Carolina.",
+      "fact": "Boeing now assembles every 787 in North Charleston, South Carolina.",
       "locations": [
-        {
-          "lat": 47.923,
-          "lon": -122.272,
-          "city": "Everett",
-          "country": "United States",
-          "continent": "North America"
-        },
         {
           "lat": 32.898,
           "lon": -80.0406,
@@ -108,7 +94,7 @@
       "id": "lego",
       "name": "LEGO bricks",
       "emoji": "🧱",
-      "fact": "LEGO moulds bricks in Denmark, Hungary, Mexico, and China, among other plants.",
+      "fact": "LEGO moulds bricks in Denmark, Hungary, Mexico, China and Vietnam.",
       "locations": [
         {
           "lat": 55.733,
@@ -136,6 +122,13 @@
           "lon": 120.76,
           "city": "Jiaxing",
           "country": "China",
+          "continent": "Asia"
+        },
+        {
+          "lat": 11.17,
+          "lon": 106.65,
+          "city": "Binh Duong",
+          "country": "Vietnam",
           "continent": "Asia"
         }
       ],
@@ -304,15 +297,8 @@
       "locations": [
         {
           "lat": 46.19,
-          "lon": 6.14,
-          "city": "Plan-les-Ouates",
-          "country": "Switzerland",
-          "continent": "Europe"
-        },
-        {
-          "lat": 47.14,
-          "lon": 7.25,
-          "city": "Biel/Bienne",
+          "lon": 6.13,
+          "city": "Geneva",
           "country": "Switzerland",
           "continent": "Europe"
         }
@@ -325,7 +311,7 @@
       "id": "nutella",
       "name": "Nutella",
       "emoji": "🍫",
-      "fact": "Ferrero still makes Nutella in Alba, Italy, and at plants such as Villers-Écalles in France and Brzeg in Poland.",
+      "fact": "Ferrero still makes Nutella in Alba, Italy, and at plants such as Villers-Écalles in France.",
       "locations": [
         {
           "lat": 44.7,
@@ -339,13 +325,6 @@
           "lon": 0.95,
           "city": "Villers-Écalles",
           "country": "France",
-          "continent": "Europe"
-        },
-        {
-          "lat": 50.86,
-          "lon": 17.47,
-          "city": "Brzeg",
-          "country": "Poland",
           "continent": "Europe"
         }
       ],
@@ -432,19 +411,12 @@
       "id": "gibson-les-paul",
       "name": "Gibson Les Paul",
       "emoji": "🎵",
-      "fact": "Gibson’s USA Les Pauls come from Nashville, with acoustic work long associated with Bozeman, Montana.",
+      "fact": "Gibson’s USA Les Pauls are built in Nashville.",
       "locations": [
         {
           "lat": 36.162,
           "lon": -86.781,
           "city": "Nashville",
-          "country": "United States",
-          "continent": "North America"
-        },
-        {
-          "lat": 45.677,
-          "lon": -111.043,
-          "city": "Bozeman",
           "country": "United States",
           "continent": "North America"
         }
@@ -488,13 +460,6 @@
           "lat": 49.948,
           "lon": 3.416,
           "city": "Fresnoy-le-Grand",
-          "country": "France",
-          "continent": "Europe"
-        },
-        {
-          "lat": 49.922,
-          "lon": 3.388,
-          "city": "Fresnoy-le-Grand enameling",
           "country": "France",
           "continent": "Europe"
         }
@@ -628,19 +593,12 @@
       "name": "Chanel No. 5",
       "emoji": "🧴",
       "practiceOnly": true,
-      "fact": "Chanel produces No. 5 in France, including perfume operations tied to Grasse and Compiègne.",
+      "fact": "Chanel now makes its perfumes, No. 5 included, at Venette in northern France.",
       "locations": [
         {
-          "lat": 43.66,
-          "lon": 6.92,
-          "city": "Grasse",
-          "country": "France",
-          "continent": "Europe"
-        },
-        {
-          "lat": 49.42,
-          "lon": 2.83,
-          "city": "Compiègne",
+          "lat": 49.4,
+          "lon": 2.8,
+          "city": "Venette",
           "country": "France",
           "continent": "Europe"
         }
@@ -648,25 +606,6 @@
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/CHANEL_No5_parfum.jpg?width=500",
       "image_page": "https://commons.wikimedia.org/wiki/File:CHANEL_No5_parfum.jpg",
       "image_credit": "arz · Public domain"
-    },
-    {
-      "id": "canon-eos-r5-mark-ii",
-      "name": "Canon EOS R5 Mark II",
-      "emoji": "📷",
-      "practiceOnly": true,
-      "fact": "Canon's 2024 full-frame mirrorless flagship of the R5 line is made in Japan.",
-      "locations": [
-        {
-          "lat": 33.48,
-          "lon": 131.73,
-          "city": "Kunisaki",
-          "country": "Japan",
-          "continent": "Asia"
-        }
-      ],
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Canon_EOS_R5_Mark_II_%28front%2C_no_body_cap%29.jpg?width=500",
-      "image_page": "https://commons.wikimedia.org/wiki/File:Canon_EOS_R5_Mark_II_%28front%2C_no_body_cap%29.jpg",
-      "image_credit": "D. Benjamin Miller · CC0"
     },
     {
       "id": "sony-xm5",
@@ -709,13 +648,6 @@
           "lat": 51.53,
           "lon": -0.35,
           "city": "Greenford",
-          "country": "United Kingdom",
-          "continent": "Europe"
-        },
-        {
-          "lat": 51.51,
-          "lon": -0.13,
-          "city": "London",
           "country": "United Kingdom",
           "continent": "Europe"
         }
@@ -868,14 +800,21 @@
       "id": "land-rover-defender-l663",
       "name": "Land Rover Defender (L663, 2020–)",
       "emoji": "🚙",
-      "fact": "The new-generation Defender left Britain: it is built in Nitra, Slovakia.",
+      "fact": "Land Rover builds the current Defender in Nitra, Slovakia, and also assembles it in Pune, India.",
       "locations": [
         {
-          "lat": 48.3069,
-          "lon": 18.0864,
+          "lat": 48.31,
+          "lon": 18.09,
           "city": "Nitra",
           "country": "Slovakia",
           "continent": "Europe"
+        },
+        {
+          "lat": 18.52,
+          "lon": 73.86,
+          "city": "Pune",
+          "country": "India",
+          "continent": "Asia"
         }
       ],
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Land_Rover_Defender_110_D40_SE_L663_Pangea_Green_%281%29_%28cropped%29.jpg?width=500",
@@ -904,13 +843,20 @@
       "id": "ford-mustang-s650",
       "name": "Ford Mustang (S650, 2024–)",
       "emoji": "🐎",
-      "fact": "The seventh-generation Mustang is assembled in Flat Rock, Michigan.",
+      "fact": "The Mustang comes from Flat Rock, Michigan, with some special builds finished in Markham, Ontario.",
       "locations": [
         {
-          "lat": 42.0964,
-          "lon": -83.2919,
+          "lat": 42.1,
+          "lon": -83.29,
           "city": "Flat Rock",
           "country": "United States",
+          "continent": "North America"
+        },
+        {
+          "lat": 43.86,
+          "lon": -79.34,
+          "city": "Markham",
+          "country": "Canada",
           "continent": "North America"
         }
       ],
@@ -1307,12 +1253,12 @@
       "id": "vitamix-5200",
       "name": "Vitamix 5200 blender",
       "emoji": "🥤",
-      "fact": "Vitamix blenders are built in Olmsted Township, outside Cleveland.",
+      "fact": "Vitamix, a family company from the Cleveland area, assembles its blenders in Ohio.",
       "locations": [
         {
-          "lat": 41.375,
-          "lon": -81.936,
-          "city": "Olmsted Township",
+          "lat": 41.31,
+          "lon": -81.84,
+          "city": "Strongsville",
           "country": "United States",
           "continent": "North America"
         }
@@ -1693,6 +1639,13 @@
           "city": "Épernay",
           "country": "France",
           "continent": "Europe"
+        },
+        {
+          "lat": 49.02,
+          "lon": 4.05,
+          "city": "Oiry",
+          "country": "France",
+          "continent": "Europe"
         }
       ],
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mo%C3%ABt_%26_Chandon_Brut_Imp%C3%A9rial_bottle_(Fareham_Wine).jpg?width=500",
@@ -1851,7 +1804,7 @@
       "id": "parmigiano-reggiano",
       "name": "Parmigiano Reggiano",
       "emoji": "🧀",
-      "fact": "By law Parmigiano Reggiano comes only from a small area of northern Italy around Parma and Reggio Emilia.",
+      "fact": "By law Parmigiano Reggiano comes only from a set area of northern Italy around Parma and Reggio Emilia.",
       "locations": [
         {
           "lat": 44.8,
@@ -1871,6 +1824,20 @@
           "lat": 44.65,
           "lon": 10.93,
           "city": "Modena",
+          "country": "Italy",
+          "continent": "Europe"
+        },
+        {
+          "lat": 44.49,
+          "lon": 11.34,
+          "city": "Bologna",
+          "country": "Italy",
+          "continent": "Europe"
+        },
+        {
+          "lat": 45.16,
+          "lon": 10.79,
+          "city": "Mantua",
           "country": "Italy",
           "continent": "Europe"
         }
@@ -1976,7 +1943,7 @@
       "id": "john-deere-8r",
       "name": "John Deere 8R tractor",
       "emoji": "🚜",
-      "fact": "John Deere assembles its large 8R tractors in Waterloo, Iowa.",
+      "fact": "John Deere assembles large 8R tractors in Waterloo, Iowa, and in Montenegro, Brazil.",
       "locations": [
         {
           "lat": 42.49,
@@ -1984,6 +1951,13 @@
           "city": "Waterloo",
           "country": "United States",
           "continent": "North America"
+        },
+        {
+          "lat": -29.69,
+          "lon": -51.46,
+          "city": "Montenegro",
+          "country": "Brazil",
+          "continent": "South America"
         }
       ],
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/John_Deere_8R_310_tractor_MD1.jpg?width=500",
@@ -2452,6 +2426,13 @@
           "city": "Waldenbuch",
           "country": "Germany",
           "continent": "Europe"
+        },
+        {
+          "lat": 47.95,
+          "lon": 16.73,
+          "city": "Breitenbrunn",
+          "country": "Austria",
+          "continent": "Europe"
         }
       ],
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ritter_Sport_dark_chocolate_with_marzipan_2.jpg?width=500",
@@ -2565,6 +2546,932 @@
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tusker_beer_bottle_with_beer_glass,_Wikimania_2025_(01).jpg?width=500",
       "image_page": "https://commons.wikimedia.org/wiki/File:Tusker_beer_bottle_with_beer_glass,_Wikimania_2025_(01).jpg",
       "image_credit": "Bahnfrend · CC BY-SA 4.0"
+    },
+    {
+      "id": "san-pellegrino",
+      "name": "San Pellegrino sparkling water",
+      "emoji": "💧",
+      "fact": "S.Pellegrino is bottled at its source in San Pellegrino Terme, in the Italian Alps.",
+      "locations": [
+        {
+          "lat": 45.83,
+          "lon": 9.66,
+          "city": "San Pellegrino Terme",
+          "country": "Italy",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "illy-coffee",
+      "name": "illy coffee",
+      "emoji": "☕",
+      "fact": "illy roasts its coffee in Trieste, a port city with a long coffee trade.",
+      "locations": [
+        {
+          "lat": 45.63,
+          "lon": 13.81,
+          "city": "Trieste",
+          "country": "Italy",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "jameson",
+      "name": "Jameson Irish whiskey",
+      "emoji": "🥃",
+      "fact": "Jameson is distilled at Midleton in County Cork.",
+      "locations": [
+        {
+          "lat": 51.91,
+          "lon": -8.17,
+          "city": "Midleton",
+          "country": "Ireland",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "baileys",
+      "name": "Baileys Irish Cream",
+      "emoji": "🥃",
+      "fact": "Baileys is made on both sides of the Irish border, in Dublin and at Mallusk near Belfast.",
+      "locations": [
+        {
+          "lat": 53.32,
+          "lon": -6.37,
+          "city": "Dublin",
+          "country": "Ireland",
+          "continent": "Europe"
+        },
+        {
+          "lat": 54.67,
+          "lon": -5.96,
+          "city": "Mallusk",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "absolut-vodka",
+      "name": "Absolut vodka",
+      "emoji": "🍸",
+      "fact": "Absolut is made in and around Åhus, in southern Sweden.",
+      "locations": [
+        {
+          "lat": 55.93,
+          "lon": 14.29,
+          "city": "Åhus",
+          "country": "Sweden",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "tanqueray",
+      "name": "Tanqueray gin",
+      "emoji": "🍸",
+      "fact": "Tanqueray is now distilled in Scotland, at Cameronbridge in Fife.",
+      "locations": [
+        {
+          "lat": 56.19,
+          "lon": -3.06,
+          "city": "Windygates",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "patron-tequila",
+      "name": "Patrón tequila",
+      "emoji": "🌵",
+      "fact": "Patrón is made at a distillery in Atotonilco el Alto, in the highlands of Jalisco.",
+      "locations": [
+        {
+          "lat": 20.55,
+          "lon": -102.51,
+          "city": "Atotonilco el Alto",
+          "country": "Mexico",
+          "continent": "North America"
+        }
+      ]
+    },
+    {
+      "id": "appleton-rum",
+      "name": "Appleton Estate rum",
+      "emoji": "🥃",
+      "fact": "Appleton Estate rum comes from the Nassau Valley in Jamaica.",
+      "locations": [
+        {
+          "lat": 18.17,
+          "lon": -77.73,
+          "city": "Nassau Valley",
+          "country": "Jamaica",
+          "continent": "North America"
+        }
+      ]
+    },
+    {
+      "id": "shun-knife",
+      "name": "Shun chef's knife",
+      "emoji": "🔪",
+      "fact": "Shun knives are made in Seki, a Japanese city known for blades.",
+      "locations": [
+        {
+          "lat": 35.5,
+          "lon": 136.92,
+          "city": "Seki",
+          "country": "Japan",
+          "continent": "Asia"
+        }
+      ]
+    },
+    {
+      "id": "mora-knife",
+      "name": "Mora knife",
+      "emoji": "🔪",
+      "fact": "Mora knives take their name from the Swedish town where they are made.",
+      "locations": [
+        {
+          "lat": 61.01,
+          "lon": 14.54,
+          "city": "Mora",
+          "country": "Sweden",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "leatherman-wave",
+      "name": "Leatherman Wave multi-tool",
+      "emoji": "🛠️",
+      "fact": "Leatherman makes its multi-tools in Portland, Oregon.",
+      "locations": [
+        {
+          "lat": 45.52,
+          "lon": -122.68,
+          "city": "Portland",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ]
+    },
+    {
+      "id": "moccamaster",
+      "name": "Moccamaster coffee maker",
+      "emoji": "☕",
+      "fact": "Moccamaster coffee makers are built by hand in Amerongen, in the Netherlands.",
+      "locations": [
+        {
+          "lat": 52.0,
+          "lon": 5.46,
+          "city": "Amerongen",
+          "country": "Netherlands",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "baccarat-crystal",
+      "name": "Baccarat crystal",
+      "emoji": "🥂",
+      "fact": "Baccarat crystal is named after the town in eastern France where it is made.",
+      "locations": [
+        {
+          "lat": 48.45,
+          "lon": 6.74,
+          "city": "Baccarat",
+          "country": "France",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "meissen-porcelain",
+      "name": "Meissen porcelain",
+      "emoji": "🏺",
+      "fact": "Meissen has made porcelain in Germany since the early 1700s.",
+      "locations": [
+        {
+          "lat": 51.16,
+          "lon": 13.47,
+          "city": "Meissen",
+          "country": "Germany",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "murano-glass",
+      "name": "Murano glass",
+      "emoji": "🏺",
+      "fact": "Murano glass is worked on the island of Murano in the Venetian lagoon.",
+      "locations": [
+        {
+          "lat": 45.46,
+          "lon": 12.35,
+          "city": "Murano",
+          "country": "Italy",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "talavera-pottery",
+      "name": "Talavera pottery",
+      "emoji": "🏺",
+      "fact": "Certified Talavera comes from a small set of towns in Puebla and Tlaxcala, Mexico.",
+      "locations": [
+        {
+          "lat": 19.04,
+          "lon": -98.21,
+          "city": "Puebla",
+          "country": "Mexico",
+          "continent": "North America"
+        },
+        {
+          "lat": 18.91,
+          "lon": -98.43,
+          "city": "Atlixco",
+          "country": "Mexico",
+          "continent": "North America"
+        },
+        {
+          "lat": 19.06,
+          "lon": -98.31,
+          "city": "Cholula",
+          "country": "Mexico",
+          "continent": "North America"
+        },
+        {
+          "lat": 18.9,
+          "lon": -97.97,
+          "city": "Tecali de Herrera",
+          "country": "Mexico",
+          "continent": "North America"
+        },
+        {
+          "lat": 19.12,
+          "lon": -98.18,
+          "city": "San Pablo del Monte",
+          "country": "Mexico",
+          "continent": "North America"
+        }
+      ]
+    },
+    {
+      "id": "dr-martens-1460",
+      "name": "Dr. Martens 1460 (Made in England)",
+      "emoji": "🥾",
+      "fact": "The Made in England line of the 1460 boot comes from Wollaston, Northamptonshire.",
+      "locations": [
+        {
+          "lat": 52.26,
+          "lon": -0.67,
+          "city": "Wollaston",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "globe-trotter",
+      "name": "Globe-Trotter suitcase",
+      "emoji": "🧳",
+      "fact": "Globe-Trotter cases are made by hand in Hoddesdon, England.",
+      "locations": [
+        {
+          "lat": 51.76,
+          "lon": -0.01,
+          "city": "Hoddesdon",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "rickenbacker-4003",
+      "name": "Rickenbacker 4003 bass",
+      "emoji": "🎸",
+      "fact": "Rickenbacker builds its basses in Santa Ana, California.",
+      "locations": [
+        {
+          "lat": 33.75,
+          "lon": -117.87,
+          "city": "Santa Ana",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ]
+    },
+    {
+      "id": "rawlings-baseball",
+      "name": "Rawlings MLB baseball",
+      "emoji": "⚾",
+      "fact": "Major League baseballs are stitched by hand in Turrialba, Costa Rica.",
+      "locations": [
+        {
+          "lat": 9.91,
+          "lon": -83.68,
+          "city": "Turrialba",
+          "country": "Costa Rica",
+          "continent": "North America"
+        }
+      ]
+    },
+    {
+      "id": "titleist-pro-v1",
+      "name": "Titleist Pro V1 golf ball",
+      "emoji": "⛳",
+      "fact": "Titleist makes Pro V1 golf balls in Massachusetts and in Thailand.",
+      "locations": [
+        {
+          "lat": 41.64,
+          "lon": -70.93,
+          "city": "New Bedford",
+          "country": "United States",
+          "continent": "North America"
+        },
+        {
+          "lat": 12.98,
+          "lon": 101.21,
+          "city": "Pluak Daeng",
+          "country": "Thailand",
+          "continent": "Asia"
+        }
+      ]
+    },
+    {
+      "id": "brooks-b17",
+      "name": "Brooks B17 saddle",
+      "emoji": "🚲",
+      "fact": "Brooks leather saddles are made in Smethwick, near Birmingham.",
+      "locations": [
+        {
+          "lat": 52.49,
+          "lon": -1.97,
+          "city": "Smethwick",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "aston-martin-db12",
+      "name": "Aston Martin DB12",
+      "emoji": "🚗",
+      "fact": "Aston Martin builds the DB12 at Gaydon in Warwickshire.",
+      "locations": [
+        {
+          "lat": 52.19,
+          "lon": -1.48,
+          "city": "Gaydon",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "mclaren-750s",
+      "name": "McLaren 750S",
+      "emoji": "🏎️",
+      "fact": "McLaren builds the 750S at its plant in Woking, England.",
+      "locations": [
+        {
+          "lat": 51.35,
+          "lon": -0.55,
+          "city": "Woking",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "bugatti-chiron",
+      "name": "Bugatti Chiron",
+      "emoji": "🏎️",
+      "fact": "The Chiron was assembled in Molsheim, the Alsace town where Bugatti began.",
+      "locations": [
+        {
+          "lat": 48.53,
+          "lon": 7.5,
+          "city": "Molsheim",
+          "country": "France",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "koenigsegg-jesko",
+      "name": "Koenigsegg Jesko",
+      "emoji": "🏎️",
+      "fact": "Koenigsegg builds its cars in Ängelholm, in southern Sweden.",
+      "locations": [
+        {
+          "lat": 56.24,
+          "lon": 12.86,
+          "city": "Ängelholm",
+          "country": "Sweden",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "unimog",
+      "name": "Unimog truck",
+      "emoji": "🚚",
+      "fact": "The Unimog is built in Wörth am Rhein, Germany.",
+      "locations": [
+        {
+          "lat": 49.05,
+          "lon": 8.26,
+          "city": "Wörth am Rhein",
+          "country": "Germany",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "global-7500",
+      "name": "Bombardier Global 7500 jet",
+      "emoji": "✈️",
+      "fact": "Bombardier assembles the Global 7500 near Toronto and finishes its cabins in Montreal.",
+      "locations": [
+        {
+          "lat": 43.68,
+          "lon": -79.63,
+          "city": "Mississauga",
+          "country": "Canada",
+          "continent": "North America"
+        },
+        {
+          "lat": 45.47,
+          "lon": -73.74,
+          "city": "Montreal",
+          "country": "Canada",
+          "continent": "North America"
+        }
+      ]
+    },
+    {
+      "id": "atr-72",
+      "name": "ATR 72 airliner",
+      "emoji": "✈️",
+      "fact": "The ATR 72 turboprop is assembled in Toulouse.",
+      "locations": [
+        {
+          "lat": 43.63,
+          "lon": 1.36,
+          "city": "Toulouse",
+          "country": "France",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "dualit-toaster",
+      "name": "Dualit Classic toaster",
+      "emoji": "🍞",
+      "fact": "Dualit still builds its Classic toasters by hand in Crawley, England.",
+      "locations": [
+        {
+          "lat": 51.11,
+          "lon": -0.19,
+          "city": "Crawley",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "alden-shoes",
+      "name": "Alden shoes",
+      "emoji": "👞",
+      "fact": "Alden has made leather shoes in Middleborough, Massachusetts for generations.",
+      "locations": [
+        {
+          "lat": 41.89,
+          "lon": -70.91,
+          "city": "Middleborough",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ]
+    },
+    {
+      "id": "orval-beer",
+      "name": "Orval Trappist beer",
+      "emoji": "🍺",
+      "fact": "Orval is brewed inside an abbey in southern Belgium.",
+      "locations": [
+        {
+          "lat": 49.64,
+          "lon": 5.35,
+          "city": "Villers-devant-Orval",
+          "country": "Belgium",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "morgan-plus-four",
+      "name": "Morgan Plus Four",
+      "emoji": "🚗",
+      "fact": "Morgan hand-builds its sports cars in Malvern, England.",
+      "locations": [
+        {
+          "lat": 52.11,
+          "lon": -2.31,
+          "city": "Malvern",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "hondajet",
+      "name": "HondaJet",
+      "emoji": "✈️",
+      "fact": "Honda's small business jet is built in Greensboro, North Carolina.",
+      "locations": [
+        {
+          "lat": 36.1,
+          "lon": -79.94,
+          "city": "Greensboro",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ]
+    },
+    {
+      "id": "fazioli-piano",
+      "name": "Fazioli grand piano",
+      "emoji": "🎹",
+      "fact": "Fazioli builds its concert grands in Sacile, in north-east Italy.",
+      "locations": [
+        {
+          "lat": 45.95,
+          "lon": 12.5,
+          "city": "Sacile",
+          "country": "Italy",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "ferrari-purosangue",
+      "name": "Ferrari Purosangue",
+      "emoji": "🏎️",
+      "fact": "Ferrari's four-door Purosangue is built in Maranello.",
+      "locations": [
+        {
+          "lat": 44.53,
+          "lon": 10.86,
+          "city": "Maranello",
+          "country": "Italy",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "chartreuse",
+      "name": "Chartreuse liqueur",
+      "emoji": "🌿",
+      "fact": "Chartreuse follows a recipe kept by Carthusian monks and is made near their French monastery.",
+      "locations": [
+        {
+          "lat": 45.43,
+          "lon": 5.75,
+          "city": "Entre-deux-Guiers",
+          "country": "France",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "trickers-boots",
+      "name": "Tricker's boots",
+      "emoji": "🥾",
+      "fact": "Tricker's has been making boots in Northampton since the 1800s.",
+      "locations": [
+        {
+          "lat": 52.25,
+          "lon": -0.89,
+          "city": "Northampton",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "harris-tweed",
+      "name": "Harris Tweed",
+      "emoji": "🧥",
+      "fact": "By law Harris Tweed is handwoven at weavers' homes in Scotland's Outer Hebrides.",
+      "locations": [
+        {
+          "lat": 58.21,
+          "lon": -6.39,
+          "city": "Stornoway",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "caterham-seven",
+      "name": "Caterham Seven",
+      "emoji": "🚗",
+      "fact": "Caterham builds the lightweight Seven in Dartford, England.",
+      "locations": [
+        {
+          "lat": 51.45,
+          "lon": 0.22,
+          "city": "Dartford",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "pagani-utopia",
+      "name": "Pagani Utopia",
+      "emoji": "🏎️",
+      "fact": "Pagani builds its cars in San Cesario sul Panaro, near Modena.",
+      "locations": [
+        {
+          "lat": 44.56,
+          "lon": 11.03,
+          "city": "San Cesario sul Panaro",
+          "country": "Italy",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "lamborghini-urus",
+      "name": "Lamborghini Urus",
+      "emoji": "🚙",
+      "fact": "Lamborghini builds the Urus SUV at its Sant'Agata Bolognese factory.",
+      "locations": [
+        {
+          "lat": 44.66,
+          "lon": 11.13,
+          "city": "Sant'Agata Bolognese",
+          "country": "Italy",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "westmalle",
+      "name": "Westmalle Trappist beer",
+      "emoji": "🍺",
+      "fact": "Westmalle is brewed by a Trappist abbey near Antwerp.",
+      "locations": [
+        {
+          "lat": 51.29,
+          "lon": 4.66,
+          "city": "Malle",
+          "country": "Belgium",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "talisker-10",
+      "name": "Talisker 10 whisky",
+      "emoji": "🥃",
+      "fact": "Talisker is distilled at Carbost on the Isle of Skye.",
+      "locations": [
+        {
+          "lat": 57.3,
+          "lon": -6.36,
+          "city": "Carbost",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "ariel-atom",
+      "name": "Ariel Atom",
+      "emoji": "🏎️",
+      "fact": "Ariel builds the Atom in Crewkerne, in Somerset.",
+      "locations": [
+        {
+          "lat": 50.88,
+          "lon": -2.79,
+          "city": "Crewkerne",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "lagavulin-16",
+      "name": "Lagavulin 16 whisky",
+      "emoji": "🥃",
+      "fact": "Lagavulin is distilled on the Scottish island of Islay.",
+      "locations": [
+        {
+          "lat": 55.64,
+          "lon": -6.13,
+          "city": "Islay",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "wusthof-knife",
+      "name": "Wüsthof chef's knife",
+      "emoji": "🔪",
+      "fact": "Wüsthof forges its knives in Solingen, the German city of blades.",
+      "locations": [
+        {
+          "lat": 51.17,
+          "lon": 7.08,
+          "city": "Solingen",
+          "country": "Germany",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "bentley-bentayga",
+      "name": "Bentley Bentayga",
+      "emoji": "🚙",
+      "fact": "Bentley assembles the Bentayga in Crewe, England.",
+      "locations": [
+        {
+          "lat": 53.09,
+          "lon": -2.47,
+          "city": "Crewe",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "mclaren-artura",
+      "name": "McLaren Artura",
+      "emoji": "🏎️",
+      "fact": "The Artura hybrid supercar is built in Woking.",
+      "locations": [
+        {
+          "lat": 51.35,
+          "lon": -0.55,
+          "city": "Woking",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "lotus-emira",
+      "name": "Lotus Emira",
+      "emoji": "🏎️",
+      "fact": "Lotus builds the Emira at Hethel in Norfolk.",
+      "locations": [
+        {
+          "lat": 52.56,
+          "lon": 1.17,
+          "city": "Hethel",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "rimac-nevera",
+      "name": "Rimac Nevera",
+      "emoji": "⚡",
+      "fact": "The electric Nevera hypercar is built in Croatia, just outside Zagreb.",
+      "locations": [
+        {
+          "lat": 45.8,
+          "lon": 15.77,
+          "city": "Sveta Nedelja",
+          "country": "Croatia",
+          "continent": "Europe"
+        },
+        {
+          "lat": 46.0,
+          "lon": 15.85,
+          "city": "Veliko Trgovišće",
+          "country": "Croatia",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "gulfstream-g700",
+      "name": "Gulfstream G700 jet",
+      "emoji": "✈️",
+      "fact": "Gulfstream builds the G700 in Savannah, Georgia.",
+      "locations": [
+        {
+          "lat": 32.13,
+          "lon": -81.2,
+          "city": "Savannah",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ]
+    },
+    {
+      "id": "falcon-8x",
+      "name": "Dassault Falcon 8X jet",
+      "emoji": "✈️",
+      "fact": "Dassault assembles its Falcon business jets at Mérignac, near Bordeaux.",
+      "locations": [
+        {
+          "lat": 44.83,
+          "lon": -0.7,
+          "city": "Mérignac",
+          "country": "France",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "cadillac-celestiq",
+      "name": "Cadillac Celestiq",
+      "emoji": "🚗",
+      "fact": "Cadillac hand-builds the Celestiq at GM's technical centre in Warren, Michigan.",
+      "locations": [
+        {
+          "lat": 42.51,
+          "lon": -83.04,
+          "city": "Warren",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ]
+    },
+    {
+      "id": "vitsoe-606",
+      "name": "Vitsoe 606 shelving",
+      "emoji": "📚",
+      "fact": "Vitsoe makes its 606 shelving in Royal Leamington Spa, England.",
+      "locations": [
+        {
+          "lat": 52.29,
+          "lon": -1.53,
+          "city": "Royal Leamington Spa",
+          "country": "United Kingdom",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "boeing-767",
+      "name": "Boeing 767",
+      "emoji": "✈️",
+      "fact": "Boeing assembles the 767 in Everett, Washington.",
+      "locations": [
+        {
+          "lat": 47.92,
+          "lon": -122.28,
+          "city": "Everett",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ]
+    },
+    {
+      "id": "mv-agusta",
+      "name": "MV Agusta motorcycle",
+      "emoji": "🏍️",
+      "fact": "MV Agusta builds its motorcycles in Varese, in northern Italy.",
+      "locations": [
+        {
+          "lat": 45.82,
+          "lon": 8.83,
+          "city": "Varese",
+          "country": "Italy",
+          "continent": "Europe"
+        }
+      ]
+    },
+    {
+      "id": "gmc-hummer-ev",
+      "name": "GMC Hummer EV",
+      "emoji": "🛻",
+      "fact": "GM builds the electric Hummer in Detroit.",
+      "locations": [
+        {
+          "lat": 42.38,
+          "lon": -83.04,
+          "city": "Detroit",
+          "country": "United States",
+          "continent": "North America"
+        }
+      ]
     }
   ],
   "retired": [
@@ -2580,6 +3487,7 @@
     "samsung-galaxy",
     "steinway",
     "toyota-corolla",
-    "vw-golf"
+    "vw-golf",
+    "canon-eos-r5-mark-ii"
   ]
 }

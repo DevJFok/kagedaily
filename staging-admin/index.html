@@ -1717,8 +1717,8 @@
     var rows = $('madeHereSiteRows');
     rows.textContent = '';
     var sites = (product.locations && product.locations.length) ? product.locations.slice() : [];
-    while (sites.length < 4) sites.push({});
-    sites.slice(0, 4).forEach(function (site) { rows.appendChild(siteRow(site)); });
+    while (sites.length < 5) sites.push({});
+    sites.slice(0, 5).forEach(function (site) { rows.appendChild(siteRow(site)); });
   }
 
   function readMadeHereForm() {
