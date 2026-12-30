@@ -6,6 +6,14 @@
 // Finished scores are saved like every other game, under scores/orderup/{uid}/{date}.
 const { PER_DAY, APART_DAYS, LOOK_BACK, topicsForDate, historyEntry, buildDay, freshRun, judge, usesLives } = require('./orderupService');
 const { seedTopics } = require('./orderupPool');
+const SUPERSEDED = require('../data/orderup-superseded.json');
+
+// A stored topic that still holds a figure the seed has since replaced takes the seed's item. Other edits stay.
+function refreshed(topic, seed) {
+  const old = SUPERSEDED[topic.id];
+  if (!old || !seed) return topic;
+  return { ...topic, items: topic.items.map((item) => (old.includes(item.value) && seed.items.find((s) => s.name === item.name)) || item) };
+}
 const items = require('./items');
 
 const TOPICS = 'kagedaily_orderup_topics';
@@ -38,7 +46,8 @@ function createOrderUpStore(db) {
       await batch.commit();
       snap = await col.get();
     }
-    return snap.docs.map((d) => ({ ...d.data(), id: d.id }));
+    const bySeed = new Map(seed.map((t) => [t.id, t]));
+    return snap.docs.map((d) => refreshed({ ...d.data(), id: d.id }, bySeed.get(d.id)));
   }
 
   async function day(date) {
@@ -166,4 +175,4 @@ function createOrderUpStore(db) {
   return { history, planned, copyOnce, topics, day, pastDays, readDay, run, place, markRecorded, saveTopic, schedule, setDay };
 }
 
-module.exports = { createOrderUpStore };
+module.exports = { createOrderUpStore, refreshed };
