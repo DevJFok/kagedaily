@@ -71,11 +71,11 @@ function createOrderUpStore(db) {
     return runOf(await runRef(today.date, uid).get(), today);
   }
 
-  async function place(today, uid, round, step, index) {
+  async function place(today, uid, round, step, index, test) {
     const ref = runRef(today.date, uid);
     return db.runTransaction(async (tx) => {
       const result = judge(today, runOf(await tx.get(ref), today), round, step, index);
-      if (result.correct !== null) tx.set(ref, { ...result.run, date: today.date, uid, updated_at: new Date() });
+      if (result.correct !== null) tx.set(ref, { ...result.run, date: today.date, uid, updated_at: new Date(), ...(test ? { test: true } : {}) });
       return result;
     });
   }

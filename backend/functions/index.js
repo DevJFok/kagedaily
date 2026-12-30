@@ -6,6 +6,7 @@ const { submitScore, nearToday } = require('./lib/scoreService');
 const { isArchived } = require('./lib/games');
 const { verifyScore, VERIFIED } = require('./lib/verifyScore');
 const roundStart = require('./lib/roundStart');
+const dailyTotals = require('./lib/dailyTotals');
 const wordChainDaily = require('./shared/word-chain-daily');
 const staircaseDaily = require('./shared/staircase-daily');
 const { createFirestoreStore } = require('./lib/firestoreStore');
@@ -144,7 +145,7 @@ if (roundStart.startChecksEnabled(process.env)) {
       const date = String(body.date || '');
       const now = new Date();
       if (!VERIFIED.includes(game) || !nearToday(date, now)) return res.status(400).json({ ok: false, error: 'bad request' });
-      await roundStart.recordStart(admin.firestore(), game, date, uid, now);
+      await roundStart.recordStart(admin.firestore(), game, date, uid, now, req.get('X-KD-Test') === '1');
       return res.json({ ok: true });
     } catch (err) {
       console.error('start failed', err && err.message);
@@ -189,6 +190,43 @@ exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: ma
     return res.status(result.status).json(result.body);
   } catch (err) {
     console.error('score submit failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// Read-only totals for the owner's report. GET /api/daily-totals?date=YYYY-MM-DD (New York date, default today).
+// Public and numbers only; rate limited, and each date is worked out at most once every ten minutes.
+const totalsCache = new Map();
+exports.dailyTotals = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(2) }, async (req, res) => {
+  cors(req, res);
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  res.set('Cache-Control', 'no-store');
+  if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'totals', limit: 20, now: new Date() }))) {
+    return res.status(429).json({ ok: false, error: 'too many requests' });
+  }
+  const today = gameDate(new Date());
+  const date = String(req.query.date || today);
+  if (!dailyTotals.validDate(date, today)) return res.status(400).json({ ok: false, error: 'bad date' });
+  try {
+    let hit = totalsCache.get(date);
+    if (!hit || Date.now() - hit.at > 10 * 60 * 1000) {
+      const db = admin.firestore();
+      const byDate = async (name) => (await db.collection(name).where('date', '==', date).get()).docs.map((d) => d.data());
+      const [starts, runs, rows] = await Promise.all([byDate('kagedaily_starts'), byDate('kagedaily_orderup_runs'), boardSummary.readRows(db, date)]);
+      const uids = [...new Set([...starts, ...runs, ...rows].map((d) => d.uid).filter(Boolean))];
+      const admins = new Set();
+      for (let i = 0; i < uids.length; i += 100) {
+        const found = await admin.auth().getUsers(uids.slice(i, i + 100).map((uid) => ({ uid })));
+        for (const u of found.users) if (u.customClaims && u.customClaims.admin === true) admins.add(u.uid);
+      }
+      hit = { at: Date.now(), games: dailyTotals.countTotals({ starts, runs, rows, admins }) };
+      totalsCache.set(date, hit);
+    }
+    res.set('Cache-Control', 'public, max-age=300, s-maxage=600');
+    return res.json({ ok: true, date, games: hit.games });
+  } catch (err) {
+    console.error('daily totals failed', err && err.message);
     return res.status(500).json({ ok: false, error: 'server error' });
   }
 });
@@ -1450,7 +1488,7 @@ if (orderUpEnabled(process.env)) {
         if (body.date !== today) return res.status(409).json({ ok: false, error: 'new day' });
         handle = publicHandle(body.display_name);
         round = Number(body.round);
-        ({ run, correct, status, slip = null, life = false } = await store.place(day, uid, round, Number(body.step), Number(body.index)));
+        ({ run, correct, status, slip = null, life = false } = await store.place(day, uid, round, Number(body.step), Number(body.index), test));
         if (status === 400) return res.status(400).json({ ok: false, error: 'bad placement' });
       } else {
         run = await store.run(day, uid);

@@ -32,9 +32,9 @@ function timingError(game, proof, startedAt, now) {
 }
 
 // The first start of a day's round wins; later calls change nothing.
-async function recordStart(db, game, date, uid, now) {
+async function recordStart(db, game, date, uid, now, test) {
   try {
-    await db.doc(startPath(game, date, uid)).create({ game, date, uid, at: now });
+    await db.doc(startPath(game, date, uid)).create({ game, date, uid, at: now, ...(test ? { test: true } : {}) });
   } catch (err) {
     if (err.code !== 6) throw err; // 6 = already exists
   }

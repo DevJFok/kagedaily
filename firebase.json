@@ -48,6 +48,13 @@
         ]
       },
       {
+        "source": "/api/daily-totals",
+        "function": {
+          "functionId": "dailyTotals",
+          "region": "us-central1"
+        }
+      },
+      {
         "source": "/api/words",
         "headers": [
           {
