@@ -25,7 +25,7 @@ test('a topic can be a filter over the pool', () => {
   assert.deepEqual(t.items.map((i) => i.name), ['Istanbul', 'Paris']);
 });
 
-test('automatic days keep topics that share an item 30 days apart', () => {
+test('automatic days keep a theme from repeating an item, and a figure from showing twice close together', () => {
   const history = [];
   for (let n = 0; n < 120; n++) {
     const date = addDays('2027-02-01', n);
@@ -35,11 +35,21 @@ test('automatic days keep topics that share an item 30 days apart', () => {
   }
 });
 
-test('a clash is found across kinds only where the thing is the same', () => {
-  const at = (id) => [historyEntry('2027-01-01', [byId(id)])];
-  assert.equal(nearestClash(byId('country-area'), '2027-01-30', at('country-population')), 29);
-  assert.equal(nearestClash(byId('country-area'), '2027-01-31', at('country-population')), Infinity);
-  assert.equal(nearestClash(byId('us-state-area'), '2027-01-02', at('largest-cities')), Infinity);
+test('the same theme rests its items for 30 days', () => {
+  const history = [historyEntry('2027-01-01', [byId('country-population')])];
+  assert.equal(nearestClash(byId('country-population'), '2027-01-30', history), 29);
+  assert.equal(nearestClash(byId('country-population'), '2027-01-31', history), Infinity);
+});
+
+test('another theme may use the same things the next day, unless it shows the same figure', () => {
+  const history = [historyEntry('2027-01-01', [byId('country-population')])];
+  assert.equal(nearestClash(byId('country-area'), '2027-01-02', history), Infinity);
+  const films = [historyEntry('2027-01-01', [byId('highest-grossing-films')])];
+  assert.equal(nearestClash(byId('animated-films'), '2027-01-03', films), 2);
+  assert.equal(nearestClash(byId('animated-films'), '2027-01-04', films), Infinity);
+});
+
+test('a topic made in the admin page is matched by its item names', () => {
   assert.ok(topicKeys('made-in-admin', ['Germany'])[0].startsWith('*:'));
 });
 

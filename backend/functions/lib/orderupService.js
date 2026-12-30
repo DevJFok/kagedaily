@@ -7,7 +7,7 @@
 const FACTS = require('./orderupFacts');
 const media = require('./media');
 const { addHints } = require('./orderupHints');
-const { topicKeys } = require('./orderupPool');
+const { slug: itemSlug, topicKeys, themeOf } = require('./orderupPool');
 const { projectId, STAGING_PROJECT, PROD_PROJECT } = require('./instanceLimits');
 
 const { iconFor } = require('./orderupIcons');
@@ -66,8 +66,10 @@ const LEVELS = {
 };
 const levelOf = (topic) => LEVELS[topic.id] || 2;
 
-// Two topics that share any item run at least this many days apart.
+// An item shown in a theme rests from that theme for APART_DAYS. In other themes it only has to wait
+// FIGURE_DAYS, and only where they would show the same figure for it.
 const APART_DAYS = 30;
+const FIGURE_DAYS = 3;
 // How far back to look so that a topic which keeps losing its turn gets one.
 const LOOK_BACK = 400;
 const dayNumber = (date) => Math.floor(Date.parse(date + 'T00:00:00Z') / 86400000);
@@ -85,16 +87,26 @@ function sharesItem(a, b) {
   });
 }
 
-// How near (in days) the closest other date is that used one of this topic's items; Infinity if none within reach.
+const figuresOf = (t) => t.items.map((i) => `${itemSlug(i.name)}|${i.value}`);
+
+// Whether this topic may not run `gap` days from the day in a history entry.
+function clashes(topic, entry, gap) {
+  if (gap < APART_DAYS && entry.themes.includes(themeOf(topic.id || topic.topic_id)) && sharesItem(keysOf(topic), entry.keys)) return true;
+  return gap < FIGURE_DAYS && figuresOf(topic).some((f) => entry.figures.includes(f));
+}
+
+// How near (in days) the closest date this topic clashes with; Infinity if none.
 function nearestClash(topic, date, history) {
-  const keys = keysOf(topic);
   const gaps = history.filter((h) => h.date !== date)
     .map((h) => ({ gap: Math.abs(dayNumber(date) - dayNumber(h.date)), h }))
-    .filter(({ gap, h }) => gap < APART_DAYS && sharesItem(keys, h.keys)).map((x) => x.gap);
+    .filter(({ gap, h }) => clashes(topic, h, gap)).map((x) => x.gap);
   return gaps.length ? Math.min(...gaps) : Infinity;
 }
 
-const historyEntry = (date, topics) => ({ date, ids: topics.map((t) => t.id || t.topic_id), keys: topics.flatMap(keysOf) });
+const historyEntry = (date, topics) => ({
+  date, ids: topics.map((t) => t.id || t.topic_id), themes: topics.map((t) => themeOf(t.id || t.topic_id)),
+  keys: topics.flatMap(keysOf), figures: topics.flatMap(figuresOf),
+});
 
 // How long (in days) each topic has waited, as far as the history we hold goes back.
 function waits(date, history) {
@@ -104,22 +116,22 @@ function waits(date, history) {
 }
 
 // Turns for topics that keep losing theirs. One that has waited a cycle and a half goes first once it is clean;
-// one that has waited two cycles also holds back the topics that share its items, so that it can become clean.
+// one that has waited two cycles also holds back the topics that would clash with it, so that it can become clean.
 function fairest(clean, ready, date, history) {
   const { oldest, waited } = waits(date, history);
   const late = Math.floor(ready.length * 1.5);
   if (oldest < late) return clean[0];
   const held = oldest < ready.length * 2 ? [] : ready.filter((t) => !clean.includes(t) && waited(t) > ready.length * 2)
     .sort((a, b) => waited(b) - waited(a)).slice(0, 1);
-  const free = clean.filter((t) => !held.some((h) => sharesItem(keysOf(h), keysOf(t))));
+  const free = clean.filter((t) => !held.some((h) => clashes(t, historyEntry(date, [h]), 1)));
   const list = free.length ? free : clean;
   const longest = list.reduce((a, b) => (waited(b) > waited(a) ? b : a), list[0]);
   return waited(longest) > late ? longest : list[0];
 }
 
 // The admin's pick for a date wins. Otherwise days alternate an easy ranking with a medium or hard one, each level
-// taking turns in its listed order, passing over any topic that shares an item with one within APART_DAYS.
-// history is [{ date, keys }] for days already played and picks already made. If every topic clashes, the one
+// taking turns in its listed order, passing over any topic that clashes with another day (see clashes).
+// history is [historyEntry] for days already played and picks already made. If every topic clashes, the one
 // whose clash is furthest away runs.
 function topicsForDate(topics, date, picks, history = []) {
   const ready = readyTopics(topics);
@@ -328,6 +340,6 @@ function checkTopic(input) {
 }
 
 module.exports = {
-  PLACEMENTS, BLOCKS, PER_DAY, LIVES, pointsFor, usesLives, orderUpEnabled, scoreFor, shuffle, validTopic, readyTopics, topicsForDate, APART_DAYS, LOOK_BACK, nearestClash, historyEntry, levelOf, rampOrder, buildDay, freshRun,
+  PLACEMENTS, BLOCKS, PER_DAY, LIVES, pointsFor, usesLives, orderUpEnabled, scoreFor, shuffle, validTopic, readyTopics, topicsForDate, APART_DAYS, FIGURE_DAYS, LOOK_BACK, nearestClash, historyEntry, levelOf, rampOrder, buildDay, freshRun,
   currentRound, dayOver, roundScore, totalScore, stackOf, view, judge, checkTopic,
 };

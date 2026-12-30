@@ -15,7 +15,7 @@ function slug(name) {
 const keyOf = (kind, name) => `${kind}:${slug(name)}`;
 
 function expand(def, pool = POOL) {
-  const { kind, measure, items, query, ...topic } = def;
+  const { kind, measure, theme, items, query, ...topic } = def;
   const made = (key, name) => {
     const entry = pool[key];
     const value = entry && entry.values[measure];
@@ -34,6 +34,10 @@ const seedTopics = () => DEFS.map((def) => expand(def));
 
 const KINDS = Object.fromEntries(DEFS.map((d) => [d.id, d.kind]));
 
+// A topic's theme. Topics are their own theme unless the seed gives near-copies the same `theme`.
+const THEMES = Object.fromEntries(DEFS.map((d) => [d.id, d.theme || d.id]));
+const themeOf = (id) => THEMES[id] || id;
+
 // The pool keys of a topic as played or stored. A topic made in the admin page has no kind, so its names are
 // matched against every kind (cautious: it can only space topics further apart).
 function topicKeys(id, names) {
@@ -41,4 +45,4 @@ function topicKeys(id, names) {
   return names.map((n) => (kind ? keyOf(kind, n) : `*:${slug(n)}`));
 }
 
-module.exports = { slug, keyOf, expand, seedTopics, topicKeys };
+module.exports = { slug, keyOf, expand, seedTopics, topicKeys, themeOf };
