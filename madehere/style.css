@@ -244,7 +244,7 @@ body {
 .kd-ninja.kd-g-madehere .dock .btn.primary { background: var(--kd-red); color: #f3ead8; box-shadow: 0 4px 0 #a33b2a; border-radius: 16px; }
 .kd-ninja.kd-g-madehere .dock .btn:not(.primary) { background: var(--kd-paper); color: var(--kd-ink); box-shadow: 0 4px 0 var(--kd-lip); border: 0; border-radius: 16px; }
 .mark-kunai { width: 40px; height: 52px; }
-.mark-kunai svg { display: block; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.6)); transform-origin: 50% 100%; }
+.mark-kunai svg { scale: var(--pin-scale, 1); display: block; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.6)); transform-origin: 50% 100%; }
 .mark-kunai.thrown svg { animation: kd-fly 0.42s ease-out; }
 @keyframes kd-fly { 0% { transform: translate(70vw, -45vh); opacity: 0; } 15% { opacity: 1; } 55% { transform: translate(0, 0); } 70% { transform: rotate(9deg); } 85% { transform: rotate(-5deg); } 100% { transform: none; } }
 .mark-burst i { position: absolute; left: 20px; top: 52px; width: 14px; height: 14px; margin: -7px 0 0 -7px; border: 2.5px solid var(--kd-gold); border-radius: 50%; opacity: 0; pointer-events: none; animation: kd-ring 1s ease-out forwards; }

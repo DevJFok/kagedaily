@@ -4,6 +4,9 @@
 (function (root) {
   'use strict';
 
+  // 0.55 of full size at the opening view (zoom 1.4), never under 0.42 or over 0.9.
+  function pinScale(zoom) { return Math.min(0.9, Math.max(0.42, 0.55 + (zoom - 1.4) * 0.08)); }
+
   function empty() { return { type: 'FeatureCollection', features: [] }; }
 
   function greatCircle(a, b) {
@@ -93,6 +96,10 @@
     });
     map.addControl(new maplibre.AttributionControl({ compact: true, customAttribution: 'Natural Earth' }), 'top-right');
     map.touchZoomRotate.disableRotation();
+    // The pin grows as the map zooms in, between limits that keep it visible from far out and small up close.
+    function sizePin() { container.style.setProperty('--pin-scale', pinScale(map.getZoom()).toFixed(3)); }
+    map.on('zoom', sizePin);
+    sizePin();
     map.keyboard.disableRotation();
 
     var pin = null, pinMarker = null, labelMarker = null, siteMarkers = [], locked = false, ready = false, lineData = empty();
