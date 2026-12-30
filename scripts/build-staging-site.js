@@ -61,7 +61,7 @@ function htmlStaging(s) {
 
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
-for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html', 'contact.html', 'feedback.html', 'CNAME']) {
+for (const f of ['index.html', 'leaderboard.html', 'about.html', 'privacy.html', 'contact.html', 'feedback.html', 'CNAME', 'favicon.ico']) {
   if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
 }
 copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));

@@ -1,4 +1,4 @@
-:root{--bg:#070d1c;--purple:#070d1c;--ink:#f4ead2;--yellow:#e4b44a;--green:#86d4ae;--red:#d9534f;--cream:#f6e7c1;--vvh:100dvh;--vv-top:0px;--vv-left:0px;}
+:root{--bg:#070d1c;--purple:#070d1c;--ink:#f3ead8;--yellow:#e4b44a;--green:#86d4ae;--red:#d9534f;--cream:#f6e7c1;--vvh:100dvh;--vv-top:0px;--vv-left:0px;}
 *{box-sizing:border-box}
 [hidden]{display:none!important} /* the hidden attribute must win over button and card display rules */
 /* Fixed visualViewport shell: stops iOS Safari from scroll-jumping the focused word input,
@@ -39,7 +39,7 @@ body.input-focused #reopen{display:none!important}
 .top{display:flex;justify-content:space-between;align-items:center}
 .score{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:clamp(1.4rem,6.5vw,2rem);font-weight:700;color:var(--yellow);min-width:4.5rem;font-variant-numeric:tabular-nums}
 .score.mult{color:var(--green);text-align:right}
-.timer{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:1.1rem;font-weight:700;background:var(--red);color:#fff;border-radius:999px;padding:4px 12px;font-variant-numeric:tabular-nums}
+.timer{font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:1.1rem;font-weight:700;background:var(--red);color:#f3ead8;border-radius:999px;padding:4px 12px;font-variant-numeric:tabular-nums}
 .timer.low{background:var(--red)}
 .cats{display:flex;gap:12px;margin-top:8px}
 .cat{flex:1;min-width:0;text-align:center;font-size:clamp(1rem,4.6vw,1.4rem);font-weight:700;padding:clamp(8px,2.4vh,14px) 6px;border:2px solid;border-radius:8px;overflow-wrap:anywhere;background:rgba(7,13,28,.35)}
@@ -81,9 +81,9 @@ body.input-focused #reopen{display:none!important}
 .break li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(244,234,210,.16)}
 .card{position:relative}
 .card button{width:100%;border:2px solid var(--yellow);border-radius:999px;background:rgba(7,13,28,.7);color:var(--cream);font-family:Literata,Georgia,serif;font-weight:700;font-size:1.1rem;padding:14px;cursor:pointer}
-.card .btn{display:block;margin-top:10px;color:#fff}
+.card .btn{display:block;margin-top:10px;color:#f3ead8}
 .card .btn.yellow{background:var(--yellow);color:#1a1408}
-.card .btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.card .btn.red{background:var(--red);border-color:var(--red);color:#f3ead8}
 .card .btn.green{background:rgba(7,13,28,.7);border-color:var(--yellow);color:var(--cream)}
 .card .close{position:absolute;top:6px;right:10px;width:auto;background:transparent;box-shadow:none;color:var(--ink);font-size:1.8rem;line-height:1;padding:4px 8px}
 #endless{background:transparent;border-color:var(--green);color:var(--green);margin-top:14px}

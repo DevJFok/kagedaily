@@ -1,5 +1,5 @@
 /* The How to play popup as pages: each game screen with notes over it, the same screen clean, then scoring.
- * Builds on each game's own #howto dialog, and opens it by itself on a player's first visit. */
+ * Builds on each game's own #howto dialog, and a player's first visit gets one short page instead. */
 (function (root) {
   'use strict';
   // Positions are on the 375 x 667 screen each picture was taken from (its top 57px are cut off).
@@ -127,7 +127,15 @@
     return true;
   }
 
-  var api = { GUIDES: GUIDES, pagesFor: pagesFor, place: place, gameFromPath: gameFromPath, isNewPlayer: isNewPlayer };
+  // What a first visit shows: one short page per game. The full guide stays in the menu.
+  var INTROS = {
+    'word-chain': { lead: 'Start each word with the last letter of the one before.', art: 'chain', foot: '⭐ Theme words count double. You have one minute.' },
+    staircase: { lead: 'Fill each step with a word from today’s category.', art: 'steps', foot: 'Any order, one word per step. You have one minute.' },
+    madehere: { lead: 'Where was it made? Turn the globe and tap to drop your pin.', art: 'pin', foot: '5 products. The closer your pin, the more points.' },
+    orderup: { lead: 'Drag each new block into place, highest on top.', art: 'hearts', foot: 'A miss costs a life. A streak of 3 wins one back.' },
+  };
+
+  var api = { INTROS: INTROS, GUIDES: GUIDES, pagesFor: pagesFor, place: place, gameFromPath: gameFromPath, isNewPlayer: isNewPlayer };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
   function el(tag, cls, text) {
@@ -257,6 +265,54 @@
       list.appendChild(li);
     });
     shot.appendChild(list);
+  }
+
+  function introArt(kind) {
+    var box = el('div', 'intro-art intro-' + kind);
+    box.setAttribute('aria-hidden', 'true');
+    if (kind === 'chain') {
+      // The shared letter, the last of one word and the first of the next, is marked in both.
+      var one = el('span', 'intro-word', 'appl');
+      one.appendChild(el('u', '', 'e'));
+      var two = el('span', 'intro-word');
+      two.appendChild(el('u', '', 'e'));
+      two.appendChild(root.document.createTextNode('agle'));
+      box.appendChild(one); box.appendChild(el('span', 'intro-arrow', '→')); box.appendChild(two);
+    } else if (kind === 'steps') {
+      ['CAT', 'LION', 'TIGER'].forEach(function (w) {
+        var row = el('span', 'tut-tiles');
+        w.split('').forEach(function (c) { row.appendChild(el('i', '', c)); });
+        box.appendChild(row);
+      });
+    } else if (kind === 'pin') {
+      // The game's own pin: a candy cane at Christmas, a kunai the rest of the year.
+      var pin = el('span', 'intro-pin');
+      if (root.KDNinja) pin.innerHTML = root.KDNinja.kunaiSvg(); else pin.textContent = '📍';
+      box.appendChild(pin); box.appendChild(el('span', 'intro-arrow', '→')); box.appendChild(el('span', 'intro-target', '🎯'));
+    } else {
+      box.appendChild(el('span', 'intro-hearts', '❤️❤️❤️❤️❤️'));
+    }
+    return box;
+  }
+
+  function intro(game) {
+    var p = INTROS[game];
+    var d = el('dialog', 'howto-dialog kd-intro');
+    d.id = 'howto-intro';
+    d.setAttribute('aria-labelledby', 'howto-intro-title');
+    var title = el('h2', '', 'How to play');
+    title.id = 'howto-intro-title';
+    var form = el('form');
+    form.method = 'dialog';
+    form.appendChild(el('button', '', 'Play'));
+    d.appendChild(title);
+    d.appendChild(el('p', 'intro-lead', p.lead));
+    d.appendChild(introArt(p.art));
+    d.appendChild(el('p', 'intro-foot', p.foot));
+    d.appendChild(form);
+    d.addEventListener('close', function () { d.remove(); });
+    root.document.body.appendChild(d);
+    return d;
   }
 
   function mount() {
@@ -389,7 +445,7 @@
       doc.removeEventListener('pointerdown', note, true);
       doc.removeEventListener('keydown', note, true);
       // Never over a round the player has already started.
-      if (!touched && !box.open && seen()) box.showModal();
+      if (!touched && !box.open && seen()) (INTROS[game] ? intro(game) : box).showModal();
     }
     var acct = root.EntendreAccount;
     if (!acct || !acct.ready || !acct.init()) { open(); return; }

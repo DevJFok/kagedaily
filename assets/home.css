@@ -1,5 +1,5 @@
 .slides { touch-action: pan-y; position: relative; }
-.slide-arrow { position: absolute; top: 102px; width: 36px; height: 36px; padding: 0 0 4px; border-radius: 50%; border: 1px solid rgba(244, 239, 230, 0.4); background: rgba(0, 0, 0, 0.6); color: #fff; font: 600 24px/1 system-ui, sans-serif; cursor: pointer; z-index: 2; }
+.slide-arrow { position: absolute; top: 102px; width: 36px; height: 36px; padding: 0 0 4px; border-radius: 50%; border: 1px solid rgba(244, 239, 230, 0.4); background: rgba(0, 0, 0, 0.6); color: #f3ead8; font: 600 24px/1 system-ui, sans-serif; cursor: pointer; z-index: 2; }
 .slide-arrow.prev { left: 6px; }
 .slide-arrow.next { right: 6px; }
 .trending-title { margin: 8px 0 0; }
@@ -22,7 +22,7 @@
 .peek-rank { width: 18px; color: #b7b1a6; }
 .peek-rank .blurred { display: inline-block; filter: blur(5px); }
 .peek-name { flex: 1; }
-.peek-score { width: 44px; height: 12px; border-radius: 6px; background: #f4efe6; filter: blur(4px); }
+.peek-score { width: 44px; height: 12px; border-radius: 6px; background: #f3ead8; filter: blur(4px); }
 .dots { display: flex; justify-content: center; }
 .dots button { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .dots span { display: block; width: 8px; height: 8px; border-radius: 8px; background: #6b655c; }

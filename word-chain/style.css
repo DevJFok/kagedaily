@@ -1,7 +1,7 @@
 :root {
   --bg: #10282e;
   --panel: #17363e;
-  --ink: #f3f0e8;
+  --ink: #f3ead8;
   --muted: #9bb4b8;
   --accent: #d4a05a;
   --good: #6fbf8b;
@@ -70,7 +70,7 @@ body > .site-auth-error { flex: 0 0 auto; width: 100%; }
 #game:has(#playArea:not([hidden])) .letter-block { display: none; }
 .timer {
   font-family: "IBM Plex Sans", system-ui, sans-serif;
-  font-size: 0.85rem; font-weight: 700; color: #fff;
+  font-size: 0.85rem; font-weight: 700; color: #f3ead8;
   background: rgba(0, 0, 0, 0.22);
   border-radius: 999px; padding: 4px 9px; font-variant-numeric: tabular-nums;
 }
@@ -81,7 +81,7 @@ body > .site-auth-error { flex: 0 0 auto; width: 100%; }
   background: rgba(0, 0, 0, 0.28);
   border-radius: 10px; padding: 5px 10px;
   font-family: "IBM Plex Sans", system-ui, sans-serif;
-  font-size: 1rem; font-weight: 700; color: #fff;
+  font-size: 1rem; font-weight: 700; color: #f3ead8;
   font-variant-numeric: tabular-nums;
 }
 .score-star { color: #f0d27a; font-size: 0.95rem; line-height: 1; }
@@ -177,7 +177,7 @@ body.keyboard-open .need-hint { margin: 0 0 6px; font-size: 0.72rem; }
   font-size: 1.15rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: #fff;
+  color: #f3ead8;
 }
 .stat-label {
   display: block;
@@ -263,14 +263,14 @@ body.keyboard-open .need-hint { margin: 0 0 6px; font-size: 0.72rem; }
 
 .dock { flex: 0 0 auto; }
 .entry {
-  display: flex; align-items: stretch; border: 0; border-radius: 999px; overflow: hidden; background: #f7efe0;
+  display: flex; align-items: stretch; border: 0; border-radius: 999px; overflow: hidden; background: #f3ead8;
 }
 .entry-field {
   flex: 1 1 auto;
   min-width: 0;
   display: flex;
   align-items: center;
-  background: #f7efe0;
+  background: #f3ead8;
 }
 .entry-field input {
   flex: 1 1 auto; min-width: 0; border: 0; padding: 12px 8px 12px 16px; font: inherit; font-size: 17px;
@@ -284,7 +284,7 @@ body.keyboard-open .need-hint { margin: 0 0 6px; font-size: 0.72rem; }
   align-self: stretch;
   padding: 0 8px 0 2px;
   margin: 0;
-  background: #f7efe0;
+  background: #f3ead8;
   pointer-events: none;
 }
 .len-counter[hidden] { display: none !important; }
@@ -371,7 +371,7 @@ body { background: radial-gradient(circle at 50% 20%, #7a1c33, #3f0b18 75%), #3f
 .trail { position: relative; display: flex; flex-direction: column; flex: none; width: 100%; padding: 4px 0 10px; }
 .trail-path { position: absolute; left: 0; top: 0; pointer-events: none; }
 .trail-path path { fill: none; stroke: #ffd54a; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 3 10; }
-.chain-word { position: relative; display: flex; align-items: center; justify-content: center; flex: none; width: auto; min-width: 46%; max-width: 92%; min-height: 40px; margin: 0 0 8px; padding: 3px 18px; border: 0; border-radius: 999px; background: #fbf1e0; color: #3a0914; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35); font-size: 1.2rem; font-weight: 700; animation: none; }
+.chain-word { position: relative; display: flex; align-items: center; justify-content: center; flex: none; width: auto; min-width: 46%; max-width: 92%; min-height: 40px; margin: 0 0 8px; padding: 3px 18px; border: 0; border-radius: 999px; background: #f3ead8; color: #3a0914; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35); font-size: 1.2rem; font-weight: 700; animation: none; }
 .chain-word.left { align-self: flex-start; }
 .chain-word.right { align-self: flex-end; }
 .chain-word span { padding: 1px 0; text-align: center; }

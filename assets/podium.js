@@ -13,12 +13,19 @@
   }
   if (typeof module !== 'undefined' && module.exports) { module.exports = { lines: lines }; return; }
 
-  function show(found) {
+  function show(found, game) {
     var doc = root.document;
     var box = doc.createElement('dialog');
     box.className = 'kd-podium';
     box.setAttribute('aria-labelledby', 'kd-podium-title');
-    box.style.cssText = 'width:min(320px,calc(100vw - 32px));box-sizing:border-box;padding:20px 18px;border:0;border-bottom:6px solid #c8303a;border-radius:18px;background:#f7efe0;color:#241d14;text-align:center;font-family:Outfit,system-ui,sans-serif';
+    box.style.cssText = 'width:min(320px,calc(100vw - 32px));box-sizing:border-box;padding:20px 18px;border:0;border-bottom:6px solid #c8303a;border-radius:18px;background:#f3ead8;color:#241d14;text-align:center;font-family:Outfit,system-ui,sans-serif';
+    var x = doc.createElement('button');
+    x.type = 'button';
+    x.textContent = '\u2715';
+    x.setAttribute('aria-label', 'Close');
+    x.style.cssText = 'position:absolute;top:8px;right:8px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#e8ddc8;color:#241d14;font:700 18px system-ui,sans-serif;cursor:pointer';
+    x.onclick = function () { box.close(); };
+    box.appendChild(x);
     function add(tag, css, text) {
       var n = doc.createElement(tag);
       n.style.cssText = css;
@@ -26,14 +33,14 @@
       box.appendChild(n);
       return n;
     }
-    add('h2', 'margin:0 0 10px;font-size:24px;color:#241d14', found.length === 1 && /^Closest pin/.test(found[0][1]) ? 'Closest pin!' : 'Top three!').id = 'kd-podium-title';
+    add('h2', 'margin:0 0 10px;padding:0 40px;font-size:24px;color:#241d14', found.length === 1 && /^Closest pin/.test(found[0][1]) ? 'Closest pin!' : 'Top three!').id = 'kd-podium-title';
     found.forEach(function (l) {
       add('p', 'margin:6px 0;font-size:44px;line-height:1', l[0]);
       add('p', 'margin:0 0 10px;font-size:17px;font-weight:700;color:#241d14', l[1]);
     });
-    var go = add('button', 'width:100%;padding:12px;border:0;border-radius:12px;background:#c8303a;color:#fff;font:700 16px Outfit,system-ui,sans-serif;cursor:pointer', 'See my results');
+    var go = add('button', 'width:100%;padding:12px;border:0;border-radius:12px;background:#c8303a;color:#f3ead8;font:700 16px Outfit,system-ui,sans-serif;cursor:pointer', 'See the leaderboard');
     go.type = 'button';
-    go.onclick = function () { box.close(); };
+    go.onclick = function () { root.location.href = '../leaderboard.html?view=' + encodeURIComponent(game || 'overall'); };
     box.addEventListener('close', function () { box.remove(); });
     doc.body.appendChild(box);
     box.showModal();
@@ -54,7 +61,7 @@
       var found = lines(game, data && data.podium);
       if (!found.length || typeof root.HTMLDialogElement !== 'function') return;
       try { root.localStorage.setItem(key, today); } catch (e) { /* shown anyway */ }
-      show(found);
+      show(found, game);
     }).catch(function () { /* the results are already on screen */ });
   }
 

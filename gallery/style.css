@@ -2,9 +2,9 @@
   --bg: #16110e;
   --bg-deep: #100c0a;
   --panel: #1e1814;
-  --ink: #f4efe6;
+  --ink: #f3ead8;
   --muted: #b7aea2;
-  --accent: #efe6d4;
+  --accent: #f3ead8;
   --accent-ink: #1a140e;
   --good: #6fbf8b;
   --bad: #d96b5c;
@@ -165,8 +165,8 @@ body.has-site-chrome > .site-auth-error { flex: 0 0 auto; width: 100%; }
   gap: 8px;
 }
 .entry.theme-entry {
-  border-color: #efe6d4;
-  background: #efe6d4;
+  border-color: #f3ead8;
+  background: #f3ead8;
 }
 .entry.theme-entry input { color: #1a140e; }
 .entry.theme-entry button {
@@ -201,7 +201,7 @@ body.has-site-chrome > .site-auth-error { flex: 0 0 auto; width: 100%; }
   transform: none;
 }
 .gallery-cell.revealed {
-  border-color: #efe6d4;
+  border-color: #f3ead8;
 }
 .gallery-cell.revealed img {
   filter: none;
@@ -244,7 +244,7 @@ body.has-site-chrome > .site-auth-error { flex: 0 0 auto; width: 100%; }
   border: 0;
   border-radius: 8px;
   overflow: hidden;
-  background: #f7f1e6;
+  background: #f3ead8;
 }
 .entry input {
   flex: 1;
@@ -260,7 +260,7 @@ body.has-site-chrome > .site-auth-error { flex: 0 0 auto; width: 100%; }
 .entry button {
   border: 0;
   border-left: 1px solid #e4d8c0;
-  background: #efe6d4;
+  background: #f3ead8;
   color: var(--accent-ink);
   font: inherit;
   font-weight: 700;
@@ -354,7 +354,7 @@ body.has-site-chrome > .site-auth-error { flex: 0 0 auto; width: 100%; }
   padding: 8px 12px;
   font: inherit;
   font-size: 15px;
-  background: #f7efe0;
+  background: #f3ead8;
   color: #2a2118;
   outline: none;
 }
@@ -367,7 +367,7 @@ body.has-site-chrome > .site-auth-error { flex: 0 0 auto; width: 100%; }
 .fun-fact {
   margin: 0 0 12px;
   padding: 14px 16px;
-  border-left: 3px solid #efe6d4;
+  border-left: 3px solid #f3ead8;
   background: rgba(0, 0, 0, 0.22);
   color: var(--ink);
   font-family: "Libre Baskerville", Georgia, serif;
@@ -404,7 +404,7 @@ body.has-site-chrome > .site-auth-error { flex: 0 0 auto; width: 100%; }
 .reveal-note {
   margin: 8px 0 16px;
   padding: 12px 14px;
-  border-left: 3px solid #efe6d4;
+  border-left: 3px solid #f3ead8;
   background: rgba(0, 0, 0, 0.22);
   color: var(--ink);
   line-height: 1.4;

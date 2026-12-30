@@ -6,10 +6,10 @@ body.kd-ninja.kd-pages h1 { margin: 16px 0 4px; font-size: 30px; line-height: 1.
 body.kd-ninja.kd-pages h2 { margin: 22px 0 8px; font-size: 20px; color: var(--kd-onsky); }
 .kd-pages .lead { margin: 0 0 10px; text-align: center; color: var(--kd-onsky); }
 .kd-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 6px; padding: 0; list-style: none; }
-.kd-chips li, .kd-chips a { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #f7efe0; color: #241d14; font-weight: 600; font-size: 13px; text-decoration: none; }
+.kd-chips li, .kd-chips a { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #f3ead8; color: #241d14; font-weight: 600; font-size: 13px; text-decoration: none; }
 .kd-pages .kd-jump li { padding: 0; background: none; }
-body.kd-ninja.kd-pages .wrap .kd-chips.kd-jump a { display: inline-block; padding: 8px 14px; border-radius: 999px; background: #f7efe0; color: #241d14; box-shadow: 0 3px 0 var(--kd-lip); text-decoration: none; }
-.kd-card { margin: 12px 0; padding: 14px 16px; border-radius: 16px; background: #f7efe0; color: #241d14; box-shadow: 0 5px 0 var(--kd-lip); scroll-margin-top: 12px; overflow-wrap: break-word; }
+body.kd-ninja.kd-pages .wrap .kd-chips.kd-jump a { display: inline-block; padding: 8px 14px; border-radius: 999px; background: #f3ead8; color: #241d14; box-shadow: 0 3px 0 var(--kd-lip); text-decoration: none; }
+.kd-card { margin: 12px 0; padding: 14px 16px; border-radius: 16px; background: #f3ead8; color: #241d14; box-shadow: 0 5px 0 var(--kd-lip); scroll-margin-top: 12px; overflow-wrap: break-word; }
 .kd-card p { margin: 8px 0; color: #241d14; }
 body.kd-ninja.kd-pages .wrap .kd-card a:not(.kd-play) { color: #8a1c24; font-weight: 600; }
 body.kd-ninja.kd-pages .kd-card h2, body.kd-ninja.kd-pages .kd-card h3 { margin: 0 0 6px; color: #241d14; font-family: var(--kd-title); font-size: 19px; }
@@ -18,7 +18,7 @@ body.kd-ninja.kd-pages .kd-card h2, body.kd-ninja.kd-pages .kd-card h3 { margin:
 .kd-game-head img { width: 40px; height: 40px; object-fit: contain; border-radius: 8px; background: #1a2336; padding: 3px; box-sizing: border-box; }
 .kd-game-head h3 { flex: 1; margin: 0 !important; }
 .kd-card .kd-chips { justify-content: flex-start; margin-top: 8px; }
-.kd-card .kd-chips li { background: #fdf8ec; border: 1px solid rgba(36, 29, 20, 0.18); }
+.kd-card .kd-chips li { background: #f3ead8; border: 1px solid rgba(36, 29, 20, 0.18); }
 body.kd-ninja.kd-pages a.kd-play { display: block; margin: 12px 0 2px; padding: 10px; text-align: center; border-radius: 12px; background: var(--kd-red); color: var(--kd-on-red); text-decoration: none; box-shadow: 0 4px 0 var(--kd-lip); }
 .kd-card pre { white-space: pre-wrap; font-size: 0.75rem; }
 .kd-card summary { cursor: pointer; font-weight: 600; }
@@ -40,8 +40,8 @@ body.kd-ninja.kd-pages main > a.kd-play { margin-top: 16px; }
 /* Two equal buttons under a guide: back to the list, and play. */
 .kd-pair { display: flex; gap: 10px; margin-top: 16px; }
 body.kd-ninja.kd-pages .kd-pair a.kd-play { flex: 1 1 0; min-width: 0; margin: 0; display: flex; align-items: center; justify-content: center; }
-body.kd-ninja.kd-pages .kd-pair a.kd-back { background: #f7efe0; color: #241d14; }
+body.kd-ninja.kd-pages .kd-pair a.kd-back { background: #f3ead8; color: #241d14; }
 /* Privacy: more room between the blocks. */
 .kd-pages .kd-jump ~ .kd-card { margin: 26px 0; }
 /* Recaps: the day's date stays at the top until the next day takes its place. */
-body.kd-ninja.kd-pages .kd-day > h2 { position: sticky; top: 0; z-index: 20; margin: 14px -14px 10px; padding: 12px 14px; background: #f7efe0; color: #241d14; text-align: center; box-shadow: 0 4px 0 var(--kd-lip); }
+body.kd-ninja.kd-pages .kd-day > h2 { position: sticky; top: 0; z-index: 20; margin: 14px -14px 10px; padding: 12px 14px; background: #f3ead8; color: #241d14; text-align: center; box-shadow: 0 4px 0 var(--kd-lip); }
