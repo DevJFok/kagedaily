@@ -72,12 +72,16 @@ if (!/^(google\.com, pub-\d+, DIRECT, f08c47fec0942fa0\n)+$/.test(adsTxt)) {
   throw new Error('production build did not copy a valid ads.txt');
 }
 copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
+copyDir(path.join(ROOT, 'guides'), path.join(OUT, 'guides'));
+copyDir(path.join(ROOT, 'recaps'), path.join(OUT, 'recaps'));
 copyDir(path.join(ROOT, 'entendre'), path.join(OUT, 'entendre'));
 copyDir(path.join(ROOT, 'staircase'), path.join(OUT, 'staircase'));
 copyDir(path.join(ROOT, 'gallery'), path.join(OUT, 'gallery'));
 copyDir(path.join(ROOT, 'which-first'), path.join(OUT, 'which-first'));
 copyDir(path.join(ROOT, 'word-chain'), path.join(OUT, 'word-chain'));
 copyDir(path.join(ROOT, 'madehere'), path.join(OUT, 'madehere'));
+// The answers are never published; the page asks the server one pin at a time.
+fs.rmSync(path.join(OUT, 'madehere', 'products.json'), { force: true });
 copyDir(path.join(ROOT, 'archive'), path.join(OUT, 'archive'));
 copyDir(path.join(ROOT, 'orderup'), path.join(OUT, 'orderup'));
 copyDir(path.join(ROOT, 'stock'), path.join(OUT, 'stock'));
@@ -98,78 +102,79 @@ require('fs').writeFileSync(path.join(OUT, 'assets', 'games.js'), require('./bui
 // App Check for the two newer game pages.
 for (const page of ['orderup/index.html', 'stock/index.html']) edit(page, (s) => {
   const queueTag = '<script src="../entendre/review-queue.js"></script>';
-  const accountTag = '<script src="../entendre/account.js"></script>';
-  return mustReplace(mustReplace(s, queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag, 'place App Check in ' + page),
+  const accountTag = '<script src="../assets/account.js"></script>';
+  return mustReplace(mustReplace(s, queueTag, '<script src="../assets/appcheck.js"></script>\n' + queueTag, 'place App Check in ' + page),
     accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>', 'place the App Check library in ' + page);
 });
 
 // App Check with the production key, on the game page and the homepage.
-fs.writeFileSync(path.join(OUT, 'entendre', 'appcheck.js'),
+fs.writeFileSync(path.join(OUT, 'assets', 'appcheck.js'),
   fs.readFileSync(path.join(ROOT, 'staging-extras', 'appcheck.js'), 'utf8').split(STAGING_APP_CHECK_KEY).join(appCheckKey)
     .replace('Staging only.', 'Production and staging.'));
 const appCheckAdded = edit('entendre/index.html', (s) => {
   const queueTag = '<script src="review-queue.js"></script>';
-  const accountTag = '<script src="account.js"></script>';
+  const accountTag = '<script src="../assets/account.js"></script>';
   if (!s.includes(queueTag) || !s.includes(accountTag)) throw new Error('could not place App Check in entendre/index.html');
-  return s.replace(queueTag, '<script src="appcheck.js"></script>\n' + queueTag)
+  return s.replace(queueTag, '<script src="../assets/appcheck.js"></script>\n' + queueTag)
     .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
 });
 const staircaseAppCheckAdded = edit('staircase/index.html', (s) => {
   const queueTag = '<script src="../entendre/review-queue.js"></script>';
-  const accountTag = '<script src="../entendre/account.js"></script>';
+  const accountTag = '<script src="../assets/account.js"></script>';
   if (!s.includes(queueTag) || !s.includes(accountTag)) throw new Error('could not place App Check in staircase/index.html');
-  return s.replace(queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag)
+  return s.replace(queueTag, '<script src="../assets/appcheck.js"></script>\n' + queueTag)
     .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
 });
 const galleryAppCheckAdded = edit('gallery/index.html', (s) => {
   const queueTag = '<script src="../entendre/review-queue.js"></script>';
-  const accountTag = '<script src="../entendre/account.js"></script>';
+  const accountTag = '<script src="../assets/account.js"></script>';
   if (!s.includes(queueTag) || !s.includes(accountTag)) throw new Error('could not place App Check in gallery/index.html');
-  return s.replace(queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag)
+  return s.replace(queueTag, '<script src="../assets/appcheck.js"></script>\n' + queueTag)
     .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
 });
 const whichFirstAppCheckAdded = edit('which-first/index.html', (s) => {
   const queueTag = '<script src="../entendre/review-queue.js"></script>';
-  const accountTag = '<script src="../entendre/account.js"></script>';
+  const accountTag = '<script src="../assets/account.js"></script>';
   if (!s.includes(queueTag) || !s.includes(accountTag)) throw new Error('could not place App Check in which-first/index.html');
-  return s.replace(queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag)
+  return s.replace(queueTag, '<script src="../assets/appcheck.js"></script>\n' + queueTag)
     .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
 });
 const wordChainAppCheckAdded = edit('word-chain/index.html', (s) => {
   const queueTag = '<script src="../entendre/review-queue.js"></script>';
-  const accountTag = '<script src="../entendre/account.js"></script>';
+  const accountTag = '<script src="../assets/account.js"></script>';
   if (!s.includes(queueTag) || !s.includes(accountTag)) throw new Error('could not place App Check in word-chain/index.html');
-  return s.replace(queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag)
+  return s.replace(queueTag, '<script src="../assets/appcheck.js"></script>\n' + queueTag)
     .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
 });
 const madeHereAppCheckAdded = edit('madehere/index.html', (s) => {
   const queueTag = '<script src="../entendre/review-queue.js"></script>';
-  const accountTag = '<script src="../entendre/account.js"></script>';
+  const accountTag = '<script src="../assets/account.js"></script>';
   if (!s.includes(queueTag) || !s.includes(accountTag)) throw new Error('could not place App Check in madehere/index.html');
-  return s.replace(queueTag, '<script src="../entendre/appcheck.js"></script>\n' + queueTag)
+  return s.replace(queueTag, '<script src="../assets/appcheck.js"></script>\n' + queueTag)
     .replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>');
 });
 function addHomeAppCheck(file) {
   return edit(file, (s) => {
-    const accountTag = '<script src="entendre/account.js"></script>';
+    const accountTag = '<script src="assets/account.js"></script>';
     if (!s.includes(accountTag)) throw new Error('could not place App Check in ' + file);
-    return s.replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>\n<script src="entendre/appcheck.js"></script>');
+    return s.replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>\n<script src="assets/appcheck.js"></script>');
   });
 }
 const homeAppCheckAdded = addHomeAppCheck('index.html');
 const leaderboardAppCheckAdded = addHomeAppCheck('leaderboard.html');
 addHomeAppCheck('feedback.html');
+['about.html', 'privacy.html', 'contact.html'].forEach(addHomeAppCheck);
 const archiveAppCheckAdded = edit('archive/index.html', (s) => {
-  const accountTag = '<script src="/entendre/account.js"></script>';
+  const accountTag = '<script src="/assets/account.js"></script>';
   if (!s.includes(accountTag)) throw new Error('could not place App Check in archive/index.html');
-  return s.replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>\n<script src="/entendre/appcheck.js"></script>');
+  return s.replace(accountTag, accountTag + '\n<script src="' + APP_CHECK_SDK + '"></script>\n<script src="/assets/appcheck.js"></script>');
 });
 
 const reviewChanged = edit('entendre/review-queue.js', (s) =>
   s.replace(/var CONFIG = \{[^}]*\};/, "var CONFIG = { endpoint: '/api/submit-words', scoreEndpoint: '/api/score', statsEndpoint: '/api/stats', staircaseWordEndpoint: '/api/staircase-word', staircasePopularityEndpoint: '/api/staircase-popularity', archivePost: false, statsEnabled: true, batchSize: 50, dailyCap: 200 };"));
 // Production web config, the production room database, and account scores through the score API (Firestore).
 const prodFirebase = { ...webConfig, databaseURL: webConfig.databaseURL || DEFAULT_DB_URL, scoresInDatabase: false };
-const firebaseChanged = edit('entendre/firebase-config.js', (s) =>
+const firebaseChanged = edit('assets/firebase-config.js', (s) =>
   s.replace(/window\.ENTENDRE_FIREBASE = \{[\s\S]*?\};/, 'window.ENTENDRE_FIREBASE = ' + JSON.stringify(prodFirebase) + ';'));
 const remoteChanged = edit('entendre/remote.js', (s) =>
   s.replace("wordsApi: ''", "wordsApi: '/api/words'").replace("wordsPointer: ''", "wordsPointer: '/dict/words.meta.json'").replace("archiveApi: ''", "archiveApi: '/api/archive'"));
@@ -182,13 +187,17 @@ const remoteChanged = edit('entendre/remote.js', (s) =>
 }
 
 
+// These three moved from entendre/ to assets/. A copy stays at the old address for one release, so pages a
+// browser has cached still work.
+for (const f of ['firebase-config.js', 'account.js', 'appcheck.js']) fs.copyFileSync(path.join(OUT, 'assets', f), path.join(OUT, 'entendre', f));
+
 // One canonical address per page, so copies served at other addresses (kagedaily.web.app, trailing
 // slashes, query strings) are not counted as duplicate pages.
 const CANONICAL = {
   'index.html': '', 'leaderboard.html': 'leaderboard', 'about.html': 'about', 'privacy.html': 'privacy',
   'contact.html': 'contact', 'archive/index.html': 'archive/', 'staircase/index.html': 'staircase/',
   'word-chain/index.html': 'word-chain/', 'madehere/index.html': 'madehere/', 'entendre/index.html': 'entendre/',
-  'gallery/index.html': 'gallery/', 'which-first/index.html': 'which-first/', 'orderup/index.html': 'orderup/',
+  'gallery/index.html': 'gallery/', 'guides/index.html': 'guides/', 'guides/staircase.html': 'guides/staircase', 'guides/word-chain.html': 'guides/word-chain', 'guides/madehere.html': 'guides/madehere', 'guides/orderup.html': 'guides/orderup', 'recaps/index.html': 'recaps/', 'recaps/week-of-27-december.html': 'recaps/week-of-27-december', 'which-first/index.html': 'which-first/', 'orderup/index.html': 'orderup/',
 };
 for (const [file, url] of Object.entries(CANONICAL)) {
   edit(file, (s) => {

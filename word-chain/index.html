@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="google-adsense-account" content="ca-pub-5667804921944524">
 <title>Word Chain · Kage Daily</title>
 <meta name="description" content="One minute. Chain words from today’s letter — each word starts where the last one ended.">
 <meta property="og:type" content="website">
@@ -143,6 +144,14 @@
   </main>
 </div>
 
+<section class="kd-about" aria-labelledby="kd-about-title">
+  <h2 id="kd-about-title">About this game</h2>
+  <p>Build a chain of words in one minute. The first starts with today’s letter, and each new word starts with the last letter of the one before. Every letter scores a point, uncommon words earn 3 extra, and theme words count their letters twice, up to 100.</p>
+  <p><b>Example.</b> With the letter M and the theme food: MANGO, OLIVE, EGG, GARLIC. All four fit the theme, so their 19 letters score 38.</p>
+  <p><b>Can I use a word twice?</b> No. Each word counts once.</p>
+  <p><b>Must every word fit the theme?</b> No. Any accepted word keeps the chain going.</p>
+  <p>A new puzzle arrives at midnight New York time. It is free and needs no sign-up.</p>
+</section>
 <div class="overlay" id="end" hidden>
   <div class="card kd-card kd-results">
     <button type="button" class="close" id="closeEnd" aria-label="Close">&times;</button>
@@ -215,19 +224,20 @@
 <script src="../assets/ninja/ninja.js"></script>
 <script src="../entendre/remote.js"></script>
 <script src="../entendre/review-queue.js"></script>
-<script src="../entendre/firebase-config.js"></script>
+<script src="../assets/firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="../entendre/account.js"></script>
+<script src="../assets/account.js"></script>
+<script src="../assets/podium.js"></script>
 <script src="../assets/scale100.js"></script>
 <script src="../assets/site-chrome.js"></script>
 <script src="../assets/games.js"></script>
-<script src="../assets/bots.js"></script>
 <script src="../assets/score-curve.js"></script>
 <!-- words.js after remote.js so wrapWords does not treat every approved token as a dictionary word. -->
 <script src="../entendre/words.js"></script>
 <script src="../entendre/rooms-logic.js"></script>
+<script src="../assets/name-filter.js"></script>
 <script src="../assets/private-rooms.js"></script>
 <script src="../assets/game-keys.js"></script>
 <script src="daily.js"></script>
@@ -240,5 +250,6 @@
 <script>
   if (window.SiteChrome) window.SiteChrome.init();
 </script>
+<script src="../assets/about-game.js"></script>
 </body>
 </html>

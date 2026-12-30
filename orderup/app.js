@@ -18,7 +18,7 @@
   var ROOM_MS = 600000;
   var ROOM_KEYS = ['topic', 'seed', 'placed', 'lives', 'correct', 'streak', 'points'];
   var room = null;    // the server's room run, plus { deadline, done } while a room game is on
-  var ROUND_POPUP_MS = 2000;
+  var ROUND_POPUP_MS = 1000;
   var announced = {}; // round popups already shown, so none comes back
   var gaining = false;  // a life is on its way back: its heart stays dark until it lands
   var lifeTimers = [];
@@ -211,6 +211,8 @@
       if (d && n.id !== 'active') play(n, [{ transform: 'translateY(' + d + 'px)' }, { transform: 'none' }], { duration: ms || 190, easing: 'cubic-bezier(.3,1.5,.6,1)' });
     });
   }
+
+  function kindOf(b) { return b.given ? 'given' : b.miss ? 'missed' : 'placed'; }
 
   function blockNode(b, cls) {
     var li = el('li', 'block ' + cls);
@@ -409,6 +411,7 @@
   }
 
   function render() {
+    document.body.classList.toggle('kd-round', !state.day_over && $('startGate').hidden);
     $('startBtn').textContent = state.day_over ? 'See result' : 'Play today';
     $('title').textContent = state.title;
     var mode = PRACTICE ? 'OrderUp practice · ' : room ? 'OrderUp room · ' : 'OrderUp · ';
@@ -439,7 +442,7 @@
     list.className = 'stack' + (state.placed >= 15 ? ' size-small' : state.placed >= 8 ? ' size-mid' : '');
     state.stack.forEach(function (b) {
       // The free starting block stays beige: the player did not place it.
-      list.appendChild(blockNode(b, b.given ? 'given' : 'placed'));
+      list.appendChild(blockNode(b, kindOf(b)));
     });
     if (state.missed) {
       var wrong = blockNode(state.missed, 'wrong');
@@ -456,6 +459,17 @@
     $('resultsBtn').hidden = !state.over;
     $('resultsBtn').textContent = state.day_over ? 'See result' : 'Next topic';
     arrowState();
+    keepInView();
+  }
+
+  // On a short screen a long topic title can push the new block under the bottom button: bring it up.
+  function keepInView() {
+    root.requestAnimationFrame(function () {
+      var a = $('active'), button = $('placeBtn');
+      if (!a || button.hidden || !$('startGate').hidden) return;
+      var over = a.getBoundingClientRect().bottom + 12 - button.getBoundingClientRect().top;
+      if (over > 0) root.scrollBy(0, over);
+    });
   }
 
   function activeIndex() { return Array.prototype.indexOf.call($('stack').children, $('active')); }
@@ -497,10 +511,11 @@
       var band = visibleBand();
       var top = Math.max(band.top, Math.min(band.bottom - a.offsetHeight, y - grab));
       var want = top - list.getBoundingClientRect().top;
-      var mid = want + a.offsetHeight / 2;
+      // Judged by the block's leading edge: it is taller than the others, so its middle can never get above the top one.
+      var bottom = want + a.offsetHeight;
       var p, n;
-      while ((p = a.previousElementSibling) && mid < p.offsetTop + p.offsetHeight / 2) slide(function () { list.insertBefore(p, a.nextElementSibling); });
-      while ((n = a.nextElementSibling) && mid > n.offsetTop + n.offsetHeight / 2) slide(function () { list.insertBefore(n, a); });
+      while ((p = a.previousElementSibling) && want < p.offsetTop + p.offsetHeight / 2) slide(function () { list.insertBefore(p, a.nextElementSibling); });
+      while ((n = a.nextElementSibling) && bottom > n.offsetTop + n.offsetHeight / 2) slide(function () { list.insertBefore(n, a); });
       var max = list.offsetHeight - a.offsetHeight;
       a.style.transform = 'translateY(' + (Math.max(0, Math.min(max, want)) - a.offsetTop) + 'px)' + (motion ? ' rotate(2.5deg) scale(1.03)' : '');
     }
@@ -548,7 +563,7 @@
     // Show the values for blocks that had none before the first placement.
     before.forEach(function (b) {
       var at = have.indexOf(b.name);
-      if (at >= 0 && b.display) list.replaceChild(blockNode(b, b.given ? 'given' : 'placed'), list.children[at]);
+      if (at >= 0 && b.display) list.replaceChild(blockNode(b, kindOf(b)), list.children[at]);
     });
     var wrong = blockNode(block, 'wrong');
     list.insertBefore(wrong, list.children[index] || null);
@@ -694,6 +709,8 @@
     }
     var box = $('result');
     var done = state.day_over;
+    // The server saved the score before it sent this, so the board is up to date.
+    if (done && !room && !PRACTICE && root.KDPodium) root.KDPodium.check('orderup', state.date);
     var lives = hasLives();
     var clean = lives ? state.correct_count === state.total : state.won && !state.rounds[state.round].forgiven;
     $('result-title').textContent = lives
@@ -751,6 +768,7 @@
   function finishRoom() {
     if (!room || room.done) return;
     room.done = true;
+    document.body.classList.remove('kd-round');
     clearInterval(roomTimer);
     clearTimeout(resultTimer);
     clearRoundPopup();
@@ -832,7 +850,7 @@
   $('resultClose').onclick = function () { $('result').close(); };
   $('startBtn').onclick = function () {
     $('startGate').hidden = true;
-    if (state && state.day_over) showResult(); else announceRound();
+    if (state && state.day_over) showResult(); else { document.body.classList.add('kd-round'); announceRound(); keepInView(); }
   };
 
   // Each account has its own run, so reload when the player signs in or out.

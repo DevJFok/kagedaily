@@ -182,7 +182,9 @@ function view(day, run, round = currentRound(run)) {
       lives: r.lives, max_lives: LIVES, streak: r.streak, correct_count: r.correct,
       round_no: Math.min(4, Math.floor(r.placed / ROUND_SIZE) + 1), points_each: pointsFor(Math.min(PLACEMENTS, r.placed + 1)),
     } : {}),
-    stack: stack.map((i) => ({ name: i.name, display: reveal ? i.display : null, given: i === topic.items[0], icon: icon(i) })),
+    stack: stack.map((i) => ({ name: i.name, display: reveal ? i.display : null, given: i === topic.items[0], icon: icon(i),
+      // Placed wrongly: it keeps its own mark for the rest of the topic.
+      ...((r.misses >> topic.items.indexOf(i)) & 1 ? { miss: true } : {}) })),
     next: next ? { name: next.name, icon: icon(next) } : null,
     missed: missed ? { name: missed.name, display: missed.display, icon: icon(missed), correct_index: stack.filter((i) => i.value > missed.value).length } : null,
   };
@@ -219,6 +221,8 @@ function judge(day, run, round, step, index) {
       points: r.points + (correct ? pointsFor(step) : 0),
       over: lives === 0 || placed === PLACEMENTS,
       won: placed === PLACEMENTS && lives > 0,
+      // One bit per step that was placed wrongly.
+      ...(!correct || r.misses ? { misses: (r.misses || 0) | (correct ? 0 : 1 << step) } : {}),
     };
     const rounds = run.rounds.slice();
     rounds[round] = next;

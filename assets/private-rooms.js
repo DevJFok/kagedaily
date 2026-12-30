@@ -217,7 +217,7 @@
       ul.innerHTML = '';
       Object.keys(players || {}).forEach(function (id) {
         var li = document.createElement('li');
-        li.textContent = (players[id].name || 'player') + (id === hostId ? ' (host)' : '') + (id === uid ? ' (you)' : '');
+        li.textContent = shownName(players[id].name) + (id === hostId ? ' (host)' : '') + (id === uid ? ' (you)' : '');
         ul.appendChild(li);
       });
     }
@@ -375,7 +375,7 @@
           var li = document.createElement('li');
           var text = document.createElement('span');
           var face = ready && best !== null ? (p.score === best ? '👑 ' : '🤡 ') : '';
-          text.textContent = face + p.name + (p.uid === uid ? ' (you)' : '') + ' — ' + (p.score === null ? 'no score' : p.score);
+          text.textContent = face + shownName(p.name) + (p.uid === uid ? ' (you)' : '') + ' — ' + (p.score === null ? 'no score' : p.score);
           li.appendChild(text);
           if (ready && p.score !== null && opts.enablePlayerList) {
             var btn = document.createElement('button');
@@ -405,6 +405,17 @@
       if (ready) clearInterval(resultsTick);
     }
 
+    // Room names come straight from other browsers, so offensive ones are hidden here.
+
+    function shownName(name) {
+
+      var bad = root.KDNameFilter && root.KDNameFilter.isOffensive(name);
+
+      return bad || !name ? 'player' : String(name);
+
+    }
+
+
     function openList(id) {
       if (!opts.enablePlayerList) return;
       var players = (lastRoom && lastRoom.players) || {};
@@ -412,7 +423,7 @@
       if (!p || !L.resultsReady(players, lastRoom.startAt, serverNow(), roomRoundMs()) || p.score === null) return;
       viewUid = id;
       if ($('roomListName')) {
-        $('roomListName').textContent = (p.name || 'player') + (id === uid ? ' (you)' : '') + '’s list';
+        $('roomListName').textContent = shownName(p.name) + (id === uid ? ' (you)' : '') + '’s list';
       }
       var ul = $('roomListBreak');
       if (ul) {

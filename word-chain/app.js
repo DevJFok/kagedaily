@@ -183,6 +183,8 @@
   }
 
   function pinScroll() {
+    // Between rounds the page may scroll down to the text under the board.
+    if (!document.body.classList.contains('kd-round')) return;
     if (root.scrollTo) root.scrollTo(0, 0);
     if (document.documentElement) document.documentElement.scrollTop = 0;
     if (document.body) document.body.scrollTop = 0;
@@ -468,6 +470,8 @@
   }
 
   function setLive(on) {
+    document.body.classList.toggle('kd-round', !!on);
+    if (on && root.scrollTo) root.scrollTo(0, 0);
     document.body.classList.toggle('kd-live', on && !!(root.KageKeys && root.KageKeys.isTouch()));
     document.body.classList.remove('kd-chrome');
   }

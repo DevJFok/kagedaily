@@ -22,6 +22,7 @@ function heldRound(input) {
   const lives = Number.isInteger(r.lives) && r.lives >= 0 && r.lives <= LIVES ? r.lives : LIVES;
   const correct = whole(r.correct, placed);
   return { placed, lives, correct, streak: whole(r.streak, 2), points: whole(r.points, 100),
+    ...(whole(r.misses, 2 ** 22) ? { misses: whole(r.misses, 2 ** 22) } : {}),
     over: lives === 0 || placed === PLACEMENTS, won: placed === PLACEMENTS && lives > 0 };
 }
 
@@ -60,7 +61,7 @@ async function handle({ today, body, readDay, pastDays, random }) {
     ({ run, status, correct, slip = null, life = false } = judge(game.day, run, round, Number(body.step), Number(body.index)));
     if (status === 400) return { status, body: { ok: false, error: 'bad placement' } };
   }
-  const practice = { refs: game.refs, rounds: run.rounds.map(({ placed, lives, correct: right, streak, points }) => ({ placed, lives, correct: right, streak, points })) };
+  const practice = { refs: game.refs, rounds: run.rounds.map(({ placed, lives, correct: right, streak, points, misses }) => ({ placed, lives, correct: right, streak, points, ...(misses ? { misses } : {}) })) };
   return { status, body: { ...view(game.day, run, status === 200 ? round : undefined), correct, slip, life, practice } };
 }
 

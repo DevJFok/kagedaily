@@ -3,7 +3,9 @@ const crypto = require('crypto');
 
 const WINDOW_MS = 60 * 1000;
 
-// Hashed so raw IP addresses are never stored. Uses the first address in X-Forwarded-For (set by Google's front end).
+// Hashed so raw IP addresses are never stored. Uses the first address in X-Forwarded-For. Through the website
+// (Firebase Hosting) that is the visitor's real address: Hosting drops whatever the client sent (checked on
+// staging, 29 Dec 2026). A direct call to the function's own address is not covered by that; App Check is.
 function clientKey(req) {
   const forwarded = String(req.get('x-forwarded-for') || '').split(',')[0].trim();
   const ip = forwarded || (req.socket && req.socket.remoteAddress) || 'unknown';

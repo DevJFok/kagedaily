@@ -11,37 +11,103 @@
 <script defer src="/assets/analytics.js"></script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site-chrome.css">
 <link rel="stylesheet" href="assets/ninja/theme.css">
+<link rel="stylesheet" href="assets/pages.css">
 <script src="assets/ninja/season.js"></script>
 </head>
-<body class="kd-ninja kd-g-page">
+<body class="kd-ninja kd-g-page kd-pages">
+<div class="wrap">
+  <header class="site-chrome" data-chrome>
+    <div class="site-chrome-left">
+      <button type="button" class="site-menu-btn" id="site-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-menu" id="site-menu" hidden aria-label="Site">
+        <a href="index.html">Home</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="about.html#how-to-play">How to play</a>
+        <a href="feedback.html">Feedback</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+      </nav>
+    </div>
+    <a class="site-chrome-brand" href="index.html">Kage Daily</a>
+    <div class="site-chrome-right">
+      <span class="site-auth-status" id="auth-status" hidden></span>
+      <button type="button" class="site-auth-btn" id="auth-btn" hidden>Sign in with Google</button>
+    </div>
+  </header>
+  <p class="site-auth-error" id="auth-error" role="status" hidden></p>
 <main>
   <h1>Privacy</h1>
-  <p>This page explains what data Kage Daily collects and how it is used. Last updated December 28, 2026.</p>
-  <h2>Games</h2>
-  <p>Kage Daily's games are Staircase, Word Chain, MadeHere, and OrderUp. You can play without an account. When you finish a round, your score may be saved so that daily results, the homepage leaderboard, and daily word lists can be built. Your unfinished round is kept on your device so it can resume if you reload the page. MadeHere pins, Staircase and Word Chain words, and OrderUp placements are sent to the server so it can work out your score. Private rooms for these games store your nickname and room activity so players in a room can see each other's results. If you send feedback, we store the message, the game it is about and the date. No name or email is asked for, so please don't put personal details in the message. To limit abuse, a scrambled form of your network address is kept for about two days.</p>
-  <h2>Accounts</h2>
-  <p>You can sign in with your Google account. This is optional. When you sign in, Kage Daily receives your Google account ID, display name, and email address through Firebase Authentication. Scores saved before you signed in are not moved to your account.</p>
-  <p>To delete your account and saved scores, email <a href="mailto:hello@kagedaily.com">hello@kagedaily.com</a> from the address on your account.</p>
-  <h2>How long we keep data</h2>
-<p>We keep your saved scores and account data until you ask us to delete them. To make a deletion request, email <a href="mailto:hello@kagedaily.com">hello@kagedaily.com</a>.</p>
-  <h2>Anonymous play</h2>
-  <p>Playing without signing in uses an anonymous Firebase session. It stores a random or chosen display name so your score can appear on the homepage leaderboard.</p>
-  <h2>Firebase and Google services</h2>
-  <p>Kage Daily uses Google Firebase to run the site:</p>
+  <p class="lead">This page explains what data Kage Daily collects and how it is used. Last updated December 29, 2026.</p>
+  <section class="kd-card">
+    <h2>In short</h2>
+    <ul>
+      <li><strong>No login needed:</strong> You can play every game without logging in.</li>
+      <li><strong>We keep:</strong> Scores, your board name, and your email only if you sign in.</li>
+      <li><strong>Cookies:</strong> Ads may use them. You can opt out.</li>
+      <li><strong>Request data deletion:</strong> Email <a href="mailto:kagedaily.support@gmail.com">kagedaily.support@gmail.com</a>.</li>
+    </ul>
+  </section>
+  <ul class="kd-chips kd-jump"><li><a href="#games">Games</a></li><li><a href="#names">Names</a></li><li><a href="#cookies">Cookies</a></li><li><a href="#delete">Delete</a></li></ul>
+  <section class="kd-card" id="games">
+    <h2>Games</h2>
+    <p>Kage Daily's games are Staircase, Word Chain, MadeHere, and OrderUp. You can play without an account. When you finish a round, your score may be saved so that daily results, the homepage leaderboard, and daily word lists can be built. Your unfinished round is kept on your device so it can resume if you reload the page. MadeHere pins, Staircase and Word Chain words, and OrderUp placements are sent to the server so it can work out your score. Private rooms for these games store your nickname and room activity so players in a room can see each other's results. If you send feedback, we store the message, the game it is about and the date. No name or email is asked for, so please don't put personal details in the message. To limit abuse, a scrambled form of your network address is kept for about two days. Your streak, past results and settings are also kept on your device.</p>
+  </section>
+  <section class="kd-card">
+    <h2>Accounts</h2>
+    <p>You can sign in with your Google account. This is optional. When you sign in, Kage Daily receives your Google account ID, display name, and email address through Firebase Authentication. Signing in usually carries the scores you made as a guest on that device over to your account. If you had signed in here with that Google account before, they stay under your guest name.</p>
+  </section>
+  <section class="kd-card" id="names">
+    <h2>Your leaderboard name</h2>
+    <p>If you're not signed in, a random name is generated for you and your score can appear on the public leaderboard under it (this uses an anonymous Firebase session). If you sign in with Google, you can choose your own name.</p>
+  </section>
+  <section class="kd-card">
+    <h2>Device identifier</h2>
+    <p>When the game records a word you typed, your browser sends a random ID that it created and keeps on your device. We store only a scrambled copy, so one device can't be counted over and over. It isn't linked to your name or account.</p>
+  </section>
+  <section class="kd-card" id="cookies">
+    <h2>Cookies and ads</h2>
+    <p>Kage Daily uses Google AdSense to show ads. Third-party vendors, including Google, use cookies to serve ads based on your past visits to this and other websites. You can turn off personalised ads in <a href="https://adssettings.google.com">Google Ads Settings</a>, or opt out of some other vendors' cookies at <a href="https://www.aboutads.info">aboutads.info</a>. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites that use its services</a>. Our visit counter, Cloudflare Web Analytics, uses no cookies.</p>
+  </section>
+  <section class="kd-card" id="delete">
+    <h2>Deleting your data</h2>
+    <p>We keep your saved scores and account data until you ask us to delete them.</p>
+    <p><strong>Want your data deleted? Email <a href="mailto:kagedaily.support@gmail.com">kagedaily.support@gmail.com</a> with the subject "Delete my data".</strong></p>
+    <p>Signed in: send it from the email you sign in with. We delete your account, saved scores and leaderboard name.</p>
+    <p>Not signed in: include your leaderboard name and the dates you played, so we can find your scores.</p>
+    <p>We reply within 30 days. Totals that don't identify you, such as how many people reached a score, are kept.</p>
+  </section>
+  <section class="kd-card">
+    <h2>Firebase and Google services</h2>
+    <p>Kage Daily uses Google Firebase to run the site:</p>
   <ul>
     <li>Firebase Authentication for optional Google sign-in and for anonymous sessions used by private rooms and the homepage leaderboard.</li>
     <li>Cloud Firestore to store word lists, the daily schedule, score history, and related game data.</li>
     <li>Firebase Realtime Database for live private-room state while a room is open.</li>
   </ul>
-  <p>To protect the game APIs from abuse, the site uses Firebase App Check with Google reCAPTCHA Enterprise (also called Fraud Defense). That check may collect device and browser signals and send them to Google so a token can be issued for score saves, account scores, and word submissions. Requests without a valid token are refused. More about Google's privacy practices for these products is at <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>
-  <h2>Analytics</h2>
-  <p>We use Cloudflare Web Analytics to count visits and measure how fast pages load. It does not use cookies or your browser’s storage, and it does not follow you across other sites. Your browser sends Cloudflare details such as the page address, the referring page, and performance timings.</p>
-  <h2>Ads</h2>
-  <p>This site shows ads from Google AdSense. Google and its partners may use cookies and similar technologies to show ads based on your visits to this site and other sites. You can learn about and manage these settings at <a href="https://adssettings.google.com">adssettings.google.com</a>.</p>  <h2>Contact</h2>
-  <p>For privacy questions, email <a href="mailto:hello@kagedaily.com">hello@kagedaily.com</a>.</p>
-  <p><a href="index.html">Home</a> · <a href="feedback.html">Feedback</a> · <a href="about.html">About</a></p>
+  <p>To protect the game APIs from abuse, the site uses Firebase App Check with Google reCAPTCHA Enterprise (also called Fraud Defense). That check may collect device and browser signals and send them to Google so a token can be issued for requests to our servers, such as saving scores or sending feedback. Requests without a valid token are refused. More about Google's privacy practices for these products is at <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>
+<p>Fonts are loaded from Google Fonts.</p>
+  </section>
+  <section class="kd-card">
+    <h2>Analytics</h2>
+    <p>We use Cloudflare Web Analytics to count visits and measure how fast pages load. It does not use cookies or your browser’s storage, and it does not follow you across other sites. Your browser sends Cloudflare details such as the page address, the referring page, and performance timings.</p>
+  </section>
+  <section class="kd-card">
+    <h2>Contact</h2>
+    <p>For privacy questions, email <a href="mailto:kagedaily.support@gmail.com">kagedaily.support@gmail.com</a>.</p>
+  </section>
+  <p class="kd-foot"><a href="index.html">Home</a> <a href="feedback.html">Feedback</a> <a href="about.html">About</a></p>
 </main>
+</div>
 <script src="assets/ninja/ninja.js"></script>
+<script src="assets/firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="assets/account.js"></script>
+<script src="assets/site-chrome.js"></script>
+<script>SiteChrome.init();</script>
 </body>
 </html>

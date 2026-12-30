@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-adsense-account" content="ca-pub-5667804921944524">
 <title>OrderUp · Kage Daily</title>
 <meta name="description" content="Put 20 blocks in order, highest to lowest, with 5 lives. A new ranking every day.">
 <meta property="og:type" content="website">
@@ -91,6 +92,14 @@
     <button type="button" class="btn primary" id="resultsBtn" hidden>See result</button>
   </div>
 </main>
+<section class="kd-about" aria-labelledby="kd-about-title">
+  <h2 id="kd-about-title">About this game</h2>
+  <p>One ranking a day. You start with one block and add 20 more, one at a time, highest at the top. You have 5 lives. Three right in a row earns one back. Later blocks are worth more, 100 in all.</p>
+  <p><b>Example.</b> Ranking planets by size, Earth goes below Jupiter and above Mars.</p>
+  <p><b>What happens if I miss?</b> You lose a life, the block moves to the right place and you carry on.</p>
+  <p><b>Where do the numbers come from?</b> Each ranking shows its source and date when it ends.</p>
+  <p>A new puzzle arrives at midnight New York time. It is free and needs no sign-up.</p>
+</section>
 
 <div class="kd-cover" id="startGate">
   <div class="card kd-card kd-start">
@@ -180,22 +189,24 @@
 </dialog>
 
 <script src="../assets/ninja/ninja.js"></script>
-<script src="../entendre/firebase-config.js"></script>
+<script src="../assets/firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="../entendre/review-queue.js"></script>
-<script src="../entendre/account.js"></script>
+<script src="../assets/account.js"></script>
+<script src="../assets/podium.js"></script>
 <script src="../assets/games.js"></script>
 <script src="../assets/scale100.js"></script>
 <script src="../assets/site-chrome.js"></script>
-<script src="../assets/bots.js"></script>
 <script src="../assets/score-curve.js"></script>
 <script src="../entendre/rooms-logic.js"></script>
+<script src="../assets/name-filter.js"></script>
 <script src="../assets/private-rooms.js"></script>
 <script src="../assets/practice.js"></script>
 <script src="../assets/tutorial.js"></script>
 <script src="../assets/popups.js"></script>
 <script src="app.js"></script>
+<script src="../assets/about-game.js"></script>
 </body>
 </html>

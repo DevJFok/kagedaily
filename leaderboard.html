@@ -164,6 +164,8 @@
   </main>
 
   <footer class="foot">
+    <a href="guides/">Guides</a>
+    <a href="recaps/">Recaps</a>
     <a href="about.html">About</a>
     <a href="feedback.html">Feedback</a>
     <a href="privacy.html">Privacy</a>
@@ -171,14 +173,13 @@
   </footer>
 </div>
 <script src="assets/ninja/ninja.js"></script>
-<script src="entendre/firebase-config.js"></script>
+<script src="assets/firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="entendre/account.js"></script>
+<script src="assets/account.js"></script>
 <script src="assets/site-chrome.js"></script>
 <script src="assets/games.js"></script>
-<script src="assets/bots.js"></script>
 <script src="assets/rewards.js"></script>
 <script src="assets/board-name.js"></script>
 <script>
@@ -366,12 +367,6 @@
       if (!entries.length) {
         body.appendChild(el('p', 'board-empty', 'Finish a daily game to join today’s board (anonymous players get a random name).'));
       }
-      // Computer players (assets/bots.js) take their places in the ranking, marked with a robot.
-      if (window.KDBots && payload && payload.date) {
-        var merged = window.KDBots.merge({ entries: entries, me: me }, oneGame ? view : 'overall', payload.date, 500);
-        entries = merged.entries;
-        me = merged.me;
-      }
       var champ = document.getElementById('board-champ');
       champ.hidden = !(payload && payload.champion && window.KDRewards);
       if (!champ.hidden) {
@@ -386,7 +381,7 @@
       // The player's own row in the list is tagged too, not only their card underneath.
       var pages = Math.max(1, Math.ceil(entries.length / PAGE_SIZE));
       boardPage = Math.min(Math.max(boardPage, 0), pages - 1);
-      entries.slice(boardPage * PAGE_SIZE, (boardPage + 1) * PAGE_SIZE).forEach(function (e) { body.appendChild(playerCard(view, e, !!me && !e.bot && e.rank === me.rank && e.name === me.name)); });
+      entries.slice(boardPage * PAGE_SIZE, (boardPage + 1) * PAGE_SIZE).forEach(function (e) { body.appendChild(playerCard(view, e, !!me && e.rank === me.rank && e.name === me.name)); });
       if (pages > 1) body.appendChild(pager(payload, pages, entries.length));
     }
 

@@ -155,3 +155,16 @@ test('steps above 12 carry on while each length has a word, then stop', () => {
   assert.deepEqual(daily.lengthsFor(full.concat('a'.repeat(16))), [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
   assert.deepEqual(daily.lengthsFor(['cat', 'wolf', 'a'.repeat(13)]), [3, 4]);
 });
+
+test('Staircase and Word Chain share one theme list and never match on a day', () => {
+  const wordChain = require('../word-chain/daily');
+  assert.deepEqual(daily.THEMES, wordChain.THEMES);
+  assert.equal(daily.THEMES.length, 28);
+  const seen = new Set();
+  for (let i = 0; i < 400; i++) {
+    const d = new Date(Date.UTC(2026, 11, 28 + i)).toISOString().slice(0, 10);
+    assert.notEqual(daily.autoCategory(d), wordChain.themeForDate(d), d);
+    if (d >= '2027-01-12' && d < '2027-02-09') seen.add(wordChain.themeForDate(d));
+  }
+  assert.equal(seen.size, 28);
+});

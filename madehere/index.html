@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="google-adsense-account" content="ca-pub-5667804921944524">
 <title>MadeHere · Kage Daily</title>
 <meta name="description" content="Pin where a finished product is made. Five products a day on a 3D globe.">
 <meta property="og:type" content="website">
@@ -86,6 +87,14 @@
   </div>
 </div>
 
+<section class="kd-about" aria-labelledby="kd-about-title">
+  <h2 id="kd-about-title">About this game</h2>
+  <p>Five real products a day. Spin the globe and drop a pin where you think each one is made or assembled. The closer you are, the more you score: up to 20 a product and 100 in all.</p>
+  <p><b>Example.</b> For a Swiss watch, a pin on Switzerland scores far better than one on the country where you bought it.</p>
+  <p><b>What if it is made in more than one place?</b> A pin near any real production site counts.</p>
+  <p><b>Do I see the answer?</b> Yes. After you lock in, the place and your distance are shown.</p>
+  <p>A new puzzle arrives at midnight New York time. It is free and needs no sign-up.</p>
+</section>
 <div class="overlay-card" id="start" >
   <div class="card kd-card kd-start">
     <img class="kd-logo" src="../assets/madehere-logo.svg" alt="">
@@ -185,18 +194,19 @@
 </dialog>
 
 <script src="../assets/ninja/ninja.js"></script>
-<script src="../entendre/firebase-config.js"></script>
+<script src="../assets/firebase-config.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="../entendre/review-queue.js"></script>
-<script src="../entendre/account.js"></script>
+<script src="../assets/account.js"></script>
+<script src="../assets/podium.js"></script>
 <script src="../assets/scale100.js"></script>
 <script src="../assets/site-chrome.js"></script>
 <script src="../assets/games.js"></script>
-<script src="../assets/bots.js"></script>
 <script src="../assets/score-curve.js"></script>
 <script src="../entendre/rooms-logic.js"></script>
+<script src="../assets/name-filter.js"></script>
 <script src="../assets/private-rooms.js"></script>
 <script src="daily.js"></script>
 <script src="scoring.js"></script>
@@ -209,5 +219,6 @@
 <script>
   if (window.SiteChrome) window.SiteChrome.init();
 </script>
+<script src="../assets/about-game.js"></script>
 </body>
 </html>

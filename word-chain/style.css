@@ -460,3 +460,5 @@ body.kd-tight.kd-g-chain .kd-slot { min-height: 38px; padding-top: 1px; padding-
 body.kd-tight.kd-g-chain .kd-slot .need-letter:not(#_) { height: 30px; min-height: 30px; }
 body.kd-tight.kd-g-chain .trail { padding-bottom: 4px; }
 body.kd-tight.kd-g-chain .kd-ninja-fig { scale: 0.8; transform-origin: 50% 83%; }
+
+html[data-look="xmas"] body.kd-ninja.kd-g-chain.kd-live .wrap { padding-top: 18px; }

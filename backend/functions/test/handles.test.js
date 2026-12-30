@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
-const { claim, BOT_FIRST, BOT_LAST } = require('../lib/handles');
+const { claim } = require('../lib/handles');
 const { publicHandle, resolveName } = require('../lib/leaderboardService');
 
 function fakeDb(start = {}) {
@@ -58,11 +58,4 @@ test('today’s row takes the new name', async () => {
 test('the saved name wins over what the browser sends', () => {
   assert.equal(resolveName({ name: 'Sent', profile: { handle: 'Saved' } }), 'Saved');
   assert.equal(resolveName({ name: 'Sent' }), 'Sent');
-});
-
-test('the computer players’ name lists match assets/bots.js', () => {
-  const src = fs.readFileSync(path.join(__dirname, '../../../assets/bots.js'), 'utf8');
-  const list = (n) => src.match(new RegExp(`var ${n} = \\[([^\\]]*)\\]`))[1].match(/[A-Za-z]+/g);
-  assert.deepEqual(list('FIRST'), BOT_FIRST);
-  assert.deepEqual(list('LAST'), BOT_LAST);
 });

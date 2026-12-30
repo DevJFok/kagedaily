@@ -1,6 +1,10 @@
-// Keeps offensive words out of leaderboard names. Server side, so a browser cannot skip it.
+// Keeps offensive words out of leaderboard names. The server checks saved names; assets/name-filter.js is
+// the same file, used to hide such names in private rooms. A test keeps the two identical.
 
-// Refused anywhere in a name.
+(function (root) {
+  'use strict';
+
+  // Refused anywhere in a name.
 const ANYWHERE = ['fuck', 'shit', 'nigger', 'nigga', 'faggot', 'cunt', 'bitch', 'whore', 'slut', 'retard',
   'rapist', 'hitler', 'nazi', 'pussy', 'penis', 'vagina', 'porn', 'asshole', 'jizz', 'dildo', 'bollock'];
 // Also common inside ordinary words and names (class, Dickson, Saltwater), so refused only as a word of their own.
@@ -24,4 +28,6 @@ function isOffensive(name) {
   return words.some((w) => WHOLE.includes(w));
 }
 
-module.exports = { isOffensive };
+root.KDNameFilter = { isOffensive };
+  if (typeof module !== 'undefined' && module.exports) module.exports = root.KDNameFilter;
+})(typeof window !== 'undefined' ? window : globalThis);

@@ -60,7 +60,7 @@ function handle({ today, body, topics, random = Math.random }) {
     if (out.status !== 200) return { status: out.status, body: { ok: false, error: 'out of step' } };
   }
   const r = run.rounds[0];
-  const room = { topic: topic.id, seed: input.seed, placed: r.placed, lives: r.lives, correct: r.correct, streak: r.streak, points: r.points };
+  const room = { topic: topic.id, seed: input.seed, placed: r.placed, lives: r.lives, correct: r.correct, streak: r.streak, points: r.points, ...(r.misses ? { misses: r.misses } : {}) };
   return { status: 200, body: { ...view(day, run, 0), correct, slip, life, room } };
 }
 

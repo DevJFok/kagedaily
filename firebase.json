@@ -22,6 +22,14 @@
     "cleanUrls": true,
     "headers": [
       {
+        "source": "**",
+        "headers": [
+          { "key": "X-Content-Type-Options", "value": "nosniff" },
+          { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+          { "key": "Content-Security-Policy", "value": "frame-ancestors 'self'" }
+        ]
+      },
+      {
         "source": "**/*.@(html|js|css|json)",
         "headers": [
           {
@@ -31,7 +39,7 @@
         ]
       },
       {
-        "regex": "^(/|/(about|contact|privacy|leaderboard|staircase|word-chain|madehere|orderup|stock|entendre|gallery|which-first|archive|admin)/?)$",
+        "regex": "^(/|/(about|contact|privacy|leaderboard|staircase|word-chain|madehere|orderup|breach|stock|entendre|gallery|which-first|archive|admin|guides(/[a-z0-9-]+)?|recaps(/[a-z0-9-]+)?)/?)$",
         "headers": [
           {
             "key": "Cache-Control",
@@ -176,6 +184,13 @@
         "source": "/api/feedback",
         "function": {
           "functionId": "feedback",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/api/admin/player",
+        "function": {
+          "functionId": "adminPlayer",
           "region": "us-central1"
         }
       },

@@ -77,6 +77,9 @@
 
     btn.addEventListener('click', function () {
       showError('');
+      // A game can ask for a round to be finished first (a change of account mid-round would lose it).
+      var wait = !signedIn(acct) && root.KageSignInBlock && root.KageSignInBlock();
+      if (wait) { showError(wait); return; }
       var pending = signedIn(acct) ? acct.signOut() : acct.signIn();
       pending.catch(function () { showError('Couldn’t sign in. Try again.'); });
     });

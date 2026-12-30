@@ -10,6 +10,12 @@
   var dailyApi = root.MadeHereDaily;
   var scoring = root.MadeHereScoring;
 
+  // Pins already sent belong to the guest account, so signing in waits until the round is done.
+  root.KageSignInBlock = function () {
+    var midRound = state && state.mode === 'daily' && !state.done && !roomCode && state.results && state.results.length > 0;
+    return midRound ? 'Finish this round first, then sign in.' : '';
+  };
+
   function $(id) { return document.getElementById(id); }
   function readJson(key, fallback) {
     try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); }
@@ -75,6 +81,7 @@
 
   // Practice never draws this week's daily products, so it cannot be used to look up the answers.
   function notToday(list, date) {
+    list = list.filter(function (p) { return !p.held; });
     var taken = dailyProducts(date).map(function (p) { return p.id; });
     for (var i = 1; i < 8; i++) {
       var d = new Date(date + 'T12:00:00Z');
@@ -135,6 +142,7 @@
       finish();
       return;
     }
+    document.body.classList.add('kd-round');
     show('start', false);
     show('end', false);
     show('reveal', false);
@@ -156,13 +164,57 @@
     $('clearPin').hidden = false;
   }
 
+  // The answer is on the server: send the pin, get the places and the fact back.
+  function askAnswer(product, pin) {
+    var mode = roomCode ? 'room' : state.mode === 'practice' ? 'practice' : 'daily';
+    var body = JSON.stringify({ id: product.id, lat: pin.lat, lon: pin.lon, date: state.date, mode: mode });
+    var account = root.EntendreAccount;
+    var token = mode === 'daily' && account && account.ensurePlayer
+      ? account.ensurePlayer().then(function (u) { return u.getIdToken(); })
+      : Promise.resolve(null);
+    return token.then(function (t) {
+      var headers = { 'Content-Type': 'application/json' };
+      if (t) headers.Authorization = 'Bearer ' + t;
+      return fetch('/api/madehere-products', { method: 'POST', headers: headers, body: body });
+    }).then(function (r) {
+      if (!r.ok) throw new Error('pin ' + r.status);
+      return r.json();
+    });
+  }
+
+  var asking = false;
   function lockIn() {
-    if (!state || !state.pin) return;
+    if (!state || !state.pin || asking) return;
     var product = state.products[state.round];
+    var sent = { lat: state.pin.lat, lon: state.pin.lon };
+    var at = state, roundAt = state.round;
+    asking = true;
+    $('lockBtn').disabled = true;
+    $('clearPin').hidden = true;
+    globe.setLocked(true);
+    askAnswer(product, sent).then(function (answer) {
+      asking = false;
+      if (state !== at || state.round !== roundAt) return;
+      $('prompt').textContent = 'Pin where it is made';
+      scorePinned(product, answer);
+    }).catch(function () {
+      asking = false;
+      if (state !== at || state.round !== roundAt) return;
+      $('prompt').textContent = 'Couldn’t check that pin. Tap Lock in to try again.';
+      globe.setLocked(false);
+      $('lockBtn').disabled = false;
+      $('clearPin').hidden = false;
+    });
+  }
+
+  function scorePinned(product, answer) {
+    product.locations = answer.locations;
+    product.fact = answer.fact;
+    // The server's pin: a second try at the same product scores the first one.
     var pin = {
-      lat: state.pin.lat,
-      lon: state.pin.lon,
-      continent: scoring.continentOf(state.pin.lat, state.pin.lon),
+      lat: answer.pin.lat,
+      lon: answer.pin.lon,
+      continent: scoring.continentOf(answer.pin.lat, answer.pin.lon),
     };
     var result = scoring.scorePin(pin, product);
     state.total += result.score;
@@ -212,6 +264,8 @@
   function practiceFeedback(result) {
     if (!P || state.mode !== 'practice') return;
     var wrong = scoring.MAX_ROUND - result.score > 10;
+    var close = result.km <= 500;
+    if (!wrong && !close) return;
     if (!P.first('madehere', wrong ? 'wrong' : 'right')) return;
     var far = scoring.formatDistance(result.km);
     P.popup(wrong
@@ -303,6 +357,7 @@
   }
 
   function finish() {
+    document.body.classList.remove('kd-round');
     state.done = true;
     globe.setLocked(true);
     if (state.mode === 'practice') {
@@ -416,12 +471,6 @@
         serverDay = j.day || null;
         return catalog;
       })
-      .catch(function () {
-        return fetch('products.json').then(function (r) { return r.json(); }).then(function (data) {
-          catalog = (data && data.products) || [];
-          return catalog;
-        });
-      });
   }
 
   function loadSchedule() {
@@ -490,7 +539,7 @@
       }
       mountRooms();
     }).catch(function () {
-      $('startMeta').textContent = 'Could not load products.';
+      $('startMeta').textContent = 'Couldn’t load today’s products. Check your connection and reload the page.';
     });
   }
 

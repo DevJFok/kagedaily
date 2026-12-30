@@ -1,0 +1,101 @@
+{
+ "note": "Restore words the owner wants kept after the category trim.",
+ "words": [
+  {
+   "word": "mayor",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "host",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "missionary",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "cooper",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "fletcher",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "harper",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "duke",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "earl",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "lord",
+   "categories": [
+    "occupation"
+   ]
+  },
+  {
+   "word": "manhattan",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "capital",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "downtown",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "city",
+   "categories": [
+    "city"
+   ]
+  },
+  {
+   "word": "treat",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "word": "dark",
+   "categories": [
+    "color"
+   ]
+  },
+  {
+   "word": "light",
+   "categories": [
+    "color"
+   ]
+  }
+ ]
+}

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-5667804921944524">
 <title>About Kage Daily</title>
 <meta name="description" content="About Kage Daily: what the site is, how its daily games work, and how to contact us.">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
@@ -11,30 +12,71 @@
 <script defer src="/assets/analytics.js"></script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site-chrome.css">
 <link rel="stylesheet" href="assets/ninja/theme.css">
+<link rel="stylesheet" href="assets/pages.css">
 <script src="assets/ninja/season.js"></script>
 </head>
-<body class="kd-ninja kd-g-page">
+<body class="kd-ninja kd-g-page kd-pages">
+<div class="wrap">
+  <header class="site-chrome" data-chrome>
+    <div class="site-chrome-left">
+      <button type="button" class="site-menu-btn" id="site-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-menu" id="site-menu" hidden aria-label="Site">
+        <a href="index.html">Home</a>
+        <a href="leaderboard.html">Leaderboard</a>
+        <a href="about.html#how-to-play">How to play</a>
+        <a href="feedback.html">Feedback</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+    <a class="site-chrome-brand" href="index.html">Kage Daily</a>
+    <div class="site-chrome-right">
+      <span class="site-auth-status" id="auth-status" hidden></span>
+      <button type="button" class="site-auth-btn" id="auth-btn" hidden>Sign in with Google</button>
+    </div>
+  </header>
+  <p class="site-auth-error" id="auth-error" role="status" hidden></p>
 <main>
   <h1>About Kage Daily</h1>
-  <p>Quick daily puzzles with words, maps and trivia. Free, no sign-up. New every day, compare scores with friends. Everyone gets the same puzzle each day, so results are easy to compare.</p>
-
-  <h2 id="how-to-play">Staircase</h2>
-  <p>You get one category, such as Country, and a staircase of blank rungs. Each rung is one word longer than the last, from 3 letters up to at least 12, with longer steps when the category has them. You have one minute to fill as many rungs as you can. Each filled rung scores 8 points, or 10 for an uncommon word, up to 100 in all. A word that does not fit the category is rejected, so you can keep trying.</p>
-
-  <h2>Word Chain</h2>
-  <p>Every day has a starting letter and a theme. Your first word must begin with that letter, and each next word must begin with the last letter of the word before it. You have one minute. Each letter in your chain scores a point, an uncommon word earns 3 more, and words that fit the theme count their letters twice, up to 100 in all.</p>
-
-  <h2>MadeHere</h2>
-  <p>Each day has five finished products. Pin on the globe where the product is manufactured or assembled. The closer your pin is to a valid production site, the more points you score: up to 20 for each product and 100 in all. Each product's answer and distance are shown after you lock in your guess.</p>
-
-  <h2>OrderUp</h2>
-  <p>Each day has one ranking. You start with one block in place and add 20 more, one at a time, highest at the top. You have 5 lives: a miss costs one, the block moves to its correct spot and you carry on. 3 right in a row earns a life back, up to 5. The game ends when your lives run out or all 20 are placed. A correct block is worth 2 points for blocks 1 to 5, 4 for blocks 6 to 10, 6 for blocks 11 to 15 and 8 for blocks 16 to 20, 100 in all. Every game on Kage Daily is scored out of 100.</p>
-
-  <h2>Practice mode</h2>
-  <p>Every game has a practice mode that uses a different puzzle from today's, so you can try it out or play again without waiting for tomorrow. Practice scores are not saved and do not count on the leaderboard or toward streaks.</p>
-
-  <h2 id="credits">Credits</h2>
+  <p class="lead">Quick daily puzzles with words, maps and trivia. Free, no sign-up. New every day, compare scores with friends. Everyone gets the same puzzle each day, so results are easy to compare.</p>
+  <ul class="kd-chips"><li>4 games</li><li>New every day</li><li>Out of 100</li></ul>
+  <h2 id="how-to-play">How to play</h2>
+  <section class="kd-card">
+    <div class="kd-game-head"><img src="assets/staircase-logo.png" alt="" width="40" height="40"><h3>Staircase</h3></div>
+    <ul class="kd-chips"><li>1 minute</li><li>8 or 10 per step</li></ul>
+    <p>You get one category, such as Country, and a staircase of blank rungs. Each rung is one letter longer than the last, from 3 letters up to at least 12, with longer steps when the category has them. You have one minute to fill as many rungs as you can. Each filled rung scores 8 points, or 10 for an uncommon word, up to 100 in all. A word that does not fit the category is rejected, so you can keep trying.</p>
+    <a class="kd-play" href="staircase/">Play Staircase</a>
+  </section>
+  <section class="kd-card">
+    <div class="kd-game-head"><img src="assets/word-chain-logo.svg" alt="" width="40" height="40"><h3>Word Chain</h3></div>
+    <ul class="kd-chips"><li>1 minute</li><li>Theme counts double</li></ul>
+    <p>Every day has a starting letter and a theme. Your first word must begin with that letter, and each next word must begin with the last letter of the word before it. You have one minute. Each letter in your chain scores a point, an uncommon word earns 3 more, and words that fit the theme count their letters twice, up to 100 in all.</p>
+    <a class="kd-play" href="word-chain/">Play Word Chain</a>
+  </section>
+  <section class="kd-card">
+    <div class="kd-game-head"><img src="assets/madehere-logo.svg" alt="" width="40" height="40"><h3>MadeHere</h3></div>
+    <ul class="kd-chips"><li>5 products</li><li>20 each</li></ul>
+    <p>Each day has five finished products. Pin on the globe where the product is manufactured or assembled. The closer your pin is to a valid production site, the more points you score: up to 20 for each product and 100 in all. Each product's answer and distance are shown after you lock in your guess.</p>
+    <a class="kd-play" href="madehere/">Play MadeHere</a>
+  </section>
+  <section class="kd-card">
+    <div class="kd-game-head"><img src="orderup/logo.svg" alt="" width="40" height="40"><h3>OrderUp</h3></div>
+    <ul class="kd-chips"><li>5 lives</li><li>20 blocks</li></ul>
+    <p>Each day has one ranking. You start with one block in place and add 20 more, one at a time, highest at the top. You have 5 lives: a miss costs one, the block moves to its correct spot and you carry on. 3 right in a row earns a life back, up to 5. The game ends when your lives run out or all 20 are placed. A correct block is worth 2 points for blocks 1 to 5, 4 for blocks 6 to 10, 6 for blocks 11 to 15 and 8 for blocks 16 to 20, 100 in all. Every game on Kage Daily is scored out of 100.</p>
+    <a class="kd-play" href="orderup/">Play OrderUp</a>
+  </section>
+  <section class="kd-card">
+    <h2>Practice mode</h2>
+    <p>Every game has a practice mode that uses a different puzzle from today's, so you can try it out or play again without waiting for tomorrow. Practice scores are not saved and do not count on the leaderboard or toward streaks.</p>
+    <h2>Leaderboard</h2>
+    <p>The leaderboard adds up your scores across the games each day.</p>
+  </section>
+  <section class="kd-card" id="credits">
+    <h2>Credits</h2>
   <p>Word categories draw on WordNet 3.1. Which words count as common, uncommon or rare comes from <a href="https://github.com/rspeer/wordfreq">wordfreq</a> by Robyn Speer, whose data is shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Our word lists filtered with it (Staircase's common words, and Word Chain's uncommon and everyday words) are shared under the same licence. Word Chain's everyday words come from the public-domain ENABLE list.</p>
   <details>
     <summary>WordNet 3.1 copyright and licence</summary>
@@ -68,15 +110,26 @@ and/or database.  Title to copyright in this software, database and
 any associated documentation shall at all times remain with
 Princeton University and LICENSEE agrees to preserve same.</pre>
   </details>
-
-  <h2>Brands and photos</h2>
-  <p>Brand and product names belong to their owners. Kage Daily is not affiliated with or endorsed by any of them. Product photos come from Wikimedia Commons and are credited, with their licence, where they appear.</p>
-
-  <h2>Contact</h2>
-  <p>Questions, feedback, or word suggestions are welcome. See the <a href="contact.html">contact page</a> for the best way to reach us, or email <a href="mailto:hello@kagedaily.com">hello@kagedaily.com</a>.</p>
-
-  <p><a href="index.html">Home</a> · <a href="feedback.html">Feedback</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a></p>
+  </section>
+  <section class="kd-card">
+    <h2>Brands and photos</h2>
+    <p>Brand and product names belong to their owners. Kage Daily is not affiliated with or endorsed by any of them. Product photos come from Wikimedia Commons and are credited, with their licence, where they appear.</p>
+  </section>
+  <section class="kd-card">
+    <h2>Contact</h2>
+    <p>Questions, feedback, or word suggestions are welcome. See the <a href="contact.html">contact page</a> for the best way to reach us, or email <a href="mailto:kagedaily.support@gmail.com">kagedaily.support@gmail.com</a>.</p>
+  </section>
+  <div class="kd-adslot" hidden><span>Advertisement</span></div>
+  <p class="kd-foot"><a href="index.html">Home</a> <a href="feedback.html">Feedback</a> <a href="privacy.html">Privacy</a> <a href="contact.html">Contact</a></p>
 </main>
+</div>
 <script src="assets/ninja/ninja.js"></script>
+<script src="assets/firebase-config.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="assets/account.js"></script>
+<script src="assets/site-chrome.js"></script>
+<script>SiteChrome.init();</script>
+<script src="assets/ad-slots.js"></script>
 </body>
 </html>

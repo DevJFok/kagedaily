@@ -1,0 +1,36 @@
+{
+ "note": "Owner review of the 5 new themes: drop these from those themes only. Words stay approved.",
+ "words": [],
+ "remove": [
+  {
+   "word": "island",
+   "categories": [
+    "ocean"
+   ]
+  },
+  {
+   "word": "kiosk",
+   "categories": [
+    "building"
+   ]
+  },
+  {
+   "word": "sphinx",
+   "categories": [
+    "building"
+   ]
+  },
+  {
+   "word": "stonehenge",
+   "categories": [
+    "building"
+   ]
+  },
+  {
+   "word": "tent",
+   "categories": [
+    "building"
+   ]
+  }
+ ]
+}

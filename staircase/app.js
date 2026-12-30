@@ -190,6 +190,8 @@
   // Pin document scroll so iOS Safari cannot scroll-into-view the focused input
   // (that jump leaves a huge blank gap above the keyboard).
   function pinScroll() {
+    // Between rounds the page may scroll down to the text under the board.
+    if (!document.body.classList.contains('kd-round')) return;
     if (root.scrollTo) root.scrollTo(0, 0);
     if (document.documentElement) document.documentElement.scrollTop = 0;
     if (document.body) document.body.scrollTop = 0;
@@ -254,6 +256,12 @@
     var gap = maxLen > 20 ? 2 : maxLen > 14 ? 3 : 6;
     var tile = Math.floor((avail - gap * Math.max(0, maxLen - 1)) / maxLen);
     tile = Math.max(8, Math.min(42, tile));
+    // Without the on-screen keyboard (laptop) the whole ladder fits the height too, staying square.
+    // With it, sizes stay put and the list scrolls.
+    if (host && host.clientHeight && !document.body.classList.contains('kd-live')) {
+      var each = Math.floor((host.clientHeight - 6 - 4 * (rows - 1)) / rows);
+      tile = Math.min(tile, Math.max(22, each));
+    }
     // Steps stay square. With the keyboard up the list scrolls instead of squashing them.
     var tileH = tile;
     if (host) host.style.rowGap = rows > 22 ? '1px' : rows > 14 ? '2px' : '';
@@ -269,7 +277,8 @@
   function keepInView() {
     var host = $('stairs');
     if (!host || state.finished) return;
-    var rung = host.querySelector('.rung.typing');
+    // The step being typed, or else the one filled last.
+    var rung = host.querySelector('.rung.typing') || (newest && rungOf(newest)) || (sitAt && rungOf(sitAt));
     if (!rung) return;
     var box = host.getBoundingClientRect(), at = rung.getBoundingClientRect();
     var room = Math.min(at.height + 4, Math.max(0, (box.height - at.height) / 2));
@@ -298,6 +307,8 @@
   }
 
   function setLive(on) {
+    document.body.classList.toggle('kd-round', !!on);
+    if (on && root.scrollTo) root.scrollTo(0, 0);
     document.body.classList.toggle('kd-live', on && !!(root.KageKeys && root.KageKeys.isTouch()));
     document.body.classList.remove('kd-chrome');
     sizeTiles();
@@ -337,6 +348,7 @@
 
   // The ninja sits on the step below the last word, teleports to each new one and is puzzled by a miss.
   var sitAt = 0, ninjaTimers = [];
+  var newest = 0; // the step filled last
   function later(fn, ms) { ninjaTimers.push(setTimeout(fn, ms)); }
   function dropNinjaTimers() { ninjaTimers.forEach(clearTimeout); ninjaTimers = []; }
 
@@ -348,8 +360,8 @@
     var gap = parseFloat(getComputedStyle(host).rowGap) || 4;
     var scale = Math.max(0.68, Math.min(0.9, rung.offsetHeight / 34));
     var room = host.clientWidth - tiles;
-    // The widest step has no space beside it, so there the ninja sits on top of its far end.
-    if (room < 36 * scale) return { x: host.clientWidth - 22 * scale, y: 1, scale: scale };
+    // A step as wide as the ladder has no space beside it, so it gets no ninja rather than one on the letters.
+    if (room < 36 * scale) return null;
     return { x: tiles + 16 * scale, y: rung.offsetHeight + (rung.nextElementSibling ? gap : 0), scale: scale };
   }
 
@@ -357,6 +369,7 @@
     var N = root.KDNinja;
     if (!N || !rung) return null;
     var at = spotOn(rung);
+    if (!at) return null;
     var fig = N.ninja(pose || 'sit', { scale: at.scale, cape: 0.42 }).at(at.x, at.y);
     if (!pose || pose === 'sit') fig.classList.add('kd-breathe');
     rung.appendChild(fig);
@@ -378,26 +391,15 @@
     if (N.still) { seatNinja(target); return; }
     var leaving = from && from !== to ? seatNinja(rungOf(from), 'seal') : null;
     later(function () {
-      if (leaving) { var a = spotOn(leaving.parentNode); N.puff(leaving.parentNode, a.x, a.y - 14); leaving.remove(); }
+      if (leaving) { var a = spotOn(leaving.parentNode); if (a) N.puff(leaving.parentNode, a.x, a.y - 14); leaving.remove(); }
     }, 90);
     later(function () {
       var rung = rungOf(to);
       if (!rung) return;
       var b = spotOn(rung);
-      N.puff(rung, b.x, b.y - 14);
+      if (b) N.puff(rung, b.x, b.y - 14);
       seatNinja(rung);
     }, 170);
-  }
-
-  // The head pops up over the last tile once, the first time the bottom step is filled.
-  function peekBottom(len) {
-    var N = root.KDNinja, rung = rungOf(len);
-    if (!N || !rung || N.still) return;
-    var head = N.head(10);
-    head.classList.add('kd-head-rung');
-    head.style.left = (rung.querySelector('.slots').offsetWidth - 34) + 'px';
-    rung.appendChild(head);
-    setTimeout(function () { head.remove(); }, 3600);
   }
 
   function puzzled() {
@@ -406,6 +408,7 @@
     dropNinjaTimers();
     clearNinja();
     var fig = seatNinja(rung, 'confused');
+    if (!fig) return;
     var ask = document.createElement('b');
     ask.className = 'kd-ask';
     ask.textContent = '?';
@@ -462,6 +465,8 @@
       if (!state.fills[sitAt]) sitAt = Number(Object.keys(state.fills).pop()) || 0;
       if (sitAt) seatNinja(rungOf(sitAt));
     }
+    // The ladder was rebuilt at the top: bring the newest filled step back.
+    keepInView();
   }
 
   function persistFills() {
@@ -588,11 +593,6 @@
       feedback('wrong', 'Not this one', '“' + word + '” has ' + len + ' letters, and there is no ' + len + '-letter step in this category.');
       return;
     }
-    if (state.fills[len]) {
-      reject('That rung is already filled.', word);
-      feedback('wrong', 'Step taken', 'The ' + len + '-letter step already has a word. Each step takes one.');
-      return;
-    }
     var banned = root.EntendreRemote && root.EntendreRemote.blocked;
     if ((banned && banned.has(word)) || !root.StaircaseScoring.isValidWord(word, state.daily.words, len)) {
       reject('Not in this category.', word);
@@ -600,15 +600,20 @@
       if (root.ReviewQueue) root.ReviewQueue.add(word, state.daily.category, 'staircase');
       return;
     }
+    if (state.fills[len]) {
+      reject('That rung is already filled.', word);
+      feedback('wrong', 'Step taken', 'The ' + len + '-letter step already has a word. Each step takes one.');
+      return;
+    }
     var scoreBefore = scoreNow();
     state.fills[len] = word;
+    newest = len;
     persistFills();
     say(isRare(word) ? 'Uncommon word! +' + root.StaircaseScoring.RARE_BONUS + ' bonus' : '');
     updateScore();
     var from = sitAt;
     renderStairs({ flipLen: len });
     teleport(from, len);
-    if (len === Math.max.apply(null, state.daily.lengths)) peekBottom(len);
     $('input').value = '';
     flashLenSuccess(len);
     floatPoints(len);
@@ -851,7 +856,7 @@
       if (r.scheduled) taken[r.scheduled] = true;
       if (!i) todays = Object.assign({}, taken);
     }
-    var all = D.playableCategories(curated);
+    var all = D.sharedCategories(curated);
     var pool = all.filter(function (c) { return !taken[c.name]; });
     // With too few categories to skip the whole week, only today's is off limits.
     if (!pool.length) pool = all.filter(function (c) { return !todays[c.name]; });

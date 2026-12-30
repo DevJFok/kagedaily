@@ -10,6 +10,7 @@ const shared = path.join(__dirname, '../shared');
 test('the server scores with the same rules and word lists as the games', () => {
   [['madehere/scoring.js', 'madehere-scoring.js'], ['staircase/scoring.js', 'staircase-scoring.js'],
     ['word-chain/scoring.js', 'word-chain-scoring.js'], ['word-chain/daily.js', 'word-chain-daily.js'],
+    ['staircase/daily.js', 'staircase-daily.js'],
     ['word-chain/extra-words.js', 'word-chain-extra.js'], ['staircase/common.txt', 'common.txt'],
     ['word-chain/uncommon.txt', 'uncommon.txt']].forEach(([game, copy]) => {
     assert.ok(fs.readFileSync(path.join(root, game)).equals(fs.readFileSync(path.join(shared, copy))), copy);
@@ -19,11 +20,20 @@ test('the server scores with the same rules and word lists as the games', () => 
 const site = { lat: 48.2, lon: 16.37, city: 'Vienna', country: 'Austria', continent: 'Europe' };
 const words = { red: ['color'], blue: ['color'], crimson: ['color'], cat: ['animal'], car: [], rat: [], tiger: [] };
 const deps = (schedule = {}) => ({
+  madeHerePins: async () => ({ a: { lat: 48.2, lon: 16.37 }, b: { lat: 48.2, lon: 16.37 } }),
   madeHereDay: async (date) => (date === '2026-12-25' ? { products: [{ id: 'a', locations: [site] }, { id: 'b', locations: [site] }] } : null),
   word: async (w) => (w in words ? { categories: words[w] } : null),
   scheduled: async (game) => schedule[game] || '',
 });
-const post = (game_id, extra) => ({ game_id, mode: 'daily', date: '2026-12-25', category_a: 'x', category_b: 'y', score: 99999, ...extra });
+const post = (game_id, extra) => ({ game_id, mode: 'daily', date: '2026-12-25', category_a: 'x', category_b: 'y', score: 99999, uid: 'u1', ...extra });
+
+test('MadeHere counts only pins the server recorded, at the recorded place', async () => {
+  const guess = { id: 'a', lat: 48.2, lon: 16.37 };
+  const far = await verifyScore(post('madehere', { proof: { pins: [guess] } }), { ...deps(), madeHerePins: async () => ({ a: { lat: -40, lon: -70 } }) });
+  const none = await verifyScore(post('madehere', { proof: { pins: [guess] } }), { ...deps(), madeHerePins: async () => ({}) });
+  assert.ok(far.body.score < 20);
+  assert.strictEqual(none.ok, false);
+});
 
 test('MadeHere is scored from the pins, each product once', async () => {
   const pin = { id: 'a', lat: 48.2, lon: 16.37 };

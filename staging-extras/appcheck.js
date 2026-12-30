@@ -37,6 +37,8 @@
         init = Object.assign({}, init);
         var headers = new Headers(init.headers || (typeof input !== 'string' && input.headers) || {});
         headers.set('X-Firebase-AppCheck', token);
+        // The test robot says so, to keep its rounds out of real players' rankings.
+        try { if (root.localStorage.getItem('kd_test') === '1') headers.set('X-KD-Test', '1'); } catch (e) { /* storage blocked */ }
         init.headers = headers;
       }
     } catch (e) { /* send the request unchanged */ }

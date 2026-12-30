@@ -1,0 +1,4646 @@
+{
+ "note": "Live release 29 Dec: five new themes, long words, names and restored words, as approved on staging. Built from the earlier batches.",
+ "new_categories": [
+  "emotion",
+  "school",
+  "ocean",
+  "building",
+  "music"
+ ],
+ "category_docs": [
+  {
+   "name": "emotion",
+   "path": [
+    "emotion",
+    "",
+    ""
+   ],
+   "level": 1,
+   "parent": null,
+   "word_count": 0,
+   "status": "live"
+  },
+  {
+   "name": "school",
+   "path": [
+    "school",
+    "",
+    ""
+   ],
+   "level": 1,
+   "parent": null,
+   "word_count": 0,
+   "status": "live"
+  },
+  {
+   "name": "ocean",
+   "path": [
+    "ocean",
+    "",
+    ""
+   ],
+   "level": 1,
+   "parent": null,
+   "word_count": 0,
+   "status": "live"
+  },
+  {
+   "name": "building",
+   "path": [
+    "building",
+    "",
+    ""
+   ],
+   "level": 1,
+   "parent": null,
+   "word_count": 0,
+   "status": "live"
+  },
+  {
+   "name": "music",
+   "path": [
+    "music",
+    "",
+    ""
+   ],
+   "level": 1,
+   "parent": null,
+   "word_count": 0,
+   "status": "live"
+  }
+ ],
+ "words": [
+  {
+   "word": "aaliyah",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "abba",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "abyss",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "acropolis",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "adele",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "adoration",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "adriatic",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "aegean",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "aerosmith",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "affection",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "africa",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "airport",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "akon",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "album",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "alcatraz",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "algae",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "alhambra",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "amherst",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "amplifier",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "amundsen",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "amusement",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "anchor",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "andaman",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "anemone",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "anger",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "annoyance",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "antarctic",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "anthem",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "anxiety",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "apartment",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "aquarium",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "arabian",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "arafura",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "arctic",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "arena",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "art",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "assignment",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "asu",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "atlantic",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "attendance",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "auburn",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "avicii",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "awe",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "azov",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "backpack",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "bakery",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "ballad",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "baltic",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "band",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "banda",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "banjo",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "bank",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "barents",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "barn",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "barnacle",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "barracuda",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "bass",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "bastille",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "bay",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "baylor",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "beach",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "beat",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "beatles",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "beaufort",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "believer",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "bell",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "bering",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "berkeley",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "beyonce",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "binder",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "bjork",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "black",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "bliss",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "blondie",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "blues",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "blur",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "boat",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "bono",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "book",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "boredom",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "boston",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "brandy",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "brewery",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "bridge",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "brown",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "buckingham",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "bucknell",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "bungalow",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "buoy",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "bus",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "byu",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "cabin",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "cafe",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "cafeteria",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "calculator",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "calm",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "caltech",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "cambridge",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "campus",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "capital",
+   "categories": [
+    "city"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "capitol",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "caribbean",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "casino",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "caspian",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "castle",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "cathedral",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "celebes",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "cello",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "celtic",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "chair",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "chalk",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "chalkboard",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "chapel",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "cheer",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "cher",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "chicago",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "choir",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "chord",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "chorus",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "chrysler",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "chukchi",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "church",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "ciara",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "cinema",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "city",
+   "categories": [
+    "city"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "clam",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "clarinet",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "clash",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "class",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "classroom",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "clemson",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "clinic",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "closer",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "cmu",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "coast",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "coldplay",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "colgate",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "college",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "colosseum",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "columbia",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "composer",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "concert",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "condo",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "conductor",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "confusion",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "conservatory",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "contentment",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "cooper",
+   "categories": [
+    "occupation"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "coral",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "cornell",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "cottage",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "country",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "courthouse",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "crab",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "crayon",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "cream",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "creed",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "creep",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "curiosity",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "current",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "cuttlefish",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "dark",
+   "categories": [
+    "color"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "dartmouth",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "dead",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "delight",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "depot",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "desk",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "despacito",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "despair",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "detention",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "diamonds",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "diner",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "diploma",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "disco",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "disgust",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "diver",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "doja",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "dolphin",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "doors",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "downtown",
+   "categories": [
+    "city"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "drake",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "dread",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "drum",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "drummer",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "duet",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "duke",
+   "categories": [
+    "occupation",
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "duplex",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "eagles",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "earl",
+   "categories": [
+    "occupation"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "ecstasy",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "eel",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "elation",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "eminem",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "emory",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "empathy",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "encore",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "english",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "envy",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "enya",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "eraser",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "essay",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "eton",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "euphoria",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "europe",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "evanescence",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "exam",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "excitement",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "factory",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "faint",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "fear",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "firework",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "fish",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "flatiron",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "fletcher",
+   "categories": [
+    "occupation"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "flute",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "foam",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "folder",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "folk",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "fordham",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "formation",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "fort",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "foundry",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "frustration",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "fsu",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "funk",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "fury",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "gallery",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "garage",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "gazebo",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "genesis",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "georgetown",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "gherkin",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "gig",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "glee",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "globe",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "gloom",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "glue",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "gonzaga",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "grade",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "graduation",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "gratitude",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "greenhouse",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "grief",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "guggenheim",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "guilt",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "guitar",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "guitarist",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "gulf",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "gull",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "gym",
+   "categories": [
+    "building",
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "hallelujah",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "halo",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "halsey",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "hangar",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "happiness",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "happy",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "harbor",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "harmony",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "harp",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "harper",
+   "categories": [
+    "occupation"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "harvard",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "hate",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "headphones",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "headquarters",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "hello",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "hermitage",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "history",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "home",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "homework",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "hook",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "hope",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "horror",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "hospital",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "host",
+   "categories": [
+    "occupation"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "hostel",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "hotel",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "house",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "howard",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "hut",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "igloo",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "imagine",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "incubus",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "indian",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "inn",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "instrumental",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "ionian",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "irish",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "irritation",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "jail",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "java",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "jazz",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "jealousy",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "jellyfish",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "jitters",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "jolene",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "journey",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "joy",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "juilliard",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "kaaba",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "kansas",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "kara",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "kelp",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "kesha",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "key",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "khalid",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "kindergarten",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "kiss",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "korn",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "kremlin",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "krill",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "labrador",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "lagoon",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "laptev",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "lecture",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "lehigh",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "lesson",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "levitating",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "library",
+   "categories": [
+    "building",
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "light",
+   "categories": [
+    "color"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "lighthouse",
+   "categories": [
+    "building",
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "ligurian",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "lizzo",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "lobster",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "locker",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "loneliness",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "longing",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "lord",
+   "categories": [
+    "occupation"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "lorde",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "louvre",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "love",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "lse",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "lsu",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "ludacris",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "lunch",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "lyric",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "madonna",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "mall",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "manatee",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "manhattan",
+   "categories": [
+    "city"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "mansion",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "manta",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "map",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "marker",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "market",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "marlin",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "marmara",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "math",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "mayor",
+   "categories": [
+    "occupation"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "melody",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "metal",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "metallica",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "michigan",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "microphone",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "mill",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "misery",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "missionary",
+   "categories": [
+    "occupation"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "mit",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "moby",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "monastery",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "monica",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "morehouse",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "mosque",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "motel",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "msu",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "muse",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "museum",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "music",
+   "categories": [
+    "music",
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "mussel",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "narwhal",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "nelly",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "nervousness",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "nickelback",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "nirvana",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "north",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "northwestern",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "norwegian",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "nostalgia",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "note",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "notebook",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "numb",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "nyu",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "oasis",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "oboe",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "observatory",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "ocean",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "oceanography",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "octopus",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "office",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "okhotsk",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "opera",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "optimism",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "orca",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "orchestra",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "organ",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "osu",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "otter",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "oxford",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "oyster",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "pacific",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "palace",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "panic",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "pantheon",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "paper",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "paramore",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "parthenon",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "passion",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "pavilion",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "peaches",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "pearl",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "pelican",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "pen",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "pencil",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "penguin",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "pentagon",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "pepperdine",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "petronas",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "pharmacy",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "philippine",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "pianist",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "piano",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "pitbull",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "pitch",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "pity",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "pixies",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "plankton",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "playground",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "playlist",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "pop",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "porpoise",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "port",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "prado",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "prawn",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "pride",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "prince",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "princeton",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "principal",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "prison",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "project",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "psu",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "pupil",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "purdue",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "pyramid",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "quartet",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "queen",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "quiz",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "radio",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "radioactive",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "radiohead",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "rage",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "ramones",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "rap",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "rapper",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "recess",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "record",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "red",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "reef",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "reggae",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "regret",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "reichstag",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "relief",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "remix",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "remorse",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "report",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "respect",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "restaurant",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "rhythm",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "rice",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "rihanna",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "rijksmuseum",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "risd",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "roar",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "rock",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "ross",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "royals",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "rpi",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "ruler",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "rush",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "rutgers",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "sade",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "sadness",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "sail",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "salt",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "sample",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "sand",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "santana",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "sargasso",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "satisfaction",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "saxophone",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "scale",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "scallop",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "scholarship",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "school",
+   "categories": [
+    "building",
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "science",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "scissors",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "sea",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "seahorse",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "seal",
+   "categories": [
+    "music",
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "seaweed",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "selena",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "semester",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "shakira",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "shallow",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "shame",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "shard",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "shark",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "shed",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "shell",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "ship",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "shock",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "shop",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "shore",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "shrimp",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "shrine",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "sia",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "silo",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "singer",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "single",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "skrillex",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "skyscraper",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "slayer",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "smithsonian",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "smu",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "snorkel",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "solo",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "solomon",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "song",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "sorbonne",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "sorrow",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "sorry",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "soul",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "southern",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "speaker",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "spelman",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "sponge",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "squid",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "stadium",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "stage",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "stanford",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "starfish",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "station",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "stay",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "sting",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "stingray",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "store",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "student",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "submersible",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "sulu",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "surf",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "surfer",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "surprise",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "swarthmore",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "swordfish",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "sympathy",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "synagogue",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "synthesizers",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "syracuse",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "tasman",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "tcu",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "teacher",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "techno",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "temple",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "tempo",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "term",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "terminal",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "terror",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "textbook",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "theater",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "thriller",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "thunder",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "tide",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "tiesto",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "timor",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "tool",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "toto",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "tour",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "tower",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "toxic",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "track",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "treat",
+   "categories": [
+    "food"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "trench",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "trio",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "trumpet",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "trust",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "tuba",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "tufts",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "tuition",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "tulane",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "tuna",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "tune",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "turtle",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "tutor",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "tyrrhenian",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "ucf",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "ucl",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "ucla",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "uconn",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "ucsd",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "ucsf",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "uffizi",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "ukulele",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "umass",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "umbrella",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "unc",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "unease",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "uniform",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "university",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "unlv",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "urchin",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "usc",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "usf",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "usher",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "utep",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "uva",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "valerie",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "vanderbilt",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "vassar",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "vatican",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "versailles",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "verse",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "vexation",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "villa",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "villanova",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "vinyl",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "violin",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "vogue",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "wadden",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "walrus",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "warehouse",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "wave",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "weddell",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "weeknd",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "wellesley",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "westminster",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "whale",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "white",
+   "categories": [
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "whiteboard",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "williams",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "windmill",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "windsor",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "winery",
+   "categories": [
+    "building"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "wonder",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "wonderwall",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "worry",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "wpi",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "yale",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "yearbook",
+   "categories": [
+    "school"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "yearning",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "yellow",
+   "categories": [
+    "music",
+    "ocean"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "yesterday",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "zeal",
+   "categories": [
+    "emotion"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "zendaya",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  },
+  {
+   "word": "zombie",
+   "categories": [
+    "music"
+   ],
+   "why": "29 Dec live release"
+  }
+ ]
+}

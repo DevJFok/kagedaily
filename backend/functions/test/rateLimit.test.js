@@ -50,3 +50,10 @@ test('client key uses the first forwarded address and hides it', () => {
   assert.equal(key, clientKey({ get: () => '203.0.113.5', socket: {} }));
   assert.ok(!key.includes('203'));
 });
+
+test('the browser copy of the name filter matches the server one', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  assert.equal(fs.readFileSync(path.join(__dirname, '../../../assets/name-filter.js'), 'utf8'),
+    fs.readFileSync(path.join(__dirname, '../lib/nameFilter.js'), 'utf8'));
+});

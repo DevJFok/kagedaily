@@ -55,6 +55,9 @@ async function submitScore(store, body, now, options = {}) {
     request_id: value.request_id,
     created_at: now,
   };
+  // Each MadeHere pin's distance, from the server's own scoring. Not kept for test accounts.
+  if (options.pinKm && !options.test) scoreDoc.pin_km = options.pinKm;
+  const closest = options.pinKm ? Math.min(...Object.values(options.pinKm)) : undefined;
   const ledgerDoc = { request_id: value.request_id, score_path: p.scorePath, created_at: now };
 
   // Daily rounds count toward that day's curve; endless rounds toward the all-time endless curve for the pair.
@@ -81,6 +84,7 @@ async function submitScore(store, body, now, options = {}) {
           previous,
           profile,
           now,
+          flags: { robot: options.robot, pinKm: Number.isFinite(closest) ? closest : undefined },
         });
       },
       profileDoc(entry) {

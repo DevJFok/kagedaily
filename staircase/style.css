@@ -346,7 +346,19 @@ body { --kd-accent: #d4b06a; --kd-accent-ink: #1b1710; }
 .kd-ninja.kd-g-staircase .stairs { padding-top: 2px; }
 .kd-ninja.kd-g-staircase .msg { color: #ff9c8a; }
 .kd-ninja.kd-g-staircase .plus { margin-left: 30px; color: var(--kd-gold); }
-.kd-ninja.kd-g-staircase .plus.over { margin-left: 0; right: 40px; }
+.kd-ninja.kd-g-staircase .plus.over { margin-left: 0; right: 0; animation: plus-over 1.4s ease forwards; }
+/* On a full-width step the points sit on the letters for a moment, then get out of the way. */
+@keyframes plus-over { 0% { opacity: 0; transform: translateY(8px) scale(1.5); } 25%, 65% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-10px); visibility: hidden; } }
 .kd-ask { position: absolute; z-index: 7; color: var(--kd-gold); font: 800 16px var(--kd-text); }
-.kd-head.kd-head-rung { position: absolute; top: -18px; z-index: 7; }
 body.kd-practice.kd-g-staircase .kd-banner-title { font-size: 2rem; }
+
+/* Short screens: the score sits on one line and the steps close up, so more of the ladder shows. */
+@media (max-height: 720px) {
+  body.kd-ninja.kd-g-staircase .top { margin-bottom: 2px; }
+  body.kd-ninja.kd-g-staircase .top .score { display: flex; flex-direction: row; align-items: baseline; gap: 8px; padding-top: 0; padding-bottom: 0; line-height: 1.1; }
+  body.kd-ninja.kd-g-staircase.kd-live .stairs { gap: 2px; }
+  body.kd-ninja.kd-g-staircase.kd-live .top .score .score-num { font-size: 1.4rem; line-height: 22px; }
+  body.kd-ninja.kd-g-staircase.kd-live .category { margin: 0 0 2px; }
+}
+/* The Christmas lights hang along the top edge: keep the score below them. */
+html[data-look="xmas"] body.kd-ninja.kd-g-staircase.kd-live .wrap { padding-top: 18px; }

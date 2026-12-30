@@ -7,6 +7,7 @@ const { isArchived } = require('./lib/games');
 const { verifyScore, VERIFIED } = require('./lib/verifyScore');
 const roundStart = require('./lib/roundStart');
 const wordChainDaily = require('./shared/word-chain-daily');
+const staircaseDaily = require('./shared/staircase-daily');
 const { createFirestoreStore } = require('./lib/firestoreStore');
 const { withinLimit, clientKey } = require('./lib/rateLimit');
 const { createRateLimitStore } = require('./lib/rateLimitStore');
@@ -14,12 +15,16 @@ const { maxInstancesFor, projectId, STAGING_PROJECT } = require('./lib/instanceL
 const {
   gamesFor, leaderboardEntryPath, profilePath,
   BOARD_GAMES, formatBoard, normalizeLimit, normalizeView, publicHandle, rankAll,
+  boardRows,
 } = require('./lib/leaderboardService');
 const rewards = require('./lib/rewards');
 const pastDays = new Map();
 const {
   seedProducts, publicProduct, validateProduct, dailyIds, liveProducts, catalogSeedKey,
 } = require('./lib/madeHereCatalog');
+const madeHereReveal = require('./lib/madeHereReveal');
+const { playerRequest } = require('./lib/playerAdmin');
+const { podiumFor } = require('./lib/podium');
 const { orderUpEnabled, view, dayOver, totalScore, readyTopics, checkTopic, PER_DAY } = require('./lib/orderupService');
 const { createOrderUpStore } = require('./lib/orderupStore');
 const orderUpPractice = require('./lib/orderupPractice');
@@ -67,7 +72,7 @@ function cors(req, res) {
     res.set('Vary', 'Origin');
   }
   res.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Firebase-AppCheck');
+  res.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Firebase-AppCheck, X-KD-Test');
 }
 
 // Checks the App Check token and logs the result. Returns true when the request may continue.
@@ -93,7 +98,7 @@ async function verifiedUser(req) {
   if (!m) return null;
   try {
     const decoded = await admin.auth().verifyIdToken(m[1]);
-    return { uid: decoded.uid, anonymous: !!(decoded.firebase && decoded.firebase.sign_in_provider === 'anonymous') };
+    return { uid: decoded.uid, anonymous: !!(decoded.firebase && decoded.firebase.sign_in_provider === 'anonymous'), admin: decoded.admin === true };
   } catch (e) {
     return null;
   }
@@ -109,6 +114,7 @@ function scoreSources() {
   return {
     // Today's five are chosen here if nobody has loaded the game yet.
     madeHereDay: (date) => madeHereStore().day(date, gameDate(new Date())),
+    madeHerePins: (uid, date) => madeHereReveal.createPinStore(db).read(uid, date),
     word: (word) => read(`kagedaily_words/${word}`),
     scheduled: async (game, date) => {
       if (game === 'staircase') return String(((await read(`kagedaily_staircase_archive/${date}`)) || {}).category || '').trim().toLowerCase().replace(/\s+/g, ' ');
@@ -159,10 +165,14 @@ exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: ma
     // Archived games are admin-only now and take no new scores.
     const asked = String(body.game_id || 'entendre').trim().toLowerCase();
     if (isArchived(asked)) return res.status(400).json({ ok: false, error: 'game is archived' });
+    // The test robot is kept off the board. It and admins are also left out of saved pin distances.
+    const robot = req.get('X-KD-Test') === '1';
+    let test = req.get('X-KD-Test') === '1';
     if (body.uid) {
       const user = await verifiedUser(req);
       if (!user) return res.status(401).json({ ok: false, error: 'sign-in token required' });
       body.uid = user.uid;
+      test = test || user.admin;
       // Keep client display_name (chosen/random handle). Do not replace with Google account name.
     }
     const checked = await verifyScore(body, scoreSources());
@@ -173,7 +183,7 @@ exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: ma
       const late = roundStart.timingError(asked, body.proof, at, Date.now());
       if (late) return res.status(400).json({ ok: false, error: late });
     }
-    const result = await submitScore(createFirestoreStore(), checked.body, new Date());
+    const result = await submitScore(createFirestoreStore(), checked.body, new Date(), { test, robot, pinKm: checked.pinKm });
     return res.status(result.status).json(result.body);
   } catch (err) {
     console.error('score submit failed', err && err.message);
@@ -382,9 +392,42 @@ function madeHereStore() {
   return madeHere;
 }
 
+// POST: one pin in, that product's places and fact out. See lib/madeHereReveal.js.
+async function madeHerePin(req, res) {
+  cors(req, res);
+  if (!(await appCheckAllows(req, 'score'))) return res.status(401).json({ ok: false, error: 'app check failed' });
+  if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'pin', limit: 60, now: new Date() }))) {
+    return res.status(429).json({ ok: false, error: 'too many requests' });
+  }
+  try {
+    const db = admin.firestore();
+    const out = await madeHereReveal.reveal({
+      body: bodyOf(req),
+      uid: await verifiedUid(req),
+      today: gameDate(new Date()),
+      store: madeHereStore(),
+      pins: madeHereReveal.createPinStore(db),
+      plannedIds: (date) => madeHerePlanned(db, date),
+    });
+    res.set('Cache-Control', 'no-store');
+    return res.status(out.status).json(out.body);
+  } catch (err) {
+    console.error('madehere pin failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+}
+
+// The ids picked ahead for a date, by the admin or in the code.
+async function madeHerePlanned(db, date) {
+  const snap = await db.doc(`${MADEHERE_ARCHIVE}/${date}`).get();
+  return (snap.exists && snap.data().product_ids) || require('./lib/madeHereDays').PLAN[date] || [];
+}
+
 exports.madeHereProducts = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(3) }, async (req, res) => {
-  if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   if (!madeHereScheduleEnabled()) return res.status(400).json({ ok: false, error: 'unknown game' });
+  if (req.method === 'OPTIONS') { cors(req, res); return res.status(204).end(); }
+  if (req.method === 'POST') return madeHerePin(req, res);
+  if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
   try {
     const db = admin.firestore();
     const photoId = String((req.query && req.query.photo) || '');
@@ -403,8 +446,12 @@ exports.madeHereProducts = onRequest({ region: 'us-central1', cors: false, maxIn
       store.catalog(),
       /^\d{4}-\d{2}-\d{2}$/.test(date) && date <= today ? store.day(date, today) : null,
     ]);
+    // Neither list carries an answer. "held" marks products practice and rooms must leave alone.
+    const held = await madeHereReveal.heldIds(store, today, (d) => madeHerePlanned(db, d));
+    const open = (p) => ({ ...madeHereReveal.withoutAnswer(p), ...(held.has(p.id) ? { held: true } : {}) });
     res.set('Cache-Control', 'public, max-age=60, s-maxage=60');
-    return res.json({ ok: true, products, day: day ? { date: day.date, products: media.withCurrentPhotos(day.products, products) } : null });
+    return res.json({ ok: true, products: products.map(open),
+      day: day ? { date: day.date, products: media.withCurrentPhotos(day.products, products).map(madeHereReveal.withoutAnswer) } : null });
   } catch (err) {
     console.error('madehere catalog read failed', err && err.message);
     return res.status(500).json({ ok: false, error: 'server error' });
@@ -528,11 +575,11 @@ exports.leaderboard = onRequest({ region: 'us-central1', cors: false, maxInstanc
   const view = normalizeView(req.query.view);
   const user = await verifiedUser(req);
   try {
-    const docs = await boardSummary.readRows(admin.firestore(), date);
+    const docs = boardRows(await boardSummary.readRows(admin.firestore(), date), user && user.uid);
     // Flames and the champion are extras: if they can't be read, the board still shows.
     let extra, champion = null;
     try {
-      const day = rewards.cachedDays((d) => boardSummary.readRows(admin.firestore(), d), gameDate(new Date()), pastDays, Date.now());
+      const day = rewards.cachedDays((d) => boardSummary.readRows(admin.firestore(), d).then((rows) => boardRows(rows)), gameDate(new Date()), pastDays, Date.now());
       const uids = rankAll(docs, view, date).map((row) => row.uid).filter(Boolean).slice(0, limit);
       if (user) uids.push(user.uid);
       const run = await rewards.streaks(day, date, [...new Set(uids)]);
@@ -554,6 +601,9 @@ exports.leaderboard = onRequest({ region: 'us-central1', cors: false, maxInstanc
       metric: view === 'overall' ? 'points_out_of_100_per_game' : view,
       entries: board.entries,
       me: board.me,
+      // Asked for once when a round ends; only today's board has a podium.
+      podium: req.query.podium === '1' && user && date === gameDate(new Date()) && BOARD_GAMES.includes(view)
+        ? podiumFor(docs, view, user.uid, date) : undefined,
     });
   } catch (err) {
     console.error('leaderboard read failed', err && err.message);
@@ -937,6 +987,15 @@ exports.adminArchive = onRequest({ ...ADMIN_WORD_SCAN, maxInstances: maxInstance
   }
 });
 
+// Staircase and Word Chain never share a theme on one day. A null argument means "what is scheduled now".
+async function sameThemeError(date, staircase, wordChain) {
+  const read = async (col) => (await admin.firestore().doc(`${col}/${date}`).get()).data() || {};
+  const a = (staircase === null ? (await read('kagedaily_staircase_archive')).category : staircase)
+    || staircaseDaily.autoCategory(date);
+  const b = (wordChain === null ? (await read(LETTER_ARCHIVE)).theme : wordChain) || wordChainDaily.themeForDate(date);
+  return a === b ? `Staircase and Word Chain can’t both use “${a}” on ${date}. Change the other game first.` : '';
+}
+
 exports.adminArchiveSet = onRequest({ ...ADMIN_WORD_SCAN, maxInstances: maxInstancesFor(2) }, async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
   const uid = await adminUid(req);
@@ -950,6 +1009,8 @@ exports.adminArchiveSet = onRequest({ ...ADMIN_WORD_SCAN, maxInstances: maxInsta
       if (!checked.ok) return res.status(400).json(checked);
       const v = checked.value;
       const ref = admin.firestore().doc(`kagedaily_staircase_archive/${v.date}`);
+      const clash = await sameThemeError(v.date, v.clear ? '' : v.category, null);
+      if (clash) return res.status(400).json({ ok: false, error: clash });
       if (v.clear) {
         await ref.delete();
         return res.json({ ok: true, game: 'staircase', cleared: v.date });
@@ -974,6 +1035,8 @@ exports.adminArchiveSet = onRequest({ ...ADMIN_WORD_SCAN, maxInstances: maxInsta
       if (!checked.ok) return res.status(400).json(checked);
       const v = checked.value;
       const ref = admin.firestore().doc(`${LETTER_ARCHIVE}/${v.date}`);
+      const clash = await sameThemeError(v.date, null, v.clear ? '' : v.theme);
+      if (clash) return res.status(400).json({ ok: false, error: clash });
       if (v.clear) {
         await ref.delete();
         return res.json({ ok: true, game: 'word-chain', cleared: v.date });
@@ -1311,6 +1374,32 @@ exports.adminFeedback = onRequest({ region: 'us-central1', cors: false, maxInsta
   }
 });
 
+// Delete one player's data, for "Delete my data" requests. Admins only; see lib/playerAdmin.js.
+exports.adminPlayer = onRequest({ region: 'us-central1', cors: false, timeoutSeconds: 120, maxInstances: maxInstancesFor(1) }, async (req, res) => {
+  if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  const uid = await adminUid(req);
+  if (!uid) return res.status(403).json({ ok: false, error: 'admin only' });
+  res.set('Cache-Control', 'no-store');
+  try {
+    const project = process.env.GCLOUD_PROJECT;
+    const out = await playerRequest({
+      body: bodyOf(req),
+      adminUid: uid,
+      deps: {
+        db: admin.firestore(),
+        rtdb: admin.app().database(`https://${project}-default-rtdb.firebaseio.com`),
+        auth: admin.auth(),
+        remove: admin.firestore.FieldValue.delete(),
+        field: (...names) => new admin.firestore.FieldPath(...names),
+      },
+    });
+    return res.status(out.status).json(out.body);
+  } catch (err) {
+    console.error('adminPlayer failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
 // OrderUp. GET /api/orderup returns today's run; POST judges one placement { round, step, index }.
 // The player is identified by their ID token (Google or anonymous): one run per player per day.
 if (orderUpEnabled(process.env)) {
@@ -1324,8 +1413,10 @@ if (orderUpEnabled(process.env)) {
     if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'orderup', limit: 120, now: new Date() }))) {
       return res.status(429).json({ ok: false, error: 'too many requests' });
     }
-    const uid = await verifiedUid(req);
-    if (!uid) return res.status(401).json({ ok: false, error: 'sign-in token required' });
+    const player = await verifiedUser(req);
+    if (!player) return res.status(401).json({ ok: false, error: 'sign-in token required' });
+    const uid = player.uid;
+    const test = player.admin || req.get('X-KD-Test') === '1';
     try {
       const store = createOrderUpStore(admin.firestore());
       await store.copyOnce();
@@ -1367,7 +1458,7 @@ if (orderUpEnabled(process.env)) {
           const saved = await submitScore(createFirestoreStore(), {
             game_id: 'orderup', date: today, category_a: 'orderup', category_b: 'daily', score: totalScore(run),
             mode: 'daily', uid, request_id: `orderup-${today}-${uid}`.slice(0, 64), display_name: handle,
-          }, new Date(), { server: true });
+          }, new Date(), { server: true, test, robot: req.get('X-KD-Test') === '1' });
           if (saved.status === 200) await store.markRecorded(today, uid);
         } catch (err) {
           console.error('orderup score save failed', err && err.message);

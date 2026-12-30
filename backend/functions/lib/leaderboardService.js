@@ -110,7 +110,7 @@ function emptyScores(env = process.env) {
 
 // Builds the entry written under leaderboards/{date}/players/{uid}.
 // otherScores: { [gameId]: number|null } for every game except the one being saved.
-function buildEntry({ uid, name, gameId, score, otherScores, otherScore, previous, profile, now }) {
+function buildEntry({ uid, name, gameId, score, otherScores, otherScore, previous, profile, now, flags }) {
   const games = gamesFor();
   const scores = emptyScores();
   let total = 0;
@@ -142,8 +142,23 @@ function buildEntry({ uid, name, gameId, score, otherScores, otherScore, previou
     ...scores,
     total,
     ...reached,
+    // Kept for the top-three popup and recaps: the closest MadeHere pin, and whether this is a test account.
+    ...keptFlags(previous, flags),
     updated_at: now,
   };
+}
+
+// The test robot's rounds are saved like anyone's but only the robot itself sees its row.
+function boardRows(docs, uid) {
+  return docs.filter((d) => !d.robot || (!!uid && d.uid === uid));
+}
+
+function keptFlags(previous, flags) {
+  const out = {};
+  if ((previous && previous.robot) || (flags && flags.robot)) out.robot = true;
+  const km = flags && typeof flags.pinKm === 'number' ? flags.pinKm : previous && previous.madehere_km;
+  if (typeof km === 'number') out.madehere_km = km;
+  return out;
 }
 
 function dayMax(docs, field) {
@@ -275,7 +290,14 @@ function stripUid(row) {
 // Public rows for the homepage. Optional meUid adds `me` (full-board rank, even outside the limit).
 // extra(uid), if given, adds fields (streak, champion) to each row before the uid is removed.
 function formatBoard(docs, limit, view, meUid, date, extra) {
+  // Equal scores share a place (1, 1, 1, 4). The order among them stays: whoever got there first.
   const ranked = rankAll(docs, view, date);
+  const scoreOn = (row) => (normalizeView(view) === 'overall' ? row.overall : row.score);
+  let place = 0;
+  ranked.forEach((row, i) => {
+    if (!i || scoreOn(row) !== scoreOn(ranked[i - 1])) place = i + 1;
+    row.rank = place;
+  });
   const open = (row) => stripUid(extra && row.uid ? { ...row, ...extra(row.uid) } : row);
   const entries = ranked.slice(0, normalizeLimit(limit)).map(open);
   let me = null;
@@ -292,6 +314,7 @@ function formatEntries(docs, limit, view) {
 }
 
 module.exports = {
+  boardRows,
   GAMES,
   VIEWS,
   BOARD_GAMES,
