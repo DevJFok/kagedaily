@@ -2654,7 +2654,10 @@
           "country": "United Kingdom",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tanqueraybottles.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Tanqueraybottles.jpg",
+      "image_credit": "Chris Corwin from Camby, United States · CC BY-SA 2.0"
     },
     {
       "id": "patron-tequila",
@@ -2687,7 +2690,10 @@
           "country": "Jamaica",
           "continent": "North America"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Appleton_Estate_V-X_Jamaica_Rum-front_shot.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Appleton_Estate_V-X_Jamaica_Rum-front_shot.jpg",
+      "image_credit": "Nebrot · CC BY-SA 3.0"
     },
     {
       "id": "shun-knife",
@@ -2804,7 +2810,10 @@
           "country": "Italy",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/3128_-_Calici_veneziani,_sec._XVII_-_Museo_Poldi_Pezzoli,_Milano,_foto_di_Giovanni_Dall'Orto,_10_Mag_2025.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:3128_-_Calici_veneziani,_sec._XVII_-_Museo_Poldi_Pezzoli,_Milano,_foto_di_Giovanni_Dall'Orto,_10_Mag_2025.jpg",
+      "image_credit": "Giovanni Dall'Orto · CC BY-SA 2.5 it"
     },
     {
       "id": "talavera-pottery",
@@ -2898,7 +2907,10 @@
           "country": "United States",
           "continent": "North America"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rickenbacker_4003.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Rickenbacker_4003.jpg",
+      "image_credit": "DeLerkim · CC BY-SA 2.0"
     },
     {
       "id": "rawlings-baseball",
@@ -2950,7 +2962,10 @@
           "country": "United Kingdom",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/A_Brooks_Genuine_Leather_Saddle.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:A_Brooks_Genuine_Leather_Saddle.jpg",
+      "image_credit": "https://www.flickr.com/photos/moto_club4ag/ · CC BY 2.0"
     },
     {
       "id": "aston-martin-db12",
@@ -2983,7 +2998,10 @@
           "country": "United Kingdom",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2023_McLaren_750S.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:2023_McLaren_750S.jpg",
+      "image_credit": "Calreyn88 · CC BY-SA 4.0"
     },
     {
       "id": "bugatti-chiron",
@@ -3125,7 +3143,10 @@
           "country": "Belgium",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Orval_et_son_verre.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Orval_et_son_verre.jpg",
+      "image_credit": "No machine-readable author provided. Pierrenoel assumed (based on copyright claims). · CC BY-SA 3.0"
     },
     {
       "id": "morgan-plus-four",

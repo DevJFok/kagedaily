@@ -1,27 +1,5 @@
 {
- "review": {
-  "illy-coffee": "Category:Illy",
-  "tanqueray": "Category:Tanqueray",
-  "appleton-rum": "Category:Appleton Estate",
-  "shun-knife": "Category:Japanese kitchen knives",
-  "baccarat-crystal": "Category:Baccarat (crystal)",
-  "murano-glass": "Category:Murano glass",
-  "globe-trotter": "Category:Suitcases",
-  "rickenbacker-4003": "Category:Rickenbacker 4003",
-  "rawlings-baseball": "Category:Rawlings",
-  "titleist-pro-v1": "Category:Titleist golf balls",
-  "brooks-b17": "Category:Brooks saddles",
-  "mclaren-750s": "Category:McLaren 750S",
-  "global-7500": "Category:Bombardier Global 7500",
-  "alden-shoes": "Category:Alden shoes",
-  "orval-beer": "Category:Orval beer",
-  "hondajet": "Category:Honda HA-420 HondaJet",
-  "fazioli-piano": "Category:Fazioli pianos",
-  "gulfstream-g700": "Category:Gulfstream G700",
-  "westmalle": "Category:Westmalle beers",
-  "wusthof-knife": "Category:Wüsthof",
-  "vitsoe-606": "Category:606 Universal Shelving System"
- },
+ "review": {},
  "replace": {
   "waterford-crystal": "File:Waterford Crystal Vase (geograph 3748920).jpg",
   "iphone-17": "File:Black iPhone 17.jpg",
