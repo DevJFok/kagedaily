@@ -1467,7 +1467,7 @@ if (orderUpEnabled(process.env)) {
       const sent = req.method === 'POST' ? bodyOf(req) : null;
       if (sent ? sent.room !== undefined : req.query.room === 'new') {
         if (!roomPool || roomPool.date !== today) {
-          roomPool = { date: today, topics: await orderUpRoom.pool(await store.topics(), day, store.planned) };
+          roomPool = { date: today, topics: await store.topics().then(async (all) => orderUpRoom.pool(all, day, store.planned, await store.history(today, all))) };
         }
         const out = orderUpRoom.handle({ today: day, body: sent, topics: roomPool.topics });
         return res.status(out.status).json(out.body);

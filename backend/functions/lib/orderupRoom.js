@@ -1,6 +1,6 @@
 // OrderUp private rooms: one topic that is not in this week's puzzles, the same block order for everyone in the
 // room (from a shared seed), judged like the daily game. The browser holds its run, so a room writes nothing.
-const { view, judge, buildDay, readyTopics, topicsForDate } = require('./orderupService');
+const { view, judge, buildDay, readyTopics, topicsForDate, historyEntry } = require('./orderupService');
 const { heldRound } = require('./orderupPractice');
 const { seeded } = require('./orderupRandom');
 
@@ -13,13 +13,16 @@ function datesFrom(today, count) {
 }
 
 // Topics a room may use. planned(date) gives the admin's or the code's picks, or the fixed day's topic ids.
-async function pool(topics, today, planned) {
+async function pool(topics, today, planned, past = []) {
   const all = readyTopics(topics);
   const held = new Set();
+  const seen = past.slice();
   for (const date of datesFrom(today.date, DAYS_HELD_BACK)) {
     const picks = await planned(date);
     // Every pick is held back, including the second one on a day that still has two.
-    (picks && picks.length ? picks : (topicsForDate(all, date) || []).map((t) => t.id)).forEach((id) => held.add(id));
+    const ids = picks && picks.length ? picks : (topicsForDate(all, date, null, seen) || []).map((t) => t.id);
+    seen.push(historyEntry(date, ids.map((id) => all.find((t) => t.id === id)).filter(Boolean)));
+    ids.forEach((id) => held.add(id));
   }
   const banned = new Set((today.topics || []).map((t) => t.topic_id));
   const free = all.filter((t) => !held.has(t.id) && !banned.has(t.id));

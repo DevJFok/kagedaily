@@ -21,7 +21,7 @@ test('equal scores share a place on the board, and a missed OrderUp block stays 
   assert.deepEqual(formatBoard(docs, 10, 'staircase', 'u2', '2026-12-30').entries.map((e) => e.rank), [1, 2, 2, 4]);
   assert.equal(formatBoard(docs, 10, 'staircase', 'u2', '2026-12-30').me.rank, 2);
   const svc = require('../lib/orderupService');
-  const seed = require('../data/orderup-topics.json').topics.map((t, i) => ({ ...t, seq: i + 1 }));
+  const seed = require('../lib/orderupPool').seedTopics().map((t, i) => ({ ...t, seq: i + 1 }));
   const day = svc.buildDay(svc.readyTopics(seed).slice(0, 1), '2026-12-30', () => 0.3);
   const top = day.topics[0].items[1].value > day.topics[0].items[0].value;
   const { run, correct } = svc.judge(day, svc.freshRun(1, true), 0, 1, top ? 1 : 0);

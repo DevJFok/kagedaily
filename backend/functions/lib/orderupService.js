@@ -7,6 +7,7 @@
 const FACTS = require('./orderupFacts');
 const media = require('./media');
 const { addHints } = require('./orderupHints');
+const { topicKeys } = require('./orderupPool');
 const { projectId, STAGING_PROJECT, PROD_PROJECT } = require('./instanceLimits');
 
 const { iconFor } = require('./orderupIcons');
@@ -65,22 +66,81 @@ const LEVELS = {
 };
 const levelOf = (topic) => LEVELS[topic.id] || 2;
 
+// Two topics that share any item run at least this many days apart.
+const APART_DAYS = 30;
+// How far back to look so that a topic which keeps losing its turn gets one.
+const LOOK_BACK = 400;
+const dayNumber = (date) => Math.floor(Date.parse(date + 'T00:00:00Z') / 86400000);
+const keysOf = (t) => topicKeys(t.id || t.topic_id, t.items.map((i) => i.name));
+
+// '*:name' (a topic made in the admin page) matches that name under any kind.
+function sharesItem(a, b) {
+  const names = (keys) => new Set(keys.map((k) => k.slice(k.indexOf(':') + 1)));
+  const all = new Set(b);
+  const anyName = names(b);
+  const anyKind = names(b.filter((k) => k.startsWith('*:')));
+  return a.some((k) => {
+    const name = k.slice(k.indexOf(':') + 1);
+    return all.has(k) || anyKind.has(name) || (k.startsWith('*:') && anyName.has(name));
+  });
+}
+
+// How near (in days) the closest other date is that used one of this topic's items; Infinity if none within reach.
+function nearestClash(topic, date, history) {
+  const keys = keysOf(topic);
+  const gaps = history.filter((h) => h.date !== date)
+    .map((h) => ({ gap: Math.abs(dayNumber(date) - dayNumber(h.date)), h }))
+    .filter(({ gap, h }) => gap < APART_DAYS && sharesItem(keys, h.keys)).map((x) => x.gap);
+  return gaps.length ? Math.min(...gaps) : Infinity;
+}
+
+const historyEntry = (date, topics) => ({ date, ids: topics.map((t) => t.id || t.topic_id), keys: topics.flatMap(keysOf) });
+
+// How long (in days) each topic has waited, as far as the history we hold goes back.
+function waits(date, history) {
+  const before = history.map((h) => ({ ago: dayNumber(date) - dayNumber(h.date), ids: h.ids || [] })).filter((h) => h.ago > 0);
+  const oldest = Math.max(0, ...before.map((h) => h.ago));
+  return { oldest, waited: (t) => Math.min(oldest + 1, ...before.filter((h) => h.ids.includes(t.id)).map((h) => h.ago)) };
+}
+
+// Turns for topics that keep losing theirs. One that has waited a cycle and a half goes first once it is clean;
+// one that has waited two cycles also holds back the topics that share its items, so that it can become clean.
+function fairest(clean, ready, date, history) {
+  const { oldest, waited } = waits(date, history);
+  const late = Math.floor(ready.length * 1.5);
+  if (oldest < late) return clean[0];
+  const held = oldest < ready.length * 2 ? [] : ready.filter((t) => !clean.includes(t) && waited(t) > ready.length * 2)
+    .sort((a, b) => waited(b) - waited(a)).slice(0, 1);
+  const free = clean.filter((t) => !held.some((h) => sharesItem(keysOf(h), keysOf(t))));
+  const list = free.length ? free : clean;
+  const longest = list.reduce((a, b) => (waited(b) > waited(a) ? b : a), list[0]);
+  return waited(longest) > late ? longest : list[0];
+}
+
 // The admin's pick for a date wins. Otherwise days alternate an easy ranking with a medium or hard one, each level
-// taking turns in its listed order.
-function topicsForDate(topics, date, picks) {
+// taking turns in its listed order, passing over any topic that shares an item with one within APART_DAYS.
+// history is [{ date, keys }] for days already played and picks already made. If every topic clashes, the one
+// whose clash is furthest away runs.
+function topicsForDate(topics, date, picks, history = []) {
   const ready = readyTopics(topics);
   if (ready.length < PER_DAY) return null;
   // Picks saved when a day had more topics use the first.
   const chosen = (picks || []).map((id) => ready.find((t) => t.id === id)).filter(Boolean);
   if (chosen.length) return chosen.slice(0, PER_DAY);
-  const day = Math.floor(Date.parse(date + 'T00:00:00Z') / 86400000);
+  const day = dayNumber(date);
   const byLevel = [1, 2, 3].map((level) => ready.filter((t) => levelOf(t) === level));
+  const rotate = (list, turn) => list.map((_, i) => list[(turn + i) % list.length]);
+  let order = rotate(ready, day % ready.length);
   if (byLevel.every((list) => list.length)) {
     const level = [0, 1, 0, 2][day % 4];
     const turn = level === 0 ? Math.floor(day / 2) : Math.floor(day / 4);
-    return [byLevel[level][turn % byLevel[level].length]];
+    const wanted = rotate(byLevel[level], turn % byLevel[level].length);
+    order = wanted.concat(order.filter((t) => !wanted.includes(t)));
   }
-  return [ready[day % ready.length]];
+  const gaps = order.map((t) => nearestClash(t, date, history));
+  const clean = order.filter((t, i) => gaps[i] === Infinity);
+  if (clean.length) return [fairest(clean, ready, date, history)];
+  return [order[gaps.indexOf(Math.max(...gaps))]];
 }
 
 // The order blocks are dealt in. The free block comes from one end of the ranking and the first placement from
@@ -268,6 +328,6 @@ function checkTopic(input) {
 }
 
 module.exports = {
-  PLACEMENTS, BLOCKS, PER_DAY, LIVES, pointsFor, usesLives, orderUpEnabled, scoreFor, shuffle, validTopic, readyTopics, topicsForDate, levelOf, rampOrder, buildDay, freshRun,
+  PLACEMENTS, BLOCKS, PER_DAY, LIVES, pointsFor, usesLives, orderUpEnabled, scoreFor, shuffle, validTopic, readyTopics, topicsForDate, APART_DAYS, LOOK_BACK, nearestClash, historyEntry, levelOf, rampOrder, buildDay, freshRun,
   currentRound, dayOver, roundScore, totalScore, stackOf, view, judge, checkTopic,
 };

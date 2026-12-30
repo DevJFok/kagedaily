@@ -5,7 +5,7 @@ const {
 } = require('../lib/orderupService');
 const { gamesFor } = require('../lib/leaderboardService');
 const { submitScore } = require('../lib/scoreService');
-const seed = require('../data/orderup-topics.json').topics;
+const seed = require('../lib/orderupPool').seedTopics();
 
 const topics = seed.map((t, i) => ({ ...t, seq: i + 1 }));
 const day = buildDay(topicsForDate(topics, '2026-12-24'), '2026-12-24', () => 0.37);
@@ -172,7 +172,7 @@ test('days alternate easy and harder, and each topic opens with far-apart blocks
 
 test('the fun fact is sent only once a topic is finished, and every topic has one', () => {
   const facts = require('../lib/orderupFacts');
-  for (const t of require('../data/orderup-topics.json').topics) assert.ok(facts[t.id], t.id);
+  for (const t of require('../lib/orderupPool').seedTopics()) assert.ok(facts[t.id], t.id);
   assert.equal(view(day, freshRun()).fact, null);
   const over = play(Array(5).fill(false)).run;
   assert.equal(view(day, over, 0).fact, facts[day.topics[0].topic_id]);
