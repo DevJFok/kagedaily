@@ -1,7 +1,7 @@
 :root {
   --bg: #1c241f;
   --panel: #24302a;
-  --ink: #f3eee4;
+  --ink: #f3ead8;
   --muted: #a8b5ab;
   --accent: #d4b06a;
   --good: #6aa57a;
@@ -69,7 +69,7 @@ body > .site-auth-error { flex: 0 0 auto; width: 100%; }
   display: flex; align-items: center; gap: 8px;
 }
 .timer {
-  font-size: 0.85rem; font-weight: 700; color: #fff;
+  font-size: 0.85rem; font-weight: 700; color: #f3ead8;
   background: rgba(0, 0, 0, 0.28);
   border-radius: 999px; padding: 4px 9px; font-variant-numeric: tabular-nums;
 }
@@ -79,7 +79,7 @@ body > .site-auth-error { flex: 0 0 auto; width: 100%; }
   min-width: 3.5rem; justify-content: center;
   background: rgba(0, 0, 0, 0.32);
   border-radius: 10px; padding: 5px 10px;
-  font-size: 1rem; font-weight: 700; color: #fff;
+  font-size: 1rem; font-weight: 700; color: #f3ead8;
   font-variant-numeric: tabular-nums;
 }
 .score-star { color: #f0d27a; font-size: 0.95rem; line-height: 1; }
@@ -96,7 +96,7 @@ body > .site-auth-error { flex: 0 0 auto; width: 100%; }
   font-family: Fraunces, "Palatino Linotype", Palatino, Georgia, serif;
   font-size: clamp(1.7rem, 7vw, 2.35rem);
   font-weight: 600;
-  color: #fff;
+  color: #f3ead8;
   flex: 0 0 auto;
   line-height: 1.15;
 }
@@ -131,7 +131,7 @@ body.keyboard-open .category {
 }
 .rung[data-filled="1"] .slot {
   border-color: #4f7d5c;
-  color: #eef6ef;
+  color: #f3ead8;
   background: #3d6a4c;
 }
 .slots {
@@ -164,7 +164,7 @@ body.keyboard-open .category {
 .slot.flip { animation: stair-flip 0.55s ease-in forwards; }
 .slot.flip.reveal {
   border-color: #4f7d5c;
-  color: #eef6ef;
+  color: #f3ead8;
   background: #3d6a4c;
 }
 @keyframes stair-flip {
@@ -184,14 +184,14 @@ body.keyboard-open .category {
 .dock { flex: 0 0 auto; }
 /* [cream typing area: input grows + length][gold Enter] */
 .entry {
-  display: flex; align-items: stretch; border: 0; border-radius: 999px; overflow: hidden; background: #f7efe0;
+  display: flex; align-items: stretch; border: 0; border-radius: 999px; overflow: hidden; background: #f3ead8;
 }
 .entry-field {
   flex: 1 1 auto;
   min-width: 0;
   display: flex;
   align-items: center;
-  background: #f7efe0;
+  background: #f3ead8;
 }
 .entry-field input {
   flex: 1 1 auto; min-width: 0; border: 0; padding: 12px 8px 12px 16px; font: inherit; font-size: 17px;
@@ -207,7 +207,7 @@ body.keyboard-open .category {
   align-self: stretch;
   padding: 0 8px 0 2px;
   margin: 0;
-  background: #f7efe0;
+  background: #f3ead8;
   pointer-events: none;
 }
 .len-counter[hidden] { display: none !important; }
@@ -328,7 +328,7 @@ body.pre-start .hud, body.pre-start .kd-menu, body.pre-start .kd-finish { visibi
 .plus.over { position: absolute; right: 0; top: -2px; }
 /* Results: Share is the main button. */
 #end .card { max-height: calc(100% - 20px); overflow-y: auto; }
-#end .card .btn:not(.primary) { background: transparent; color: #eef6ef; border: 1px solid rgba(238, 246, 239, 0.35); box-shadow: none; padding-top: 9px; padding-bottom: 9px; }
+#end .card .btn:not(.primary) { background: transparent; color: #f3ead8; border: 1px solid rgba(238, 246, 239, 0.35); box-shadow: none; padding-top: 9px; padding-bottom: 9px; }
 
 /* Start popup */
 body.pre-start header.top { display: none; }

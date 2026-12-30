@@ -208,7 +208,7 @@
       } catch (e) { /* private mode: show it anyway */ }
       var box = doc.createElement('div');
       box.setAttribute('role', 'status');
-      box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:420px;margin:0 auto;z-index:60;background:#fbf1e0;color:#1a1408;border-radius:16px;padding:16px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5);font:16px/1.4 system-ui,sans-serif';
+      box.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:420px;margin:0 auto;z-index:60;background:#f3ead8;color:#1a1408;border-radius:16px;padding:16px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5);font:16px/1.4 system-ui,sans-serif';
       var text = doc.createElement('p');
       text.style.cssText = 'margin:0 0 12px';
       text.appendChild(doc.createTextNode('You’re on today’s leaderboard as '));
@@ -222,7 +222,7 @@
       var ok = doc.createElement('button');
       ok.type = 'button';
       ok.textContent = 'OK';
-      ok.style.cssText = 'border:0;border-radius:999px;background:#1a1408;color:#fbf1e0;font:inherit;font-weight:700;padding:8px 34px';
+      ok.style.cssText = 'border:0;border-radius:999px;background:#1a1408;color:#f3ead8;font:inherit;font-weight:700;padding:8px 34px';
       ok.onclick = function () { box.remove(); };
       box.appendChild(text); box.appendChild(link); box.appendChild(ok);
       doc.body.appendChild(box);

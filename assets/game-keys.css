@@ -25,14 +25,14 @@ body.kd-live .entry-field input::placeholder { font-weight: 400; letter-spacing:
 
 .kd-keys { display: none; }
 body.kd-live .kd-keys {
-  --kb-bg: #2b2b2d; --kb-key: #6b6b6e; --kb-fn: #48484a; --kb-ink: #fff;
+  --kb-bg: #2b2b2d; --kb-key: #6b6b6e; --kb-fn: #48484a; --kb-ink: #f3ead8;
   display: block; flex: none; margin: 8px -16px 0; padding: 9px 3px calc(8px + env(safe-area-inset-bottom));
   background: var(--kb-bg); border-radius: 14px 14px 0 0;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
   touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
 }
 @media (prefers-color-scheme: light) {
-  body.kd-live .kd-keys { --kb-bg: #d1d4db; --kb-key: #fff; --kb-fn: #adb3bd; --kb-ink: #000; }
+  body.kd-live .kd-keys { --kb-bg: #d1d4db; --kb-key: #f3ead8; --kb-fn: #adb3bd; --kb-ink: #000; }
 }
 body.kd-live .kd-keys { contain: layout style; }
 /* Feedback while typing is instant, not eased in. */
@@ -48,7 +48,7 @@ body.kd-live .len-counter-num { transition: none; }
 .kd-back { flex: 0 0 calc((100% - 54px) / 10 * 1.3); margin-left: 8px; background: var(--kb-fn); font-size: 19px; }
 .kd-row .kd-gap:first-child { margin-right: 8px; }
 .kd-space { flex: 0 0 58%; font-size: 16px; font-weight: 400; }
-.kd-return { flex: 0 0 24%; background: #0a84ff; color: #fff; font-size: 20px; }
+.kd-return { flex: 0 0 24%; background: #0a84ff; color: #f3ead8; font-size: 20px; }
 .kd-side { flex: 0 0 14%; }
 /* The enlarged letter the iPhone shows above a pressed key. */
 .kd-key.down[data-pop]::after {

@@ -63,3 +63,8 @@ test('OrderUp scoring picture adds up to 100', () => {
   const page = T.GUIDES.orderup.at(-1);
   assert.equal(page.blocks.reduce((t, b) => t + b.points * 5, 0), 100);
 });
+
+test('each of the four games has its own short first-visit page', () => {
+  assert.deepEqual(Object.keys(T.INTROS).sort(), ['madehere', 'orderup', 'staircase', 'word-chain']);
+  for (const p of Object.values(T.INTROS)) assert.ok(p.lead && p.foot && p.art);
+});

@@ -392,7 +392,7 @@
           ctx.lineWidth = 4 * dpr;
           ctx.strokeStyle = 'rgba(8,12,20,0.85)';
           ctx.strokeText(lineStyle.label, at.x, at.y - 10 * dpr);
-          ctx.fillStyle = '#fff';
+          ctx.fillStyle = '#f3ead8';
           ctx.fillText(lineStyle.label, at.x, at.y - 10 * dpr);
           ctx.textAlign = 'start';
         }

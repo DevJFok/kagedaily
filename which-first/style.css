@@ -2,7 +2,7 @@
   --bg: #1c2438;
   --bg-deep: #12182a;
   --panel: #2a334c;
-  --ink: #f2efe6;
+  --ink: #f3ead8;
   --muted: #a8b0c4;
   --accent: #e0a45a;
   --accent-ink: #1c2438;
@@ -421,7 +421,7 @@ body { --kd-accent: var(--accent); --kd-accent-ink: var(--accent-ink); }
 .kd-results .reveal-list { margin-top: 4px; }
 
 /* Fun fact card: one size, never scrolls, the photo takes what is left. */
-.fact-pop { width: min(92vw, 380px); height: min(76dvh, 520px); max-height: calc(100dvh - 24px); padding: 16px; border: 1px solid rgba(255,255,255,0.14); border-radius: 18px; background: #131a2a; color: #f4f6fb; text-align: center; overflow: hidden; }
+.fact-pop { width: min(92vw, 380px); height: min(76dvh, 520px); max-height: calc(100dvh - 24px); padding: 16px; border: 1px solid rgba(255,255,255,0.14); border-radius: 18px; background: #131a2a; color: #f3ead8; text-align: center; overflow: hidden; }
 .fact-pop[open] { display: flex; flex-direction: column; }
 .fact-pop::backdrop { background: rgba(5,8,14,0.6); }
 .fact-pop > * { flex: 0 0 auto; margin: 0; }

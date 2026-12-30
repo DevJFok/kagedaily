@@ -9,7 +9,7 @@
 .tut-shade { position: absolute; inset: 0; width: 100%; height: 100%; fill: rgba(0,0,0,0.58); }
 .tut-ring { position: absolute; box-sizing: border-box; border: 2px solid #ffd54a; border-radius: 9px; }
 .tut-notes { margin: 0; padding: 0; list-style: none; counter-reset: tut; }
-.tut-notes li { position: absolute; box-sizing: border-box; counter-increment: tut; display: flex; gap: 6px; align-items: flex-start; padding: 5px 7px; border: 2px solid #ffd54a; border-radius: 9px; background: #fffaf0; color: #1d1b19; font-weight: 600; font-size: clamp(10px, 3.7cqw, 13px); line-height: 1.25; box-shadow: 0 3px 10px rgba(0,0,0,0.4); }
+.tut-notes li { position: absolute; box-sizing: border-box; counter-increment: tut; display: flex; gap: 6px; align-items: flex-start; padding: 5px 7px; border: 2px solid #ffd54a; border-radius: 9px; background: #f3ead8; color: #1d1b19; font-weight: 600; font-size: clamp(10px, 3.7cqw, 13px); line-height: 1.25; box-shadow: 0 3px 10px rgba(0,0,0,0.4); }
 .tut-notes li::before { content: counter(tut); flex: 0 0 auto; width: 17px; height: 17px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #ffd54a; color: #1a1408; font-weight: 800; font-size: 11px; line-height: 1; }
 /* The little point from a note to the spot it explains. */
 .tut-notes li::after { content: ''; position: absolute; width: 0; height: 0; border: 7px solid transparent; }
@@ -50,14 +50,14 @@
 .tut-page.tut-text:not([hidden]):has(.tut-examples) { display: flex; flex-direction: column; text-align: center; padding: 8px 4px; }
 .tut-page.tut-text:has(.tut-examples) h3 { margin: 0; }
 .tut-sub { margin: 4px 0 10px; font-size: 0.9rem; opacity: 0.8; }
-.tut-examples { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 14px 12px; border-radius: 14px; background: #1c2238; color: #f4efe6; text-align: left; }
+.tut-examples { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 14px 12px; border-radius: 14px; background: #1c2238; color: #f3ead8; text-align: left; }
 .tut-examples p { margin: 0; }
 .tut-ex-label { font-size: 0.9rem; }
 .tut-ex-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .tut-tiles { display: flex; gap: 3px; min-width: 0; }
 .tut-tiles i { width: 28px; height: 30px; border-radius: 6px; background: #3fd66a; color: #10240f; font: 800 14px/30px sans-serif; font-style: normal; text-align: center; }
 .tut-tiles.gold i { background: #ffc531; }
-.tut-word { padding: 6px 12px; border-radius: 9px; background: #f4ecd9; color: #221a14; font-size: 1.05rem; }
+.tut-word { padding: 6px 12px; border-radius: 9px; background: #f3ead8; color: #221a14; font-size: 1.05rem; }
 .tut-ex-points { font-size: 1.4rem; font-weight: 800; color: #f2c25c; }
 .tut-examples .tut-ex-foot { text-align: center; font-size: 0.8rem; opacity: 0.85; }
 @media (max-height: 620px) {
@@ -72,13 +72,13 @@
 }
 /* The start screen: solid blue lines from each numbered button to its note. No dimming. */
 .tut-leaders { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; }
-.tut-leader-edge { stroke: #fff; stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+.tut-leader-edge { stroke: #f3ead8; stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
 .tut-leader { stroke: #0077c8; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
 .tut-ring.tut-ring-start { border: 2.5px solid #0077c8; border-radius: 999px; }
-.tut-num { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 17px; height: 17px; border-radius: 50%; background: #0077c8; color: #fff; font-weight: 800; font-size: 11px; line-height: 1; }
-.tut-num-button { position: absolute; width: 20px; height: 20px; transform: translateY(-50%); border: 1.5px solid #fff; }
+.tut-num { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 17px; height: 17px; border-radius: 50%; background: #0077c8; color: #f3ead8; font-weight: 800; font-size: 11px; line-height: 1; }
+.tut-num-button { position: absolute; width: 20px; height: 20px; transform: translateY(-50%); border: 1.5px solid #f3ead8; }
 .tut-start-notes { margin: 0; padding: 0; list-style: none; }
-.tut-start-notes li { position: absolute; box-sizing: border-box; display: flex; gap: 6px; align-items: flex-start; padding: 5px 7px; border: 2.5px solid #0077c8; border-radius: 9px; background: #fffaf0; color: #1d1b19; font-size: clamp(9.5px, 3.6cqw, 13px); line-height: 1.22; box-shadow: 0 3px 10px rgba(0,0,0,0.4); }
+.tut-start-notes li { position: absolute; box-sizing: border-box; display: flex; gap: 6px; align-items: flex-start; padding: 5px 7px; border: 2.5px solid #0077c8; border-radius: 9px; background: #f3ead8; color: #1d1b19; font-size: clamp(9.5px, 3.6cqw, 13px); line-height: 1.22; box-shadow: 0 3px 10px rgba(0,0,0,0.4); }
 .tut-start-notes li b { display: block; }
 @container (max-width: 270px) { .tut-start-notes li { gap: 3px; padding: 3px 4px; font-size: 8.5px; line-height: 1.15; } .tut-start-notes .tut-num { width: 13px; height: 13px; font-size: 9px; } .tut-num-button { width: 15px; height: 15px; font-size: 9px; } }
 /* Scoring pictures: the MadeHere map and the OrderUp stack. */
@@ -86,7 +86,7 @@
 .tut-page.tut-text:has(.tut-art) h3 { margin: 0; }
 .tut-examples.tut-art { min-height: 0; text-align: center; gap: 6px; }
 .tut-map { display: block; width: 100%; flex: 1 1 0; min-height: 0; }
-.tut-examples .tut-chip { padding: 6px 8px; border-radius: 9px; background: #f4ecd9; color: #221a14; font-size: 0.8rem; font-weight: 700; }
+.tut-examples .tut-chip { padding: 6px 8px; border-radius: 9px; background: #f3ead8; color: #221a14; font-size: 0.8rem; font-weight: 700; }
 .tut-examples .tut-block { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: 10px; color: #221a14; font-weight: 700; font-size: 0.85rem; text-align: left; }
 .tut-block b { font-size: 1.05rem; }
 .tut-block-0 { background: #ffd54a; } .tut-block-1 { background: #ffe38a; } .tut-block-2 { background: #cdeec8; } .tut-block-3 { background: #e4f6e2; }
@@ -103,3 +103,13 @@
   .tut-streak i { width: 24px; height: 18px; line-height: 14px; font-size: 10px; }
   .tut-examples .tut-chip { padding: 3px 6px; font-size: 0.68rem; }
 }
+/* First visit: one short page. */
+.howto-dialog.kd-intro { text-align: center; }
+.howto-dialog.kd-intro p { margin: 10px 0; font-size: 1.05rem; line-height: 1.4; }
+.howto-dialog.kd-intro .intro-foot { font-size: 0.95rem; }
+.intro-art { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 84px; margin: 14px 0; font-size: 1.9rem; font-weight: 800; }
+.intro-art u { color: #b3262f; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.intro-art .intro-arrow { font-size: 1.5rem; }
+.intro-art.intro-steps { flex-direction: column; align-items: flex-start; width: max-content; gap: 4px; margin: 14px auto; font-size: 1rem; }
+.intro-pin { display: inline-flex; align-items: flex-end; width: 56px; height: 64px; justify-content: center; }
+.intro-target { font-size: 2.6rem; }

@@ -4,8 +4,8 @@
   var FLAME = 'M52 3C58 24 84 36 88 68c4 29-14 49-38 49S9 99 12 72c2-17 12-27 20-35 0 11 3 18 10 21C36 37 41 17 52 3Z';
   // Ember, then blue from a week, then shadow purple from a month.
   function colours(n) {
-    if (n >= 30) return { outer: '#6b3fd1', ink: '#fff', name: 'Shadow flame' };
-    if (n >= 7) return { outer: '#2f7fe8', ink: '#fff', name: 'Blue flame' };
+    if (n >= 30) return { outer: '#6b3fd1', ink: '#f3ead8', name: 'Shadow flame' };
+    if (n >= 7) return { outer: '#2f7fe8', ink: '#f3ead8', name: 'Blue flame' };
     return { outer: '#f08a34', ink: '#2a0f02', name: 'Ember' };
   }
   function flame(n, width) {
