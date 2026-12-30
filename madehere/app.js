@@ -279,7 +279,10 @@
     var img = $('revealPhoto');
     function fallback() {
       figure.hidden = true;
-      emoji.textContent = product.emoji || '';
+      // In a span so the stylesheet can size it to the space there is.
+      var big = document.createElement('span');
+      big.textContent = product.emoji || '';
+      emoji.replaceChildren(big);
       emoji.hidden = !product.emoji;
     }
     img.onerror = fallback;

@@ -128,7 +128,8 @@
       '<path class="kd-head-slit" d="M' + (-r * 0.45) + ',' + (-r * 0.32) + ' h' + (r * 0.9) + '" stroke="#f0c56a" stroke-width="' + (r * 0.3) + '" stroke-linecap="round"/>' + hatArt + '</g>';
     var el = svg(w, h, (-w / 2) + ' ' + (-h) + ' ' + w + ' ' + h, art, 'kd-head');
     el.style.setProperty('--kd-r', r + 'px');
-    el.style.setProperty('--kd-drop', (r * 2) + 'px');
+    // Far enough that the tip of the Christmas hat, the highest point, is hidden too.
+    el.style.setProperty('--kd-drop', (r * 2.6) + 'px');
     return el;
   }
 

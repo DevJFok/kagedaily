@@ -111,5 +111,29 @@
 .intro-art u { color: #b3262f; text-decoration-thickness: 3px; text-underline-offset: 5px; }
 .intro-art .intro-arrow { font-size: 1.5rem; }
 .intro-art.intro-steps { flex-direction: column; align-items: flex-start; width: max-content; gap: 4px; margin: 14px auto; font-size: 1rem; }
-.intro-pin { display: inline-flex; align-items: flex-end; width: 56px; height: 64px; justify-content: center; }
-.intro-target { font-size: 2.6rem; }
+/* MadeHere's demo, 4.3s: pinch and zoom (0-34%), tap (35-52%), the pin drops and stays (55-95%). */
+.intro-art.intro-pin { display: block; position: relative; aspect-ratio: 300 / 170; min-height: 0; border-radius: 14px; overflow: hidden; background: #0b1a33; }
+.intro-art.intro-pin > span { position: absolute; left: 50%; top: 50%; line-height: 1; animation: 4.3s linear infinite both; }
+.intro-art.intro-pin > .demo-wide, .intro-art.intro-pin > .demo-close { inset: 0; background: center / cover no-repeat; }
+.intro-art.intro-pin > .demo-wide { background-image: url('tutorial/intro-map-wide.webp'); animation-name: demo-wide; }
+.intro-art.intro-pin > .demo-close { background-image: url('tutorial/intro-map-close.webp'); animation-name: demo-close; }
+.intro-art.intro-pin > .demo-touch { width: 16px; height: 16px; margin: -8px; border-radius: 50%; background: #ffffffcc; }
+.demo-touch::after { content: "👆"; position: absolute; left: -12px; top: 10px; font-size: 36px; line-height: 1; }
+.intro-art.intro-pin > .demo-up { animation-name: demo-up; }
+.demo-up::after { top: -30px; left: -8px; rotate: 180deg; }
+.intro-art.intro-pin > .demo-down { animation-name: demo-down; }
+.intro-art.intro-pin > .demo-ring { width: 44px; height: 44px; margin: -25px; border: 3px solid #fff; border-radius: 50%; animation-name: demo-ring; }
+.intro-art.intro-pin > .demo-pin { width: 40px; height: 52px; margin: -52px 0 0 -20px; animation-name: demo-pin; }
+.intro-art.intro-pin > .demo-tap { font-size: 44px; margin: -2px 0 0 -17px; animation-name: demo-tap; }
+@keyframes demo-wide { 0%, 8% { scale: 1; } 28%, 96% { scale: 3.48; } 100% { scale: 1; } }
+@keyframes demo-close { 0%, 8% { scale: 0.287; opacity: 0; } 18% { opacity: 0.4; } 28%, 96% { scale: 1; opacity: 1; } 100% { scale: 0.287; opacity: 0; } }
+@keyframes demo-up { 0% { opacity: 0; translate: -7px -6px; } 5%, 8% { opacity: 1; translate: -7px -6px; } 28% { opacity: 1; translate: -45px -37px; } 33%, 100% { opacity: 0; translate: -45px -37px; } }
+@keyframes demo-down { 0% { opacity: 0; translate: 7px 6px; } 5%, 8% { opacity: 1; translate: 7px 6px; } 28% { opacity: 1; translate: 45px 37px; } 33%, 100% { opacity: 0; translate: 45px 37px; } }
+@keyframes demo-tap { 0%, 34% { opacity: 0; translate: 60px 50px; scale: 1; } 36% { opacity: 1; } 48% { translate: 0 0; scale: 1; } 52% { scale: 0.82; } 55% { opacity: 1; scale: 1; } 61%, 100% { opacity: 0; translate: 0 0; } }
+@keyframes demo-ring { 0%, 51% { opacity: 0; scale: 0.3; } 52% { opacity: 1; scale: 0.3; } 63%, 100% { opacity: 0; scale: 1.5; } }
+@keyframes demo-pin { 0%, 56% { opacity: 0; translate: 0 -90px; } 57% { opacity: 1; translate: 0 -88px; } 65% { translate: 0 0; } 68% { translate: 0 -9px; } 71%, 93% { opacity: 1; translate: 0 0; } 97%, 100% { opacity: 0; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  /* A still picture of the end: zoomed in, pin dropped. */
+  .intro-art.intro-pin > span { animation: none; }
+  .intro-art.intro-pin > .demo-wide, .intro-art.intro-pin > .demo-touch, .intro-art.intro-pin > .demo-ring, .intro-art.intro-pin > .demo-tap { display: none; }
+}

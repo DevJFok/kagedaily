@@ -2,19 +2,10 @@
 // room (from a shared seed), judged like the daily game. The browser holds its run, so a room writes nothing.
 const { view, judge, buildDay, readyTopics, topicsForDate } = require('./orderupService');
 const { heldRound } = require('./orderupPractice');
+const { seeded } = require('./orderupRandom');
 
 const ID = /^[a-z0-9-]{1,60}$/;
 const DAYS_HELD_BACK = 8; // today and the next seven
-
-function seeded(seed) {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6D2B79F5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
 
 function datesFrom(today, count) {
   const start = Date.parse(today + 'T00:00:00Z');

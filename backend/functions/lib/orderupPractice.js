@@ -1,6 +1,8 @@
 // OrderUp practice: a past day's topic, played by the daily rules, nothing saved. The browser holds the run and
 // sends it back each turn, so practice costs no writes.
 const { PLACEMENTS, PER_DAY, LIVES, shuffle, view, judge } = require('./orderupService');
+const { addHints } = require('./orderupHints');
+const { seeded, seedOf } = require('./orderupRandom');
 
 const REF = /^(\d{4}-\d{2}-\d{2}):([a-z0-9-]{1,60})$/;
 const whole = (v, max) => (Number.isInteger(v) && v >= 0 && v <= max ? v : 0);
@@ -38,7 +40,8 @@ async function load(input, today, readDay) {
     const day = await readDay(m[1]);
     const topic = day && Array.isArray(day.topics) && day.topics.find((t) => t.topic_id === m[2]);
     if (!topic) return null;
-    topics.push(topic);
+    // Days played before hints get them here, the same on every turn.
+    topics.push(topic.items.some((i) => i.hint) ? topic : { ...topic, items: addHints(topic.items, seeded(seedOf(ref))) });
   }
   const rounds = topics.map((_, i) => heldRound(input.rounds && input.rounds[i]));
   return { refs, day: { date: today.date, rules: 'lives', topics }, run: { rounds, recorded: true } };
