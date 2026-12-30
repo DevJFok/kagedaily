@@ -67,7 +67,7 @@
       { img: 'orderup-1', notes: [
         n([16, 86, 181, 112], 'below', [10, 200], 'Today’s topic: what you’re ranking.'),
         n([272, 63, 363, 85], 'below', [220, 372], 'Your 5 lives. A miss costs one.'),
-        n([41, 375, 364, 445], 'above', [10, 242], 'Drag the new block to where it belongs, highest on top.'),
+        n([41, 375, 364, 445], 'above', [10, 242], 'Drag the new block where it goes, highest on top. The range is a hint.'),
         n([264, 386, 351, 428], 'above', [250, 372], 'Or move it with the arrows.'),
         n([16, 499, 359, 557], 'below', [110, 265], 'Press Place it.'),
         n([44, 470, 181, 492], 'right', [192, 370], 'What the next correct block is worth.', 481)] },
@@ -140,8 +140,8 @@
   var INTROS = {
     'word-chain': { lead: 'Start each word with the last letter of the one before.', art: 'chain', foot: '⭐ Theme words count double. You have one minute.' },
     staircase: { lead: 'Fill each step with a word from today’s category.', art: 'steps', foot: 'Any order, one word per step. You have one minute.' },
-    madehere: { lead: 'Where was it made? Turn the globe and tap to drop your pin.', art: 'pin', foot: '5 products. The closer your pin, the more points.' },
-    orderup: { lead: 'Drag each new block into place, highest on top.', art: 'hearts', foot: 'A miss costs a life. A streak of 3 wins one back.' },
+    madehere: { lead: 'Where was it made? Turn the globe, pinch to zoom, then tap to drop your pin.', art: 'pin', foot: '5 products. The closer your pin, the more points.' },
+    orderup: { lead: 'Drag each new block into place, highest on top. Its range is a hint.', art: 'hearts', foot: 'A miss costs a life. A streak of 3 wins one back.' },
   };
 
   var api = { INTROS: INTROS, GUIDES: GUIDES, pagesFor: pagesFor, place: place, gameFromPath: gameFromPath, isNewPlayer: isNewPlayer };
@@ -294,10 +294,15 @@
         box.appendChild(row);
       });
     } else if (kind === 'pin') {
-      // The game's own pin: a candy cane at Christmas, a kunai the rest of the year.
-      var pin = el('span', 'intro-pin');
+      // A looping demo on a map of New York: pinch to zoom, tap, and the game's own pin drops
+      // (a candy cane at Christmas, a kunai the rest of the year). The movement is in tutorial.css.
+      box.setAttribute('role', 'img');
+      box.setAttribute('aria-label', 'Pinch to zoom the map, then tap to drop your pin.');
+      ['demo-wide', 'demo-close', 'demo-touch demo-up', 'demo-touch demo-down', 'demo-ring'].forEach(function (cls) { box.appendChild(el('span', cls)); });
+      var pin = el('span', 'demo-pin');
       if (root.KDNinja) pin.innerHTML = root.KDNinja.kunaiSvg(); else pin.textContent = '📍';
-      box.appendChild(pin); box.appendChild(el('span', 'intro-arrow', '→')); box.appendChild(el('span', 'intro-target', '🎯'));
+      box.appendChild(pin);
+      box.appendChild(el('span', 'demo-tap', '👆'));
     } else {
       box.appendChild(el('span', 'intro-hearts', '❤️❤️❤️❤️❤️'));
     }

@@ -46,10 +46,11 @@ test('one topic a day, taken in turn, unless the admin picks', () => {
   assert.equal(day.rules, 'lives');
 });
 
-test('no value is sent before the first placement', () => {
+test('only the free block shows a value before the first placement, and the next block its hint', () => {
   const v = view(day, freshRun());
-  assert.deepEqual(v.stack, [{ name: day.topics[0].items[0].name, display: null, given: true, icon: v.stack[0].icon }]);
-  assert.deepEqual(v.next, { name: day.topics[0].items[1].name, icon: v.next.icon });
+  const [given, next] = day.topics[0].items;
+  assert.deepEqual(v.stack, [{ name: given.name, display: given.display, given: true, icon: v.stack[0].icon }]);
+  assert.deepEqual(v.next, { name: next.name, icon: v.next.icon, hint: next.hint });
   assert.deepEqual([v.lives, v.max_lives, v.round_no, v.points_each, v.day_score], [5, 5, 1, 2, 0]);
   assert.equal(v.rounds[0].title, null);
   const after = judge(day, freshRun(), 0, 1, rightIndex(freshRun())).run;
