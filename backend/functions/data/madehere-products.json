@@ -2593,7 +2593,10 @@
           "country": "Ireland",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Jameson_Original.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Jameson_Original.jpg",
+      "image_credit": "That's Dram Good · CC BY-SA 4.0"
     },
     {
       "id": "baileys",
@@ -2666,7 +2669,10 @@
           "country": "Mexico",
           "continent": "North America"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/PatronGoldBottle.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:PatronGoldBottle.jpg",
+      "image_credit": "Broncinbuck at English Wikipedia · CC BY-SA 3.0"
     },
     {
       "id": "appleton-rum",
@@ -2711,7 +2717,10 @@
           "country": "Sweden",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Morakniv_Basic_511_Carbon_Steel_5.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Morakniv_Basic_511_Carbon_Steel_5.jpg",
+      "image_credit": "Lixeiden · CC BY-SA 4.0"
     },
     {
       "id": "leatherman-wave",
@@ -2956,7 +2965,10 @@
           "country": "United Kingdom",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Aston_Martin_DB12_1X7A1921.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Aston_Martin_DB12_1X7A1921.jpg",
+      "image_credit": "Alexander-93 · CC BY-SA 4.0"
     },
     {
       "id": "mclaren-750s",
@@ -2986,7 +2998,10 @@
           "country": "France",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bugatti_Chiron_1.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Bugatti_Chiron_1.jpg",
+      "image_credit": "Calreyn88 · CC BY-SA 4.0"
     },
     {
       "id": "koenigsegg-jesko",
@@ -3001,7 +3016,10 @@
           "country": "Sweden",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/GIMS_2019,_Le_Grand-Saconnex_(GIMS0833).jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:GIMS_2019,_Le_Grand-Saconnex_(GIMS0833).jpg",
+      "image_credit": "Matti Blume · CC BY-SA 4.0"
     },
     {
       "id": "unimog",
@@ -3016,7 +3034,10 @@
           "country": "Germany",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes-Benz-Museum_2015-01_by-RaBoe_187.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz-Museum_2015-01_by-RaBoe_187.jpg",
+      "image_credit": "© Ra Boe / Wikipedia · CC BY-SA 3.0 de"
     },
     {
       "id": "global-7500",
@@ -3053,7 +3074,10 @@
           "country": "France",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/F-WWEZ_(948)_ATR.72-212A(500)_FlyFireFly_TLS_30AUG11_(6097869500)_(cropped).jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:F-WWEZ_(948)_ATR.72-212A(500)_FlyFireFly_TLS_30AUG11_(6097869500)_(cropped).jpg",
+      "image_credit": "Ken Fielding · CC BY-SA 3.0"
     },
     {
       "id": "dualit-toaster",
@@ -3068,7 +3092,10 @@
           "country": "United Kingdom",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dualit_toaster.JPG?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Dualit_toaster.JPG",
+      "image_credit": "SimonTrew · CC BY-SA 3.0"
     },
     {
       "id": "alden-shoes",
@@ -3113,7 +3140,10 @@
           "country": "United Kingdom",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2021_Morgan_Plus4_1.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:2021_Morgan_Plus4_1.jpg",
+      "image_credit": "Calreyn88 · CC BY-SA 4.0"
     },
     {
       "id": "hondajet",
@@ -3158,7 +3188,10 @@
           "country": "Italy",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ferrari_Purosangue_DSC_7008.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Ferrari_Purosangue_DSC_7008.jpg",
+      "image_credit": "Alexander Migl · CC BY-SA 4.0"
     },
     {
       "id": "chartreuse",
@@ -3173,7 +3206,10 @@
           "country": "France",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Schnapsglas_gr%C3%BCner_Chartreuse.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Schnapsglas_gr%C3%BCner_Chartreuse.jpg",
+      "image_credit": "Ospalh · CC BY-SA 3.0"
     },
     {
       "id": "trickers-boots",
@@ -3188,7 +3224,10 @@
           "country": "United Kingdom",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Trickers_Stow_boots_in_acorn_leather.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Trickers_Stow_boots_in_acorn_leather.jpg",
+      "image_credit": "Nick-D · CC BY-SA 4.0"
     },
     {
       "id": "harris-tweed",
@@ -3203,7 +3242,10 @@
           "country": "United Kingdom",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Harristweed4.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Harristweed4.jpg",
+      "image_credit": "Giftzwerg 88 · CC BY-SA 4.0"
     },
     {
       "id": "caterham-seven",
@@ -3218,7 +3260,10 @@
           "country": "United Kingdom",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2010_Caterham_7_Roadsport_175_1.6.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:2010_Caterham_7_Roadsport_175_1.6.jpg",
+      "image_credit": "Vauxford · CC BY-SA 4.0"
     },
     {
       "id": "pagani-utopia",
@@ -3233,7 +3278,10 @@
           "country": "Italy",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pagani_Utopia.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Pagani_Utopia.jpg",
+      "image_credit": "MrWalkr · CC BY-SA 4.0"
     },
     {
       "id": "lamborghini-urus",
@@ -3248,7 +3296,10 @@
           "country": "Italy",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lamborghini_Urus_SE_DSC_8524.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Lamborghini_Urus_SE_DSC_8524.jpg",
+      "image_credit": "Alexander Migl · CC BY-SA 4.0"
     },
     {
       "id": "westmalle",
@@ -3278,7 +3329,10 @@
           "country": "United Kingdom",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Talisker_distillery.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Talisker_distillery.jpg",
+      "image_credit": "DeFacto · CC BY-SA 4.0"
     },
     {
       "id": "ariel-atom",
@@ -3293,7 +3347,10 @@
           "country": "United Kingdom",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/ArielAtomGoodwood.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:ArielAtomGoodwood.jpg",
+      "image_credit": "Brian Snelson · CC BY 2.0"
     },
     {
       "id": "lagavulin-16",
@@ -3308,7 +3365,10 @@
           "country": "United Kingdom",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2019-05-05_Lagavulin_Distillery.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:2019-05-05_Lagavulin_Distillery.jpg",
+      "image_credit": "Charlie Marshall · CC BY 2.0"
     },
     {
       "id": "wusthof-knife",
@@ -3338,7 +3398,10 @@
           "country": "United Kingdom",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bentley_Bentayga_V8_(FL)_IMG_0005.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Bentley_Bentayga_V8_(FL)_IMG_0005.jpg",
+      "image_credit": "Alexander Migl · CC BY-SA 4.0"
     },
     {
       "id": "mclaren-artura",
@@ -3353,7 +3416,10 @@
           "country": "United Kingdom",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2021_McLaren_Artura_(1).jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:2021_McLaren_Artura_(1).jpg",
+      "image_credit": "Liam Walker · CC BY-SA 4.0"
     },
     {
       "id": "lotus-emira",
@@ -3368,7 +3434,10 @@
           "country": "United Kingdom",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2025_Lotus_Emira_V6_in_Vivid_Red,_front_right.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:2025_Lotus_Emira_V6_in_Vivid_Red,_front_right.jpg",
+      "image_credit": "Mr.choppers · CC BY-SA 4.0"
     },
     {
       "id": "rimac-nevera",
@@ -3390,7 +3459,10 @@
           "country": "Croatia",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rimac_Nevera.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Rimac_Nevera.jpg",
+      "image_credit": "MrWalkr · CC BY-SA 4.0"
     },
     {
       "id": "gulfstream-g700",
@@ -3420,7 +3492,10 @@
           "country": "France",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/VQ-BGG%40PEK_(20170314150921).jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:VQ-BGG%40PEK_(20170314150921).jpg",
+      "image_credit": "N509FZ · CC BY-SA 4.0"
     },
     {
       "id": "cadillac-celestiq",
@@ -3435,7 +3510,10 @@
           "country": "United States",
           "continent": "North America"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2025_Cadillac_Celestiq_%22Vale%22,_front_right_(Greenwich_2025).jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:2025_Cadillac_Celestiq_%22Vale%22,_front_right_(Greenwich_2025).jpg",
+      "image_credit": "Mr.choppers · CC BY-SA 4.0"
     },
     {
       "id": "vitsoe-606",
@@ -3465,7 +3543,10 @@
           "country": "United States",
           "continent": "North America"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Delta_Air_Lines_B767-332_N130DL.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Delta_Air_Lines_B767-332_N130DL.jpg",
+      "image_credit": "Delta_Air_Lines_B767-300_N130DL.jpg : Richard Snyder from San Jose, CA, United States of America derivative work: Altair · CC BY-SA 2.0"
     },
     {
       "id": "mv-agusta",
@@ -3480,7 +3561,10 @@
           "country": "Italy",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2006_MV_Agusta_F4_CC,_front_right_(Greenwich_2025).jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:2006_MV_Agusta_F4_CC,_front_right_(Greenwich_2025).jpg",
+      "image_credit": "Mr.choppers · CC BY-SA 4.0"
     },
     {
       "id": "gmc-hummer-ev",
@@ -3495,7 +3579,10 @@
           "country": "United States",
           "continent": "North America"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2024_GMC_Hummer_EV3X_SUV,_front_left,_10-29-2023.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:2024_GMC_Hummer_EV3X_SUV,_front_left,_10-29-2023.jpg",
+      "image_credit": "MercurySable99 · CC BY-SA 4.0"
     }
   ],
   "retired": [
