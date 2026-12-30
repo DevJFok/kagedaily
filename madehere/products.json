@@ -2560,7 +2560,10 @@
           "country": "Italy",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/San_Pellegrino_bottle_for_sparkling_water_.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:San_Pellegrino_bottle_for_sparkling_water_.jpg",
+      "image_credit": "Jabbyjobber · CC BY-SA 4.0"
     },
     {
       "id": "illy-coffee",
@@ -2612,7 +2615,10 @@
           "country": "United Kingdom",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Baileys_Irish_Cream_Liqueur_01.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Baileys_Irish_Cream_Liqueur_01.jpg",
+      "image_credit": "Indrajit Das · CC BY-SA 4.0"
     },
     {
       "id": "absolut-vodka",
@@ -2627,7 +2633,10 @@
           "country": "Sweden",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Absolut_Vodka_02.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Absolut_Vodka_02.jpg",
+      "image_credit": "Indrajit Das · CC BY-SA 4.0"
     },
     {
       "id": "tanqueray",

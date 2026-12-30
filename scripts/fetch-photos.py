@@ -225,7 +225,7 @@ def main():
     started = time.time()
     for pid, query in requests.get('review', {}).items():
         # Commons slows busy clients a lot. Keep what has arrived rather than losing the whole run.
-        if time.time() - started > 15 * 60:
+        if time.time() - started > 45 * 60:
             print('review stopped at the time limit, before', pid)
             break
         os.makedirs(REVIEW, exist_ok=True)
@@ -233,7 +233,7 @@ def main():
         if query.startswith('Category:'):
             source = dict(generator='categorymembers', gcmtitle=query, gcmtype='file', gcmlimit='24')
         else:
-            source = dict(generator='search', gsrsearch=query, gsrnamespace='6', gsrlimit='3')
+            source = dict(generator='search', gsrsearch=query + ' filetype:bitmap', gsrnamespace='6', gsrlimit='6')
         answer = api(prop='imageinfo', iiprop='url|extmetadata|mime', iiurlwidth='500', **source)
         pages = answer.get('query', {}).get('pages', [])
         pages = [x for x in pages if x.get('imageinfo') and x['imageinfo'][0].get('mime') == 'image/jpeg']
