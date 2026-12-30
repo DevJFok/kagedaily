@@ -2726,7 +2726,10 @@
           "country": "United States",
           "continent": "North America"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Leatherman_Wave_060407_115706.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Leatherman_Wave_060407_115706.jpg",
+      "image_credit": "Kallemax at English Wikipedia · Public domain"
     },
     {
       "id": "moccamaster",
@@ -2741,7 +2744,10 @@
           "country": "Netherlands",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Moccamaster.JPG?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Moccamaster.JPG",
+      "image_credit": "Peltsi84 J. Pelkonen · CC BY-SA 3.0"
     },
     {
       "id": "baccarat-crystal",
@@ -2771,7 +2777,10 @@
           "country": "Germany",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Meissen-Porcelain-Cups.with.children.royal.family.JPG?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Meissen-Porcelain-Cups.with.children.royal.family.JPG",
+      "image_credit": "Unknown author · Public domain"
     },
     {
       "id": "murano-glass",
@@ -2829,7 +2838,10 @@
           "country": "Mexico",
           "continent": "North America"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Talavera_in_Puebla.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Talavera_in_Puebla.jpg",
+      "image_credit": "ROberto Carlos Román Don · CC BY-SA 4.0"
     },
     {
       "id": "dr-martens-1460",
@@ -2844,7 +2856,10 @@
           "country": "United Kingdom",
           "continent": "Europe"
         }
-      ]
+      ],
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pair_of_brown_Dr_Martens_1460_boots_with_the_sole_of_one_boot_showing.jpg?width=500",
+      "image_page": "https://commons.wikimedia.org/wiki/File:Pair_of_brown_Dr_Martens_1460_boots_with_the_sole_of_one_boot_showing.jpg",
+      "image_credit": "Nick-D · CC BY-SA 4.0"
     },
     {
       "id": "globe-trotter",

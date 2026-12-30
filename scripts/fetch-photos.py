@@ -230,7 +230,22 @@ def main():
             break
         os.makedirs(REVIEW, exist_ok=True)
         # "Category:Name" lists a Commons category; anything else is a search.
-        if query.startswith('Category:'):
+        if query.startswith('wiki:'):
+            # The article's own lead picture. Needs no Commons search, which is often too busy.
+            try:
+                lead = json.loads(get('https://en.wikipedia.org/w/api.php?' + urllib.parse.urlencode(dict(
+                    action='query', format='json', formatversion='2', redirects='1', titles=query[5:],
+                    prop='pageimages', piprop='name', pilicense='free'))))['query']['pages'][0].get('pageimage')
+            except Exception as err:
+                print('review skip', pid, err)
+                lead = None
+            time.sleep(2)
+            if not lead:
+                print('review', pid, 0, 'no lead picture')
+                listing[pid] = []
+                continue
+            source = dict(titles='File:' + lead)
+        elif query.startswith('Category:'):
             source = dict(generator='categorymembers', gcmtitle=query, gcmtype='file', gcmlimit='24')
         else:
             source = dict(generator='search', gsrsearch=query + ' filetype:bitmap', gsrnamespace='6', gsrlimit='6')
