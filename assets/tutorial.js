@@ -144,7 +144,12 @@
     orderup: { lead: 'Drag each new block into place, highest on top. Its range is a hint.', art: 'hearts', foot: 'A miss costs a life. A streak of 3 wins one back.' },
   };
 
-  var api = { INTROS: INTROS, GUIDES: GUIDES, pagesFor: pagesFor, place: place, gameFromPath: gameFromPath, isNewPlayer: isNewPlayer };
+  function picturesFor(game) {
+    return pagesFor(game).map(function (p) { return p.img; })
+      .filter(function (n, i, all) { return n && all.indexOf(n) === i; });
+  }
+
+  var api = { INTROS: INTROS, GUIDES: GUIDES, pagesFor: pagesFor, picturesFor: picturesFor, place: place, gameFromPath: gameFromPath, isNewPlayer: isNewPlayer };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
   function el(tag, cls, text) {
@@ -329,6 +334,18 @@
     return d;
   }
 
+  // The guide's pictures are fetched once the page has finished loading and is idle, so they are
+  // already there when How to play is opened.
+  function preloadWhenIdle(names) {
+    function fetchAll() { names.forEach(function (n) { new root.Image().src = '../assets/tutorial/' + n + '.webp'; }); }
+    function whenIdle() {
+      if (root.requestIdleCallback) root.requestIdleCallback(fetchAll, { timeout: 4000 });
+      else root.setTimeout(fetchAll, 1500);
+    }
+    if (root.document.readyState === 'complete') whenIdle();
+    else root.addEventListener('load', whenIdle);
+  }
+
   function mount() {
     var doc = root.document;
     var box = doc.getElementById('howto');
@@ -421,6 +438,7 @@
       box.scrollTop = 0;
     }
     pages.forEach(function (p) { box.insertBefore(p, form); });
+    preloadWhenIdle(picturesFor(game));
     box.insertBefore(nav, form);
     box.classList.add('tut');
     var done = form && form.querySelector('button:not(.tut-practice)');

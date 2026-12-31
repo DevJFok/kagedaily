@@ -483,7 +483,7 @@ const PAGES = [
   ['practice', '', practice],
   ['orderup-practice', 'orderup/', orderUpPractice],
   ['fixes', '', fixes, 'staging'],
-  ['leaderboard', 'leaderboard.html', async (p) => need(p, '.board-card, .board-empty')],
+  ['leaderboard', 'leaderboard.html', async (p) => need(p, '.board-card:not(.board-wait), p.board-empty')],
 ];
 
 // Only our own pages get the token, never a third-party frame.

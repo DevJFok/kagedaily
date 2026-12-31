@@ -508,7 +508,25 @@
     ready.then(fn).catch(function () { fn(); });
   }
 
+  // The map is drawn with WebGL, which some browsers and devices have turned off.
+  function has3D() {
+    try {
+      var c = document.createElement('canvas');
+      return !!(c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl'));
+    } catch (e) { return false; }
+  }
+
+  // No round starts, so nothing is used up and no streak is touched.
+  function noMap() {
+    $('map').hidden = $('globe').hidden = $('overlay').hidden = $('lockBtn').hidden = true;
+    ['playDaily', 'playPractice', 'privateRoom'].forEach(function (id) { $(id).hidden = true; });
+    $('startMeta').textContent = 'This game needs 3D graphics, which this browser has turned off. Try another browser or device.';
+    var home = document.querySelector('#start a[href="/"]');
+    if (home) { home.textContent = 'Play the other games'; home.classList.add('primary'); }
+  }
+
   function boot() {
+    if (!has3D()) { noMap(); return; }
     var mapOpts = {
       onPin: onPin,
     };
@@ -520,10 +538,14 @@
         $('map').hidden = true;
       }
     }
-    if (!globe) globe = root.MadeHereGlobe.create($('globe'), $('overlay'), {
-      textureUrl: 'textures/earth-day.jpg',
-      onPin: onPin,
-    });
+    if (!globe) {
+      try {
+        globe = root.MadeHereGlobe.create($('globe'), $('overlay'), {
+          textureUrl: 'textures/earth-day.jpg',
+          onPin: onPin,
+        });
+      } catch (e) { noMap(); return; }
+    }
     bind();
     scheduleReady = loadCatalog().then(function () {
       return loadSchedule();

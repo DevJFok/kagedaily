@@ -94,6 +94,11 @@
   a.board-myrank:focus-visible { border-color: var(--cream); outline: none; }
   .board-champ { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; padding: 8px 12px; border: 1px solid #6b55b0; border-radius: 14px; background: #241c3a; }
   .board-champ[hidden] { display: none; }
+  /* Space is held while the scores load, and kept, so the footer stays put below the screen. */
+  #board-body { min-height: 80vh; }
+  .board-champ.waiting { min-height: 62px; visibility: hidden; }
+  .board-wait { min-height: 48px; opacity: 0.55; }
+  .board-wait.board-myrank { height: 100px; }
   .board-champ span { display: block; font-size: 12px; color: #cfc4ee; }
   .board-champ b { font-size: 17px; }
   .board-name .flame, .board-name .emblem { margin-left: 6px; vertical-align: middle; }
@@ -157,12 +162,16 @@
         <button type="button" class="name-tag" id="name-tag" hidden></button>
       </div>
       <p class="board-note" id="board-note">Each game out of 100, added up · tap a name</p>
-      <div class="board-champ" id="board-champ" hidden></div>
+      <div class="board-champ waiting" id="board-champ" aria-hidden="true"></div>
       <div class="board-tabs" role="tablist" aria-label="Leaderboard views">
         <button type="button" class="board-tab" role="tab" id="tab-overall" data-view="overall" aria-selected="true">Overall</button>
       </div>
       <div id="board-body">
-        <p class="board-empty" id="board-empty">Loading today’s scores…</p>
+        <div class="board-card board-myrank board-wait" id="board-empty">Loading today’s scores…</div>
+        <div class="board-card board-wait" aria-hidden="true"></div>
+        <div class="board-card board-wait" aria-hidden="true"></div>
+        <div class="board-card board-wait" aria-hidden="true"></div>
+        <div class="board-card board-wait" aria-hidden="true"></div>
       </div>
     </section>
   </main>
@@ -372,6 +381,8 @@
         body.appendChild(el('p', 'board-empty', 'Finish a daily game to join today’s board (anonymous players get a random name).'));
       }
       var champ = document.getElementById('board-champ');
+      champ.classList.remove('waiting');
+      champ.removeAttribute('aria-hidden');
       champ.hidden = !(payload && payload.champion && window.KDRewards);
       if (!champ.hidden) {
         champ.innerHTML = window.KDRewards.emblem(44);
@@ -422,6 +433,7 @@
           err.className = 'board-empty';
           err.textContent = 'Couldn’t load the leaderboard right now.';
           body.appendChild(err);
+          document.getElementById('board-champ').hidden = true;
         });
     }
 

@@ -68,3 +68,7 @@ test('each of the four games has its own short first-visit page', () => {
   assert.deepEqual(Object.keys(T.INTROS).sort(), ['madehere', 'orderup', 'staircase', 'word-chain']);
   for (const p of Object.values(T.INTROS)) assert.ok(p.lead && p.foot && p.art);
 });
+
+test('each game’s guide pictures are listed once for loading ahead of time', () => {
+  assert.deepEqual(T.picturesFor('madehere'), [...new Set(T.GUIDES.madehere.map((p) => p.img).filter(Boolean))]);
+});
