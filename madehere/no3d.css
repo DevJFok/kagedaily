@@ -1,0 +1,17 @@
+/* The screen for a browser without 3D graphics. */
+.no3d-row { display: flex; gap: 10px; width: 100%; }
+.kd-card .kd-buttons .no3d-row > .btn { flex: 1 1 0; min-width: 0; min-height: 48px; margin: 0; display: flex; align-items: center; justify-content: center; text-align: center; white-space: normal; line-height: 1.2; }
+.kd-card .kd-buttons > .no3d-wide:not(#_):not(#__) { flex: none; }
+.no3d-guide { width: 100%; text-align: left; }
+.kd-card .no3d-guide > summary { display: flex; align-items: center; justify-content: space-between; min-height: 46px; padding: 4px 16px; list-style: none; cursor: pointer; border-radius: 14px; background: #141220; color: #f3ead8; font: 600 15px/1.2 Outfit, system-ui, sans-serif; }
+.no3d-guide > summary::-webkit-details-marker { display: none; }
+.no3d-guide > summary::after { content: "\25BE"; font-size: 18px; }
+.no3d-guide[open] > summary::after { content: "\25B4"; }
+.no3d-guide > ol { margin: 8px 0 2px; padding-left: 24px; font-size: 14px; line-height: 1.45; }
+.no3d-guide[hidden], .kd-card .no3d-wide[hidden] { display: none !important; }
+.no3d-still { margin: 0; padding: 10px; border: 1px solid #c9303a; border-radius: 12px; background: #fbe0dd; color: #8c1d22; font-weight: 600; font-size: 14px; text-align: center; animation: no3d-shake 0.4s ease-in-out 0.1s; }
+/* The ninja sits out while the full list makes the popup tall. */
+#start.no3d-all .kd-decor { display: none; }
+@media (max-height: 620px) { #start.no3d-help .kd-decor { display: none; } }
+@keyframes no3d-shake { 0%, 100% { transform: none; } 20% { transform: translateX(-10px); } 40% { transform: translateX(9px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .no3d-still { animation: none; } }
