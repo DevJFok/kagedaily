@@ -70,3 +70,11 @@ body.kd-ninja.kd-pages .kd-ou .kd-ou-end { margin: 6px 0 8px 30px; color: #cfd4d
 .kd-ou li i { flex: 0 0 31px; text-align: center; font-style: normal; font-size: 19px; }
 .kd-ou li span { flex: 1; min-width: 0; line-height: 1.15; overflow-wrap: anywhere; }
 .kd-ou li em { font-style: normal; font-size: 12.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* The one product a recap shows. */
+.kd-shot { margin: 10px 0 4px; }
+.kd-shot img { display: block; width: 100%; height: 180px; object-fit: contain; border-radius: 12px; background: #fff; border: 2px solid #b9a57c; }
+.kd-shot figcaption { margin-top: 8px; text-align: center; line-height: 1.35; }
+.kd-shot figcaption strong { display: block; }
+.kd-shot small { display: block; margin-top: 3px; font-size: 11px; }
+.kd-shot small a { color: #5b5146; }
