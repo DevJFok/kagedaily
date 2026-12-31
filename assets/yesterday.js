@@ -46,6 +46,9 @@
     return n;
   }
 
+  // The ring changes colour as it climbs, at the same points as the stamps: orange-red, yellow-green, green-blue.
+  function ringColour(pct) { return pct >= 71 ? '#12a89d' : pct >= 30 ? '#a8c934' : '#e8572a'; }
+
   function duration(pct) { return 1.3 + 1.3 * pct / 100; }
 
   // What the counters read while the ninja runs. f goes 0 to 1; the rank starts in last place.
@@ -72,7 +75,7 @@
     return { me: me, entries: all.map(row) };
   }
 
-  var api = { isDemo: isDemo, sample: sample, VIEWS: VIEWS, shift: shift, stats: stats, band: band, isNewBest: isNewBest, streak: streak, duration: duration, counting: counting };
+  var api = { isDemo: isDemo, sample: sample, VIEWS: VIEWS, shift: shift, stats: stats, band: band, ringColour: ringColour, isNewBest: isNewBest, streak: streak, duration: duration, counting: counting };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
   var doc = root.document;
@@ -350,7 +353,7 @@
       var f = done ? 1 : 1 - Math.pow(1 - t / D, 1.6);
       var now = counting(s, f);
       big.textContent = now.pct + '%';
-      var col = now.pct >= 71 ? '#f0c56a' : '#5fcf8a';
+      var col = ringColour(now.pct);
       ring.style.background = 'conic-gradient(' + col + ' ' + now.pct + '%, rgba(255,255,255,.22) 0)';
       score.b.textContent = now.score;
       rank.b.textContent = '#' + now.rank + ' of ' + s.n;

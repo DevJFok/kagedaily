@@ -43,3 +43,7 @@ test('the made-up preview works on staging only and covers each stamp', () => {
   assert.deepStrictEqual(['overall', 'staircase', 'word-chain', 'madehere'].map(stamp), ['Shadow strike', 'Solid run', 'Training day', 'Shadow strike']);
   assert.strictEqual(y.stats(y.sample('orderup'), 'orderup'), null);
 });
+
+test('the ring is orange-red, then yellow-green, then green-blue', () => {
+  assert.deepStrictEqual([0, 29, 30, 70, 71, 100].map((p) => y.ringColour(p)), ['#e8572a', '#e8572a', '#a8c934', '#a8c934', '#12a89d', '#12a89d']);
+});
