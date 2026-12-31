@@ -52,5 +52,14 @@ module.exports = {
   "switch-games": "Mario Kart 8 Deluxe has sold more than 70 million copies on Switch.",
   "broadway-runs": "The Phantom of the Opera closed in 2023 after 13,981 performances.",
   "mlb-hits": "Pete Rose’s 4,256 hits are 67 more than Ty Cobb’s.",
-  "mlb-strikeouts": "Nolan Ryan is more than 800 strikeouts ahead of Randy Johnson."
+  "mlb-strikeouts": "Nolan Ryan is more than 800 strikeouts ahead of Randy Johnson.",
+  "wine-production": "Italy made more than 5 million tonnes of wine in 2021.",
+  "rice-production": "India and China each grew more than 250 million tonnes of rice in 2022.",
+  "cocoa-production": "Ivory Coast grows nearly three times as much cocoa as the next country.",
+  "car-production": "China makes more than three times as many vehicles as the United States.",
+  "europe-population": "Russia and Turkey also reach into Asia; their whole populations are counted here.",
+  "nba-threes": "Stephen Curry has made more than 4,000 three-pointers.",
+  "nfl-receiving": "Jerry Rice is more than 5,000 receiving yards ahead of anyone else.",
+  "horror-films": "It (2017) earned more than $700 million worldwide.",
+  "expensive-paintings": "Salvator Mundi sold for $450.3 million in 2017."
 };
