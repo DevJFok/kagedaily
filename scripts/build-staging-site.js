@@ -186,10 +186,6 @@ const remoteChanged = edit('entendre/remote.js', (s) =>
   }
 }
 
-// These three moved from entendre/ to assets/. A copy stays at the old address for one release, so pages a
-// browser has cached still work.
-for (const f of ['firebase-config.js', 'account.js', 'appcheck.js']) fs.copyFileSync(path.join(OUT, 'assets', f), path.join(OUT, 'entendre', f));
-
 // Links to the production site (back buttons, share links, page links) point at staging instead.
 let linksRepointed = 0;
 eachSiteFile(OUT, (p) => {
@@ -208,7 +204,6 @@ eachSiteFile(OUT, (p) => {
     || PROD_ORIGINS.some((o) => s.includes(o))) leftovers.push(p);
 });
 if (leftovers.length) throw new Error('Production identifier left in: ' + leftovers.join(', '));
-
 
 console.log(JSON.stringify({ built: OUT, reviewEndpointSet: reviewChanged, firebaseConfigRemoved: firebaseChanged,
   sheetsRepointed: remoteChanged, roomDatabase: STAGING_DB_URL, prodLinksRepointed: linksRepointed, appCheckAdded,
