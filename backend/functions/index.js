@@ -195,8 +195,25 @@ exports.score = onRequest({ region: 'us-central1', cors: false, maxInstances: ma
   }
 });
 
+// The theme each game ran on a date (today or earlier; the caller rejects later dates).
+async function themesOn(db, date) {
+  const read = async (ref) => (await db.doc(ref).get()).data() || {};
+  const id = admin.firestore.FieldPath.documentId();
+  const stats = async (game) => (await db.collection(`stats/${game}/daily`).where(id, '>=', `${date}_`).where(id, '<', `${date}_\uf8ff`).get())
+    .docs.map((d) => ({ id: d.id, count: d.data().n }));
+  const [stairStats, stair, chainStats, chain, orderUp, madeHere] = await Promise.all([
+    stats('staircase'), read(`kagedaily_staircase_archive/${date}`), stats('word-chain'), read(`${LETTER_ARCHIVE}/${date}`),
+    read(`kagedaily_orderup_schedule/${date}`), madeHereStore().stored(date),
+  ]);
+  return dailyTotals.themesFor({
+    date, stairStats, stairScheduled: stair.category, chainStats, chain, orderUp, madeHere,
+    autoStaircase: staircaseDaily.autoCategory,
+    autoWordChain: wordChainDaily.themeForDate, autoLetter: wordChainDaily.letterForDate,
+  });
+}
+
 // Read-only totals for the owner's report. GET /api/daily-totals?date=YYYY-MM-DD (New York date, default today).
-// Public and numbers only; rate limited, and each date is worked out at most once every ten minutes.
+// Public: numbers and each game's theme only; rate limited, and each date is worked out at most once every ten minutes.
 const totalsCache = new Map();
 exports.dailyTotals = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(2) }, async (req, res) => {
   cors(req, res);
@@ -221,11 +238,13 @@ exports.dailyTotals = onRequest({ region: 'us-central1', cors: false, maxInstanc
         const found = await admin.auth().getUsers(uids.slice(i, i + 100).map((uid) => ({ uid })));
         for (const u of found.users) if (u.customClaims && u.customClaims.admin === true) admins.add(u.uid);
       }
-      hit = { at: Date.now(), games: dailyTotals.countTotals({ starts, runs, rows, admins }) };
+      // A theme that can't be read must not cost the report its numbers.
+      const themes = await themesOn(db, date).catch((err) => { console.error('daily themes failed', err && err.message); return null; });
+      hit = { at: Date.now(), games: dailyTotals.countTotals({ starts, runs, rows, admins }), themes };
       totalsCache.set(date, hit);
     }
     res.set('Cache-Control', 'public, max-age=300, s-maxage=600');
-    return res.json({ ok: true, date, games: hit.games });
+    return res.json({ ok: true, date, games: hit.games, themes: hit.themes });
   } catch (err) {
     console.error('daily totals failed', err && err.message);
     return res.status(500).json({ ok: false, error: 'server error' });

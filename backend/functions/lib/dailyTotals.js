@@ -36,4 +36,34 @@ function countTotals({ starts = [], runs = [], rows = [], admins = new Set() }) 
   return Object.fromEntries(GAMES.map((g) => [g, { started: started[g].size, finished: finished[g].size }]));
 }
 
-module.exports = { GAMES, MAX_AGE_DAYS, validDate, countTotals };
+// The day Word Chain got a theme, and the first day Staircase's automatic list was in use. Earlier days
+// only report what was stored, never a theme worked out after the fact.
+const THEMES_FROM = { staircase: '2026-12-28', 'word-chain': '2026-12-27' };
+
+// The part of a results-curve id ("2026-12-30_city_staircase_100") that names what was played, most played first.
+function playedFrom(docs, date, second) {
+  return docs.filter((d) => d.id.startsWith(date + '_'))
+    .map((d) => ({ count: d.count || 0, parts: d.id.slice(date.length + 1).split('_') }))
+    .filter((d) => d.parts[1] === second && d.parts[0])
+    .sort((a, b) => b.count - a.count)
+    .map((d) => d.parts[0])[0] || null;
+}
+
+// What each game ran on a date that has started: themes and titles only, never answers or values.
+// stairStats and chainStats are the results-curve records for that date; the rest is what is stored.
+function themesFor({ date, stairStats = [], stairScheduled, chainStats = [], chain = {}, orderUp, madeHere, autoStaircase, autoWordChain, autoLetter }) {
+  const clean = (v) => String(v || '').trim().toLowerCase() || null;
+  const theme = clean(chain.theme) || (date >= THEMES_FROM['word-chain'] ? autoWordChain(date) : null);
+  const letter = playedFrom(chainStats, date, 'word chain') || clean(chain.letter)
+    || (autoLetter && date >= THEMES_FROM['word-chain'] ? autoLetter(date) : null);
+  return {
+    staircase: playedFrom(stairStats, date, 'staircase') || clean(stairScheduled)
+      || (date >= THEMES_FROM.staircase ? autoStaircase(date) : null),
+    'word-chain': { letter, theme },
+    orderup: ((orderUp && orderUp.topics) || []).map((t) => t.title).filter(Boolean),
+    // MadeHere has no categories, so these are the product names, which players see in the game.
+    madehere: ((madeHere && madeHere.products) || []).map((p) => p.name).filter(Boolean),
+  };
+}
+
+module.exports = { GAMES, MAX_AGE_DAYS, validDate, countTotals, themesFor };
