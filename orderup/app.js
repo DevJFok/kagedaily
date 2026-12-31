@@ -182,10 +182,19 @@
   }
 
   // Source name and data date, shown once a topic has ended.
+  function sourceName(url) {
+    if (!/^https?:\/\//.test(url || '')) return '';
+    return /wikipedia\.org/.test(url) ? 'Wikipedia' : url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
+  }
+  function sourceLine(url, asOf) {
+    var parts = [sourceName(url), asOf].filter(Boolean);
+    return parts.length ? 'Sources: ' + parts.join(', ') : '';
+  }
+
   function sourceInto(host, lead, url, asOf) {
     host.appendChild(document.createTextNode(lead));
     if (/^https?:\/\//.test(url || '')) {
-      var link = el('a', '', /wikipedia\.org/.test(url) ? 'Wikipedia' : url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]);
+      var link = el('a', '', sourceName(url));
       link.href = url;
       link.target = '_blank';
       link.rel = 'noopener';
@@ -429,9 +438,11 @@
     $('points').textContent = state.day_score;
     $('combo').textContent = '+' + (hasLives() ? state.points_each : state.placed < 10 ? 2 : 3);
     $('fire').hidden = !!state.over;
+    // Where the figures come from, under the title. No link during play: the source page shows the answers.
+    $('srcLine').textContent = sourceLine(state.source_url, state.as_of);
+    $('srcLine').hidden = !$('srcLine').textContent;
     $('meta').textContent = '';
     if (state.over) sourceInto($('meta'), 'Source: ', state.source_url, state.as_of);
-    else $('meta').textContent = 'data: ' + state.as_of;
     $('barTitle').textContent = state.title;
     // The bar that stays on screen carries the lives too, once the hearts have scrolled away.
     $('barCount').textContent = state.placed + '/' + state.total + (hasLives() ? ' · ♥ ' + state.lives : '');
