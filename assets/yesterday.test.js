@@ -11,12 +11,14 @@ test('percent is players with a lower score out of the other players', () => {
   assert.strictEqual(y.stats({ me: null, entries: rows(1) }, 'staircase'), null);
 });
 
-test('stamps: three players or more, and none when everyone tied', () => {
-  assert.strictEqual(y.stampFor({ pct: 100, n: 2 }), null);
-  assert.strictEqual(y.stampFor({ pct: 0, n: 3, tiedAll: true }), null);
-  assert.strictEqual(y.stampFor({ pct: null, n: 1 }), null);
-  assert.deepStrictEqual([71, 70, 30, 29].map((p) => y.stampFor({ pct: p, n: 3 }).text), ['Shadow strike', 'Solid run', 'Solid run', 'Training day']);
-  assert.strictEqual(y.stats({ me: { score: 100, rank: 1 }, entries: rows(100, 100, 100) }, 'madehere').tiedAll, true);
+test('one player, two players and ties', () => {
+  const pct = (me, ...s) => y.stats({ me: { score: me, rank: 1 }, entries: rows(...s) }, 'madehere').pct;
+  assert.strictEqual(pct(40, 40), 100);
+  assert.strictEqual(pct(90, 90, 40), 100);
+  assert.strictEqual(pct(40, 90, 40), 0);
+  assert.strictEqual(pct(70, 70, 70), 100);
+  assert.strictEqual(pct(70, 70, 70, 70), 100);
+  assert.deepStrictEqual([100, 71, 70, 30, 29, 0].map((p) => y.band(p).text), ['Shadow strike', 'Shadow strike', 'Solid run', 'Solid run', 'Training day', 'Training day']);
 });
 
 test('new best only beats an earlier day, never on a first game', () => {
@@ -37,7 +39,7 @@ test('the made-up preview works on staging only and covers each stamp', () => {
   assert.strictEqual(y.isDemo('staging.kagedaily.com', '?yday=demo'), true);
   assert.strictEqual(y.isDemo('kagedaily.com', '?yday=demo'), false);
   assert.strictEqual(y.isDemo('staging.kagedaily.com', ''), false);
-  const stamp = (v) => (y.stampFor(y.stats(y.sample(v), v)) || {}).text;
-  assert.deepStrictEqual(['overall', 'staircase', 'word-chain', 'madehere'].map(stamp), ['Shadow strike', 'Solid run', 'Training day', undefined]);
+  const stamp = (v) => y.band(y.stats(y.sample(v), v).pct).text;
+  assert.deepStrictEqual(['overall', 'staircase', 'word-chain', 'madehere'].map(stamp), ['Shadow strike', 'Solid run', 'Training day', 'Shadow strike']);
   assert.strictEqual(y.stats(y.sample('orderup'), 'orderup'), null);
 });

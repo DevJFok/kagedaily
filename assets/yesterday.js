@@ -3,7 +3,6 @@
 (function (root) {
   'use strict';
   var VIEWS = ['overall', 'staircase', 'word-chain', 'madehere', 'orderup'];
-  var STAMP_MIN = 3; // fewer players than this: no stamp
   var SEEN = 'kd_yday_seen';
 
   function shift(day, n) {
@@ -20,8 +19,9 @@
     var score = me[field];
     var n = Math.max(entries.length, me.rank || 1);
     var lower = entries.filter(function (e) { return e[field] < score; }).length;
-    var tiedAll = n > 1 && entries.length === n && entries.every(function (e) { return e[field] === score; });
-    return { score: score, rank: me.rank, n: n, pct: n > 1 ? Math.round(100 * lower / (n - 1)) : null, tiedAll: tiedAll };
+    // The only player, or everyone on the same score, counts as having beaten everyone.
+    var tiedAll = entries.every(function (e) { return e[field] === score; }) && entries.length === n;
+    return { score: score, rank: me.rank, n: n, pct: n === 1 || tiedAll ? 100 : Math.round(100 * lower / (n - 1)) };
   }
 
   function band(pct) {
@@ -29,7 +29,6 @@
     if (pct >= 30) return { text: 'Solid run', ink: '#27754a' };
     return { text: 'Training day', ink: '#4c5866' };
   }
-  function stampFor(s) { return s.pct == null || s.n < STAMP_MIN || s.tiedAll ? null : band(s.pct); }
 
   // Better than every earlier day. The first day ever is not a "new best".
   function isNewBest(history, day, score) {
@@ -47,11 +46,11 @@
     return n;
   }
 
-  function duration(pct) { return 1.3 + 1.3 * (pct || 0) / 100; }
+  function duration(pct) { return 1.3 + 1.3 * pct / 100; }
 
   // What the counters read while the ninja runs. f goes 0 to 1; the rank starts in last place.
   function counting(s, f) {
-    return { pct: s.pct == null ? null : Math.round(s.pct * f), score: Math.round(s.score * f), rank: Math.round(s.n - (s.n - s.rank) * f) };
+    return { pct: Math.round(s.pct * f), score: Math.round(s.score * f), rank: Math.round(s.n - (s.n - s.rank) * f) };
   }
 
   // Staging only: ?yday=demo shows made-up results, so the popup can be looked at without a day of real scores.
@@ -73,7 +72,7 @@
     return { me: me, entries: all.map(row) };
   }
 
-  var api = { isDemo: isDemo, sample: sample, VIEWS: VIEWS, STAMP_MIN: STAMP_MIN, shift: shift, stats: stats, band: band, stampFor: stampFor, isNewBest: isNewBest, streak: streak, duration: duration, counting: counting };
+  var api = { isDemo: isDemo, sample: sample, VIEWS: VIEWS, shift: shift, stats: stats, band: band, isNewBest: isNewBest, streak: streak, duration: duration, counting: counting };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
   var doc = root.document;
@@ -341,41 +340,39 @@
     said.setAttribute('aria-live', 'polite');
     body.appendChild(said);
 
-    small.textContent = s.pct == null ? 'only player' : 'of players beaten';
+    small.textContent = 'of players beaten';
     var best = isNewBest(demo ? { '2000-01-01': view === 'overall' ? 300 : 90 } : opts.history(view === 'overall' ? null : view), day, s.score);
-    var mark = stampFor(s);
+    var mark = band(s.pct);
     var landed = false, stamped = false;
 
     function counters(t) {
       var done = t >= D;
       var f = done ? 1 : 1 - Math.pow(1 - t / D, 1.6);
       var now = counting(s, f);
-      big.textContent = s.pct == null ? (done ? '#1' : '\u2013') : now.pct + '%';
+      big.textContent = now.pct + '%';
       var col = now.pct >= 71 ? '#f0c56a' : '#5fcf8a';
-      ring.style.background = 'conic-gradient(' + col + ' ' + (now.pct || 0) + '%, rgba(255,255,255,.22) 0)';
+      ring.style.background = 'conic-gradient(' + col + ' ' + now.pct + '%, rgba(255,255,255,.22) 0)';
       score.b.textContent = now.score;
       rank.b.textContent = '#' + now.rank + ' of ' + s.n;
     }
     function land() {
       landed = true;
-      said.textContent = 'Score ' + s.score + ', rank ' + s.rank + ' of ' + s.n + (s.pct == null ? '' : ', ' + s.pct + '% of players beaten') + '.';
+      said.textContent = 'Score ' + s.score + ', rank ' + s.rank + ' of ' + s.n + ', ' + s.pct + '% of players beaten.';
     }
     function stamp(anim) {
       stamped = true;
-      if (mark) {
-        var st = el('div', 'yd-stamp' + (anim ? ' yd-slam' : ''));
-        st.style.color = mark.ink;
-        st.appendChild(el('span', '', mark.text));
-        foot.appendChild(st);
-      }
+      var st = el('div', 'yd-stamp' + (anim ? ' yd-slam' : ''));
+      st.style.color = mark.ink;
+      st.appendChild(el('span', '', mark.text));
+      foot.appendChild(st);
       if (best) {
         var seal = el('div', 'yd-seal' + (anim ? ' yd-slam' : ''));
         seal.innerHTML = 'NEW<br>BEST';
         foot.appendChild(seal);
       }
-      if (mark) said.textContent += ' ' + mark.text + '.';
+      said.textContent += ' ' + mark.text + '.';
       if (best) said.textContent += ' New best.';
-      if (anim && s.pct >= 71 && s.n >= STAMP_MIN && !s.tiedAll) confetti(stage.querySelector('.yd-conf'));
+      if (anim && s.pct >= 71) confetti(stage.querySelector('.yd-conf'));
     }
     function paint(t) {
       var n = ninjaAt(t, D, xmas);
