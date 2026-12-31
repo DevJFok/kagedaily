@@ -67,5 +67,20 @@ module.exports = {
   "europe-cities": "London has over 3 million more people inside its limits than Saint Petersburg.",
   "us-buildings": "The Empire State Building, finished in 1931, is 1,250 ft tall.",
   "europe-buildings": "The Shard in London stands 309.6 m, just short of Warsaw’s Varso Tower.",
-  "twitch-followers": "KaiCenat led with 21.4 million followers in August 2026."
+  "twitch-followers": "KaiCenat led with 21.4 million followers in August 2026.",
+  "latam-cities": "São Paulo has more than 11 million people inside its city limits.",
+  "visited-countries": "France had about 102 million visitor arrivals in 2024.",
+  "europe-rivers": "The Volga is 830 km longer than the Danube.",
+  "park-visits": "Great Smoky Mountains had more than twice the visits of any other national park in 2025.",
+  "banana-production": "India grew about 37.6 million tonnes of bananas in 2024, more than three times China.",
+  "live-acts": "Taylor Swift led career tour sales with $3.13 billion by 2024.",
+  "spotify-followers": "Indian singer Arijit Singh had the most Spotify followers, about 200 million.",
+  "nfl-touchdowns": "Jerry Rice scored 208 touchdowns, 33 more than anyone else.",
+  "tennis-prize-money": "Novak Djokovic has won about $59 million more in prize money than any other man.",
+  "f1-points": "Lewis Hamilton has more than 1,500 points more than any other driver.",
+  "team-values": "Forbes valued the Dallas Cowboys at $13 billion.",
+  "athlete-earnings": "Cristiano Ronaldo earned an estimated $300 million in a year.",
+  "restaurant-chains": "Mixue, a Chinese ice cream and tea chain, has more locations than McDonald’s.",
+  "company-values": "Market values change every trading day; these are from December 2026.",
+  "brand-values": "Apple’s brand alone was valued at more than $500 billion in 2026."
 };
