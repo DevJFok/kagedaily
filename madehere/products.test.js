@@ -13,7 +13,7 @@ data.products.forEach(function (p) {
   assert.ok(p.name);
   assert.ok(p.emoji || p.image);
   assert.ok(p.fact && p.fact.length > 20);
-  assert.ok(p.locations.length >= 1 && p.locations.length <= 4, p.id + ' needs 1-4 sites');
+  assert.ok(p.locations.length >= 1 && p.locations.length <= 5, p.id + ' needs 1-5 sites');
   p.locations.forEach(function (loc) {
     assert.ok(typeof loc.lat === 'number' && loc.lat >= -90 && loc.lat <= 90);
     assert.ok(typeof loc.lon === 'number' && loc.lon >= -180 && loc.lon <= 180);

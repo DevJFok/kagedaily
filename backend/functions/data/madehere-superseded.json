@@ -23,7 +23,8 @@
     "fact": "By law Parmigiano Reggiano comes only from a small area of northern Italy around Parma and Reggio Emilia.",
     "cities": [
       "Parma",
-      "Reggio Emilia"
+      "Reggio Emilia",
+      "Modena"
     ]
   },
   "pringles-original": {
@@ -46,6 +47,110 @@
     "fact": "The House of Waterford Crystal still melts and cuts glass in the city of Waterford.",
     "cities": [
       "Waterford"
+    ]
+  },
+  "boeing-787": {
+    "fact": "Boeing finishes 787s in Everett, Washington, and North Charleston, South Carolina.",
+    "cities": [
+      "Everett",
+      "North Charleston"
+    ]
+  },
+  "lego": {
+    "fact": "LEGO moulds bricks in Denmark, Hungary, Mexico, and China, among other plants.",
+    "cities": [
+      "Billund",
+      "Nyíregyháza",
+      "Monterrey",
+      "Jiaxing"
+    ]
+  },
+  "rolex-submariner": {
+    "fact": "The Submariner is Rolex's best-known dive watch, made entirely in Switzerland.",
+    "cities": [
+      "Plan-les-Ouates",
+      "Biel/Bienne"
+    ]
+  },
+  "gibson-les-paul": {
+    "fact": "Gibson’s USA Les Pauls come from Nashville, with acoustic work long associated with Bozeman, Montana.",
+    "cities": [
+      "Nashville",
+      "Bozeman"
+    ]
+  },
+  "le-creuset": {
+    "fact": "Le Creuset still casts its enamelled iron pots at the foundry in Fresnoy-le-Grand, France.",
+    "cities": [
+      "Fresnoy-le-Grand",
+      "Fresnoy-le-Grand enameling"
+    ]
+  },
+  "brompton": {
+    "fact": "Brompton still brazes and assembles its folding bikes in Greenford, west London.",
+    "cities": [
+      "Greenford",
+      "London"
+    ]
+  },
+  "land-rover-defender-l663": {
+    "fact": "The new-generation Defender left Britain: it is built in Nitra, Slovakia.",
+    "cities": [
+      "Nitra"
+    ]
+  },
+  "ford-mustang-s650": {
+    "fact": "The seventh-generation Mustang is assembled in Flat Rock, Michigan.",
+    "cities": [
+      "Flat Rock"
+    ]
+  },
+  "moet-chandon-brut": {
+    "fact": "Moët & Chandon was founded in Épernay in 1743, and its cellars run beneath the town.",
+    "cities": [
+      "Épernay"
+    ]
+  },
+  "john-deere-8r": {
+    "fact": "John Deere assembles its large 8R tractors in Waterloo, Iowa.",
+    "cities": [
+      "Waterloo"
+    ]
+  },
+  "ritter-sport": {
+    "fact": "The square bar was designed to fit in a sports jacket pocket.",
+    "cities": [
+      "Waldenbuch"
+    ]
+  },
+  "chanel-no5": {
+    "fact": "Chanel produces No. 5 in France, including perfume operations tied to Grasse and Compiègne.",
+    "cities": [
+      "Grasse",
+      "Compiègne"
+    ]
+  },
+  "iphone-17": {
+    "fact": "For the iPhone 17 launch, Apple built all four models in India as well as China, using Foxconn and Tata factories.",
+    "cities": [
+      "Zhengzhou",
+      "Sriperumbudur",
+      "Devanahalli",
+      "Hosur"
+    ]
+  },
+  "nutella": {
+    "fact": "Ferrero still makes Nutella in Alba, Italy, and at plants such as Villers-Écalles in France and Brzeg in Poland.",
+    "cities": [
+      "Alba",
+      "Villers-Écalles",
+      "Brzeg"
+    ]
+  },
+  "vitamix-5200": {
+    "fact": "Vitamix blenders are built in Olmsted Township, outside Cleveland.",
+    "cities": [
+      "Olmsted Township"
     ]
   }
 }

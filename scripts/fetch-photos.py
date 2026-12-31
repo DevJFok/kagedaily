@@ -225,15 +225,30 @@ def main():
     started = time.time()
     for pid, query in requests.get('review', {}).items():
         # Commons slows busy clients a lot. Keep what has arrived rather than losing the whole run.
-        if time.time() - started > 15 * 60:
+        if time.time() - started > 45 * 60:
             print('review stopped at the time limit, before', pid)
             break
         os.makedirs(REVIEW, exist_ok=True)
         # "Category:Name" lists a Commons category; anything else is a search.
-        if query.startswith('Category:'):
+        if query.startswith('wiki:'):
+            # The article's own lead picture. Needs no Commons search, which is often too busy.
+            try:
+                lead = json.loads(get('https://en.wikipedia.org/w/api.php?' + urllib.parse.urlencode(dict(
+                    action='query', format='json', formatversion='2', redirects='1', titles=query[5:],
+                    prop='pageimages', piprop='name', pilicense='free'))))['query']['pages'][0].get('pageimage')
+            except Exception as err:
+                print('review skip', pid, err)
+                lead = None
+            time.sleep(2)
+            if not lead:
+                print('review', pid, 0, 'no lead picture')
+                listing[pid] = []
+                continue
+            source = dict(titles='File:' + lead)
+        elif query.startswith('Category:'):
             source = dict(generator='categorymembers', gcmtitle=query, gcmtype='file', gcmlimit='24')
         else:
-            source = dict(generator='search', gsrsearch=query, gsrnamespace='6', gsrlimit='3')
+            source = dict(generator='search', gsrsearch=query + ' filetype:bitmap', gsrnamespace='6', gsrlimit='6')
         answer = api(prop='imageinfo', iiprop='url|extmetadata|mime', iiurlwidth='500', **source)
         pages = answer.get('query', {}).get('pages', [])
         pages = [x for x in pages if x.get('imageinfo') and x['imageinfo'][0].get('mime') == 'image/jpeg']
