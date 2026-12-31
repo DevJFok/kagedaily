@@ -7,6 +7,7 @@ const { isArchived } = require('./lib/games');
 const { verifyScore, VERIFIED } = require('./lib/verifyScore');
 const roundStart = require('./lib/roundStart');
 const dailyTotals = require('./lib/dailyTotals');
+const themeClash = require('./lib/themeClash');
 const pastDay = require('./lib/pastDay');
 const wordChainDaily = require('./shared/word-chain-daily');
 const staircaseDaily = require('./shared/staircase-daily');
@@ -121,7 +122,10 @@ function scoreSources() {
     madeHerePins: (uid, date) => madeHereReveal.createPinStore(db).read(uid, date),
     word: (word) => read(`kagedaily_words/${word}`),
     scheduled: async (game, date) => {
-      if (game === 'staircase') return String(((await read(`kagedaily_staircase_archive/${date}`)) || {}).category || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      if (game === 'staircase') {
+        const [stair, chain] = await Promise.all([read(`kagedaily_staircase_archive/${date}`), read(`${LETTER_ARCHIVE}/${date}`)]);
+        return themeClash.staircaseScheduled(date, (stair || {}).category, (chain || {}).theme);
+      }
       const day = (await read(`${LETTER_ARCHIVE}/${date}`)) || {};
       return String((game === 'word-chain-theme' ? day.theme : day.letter) || '').toLowerCase();
     },
@@ -206,7 +210,7 @@ async function themesOn(db, date) {
     read(`kagedaily_orderup_schedule/${date}`), madeHereStore().stored(date),
   ]);
   return dailyTotals.themesFor({
-    date, stairStats, stairScheduled: stair.category, chainStats, chain, orderUp, madeHere,
+    date, stairStats, stairScheduled: themeClash.staircaseScheduled(date, stair.category, chain.theme), chainStats, chain, orderUp, madeHere,
     autoStaircase: staircaseDaily.autoCategory,
     autoWordChain: wordChainDaily.themeForDate, autoLetter: wordChainDaily.letterForDate,
   });
@@ -554,11 +558,13 @@ exports.archive = onRequest({ region: 'us-central1', cors: false, maxInstances: 
   try {
     const game = String(req.query.game || 'entendre').trim().toLowerCase();
     if (game === 'staircase') {
-      const snap = await admin.firestore().collection('kagedaily_staircase_archive').get();
+      const [snap, chain] = await Promise.all(['kagedaily_staircase_archive', LETTER_ARCHIVE]
+        .map((name) => admin.firestore().collection(name).get()));
+      const byDate = (docs, field) => Object.fromEntries(docs.docs.map((d) => d.data())
+        .filter((e) => e && e.date && e[field]).map((e) => [e.date, e[field]]));
+      const schedule = themeClash.staircaseSchedule(byDate(snap, 'category'), byDate(chain, 'theme'));
       const archiveRows = [['date', 'category']];
-      snap.docs.map((d) => d.data()).filter((e) => e && e.date && e.category)
-        .sort((a, b) => (a.date < b.date ? -1 : 1))
-        .forEach((e) => archiveRows.push([e.date, e.category]));
+      Object.keys(schedule).sort().forEach((date) => archiveRows.push([date, schedule[date]]));
       return sendReleased(res, archiveRows, 60);
     }
     if (PACK_ARCHIVE[game]) {
