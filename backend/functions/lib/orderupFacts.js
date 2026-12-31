@@ -61,5 +61,11 @@ module.exports = {
   "nba-threes": "Stephen Curry has made more than 4,000 three-pointers.",
   "nfl-receiving": "Jerry Rice is more than 5,000 receiving yards ahead of anyone else.",
   "horror-films": "It (2017) earned more than $700 million worldwide.",
-  "expensive-paintings": "Salvator Mundi sold for $450.3 million in 2017."
+  "expensive-paintings": "Salvator Mundi sold for $450.3 million in 2017.",
+  "africa-cities": "Lagos is the only city in this list estimated above 20 million.",
+  "india-cities": "These are 2011 census counts inside city limits, so today’s cities are bigger.",
+  "europe-cities": "London has over 3 million more people inside its limits than Saint Petersburg.",
+  "us-buildings": "The Empire State Building, finished in 1931, is 1,250 ft tall.",
+  "europe-buildings": "The Shard in London stands 309.6 m, just short of Warsaw’s Varso Tower.",
+  "twitch-followers": "KaiCenat led with 21.4 million followers in August 2026."
 };
