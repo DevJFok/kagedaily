@@ -1,0 +1,160 @@
+diff --git a/assets/tutorial.js b/assets/tutorial.js
+index 9effcb7..9798509 100644
+--- a/assets/tutorial.js
++++ b/assets/tutorial.js
+@@ -67,7 +67,7 @@
+       { img: 'orderup-1', notes: [
+         n([16, 86, 181, 112], 'below', [10, 200], 'Today’s topic: what you’re ranking.'),
+         n([272, 63, 363, 85], 'below', [220, 372], 'Your 5 lives. A miss costs one.'),
+-        n([41, 375, 364, 445], 'above', [10, 242], 'Drag the new block where it goes, highest on top. The range is a hint.'),
++        n([41, 375, 364, 445], 'above', [10, 242], 'Drag the new block where it goes, highest on top.'),
+         n([264, 386, 351, 428], 'above', [250, 372], 'Or move it with the arrows.'),
+         n([16, 499, 359, 557], 'below', [110, 265], 'Press Place it.'),
+         n([44, 470, 181, 492], 'right', [192, 370], 'What the next correct block is worth.', 481)] },
+@@ -141,7 +141,7 @@
+     'word-chain': { lead: 'Start each word with the last letter of the one before.', art: 'chain', foot: '⭐ Theme words count double. You have one minute.' },
+     staircase: { lead: 'Fill each step with a word from today’s category.', art: 'steps', foot: 'Any order, one word per step. You have one minute.' },
+     madehere: { lead: 'Where was it made? Turn the globe, pinch to zoom, then tap to drop your pin.', art: 'pin', foot: '5 products. The closer your pin, the more points.' },
+-    orderup: { lead: 'Drag each new block into place, highest on top. Its range is a hint.', art: 'hearts', foot: 'A miss costs a life. A streak of 3 wins one back.' },
++    orderup: { lead: 'Drag each new block into place, highest on top.', art: 'hearts', foot: 'A miss costs a life. A streak of 3 wins one back.' },
+   };
+ 
+   function picturesFor(game) {
+diff --git a/backend/functions/lib/orderupPractice.js b/backend/functions/lib/orderupPractice.js
+index 2d03d56..5b6bfdf 100644
+--- a/backend/functions/lib/orderupPractice.js
++++ b/backend/functions/lib/orderupPractice.js
+@@ -1,8 +1,6 @@
+ // OrderUp practice: a past day's topic, played by the daily rules, nothing saved. The browser holds the run and
+ // sends it back each turn, so practice costs no writes.
+ const { PLACEMENTS, PER_DAY, LIVES, shuffle, view, judge } = require('./orderupService');
+-const { addHints } = require('./orderupHints');
+-const { seeded, seedOf } = require('./orderupRandom');
+ 
+ const REF = /^(\d{4}-\d{2}-\d{2}):([a-z0-9-]{1,60})$/;
+ const whole = (v, max) => (Number.isInteger(v) && v >= 0 && v <= max ? v : 0);
+@@ -40,8 +38,7 @@ async function load(input, today, readDay) {
+     const day = await readDay(m[1]);
+     const topic = day && Array.isArray(day.topics) && day.topics.find((t) => t.topic_id === m[2]);
+     if (!topic) return null;
+-    // Days played before hints get them here, the same on every turn.
+-    topics.push(topic.items.some((i) => i.hint) ? topic : { ...topic, items: addHints(topic.items, seeded(seedOf(ref))) });
++    topics.push(topic);
+   }
+   const rounds = topics.map((_, i) => heldRound(input.rounds && input.rounds[i]));
+   return { refs, day: { date: today.date, rules: 'lives', topics }, run: { rounds, recorded: true } };
+diff --git a/backend/functions/lib/orderupService.js b/backend/functions/lib/orderupService.js
+index a576c7c..903715c 100644
+--- a/backend/functions/lib/orderupService.js
++++ b/backend/functions/lib/orderupService.js
+@@ -6,7 +6,6 @@
+ // No Firebase imports here, so the rules can be tested with an in-memory store.
+ const FACTS = require('./orderupFacts');
+ const media = require('./media');
+-const { addHints } = require('./orderupHints');
+ const { slug: itemSlug, topicKeys, themeOf } = require('./orderupPool');
+ const { projectId, STAGING_PROJECT, PROD_PROJECT } = require('./instanceLimits');
+ 
+@@ -185,7 +184,7 @@ function buildDay(topics, date, random) {
+       value_label: topic.value_label,
+       as_of: topic.as_of,
+       source_url: topic.source_url,
+-      items: addHints(rampOrder(topic.items, random).map((i) => ({ name: i.name, value: i.value, display: i.display, ...(i.icon ? { icon: i.icon } : {}) })), random),
++      items: rampOrder(topic.items, random).map((i) => ({ name: i.name, value: i.value, display: i.display, ...(i.icon ? { icon: i.icon } : {}) })),
+     })),
+   };
+ }
+@@ -227,8 +226,6 @@ function view(day, run, round = currentRound(run)) {
+   const missed = !lives && r.over && !r.won ? topic.items[r.placed + 1] : null;
+   const stack = stackOf(topic, r.placed);
+   const icon = (i) => iconFor(topic.topic_id, i);
+-  // With hints the free block's value shows from the start, to compare the ranges against.
+-  const hinted = topic.items.some((i) => i.hint);
+   return {
+     ok: true,
+     date: day.date,
+@@ -257,10 +254,10 @@ function view(day, run, round = currentRound(run)) {
+       lives: r.lives, max_lives: LIVES, streak: r.streak, correct_count: r.correct,
+       round_no: Math.min(4, Math.floor(r.placed / ROUND_SIZE) + 1), points_each: pointsFor(Math.min(PLACEMENTS, r.placed + 1)),
+     } : {}),
+-    stack: stack.map((i) => ({ name: i.name, display: reveal || (hinted && i === topic.items[0]) ? i.display : null, given: i === topic.items[0], icon: icon(i),
++    stack: stack.map((i) => ({ name: i.name, display: reveal ? i.display : null, given: i === topic.items[0], icon: icon(i),
+       // Placed wrongly: it keeps its own mark for the rest of the topic.
+       ...((r.misses >> topic.items.indexOf(i)) & 1 ? { miss: true } : {}) })),
+-    next: next ? { name: next.name, icon: icon(next), ...(next.hint ? { hint: next.hint } : {}) } : null,
++    next: next ? { name: next.name, icon: icon(next) } : null,
+     missed: missed ? { name: missed.name, display: missed.display, icon: icon(missed), correct_index: stack.filter((i) => i.value > missed.value).length } : null,
+   };
+ }
+diff --git a/backend/functions/test/orderup.test.js b/backend/functions/test/orderup.test.js
+index 1964eaa..d908323 100644
+--- a/backend/functions/test/orderup.test.js
++++ b/backend/functions/test/orderup.test.js
+@@ -46,11 +46,16 @@ test('one topic a day, taken in turn, unless the admin picks', () => {
+   assert.equal(day.rules, 'lives');
+ });
+ 
+-test('only the free block shows a value before the first placement, and the next block its hint', () => {
++test('no hint, and no value on any block before the first placement', () => {
+   const v = view(day, freshRun());
+   const [given, next] = day.topics[0].items;
+-  assert.deepEqual(v.stack, [{ name: given.name, display: given.display, given: true, icon: v.stack[0].icon }]);
+-  assert.deepEqual(v.next, { name: next.name, icon: v.next.icon, hint: next.hint });
++  assert.deepEqual(v.stack, [{ name: given.name, display: null, given: true, icon: v.stack[0].icon }]);
++  assert.deepEqual(v.next, { name: next.name, icon: v.next.icon });
++  assert.ok(day.topics[0].items.every((i) => !('hint' in i)));
++  // A day saved while hints were on still shows none.
++  const old = { ...day, topics: day.topics.map((t) => ({ ...t, items: t.items.map((i) => ({ ...i, hint: 'Somewhere' })) })) };
++  assert.doesNotMatch(JSON.stringify(view(old, freshRun())), /Somewhere/);
++  assert.equal(view(old, freshRun()).stack[0].display, null);
+   assert.deepEqual([v.lives, v.max_lives, v.round_no, v.points_each, v.day_score], [5, 5, 1, 2, 0]);
+   assert.equal(v.rounds[0].title, null);
+   const after = judge(day, freshRun(), 0, 1, rightIndex(freshRun())).run;
+diff --git a/orderup/app.js b/orderup/app.js
+index 9397c26..4bfc6c0 100644
+--- a/orderup/app.js
++++ b/orderup/app.js
+@@ -232,12 +232,11 @@
+     return li;
+   }
+ 
+-  function activeNode(name, icon, hint) {
++  function activeNode(name, icon) {
+     var li = el('li', 'block active');
+     li.id = 'active';
+     li.appendChild(iconNode(icon));
+     var label = el('span', 'name', name);
+-    if (hint) label.appendChild(el('small', 'range', hint));
+     li.appendChild(label);
+     var arrows = el('span', 'arrows');
+     [['up', '▲', -1, 'Move up'], ['down', '▼', 1, 'Move down']].forEach(function (a) {
+@@ -249,7 +248,7 @@
+     });
+     li.appendChild(arrows);
+     li.tabIndex = 0;
+-    li.setAttribute('aria-label', 'New block: ' + name + '. ' + (hint ? hint + '. ' : '') + 'Use arrow keys to move it.');
++    li.setAttribute('aria-label', 'New block: ' + name + '. Use arrow keys to move it.');
+     li.addEventListener('keydown', function (e) {
+       if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+         e.preventDefault();
+@@ -462,7 +461,7 @@
+       var at = state.missed.correct_index;
+       list.insertBefore(wrong, list.children[at == null ? list.children.length : at] || null);
+     }
+-    if (state.next) list.appendChild(activeNode(state.next.name, state.next.icon, state.next.hint));
++    if (state.next) list.appendChild(activeNode(state.next.name, state.next.icon));
+     $('board').hidden = false;
+     $('dock').hidden = false;
+     $('hint').hidden = !(firstVisit && state.next);
+diff --git a/orderup/style.css b/orderup/style.css
+index 995dd39..610e479 100644
+--- a/orderup/style.css
++++ b/orderup/style.css
+@@ -22,7 +22,6 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.1; font-weight: 800; }
+ .block .icon { flex: 0 0 28px; text-align: center; font-size: 21px; line-height: 1; }
+ .block .icon img { display: block; width: 28px; height: 21px; border: 1.5px solid var(--ink); border-radius: 4px; pointer-events: none; }
+ .block .name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+-.block .range { display: block; margin-top: 2px; font-size: 12px; font-weight: 700; line-height: 1.2; color: #5b5344; }
+ .block .value { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 13px; background: #f3ead8; border-radius: 999px; padding: 3px 10px; }
+ .block.wrong { --c: #c4122f; color: #f3ead8; }
+ .block.wrong .value { color: var(--ink); }

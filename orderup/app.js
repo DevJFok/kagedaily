@@ -232,12 +232,11 @@
     return li;
   }
 
-  function activeNode(name, icon, hint) {
+  function activeNode(name, icon) {
     var li = el('li', 'block active');
     li.id = 'active';
     li.appendChild(iconNode(icon));
     var label = el('span', 'name', name);
-    if (hint) label.appendChild(el('small', 'range', hint));
     li.appendChild(label);
     var arrows = el('span', 'arrows');
     [['up', '▲', -1, 'Move up'], ['down', '▼', 1, 'Move down']].forEach(function (a) {
@@ -249,7 +248,7 @@
     });
     li.appendChild(arrows);
     li.tabIndex = 0;
-    li.setAttribute('aria-label', 'New block: ' + name + '. ' + (hint ? hint + '. ' : '') + 'Use arrow keys to move it.');
+    li.setAttribute('aria-label', 'New block: ' + name + '. Use arrow keys to move it.');
     li.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
         e.preventDefault();
@@ -462,7 +461,7 @@
       var at = state.missed.correct_index;
       list.insertBefore(wrong, list.children[at == null ? list.children.length : at] || null);
     }
-    if (state.next) list.appendChild(activeNode(state.next.name, state.next.icon, state.next.hint));
+    if (state.next) list.appendChild(activeNode(state.next.name, state.next.icon));
     $('board').hidden = false;
     $('dock').hidden = false;
     $('hint').hidden = !(firstVisit && state.next);
