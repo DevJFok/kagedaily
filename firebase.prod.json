@@ -29,6 +29,13 @@
         }
       },
       {
+        "source": "/api/orderup-day",
+        "function": {
+          "functionId": "orderupDay",
+          "region": "us-central1"
+        }
+      },
+      {
         "source": "/api/words",
         "destination": "/dict/words.json"
       },
