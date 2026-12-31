@@ -321,6 +321,34 @@ async function practice(p) {
   await need(p, '#send');
 }
 
+// A whole OrderUp practice game, on either site. Practice saves nothing, so it is safe on the live one.
+async function orderUpPractice(p) {
+  if (!PLAY) return;
+  await startPractice(p, 'orderup');
+  const titles = [];
+  const done = p.getByRole('button', { name: 'Reset practice' }).last();
+  for (let i = 0; i < 120; i++) {
+    await sleep(1500);
+    const title = (await p.locator('#title').innerText()).trim();
+    if (title && !/practice|loading/i.test(title) && !titles.includes(title)) titles.push(title);
+    const carry = p.getByRole('button', { name: 'Continue playing' }).last();
+    if (await carry.isVisible()) { await carry.click(); continue; }
+    if (await done.isVisible()) {
+      const text = await p.locator('dialog[open]').last().innerText();
+      expect(/in practice, with/.test(text), 'practice ended without a score: ' + text);
+      expect(!(await p.locator('#stack').innerText()).includes('undefined'), 'a practice block has no name or value');
+      await p.screenshot({ path: path.join(OUT, 'orderup-practice-end.png') });
+      console.log('::notice title=' + TARGET + ' orderup practice::' + clean(titles.join(' | ') + ' : ' + text.replace(/\n+/g, ' ')));
+      return;
+    }
+    const tip = p.getByText('Tap anywhere to close').first();
+    if (await tip.isVisible()) await tip.click();
+    else if (await seen(p, '#nextTopicBtn')) await p.click('#nextTopicBtn');
+    else if ((await seen(p, '#placeBtn')) && (await p.locator('#placeBtn').isEnabled())) await p.click('#placeBtn');
+  }
+  throw new Error('the practice game did not finish: ' + titles.join(' | '));
+}
+
 // The 28 Dec fixes, checked in practice rounds so nothing is saved.
 const WORDS = { a: 'apple', b: 'bear', c: 'cat', d: 'dog', e: 'elephant', f: 'fish', g: 'goat', h: 'hat', i: 'ice', j: 'jam', k: 'kite', l: 'lion', m: 'moon', n: 'nose', o: 'orange', p: 'pear', q: 'queen', r: 'rabbit', s: 'snake', t: 'tiger', u: 'urn', v: 'van', w: 'wolf', x: 'xray', y: 'yellow', z: 'zoo' };
 // Practice tips are "tap anywhere to close"; the other popups are dialogs.
@@ -453,6 +481,7 @@ const PAGES = [
   ['rooms', 'word-chain/', rooms],
   ['tutorial', '', tutorial],
   ['practice', '', practice],
+  ['orderup-practice', 'orderup/', orderUpPractice],
   ['fixes', '', fixes, 'staging'],
   ['leaderboard', 'leaderboard.html', async (p) => need(p, '.board-card, .board-empty')],
 ];
