@@ -7,6 +7,7 @@ const { isArchived } = require('./lib/games');
 const { verifyScore, VERIFIED } = require('./lib/verifyScore');
 const roundStart = require('./lib/roundStart');
 const dailyTotals = require('./lib/dailyTotals');
+const pastDay = require('./lib/pastDay');
 const wordChainDaily = require('./shared/word-chain-daily');
 const staircaseDaily = require('./shared/staircase-daily');
 const { createFirestoreStore } = require('./lib/firestoreStore');
@@ -227,6 +228,30 @@ exports.dailyTotals = onRequest({ region: 'us-central1', cors: false, maxInstanc
     return res.json({ ok: true, date, games: hit.games });
   } catch (err) {
     console.error('daily totals failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// What ran in OrderUp on a past day, for the recap pages. GET /api/orderup-day?date=YYYY-MM-DD.
+// Past dates only, no player data, rate limited. It reads the stored day and never builds one.
+exports.orderupDay = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(2) }, async (req, res) => {
+  cors(req, res);
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  if (req.method !== 'GET') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  res.set('Cache-Control', 'no-store');
+  if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'orderupday', limit: 20, now: new Date() }))) {
+    return res.status(429).json({ ok: false, error: 'too many requests' });
+  }
+  const date = String(req.query.date || '');
+  if (!pastDay.validPast(date, gameDate(new Date()))) return res.status(400).json({ ok: false, error: 'bad date' });
+  try {
+    const snap = await admin.firestore().doc(`kagedaily_orderup_schedule/${date}`).get();
+    const day = snap.exists && Array.isArray(snap.data().topics) ? snap.data() : null;
+    if (!day) return res.status(404).json({ ok: false, error: 'no day stored' });
+    res.set('Cache-Control', 'public, max-age=3600, s-maxage=3600');
+    return res.json({ ok: true, date, topics: pastDay.publicDay(day) });
+  } catch (err) {
+    console.error('past day failed', err && err.message);
     return res.status(500).json({ ok: false, error: 'server error' });
   }
 });
