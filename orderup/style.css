@@ -21,7 +21,6 @@ h1 { margin: 2px 0 4px; font-size: 27px; line-height: 1.1; font-weight: 800; }
 .block .icon { flex: 0 0 28px; text-align: center; font-size: 21px; line-height: 1; }
 .block .icon img { display: block; width: 28px; height: 21px; border: 1.5px solid var(--ink); border-radius: 4px; pointer-events: none; }
 .block .name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.block .range { display: block; margin-top: 2px; font-size: 12px; font-weight: 700; line-height: 1.2; color: #5b5344; }
 .block .value { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 13px; background: #f3ead8; border-radius: 999px; padding: 3px 10px; }
 .block.wrong { --c: #c4122f; color: #f3ead8; }
 .block.wrong .value { color: var(--ink); }

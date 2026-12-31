@@ -6,7 +6,6 @@
 // No Firebase imports here, so the rules can be tested with an in-memory store.
 const FACTS = require('./orderupFacts');
 const media = require('./media');
-const { addHints } = require('./orderupHints');
 const { slug: itemSlug, topicKeys, themeOf } = require('./orderupPool');
 const { projectId, STAGING_PROJECT, PROD_PROJECT } = require('./instanceLimits');
 
@@ -185,7 +184,7 @@ function buildDay(topics, date, random) {
       value_label: topic.value_label,
       as_of: topic.as_of,
       source_url: topic.source_url,
-      items: addHints(rampOrder(topic.items, random).map((i) => ({ name: i.name, value: i.value, display: i.display, ...(i.icon ? { icon: i.icon } : {}) })), random),
+      items: rampOrder(topic.items, random).map((i) => ({ name: i.name, value: i.value, display: i.display, ...(i.icon ? { icon: i.icon } : {}) })),
     })),
   };
 }
@@ -227,8 +226,6 @@ function view(day, run, round = currentRound(run)) {
   const missed = !lives && r.over && !r.won ? topic.items[r.placed + 1] : null;
   const stack = stackOf(topic, r.placed);
   const icon = (i) => iconFor(topic.topic_id, i);
-  // With hints the free block's value shows from the start, to compare the ranges against.
-  const hinted = topic.items.some((i) => i.hint);
   return {
     ok: true,
     date: day.date,
@@ -257,10 +254,10 @@ function view(day, run, round = currentRound(run)) {
       lives: r.lives, max_lives: LIVES, streak: r.streak, correct_count: r.correct,
       round_no: Math.min(4, Math.floor(r.placed / ROUND_SIZE) + 1), points_each: pointsFor(Math.min(PLACEMENTS, r.placed + 1)),
     } : {}),
-    stack: stack.map((i) => ({ name: i.name, display: reveal || (hinted && i === topic.items[0]) ? i.display : null, given: i === topic.items[0], icon: icon(i),
+    stack: stack.map((i) => ({ name: i.name, display: reveal ? i.display : null, given: i === topic.items[0], icon: icon(i),
       // Placed wrongly: it keeps its own mark for the rest of the topic.
       ...((r.misses >> topic.items.indexOf(i)) & 1 ? { miss: true } : {}) })),
-    next: next ? { name: next.name, icon: icon(next), ...(next.hint ? { hint: next.hint } : {}) } : null,
+    next: next ? { name: next.name, icon: icon(next) } : null,
     missed: missed ? { name: missed.name, display: missed.display, icon: icon(missed), correct_index: stack.filter((i) => i.value > missed.value).length } : null,
   };
 }

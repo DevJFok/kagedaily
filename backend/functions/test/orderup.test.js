@@ -46,11 +46,16 @@ test('one topic a day, taken in turn, unless the admin picks', () => {
   assert.equal(day.rules, 'lives');
 });
 
-test('only the free block shows a value before the first placement, and the next block its hint', () => {
+test('no hint, and no value on any block before the first placement', () => {
   const v = view(day, freshRun());
   const [given, next] = day.topics[0].items;
-  assert.deepEqual(v.stack, [{ name: given.name, display: given.display, given: true, icon: v.stack[0].icon }]);
-  assert.deepEqual(v.next, { name: next.name, icon: v.next.icon, hint: next.hint });
+  assert.deepEqual(v.stack, [{ name: given.name, display: null, given: true, icon: v.stack[0].icon }]);
+  assert.deepEqual(v.next, { name: next.name, icon: v.next.icon });
+  assert.ok(day.topics[0].items.every((i) => !('hint' in i)));
+  // A day saved while hints were on still shows none.
+  const old = { ...day, topics: day.topics.map((t) => ({ ...t, items: t.items.map((i) => ({ ...i, hint: 'Somewhere' })) })) };
+  assert.doesNotMatch(JSON.stringify(view(old, freshRun())), /Somewhere/);
+  assert.equal(view(old, freshRun()).stack[0].display, null);
   assert.deepEqual([v.lives, v.max_lives, v.round_no, v.points_each, v.day_score], [5, 5, 1, 2, 0]);
   assert.equal(v.rounds[0].title, null);
   const after = judge(day, freshRun(), 0, 1, rightIndex(freshRun())).run;
