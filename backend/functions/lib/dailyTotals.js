@@ -3,9 +3,11 @@
 //   Staircase, Word Chain, MadeHere: started = a kagedaily_starts record (Play on the daily round);
 //     finished = a saved daily score.
 //   OrderUp: started = a run with at least one block placed; finished = a run that has ended.
-// Test accounts (the test robot and admins) are left out.
+// Test accounts (the test robot and admins) are left out, except the players the owner has named below.
 const GAMES = ['staircase', 'word-chain', 'madehere', 'orderup'];
 const MAX_AGE_DAYS = 60;
+// Real players who count even if their account or an earlier round is marked as a test one.
+const COUNTED_PLAYERS = ['happyman'];
 
 // A real date, not in the future and not older than the report ever needs, so one address can't run up reads.
 function validDate(date, today) {
@@ -16,11 +18,19 @@ function validDate(date, today) {
   return age >= 0 && age <= MAX_AGE_DAYS;
 }
 
+// The uids of those players: the owner of each name, and anyone on that day's board under it.
+function countedUids(rows, owners) {
+  const uids = new Set(owners.filter(Boolean));
+  for (const r of rows) if (COUNTED_PLAYERS.includes(String(r.name || '').toLowerCase())) uids.add(r.uid);
+  return uids;
+}
+
 // starts: kagedaily_starts records; runs: OrderUp runs; rows: that day's board rows; admins: Set of uids.
-function countTotals({ starts = [], runs = [], rows = [], admins = new Set() }) {
+function countTotals({ starts = [], runs = [], rows = [], admins = new Set(), counted = new Set() }) {
   const test = new Set(admins);
   for (const list of [starts, runs]) for (const d of list) if (d.test) test.add(d.uid);
   for (const r of rows) if (r.robot) test.add(r.uid);
+  for (const uid of counted) test.delete(uid);
   const started = Object.fromEntries(GAMES.map((g) => [g, new Set()]));
   const finished = Object.fromEntries(GAMES.map((g) => [g, new Set()]));
   for (const s of starts) if (started[s.game] && s.game !== 'orderup' && !test.has(s.uid)) started[s.game].add(s.uid);
@@ -66,4 +76,4 @@ function themesFor({ date, stairStats = [], stairScheduled, chainStats = [], cha
   };
 }
 
-module.exports = { GAMES, MAX_AGE_DAYS, validDate, countTotals, themesFor };
+module.exports = { GAMES, MAX_AGE_DAYS, validDate, COUNTED_PLAYERS, countedUids, countTotals, themesFor };

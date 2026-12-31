@@ -43,3 +43,13 @@ test('themes report what was played, then what was scheduled, and nothing invent
   const old = themesFor({ ...base, date: '2026-12-20' });
   assert.deepEqual(old, { staircase: null, 'word-chain': { letter: null, theme: null }, orderup: [], madehere: [] });
 });
+
+test('a named player counts although their account and rounds are marked as test ones', () => {
+  const rows = [{ uid: 'h', name: 'HappyMan', 'word-chain': 100, madehere: 45 }, { uid: 'boss', name: 'Boss', madehere: 1 }];
+  const starts = [{ uid: 'h', game: 'madehere', test: true }];
+  const runs = [{ uid: 'h', test: true, rounds: [{ over: true }] }];
+  const got = T.countTotals({ starts, runs, rows, admins: new Set(['h', 'boss']), counted: T.countedUids(rows, [undefined]) });
+  assert.deepEqual(got.madehere, { started: 1, finished: 1 });
+  assert.deepEqual(got['word-chain'], { started: 0, finished: 1 });
+  assert.deepEqual(got.orderup, { started: 1, finished: 1 });
+});
