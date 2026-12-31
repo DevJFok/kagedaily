@@ -476,7 +476,7 @@
     $('shot-b').addEventListener('click', function () { answer('b'); });
     $('continueRound').addEventListener('click', nextRound);
     $('closeEnd').addEventListener('click', function () { $('end').hidden = true; });
-    $('homeEnd').addEventListener('click', function () { location.href = '../index.html'; });
+    $('homeEnd').addEventListener('click', function () { location.href = '/'; });
     $('share').addEventListener('click', function () {
       var summary = scoreNow();
       var text = shareText(summary);

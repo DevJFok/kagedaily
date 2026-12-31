@@ -40,7 +40,7 @@
     });
     var go = add('button', 'width:100%;padding:12px;border:0;border-radius:12px;background:#c8303a;color:#f3ead8;font:700 16px Outfit,system-ui,sans-serif;cursor:pointer', 'See the leaderboard');
     go.type = 'button';
-    go.onclick = function () { root.location.href = '../leaderboard.html?view=' + encodeURIComponent(game || 'overall'); };
+    go.onclick = function () { root.location.href = '/leaderboard?view=' + encodeURIComponent(game || 'overall'); };
     box.addEventListener('close', function () { box.remove(); });
     doc.body.appendChild(box);
     box.showModal();

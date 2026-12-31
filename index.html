@@ -148,15 +148,15 @@
       <span></span><span></span><span></span>
     </button>
     <nav class="site-menu" id="site-menu" hidden aria-label="Site">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="leaderboard.html">Leaderboard</a>
-      <a href="about.html#how-to-play">How to play</a>
-      <a href="feedback.html">Feedback</a>
-      <a href="about.html">About</a>
-      <a href="privacy.html">Privacy</a>
+      <a href="/" aria-current="page">Home</a>
+      <a href="/leaderboard">Leaderboard</a>
+      <a href="/about#how-to-play">How to play</a>
+      <a href="/feedback">Feedback</a>
+      <a href="/about">About</a>
+      <a href="/privacy">Privacy</a>
     </nav>
   </div>
-  <a class="site-chrome-brand" href="index.html">Kage Daily</a>
+  <a class="site-chrome-brand" href="/">Kage Daily</a>
   <div class="site-chrome-right">
     <button type="button" class="streak-pill" id="streak-pill" aria-haspopup="dialog" hidden></button>
     <span class="site-auth-status" id="auth-status" hidden></span>
@@ -193,7 +193,7 @@
       </div>
       <div class="tabs" id="tabs" role="tablist"></div>
       <div id="scores"></div>
-      <a class="rank" id="rank" href="leaderboard.html">See where you rank</a>
+      <a class="rank" id="rank" href="/leaderboard">See where you rank</a>
     </section>
 
     <section class="bests" id="bests" aria-labelledby="bests-title" hidden>
@@ -212,11 +212,11 @@
   <footer class="foot">
     <a href="guides/">Guides</a>
     <a href="recaps/">Recaps</a>
-    <a href="about.html">About</a>
-    <a href="about.html#how-to-play">How to play</a>
-    <a href="feedback.html">Feedback</a>
-    <a href="privacy.html">Privacy</a>
-    <a href="contact.html">Contact</a>
+    <a href="/about">About</a>
+    <a href="/about#how-to-play">How to play</a>
+    <a href="/feedback">Feedback</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/contact">Contact</a>
   </footer>
 </div>
 <dialog class="streak-screen" id="streak-screen" aria-labelledby="streak-title">
@@ -394,7 +394,7 @@
       scores.appendChild(chart(shown, days, sel));
       // Today's games are already at the top of the page, so the list is only for a past day.
       if (sel !== today) scores.appendChild(dayList(shown, sel, today));
-      document.getElementById('rank').href = 'leaderboard.html' + (shown ? '?view=' + shown.id : '');
+      document.getElementById('rank').href = '/leaderboard' + (shown ? '?view=' + shown.id : '');
       // Streak: days in a row with at least one of the selected games played.
       var lists = (shown ? [shown] : GAMES).map(playedList);
       function any(day) { return lists.some(function (l) { return l.indexOf(day) >= 0; }); }

@@ -41,7 +41,7 @@
     gate.innerHTML = '<form role="dialog" aria-modal="true" aria-labelledby="gate-title"><h2 id="gate-title">Archive is locked</h2>'
       + '<p>Enter the password to open it.</p>'
       + '<input type="password" id="gate-input" aria-label="Password" autocomplete="off" autocapitalize="none" required>'
-      + '<p class="gate-error" role="alert"></p><button type="submit">Open</button><a href="/index.html">Back home</a></form>';
+      + '<p class="gate-error" role="alert"></p><button type="submit">Open</button><a href="/">Back home</a></form>';
     document.body.appendChild(gate);
     var input = gate.querySelector('input');
     var error = gate.querySelector('.gate-error');

@@ -216,7 +216,7 @@
       name.textContent = handle;
       text.appendChild(name);
       var link = doc.createElement('a');
-      link.href = '../leaderboard.html';
+      link.href = '/leaderboard';
       link.textContent = 'See leaderboard or change name';
       link.style.cssText = 'display:block;margin-bottom:10px;color:#7a4a00;font-weight:700';
       var ok = doc.createElement('button');
