@@ -44,4 +44,29 @@ body.kd-ninja.kd-pages .kd-pair a.kd-back { background: #f3ead8; color: #241d14;
 /* Privacy: more room between the blocks. */
 .kd-pages .kd-jump ~ .kd-card { margin: 26px 0; }
 /* Recaps: the day's date stays at the top until the next day takes its place. */
-body.kd-ninja.kd-pages .kd-day > h2 { position: sticky; top: 0; z-index: 20; margin: 14px -14px 10px; padding: 12px 14px; background: #f3ead8; color: #241d14; text-align: center; box-shadow: 0 4px 0 var(--kd-lip); }
+/* One bar per day. The open day's bar stays at the top while its games scroll past. */
+.kd-day { margin: 0 0 12px; }
+body.kd-ninja.kd-pages .kd-day > summary { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 6px 18px; list-style: none; cursor: pointer; border-radius: 14px; background: #141220; border: 1px solid rgba(243, 234, 216, 0.25); color: #f3ead8; }
+body.kd-ninja.kd-pages .kd-day > summary::-webkit-details-marker { display: none; }
+body.kd-ninja.kd-pages .kd-day > summary::after { content: "\25BE"; font-size: 20px; }
+body.kd-ninja.kd-pages .kd-day[open] > summary { position: sticky; top: 0; z-index: 20; }
+body.kd-ninja.kd-pages .kd-day[open] > summary::after { content: "\25B4"; }
+body.kd-ninja.kd-pages .kd-day > summary h2 { margin: 0; color: #f3ead8; font-size: 18px; }
+
+/* OrderUp on a recap, coloured like the game: night panel, gold arrow, cream blocks. */
+body.kd-ninja.kd-pages .kd-ou { margin: 12px 0; padding: 16px 12px 10px; border-radius: 18px; background: #131a29; border: 2px solid #f0c56a; color: #f3ead8; }
+body.kd-ninja.kd-pages .kd-ou h3 { margin: 0; color: #f3ead8; font-family: var(--kd-title); font-size: 20px; text-align: center; }
+body.kd-ninja.kd-pages .kd-ou .kd-ou-sub { margin: 4px 0 12px; color: #cfd4df; font-size: 13px; text-align: center; }
+body.kd-ninja.kd-pages .kd-ou .kd-ou-end { margin: 6px 0 8px 30px; color: #cfd4df; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-align: left; }
+.kd-ou ol { position: relative; margin: 0; padding: 0 0 0 30px; list-style: none; }
+.kd-ou ol::before { content: ""; position: absolute; left: 10px; top: 10px; bottom: 6px; width: 5px; border-radius: 3px; background: #f0c56a; }
+.kd-ou ol::after { content: ""; position: absolute; left: 3px; top: -4px; border: 9.5px solid transparent; border-top: 0; border-bottom: 16px solid #f0c56a; }
+.kd-ou li { display: flex; align-items: center; gap: 8px; min-height: 40px; margin-bottom: 7px; padding: 3px 8px; border: 2px solid #b9a57c; border-radius: 12px; background: #f3ead8; color: #241d14; box-shadow: 0 3px 0 #b9a57c; font-weight: 800; font-size: 14.5px; }
+.kd-ou li:nth-child(1) { background: #ffe08a; border-color: #c99a2e; box-shadow: 0 3px 0 #c99a2e; }
+.kd-ou li:nth-child(2) { background: #e3e6ec; border-color: #98a0ae; box-shadow: 0 3px 0 #98a0ae; }
+.kd-ou li:nth-child(3) { background: #f1cba4; border-color: #b5794a; box-shadow: 0 3px 0 #b5794a; }
+.kd-ou li b { flex: 0 0 20px; text-align: center; font-size: 13px; color: #5b5146; }
+.kd-ou li img { flex: 0 0 28px; width: 28px; height: 21px; border: 1.5px solid #241d14; border-radius: 4px; object-fit: cover; }
+.kd-ou li i { flex: 0 0 31px; text-align: center; font-style: normal; font-size: 19px; }
+.kd-ou li span { flex: 1; min-width: 0; line-height: 1.15; overflow-wrap: anywhere; }
+.kd-ou li em { font-style: normal; font-size: 12.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }

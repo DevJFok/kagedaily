@@ -118,7 +118,9 @@
     }
 
     bars.textContent = '';
-    done.forEach(function (g) { if (TRENDING.indexOf(g.id) < 0) bars.appendChild(bar(g, false)); });
+    var cleared = done.filter(function (g) { return TRENDING.indexOf(g.id) < 0; });
+    if (cleared.length) bars.appendChild(el('h2', 'label trending-title', 'Done today'));
+    cleared.forEach(function (g) { bars.appendChild(bar(g, false)); });
     var hot = TRENDING.map(function (id) { return opts.games.filter(function (g) { return g.id === id; })[0]; }).filter(Boolean);
     if (hot.length) {
       bars.appendChild(el('h2', 'label trending-title', 'Trending today \u{1F525}'));
@@ -139,7 +141,7 @@
       var art = el('div', 'waiter-art');
       art.innerHTML = WAITER;
       wait.appendChild(art);
-      wait.appendChild(el('h2', '', 'Is it tomorrow yet?'));
+      wait.appendChild(el('h2', '', 'You cleared all of today’s games. Fresh puzzles in'));
       var left = el('p', 'countdown', clock(toMidnight(new Date())));
       wait.appendChild(left);
       var go = el('a', 'pill', 'Check the leaderboard');
