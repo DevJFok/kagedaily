@@ -46,5 +46,11 @@ module.exports = {
   "co2-emissions": "China emits more than the US, India and Russia combined.",
   "oil-production": "The US pumps about twice as much as Saudi Arabia.",
   "stadiums": "Four of the six biggest here are US college football stadiums.",
-  "tallest-statues": "The Statue of Unity is about twice the height of the Statue of Liberty and its pedestal."
+  "tallest-statues": "The Statue of Unity is about twice the height of the Statue of Liberty and its pedestal.",
+  "national-park-area": "Wrangell–St. Elias covers more than 8 million acres.",
+  "state-high-points": "Denali is more than 5,800 feet higher than the runner-up, California’s Mount Whitney.",
+  "switch-games": "Mario Kart 8 Deluxe has sold more than 70 million copies on Switch.",
+  "broadway-runs": "The Phantom of the Opera closed in 2023 after 13,981 performances.",
+  "mlb-hits": "Pete Rose’s 4,256 hits are 67 more than Ty Cobb’s.",
+  "mlb-strikeouts": "Nolan Ryan is more than 800 strikeouts ahead of Randy Johnson."
 };
