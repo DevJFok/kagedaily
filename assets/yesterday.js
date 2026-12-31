@@ -54,7 +54,26 @@
     return { pct: s.pct == null ? null : Math.round(s.pct * f), score: Math.round(s.score * f), rank: Math.round(s.n - (s.n - s.rank) * f) };
   }
 
-  var api = { VIEWS: VIEWS, STAMP_MIN: STAMP_MIN, shift: shift, stats: stats, band: band, stampFor: stampFor, isNewBest: isNewBest, streak: streak, duration: duration, counting: counting };
+  // Staging only: ?yday=demo shows made-up results, so the popup can be looked at without a day of real scores.
+  function isDemo(host, search) { return /^(localhost$|127\.0\.0\.1$|staging\.)/.test(host || '') && /[?&]yday=demo\b/.test(search || ''); }
+  // view: [the player's score, the other players' scores]
+  var SAMPLE = {
+    overall: [312, [120, 150, 180, 205, 230, 248, 260, 275, 290, 300, 355]],
+    staircase: [70, [40, 55, 60, 82, 95]],
+    'word-chain': [30, [20, 45, 60, 70, 80, 90]],
+    madehere: [66, [50]]
+  };
+  function sample(view) {
+    var x = SAMPLE[view], field = view === 'overall' ? 'overall' : 'score';
+    if (!x) return { me: null, entries: [] };
+    var all = x[1].concat(x[0]).sort(function (a, b) { return b - a; });
+    var row = function (v) { var o = {}; o[field] = v; return o; };
+    var me = row(x[0]);
+    me.rank = all.indexOf(x[0]) + 1;
+    return { me: me, entries: all.map(row) };
+  }
+
+  var api = { isDemo: isDemo, sample: sample, VIEWS: VIEWS, STAMP_MIN: STAMP_MIN, shift: shift, stats: stats, band: band, stampFor: stampFor, isNewBest: isNewBest, streak: streak, duration: duration, counting: counting };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
   var doc = root.document;
@@ -196,7 +215,10 @@
       return u ? u.getIdToken().then(function (t) { return { uid: u.uid, token: t }; }) : null;
     });
   }
+  var demo = isDemo(root.location.hostname, root.location.search);
+
   function board(view) {
+    if (demo) return Promise.resolve(sample(view));
     if (!boards[view]) {
       var date = day;
       boards[view] = token().then(function (who) {
@@ -237,6 +259,8 @@
     dialog.appendChild(el('div', 'yd-body'));
     dialog.addEventListener('close', function () {
       root.cancelAnimationFrame(frame);
+      // The preview can be watched again and again.
+      if (demo) { played = {}; return; }
       write(SEEN, day);
       removeNotice();
     });
@@ -318,7 +342,7 @@
     body.appendChild(said);
 
     small.textContent = s.pct == null ? 'only player' : 'of players beaten';
-    var best = isNewBest(opts.history(view === 'overall' ? null : view), day, s.score);
+    var best = isNewBest(demo ? { '2000-01-01': view === 'overall' ? 300 : 90 } : opts.history(view === 'overall' ? null : view), day, s.score);
     var mark = stampFor(s);
     var landed = false, stamped = false;
 
@@ -425,6 +449,7 @@
       forget();
       if (dialog && dialog.open) dialog.close();
     }
+    if (demo) return addNotice();
     if (read(SEEN) === day) return removeNotice();
     // Once the board has confirmed it, a reload of the account history doesn't take it away.
     if (checkedFor === day) return addNotice();

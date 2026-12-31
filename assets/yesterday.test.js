@@ -32,3 +32,12 @@ test('counters start in last place and end on the real numbers', () => {
   assert.strictEqual(y.duration(91).toFixed(1), '2.5');
   assert.strictEqual(y.streak(['2026-12-29', '2026-12-30'], '2026-12-31'), 2);
 });
+
+test('the made-up preview works on staging only and covers each stamp', () => {
+  assert.strictEqual(y.isDemo('staging.kagedaily.com', '?yday=demo'), true);
+  assert.strictEqual(y.isDemo('kagedaily.com', '?yday=demo'), false);
+  assert.strictEqual(y.isDemo('staging.kagedaily.com', ''), false);
+  const stamp = (v) => (y.stampFor(y.stats(y.sample(v), v)) || {}).text;
+  assert.deepStrictEqual(['overall', 'staircase', 'word-chain', 'madehere'].map(stamp), ['Shadow strike', 'Solid run', 'Training day', undefined]);
+  assert.strictEqual(y.stats(y.sample('orderup'), 'orderup'), null);
+});
