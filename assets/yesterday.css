@@ -1,0 +1,52 @@
+/* Homepage notice and the "Yesterday" popup. */
+.yd-notice { display: flex; align-items: center; gap: 12px; width: 100%; margin-bottom: 12px; padding: 12px 14px; border: 0; border-left: 5px solid #f0c56a; border-radius: 12px; background: #16233f; color: #f3ead8; font: inherit; text-align: left; cursor: pointer; }
+.yd-notice svg { flex: none; }
+.yd-notice span span, .yd-notice strong { display: block; }
+.yd-notice span span { font-size: 13px; color: #c3cbe0; }
+.yd-notice:focus-visible { outline: 2px solid #f3ead8; outline-offset: 2px; }
+
+.yd { box-sizing: border-box; width: min(344px, calc(100vw - 12px)); max-height: calc(100dvh - 12px); padding: 12px 10px; border: 0; border-radius: 20px; background: #f3ead8; color: #1c1b19; overflow: hidden auto; }
+.yd::backdrop { background: rgba(8, 7, 6, .72); }
+.yd h2 { margin: 2px 44px 10px; text-align: center; font: 700 22px Fraunces, Georgia, serif; }
+.yd-x { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: #1c1b19; color: #f3ead8; font: 22px/1 system-ui, sans-serif; cursor: pointer; }
+.yd-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-bottom: 8px; }
+.yd-tabs button { padding: 6px 7px; border: 1px solid rgba(28, 27, 25, .22); border-radius: 999px; background: transparent; color: #1c1b19; font: inherit; font-size: 11px; cursor: pointer; }
+.yd-tabs button[aria-selected="true"] { border-color: #1c1b19; background: #1c1b19; color: #f3ead8; font-weight: 700; }
+.yd-body { min-height: 362px; }
+.yd-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 362px; color: #5d5a54; text-align: center; }
+.yd-again { padding: 8px 18px; border: 0; border-radius: 999px; background: #1c1b19; color: #f3ead8; font: inherit; cursor: pointer; }
+
+.yd-stage { position: relative; height: 232px; border-radius: 14px; overflow: hidden; background: linear-gradient(#1b1836, #5a3552); }
+.yd-stage.yd-xmas { background: linear-gradient(#0f2236, #1d3f5c); }
+.yd-moon { position: absolute; right: 26px; top: 26px; width: 60px; height: 60px; border-radius: 50%; background: #f0c56a; opacity: .85; }
+.yd-moon-xmas { right: 28px; top: 34px; width: 32px; height: 32px; background: #f3ead8; opacity: .9; }
+.yd-layer { position: absolute; top: 0; left: -100%; width: 200%; height: 100%; }
+.yd-ring { position: absolute; left: calc(50% - 64px); top: 72px; width: 128px; height: 128px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.yd-ring > div { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 104px; height: 104px; border-radius: 50%; background: #f3ead8; color: #1c1b19; }
+.yd-ring b { font: 700 33px/1 Fraunces, Georgia, serif; font-variant-numeric: tabular-nums; }
+.yd-ring span { font-size: 10px; color: #6d6a66; }
+/* The ninja is drawn facing right and mirrored; its feet sit on the top of the ring. */
+.yd-ninja { position: absolute; left: 50%; top: 73px; width: 0; height: 0; transform: scaleX(-1); }
+.yd-ninja svg { position: absolute; left: -50px; top: -73px; overflow: visible; }
+.yd-conf i { position: absolute; z-index: 1; width: 6px; height: 10px; animation: yd-fall 1.6s ease-in forwards; }
+@keyframes yd-fall { from { transform: rotate(var(--turn)); } to { transform: translateY(150px) rotate(calc(var(--turn) + 200deg)); opacity: 0; } }
+
+.yd-nums { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 6px; margin-top: 8px; text-align: center; }
+.yd-nums b { display: block; font: 700 20px Fraunces, Georgia, serif; font-variant-numeric: tabular-nums; }
+.yd-nums span { display: block; font-size: 11px; color: #6d6a66; }
+.yd-foot { display: flex; align-items: center; justify-content: center; gap: 10px; height: 70px; }
+.yd-stamp { padding: 2px; border: 3px solid; border-radius: 8px; transform: rotate(-5deg); }
+.yd-stamp span { display: block; white-space: nowrap; padding: 5px 14px; border: 1.5px solid; border-radius: 5px; font: 800 19px Fraunces, Georgia, serif; letter-spacing: .06em; text-transform: uppercase; }
+.yd-seal { flex: none; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: #b3232c; color: #f3ead8; font-size: 10px; font-weight: 800; line-height: 1.15; text-align: center; transform: rotate(8deg); }
+.yd-slam { animation: yd-slam .22s cubic-bezier(.3, 1.5, .6, 1) both; }
+@keyframes yd-slam { from { opacity: 0; scale: 2.2; } }
+@media (prefers-reduced-motion: reduce) { .yd-slam, .yd-conf i { animation: none; } .yd-conf { display: none; } }
+
+/* Your week: played, best and missed days. */
+.chart .bar.bar-on { background: linear-gradient(#8fdc9f, #1f6b41); border-bottom: 3px solid #124527; }
+.chart .bar.bar-best { background: linear-gradient(#ffe39a, #d99a2b); border-bottom-color: #9a6a14; }
+.chart .val .val-star { color: #ffd15c; margin-right: 1px; }
+.chart .bar.bar-ice { position: relative; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 14px; background: linear-gradient(#d9f3ff, #62add9); color: #fff; }
+.chart .bar.bar-ice::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 17px; border-radius: 8px 8px 0 0; background: #fff; clip-path: polygon(0 0, 100% 0, 100% 45%, 88% 45%, 80% 100%, 70% 45%, 58% 45%, 48% 85%, 38% 45%, 27% 45%, 18% 95%, 8% 45%, 0 45%); }
+.chart .bar.bar-ice svg { width: 18px; height: 18px; }
+@media (max-width: 359px) { .yd-stamp span { padding: 5px 9px; font-size: 16px; letter-spacing: .04em; } }

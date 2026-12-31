@@ -130,6 +130,7 @@
   .tabs { gap: 4px; flex-wrap: wrap; }
   .tabs button { flex: 1 1 auto; font-size: 11px; }
 </style>
+<link rel="stylesheet" href="assets/yesterday.css">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/icon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/icon-96.png">
@@ -238,6 +239,7 @@
 <script src="assets/games.js"></script>
 <script src="assets/rewards.js"></script>
 <script src="assets/home.js"></script>
+<script src="assets/yesterday.js"></script>
 <script>
   (function () {
     var TZ = 'America/New_York';
@@ -247,6 +249,7 @@
     });
     var tab = 'all';
     var account = {}; // signed-in player's saved history, per game id: { 'YYYY-MM-DD': score }
+    var accountLoaded = Promise.resolve();
     var loadRun = 0;
 
     function nyDate(d) {
@@ -287,17 +290,18 @@
     function loadAccount() {
       var run = ++loadRun;
       account = {};
+      window.KageYesterday.forget();
       render();
       var acct = window.EntendreAccount;
       if (!acct || !acct.current()) return;
-      GAMES.forEach(function (g) {
-        acct.loadScores(g.id).then(function (scores) {
+      accountLoaded = Promise.all(GAMES.map(function (g) {
+        return acct.loadScores(g.id).then(function (scores) {
           if (run !== loadRun || !scores) return;
           account[g.id] = scores;
           document.getElementById('intro').hidden = true;
           render();
         });
-      });
+      }));
     }
     function fmt(v) { return v == null ? '—' : v >= 1000 ? (v / 1000).toFixed(1) + 'k' : String(v); }
 
@@ -317,9 +321,25 @@
     }
 
     // One bar per day; tapping a day lists its scores underneath.
+    var FLAKE = '<svg viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-8V8M-7-4L7 4M-7 4L7-4M-2.5-7L0-4.5L2.5-7M-2.5 7L0 4.5L2.5 7" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>';
+
+    // Every day played, and every day's score, for one game or (no game) all of them.
+    function daysPlayed(g) {
+      return [].concat.apply([], (g ? [g] : GAMES).map(playedList));
+    }
+    function scoreHistory(g) {
+      var out = {};
+      daysPlayed(g).forEach(function (d) { var v = g ? points(g, scoreOn(g, d)) : dayScore(null, d); if (v != null) out[d] = v; });
+      return out;
+    }
+
     function chart(shown, days, sel) {
       var values = days.map(function (d) { return dayScore(shown, d); });
       var max = Math.max.apply(null, values.map(function (v) { return v || 0; }).concat(1));
+      var today = days[days.length - 1];
+      var first = daysPlayed(shown).sort()[0];
+      var best = -1; // the latest of the highest days
+      values.forEach(function (v, i) { if (v && (best < 0 || v >= values[best])) best = i; });
       var wrap = el('div', 'chart');
       days.forEach(function (d, i) {
         var col = el('button', 'col' + (d === sel ? ' sel' : ''));
@@ -328,8 +348,23 @@
         col.setAttribute('aria-label', d + (values[i] == null ? ', no score' : ', score ' + values[i]));
         col.appendChild(el('span', 'val', values[i] == null ? '' : fmt(values[i])));
         var bar = el('span', 'bar');
+        var done = (shown ? [shown] : GAMES).some(function (g) { return doneOn(g, d); });
         bar.style.height = (values[i] ? Math.max(5, Math.round(values[i] / max * 110)) : 5) + 'px';
-        if (d === sel) bar.style.background = shown ? COLOURS[shown.id] : '#f0c56a';
+        if (done) {
+          bar.className = 'bar bar-on' + (i === best ? ' bar-best' : '');
+          bar.style.height = Math.max(12, parseInt(bar.style.height, 10)) + 'px';
+          if (i === best) {
+            var star = el('span', 'val-star', '\u2605');
+            star.setAttribute('aria-hidden', 'true');
+            col.firstChild.insertBefore(star, col.firstChild.firstChild);
+          }
+        } else if (d < today && first && d > first) {
+          // A day missed since the first one played. Days before anyone started stay blank.
+          bar.className = 'bar bar-ice';
+          bar.style.height = '64px';
+          bar.innerHTML = FLAKE;
+          col.setAttribute('aria-label', d + ', missed');
+        } else if (d === sel) bar.style.background = shown ? COLOURS[shown.id] : '#f0c56a';
         col.appendChild(bar);
         col.appendChild(el('span', 'lab', letter(d)));
         col.onclick = function () { picked = d; render(); };
@@ -404,6 +439,14 @@
       document.getElementById('streak-count').textContent = shown && streak > 0 ? streak + '-day streak' : '';
       streakPill(today);
       bests(today);
+      function game(id) { return id ? GAMES.filter(function (g) { return g.id === id; })[0] : null; }
+      window.KageYesterday.update({
+        today: today,
+        games: GAMES,
+        days: function (id) { return daysPlayed(game(id)); },
+        history: function (id) { return scoreHistory(game(id)); },
+        ready: function () { return accountLoaded; }
+      });
     }
 
     function daysInARow(today) {
