@@ -7,133 +7,30 @@
    "as_of": "Dec 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
    "status": "approved",
+   "kind": "building",
+   "measure": "height",
    "items": [
-    {
-     "id": "b01",
-     "name": "Burj Khalifa",
-     "value": 828.0,
-     "display": "828 m"
-    },
-    {
-     "id": "b02",
-     "name": "Merdeka 118",
-     "value": 678.9,
-     "display": "678.9 m"
-    },
-    {
-     "id": "b03",
-     "name": "Shanghai Tower",
-     "value": 632.0,
-     "display": "632 m"
-    },
-    {
-     "id": "b04",
-     "name": "Mecca Royal Clock Tower",
-     "value": 601.0,
-     "display": "601 m"
-    },
-    {
-     "id": "b05",
-     "name": "Ping An Finance Centre",
-     "value": 599.1,
-     "display": "599.1 m"
-    },
-    {
-     "id": "b06",
-     "name": "Lotte World Tower",
-     "value": 554.5,
-     "display": "554.5 m"
-    },
-    {
-     "id": "b07",
-     "name": "One World Trade Center",
-     "value": 541.3,
-     "display": "541.3 m"
-    },
-    {
-     "id": "b08",
-     "name": "Guangzhou CTF Finance Centre",
-     "value": 530.0,
-     "display": "530 m"
-    },
-    {
-     "id": "b09",
-     "name": "CITIC Tower",
-     "value": 527.7,
-     "display": "527.7 m"
-    },
-    {
-     "id": "b10",
-     "name": "Taipei 101",
-     "value": 508.0,
-     "display": "508 m"
-    },
-    {
-     "id": "b11",
-     "name": "Shanghai World Financial Center",
-     "value": 492.0,
-     "display": "492 m"
-    },
-    {
-     "id": "b12",
-     "name": "International Commerce Centre",
-     "value": 484.0,
-     "display": "484 m"
-    },
-    {
-     "id": "b13",
-     "name": "Wuhan Greenland Center",
-     "value": 475.6,
-     "display": "475.6 m"
-    },
-    {
-     "id": "b14",
-     "name": "Central Park Tower",
-     "value": 472.4,
-     "display": "472.4 m"
-    },
-    {
-     "id": "b15",
-     "name": "Lakhta Center",
-     "value": 462.0,
-     "display": "462 m"
-    },
-    {
-     "id": "b16",
-     "name": "Landmark 81",
-     "value": 461.2,
-     "display": "461.2 m"
-    },
-    {
-     "id": "b17",
-     "name": "Chongqing International Land-Sea Center",
-     "value": 458.0,
-     "display": "458 m"
-    },
-    {
-     "id": "b18",
-     "name": "The Exchange 106",
-     "value": 453.6,
-     "display": "453.6 m"
-    },
-    {
-     "id": "b19",
-     "name": "Changsha IFS Tower 1",
-     "value": 452.1,
-     "display": "452.1 m"
-    },
-    {
-     "id": "b20",
-     "name": "Petronas Towers",
-     "value": 451.9,
-     "display": "451.9 m"
-    },
-    {
-     "id": "b21",
-     "name": "Zifeng Tower",
-     "value": 450.0,
-     "display": "450 m"
-    }
+    "building:burj-khalifa",
+    "building:merdeka-118",
+    "building:shanghai-tower",
+    "building:mecca-royal-clock-tower",
+    "building:ping-an-finance-centre",
+    "building:lotte-world-tower",
+    "building:one-world-trade-center",
+    "building:guangzhou-ctf-finance-centre",
+    "building:citic-tower",
+    "building:taipei-101",
+    "building:shanghai-world-financial-center",
+    "building:international-commerce-centre",
+    "building:wuhan-greenland-center",
+    "building:central-park-tower",
+    "building:lakhta-center",
+    "building:landmark-81",
+    "building:chongqing-international-land-sea-center",
+    "building:exchange-106",
+    "building:changsha-ifs-tower-1",
+    "building:petronas-towers",
+    "building:zifeng-tower"
    ]
   },
   {
@@ -143,133 +40,30 @@
    "as_of": "Sep 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_highest-grossing_films",
    "status": "approved",
+   "kind": "film",
+   "measure": "box_office",
    "items": [
-    {
-     "id": "b01",
-     "name": "Avatar",
-     "value": 2923710708.0,
-     "display": "$2,923,710,708"
-    },
-    {
-     "id": "b02",
-     "name": "Avengers: Endgame",
-     "value": 2883501328.0,
-     "display": "$2,883,501,328"
-    },
-    {
-     "id": "b03",
-     "name": "Spider-Man: Brand New Day",
-     "value": 2495682822.0,
-     "display": "$2,495,682,822"
-    },
-    {
-     "id": "b04",
-     "name": "Avatar: The Way of Water",
-     "value": 2334484620.0,
-     "display": "$2,334,484,620"
-    },
-    {
-     "id": "b05",
-     "name": "Titanic",
-     "value": 2257906828.0,
-     "display": "$2,257,906,828"
-    },
-    {
-     "id": "b06",
-     "name": "Ne Zha 2",
-     "value": 2217758382.0,
-     "display": "$2,217,758,382"
-    },
-    {
-     "id": "b07",
-     "name": "Star Wars: The Force Awakens",
-     "value": 2068223624.0,
-     "display": "$2,068,223,624"
-    },
-    {
-     "id": "b08",
-     "name": "Avengers: Infinity War",
-     "value": 2048359754.0,
-     "display": "$2,048,359,754"
-    },
-    {
-     "id": "b09",
-     "name": "Spider-Man: No Way Home",
-     "value": 1922598800.0,
-     "display": "$1,922,598,800"
-    },
-    {
-     "id": "b10",
-     "name": "Zootopia 2",
-     "value": 1866647950.0,
-     "display": "$1,866,647,950"
-    },
-    {
-     "id": "b11",
-     "name": "The Odyssey",
-     "value": 1751247645.0,
-     "display": "$1,751,247,645"
-    },
-    {
-     "id": "b12",
-     "name": "Inside Out 2",
-     "value": 1698863816.0,
-     "display": "$1,698,863,816"
-    },
-    {
-     "id": "b13",
-     "name": "Jurassic World",
-     "value": 1671537444.0,
-     "display": "$1,671,537,444"
-    },
-    {
-     "id": "b14",
-     "name": "The Lion King (2019)",
-     "value": 1656943394.0,
-     "display": "$1,656,943,394"
-    },
-    {
-     "id": "b15",
-     "name": "The Avengers",
-     "value": 1518815515.0,
-     "display": "$1,518,815,515"
-    },
-    {
-     "id": "b16",
-     "name": "Furious 7",
-     "value": 1515341399.0,
-     "display": "$1,515,341,399"
-    },
-    {
-     "id": "b17",
-     "name": "Top Gun: Maverick",
-     "value": 1503260455.0,
-     "display": "$1,503,260,455"
-    },
-    {
-     "id": "b18",
-     "name": "Avatar: Fire and Ash",
-     "value": 1485999890.0,
-     "display": "$1,485,999,890"
-    },
-    {
-     "id": "b19",
-     "name": "Frozen 2",
-     "value": 1450026933.0,
-     "display": "$1,450,026,933"
-    },
-    {
-     "id": "b20",
-     "name": "Barbie",
-     "value": 1447138421.0,
-     "display": "$1,447,138,421"
-    },
-    {
-     "id": "b21",
-     "name": "Avengers: Age of Ultron",
-     "value": 1402809540.0,
-     "display": "$1,402,809,540"
-    }
+    "film:avatar",
+    "film:avengers-endgame",
+    "film:spider-man-brand-new-day",
+    "film:avatar-the-way-of-water",
+    "film:titanic",
+    "film:ne-zha-2",
+    "film:star-wars-the-force-awakens",
+    "film:avengers-infinity-war",
+    "film:spider-man-no-way-home",
+    "film:zootopia-2",
+    "film:odyssey",
+    "film:inside-out-2",
+    "film:jurassic-world",
+    "film:lion-king-2019",
+    "film:avengers",
+    "film:furious-7",
+    "film:top-gun-maverick",
+    "film:avatar-fire-and-ash",
+    "film:frozen-2",
+    "film:barbie",
+    "film:avengers-age-of-ultron"
    ]
   },
   {
@@ -279,133 +73,30 @@
    "as_of": "Forbes, Mar 2026",
    "source_url": "https://finance.yahoo.com/news/forbes-reveals-worlds-richest-people-223008937.html",
    "status": "approved",
+   "kind": "person",
+   "measure": "net_worth",
    "items": [
-    {
-     "id": "b01",
-     "name": "Elon Musk",
-     "value": 839.0,
-     "display": "$839 billion"
-    },
-    {
-     "id": "b02",
-     "name": "Larry Page",
-     "value": 257.0,
-     "display": "$257 billion"
-    },
-    {
-     "id": "b03",
-     "name": "Sergey Brin",
-     "value": 237.0,
-     "display": "$237 billion"
-    },
-    {
-     "id": "b04",
-     "name": "Jeff Bezos",
-     "value": 224.0,
-     "display": "$224 billion"
-    },
-    {
-     "id": "b05",
-     "name": "Mark Zuckerberg",
-     "value": 222.0,
-     "display": "$222 billion"
-    },
-    {
-     "id": "b06",
-     "name": "Larry Ellison",
-     "value": 190.0,
-     "display": "$190 billion"
-    },
-    {
-     "id": "b07",
-     "name": "Bernard Arnault & family",
-     "value": 171.0,
-     "display": "$171 billion"
-    },
-    {
-     "id": "b08",
-     "name": "Jensen Huang",
-     "value": 154.0,
-     "display": "$154 billion"
-    },
-    {
-     "id": "b09",
-     "name": "Warren Buffett",
-     "value": 149.0,
-     "display": "$149 billion"
-    },
-    {
-     "id": "b10",
-     "name": "Amancio Ortega",
-     "value": 148.0,
-     "display": "$148 billion"
-    },
-    {
-     "id": "b11",
-     "name": "Rob Walton & family",
-     "value": 146.0,
-     "display": "$146 billion"
-    },
-    {
-     "id": "b12",
-     "name": "Jim Walton & family",
-     "value": 143.0,
-     "display": "$143 billion"
-    },
-    {
-     "id": "b13",
-     "name": "Michael Dell",
-     "value": 141.0,
-     "display": "$141 billion"
-    },
-    {
-     "id": "b14",
-     "name": "Alice Walton",
-     "value": 134.0,
-     "display": "$134 billion"
-    },
-    {
-     "id": "b15",
-     "name": "Steve Ballmer",
-     "value": 126.0,
-     "display": "$126 billion"
-    },
-    {
-     "id": "b16",
-     "name": "Carlos Slim & family",
-     "value": 125.0,
-     "display": "$125 billion"
-    },
-    {
-     "id": "b17",
-     "name": "Changpeng Zhao",
-     "value": 110.0,
-     "display": "$110 billion"
-    },
-    {
-     "id": "b18",
-     "name": "Michael Bloomberg",
-     "value": 109.0,
-     "display": "$109 billion"
-    },
-    {
-     "id": "b19",
-     "name": "Bill Gates",
-     "value": 108.0,
-     "display": "$108 billion"
-    },
-    {
-     "id": "b20",
-     "name": "Françoise Bettencourt Meyers & family",
-     "value": 100.0,
-     "display": "$100 billion"
-    },
-    {
-     "id": "b21",
-     "name": "Mukesh Ambani",
-     "value": 99.7,
-     "display": "$99.7 billion"
-    }
+    "person:elon-musk",
+    "person:larry-page",
+    "person:sergey-brin",
+    "person:jeff-bezos",
+    "person:mark-zuckerberg",
+    "person:larry-ellison",
+    "person:bernard-arnault-family",
+    "person:jensen-huang",
+    "person:warren-buffett",
+    "person:amancio-ortega",
+    "person:rob-walton-family",
+    "person:jim-walton-family",
+    "person:michael-dell",
+    "person:alice-walton",
+    "person:steve-ballmer",
+    "person:carlos-slim-family",
+    "person:changpeng-zhao",
+    "person:michael-bloomberg",
+    "person:bill-gates",
+    "person:francoise-bettencourt-meyers-family",
+    "person:mukesh-ambani"
    ]
   },
   {
@@ -415,133 +106,30 @@
    "as_of": "UN 2025 estimate",
    "source_url": "https://en.wikipedia.org/wiki/List_of_largest_cities",
    "status": "approved",
+   "kind": "city",
+   "measure": "urban_population",
    "items": [
-    {
-     "id": "b01",
-     "name": "Jakarta",
-     "value": 41913860.0,
-     "display": "41,913,860"
-    },
-    {
-     "id": "b02",
-     "name": "Dhaka",
-     "value": 36585479.0,
-     "display": "36,585,479"
-    },
-    {
-     "id": "b03",
-     "name": "Tokyo",
-     "value": 33412512.0,
-     "display": "33,412,512"
-    },
-    {
-     "id": "b04",
-     "name": "Delhi",
-     "value": 30222405.0,
-     "display": "30,222,405"
-    },
-    {
-     "id": "b05",
-     "name": "Shanghai",
-     "value": 29558908.0,
-     "display": "29,558,908"
-    },
-    {
-     "id": "b06",
-     "name": "Guangzhou",
-     "value": 27563372.0,
-     "display": "27,563,372"
-    },
-    {
-     "id": "b07",
-     "name": "Cairo",
-     "value": 25566102.0,
-     "display": "25,566,102"
-    },
-    {
-     "id": "b08",
-     "name": "Manila",
-     "value": 24735305.0,
-     "display": "24,735,305"
-    },
-    {
-     "id": "b09",
-     "name": "Kolkata",
-     "value": 22549738.0,
-     "display": "22,549,738"
-    },
-    {
-     "id": "b10",
-     "name": "Seoul",
-     "value": 22490482.0,
-     "display": "22,490,482"
-    },
-    {
-     "id": "b11",
-     "name": "Karachi",
-     "value": 21422590.0,
-     "display": "21,422,590"
-    },
-    {
-     "id": "b12",
-     "name": "Mumbai",
-     "value": 20203056.0,
-     "display": "20,203,056"
-    },
-    {
-     "id": "b13",
-     "name": "São Paulo",
-     "value": 18949790.0,
-     "display": "18,949,790"
-    },
-    {
-     "id": "b14",
-     "name": "Bangkok",
-     "value": 18180280.0,
-     "display": "18,180,280"
-    },
-    {
-     "id": "b15",
-     "name": "Mexico City",
-     "value": 17734212.0,
-     "display": "17,734,212"
-    },
-    {
-     "id": "b16",
-     "name": "Beijing",
-     "value": 17013303.0,
-     "display": "17,013,303"
-    },
-    {
-     "id": "b17",
-     "name": "Lahore",
-     "value": 15156430.0,
-     "display": "15,156,430"
-    },
-    {
-     "id": "b18",
-     "name": "Istanbul",
-     "value": 15014763.0,
-     "display": "15,014,763"
-    },
-    {
-     "id": "b19",
-     "name": "Moscow",
-     "value": 14524753.0,
-     "display": "14,524,753"
-    },
-    {
-     "id": "b20",
-     "name": "Ho Chi Minh City",
-     "value": 14052713.0,
-     "display": "14,052,713"
-    },
-    {
-     "id": "b21",
-     "name": "Buenos Aires",
-     "value": 14017736.0,
-     "display": "14,017,736"
-    }
+    "city:jakarta",
+    "city:dhaka",
+    "city:tokyo",
+    "city:delhi",
+    "city:shanghai",
+    "city:guangzhou",
+    "city:cairo",
+    "city:manila",
+    "city:kolkata",
+    "city:seoul",
+    "city:karachi",
+    "city:mumbai",
+    "city:sao-paulo",
+    "city:bangkok",
+    "city:mexico",
+    "city:beijing",
+    "city:lahore",
+    "city:istanbul",
+    "city:moscow",
+    "city:ho-chi-minh",
+    "city:buenos-aires"
    ]
   },
   {
@@ -551,133 +139,30 @@
    "as_of": "2025–2026 estimates",
    "source_url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population",
    "status": "approved",
+   "kind": "country",
+   "measure": "population",
    "items": [
-    {
-     "id": "b01",
-     "name": "India",
-     "value": 1429404000.0,
-     "display": "1,429,404,000"
-    },
-    {
-     "id": "b02",
-     "name": "China",
-     "value": 1404890000.0,
-     "display": "1,404,890,000"
-    },
-    {
-     "id": "b03",
-     "name": "United States",
-     "value": 341784857.0,
-     "display": "341,784,857"
-    },
-    {
-     "id": "b04",
-     "name": "Indonesia",
-     "value": 288315089.0,
-     "display": "288,315,089"
-    },
-    {
-     "id": "b05",
-     "name": "Pakistan",
-     "value": 241499431.0,
-     "display": "241,499,431"
-    },
-    {
-     "id": "b06",
-     "name": "Nigeria",
-     "value": 223800000.0,
-     "display": "223,800,000"
-    },
-    {
-     "id": "b07",
-     "name": "Brazil",
-     "value": 214211951.0,
-     "display": "214,211,951"
-    },
-    {
-     "id": "b08",
-     "name": "Bangladesh",
-     "value": 169828911.0,
-     "display": "169,828,911"
-    },
-    {
-     "id": "b09",
-     "name": "Russia",
-     "value": 146028325.0,
-     "display": "146,028,325"
-    },
-    {
-     "id": "b10",
-     "name": "Mexico",
-     "value": 131231919.0,
-     "display": "131,231,919"
-    },
-    {
-     "id": "b11",
-     "name": "Japan",
-     "value": 122650000.0,
-     "display": "122,650,000"
-    },
-    {
-     "id": "b12",
-     "name": "DR Congo",
-     "value": 116452162.0,
-     "display": "116,452,162"
-    },
-    {
-     "id": "b13",
-     "name": "Philippines",
-     "value": 114849400.0,
-     "display": "114,849,400"
-    },
-    {
-     "id": "b14",
-     "name": "Ethiopia",
-     "value": 111652998.0,
-     "display": "111,652,998"
-    },
-    {
-     "id": "b15",
-     "name": "Egypt",
-     "value": 108613296.0,
-     "display": "108,613,296"
-    },
-    {
-     "id": "b16",
-     "name": "Vietnam",
-     "value": 102300000.0,
-     "display": "102,300,000"
-    },
-    {
-     "id": "b17",
-     "name": "Iran",
-     "value": 87134000.0,
-     "display": "87,134,000"
-    },
-    {
-     "id": "b18",
-     "name": "Turkey",
-     "value": 86092168.0,
-     "display": "86,092,168"
-    },
-    {
-     "id": "b19",
-     "name": "Germany",
-     "value": 83298787.0,
-     "display": "83,298,787"
-    },
-    {
-     "id": "b20",
-     "name": "Thailand",
-     "value": 70250751.0,
-     "display": "70,250,751"
-    },
-    {
-     "id": "b21",
-     "name": "Tanzania",
-     "value": 70038850.0,
-     "display": "70,038,850"
-    }
+    "country:india",
+    "country:china",
+    "country:united-states",
+    "country:indonesia",
+    "country:pakistan",
+    "country:nigeria",
+    "country:brazil",
+    "country:bangladesh",
+    "country:russia",
+    "country:mexico",
+    "country:japan",
+    "country:dr-congo",
+    "country:philippines",
+    "country:ethiopia",
+    "country:egypt",
+    "country:vietnam",
+    "country:iran",
+    "country:turkey",
+    "country:germany",
+    "country:thailand",
+    "country:tanzania"
    ]
   },
   {
@@ -687,133 +172,30 @@
    "as_of": "Dec 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area",
    "status": "approved",
+   "kind": "country",
+   "measure": "area_km2",
    "items": [
-    {
-     "id": "b01",
-     "name": "Russia",
-     "value": 17098246.0,
-     "display": "17,098,246 km²"
-    },
-    {
-     "id": "b02",
-     "name": "Canada",
-     "value": 9984670.0,
-     "display": "9,984,670 km²"
-    },
-    {
-     "id": "b03",
-     "name": "China",
-     "value": 9596960.0,
-     "display": "9,596,960 km²"
-    },
-    {
-     "id": "b04",
-     "name": "United States",
-     "value": 9525067.0,
-     "display": "9,525,067 km²"
-    },
-    {
-     "id": "b05",
-     "name": "Brazil",
-     "value": 8510346.0,
-     "display": "8,510,346 km²"
-    },
-    {
-     "id": "b06",
-     "name": "Australia",
-     "value": 7741220.0,
-     "display": "7,741,220 km²"
-    },
-    {
-     "id": "b07",
-     "name": "India",
-     "value": 3287263.0,
-     "display": "3,287,263 km²"
-    },
-    {
-     "id": "b08",
-     "name": "Argentina",
-     "value": 2780400.0,
-     "display": "2,780,400 km²"
-    },
-    {
-     "id": "b09",
-     "name": "Kazakhstan",
-     "value": 2724910.0,
-     "display": "2,724,910 km²"
-    },
-    {
-     "id": "b10",
-     "name": "Algeria",
-     "value": 2381741.0,
-     "display": "2,381,741 km²"
-    },
-    {
-     "id": "b11",
-     "name": "DR Congo",
-     "value": 2344858.0,
-     "display": "2,344,858 km²"
-    },
-    {
-     "id": "b12",
-     "name": "Saudi Arabia",
-     "value": 2149690.0,
-     "display": "2,149,690 km²"
-    },
-    {
-     "id": "b13",
-     "name": "Mexico",
-     "value": 1964375.0,
-     "display": "1,964,375 km²"
-    },
-    {
-     "id": "b14",
-     "name": "Indonesia",
-     "value": 1904569.0,
-     "display": "1,904,569 km²"
-    },
-    {
-     "id": "b15",
-     "name": "Sudan",
-     "value": 1878000.0,
-     "display": "1,878,000 km²"
-    },
-    {
-     "id": "b16",
-     "name": "Libya",
-     "value": 1759540.0,
-     "display": "1,759,540 km²"
-    },
-    {
-     "id": "b17",
-     "name": "Iran",
-     "value": 1648195.0,
-     "display": "1,648,195 km²"
-    },
-    {
-     "id": "b18",
-     "name": "Mongolia",
-     "value": 1564116.0,
-     "display": "1,564,116 km²"
-    },
-    {
-     "id": "b19",
-     "name": "Peru",
-     "value": 1285216.0,
-     "display": "1,285,216 km²"
-    },
-    {
-     "id": "b20",
-     "name": "Chad",
-     "value": 1284000.0,
-     "display": "1,284,000 km²"
-    },
-    {
-     "id": "b21",
-     "name": "Niger",
-     "value": 1267000.0,
-     "display": "1,267,000 km²"
-    }
+    "country:russia",
+    "country:canada",
+    "country:china",
+    "country:united-states",
+    "country:brazil",
+    "country:australia",
+    "country:india",
+    "country:argentina",
+    "country:kazakhstan",
+    "country:algeria",
+    "country:dr-congo",
+    "country:saudi-arabia",
+    "country:mexico",
+    "country:indonesia",
+    "country:sudan",
+    "country:libya",
+    "country:iran",
+    "country:mongolia",
+    "country:peru",
+    "country:chad",
+    "country:niger"
    ]
   },
   {
@@ -823,133 +205,30 @@
    "as_of": "Nov 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_river_systems_by_length",
    "status": "approved",
+   "kind": "river",
+   "measure": "length",
    "items": [
-    {
-     "id": "b01",
-     "name": "Nile",
-     "value": 6650.0,
-     "display": "6,650 km"
-    },
-    {
-     "id": "b02",
-     "name": "Amazon",
-     "value": 6400.0,
-     "display": "6,400 km"
-    },
-    {
-     "id": "b03",
-     "name": "Yangtze",
-     "value": 6300.0,
-     "display": "6,300 km"
-    },
-    {
-     "id": "b04",
-     "name": "Mississippi–Missouri",
-     "value": 6275.0,
-     "display": "6,275 km"
-    },
-    {
-     "id": "b05",
-     "name": "Yenisey–Angara",
-     "value": 5539.0,
-     "display": "5,539 km"
-    },
-    {
-     "id": "b06",
-     "name": "Yellow River",
-     "value": 5464.0,
-     "display": "5,464 km"
-    },
-    {
-     "id": "b07",
-     "name": "Ob–Irtysh",
-     "value": 5410.0,
-     "display": "5,410 km"
-    },
-    {
-     "id": "b08",
-     "name": "Paraná–Río de la Plata",
-     "value": 4880.0,
-     "display": "4,880 km"
-    },
-    {
-     "id": "b09",
-     "name": "Congo",
-     "value": 4700.0,
-     "display": "4,700 km"
-    },
-    {
-     "id": "b10",
-     "name": "Amur",
-     "value": 4444.0,
-     "display": "4,444 km"
-    },
-    {
-     "id": "b11",
-     "name": "Lena",
-     "value": 4400.0,
-     "display": "4,400 km"
-    },
-    {
-     "id": "b12",
-     "name": "Mekong",
-     "value": 4350.0,
-     "display": "4,350 km"
-    },
-    {
-     "id": "b13",
-     "name": "Mackenzie",
-     "value": 4241.0,
-     "display": "4,241 km"
-    },
-    {
-     "id": "b14",
-     "name": "Niger",
-     "value": 4200.0,
-     "display": "4,200 km"
-    },
-    {
-     "id": "b15",
-     "name": "Brahmaputra",
-     "value": 3969.0,
-     "display": "3,969 km"
-    },
-    {
-     "id": "b16",
-     "name": "Murray–Darling",
-     "value": 3672.0,
-     "display": "3,672 km"
-    },
-    {
-     "id": "b17",
-     "name": "Tocantins–Araguaia",
-     "value": 3650.0,
-     "display": "3,650 km"
-    },
-    {
-     "id": "b18",
-     "name": "Volga",
-     "value": 3645.0,
-     "display": "3,645 km"
-    },
-    {
-     "id": "b19",
-     "name": "Euphrates (Shatt al-Arab)",
-     "value": 3596.0,
-     "display": "3,596 km"
-    },
-    {
-     "id": "b20",
-     "name": "Madeira",
-     "value": 3380.0,
-     "display": "3,380 km"
-    },
-    {
-     "id": "b21",
-     "name": "Purús",
-     "value": 3211.0,
-     "display": "3,211 km"
-    }
+    "river:nile",
+    "river:amazon",
+    "river:yangtze",
+    "river:mississippi-missouri",
+    "river:yenisey-angara",
+    "river:yellow-river",
+    "river:ob-irtysh",
+    "river:parana-rio-de-la-plata",
+    "river:congo",
+    "river:amur",
+    "river:lena",
+    "river:mekong",
+    "river:mackenzie",
+    "river:niger",
+    "river:brahmaputra",
+    "river:murray-darling",
+    "river:tocantins-araguaia",
+    "river:volga",
+    "river:euphrates-shatt-al-arab",
+    "river:madeira",
+    "river:purus"
    ]
   },
   {
@@ -959,133 +238,30 @@
    "as_of": "Dec 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_highest_mountains_on_Earth",
    "status": "approved",
+   "kind": "mountain",
+   "measure": "height",
    "items": [
-    {
-     "id": "b01",
-     "name": "Mount Everest",
-     "value": 8849.0,
-     "display": "8,849 m"
-    },
-    {
-     "id": "b02",
-     "name": "K2",
-     "value": 8611.0,
-     "display": "8,611 m"
-    },
-    {
-     "id": "b03",
-     "name": "Kangchenjunga",
-     "value": 8586.0,
-     "display": "8,586 m"
-    },
-    {
-     "id": "b04",
-     "name": "Lhotse",
-     "value": 8516.0,
-     "display": "8,516 m"
-    },
-    {
-     "id": "b05",
-     "name": "Makalu",
-     "value": 8485.0,
-     "display": "8,485 m"
-    },
-    {
-     "id": "b06",
-     "name": "Cho Oyu",
-     "value": 8188.0,
-     "display": "8,188 m"
-    },
-    {
-     "id": "b07",
-     "name": "Dhaulagiri I",
-     "value": 8167.0,
-     "display": "8,167 m"
-    },
-    {
-     "id": "b08",
-     "name": "Manaslu",
-     "value": 8163.0,
-     "display": "8,163 m"
-    },
-    {
-     "id": "b09",
-     "name": "Nanga Parbat",
-     "value": 8126.0,
-     "display": "8,126 m"
-    },
-    {
-     "id": "b10",
-     "name": "Annapurna I",
-     "value": 8091.0,
-     "display": "8,091 m"
-    },
-    {
-     "id": "b11",
-     "name": "Gasherbrum I",
-     "value": 8080.0,
-     "display": "8,080 m"
-    },
-    {
-     "id": "b12",
-     "name": "Broad Peak",
-     "value": 8051.0,
-     "display": "8,051 m"
-    },
-    {
-     "id": "b13",
-     "name": "Gasherbrum II",
-     "value": 8035.0,
-     "display": "8,035 m"
-    },
-    {
-     "id": "b14",
-     "name": "Shishapangma",
-     "value": 8027.0,
-     "display": "8,027 m"
-    },
-    {
-     "id": "b15",
-     "name": "Gyachung Kang",
-     "value": 7952.0,
-     "display": "7,952 m"
-    },
-    {
-     "id": "b16",
-     "name": "Annapurna II",
-     "value": 7937.0,
-     "display": "7,937 m"
-    },
-    {
-     "id": "b17",
-     "name": "Gasherbrum IV",
-     "value": 7932.0,
-     "display": "7,932 m"
-    },
-    {
-     "id": "b18",
-     "name": "Himalchuli",
-     "value": 7893.0,
-     "display": "7,893 m"
-    },
-    {
-     "id": "b19",
-     "name": "Distaghil Sar",
-     "value": 7884.0,
-     "display": "7,884 m"
-    },
-    {
-     "id": "b20",
-     "name": "Ngadi Chuli",
-     "value": 7871.0,
-     "display": "7,871 m"
-    },
-    {
-     "id": "b21",
-     "name": "Khunyang Chhish",
-     "value": 7823.0,
-     "display": "7,823 m"
-    }
+    "mountain:mount-everest",
+    "mountain:k2",
+    "mountain:kangchenjunga",
+    "mountain:lhotse",
+    "mountain:makalu",
+    "mountain:cho-oyu",
+    "mountain:dhaulagiri-i",
+    "mountain:manaslu",
+    "mountain:nanga-parbat",
+    "mountain:annapurna-i",
+    "mountain:gasherbrum-i",
+    "mountain:broad-peak",
+    "mountain:gasherbrum-2",
+    "mountain:shishapangma",
+    "mountain:gyachung-kang",
+    "mountain:annapurna-2",
+    "mountain:gasherbrum-iv",
+    "mountain:himalchuli",
+    "mountain:distaghil-sar",
+    "mountain:ngadi-chuli",
+    "mountain:khunyang-chhish"
    ]
   },
   {
@@ -1095,133 +271,30 @@
    "as_of": "Dec 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
    "status": "approved",
+   "kind": "island",
+   "measure": "area_km2",
    "items": [
-    {
-     "id": "b01",
-     "name": "Greenland",
-     "value": 2108459.0,
-     "display": "2,108,459 km²"
-    },
-    {
-     "id": "b02",
-     "name": "New Guinea",
-     "value": 773751.0,
-     "display": "773,751 km²"
-    },
-    {
-     "id": "b03",
-     "name": "Borneo",
-     "value": 723154.0,
-     "display": "723,154 km²"
-    },
-    {
-     "id": "b04",
-     "name": "Madagascar",
-     "value": 592521.0,
-     "display": "592,521 km²"
-    },
-    {
-     "id": "b05",
-     "name": "Baffin Island",
-     "value": 507205.0,
-     "display": "507,205 km²"
-    },
-    {
-     "id": "b06",
-     "name": "Sumatra",
-     "value": 428134.0,
-     "display": "428,134 km²"
-    },
-    {
-     "id": "b07",
-     "name": "Honshu",
-     "value": 228296.0,
-     "display": "228,296 km²"
-    },
-    {
-     "id": "b08",
-     "name": "Victoria Island",
-     "value": 219191.0,
-     "display": "219,191 km²"
-    },
-    {
-     "id": "b09",
-     "name": "Great Britain",
-     "value": 218635.0,
-     "display": "218,635 km²"
-    },
-    {
-     "id": "b10",
-     "name": "Ellesmere Island",
-     "value": 197790.0,
-     "display": "197,790 km²"
-    },
-    {
-     "id": "b11",
-     "name": "Sulawesi",
-     "value": 169981.0,
-     "display": "169,981 km²"
-    },
-    {
-     "id": "b12",
-     "name": "South Island (New Zealand)",
-     "value": 150683.0,
-     "display": "150,683 km²"
-    },
-    {
-     "id": "b13",
-     "name": "Java",
-     "value": 127467.0,
-     "display": "127,467 km²"
-    },
-    {
-     "id": "b14",
-     "name": "North Island (New Zealand)",
-     "value": 114573.0,
-     "display": "114,573 km²"
-    },
-    {
-     "id": "b15",
-     "name": "Newfoundland",
-     "value": 108878.0,
-     "display": "108,878 km²"
-    },
-    {
-     "id": "b16",
-     "name": "Cuba",
-     "value": 105468.0,
-     "display": "105,468 km²"
-    },
-    {
-     "id": "b17",
-     "name": "Luzon",
-     "value": 104835.0,
-     "display": "104,835 km²"
-    },
-    {
-     "id": "b18",
-     "name": "Iceland",
-     "value": 100261.0,
-     "display": "100,261 km²"
-    },
-    {
-     "id": "b19",
-     "name": "Mindanao",
-     "value": 94469.0,
-     "display": "94,469 km²"
-    },
-    {
-     "id": "b20",
-     "name": "Ireland",
-     "value": 83721.0,
-     "display": "83,721 km²"
-    },
-    {
-     "id": "b21",
-     "name": "Hokkaido",
-     "value": 77659.0,
-     "display": "77,659 km²"
-    }
+    "island:greenland",
+    "island:new-guinea",
+    "island:borneo",
+    "island:madagascar",
+    "island:baffin-island",
+    "island:sumatra",
+    "island:honshu",
+    "island:victoria-island",
+    "island:great-britain",
+    "island:ellesmere-island",
+    "island:sulawesi",
+    "island:south-island-new-zealand",
+    "island:java",
+    "island:north-island-new-zealand",
+    "island:newfoundland",
+    "island:cuba",
+    "island:luzon",
+    "island:iceland",
+    "island:mindanao",
+    "island:ireland",
+    "island:hokkaido"
    ]
   },
   {
@@ -1231,133 +304,30 @@
    "as_of": "Dec 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_lakes_by_area",
    "status": "approved",
+   "kind": "lake",
+   "measure": "area_km2",
    "items": [
-    {
-     "id": "b01",
-     "name": "Caspian Sea",
-     "value": 389000.0,
-     "display": "389,000 km²"
-    },
-    {
-     "id": "b02",
-     "name": "Lake Superior",
-     "value": 82100.0,
-     "display": "82,100 km²"
-    },
-    {
-     "id": "b03",
-     "name": "Lake Victoria",
-     "value": 59940.0,
-     "display": "59,940 km²"
-    },
-    {
-     "id": "b04",
-     "name": "Lake Huron",
-     "value": 59570.0,
-     "display": "59,570 km²"
-    },
-    {
-     "id": "b05",
-     "name": "Lake Michigan",
-     "value": 57800.0,
-     "display": "57,800 km²"
-    },
-    {
-     "id": "b06",
-     "name": "Lake Tanganyika",
-     "value": 32900.0,
-     "display": "32,900 km²"
-    },
-    {
-     "id": "b07",
-     "name": "Lake Baikal",
-     "value": 31722.0,
-     "display": "31,722 km²"
-    },
-    {
-     "id": "b08",
-     "name": "Great Bear Lake",
-     "value": 31153.0,
-     "display": "31,153 km²"
-    },
-    {
-     "id": "b09",
-     "name": "Lake Malawi",
-     "value": 29600.0,
-     "display": "29,600 km²"
-    },
-    {
-     "id": "b10",
-     "name": "Great Slave Lake",
-     "value": 27200.0,
-     "display": "27,200 km²"
-    },
-    {
-     "id": "b11",
-     "name": "Lake Erie",
-     "value": 25667.0,
-     "display": "25,667 km²"
-    },
-    {
-     "id": "b12",
-     "name": "Lake Winnipeg",
-     "value": 24514.0,
-     "display": "24,514 km²"
-    },
-    {
-     "id": "b13",
-     "name": "Lake Ontario",
-     "value": 19011.0,
-     "display": "19,011 km²"
-    },
-    {
-     "id": "b14",
-     "name": "Lake Ladoga",
-     "value": 17700.0,
-     "display": "17,700 km²"
-    },
-    {
-     "id": "b15",
-     "name": "Lake Balkhash",
-     "value": 16400.0,
-     "display": "16,400 km²"
-    },
-    {
-     "id": "b16",
-     "name": "Lake Vostok",
-     "value": 12500.0,
-     "display": "12,500 km²"
-    },
-    {
-     "id": "b17",
-     "name": "Lake Onega",
-     "value": 9700.0,
-     "display": "9,700 km²"
-    },
-    {
-     "id": "b18",
-     "name": "Lake Titicaca",
-     "value": 8372.0,
-     "display": "8,372 km²"
-    },
-    {
-     "id": "b19",
-     "name": "Lake Nicaragua",
-     "value": 8264.0,
-     "display": "8,264 km²"
-    },
-    {
-     "id": "b20",
-     "name": "Lake Athabasca",
-     "value": 7850.0,
-     "display": "7,850 km²"
-    },
-    {
-     "id": "b21",
-     "name": "Reindeer Lake",
-     "value": 6650.0,
-     "display": "6,650 km²"
-    }
+    "lake:caspian-sea",
+    "lake:superior",
+    "lake:victoria",
+    "lake:huron",
+    "lake:michigan",
+    "lake:tanganyika",
+    "lake:baikal",
+    "lake:great-bear",
+    "lake:malawi",
+    "lake:great-slave",
+    "lake:erie",
+    "lake:winnipeg",
+    "lake:ontario",
+    "lake:ladoga",
+    "lake:balkhash",
+    "lake:vostok",
+    "lake:onega",
+    "lake:titicaca",
+    "lake:nicaragua",
+    "lake:athabasca",
+    "lake:reindeer"
    ]
   },
   {
@@ -1367,133 +337,30 @@
    "as_of": "Fortune Global 500, 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_largest_companies_by_revenue",
    "status": "approved",
+   "kind": "company",
+   "measure": "revenue",
    "items": [
-    {
-     "id": "b01",
-     "name": "Amazon",
-     "value": 717.0,
-     "display": "$717 billion"
-    },
-    {
-     "id": "b02",
-     "name": "Walmart",
-     "value": 713.0,
-     "display": "$713 billion"
-    },
-    {
-     "id": "b03",
-     "name": "State Grid (China)",
-     "value": 555.0,
-     "display": "$555 billion"
-    },
-    {
-     "id": "b04",
-     "name": "UnitedHealth Group",
-     "value": 448.0,
-     "display": "$448 billion"
-    },
-    {
-     "id": "b05",
-     "name": "Saudi Aramco",
-     "value": 446.0,
-     "display": "$446 billion"
-    },
-    {
-     "id": "b06",
-     "name": "Apple",
-     "value": 416.0,
-     "display": "$416 billion"
-    },
-    {
-     "id": "b07",
-     "name": "McKesson",
-     "value": 403.0,
-     "display": "$403 billion"
-    },
-    {
-     "id": "b08",
-     "name": "CVS Health",
-     "value": 402.0,
-     "display": "$402 billion"
-    },
-    {
-     "id": "b09",
-     "name": "Berkshire Hathaway",
-     "value": 371.0,
-     "display": "$371 billion"
-    },
-    {
-     "id": "b10",
-     "name": "Sinopec Group",
-     "value": 364.0,
-     "display": "$364 billion"
-    },
-    {
-     "id": "b11",
-     "name": "Volkswagen Group",
-     "value": 363.0,
-     "display": "$363 billion"
-    },
-    {
-     "id": "b12",
-     "name": "Toyota",
-     "value": 336.0,
-     "display": "$336 billion"
-    },
-    {
-     "id": "b13",
-     "name": "ExxonMobil",
-     "value": 332.0,
-     "display": "$332 billion"
-    },
-    {
-     "id": "b14",
-     "name": "Cencora",
-     "value": 321.0,
-     "display": "$321 billion"
-    },
-    {
-     "id": "b15",
-     "name": "China State Construction",
-     "value": 290.0,
-     "display": "$290 billion"
-    },
-    {
-     "id": "b16",
-     "name": "Microsoft",
-     "value": 282.0,
-     "display": "$282 billion"
-    },
-    {
-     "id": "b17",
-     "name": "JPMorgan Chase",
-     "value": 280.0,
-     "display": "$280 billion"
-    },
-    {
-     "id": "b18",
-     "name": "Costco",
-     "value": 275.0,
-     "display": "$275 billion"
-    },
-    {
-     "id": "b19",
-     "name": "Shell",
-     "value": 274.0,
-     "display": "$274 billion"
-    },
-    {
-     "id": "b20",
-     "name": "Foxconn",
-     "value": 260.0,
-     "display": "$260 billion"
-    },
-    {
-     "id": "b21",
-     "name": "Glencore",
-     "value": 248.0,
-     "display": "$248 billion"
-    }
+    "company:amazon",
+    "company:walmart",
+    "company:state-grid-china",
+    "company:unitedhealth-group",
+    "company:saudi-aramco",
+    "company:apple",
+    "company:mckesson",
+    "company:cvs-health",
+    "company:berkshire-hathaway",
+    "company:sinopec-group",
+    "company:volkswagen-group",
+    "company:toyota",
+    "company:exxonmobil",
+    "company:cencora",
+    "company:china-state-construction",
+    "company:microsoft",
+    "company:jpmorgan-chase",
+    "company:costco",
+    "company:shell",
+    "company:foxconn",
+    "company:glencore"
    ]
   },
   {
@@ -1503,133 +370,30 @@
    "as_of": "2025",
    "source_url": "https://en.wikipedia.org/wiki/List_of_busiest_airports_by_passenger_traffic",
    "status": "approved",
+   "kind": "airport",
+   "measure": "passengers",
    "items": [
-    {
-     "id": "b01",
-     "name": "Atlanta (ATL)",
-     "value": 106302208.0,
-     "display": "106,302,208"
-    },
-    {
-     "id": "b02",
-     "name": "Dubai (DXB)",
-     "value": 95192160.0,
-     "display": "95,192,160"
-    },
-    {
-     "id": "b03",
-     "name": "Tokyo Haneda (HND)",
-     "value": 91679814.0,
-     "display": "91,679,814"
-    },
-    {
-     "id": "b04",
-     "name": "Dallas Fort Worth (DFW)",
-     "value": 85660127.0,
-     "display": "85,660,127"
-    },
-    {
-     "id": "b05",
-     "name": "Shanghai Pudong (PVG)",
-     "value": 84994548.0,
-     "display": "84,994,548"
-    },
-    {
-     "id": "b06",
-     "name": "Chicago O'Hare (ORD)",
-     "value": 84856018.0,
-     "display": "84,856,018"
-    },
-    {
-     "id": "b07",
-     "name": "London Heathrow (LHR)",
-     "value": 84482126.0,
-     "display": "84,482,126"
-    },
-    {
-     "id": "b08",
-     "name": "Istanbul (IST)",
-     "value": 84437710.0,
-     "display": "84,437,710"
-    },
-    {
-     "id": "b09",
-     "name": "Guangzhou (CAN)",
-     "value": 83582952.0,
-     "display": "83,582,952"
-    },
-    {
-     "id": "b10",
-     "name": "Denver (DEN)",
-     "value": 82427962.0,
-     "display": "82,427,962"
-    },
-    {
-     "id": "b11",
-     "name": "Delhi (DEL)",
-     "value": 78148081.0,
-     "display": "78,148,081"
-    },
-    {
-     "id": "b12",
-     "name": "Seoul Incheon (ICN)",
-     "value": 74126912.0,
-     "display": "74,126,912"
-    },
-    {
-     "id": "b13",
-     "name": "Los Angeles (LAX)",
-     "value": 73709594.0,
-     "display": "73,709,594"
-    },
-    {
-     "id": "b14",
-     "name": "Paris Charles de Gaulle (CDG)",
-     "value": 72029407.0,
-     "display": "72,029,407"
-    },
-    {
-     "id": "b15",
-     "name": "Beijing Capital (PEK)",
-     "value": 70742712.0,
-     "display": "70,742,712"
-    },
-    {
-     "id": "b16",
-     "name": "Singapore Changi (SIN)",
-     "value": 69982000.0,
-     "display": "69,982,000"
-    },
-    {
-     "id": "b17",
-     "name": "Amsterdam Schiphol (AMS)",
-     "value": 68771592.0,
-     "display": "68,771,592"
-    },
-    {
-     "id": "b18",
-     "name": "Madrid (MAD)",
-     "value": 68118754.0,
-     "display": "68,118,754"
-    },
-    {
-     "id": "b19",
-     "name": "Shenzhen (SZX)",
-     "value": 66485213.0,
-     "display": "66,485,213"
-    },
-    {
-     "id": "b20",
-     "name": "Kuala Lumpur (KUL)",
-     "value": 63409501.0,
-     "display": "63,409,501"
-    },
-    {
-     "id": "b21",
-     "name": "Frankfurt (FRA)",
-     "value": 63189666.0,
-     "display": "63,189,666"
-    }
+    "airport:atlanta-atl",
+    "airport:dubai-dxb",
+    "airport:tokyo-haneda-hnd",
+    "airport:dallas-fort-worth-dfw",
+    "airport:shanghai-pudong-pvg",
+    "airport:chicago-o-hare-ord",
+    "airport:london-heathrow-lhr",
+    "airport:istanbul-ist",
+    "airport:guangzhou-can",
+    "airport:denver-den",
+    "airport:delhi-del",
+    "airport:seoul-incheon-icn",
+    "airport:los-angeles-lax",
+    "airport:paris-charles-de-gaulle-cdg",
+    "airport:beijing-capital-pek",
+    "airport:singapore-changi-sin",
+    "airport:amsterdam-schiphol-ams",
+    "airport:madrid-mad",
+    "airport:shenzhen-szx",
+    "airport:kuala-lumpur-kul",
+    "airport:frankfurt-fra"
    ]
   },
   {
@@ -1639,133 +403,30 @@
    "as_of": "Nov 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_most-followed_Instagram_accounts",
    "status": "approved",
+   "kind": "person",
+   "measure": "instagram_followers",
    "items": [
-    {
-     "id": "b01",
-     "name": "Instagram",
-     "value": 686.0,
-     "display": "686 million"
-    },
-    {
-     "id": "b02",
-     "name": "Cristiano Ronaldo",
-     "value": 681.0,
-     "display": "681 million"
-    },
-    {
-     "id": "b03",
-     "name": "Lionel Messi",
-     "value": 515.0,
-     "display": "515 million"
-    },
-    {
-     "id": "b04",
-     "name": "Selena Gomez",
-     "value": 402.0,
-     "display": "402 million"
-    },
-    {
-     "id": "b05",
-     "name": "Kylie Jenner",
-     "value": 381.0,
-     "display": "381 million"
-    },
-    {
-     "id": "b06",
-     "name": "Dwayne Johnson",
-     "value": 380.0,
-     "display": "380 million"
-    },
-    {
-     "id": "b07",
-     "name": "Ariana Grande",
-     "value": 360.0,
-     "display": "360 million"
-    },
-    {
-     "id": "b08",
-     "name": "Kim Kardashian",
-     "value": 343.0,
-     "display": "343 million"
-    },
-    {
-     "id": "b09",
-     "name": "Beyoncé",
-     "value": 298.0,
-     "display": "298 million"
-    },
-    {
-     "id": "b10",
-     "name": "Khloé Kardashian",
-     "value": 291.0,
-     "display": "291 million"
-    },
-    {
-     "id": "b11",
-     "name": "Nike",
-     "value": 290.0,
-     "display": "290 million"
-    },
-    {
-     "id": "b12",
-     "name": "Justin Bieber",
-     "value": 285.0,
-     "display": "285 million"
-    },
-    {
-     "id": "b13",
-     "name": "Kendall Jenner",
-     "value": 277.0,
-     "display": "277 million"
-    },
-    {
-     "id": "b14",
-     "name": "Taylor Swift",
-     "value": 272.0,
-     "display": "272 million"
-    },
-    {
-     "id": "b15",
-     "name": "Virat Kohli",
-     "value": 271.0,
-     "display": "271 million"
-    },
-    {
-     "id": "b16",
-     "name": "National Geographic",
-     "value": 268.0,
-     "display": "268 million"
-    },
-    {
-     "id": "b17",
-     "name": "Neymar",
-     "value": 241.0,
-     "display": "241 million"
-    },
-    {
-     "id": "b18",
-     "name": "Jennifer Lopez",
-     "value": 239.0,
-     "display": "239 million"
-    },
-    {
-     "id": "b19",
-     "name": "Kourtney Kardashian",
-     "value": 208.0,
-     "display": "208 million"
-    },
-    {
-     "id": "b20",
-     "name": "Miley Cyrus",
-     "value": 205.0,
-     "display": "205 million"
-    },
-    {
-     "id": "b21",
-     "name": "Katy Perry",
-     "value": 195.0,
-     "display": "195 million"
-    }
+    "person:instagram",
+    "person:cristiano-ronaldo",
+    "person:lionel-messi",
+    "person:selena-gomez",
+    "person:kylie-jenner",
+    "person:dwayne-johnson",
+    "person:ariana-grande",
+    "person:kim-kardashian",
+    "person:beyonce",
+    "person:khloe-kardashian",
+    "person:nike",
+    "person:justin-bieber",
+    "person:kendall-jenner",
+    "person:taylor-swift",
+    "person:virat-kohli",
+    "person:national-geographic",
+    "person:neymar",
+    "person:jennifer-lopez",
+    "person:kourtney-kardashian",
+    "person:miley-cyrus",
+    "person:katy-perry"
    ]
   },
   {
@@ -1775,133 +436,30 @@
    "as_of": "2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_most-subscribed_YouTube_channels",
    "status": "approved",
+   "kind": "person",
+   "measure": "youtube_subscribers",
    "items": [
-    {
-     "id": "b01",
-     "name": "MrBeast",
-     "value": 527.0,
-     "display": "527 million"
-    },
-    {
-     "id": "b02",
-     "name": "T-Series",
-     "value": 316.0,
-     "display": "316 million"
-    },
-    {
-     "id": "b03",
-     "name": "Cocomelon",
-     "value": 203.0,
-     "display": "203 million"
-    },
-    {
-     "id": "b04",
-     "name": "SET India",
-     "value": 190.0,
-     "display": "190 million"
-    },
-    {
-     "id": "b05",
-     "name": "Vlad and Niki",
-     "value": 151.0,
-     "display": "151 million"
-    },
-    {
-     "id": "b06",
-     "name": "Stokes Twins",
-     "value": 150.0,
-     "display": "150 million"
-    },
-    {
-     "id": "b07",
-     "name": "Kids Diana Show",
-     "value": 138.0,
-     "display": "138 million"
-    },
-    {
-     "id": "b08",
-     "name": "KIMPRO",
-     "value": 135.0,
-     "display": "135 million"
-    },
-    {
-     "id": "b09",
-     "name": "Like Nastya",
-     "value": 134.0,
-     "display": "134 million"
-    },
-    {
-     "id": "b10",
-     "name": "Alejo Igoa",
-     "value": 126.0,
-     "display": "126 million"
-    },
-    {
-     "id": "b11",
-     "name": "Zee Music Company",
-     "value": 123.0,
-     "display": "123 million"
-    },
-    {
-     "id": "b12",
-     "name": "WWE",
-     "value": 114.0,
-     "display": "114 million"
-    },
-    {
-     "id": "b13",
-     "name": "Goldmines",
-     "value": 111.0,
-     "display": "111 million"
-    },
-    {
-     "id": "b14",
-     "name": "PewDiePie",
-     "value": 109.0,
-     "display": "109 million"
-    },
-    {
-     "id": "b15",
-     "name": "Sony SAB",
-     "value": 106.0,
-     "display": "106 million"
-    },
-    {
-     "id": "b16",
-     "name": "Alan's Universe",
-     "value": 104.0,
-     "display": "104 million"
-    },
-    {
-     "id": "b17",
-     "name": "Blackpink",
-     "value": 102.0,
-     "display": "102 million"
-    },
-    {
-     "id": "b18",
-     "name": "Zee TV",
-     "value": 99.5,
-     "display": "99.5 million"
-    },
-    {
-     "id": "b19",
-     "name": "ChuChu TV",
-     "value": 98.2,
-     "display": "98.2 million"
-    },
-    {
-     "id": "b20",
-     "name": "Topper Guild",
-     "value": 96.0,
-     "display": "96 million"
-    },
-    {
-     "id": "b21",
-     "name": "A4",
-     "value": 92.9,
-     "display": "92.9 million"
-    }
+    "person:mrbeast",
+    "person:t-series",
+    "person:cocomelon",
+    "person:set-india",
+    "person:vlad-and-niki",
+    "person:stokes-twins",
+    "person:kids-diana-show",
+    "person:kimpro",
+    "person:like-nastya",
+    "person:alejo-igoa",
+    "person:zee-music-company",
+    "person:wwe",
+    "person:goldmines",
+    "person:pewdiepie",
+    "person:sony-sab",
+    "person:alan-s-universe",
+    "person:blackpink",
+    "person:zee-tv",
+    "person:chuchu-tv",
+    "person:topper-guild",
+    "person:a4"
    ]
   },
   {
@@ -1911,133 +469,30 @@
    "as_of": "24 Oct 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_Spotify_streaming_records",
    "status": "approved",
+   "kind": "song",
+   "measure": "spotify_streams",
    "items": [
-    {
-     "id": "b01",
-     "name": "Blinding Lights",
-     "value": 5.649,
-     "display": "5.649 billion"
-    },
-    {
-     "id": "b02",
-     "name": "Shape of You",
-     "value": 5.157,
-     "display": "5.157 billion"
-    },
-    {
-     "id": "b03",
-     "name": "Sweater Weather",
-     "value": 4.978,
-     "display": "4.978 billion"
-    },
-    {
-     "id": "b04",
-     "name": "Starboy",
-     "value": 4.829,
-     "display": "4.829 billion"
-    },
-    {
-     "id": "b05",
-     "name": "As It Was",
-     "value": 4.685,
-     "display": "4.685 billion"
-    },
-    {
-     "id": "b06",
-     "name": "One Dance",
-     "value": 4.532,
-     "display": "4.532 billion"
-    },
-    {
-     "id": "b07",
-     "name": "Sunflower",
-     "value": 4.527,
-     "display": "4.527 billion"
-    },
-    {
-     "id": "b08",
-     "name": "Someone You Loved",
-     "value": 4.478,
-     "display": "4.478 billion"
-    },
-    {
-     "id": "b09",
-     "name": "Perfect",
-     "value": 4.159,
-     "display": "4.159 billion"
-    },
-    {
-     "id": "b10",
-     "name": "Stay",
-     "value": 4.116,
-     "display": "4.116 billion"
-    },
-    {
-     "id": "b11",
-     "name": "Die With a Smile",
-     "value": 4.091,
-     "display": "4.091 billion"
-    },
-    {
-     "id": "b12",
-     "name": "I Wanna Be Yours",
-     "value": 4.072,
-     "display": "4.072 billion"
-    },
-    {
-     "id": "b13",
-     "name": "Birds of a Feather",
-     "value": 4.063,
-     "display": "4.063 billion"
-    },
-    {
-     "id": "b14",
-     "name": "Yellow",
-     "value": 4.052,
-     "display": "4.052 billion"
-    },
-    {
-     "id": "b15",
-     "name": "The Night We Met",
-     "value": 4.002,
-     "display": "4.002 billion"
-    },
-    {
-     "id": "b16",
-     "name": "Believer",
-     "value": 3.996,
-     "display": "3.996 billion"
-    },
-    {
-     "id": "b17",
-     "name": "Riptide",
-     "value": 3.979,
-     "display": "3.979 billion"
-    },
-    {
-     "id": "b18",
-     "name": "Heat Waves",
-     "value": 3.973,
-     "display": "3.973 billion"
-    },
-    {
-     "id": "b19",
-     "name": "Closer",
-     "value": 3.93,
-     "display": "3.930 billion"
-    },
-    {
-     "id": "b20",
-     "name": "Lovely",
-     "value": 3.917,
-     "display": "3.917 billion"
-    },
-    {
-     "id": "b21",
-     "name": "Every Breath You Take",
-     "value": 3.835,
-     "display": "3.835 billion"
-    }
+    "song:blinding-lights",
+    "song:shape-of-you",
+    "song:sweater-weather",
+    "song:starboy",
+    "song:as-it-was",
+    "song:one-dance",
+    "song:sunflower",
+    "song:someone-you-loved",
+    "song:perfect",
+    "song:stay",
+    "song:die-with-a-smile",
+    "song:i-wanna-be-yours",
+    "song:birds-of-a-feather",
+    "song:yellow",
+    "song:night-we-met",
+    "song:believer",
+    "song:riptide",
+    "song:heat-waves",
+    "song:closer",
+    "song:lovely",
+    "song:every-breath-you-take"
    ]
   },
   {
@@ -2047,133 +502,30 @@
    "as_of": "30 Aug 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_most-viewed_YouTube_videos",
    "status": "approved",
+   "kind": "song",
+   "measure": "youtube_views",
    "items": [
-    {
-     "id": "b01",
-     "name": "Baby Shark Dance",
-     "value": 17.28,
-     "display": "17.28 billion"
-    },
-    {
-     "id": "b02",
-     "name": "Wheels on the Bus",
-     "value": 9.34,
-     "display": "9.34 billion"
-    },
-    {
-     "id": "b03",
-     "name": "Despacito",
-     "value": 9.11,
-     "display": "9.11 billion"
-    },
-    {
-     "id": "b04",
-     "name": "Bath Song",
-     "value": 7.61,
-     "display": "7.61 billion"
-    },
-    {
-     "id": "b05",
-     "name": "Johny Johny Yes Papa",
-     "value": 7.24,
-     "display": "7.24 billion"
-    },
-    {
-     "id": "b06",
-     "name": "See You Again",
-     "value": 7.08,
-     "display": "7.08 billion"
-    },
-    {
-     "id": "b07",
-     "name": "Shape of You",
-     "value": 6.79,
-     "display": "6.79 billion"
-    },
-    {
-     "id": "b08",
-     "name": "Axel F (Crazy Frog)",
-     "value": 6.14,
-     "display": "6.14 billion"
-    },
-    {
-     "id": "b09",
-     "name": "Gangnam Style",
-     "value": 6.05,
-     "display": "6.05 billion"
-    },
-    {
-     "id": "b10",
-     "name": "Uptown Funk",
-     "value": 5.89,
-     "display": "5.89 billion"
-    },
-    {
-     "id": "b11",
-     "name": "Shree Hanuman Chalisa",
-     "value": 5.67,
-     "display": "5.67 billion"
-    },
-    {
-     "id": "b12",
-     "name": "Dame Tu Cosita",
-     "value": 5.6,
-     "display": "5.60 billion"
-    },
-    {
-     "id": "b13",
-     "name": "Learning Colors – Colorful Eggs on a Farm",
-     "value": 5.51,
-     "display": "5.51 billion"
-    },
-    {
-     "id": "b14",
-     "name": "Baa Baa Black Sheep",
-     "value": 4.92,
-     "display": "4.92 billion"
-    },
-    {
-     "id": "b15",
-     "name": "Waka Waka",
-     "value": 4.73,
-     "display": "4.73 billion"
-    },
-    {
-     "id": "b16",
-     "name": "Masha and the Bear: Recipe for Disaster",
-     "value": 4.67,
-     "display": "4.67 billion"
-    },
-    {
-     "id": "b17",
-     "name": "Lakdi Ki Kathi",
-     "value": 4.65,
-     "display": "4.65 billion"
-    },
-    {
-     "id": "b18",
-     "name": "Humpty the Train on a Fruits Ride",
-     "value": 4.41,
-     "display": "4.41 billion"
-    },
-    {
-     "id": "b19",
-     "name": "Counting Stars",
-     "value": 4.4,
-     "display": "4.40 billion"
-    },
-    {
-     "id": "b20",
-     "name": "Sugar (Maroon 5)",
-     "value": 4.37,
-     "display": "4.37 billion"
-    },
-    {
-     "id": "b21",
-     "name": "Roar",
-     "value": 4.3,
-     "display": "4.30 billion"
-    }
+    "song:baby-shark-dance",
+    "song:wheels-on-the-bus",
+    "song:despacito",
+    "song:bath-song",
+    "song:johny-johny-yes-papa",
+    "song:see-you-again",
+    "song:shape-of-you",
+    "song:axel-f-crazy-frog",
+    "song:gangnam-style",
+    "song:uptown-funk",
+    "song:shree-hanuman-chalisa",
+    "song:dame-tu-cosita",
+    "song:learning-colors-colorful-eggs-on-a-farm",
+    "song:baa-baa-black-sheep",
+    "song:waka-waka",
+    "song:masha-and-the-bear-recipe-for-disaster",
+    "song:lakdi-ki-kathi",
+    "song:humpty-the-train-on-a-fruits-ride",
+    "song:counting-stars",
+    "song:sugar-maroon-5",
+    "song:roar"
    ]
   },
   {
@@ -2183,133 +535,30 @@
    "as_of": "Dec 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_best-selling_video_games",
    "status": "approved",
+   "kind": "game",
+   "measure": "copies_sold",
    "items": [
-    {
-     "id": "b01",
-     "name": "Tetris",
-     "value": 520.0,
-     "display": "520 million"
-    },
-    {
-     "id": "b02",
-     "name": "Minecraft",
-     "value": 425.0,
-     "display": "425 million"
-    },
-    {
-     "id": "b03",
-     "name": "Grand Theft Auto V",
-     "value": 235.0,
-     "display": "235 million"
-    },
-    {
-     "id": "b04",
-     "name": "Red Dead Redemption 2",
-     "value": 89.0,
-     "display": "89 million"
-    },
-    {
-     "id": "b05",
-     "name": "Wii Sports",
-     "value": 82.9,
-     "display": "82.9 million"
-    },
-    {
-     "id": "b06",
-     "name": "Mario Kart 8 / Deluxe",
-     "value": 80.46,
-     "display": "80.46 million"
-    },
-    {
-     "id": "b07",
-     "name": "PUBG: Battlegrounds",
-     "value": 80.0,
-     "display": "80 million"
-    },
-    {
-     "id": "b08",
-     "name": "Terraria",
-     "value": 70.0,
-     "display": "70 million"
-    },
-    {
-     "id": "b09",
-     "name": "Skyrim",
-     "value": 65.0,
-     "display": "65 million"
-    },
-    {
-     "id": "b10",
-     "name": "Super Mario Bros.",
-     "value": 58.0,
-     "display": "58 million"
-    },
-    {
-     "id": "b11",
-     "name": "Animal Crossing: New Horizons",
-     "value": 50.63,
-     "display": "50.63 million"
-    },
-    {
-     "id": "b12",
-     "name": "Stardew Valley",
-     "value": 50.0,
-     "display": "50 million"
-    },
-    {
-     "id": "b13",
-     "name": "Pokémon Red / Blue / Yellow",
-     "value": 47.44,
-     "display": "47.44 million"
-    },
-    {
-     "id": "b14",
-     "name": "Wii Fit / Plus",
-     "value": 43.8,
-     "display": "43.8 million"
-    },
-    {
-     "id": "b15",
-     "name": "Call of Duty: Black Ops III",
-     "value": 43.0,
-     "display": "43 million"
-    },
-    {
-     "id": "b16",
-     "name": "Call of Duty: Modern Warfare",
-     "value": 41.0,
-     "display": "41 million"
-    },
-    {
-     "id": "b17",
-     "name": "Sonic the Hedgehog",
-     "value": 40.0,
-     "display": "40 million"
-    },
-    {
-     "id": "b18",
-     "name": "Super Smash Bros. Ultimate",
-     "value": 38.5,
-     "display": "38.5 million"
-    },
-    {
-     "id": "b19",
-     "name": "Mario Kart Wii",
-     "value": 37.38,
-     "display": "37.38 million"
-    },
-    {
-     "id": "b20",
-     "name": "Zelda: Breath of the Wild",
-     "value": 35.98,
-     "display": "35.98 million"
-    },
-    {
-     "id": "b21",
-     "name": "Fallout 4",
-     "value": 35.0,
-     "display": "35 million"
-    }
+    "game:tetris",
+    "game:minecraft",
+    "game:grand-theft-auto-v",
+    "game:red-dead-redemption-2",
+    "game:wii-sports",
+    "game:mario-kart-8-deluxe",
+    "game:pubg-battlegrounds",
+    "game:terraria",
+    "game:skyrim",
+    "game:super-mario-bros",
+    "game:animal-crossing-new-horizons",
+    "game:stardew-valley",
+    "game:pokemon-red-blue-yellow",
+    "game:wii-fit-plus",
+    "game:call-of-duty-black-ops-iii",
+    "game:call-of-duty-modern-warfare",
+    "game:sonic-the-hedgehog",
+    "game:super-smash-bros-ultimate",
+    "game:mario-kart-wii",
+    "game:zelda-breath-of-the-wild",
+    "game:fallout-4"
    ]
   },
   {
@@ -2319,133 +568,30 @@
    "as_of": "Nov 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_best-selling_game_consoles",
    "status": "approved",
+   "kind": "console",
+   "measure": "units_sold",
    "items": [
-    {
-     "id": "b01",
-     "name": "PlayStation 2",
-     "value": 160.0,
-     "display": "160 million"
-    },
-    {
-     "id": "b02",
-     "name": "Nintendo Switch",
-     "value": 156.59,
-     "display": "156.59 million"
-    },
-    {
-     "id": "b03",
-     "name": "Nintendo DS",
-     "value": 154.02,
-     "display": "154.02 million"
-    },
-    {
-     "id": "b04",
-     "name": "Game Boy / Game Boy Color",
-     "value": 118.69,
-     "display": "118.69 million"
-    },
-    {
-     "id": "b05",
-     "name": "PlayStation 4",
-     "value": 117.2,
-     "display": "117.2 million"
-    },
-    {
-     "id": "b06",
-     "name": "PlayStation",
-     "value": 102.49,
-     "display": "102.49 million"
-    },
-    {
-     "id": "b07",
-     "name": "Wii",
-     "value": 101.63,
-     "display": "101.63 million"
-    },
-    {
-     "id": "b08",
-     "name": "PlayStation 5",
-     "value": 95.3,
-     "display": "95.3 million"
-    },
-    {
-     "id": "b09",
-     "name": "PlayStation 3",
-     "value": 87.4,
-     "display": "87.4 million"
-    },
-    {
-     "id": "b10",
-     "name": "Xbox 360",
-     "value": 84.0,
-     "display": "84 million"
-    },
-    {
-     "id": "b11",
-     "name": "Game Boy Advance",
-     "value": 81.51,
-     "display": "81.51 million"
-    },
-    {
-     "id": "b12",
-     "name": "PlayStation Portable",
-     "value": 80.0,
-     "display": "80 million"
-    },
-    {
-     "id": "b13",
-     "name": "Nintendo 3DS",
-     "value": 75.94,
-     "display": "75.94 million"
-    },
-    {
-     "id": "b14",
-     "name": "NES / Famicom",
-     "value": 61.91,
-     "display": "61.91 million"
-    },
-    {
-     "id": "b15",
-     "name": "Xbox One",
-     "value": 58.0,
-     "display": "58 million"
-    },
-    {
-     "id": "b16",
-     "name": "Super Nintendo",
-     "value": 49.1,
-     "display": "49.1 million"
-    },
-    {
-     "id": "b17",
-     "name": "Xbox Series X/S",
-     "value": 35.0,
-     "display": "35 million"
-    },
-    {
-     "id": "b18",
-     "name": "Nintendo 64",
-     "value": 32.93,
-     "display": "32.93 million"
-    },
-    {
-     "id": "b19",
-     "name": "Sega Genesis / Mega Drive",
-     "value": 30.75,
-     "display": "30.75 million"
-    },
-    {
-     "id": "b20",
-     "name": "Atari 2600",
-     "value": 30.0,
-     "display": "30 million"
-    },
-    {
-     "id": "b21",
-     "name": "Xbox",
-     "value": 24.0,
-     "display": "24 million"
-    }
+    "console:playstation-2",
+    "console:nintendo-switch",
+    "console:nintendo-ds",
+    "console:game-boy-game-boy-color",
+    "console:playstation-4",
+    "console:playstation",
+    "console:wii",
+    "console:playstation-5",
+    "console:playstation-3",
+    "console:xbox-360",
+    "console:game-boy-advance",
+    "console:playstation-portable",
+    "console:nintendo-3ds",
+    "console:nes-famicom",
+    "console:xbox-one",
+    "console:super-nintendo",
+    "console:xbox-series-x-s",
+    "console:nintendo-64",
+    "console:sega-genesis-mega-drive",
+    "console:atari-2600",
+    "console:xbox"
    ]
   },
   {
@@ -2455,133 +601,30 @@
    "as_of": "28 Nov 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_NBA_career_scoring_leaders",
    "status": "approved",
+   "kind": "athlete",
+   "measure": "nba_points",
    "items": [
-    {
-     "id": "b01",
-     "name": "LeBron James",
-     "value": 43718.0,
-     "display": "43,718 points"
-    },
-    {
-     "id": "b02",
-     "name": "Kareem Abdul-Jabbar",
-     "value": 38387.0,
-     "display": "38,387 points"
-    },
-    {
-     "id": "b03",
-     "name": "Karl Malone",
-     "value": 36928.0,
-     "display": "36,928 points"
-    },
-    {
-     "id": "b04",
-     "name": "Kobe Bryant",
-     "value": 33643.0,
-     "display": "33,643 points"
-    },
-    {
-     "id": "b05",
-     "name": "Kevin Durant",
-     "value": 33022.0,
-     "display": "33,022 points"
-    },
-    {
-     "id": "b06",
-     "name": "Michael Jordan",
-     "value": 32292.0,
-     "display": "32,292 points"
-    },
-    {
-     "id": "b07",
-     "name": "Dirk Nowitzki",
-     "value": 31560.0,
-     "display": "31,560 points"
-    },
-    {
-     "id": "b08",
-     "name": "Wilt Chamberlain",
-     "value": 31419.0,
-     "display": "31,419 points"
-    },
-    {
-     "id": "b09",
-     "name": "James Harden",
-     "value": 29682.0,
-     "display": "29,682 points"
-    },
-    {
-     "id": "b10",
-     "name": "Shaquille O'Neal",
-     "value": 28596.0,
-     "display": "28,596 points"
-    },
-    {
-     "id": "b11",
-     "name": "Carmelo Anthony",
-     "value": 28289.0,
-     "display": "28,289 points"
-    },
-    {
-     "id": "b12",
-     "name": "Moses Malone",
-     "value": 27409.0,
-     "display": "27,409 points"
-    },
-    {
-     "id": "b13",
-     "name": "Elvin Hayes",
-     "value": 27313.0,
-     "display": "27,313 points"
-    },
-    {
-     "id": "b14",
-     "name": "Russell Westbrook",
-     "value": 27176.0,
-     "display": "27,176 points"
-    },
-    {
-     "id": "b15",
-     "name": "Hakeem Olajuwon",
-     "value": 26946.0,
-     "display": "26,946 points"
-    },
-    {
-     "id": "b16",
-     "name": "DeMar DeRozan",
-     "value": 26868.0,
-     "display": "26,868 points"
-    },
-    {
-     "id": "b17",
-     "name": "Stephen Curry",
-     "value": 26806.0,
-     "display": "26,806 points"
-    },
-    {
-     "id": "b18",
-     "name": "Oscar Robertson",
-     "value": 26710.0,
-     "display": "26,710 points"
-    },
-    {
-     "id": "b19",
-     "name": "Dominique Wilkins",
-     "value": 26668.0,
-     "display": "26,668 points"
-    },
-    {
-     "id": "b20",
-     "name": "Tim Duncan",
-     "value": 26496.0,
-     "display": "26,496 points"
-    },
-    {
-     "id": "b21",
-     "name": "Paul Pierce",
-     "value": 26397.0,
-     "display": "26,397 points"
-    }
+    "athlete:lebron-james",
+    "athlete:kareem-abdul-jabbar",
+    "athlete:karl-malone",
+    "athlete:kobe-bryant",
+    "athlete:kevin-durant",
+    "athlete:michael-jordan",
+    "athlete:dirk-nowitzki",
+    "athlete:wilt-chamberlain",
+    "athlete:james-harden",
+    "athlete:shaquille-o-neal",
+    "athlete:carmelo-anthony",
+    "athlete:moses-malone",
+    "athlete:elvin-hayes",
+    "athlete:russell-westbrook",
+    "athlete:hakeem-olajuwon",
+    "athlete:demar-derozan",
+    "athlete:stephen-curry",
+    "athlete:oscar-robertson",
+    "athlete:dominique-wilkins",
+    "athlete:tim-duncan",
+    "athlete:paul-pierce"
    ]
   },
   {
@@ -2591,133 +634,30 @@
    "as_of": "early 2026 season",
    "source_url": "https://en.wikipedia.org/wiki/List_of_NFL_career_passing_yards_leaders",
    "status": "approved",
+   "kind": "athlete",
+   "measure": "nfl_passing_yards",
    "items": [
-    {
-     "id": "b01",
-     "name": "Tom Brady",
-     "value": 89214.0,
-     "display": "89,214 yds"
-    },
-    {
-     "id": "b02",
-     "name": "Drew Brees",
-     "value": 80358.0,
-     "display": "80,358 yds"
-    },
-    {
-     "id": "b03",
-     "name": "Peyton Manning",
-     "value": 71940.0,
-     "display": "71,940 yds"
-    },
-    {
-     "id": "b04",
-     "name": "Brett Favre",
-     "value": 71838.0,
-     "display": "71,838 yds"
-    },
-    {
-     "id": "b05",
-     "name": "Aaron Rodgers",
-     "value": 66682.0,
-     "display": "66,682 yds"
-    },
-    {
-     "id": "b06",
-     "name": "Matthew Stafford",
-     "value": 64671.0,
-     "display": "64,671 yds"
-    },
-    {
-     "id": "b07",
-     "name": "Ben Roethlisberger",
-     "value": 64088.0,
-     "display": "64,088 yds"
-    },
-    {
-     "id": "b08",
-     "name": "Philip Rivers",
-     "value": 63984.0,
-     "display": "63,984 yds"
-    },
-    {
-     "id": "b09",
-     "name": "Matt Ryan",
-     "value": 62792.0,
-     "display": "62,792 yds"
-    },
-    {
-     "id": "b10",
-     "name": "Dan Marino",
-     "value": 61361.0,
-     "display": "61,361 yds"
-    },
-    {
-     "id": "b11",
-     "name": "Eli Manning",
-     "value": 57023.0,
-     "display": "57,023 yds"
-    },
-    {
-     "id": "b12",
-     "name": "John Elway",
-     "value": 51475.0,
-     "display": "51,475 yds"
-    },
-    {
-     "id": "b13",
-     "name": "Warren Moon",
-     "value": 49325.0,
-     "display": "49,325 yds"
-    },
-    {
-     "id": "b14",
-     "name": "Joe Flacco",
-     "value": 48176.0,
-     "display": "48,176 yds"
-    },
-    {
-     "id": "b15",
-     "name": "Fran Tarkenton",
-     "value": 47003.0,
-     "display": "47,003 yds"
-    },
-    {
-     "id": "b16",
-     "name": "Russell Wilson",
-     "value": 46966.0,
-     "display": "46,966 yds"
-    },
-    {
-     "id": "b17",
-     "name": "Carson Palmer",
-     "value": 46247.0,
-     "display": "46,247 yds"
-    },
-    {
-     "id": "b18",
-     "name": "Vinny Testaverde",
-     "value": 46233.0,
-     "display": "46,233 yds"
-    },
-    {
-     "id": "b19",
-     "name": "Kirk Cousins",
-     "value": 44860.0,
-     "display": "44,860 yds"
-    },
-    {
-     "id": "b20",
-     "name": "Drew Bledsoe",
-     "value": 44611.0,
-     "display": "44,611 yds"
-    },
-    {
-     "id": "b21",
-     "name": "Dan Fouts",
-     "value": 43040.0,
-     "display": "43,040 yds"
-    }
+    "athlete:tom-brady",
+    "athlete:drew-brees",
+    "athlete:peyton-manning",
+    "athlete:brett-favre",
+    "athlete:aaron-rodgers",
+    "athlete:matthew-stafford",
+    "athlete:ben-roethlisberger",
+    "athlete:philip-rivers",
+    "athlete:matt-ryan",
+    "athlete:dan-marino",
+    "athlete:eli-manning",
+    "athlete:john-elway",
+    "athlete:warren-moon",
+    "athlete:joe-flacco",
+    "athlete:fran-tarkenton",
+    "athlete:russell-wilson",
+    "athlete:carson-palmer",
+    "athlete:vinny-testaverde",
+    "athlete:kirk-cousins",
+    "athlete:drew-bledsoe",
+    "athlete:dan-fouts"
    ]
   },
   {
@@ -2727,133 +667,30 @@
    "as_of": "Dec 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_U.S._states_and_territories_by_area",
    "status": "approved",
+   "kind": "us-state",
+   "measure": "area_km2",
    "items": [
-    {
-     "id": "b01",
-     "name": "Alaska",
-     "value": 665384.0,
-     "display": "665,384 sq mi"
-    },
-    {
-     "id": "b02",
-     "name": "Texas",
-     "value": 268596.0,
-     "display": "268,596 sq mi"
-    },
-    {
-     "id": "b03",
-     "name": "California",
-     "value": 163695.0,
-     "display": "163,695 sq mi"
-    },
-    {
-     "id": "b04",
-     "name": "Montana",
-     "value": 147040.0,
-     "display": "147,040 sq mi"
-    },
-    {
-     "id": "b05",
-     "name": "New Mexico",
-     "value": 121590.0,
-     "display": "121,590 sq mi"
-    },
-    {
-     "id": "b06",
-     "name": "Arizona",
-     "value": 113990.0,
-     "display": "113,990 sq mi"
-    },
-    {
-     "id": "b07",
-     "name": "Nevada",
-     "value": 110572.0,
-     "display": "110,572 sq mi"
-    },
-    {
-     "id": "b08",
-     "name": "Colorado",
-     "value": 104094.0,
-     "display": "104,094 sq mi"
-    },
-    {
-     "id": "b09",
-     "name": "Oregon",
-     "value": 98379.0,
-     "display": "98,379 sq mi"
-    },
-    {
-     "id": "b10",
-     "name": "Wyoming",
-     "value": 97813.0,
-     "display": "97,813 sq mi"
-    },
-    {
-     "id": "b11",
-     "name": "Michigan",
-     "value": 96714.0,
-     "display": "96,714 sq mi"
-    },
-    {
-     "id": "b12",
-     "name": "Minnesota",
-     "value": 86936.0,
-     "display": "86,936 sq mi"
-    },
-    {
-     "id": "b13",
-     "name": "Utah",
-     "value": 84897.0,
-     "display": "84,897 sq mi"
-    },
-    {
-     "id": "b14",
-     "name": "Idaho",
-     "value": 83569.0,
-     "display": "83,569 sq mi"
-    },
-    {
-     "id": "b15",
-     "name": "Kansas",
-     "value": 82278.0,
-     "display": "82,278 sq mi"
-    },
-    {
-     "id": "b16",
-     "name": "Nebraska",
-     "value": 77348.0,
-     "display": "77,348 sq mi"
-    },
-    {
-     "id": "b17",
-     "name": "South Dakota",
-     "value": 77116.0,
-     "display": "77,116 sq mi"
-    },
-    {
-     "id": "b18",
-     "name": "Washington",
-     "value": 71298.0,
-     "display": "71,298 sq mi"
-    },
-    {
-     "id": "b19",
-     "name": "North Dakota",
-     "value": 70698.0,
-     "display": "70,698 sq mi"
-    },
-    {
-     "id": "b20",
-     "name": "Oklahoma",
-     "value": 69899.0,
-     "display": "69,899 sq mi"
-    },
-    {
-     "id": "b21",
-     "name": "Missouri",
-     "value": 69707.0,
-     "display": "69,707 sq mi"
-    }
+    "us-state:alaska",
+    "us-state:texas",
+    "us-state:california",
+    "us-state:montana",
+    "us-state:new-mexico",
+    "us-state:arizona",
+    "us-state:nevada",
+    "us-state:colorado",
+    "us-state:oregon",
+    "us-state:wyoming",
+    "us-state:michigan",
+    "us-state:minnesota",
+    "us-state:utah",
+    "us-state:idaho",
+    "us-state:kansas",
+    "us-state:nebraska",
+    "us-state:south-dakota",
+    "us-state:washington",
+    "us-state:north-dakota",
+    "us-state:oklahoma",
+    "us-state:missouri"
    ]
   },
   {
@@ -2863,133 +700,30 @@
    "as_of": "Dec 2026",
    "source_url": "https://en.wikipedia.org/wiki/2020_United_States_census",
    "status": "approved",
+   "kind": "us-state",
+   "measure": "population",
    "items": [
-    {
-     "id": "b01",
-     "name": "California",
-     "value": 39538223.0,
-     "display": "39,538,223"
-    },
-    {
-     "id": "b02",
-     "name": "Texas",
-     "value": 29145505.0,
-     "display": "29,145,505"
-    },
-    {
-     "id": "b03",
-     "name": "Florida",
-     "value": 21538187.0,
-     "display": "21,538,187"
-    },
-    {
-     "id": "b04",
-     "name": "New York",
-     "value": 20201249.0,
-     "display": "20,201,249"
-    },
-    {
-     "id": "b05",
-     "name": "Pennsylvania",
-     "value": 13002700.0,
-     "display": "13,002,700"
-    },
-    {
-     "id": "b06",
-     "name": "Illinois",
-     "value": 12812508.0,
-     "display": "12,812,508"
-    },
-    {
-     "id": "b07",
-     "name": "Ohio",
-     "value": 11799448.0,
-     "display": "11,799,448"
-    },
-    {
-     "id": "b08",
-     "name": "Georgia",
-     "value": 10711908.0,
-     "display": "10,711,908"
-    },
-    {
-     "id": "b09",
-     "name": "North Carolina",
-     "value": 10439388.0,
-     "display": "10,439,388"
-    },
-    {
-     "id": "b10",
-     "name": "Michigan",
-     "value": 10077331.0,
-     "display": "10,077,331"
-    },
-    {
-     "id": "b11",
-     "name": "New Jersey",
-     "value": 9288994.0,
-     "display": "9,288,994"
-    },
-    {
-     "id": "b12",
-     "name": "Virginia",
-     "value": 8631393.0,
-     "display": "8,631,393"
-    },
-    {
-     "id": "b13",
-     "name": "Washington",
-     "value": 7705281.0,
-     "display": "7,705,281"
-    },
-    {
-     "id": "b14",
-     "name": "Arizona",
-     "value": 7151502.0,
-     "display": "7,151,502"
-    },
-    {
-     "id": "b15",
-     "name": "Massachusetts",
-     "value": 7029917.0,
-     "display": "7,029,917"
-    },
-    {
-     "id": "b16",
-     "name": "Tennessee",
-     "value": 6910840.0,
-     "display": "6,910,840"
-    },
-    {
-     "id": "b17",
-     "name": "Indiana",
-     "value": 6785528.0,
-     "display": "6,785,528"
-    },
-    {
-     "id": "b18",
-     "name": "Maryland",
-     "value": 6177224.0,
-     "display": "6,177,224"
-    },
-    {
-     "id": "b19",
-     "name": "Missouri",
-     "value": 6154913.0,
-     "display": "6,154,913"
-    },
-    {
-     "id": "b20",
-     "name": "Wisconsin",
-     "value": 5893718.0,
-     "display": "5,893,718"
-    },
-    {
-     "id": "b21",
-     "name": "Colorado",
-     "value": 5773714.0,
-     "display": "5,773,714"
-    }
+    "us-state:california",
+    "us-state:texas",
+    "us-state:florida",
+    "us-state:new-york",
+    "us-state:pennsylvania",
+    "us-state:illinois",
+    "us-state:ohio",
+    "us-state:georgia",
+    "us-state:north-carolina",
+    "us-state:michigan",
+    "us-state:new-jersey",
+    "us-state:virginia",
+    "us-state:washington",
+    "us-state:arizona",
+    "us-state:massachusetts",
+    "us-state:tennessee",
+    "us-state:indiana",
+    "us-state:maryland",
+    "us-state:missouri",
+    "us-state:wisconsin",
+    "us-state:colorado"
    ]
   },
   {
@@ -2999,133 +733,30 @@
    "as_of": "Dec 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_National_Football_League_career_rushing_yards_leaders",
    "status": "approved",
+   "kind": "athlete",
+   "measure": "nfl_rushing_yards",
    "items": [
-    {
-     "id": "b01",
-     "name": "Emmitt Smith",
-     "value": 18355.0,
-     "display": "18,355 yds"
-    },
-    {
-     "id": "b02",
-     "name": "Walter Payton",
-     "value": 16726.0,
-     "display": "16,726 yds"
-    },
-    {
-     "id": "b03",
-     "name": "Frank Gore",
-     "value": 16000.0,
-     "display": "16,000 yds"
-    },
-    {
-     "id": "b04",
-     "name": "Barry Sanders",
-     "value": 15269.0,
-     "display": "15,269 yds"
-    },
-    {
-     "id": "b05",
-     "name": "Adrian Peterson",
-     "value": 14918.0,
-     "display": "14,918 yds"
-    },
-    {
-     "id": "b06",
-     "name": "Curtis Martin",
-     "value": 14101.0,
-     "display": "14,101 yds"
-    },
-    {
-     "id": "b07",
-     "name": "LaDainian Tomlinson",
-     "value": 13684.0,
-     "display": "13,684 yds"
-    },
-    {
-     "id": "b08",
-     "name": "Jerome Bettis",
-     "value": 13662.0,
-     "display": "13,662 yds"
-    },
-    {
-     "id": "b09",
-     "name": "Eric Dickerson",
-     "value": 13259.0,
-     "display": "13,259 yds"
-    },
-    {
-     "id": "b10",
-     "name": "Tony Dorsett",
-     "value": 12739.0,
-     "display": "12,739 yds"
-    },
-    {
-     "id": "b11",
-     "name": "Jim Brown",
-     "value": 12312.0,
-     "display": "12,312 yds"
-    },
-    {
-     "id": "b12",
-     "name": "Marshall Faulk",
-     "value": 12279.0,
-     "display": "12,279 yds"
-    },
-    {
-     "id": "b13",
-     "name": "Edgerrin James",
-     "value": 12246.0,
-     "display": "12,246 yds"
-    },
-    {
-     "id": "b14",
-     "name": "Marcus Allen",
-     "value": 12243.0,
-     "display": "12,243 yds"
-    },
-    {
-     "id": "b15",
-     "name": "Franco Harris",
-     "value": 12120.0,
-     "display": "12,120 yds"
-    },
-    {
-     "id": "b16",
-     "name": "Thurman Thomas",
-     "value": 12074.0,
-     "display": "12,074 yds"
-    },
-    {
-     "id": "b17",
-     "name": "Fred Taylor",
-     "value": 11695.0,
-     "display": "11,695 yds"
-    },
-    {
-     "id": "b18",
-     "name": "Steven Jackson",
-     "value": 11438.0,
-     "display": "11,438 yds"
-    },
-    {
-     "id": "b19",
-     "name": "John Riggins",
-     "value": 11352.0,
-     "display": "11,352 yds"
-    },
-    {
-     "id": "b20",
-     "name": "Corey Dillon",
-     "value": 11241.0,
-     "display": "11,241 yds"
-    },
-    {
-     "id": "b21",
-     "name": "O. J. Simpson",
-     "value": 11236.0,
-     "display": "11,236 yds"
-    }
+    "athlete:emmitt-smith",
+    "athlete:walter-payton",
+    "athlete:frank-gore",
+    "athlete:barry-sanders",
+    "athlete:adrian-peterson",
+    "athlete:curtis-martin",
+    "athlete:ladainian-tomlinson",
+    "athlete:jerome-bettis",
+    "athlete:eric-dickerson",
+    "athlete:tony-dorsett",
+    "athlete:jim-brown",
+    "athlete:marshall-faulk",
+    "athlete:edgerrin-james",
+    "athlete:marcus-allen",
+    "athlete:franco-harris",
+    "athlete:thurman-thomas",
+    "athlete:fred-taylor",
+    "athlete:steven-jackson",
+    "athlete:john-riggins",
+    "athlete:corey-dillon",
+    "athlete:o-j-simpson"
    ]
   },
   {
@@ -3135,133 +766,30 @@
    "as_of": "Dec 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_National_Basketball_Association_career_rebounding_leaders",
    "status": "approved",
+   "kind": "athlete",
+   "measure": "nba_rebounds",
    "items": [
-    {
-     "id": "b01",
-     "name": "Wilt Chamberlain",
-     "value": 23924.0,
-     "display": "23,924 rebounds"
-    },
-    {
-     "id": "b02",
-     "name": "Bill Russell",
-     "value": 21620.0,
-     "display": "21,620 rebounds"
-    },
-    {
-     "id": "b03",
-     "name": "Kareem Abdul-Jabbar",
-     "value": 17440.0,
-     "display": "17,440 rebounds"
-    },
-    {
-     "id": "b04",
-     "name": "Elvin Hayes",
-     "value": 16279.0,
-     "display": "16,279 rebounds"
-    },
-    {
-     "id": "b05",
-     "name": "Moses Malone",
-     "value": 16212.0,
-     "display": "16,212 rebounds"
-    },
-    {
-     "id": "b06",
-     "name": "Tim Duncan",
-     "value": 15091.0,
-     "display": "15,091 rebounds"
-    },
-    {
-     "id": "b07",
-     "name": "Karl Malone",
-     "value": 14968.0,
-     "display": "14,968 rebounds"
-    },
-    {
-     "id": "b08",
-     "name": "Robert Parish",
-     "value": 14715.0,
-     "display": "14,715 rebounds"
-    },
-    {
-     "id": "b09",
-     "name": "Kevin Garnett",
-     "value": 14662.0,
-     "display": "14,662 rebounds"
-    },
-    {
-     "id": "b10",
-     "name": "Dwight Howard",
-     "value": 14627.0,
-     "display": "14,627 rebounds"
-    },
-    {
-     "id": "b11",
-     "name": "Nate Thurmond",
-     "value": 14464.0,
-     "display": "14,464 rebounds"
-    },
-    {
-     "id": "b12",
-     "name": "Walt Bellamy",
-     "value": 14241.0,
-     "display": "14,241 rebounds"
-    },
-    {
-     "id": "b13",
-     "name": "Wes Unseld",
-     "value": 13769.0,
-     "display": "13,769 rebounds"
-    },
-    {
-     "id": "b14",
-     "name": "Hakeem Olajuwon",
-     "value": 13748.0,
-     "display": "13,748 rebounds"
-    },
-    {
-     "id": "b15",
-     "name": "Shaquille O'Neal",
-     "value": 13099.0,
-     "display": "13,099 rebounds"
-    },
-    {
-     "id": "b16",
-     "name": "Buck Williams",
-     "value": 13017.0,
-     "display": "13,017 rebounds"
-    },
-    {
-     "id": "b17",
-     "name": "Jerry Lucas",
-     "value": 12942.0,
-     "display": "12,942 rebounds"
-    },
-    {
-     "id": "b18",
-     "name": "Bob Pettit",
-     "value": 12849.0,
-     "display": "12,849 rebounds"
-    },
-    {
-     "id": "b19",
-     "name": "Charles Barkley",
-     "value": 12546.0,
-     "display": "12,546 rebounds"
-    },
-    {
-     "id": "b20",
-     "name": "Dikembe Mutombo",
-     "value": 12359.0,
-     "display": "12,359 rebounds"
-    },
-    {
-     "id": "b21",
-     "name": "Paul Silas",
-     "value": 12357.0,
-     "display": "12,357 rebounds"
-    }
+    "athlete:wilt-chamberlain",
+    "athlete:bill-russell",
+    "athlete:kareem-abdul-jabbar",
+    "athlete:elvin-hayes",
+    "athlete:moses-malone",
+    "athlete:tim-duncan",
+    "athlete:karl-malone",
+    "athlete:robert-parish",
+    "athlete:kevin-garnett",
+    "athlete:dwight-howard",
+    "athlete:nate-thurmond",
+    "athlete:walt-bellamy",
+    "athlete:wes-unseld",
+    "athlete:hakeem-olajuwon",
+    "athlete:shaquille-o-neal",
+    "athlete:buck-williams",
+    "athlete:jerry-lucas",
+    "athlete:bob-pettit",
+    "athlete:charles-barkley",
+    "athlete:dikembe-mutombo",
+    "athlete:paul-silas"
    ]
   },
   {
@@ -3271,133 +799,33 @@
    "as_of": "Dec 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_highest-grossing_animated_films",
    "status": "approved",
+   "kind": "film",
+   "measure": "box_office_animated_list",
    "items": [
+    "film:ne-zha-2",
+    "film:zootopia-2",
+    "film:inside-out-2",
+    "film:lion-king-2019",
     {
-     "id": "b01",
-     "name": "Ne Zha 2",
-     "value": 2217758382.0,
-     "display": "$2.218B"
+     "key": "film:frozen-2",
+     "name": "Frozen II"
     },
-    {
-     "id": "b02",
-     "name": "Zootopia 2",
-     "value": 1870309291.0,
-     "display": "$1.870B"
-    },
-    {
-     "id": "b03",
-     "name": "Inside Out 2",
-     "value": 1698863816.0,
-     "display": "$1.699B"
-    },
-    {
-     "id": "b04",
-     "name": "The Lion King (2019)",
-     "value": 1662020819.0,
-     "display": "$1.662B"
-    },
-    {
-     "id": "b05",
-     "name": "Frozen II",
-     "value": 1451651316.0,
-     "display": "$1.452B"
-    },
-    {
-     "id": "b06",
-     "name": "The Super Mario Bros. Movie",
-     "value": 1360783214.0,
-     "display": "$1.361B"
-    },
-    {
-     "id": "b07",
-     "name": "Frozen",
-     "value": 1290000000.0,
-     "display": "$1.290B"
-    },
-    {
-     "id": "b08",
-     "name": "Incredibles 2",
-     "value": 1243225667.0,
-     "display": "$1.243B"
-    },
-    {
-     "id": "b09",
-     "name": "Minions",
-     "value": 1159457503.0,
-     "display": "$1.159B"
-    },
-    {
-     "id": "b10",
-     "name": "Toy Story 4",
-     "value": 1073841394.0,
-     "display": "$1.074B"
-    },
-    {
-     "id": "b11",
-     "name": "Toy Story 3",
-     "value": 1068879522.0,
-     "display": "$1.069B"
-    },
-    {
-     "id": "b12",
-     "name": "Moana 2",
-     "value": 1059269477.0,
-     "display": "$1.059B"
-    },
-    {
-     "id": "b13",
-     "name": "Despicable Me 3",
-     "value": 1034800131.0,
-     "display": "$1.035B"
-    },
-    {
-     "id": "b14",
-     "name": "Finding Dory",
-     "value": 1029266989.0,
-     "display": "$1.029B"
-    },
-    {
-     "id": "b15",
-     "name": "Zootopia",
-     "value": 1023784195.0,
-     "display": "$1.024B"
-    },
-    {
-     "id": "b16",
-     "name": "Despicable Me 4",
-     "value": 986706425.0,
-     "display": "$986.7M"
-    },
-    {
-     "id": "b17",
-     "name": "Despicable Me 2",
-     "value": 975216835.0,
-     "display": "$975.2M"
-    },
-    {
-     "id": "b18",
-     "name": "The Lion King (1994)",
-     "value": 970707763.0,
-     "display": "$970.7M"
-    },
-    {
-     "id": "b19",
-     "name": "Finding Nemo",
-     "value": 941637960.0,
-     "display": "$941.6M"
-    },
-    {
-     "id": "b20",
-     "name": "Minions: The Rise of Gru",
-     "value": 940482695.0,
-     "display": "$940.5M"
-    },
-    {
-     "id": "b21",
-     "name": "Shrek 2",
-     "value": 933848612.0,
-     "display": "$933.8M"
-    }
+    "film:super-mario-bros-movie",
+    "film:frozen",
+    "film:incredibles-2",
+    "film:minions",
+    "film:toy-story-4",
+    "film:toy-story-3",
+    "film:moana-2",
+    "film:despicable-me-3",
+    "film:finding-dory",
+    "film:zootopia",
+    "film:despicable-me-4",
+    "film:despicable-me-2",
+    "film:lion-king-1994",
+    "film:finding-nemo",
+    "film:minions-the-rise-of-gru",
+    "film:shrek-2"
    ]
   },
   {
@@ -3407,133 +835,30 @@
    "as_of": "Dec 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_natural_satellites",
    "status": "approved",
+   "kind": "moon",
+   "measure": "diameter",
    "items": [
-    {
-     "id": "b01",
-     "name": "Ganymede",
-     "value": 5268.0,
-     "display": "5,268 km"
-    },
-    {
-     "id": "b02",
-     "name": "Titan",
-     "value": 5150.0,
-     "display": "5,150 km"
-    },
-    {
-     "id": "b03",
-     "name": "Callisto",
-     "value": 4821.0,
-     "display": "4,821 km"
-    },
-    {
-     "id": "b04",
-     "name": "Io",
-     "value": 3643.0,
-     "display": "3,643 km"
-    },
-    {
-     "id": "b05",
-     "name": "The Moon",
-     "value": 3476.0,
-     "display": "3,476 km"
-    },
-    {
-     "id": "b06",
-     "name": "Europa",
-     "value": 3122.0,
-     "display": "3,122 km"
-    },
-    {
-     "id": "b07",
-     "name": "Triton",
-     "value": 2705.0,
-     "display": "2,705 km"
-    },
-    {
-     "id": "b08",
-     "name": "Titania",
-     "value": 1578.0,
-     "display": "1,578 km"
-    },
-    {
-     "id": "b09",
-     "name": "Rhea",
-     "value": 1528.0,
-     "display": "1,528 km"
-    },
-    {
-     "id": "b10",
-     "name": "Oberon",
-     "value": 1523.0,
-     "display": "1,523 km"
-    },
-    {
-     "id": "b11",
-     "name": "Iapetus",
-     "value": 1471.0,
-     "display": "1,471 km"
-    },
-    {
-     "id": "b12",
-     "name": "Umbriel",
-     "value": 1165.0,
-     "display": "1,165 km"
-    },
-    {
-     "id": "b13",
-     "name": "Ariel",
-     "value": 1158.0,
-     "display": "1,158 km"
-    },
-    {
-     "id": "b14",
-     "name": "Dione",
-     "value": 1123.0,
-     "display": "1,123 km"
-    },
-    {
-     "id": "b15",
-     "name": "Tethys",
-     "value": 1066.0,
-     "display": "1,066 km"
-    },
-    {
-     "id": "b16",
-     "name": "Enceladus",
-     "value": 504.0,
-     "display": "504 km"
-    },
-    {
-     "id": "b17",
-     "name": "Miranda",
-     "value": 472.0,
-     "display": "472 km"
-    },
-    {
-     "id": "b18",
-     "name": "Proteus",
-     "value": 420.0,
-     "display": "420 km"
-    },
-    {
-     "id": "b19",
-     "name": "Mimas",
-     "value": 396.0,
-     "display": "396 km"
-    },
-    {
-     "id": "b20",
-     "name": "Nereid",
-     "value": 340.0,
-     "display": "340 km"
-    },
-    {
-     "id": "b21",
-     "name": "Hyperion",
-     "value": 270.0,
-     "display": "270 km"
-    }
+    "moon:ganymede",
+    "moon:titan",
+    "moon:callisto",
+    "moon:io",
+    "moon:moon",
+    "moon:europa",
+    "moon:triton",
+    "moon:titania",
+    "moon:rhea",
+    "moon:oberon",
+    "moon:iapetus",
+    "moon:umbriel",
+    "moon:ariel",
+    "moon:dione",
+    "moon:tethys",
+    "moon:enceladus",
+    "moon:miranda",
+    "moon:proteus",
+    "moon:mimas",
+    "moon:nereid",
+    "moon:hyperion"
    ]
   },
   {
@@ -3543,133 +868,30 @@
    "as_of": "Dec 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_longest_suspension_bridge_spans",
    "status": "approved",
+   "kind": "bridge",
+   "measure": "main_span",
    "items": [
-    {
-     "id": "b01",
-     "name": "1915 Çanakkale (Turkey)",
-     "value": 2023.0,
-     "display": "2,023 m"
-    },
-    {
-     "id": "b02",
-     "name": "Akashi Kaikyo (Japan)",
-     "value": 1991.0,
-     "display": "1,991 m"
-    },
-    {
-     "id": "b03",
-     "name": "Nanjing Xianxin (China)",
-     "value": 1760.0,
-     "display": "1,760 m"
-    },
-    {
-     "id": "b04",
-     "name": "Yangsigang (China)",
-     "value": 1700.0,
-     "display": "1,700 m"
-    },
-    {
-     "id": "b05",
-     "name": "Nansha East (China)",
-     "value": 1688.0,
-     "display": "1,688 m"
-    },
-    {
-     "id": "b06",
-     "name": "Shenzhen–Zhongshan (China)",
-     "value": 1666.0,
-     "display": "1,666 m"
-    },
-    {
-     "id": "b07",
-     "name": "Xihoumen (China)",
-     "value": 1650.0,
-     "display": "1,650 m"
-    },
-    {
-     "id": "b08",
-     "name": "Great Belt (Denmark)",
-     "value": 1624.0,
-     "display": "1,624 m"
-    },
-    {
-     "id": "b09",
-     "name": "Ningyang (China)",
-     "value": 1560.0,
-     "display": "1,560 m"
-    },
-    {
-     "id": "b10",
-     "name": "Osman Gazi (Turkey)",
-     "value": 1550.0,
-     "display": "1,550 m"
-    },
-    {
-     "id": "b11",
-     "name": "Yi Sun-sin (South Korea)",
-     "value": 1545.0,
-     "display": "1,545 m"
-    },
-    {
-     "id": "b12",
-     "name": "Runyang (China)",
-     "value": 1490.0,
-     "display": "1,490 m"
-    },
-    {
-     "id": "b13",
-     "name": "Second Dongting Lake (China)",
-     "value": 1480.0,
-     "display": "1,480 m"
-    },
-    {
-     "id": "b14",
-     "name": "Shuangliu (China)",
-     "value": 1430.0,
-     "display": "1,430 m"
-    },
-    {
-     "id": "b15",
-     "name": "Huajiang Canyon (China)",
-     "value": 1420.0,
-     "display": "1,420 m"
-    },
-    {
-     "id": "b16",
-     "name": "Qixiashan (China)",
-     "value": 1418.0,
-     "display": "1,418 m"
-    },
-    {
-     "id": "b17",
-     "name": "Humber (UK)",
-     "value": 1410.0,
-     "display": "1,410 m"
-    },
-    {
-     "id": "b18",
-     "name": "Yavuz Sultan Selim (Turkey)",
-     "value": 1408.0,
-     "display": "1,408 m"
-    },
-    {
-     "id": "b19",
-     "name": "Jin'an Jinsha (China)",
-     "value": 1386.0,
-     "display": "1,386 m"
-    },
-    {
-     "id": "b20",
-     "name": "Jiangyin (China)",
-     "value": 1385.0,
-     "display": "1,385 m"
-    },
-    {
-     "id": "b21",
-     "name": "Tsing Ma (Hong Kong)",
-     "value": 1377.0,
-     "display": "1,377 m"
-    }
+    "bridge:1915-canakkale-turkey",
+    "bridge:akashi-kaikyo-japan",
+    "bridge:nanjing-xianxin-china",
+    "bridge:yangsigang-china",
+    "bridge:nansha-east-china",
+    "bridge:shenzhen-zhongshan-china",
+    "bridge:xihoumen-china",
+    "bridge:great-belt-denmark",
+    "bridge:ningyang-china",
+    "bridge:osman-gazi-turkey",
+    "bridge:yi-sun-sin-south-korea",
+    "bridge:runyang-china",
+    "bridge:second-dongting-lake-china",
+    "bridge:shuangliu-china",
+    "bridge:huajiang-canyon-china",
+    "bridge:qixiashan-china",
+    "bridge:humber-uk",
+    "bridge:yavuz-sultan-selim-turkey",
+    "bridge:jin-an-jinsha-china",
+    "bridge:jiangyin-china",
+    "bridge:tsing-ma-hong-kong"
    ]
   },
   {
@@ -3679,133 +901,30 @@
    "as_of": "IMF 2026 estimate",
    "source_url": "https://en.wikipedia.org/wiki/List_of_countries_by_GDP_(nominal)",
    "status": "approved",
+   "kind": "country",
+   "measure": "gdp",
    "items": [
-    {
-     "id": "b01",
-     "name": "United States",
-     "value": 32383920.0,
-     "display": "$32.38 trillion"
-    },
-    {
-     "id": "b02",
-     "name": "China",
-     "value": 20851593.0,
-     "display": "$20.85 trillion"
-    },
-    {
-     "id": "b03",
-     "name": "Germany",
-     "value": 5452858.0,
-     "display": "$5.45 trillion"
-    },
-    {
-     "id": "b04",
-     "name": "Japan",
-     "value": 4379253.0,
-     "display": "$4.38 trillion"
-    },
-    {
-     "id": "b05",
-     "name": "United Kingdom",
-     "value": 4264794.0,
-     "display": "$4.26 trillion"
-    },
-    {
-     "id": "b06",
-     "name": "India",
-     "value": 4153191.0,
-     "display": "$4.15 trillion"
-    },
-    {
-     "id": "b07",
-     "name": "France",
-     "value": 3596094.0,
-     "display": "$3.60 trillion"
-    },
-    {
-     "id": "b08",
-     "name": "Italy",
-     "value": 2738164.0,
-     "display": "$2.74 trillion"
-    },
-    {
-     "id": "b09",
-     "name": "Russia",
-     "value": 2656452.0,
-     "display": "$2.66 trillion"
-    },
-    {
-     "id": "b10",
-     "name": "Brazil",
-     "value": 2635912.0,
-     "display": "$2.64 trillion"
-    },
-    {
-     "id": "b11",
-     "name": "Canada",
-     "value": 2507340.0,
-     "display": "$2.51 trillion"
-    },
-    {
-     "id": "b12",
-     "name": "Australia",
-     "value": 2123963.0,
-     "display": "$2.12 trillion"
-    },
-    {
-     "id": "b13",
-     "name": "Mexico",
-     "value": 2120855.0,
-     "display": "$2.12 trillion"
-    },
-    {
-     "id": "b14",
-     "name": "Spain",
-     "value": 2091222.0,
-     "display": "$2.09 trillion"
-    },
-    {
-     "id": "b15",
-     "name": "South Korea",
-     "value": 1931008.0,
-     "display": "$1.93 trillion"
-    },
-    {
-     "id": "b16",
-     "name": "Turkey",
-     "value": 1640223.0,
-     "display": "$1.64 trillion"
-    },
-    {
-     "id": "b17",
-     "name": "Indonesia",
-     "value": 1539872.0,
-     "display": "$1.54 trillion"
-    },
-    {
-     "id": "b18",
-     "name": "Netherlands",
-     "value": 1449704.0,
-     "display": "$1.45 trillion"
-    },
-    {
-     "id": "b19",
-     "name": "Saudi Arabia",
-     "value": 1388676.0,
-     "display": "$1.39 trillion"
-    },
-    {
-     "id": "b20",
-     "name": "Switzerland",
-     "value": 1146911.0,
-     "display": "$1.15 trillion"
-    },
-    {
-     "id": "b21",
-     "name": "Poland",
-     "value": 1134248.0,
-     "display": "$1.13 trillion"
-    }
+    "country:united-states",
+    "country:china",
+    "country:germany",
+    "country:japan",
+    "country:united-kingdom",
+    "country:india",
+    "country:france",
+    "country:italy",
+    "country:russia",
+    "country:brazil",
+    "country:canada",
+    "country:australia",
+    "country:mexico",
+    "country:spain",
+    "country:south-korea",
+    "country:turkey",
+    "country:indonesia",
+    "country:netherlands",
+    "country:saudi-arabia",
+    "country:switzerland",
+    "country:poland"
    ]
   },
   {
@@ -3815,133 +934,30 @@
    "as_of": "FAO 2023",
    "source_url": "https://en.wikipedia.org/wiki/List_of_countries_by_coffee_production",
    "status": "approved",
+   "kind": "country",
+   "measure": "coffee_production",
    "items": [
-    {
-     "id": "b01",
-     "name": "Brazil",
-     "value": 3405267.0,
-     "display": "3,405,267 tonnes"
-    },
-    {
-     "id": "b02",
-     "name": "Vietnam",
-     "value": 1956782.0,
-     "display": "1,956,782 tonnes"
-    },
-    {
-     "id": "b03",
-     "name": "Indonesia",
-     "value": 760192.0,
-     "display": "760,192 tonnes"
-    },
-    {
-     "id": "b04",
-     "name": "Colombia",
-     "value": 680858.0,
-     "display": "680,858 tonnes"
-    },
-    {
-     "id": "b05",
-     "name": "Ethiopia",
-     "value": 559400.0,
-     "display": "559,400 tonnes"
-    },
-    {
-     "id": "b06",
-     "name": "Honduras",
-     "value": 384361.0,
-     "display": "384,361 tonnes"
-    },
-    {
-     "id": "b07",
-     "name": "Uganda",
-     "value": 384000.0,
-     "display": "384,000 tonnes"
-    },
-    {
-     "id": "b08",
-     "name": "Peru",
-     "value": 369551.0,
-     "display": "369,551 tonnes"
-    },
-    {
-     "id": "b09",
-     "name": "India",
-     "value": 332848.0,
-     "display": "332,848 tonnes"
-    },
-    {
-     "id": "b10",
-     "name": "Guatemala",
-     "value": 225327.0,
-     "display": "225,327 tonnes"
-    },
-    {
-     "id": "b11",
-     "name": "Mexico",
-     "value": 194916.0,
-     "display": "194,916 tonnes"
-    },
-    {
-     "id": "b12",
-     "name": "Laos",
-     "value": 177662.0,
-     "display": "177,662 tonnes"
-    },
-    {
-     "id": "b13",
-     "name": "Nicaragua",
-     "value": 143337.0,
-     "display": "143,337 tonnes"
-    },
-    {
-     "id": "b14",
-     "name": "China",
-     "value": 108000.0,
-     "display": "108,000 tonnes"
-    },
-    {
-     "id": "b15",
-     "name": "Ivory Coast",
-     "value": 91327.0,
-     "display": "91,327 tonnes"
-    },
-    {
-     "id": "b16",
-     "name": "Costa Rica",
-     "value": 78822.0,
-     "display": "78,822 tonnes"
-    },
-    {
-     "id": "b17",
-     "name": "Tanzania",
-     "value": 62917.0,
-     "display": "62,917 tonnes"
-    },
-    {
-     "id": "b18",
-     "name": "DR Congo",
-     "value": 62217.0,
-     "display": "62,217 tonnes"
-    },
-    {
-     "id": "b19",
-     "name": "Venezuela",
-     "value": 56381.0,
-     "display": "56,381 tonnes"
-    },
-    {
-     "id": "b20",
-     "name": "Madagascar",
-     "value": 49344.0,
-     "display": "49,344 tonnes"
-    },
-    {
-     "id": "b21",
-     "name": "Kenya",
-     "value": 48700.0,
-     "display": "48,700 tonnes"
-    }
+    "country:brazil",
+    "country:vietnam",
+    "country:indonesia",
+    "country:colombia",
+    "country:ethiopia",
+    "country:honduras",
+    "country:uganda",
+    "country:peru",
+    "country:india",
+    "country:guatemala",
+    "country:mexico",
+    "country:laos",
+    "country:nicaragua",
+    "country:china",
+    "country:ivory-coast",
+    "country:costa-rica",
+    "country:tanzania",
+    "country:dr-congo",
+    "country:venezuela",
+    "country:madagascar",
+    "country:kenya"
    ]
   },
   {
@@ -3951,133 +967,30 @@
    "as_of": "CIA World Factbook",
    "source_url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_length_of_coastline",
    "status": "approved",
+   "kind": "country",
+   "measure": "coastline",
    "items": [
-    {
-     "id": "b01",
-     "name": "Canada",
-     "value": 202080.0,
-     "display": "202,080 km"
-    },
-    {
-     "id": "b02",
-     "name": "Norway",
-     "value": 83281.0,
-     "display": "83,281 km"
-    },
-    {
-     "id": "b03",
-     "name": "Indonesia",
-     "value": 54716.0,
-     "display": "54,716 km"
-    },
-    {
-     "id": "b04",
-     "name": "Russia",
-     "value": 37653.0,
-     "display": "37,653 km"
-    },
-    {
-     "id": "b05",
-     "name": "Philippines",
-     "value": 36289.0,
-     "display": "36,289 km"
-    },
-    {
-     "id": "b06",
-     "name": "Japan",
-     "value": 29751.0,
-     "display": "29,751 km"
-    },
-    {
-     "id": "b07",
-     "name": "Australia",
-     "value": 25760.0,
-     "display": "25,760 km"
-    },
-    {
-     "id": "b08",
-     "name": "United States",
-     "value": 19924.0,
-     "display": "19,924 km"
-    },
-    {
-     "id": "b09",
-     "name": "New Zealand",
-     "value": 15134.0,
-     "display": "15,134 km"
-    },
-    {
-     "id": "b10",
-     "name": "Greece",
-     "value": 13676.0,
-     "display": "13,676 km"
-    },
-    {
-     "id": "b11",
-     "name": "United Kingdom",
-     "value": 12429.0,
-     "display": "12,429 km"
-    },
-    {
-     "id": "b12",
-     "name": "Mexico",
-     "value": 9330.0,
-     "display": "9,330 km"
-    },
-    {
-     "id": "b13",
-     "name": "Italy",
-     "value": 7600.0,
-     "display": "7,600 km"
-    },
-    {
-     "id": "b14",
-     "name": "Brazil",
-     "value": 7491.0,
-     "display": "7,491 km"
-    },
-    {
-     "id": "b15",
-     "name": "Denmark",
-     "value": 7314.0,
-     "display": "7,314 km"
-    },
-    {
-     "id": "b16",
-     "name": "Turkey",
-     "value": 7200.0,
-     "display": "7,200 km"
-    },
-    {
-     "id": "b17",
-     "name": "Chile",
-     "value": 6435.0,
-     "display": "6,435 km"
-    },
-    {
-     "id": "b18",
-     "name": "Micronesia",
-     "value": 6112.0,
-     "display": "6,112 km"
-    },
-    {
-     "id": "b19",
-     "name": "Croatia",
-     "value": 5835.0,
-     "display": "5,835 km"
-    },
-    {
-     "id": "b20",
-     "name": "Solomon Islands",
-     "value": 5313.0,
-     "display": "5,313 km"
-    },
-    {
-     "id": "b21",
-     "name": "Papua New Guinea",
-     "value": 5152.0,
-     "display": "5,152 km"
-    }
+    "country:canada",
+    "country:norway",
+    "country:indonesia",
+    "country:russia",
+    "country:philippines",
+    "country:japan",
+    "country:australia",
+    "country:united-states",
+    "country:new-zealand",
+    "country:greece",
+    "country:united-kingdom",
+    "country:mexico",
+    "country:italy",
+    "country:brazil",
+    "country:denmark",
+    "country:turkey",
+    "country:chile",
+    "country:micronesia",
+    "country:croatia",
+    "country:solomon-islands",
+    "country:papua-new-guinea"
    ]
   },
   {
@@ -4087,133 +1000,30 @@
    "as_of": "FAO 2022",
    "source_url": "https://en.wikipedia.org/wiki/List_of_countries_by_forest_area",
    "status": "approved",
+   "kind": "country",
+   "measure": "forest_area",
    "items": [
-    {
-     "id": "b01",
-     "name": "Russia",
-     "value": 8153116.0,
-     "display": "8,153,116 km²"
-    },
-    {
-     "id": "b02",
-     "name": "Brazil",
-     "value": 4941960.0,
-     "display": "4,941,960 km²"
-    },
-    {
-     "id": "b03",
-     "name": "Canada",
-     "value": 3468541.0,
-     "display": "3,468,541 km²"
-    },
-    {
-     "id": "b04",
-     "name": "United States",
-     "value": 3097950.0,
-     "display": "3,097,950 km²"
-    },
-    {
-     "id": "b05",
-     "name": "China",
-     "value": 2237373.0,
-     "display": "2,237,373 km²"
-    },
-    {
-     "id": "b06",
-     "name": "Australia",
-     "value": 1340051.0,
-     "display": "1,340,051 km²"
-    },
-    {
-     "id": "b07",
-     "name": "DR Congo",
-     "value": 1239525.0,
-     "display": "1,239,525 km²"
-    },
-    {
-     "id": "b08",
-     "name": "Indonesia",
-     "value": 909221.0,
-     "display": "909,221 km²"
-    },
-    {
-     "id": "b09",
-     "name": "India",
-     "value": 726928.0,
-     "display": "726,928 km²"
-    },
-    {
-     "id": "b10",
-     "name": "Peru",
-     "value": 719847.0,
-     "display": "719,847 km²"
-    },
-    {
-     "id": "b11",
-     "name": "Angola",
-     "value": 654973.0,
-     "display": "654,973 km²"
-    },
-    {
-     "id": "b12",
-     "name": "Mexico",
-     "value": 654365.0,
-     "display": "654,365 km²"
-    },
-    {
-     "id": "b13",
-     "name": "Colombia",
-     "value": 587433.0,
-     "display": "587,433 km²"
-    },
-    {
-     "id": "b14",
-     "name": "Bolivia",
-     "value": 504164.0,
-     "display": "504,164 km²"
-    },
-    {
-     "id": "b15",
-     "name": "Venezuela",
-     "value": 461268.0,
-     "display": "461,268 km²"
-    },
-    {
-     "id": "b16",
-     "name": "Tanzania",
-     "value": 448070.0,
-     "display": "448,070 km²"
-    },
-    {
-     "id": "b17",
-     "name": "Zambia",
-     "value": 444376.0,
-     "display": "444,376 km²"
-    },
-    {
-     "id": "b18",
-     "name": "Mozambique",
-     "value": 362673.0,
-     "display": "362,673 km²"
-    },
-    {
-     "id": "b19",
-     "name": "Papua New Guinea",
-     "value": 357887.0,
-     "display": "357,887 km²"
-    },
-    {
-     "id": "b20",
-     "name": "Argentina",
-     "value": 283552.0,
-     "display": "283,552 km²"
-    },
-    {
-     "id": "b21",
-     "name": "Sweden",
-     "value": 279800.0,
-     "display": "279,800 km²"
-    }
+    "country:russia",
+    "country:brazil",
+    "country:canada",
+    "country:united-states",
+    "country:china",
+    "country:australia",
+    "country:dr-congo",
+    "country:indonesia",
+    "country:india",
+    "country:peru",
+    "country:angola",
+    "country:mexico",
+    "country:colombia",
+    "country:bolivia",
+    "country:venezuela",
+    "country:tanzania",
+    "country:zambia",
+    "country:mozambique",
+    "country:papua-new-guinea",
+    "country:argentina",
+    "country:sweden"
    ]
   },
   {
@@ -4223,133 +1033,30 @@
    "as_of": "SIPRI 2025",
    "source_url": "https://en.wikipedia.org/wiki/List_of_countries_with_highest_military_expenditures",
    "status": "approved",
+   "kind": "country",
+   "measure": "military_spending",
    "items": [
-    {
-     "id": "b01",
-     "name": "United States",
-     "value": 954.0,
-     "display": "$954 billion"
-    },
-    {
-     "id": "b02",
-     "name": "China",
-     "value": 336.0,
-     "display": "$336 billion"
-    },
-    {
-     "id": "b03",
-     "name": "Russia",
-     "value": 190.0,
-     "display": "$190 billion"
-    },
-    {
-     "id": "b04",
-     "name": "Germany",
-     "value": 114.0,
-     "display": "$114 billion"
-    },
-    {
-     "id": "b05",
-     "name": "India",
-     "value": 92.1,
-     "display": "$92.1 billion"
-    },
-    {
-     "id": "b06",
-     "name": "United Kingdom",
-     "value": 89.0,
-     "display": "$89 billion"
-    },
-    {
-     "id": "b07",
-     "name": "Ukraine",
-     "value": 84.1,
-     "display": "$84.1 billion"
-    },
-    {
-     "id": "b08",
-     "name": "Saudi Arabia",
-     "value": 83.2,
-     "display": "$83.2 billion"
-    },
-    {
-     "id": "b09",
-     "name": "France",
-     "value": 68.0,
-     "display": "$68 billion"
-    },
-    {
-     "id": "b10",
-     "name": "Japan",
-     "value": 62.2,
-     "display": "$62.2 billion"
-    },
-    {
-     "id": "b11",
-     "name": "Israel",
-     "value": 48.3,
-     "display": "$48.3 billion"
-    },
-    {
-     "id": "b12",
-     "name": "Italy",
-     "value": 48.1,
-     "display": "$48.1 billion"
-    },
-    {
-     "id": "b13",
-     "name": "South Korea",
-     "value": 47.8,
-     "display": "$47.8 billion"
-    },
-    {
-     "id": "b14",
-     "name": "Poland",
-     "value": 46.8,
-     "display": "$46.8 billion"
-    },
-    {
-     "id": "b15",
-     "name": "Spain",
-     "value": 40.2,
-     "display": "$40.2 billion"
-    },
-    {
-     "id": "b16",
-     "name": "Canada",
-     "value": 37.5,
-     "display": "$37.5 billion"
-    },
-    {
-     "id": "b17",
-     "name": "Australia",
-     "value": 35.3,
-     "display": "$35.3 billion"
-    },
-    {
-     "id": "b18",
-     "name": "Turkey",
-     "value": 30.0,
-     "display": "$30 billion"
-    },
-    {
-     "id": "b19",
-     "name": "Netherlands",
-     "value": 28.9,
-     "display": "$28.9 billion"
-    },
-    {
-     "id": "b20",
-     "name": "Algeria",
-     "value": 25.4,
-     "display": "$25.4 billion"
-    },
-    {
-     "id": "b21",
-     "name": "Brazil",
-     "value": 23.9,
-     "display": "$23.9 billion"
-    }
+    "country:united-states",
+    "country:china",
+    "country:russia",
+    "country:germany",
+    "country:india",
+    "country:united-kingdom",
+    "country:ukraine",
+    "country:saudi-arabia",
+    "country:france",
+    "country:japan",
+    "country:israel",
+    "country:italy",
+    "country:south-korea",
+    "country:poland",
+    "country:spain",
+    "country:canada",
+    "country:australia",
+    "country:turkey",
+    "country:netherlands",
+    "country:algeria",
+    "country:brazil"
    ]
   },
   {
@@ -4359,133 +1066,30 @@
    "as_of": "US Census 2025 estimate",
    "source_url": "https://en.wikipedia.org/wiki/List_of_United_States_cities_by_population",
    "status": "approved",
+   "kind": "city",
+   "measure": "city_population",
    "items": [
-    {
-     "id": "b01",
-     "name": "New York",
-     "value": 8584629.0,
-     "display": "8,584,629"
-    },
-    {
-     "id": "b02",
-     "name": "Los Angeles",
-     "value": 3869089.0,
-     "display": "3,869,089"
-    },
-    {
-     "id": "b03",
-     "name": "Chicago",
-     "value": 2731585.0,
-     "display": "2,731,585"
-    },
-    {
-     "id": "b04",
-     "name": "Houston",
-     "value": 2397315.0,
-     "display": "2,397,315"
-    },
-    {
-     "id": "b05",
-     "name": "Phoenix",
-     "value": 1665481.0,
-     "display": "1,665,481"
-    },
-    {
-     "id": "b06",
-     "name": "Philadelphia",
-     "value": 1574281.0,
-     "display": "1,574,281"
-    },
-    {
-     "id": "b07",
-     "name": "San Antonio",
-     "value": 1548422.0,
-     "display": "1,548,422"
-    },
-    {
-     "id": "b08",
-     "name": "San Diego",
-     "value": 1406106.0,
-     "display": "1,406,106"
-    },
-    {
-     "id": "b09",
-     "name": "Dallas",
-     "value": 1329491.0,
-     "display": "1,329,491"
-    },
-    {
-     "id": "b10",
-     "name": "Fort Worth",
-     "value": 1028117.0,
-     "display": "1,028,117"
-    },
-    {
-     "id": "b11",
-     "name": "Jacksonville",
-     "value": 1017689.0,
-     "display": "1,017,689"
-    },
-    {
-     "id": "b12",
-     "name": "Austin",
-     "value": 1002632.0,
-     "display": "1,002,632"
-    },
-    {
-     "id": "b13",
-     "name": "San Jose",
-     "value": 989814.0,
-     "display": "989,814"
-    },
-    {
-     "id": "b14",
-     "name": "Charlotte",
-     "value": 964784.0,
-     "display": "964,784"
-    },
-    {
-     "id": "b15",
-     "name": "Columbus",
-     "value": 938396.0,
-     "display": "938,396"
-    },
-    {
-     "id": "b16",
-     "name": "Indianapolis",
-     "value": 901116.0,
-     "display": "901,116"
-    },
-    {
-     "id": "b17",
-     "name": "San Francisco",
-     "value": 826079.0,
-     "display": "826,079"
-    },
-    {
-     "id": "b18",
-     "name": "Seattle",
-     "value": 784777.0,
-     "display": "784,777"
-    },
-    {
-     "id": "b19",
-     "name": "Denver",
-     "value": 740613.0,
-     "display": "740,613"
-    },
-    {
-     "id": "b20",
-     "name": "Nashville",
-     "value": 721074.0,
-     "display": "721,074"
-    },
-    {
-     "id": "b21",
-     "name": "Oklahoma City",
-     "value": 719849.0,
-     "display": "719,849"
-    }
+    "city:new-york",
+    "city:los-angeles",
+    "city:chicago",
+    "city:houston",
+    "city:phoenix",
+    "city:philadelphia",
+    "city:san-antonio",
+    "city:san-diego",
+    "city:dallas",
+    "city:fort-worth",
+    "city:jacksonville",
+    "city:austin",
+    "city:san-jose",
+    "city:charlotte",
+    "city:columbus",
+    "city:indianapolis",
+    "city:san-francisco",
+    "city:seattle",
+    "city:denver",
+    "city:nashville",
+    "city:oklahoma"
    ]
   },
   {
@@ -4495,133 +1099,30 @@
    "as_of": "30 Jun 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_Major_League_Baseball_career_home_run_leaders",
    "status": "approved",
+   "kind": "athlete",
+   "measure": "home_runs",
    "items": [
-    {
-     "id": "b01",
-     "name": "Barry Bonds",
-     "value": 762.0,
-     "display": "762 home runs"
-    },
-    {
-     "id": "b02",
-     "name": "Hank Aaron",
-     "value": 755.0,
-     "display": "755 home runs"
-    },
-    {
-     "id": "b03",
-     "name": "Babe Ruth",
-     "value": 714.0,
-     "display": "714 home runs"
-    },
-    {
-     "id": "b04",
-     "name": "Albert Pujols",
-     "value": 703.0,
-     "display": "703 home runs"
-    },
-    {
-     "id": "b05",
-     "name": "Alex Rodriguez",
-     "value": 696.0,
-     "display": "696 home runs"
-    },
-    {
-     "id": "b06",
-     "name": "Willie Mays",
-     "value": 660.0,
-     "display": "660 home runs"
-    },
-    {
-     "id": "b07",
-     "name": "Ken Griffey Jr.",
-     "value": 630.0,
-     "display": "630 home runs"
-    },
-    {
-     "id": "b08",
-     "name": "Jim Thome",
-     "value": 612.0,
-     "display": "612 home runs"
-    },
-    {
-     "id": "b09",
-     "name": "Sammy Sosa",
-     "value": 609.0,
-     "display": "609 home runs"
-    },
-    {
-     "id": "b10",
-     "name": "Frank Robinson",
-     "value": 586.0,
-     "display": "586 home runs"
-    },
-    {
-     "id": "b11",
-     "name": "Mark McGwire",
-     "value": 583.0,
-     "display": "583 home runs"
-    },
-    {
-     "id": "b12",
-     "name": "Harmon Killebrew",
-     "value": 573.0,
-     "display": "573 home runs"
-    },
-    {
-     "id": "b13",
-     "name": "Rafael Palmeiro",
-     "value": 569.0,
-     "display": "569 home runs"
-    },
-    {
-     "id": "b14",
-     "name": "Reggie Jackson",
-     "value": 563.0,
-     "display": "563 home runs"
-    },
-    {
-     "id": "b15",
-     "name": "Manny Ramirez",
-     "value": 555.0,
-     "display": "555 home runs"
-    },
-    {
-     "id": "b16",
-     "name": "Mike Schmidt",
-     "value": 548.0,
-     "display": "548 home runs"
-    },
-    {
-     "id": "b17",
-     "name": "David Ortiz",
-     "value": 541.0,
-     "display": "541 home runs"
-    },
-    {
-     "id": "b18",
-     "name": "Mickey Mantle",
-     "value": 536.0,
-     "display": "536 home runs"
-    },
-    {
-     "id": "b19",
-     "name": "Jimmie Foxx",
-     "value": 534.0,
-     "display": "534 home runs"
-    },
-    {
-     "id": "b20",
-     "name": "Ted Williams",
-     "value": 521.0,
-     "display": "521 home runs"
-    },
-    {
-     "id": "b21",
-     "name": "Ernie Banks",
-     "value": 512.0,
-     "display": "512 home runs"
-    }
+    "athlete:barry-bonds",
+    "athlete:hank-aaron",
+    "athlete:babe-ruth",
+    "athlete:albert-pujols",
+    "athlete:alex-rodriguez",
+    "athlete:willie-mays",
+    "athlete:ken-griffey-jr",
+    "athlete:jim-thome",
+    "athlete:sammy-sosa",
+    "athlete:frank-robinson",
+    "athlete:mark-mcgwire",
+    "athlete:harmon-killebrew",
+    "athlete:rafael-palmeiro",
+    "athlete:reggie-jackson",
+    "athlete:manny-ramirez",
+    "athlete:mike-schmidt",
+    "athlete:david-ortiz",
+    "athlete:mickey-mantle",
+    "athlete:jimmie-foxx",
+    "athlete:ted-williams",
+    "athlete:ernie-banks"
    ]
   },
   {
@@ -4631,133 +1132,30 @@
    "as_of": "End of 2025-26 season",
    "source_url": "https://en.wikipedia.org/wiki/List_of_NBA_career_assists_leaders",
    "status": "approved",
+   "kind": "athlete",
+   "measure": "nba_assists",
    "items": [
-    {
-     "id": "b01",
-     "name": "John Stockton",
-     "value": 15806.0,
-     "display": "15,806 assists"
-    },
-    {
-     "id": "b02",
-     "name": "Chris Paul",
-     "value": 12552.0,
-     "display": "12,552 assists"
-    },
-    {
-     "id": "b03",
-     "name": "Jason Kidd",
-     "value": 12091.0,
-     "display": "12,091 assists"
-    },
-    {
-     "id": "b04",
-     "name": "Steve Nash",
-     "value": 10335.0,
-     "display": "10,335 assists"
-    },
-    {
-     "id": "b05",
-     "name": "Mark Jackson",
-     "value": 10334.0,
-     "display": "10,334 assists"
-    },
-    {
-     "id": "b06",
-     "name": "Magic Johnson",
-     "value": 10141.0,
-     "display": "10,141 assists"
-    },
-    {
-     "id": "b07",
-     "name": "Oscar Robertson",
-     "value": 9887.0,
-     "display": "9,887 assists"
-    },
-    {
-     "id": "b08",
-     "name": "Isiah Thomas",
-     "value": 9061.0,
-     "display": "9,061 assists"
-    },
-    {
-     "id": "b09",
-     "name": "Gary Payton",
-     "value": 8966.0,
-     "display": "8,966 assists"
-    },
-    {
-     "id": "b10",
-     "name": "Andre Miller",
-     "value": 8524.0,
-     "display": "8,524 assists"
-    },
-    {
-     "id": "b11",
-     "name": "Rod Strickland",
-     "value": 7987.0,
-     "display": "7,987 assists"
-    },
-    {
-     "id": "b12",
-     "name": "Rajon Rondo",
-     "value": 7584.0,
-     "display": "7,584 assists"
-    },
-    {
-     "id": "b13",
-     "name": "Maurice Cheeks",
-     "value": 7392.0,
-     "display": "7,392 assists"
-    },
-    {
-     "id": "b14",
-     "name": "Lenny Wilkens",
-     "value": 7211.0,
-     "display": "7,211 assists"
-    },
-    {
-     "id": "b15",
-     "name": "Terry Porter",
-     "value": 7160.0,
-     "display": "7,160 assists"
-    },
-    {
-     "id": "b16",
-     "name": "Tim Hardaway",
-     "value": 7095.0,
-     "display": "7,095 assists"
-    },
-    {
-     "id": "b17",
-     "name": "Tony Parker",
-     "value": 7036.0,
-     "display": "7,036 assists"
-    },
-    {
-     "id": "b18",
-     "name": "Bob Cousy",
-     "value": 6955.0,
-     "display": "6,955 assists"
-    },
-    {
-     "id": "b19",
-     "name": "Guy Rodgers",
-     "value": 6917.0,
-     "display": "6,917 assists"
-    },
-    {
-     "id": "b20",
-     "name": "Deron Williams",
-     "value": 6819.0,
-     "display": "6,819 assists"
-    },
-    {
-     "id": "b21",
-     "name": "Muggsy Bogues",
-     "value": 6726.0,
-     "display": "6,726 assists"
-    }
+    "athlete:john-stockton",
+    "athlete:chris-paul",
+    "athlete:jason-kidd",
+    "athlete:steve-nash",
+    "athlete:mark-jackson",
+    "athlete:magic-johnson",
+    "athlete:oscar-robertson",
+    "athlete:isiah-thomas",
+    "athlete:gary-payton",
+    "athlete:andre-miller",
+    "athlete:rod-strickland",
+    "athlete:rajon-rondo",
+    "athlete:maurice-cheeks",
+    "athlete:lenny-wilkens",
+    "athlete:terry-porter",
+    "athlete:tim-hardaway",
+    "athlete:tony-parker",
+    "athlete:bob-cousy",
+    "athlete:guy-rodgers",
+    "athlete:deron-williams",
+    "athlete:muggsy-bogues"
    ]
   },
   {
@@ -4767,133 +1165,30 @@
    "as_of": "Dec 2026",
    "source_url": "https://www.hockey-reference.com/leaders/points_career.html",
    "status": "approved",
+   "kind": "athlete",
+   "measure": "nhl_points",
    "items": [
-    {
-     "id": "b01",
-     "name": "Wayne Gretzky",
-     "value": 2857.0,
-     "display": "2,857 points"
-    },
-    {
-     "id": "b02",
-     "name": "Jaromír Jágr",
-     "value": 1921.0,
-     "display": "1,921 points"
-    },
-    {
-     "id": "b03",
-     "name": "Mark Messier",
-     "value": 1887.0,
-     "display": "1,887 points"
-    },
-    {
-     "id": "b04",
-     "name": "Gordie Howe",
-     "value": 1850.0,
-     "display": "1,850 points"
-    },
-    {
-     "id": "b05",
-     "name": "Ron Francis",
-     "value": 1798.0,
-     "display": "1,798 points"
-    },
-    {
-     "id": "b06",
-     "name": "Marcel Dionne",
-     "value": 1771.0,
-     "display": "1,771 points"
-    },
-    {
-     "id": "b07",
-     "name": "Steve Yzerman",
-     "value": 1755.0,
-     "display": "1,755 points"
-    },
-    {
-     "id": "b08",
-     "name": "Mario Lemieux",
-     "value": 1723.0,
-     "display": "1,723 points"
-    },
-    {
-     "id": "b09",
-     "name": "Joe Sakic",
-     "value": 1641.0,
-     "display": "1,641 points"
-    },
-    {
-     "id": "b10",
-     "name": "Phil Esposito",
-     "value": 1590.0,
-     "display": "1,590 points"
-    },
-    {
-     "id": "b11",
-     "name": "Ray Bourque",
-     "value": 1579.0,
-     "display": "1,579 points"
-    },
-    {
-     "id": "b12",
-     "name": "Joe Thornton",
-     "value": 1539.0,
-     "display": "1,539 points"
-    },
-    {
-     "id": "b13",
-     "name": "Mark Recchi",
-     "value": 1533.0,
-     "display": "1,533 points"
-    },
-    {
-     "id": "b14",
-     "name": "Paul Coffey",
-     "value": 1531.0,
-     "display": "1,531 points"
-    },
-    {
-     "id": "b15",
-     "name": "Stan Mikita",
-     "value": 1467.0,
-     "display": "1,467 points"
-    },
-    {
-     "id": "b16",
-     "name": "Teemu Selänne",
-     "value": 1457.0,
-     "display": "1,457 points"
-    },
-    {
-     "id": "b17",
-     "name": "Bryan Trottier",
-     "value": 1425.0,
-     "display": "1,425 points"
-    },
-    {
-     "id": "b18",
-     "name": "Adam Oates",
-     "value": 1420.0,
-     "display": "1,420 points"
-    },
-    {
-     "id": "b19",
-     "name": "Doug Gilmour",
-     "value": 1414.0,
-     "display": "1,414 points"
-    },
-    {
-     "id": "b20",
-     "name": "Dale Hawerchuk",
-     "value": 1409.0,
-     "display": "1,409 points"
-    },
-    {
-     "id": "b21",
-     "name": "Jari Kurri",
-     "value": 1398.0,
-     "display": "1,398 points"
-    }
+    "athlete:wayne-gretzky",
+    "athlete:jaromir-jagr",
+    "athlete:mark-messier",
+    "athlete:gordie-howe",
+    "athlete:ron-francis",
+    "athlete:marcel-dionne",
+    "athlete:steve-yzerman",
+    "athlete:mario-lemieux",
+    "athlete:joe-sakic",
+    "athlete:phil-esposito",
+    "athlete:ray-bourque",
+    "athlete:joe-thornton",
+    "athlete:mark-recchi",
+    "athlete:paul-coffey",
+    "athlete:stan-mikita",
+    "athlete:teemu-selanne",
+    "athlete:bryan-trottier",
+    "athlete:adam-oates",
+    "athlete:doug-gilmour",
+    "athlete:dale-hawerchuk",
+    "athlete:jari-kurri"
    ]
   },
   {
@@ -4903,133 +1198,30 @@
    "as_of": "Ethnologue 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers",
    "status": "approved",
+   "kind": "language",
+   "measure": "speakers",
    "items": [
-    {
-     "id": "b01",
-     "name": "English",
-     "value": 1493.0,
-     "display": "1,493 million"
-    },
-    {
-     "id": "b02",
-     "name": "Mandarin Chinese",
-     "value": 1183.0,
-     "display": "1,183 million"
-    },
-    {
-     "id": "b03",
-     "name": "Hindi",
-     "value": 611.0,
-     "display": "611 million"
-    },
-    {
-     "id": "b04",
-     "name": "Spanish",
-     "value": 561.0,
-     "display": "561 million"
-    },
-    {
-     "id": "b05",
-     "name": "Standard Arabic",
-     "value": 335.0,
-     "display": "335 million"
-    },
-    {
-     "id": "b06",
-     "name": "French",
-     "value": 334.0,
-     "display": "334 million"
-    },
-    {
-     "id": "b07",
-     "name": "Bengali",
-     "value": 274.0,
-     "display": "274 million"
-    },
-    {
-     "id": "b08",
-     "name": "Portuguese",
-     "value": 269.0,
-     "display": "269 million"
-    },
-    {
-     "id": "b09",
-     "name": "Indonesian",
-     "value": 255.0,
-     "display": "255 million"
-    },
-    {
-     "id": "b10",
-     "name": "Urdu",
-     "value": 246.0,
-     "display": "246 million"
-    },
-    {
-     "id": "b11",
-     "name": "Russian",
-     "value": 210.0,
-     "display": "210 million"
-    },
-    {
-     "id": "b12",
-     "name": "German",
-     "value": 133.0,
-     "display": "133 million"
-    },
-    {
-     "id": "b13",
-     "name": "Japanese",
-     "value": 126.0,
-     "display": "126 million"
-    },
-    {
-     "id": "b14",
-     "name": "Nigerian Pidgin",
-     "value": 121.0,
-     "display": "121 million"
-    },
-    {
-     "id": "b15",
-     "name": "Egyptian Arabic",
-     "value": 118.0,
-     "display": "118 million"
-    },
-    {
-     "id": "b16",
-     "name": "Marathi",
-     "value": 99.0,
-     "display": "99 million"
-    },
-    {
-     "id": "b17",
-     "name": "Vietnamese",
-     "value": 97.0,
-     "display": "97 million"
-    },
-    {
-     "id": "b18",
-     "name": "Telugu",
-     "value": 96.0,
-     "display": "96 million"
-    },
-    {
-     "id": "b19",
-     "name": "Swahili",
-     "value": 95.0,
-     "display": "95 million"
-    },
-    {
-     "id": "b20",
-     "name": "Hausa",
-     "value": 94.0,
-     "display": "94 million"
-    },
-    {
-     "id": "b21",
-     "name": "Western Punjabi",
-     "value": 90.0,
-     "display": "90 million"
-    }
+    "language:english",
+    "language:mandarin-chinese",
+    "language:hindi",
+    "language:spanish",
+    "language:standard-arabic",
+    "language:french",
+    "language:bengali",
+    "language:portuguese",
+    "language:indonesian",
+    "language:urdu",
+    "language:russian",
+    "language:german",
+    "language:japanese",
+    "language:nigerian-pidgin",
+    "language:egyptian-arabic",
+    "language:marathi",
+    "language:vietnamese",
+    "language:telugu",
+    "language:swahili",
+    "language:hausa",
+    "language:western-punjabi"
    ]
   },
   {
@@ -5039,133 +1231,30 @@
    "as_of": "Dec 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_longest_railway_tunnels",
    "status": "approved",
+   "kind": "tunnel",
+   "measure": "length",
    "items": [
-    {
-     "id": "b01",
-     "name": "Gotthard Base (Switzerland)",
-     "value": 57.104,
-     "display": "57.104 km"
-    },
-    {
-     "id": "b02",
-     "name": "Seikan (Japan)",
-     "value": 53.85,
-     "display": "53.85 km"
-    },
-    {
-     "id": "b03",
-     "name": "Channel Tunnel (UK–France)",
-     "value": 50.45,
-     "display": "50.45 km"
-    },
-    {
-     "id": "b04",
-     "name": "Yulhyeon (South Korea)",
-     "value": 50.3,
-     "display": "50.3 km"
-    },
-    {
-     "id": "b05",
-     "name": "Shanghai Airport (China)",
-     "value": 40.188,
-     "display": "40.188 km"
-    },
-    {
-     "id": "b06",
-     "name": "Songshan Lake (China)",
-     "value": 38.813,
-     "display": "38.813 km"
-    },
-    {
-     "id": "b07",
-     "name": "Shenzhen–Hong Kong (China)",
-     "value": 35.655,
-     "display": "35.655 km"
-    },
-    {
-     "id": "b08",
-     "name": "Lötschberg Base (Switzerland)",
-     "value": 34.576,
-     "display": "34.576 km"
-    },
-    {
-     "id": "b09",
-     "name": "Koralm (Austria)",
-     "value": 32.9,
-     "display": "32.9 km"
-    },
-    {
-     "id": "b10",
-     "name": "New Guanjiao (China)",
-     "value": 32.645,
-     "display": "32.645 km"
-    },
-    {
-     "id": "b11",
-     "name": "Guadarrama (Spain)",
-     "value": 28.418,
-     "display": "28.418 km"
-    },
-    {
-     "id": "b12",
-     "name": "Ping'an (China)",
-     "value": 28.398,
-     "display": "28.398 km"
-    },
-    {
-     "id": "b13",
-     "name": "West Qinling (China)",
-     "value": 28.236,
-     "display": "28.236 km"
-    },
-    {
-     "id": "b14",
-     "name": "Taihang (China)",
-     "value": 27.848,
-     "display": "27.848 km"
-    },
-    {
-     "id": "b15",
-     "name": "Hakkoda (Japan)",
-     "value": 26.445,
-     "display": "26.445 km"
-    },
-    {
-     "id": "b16",
-     "name": "Iwate-Ichinohe (Japan)",
-     "value": 25.81,
-     "display": "25.81 km"
-    },
-    {
-     "id": "b17",
-     "name": "Musil (South Korea)",
-     "value": 25.08,
-     "display": "25.08 km"
-    },
-    {
-     "id": "b18",
-     "name": "Pajares Base (Spain)",
-     "value": 24.6,
-     "display": "24.6 km"
-    },
-    {
-     "id": "b19",
-     "name": "Wienerwald (Austria)",
-     "value": 23.844,
-     "display": "23.844 km"
-    },
-    {
-     "id": "b20",
-     "name": "South Lüliangshan (China)",
-     "value": 23.47,
-     "display": "23.47 km"
-    },
-    {
-     "id": "b21",
-     "name": "Desheng (China)",
-     "value": 22.943,
-     "display": "22.943 km"
-    }
+    "tunnel:gotthard-base-switzerland",
+    "tunnel:seikan-japan",
+    "tunnel:channel-tunnel-uk-france",
+    "tunnel:yulhyeon-south-korea",
+    "tunnel:shanghai-airport-china",
+    "tunnel:songshan-lake-china",
+    "tunnel:shenzhen-hong-kong-china",
+    "tunnel:lotschberg-base-switzerland",
+    "tunnel:koralm-austria",
+    "tunnel:new-guanjiao-china",
+    "tunnel:guadarrama-spain",
+    "tunnel:ping-an-china",
+    "tunnel:west-qinling-china",
+    "tunnel:taihang-china",
+    "tunnel:hakkoda-japan",
+    "tunnel:iwate-ichinohe-japan",
+    "tunnel:musil-south-korea",
+    "tunnel:pajares-base-spain",
+    "tunnel:wienerwald-austria",
+    "tunnel:south-luliangshan-china",
+    "tunnel:desheng-china"
    ]
   },
   {
@@ -5175,133 +1264,30 @@
    "as_of": "Dec 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_deserts_by_area",
    "status": "approved",
+   "kind": "desert",
+   "measure": "area_km2",
    "items": [
-    {
-     "id": "b01",
-     "name": "Antarctic",
-     "value": 14200000.0,
-     "display": "14,200,000 km²"
-    },
-    {
-     "id": "b02",
-     "name": "Arctic",
-     "value": 13900000.0,
-     "display": "13,900,000 km²"
-    },
-    {
-     "id": "b03",
-     "name": "Sahara",
-     "value": 9200000.0,
-     "display": "9,200,000 km²"
-    },
-    {
-     "id": "b04",
-     "name": "Arabian",
-     "value": 2330000.0,
-     "display": "2,330,000 km²"
-    },
-    {
-     "id": "b05",
-     "name": "Great Australian",
-     "value": 1371000.0,
-     "display": "1,371,000 km²"
-    },
-    {
-     "id": "b06",
-     "name": "Gobi",
-     "value": 1295000.0,
-     "display": "1,295,000 km²"
-    },
-    {
-     "id": "b07",
-     "name": "Kalahari",
-     "value": 900000.0,
-     "display": "900,000 km²"
-    },
-    {
-     "id": "b08",
-     "name": "Patagonian",
-     "value": 673000.0,
-     "display": "673,000 km²"
-    },
-    {
-     "id": "b09",
-     "name": "Syrian",
-     "value": 500000.0,
-     "display": "500,000 km²"
-    },
-    {
-     "id": "b10",
-     "name": "Great Basin",
-     "value": 492000.0,
-     "display": "492,000 km²"
-    },
-    {
-     "id": "b11",
-     "name": "Chihuahuan",
-     "value": 450000.0,
-     "display": "450,000 km²"
-    },
-    {
-     "id": "b12",
-     "name": "Karakum",
-     "value": 350000.0,
-     "display": "350,000 km²"
-    },
-    {
-     "id": "b13",
-     "name": "Taklamakan",
-     "value": 337000.0,
-     "display": "337,000 km²"
-    },
-    {
-     "id": "b14",
-     "name": "Sonoran",
-     "value": 310000.0,
-     "display": "310,000 km²"
-    },
-    {
-     "id": "b15",
-     "name": "Kyzylkum",
-     "value": 300000.0,
-     "display": "300,000 km²"
-    },
-    {
-     "id": "b16",
-     "name": "Thar",
-     "value": 264091.0,
-     "display": "264,091 km²"
-    },
-    {
-     "id": "b17",
-     "name": "Ogaden",
-     "value": 200000.0,
-     "display": "200,000 km²"
-    },
-    {
-     "id": "b18",
-     "name": "Registan",
-     "value": 146000.0,
-     "display": "146,000 km²"
-    },
-    {
-     "id": "b19",
-     "name": "Atacama",
-     "value": 140000.0,
-     "display": "140,000 km²"
-    },
-    {
-     "id": "b20",
-     "name": "Danakil",
-     "value": 136956.0,
-     "display": "136,956 km²"
-    },
-    {
-     "id": "b21",
-     "name": "Mojave",
-     "value": 124000.0,
-     "display": "124,000 km²"
-    }
+    "desert:antarctic",
+    "desert:arctic",
+    "desert:sahara",
+    "desert:arabian",
+    "desert:great-australian",
+    "desert:gobi",
+    "desert:kalahari",
+    "desert:patagonian",
+    "desert:syrian",
+    "desert:great-basin",
+    "desert:chihuahuan",
+    "desert:karakum",
+    "desert:taklamakan",
+    "desert:sonoran",
+    "desert:kyzylkum",
+    "desert:thar",
+    "desert:ogaden",
+    "desert:registan",
+    "desert:atacama",
+    "desert:danakil",
+    "desert:mojave"
    ]
   },
   {
@@ -5311,133 +1297,45 @@
    "as_of": "Dec 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_lakes_by_depth",
    "status": "approved",
+   "kind": "lake",
+   "measure": "depth",
    "items": [
     {
-     "id": "b01",
-     "name": "Baikal",
-     "value": 1642.0,
-     "display": "1,642 m"
+     "key": "lake:baikal",
+     "name": "Baikal"
     },
     {
-     "id": "b02",
-     "name": "Tanganyika",
-     "value": 1470.0,
-     "display": "1,470 m"
+     "key": "lake:tanganyika",
+     "name": "Tanganyika"
     },
+    "lake:caspian-sea",
     {
-     "id": "b03",
-     "name": "Caspian Sea",
-     "value": 1025.0,
-     "display": "1,025 m"
+     "key": "lake:vostok",
+     "name": "Vostok"
     },
+    "lake:o-higgins-san-martin",
+    "lake:argentino",
     {
-     "id": "b04",
-     "name": "Vostok",
-     "value": 900.0,
-     "display": "900 m"
+     "key": "lake:malawi",
+     "name": "Malawi"
     },
+    "lake:issyk-kul",
     {
-     "id": "b05",
-     "name": "O'Higgins–San Martín",
-     "value": 799.0,
-     "display": "799 m"
+     "key": "lake:great-slave",
+     "name": "Great Slave"
     },
-    {
-     "id": "b06",
-     "name": "Argentino",
-     "value": 719.0,
-     "display": "719 m"
-    },
-    {
-     "id": "b07",
-     "name": "Malawi",
-     "value": 706.0,
-     "display": "706 m"
-    },
-    {
-     "id": "b08",
-     "name": "Issyk-Kul",
-     "value": 668.0,
-     "display": "668 m"
-    },
-    {
-     "id": "b09",
-     "name": "Great Slave",
-     "value": 614.0,
-     "display": "614 m"
-    },
-    {
-     "id": "b10",
-     "name": "Crater Lake",
-     "value": 594.0,
-     "display": "594 m"
-    },
-    {
-     "id": "b11",
-     "name": "Matano",
-     "value": 590.0,
-     "display": "590 m"
-    },
-    {
-     "id": "b12",
-     "name": "General Carrera",
-     "value": 586.0,
-     "display": "586 m"
-    },
-    {
-     "id": "b13",
-     "name": "Hornindalsvatnet",
-     "value": 514.0,
-     "display": "514 m"
-    },
-    {
-     "id": "b14",
-     "name": "Quesnel",
-     "value": 511.0,
-     "display": "511 m"
-    },
-    {
-     "id": "b15",
-     "name": "Toba",
-     "value": 505.0,
-     "display": "505 m"
-    },
-    {
-     "id": "b16",
-     "name": "Tahoe",
-     "value": 501.0,
-     "display": "501 m"
-    },
-    {
-     "id": "b17",
-     "name": "Salvatnet",
-     "value": 482.0,
-     "display": "482 m"
-    },
-    {
-     "id": "b18",
-     "name": "Kivu",
-     "value": 480.0,
-     "display": "480 m"
-    },
-    {
-     "id": "b19",
-     "name": "Nahuel Huapi",
-     "value": 464.0,
-     "display": "464 m"
-    },
-    {
-     "id": "b20",
-     "name": "Hauroko",
-     "value": 462.0,
-     "display": "462 m"
-    },
-    {
-     "id": "b21",
-     "name": "Cochrane",
-     "value": 460.0,
-     "display": "460 m"
-    }
+    "lake:crater",
+    "lake:matano",
+    "lake:general-carrera",
+    "lake:hornindalsvatnet",
+    "lake:quesnel",
+    "lake:toba",
+    "lake:tahoe",
+    "lake:salvatnet",
+    "lake:kivu",
+    "lake:nahuel-huapi",
+    "lake:hauroko",
+    "lake:cochrane"
    ]
   },
   {
@@ -5447,132 +1345,74 @@
    "as_of": "Dec 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_lakes_by_volume",
    "status": "approved",
+   "kind": "lake",
+   "measure": "volume",
    "items": [
+    "lake:caspian-sea",
     {
-     "id": "b01",
-     "name": "Caspian Sea",
-     "value": 78200.0,
-     "display": "78,200 km³"
+     "key": "lake:baikal",
+     "name": "Baikal"
     },
     {
-     "id": "b02",
-     "name": "Baikal",
-     "value": 23610.0,
-     "display": "23,610 km³"
+     "key": "lake:tanganyika",
+     "name": "Tanganyika"
     },
     {
-     "id": "b03",
-     "name": "Tanganyika",
-     "value": 18750.0,
-     "display": "18,750 km³"
+     "key": "lake:superior",
+     "name": "Superior"
     },
     {
-     "id": "b04",
-     "name": "Superior",
-     "value": 12070.0,
-     "display": "12,070 km³"
+     "key": "lake:malawi",
+     "name": "Malawi"
     },
     {
-     "id": "b05",
-     "name": "Malawi",
-     "value": 8640.0,
-     "display": "8,640 km³"
+     "key": "lake:vostok",
+     "name": "Vostok"
     },
     {
-     "id": "b06",
-     "name": "Vostok",
-     "value": 5400.0,
-     "display": "5,400 km³"
+     "key": "lake:michigan",
+     "name": "Michigan"
     },
     {
-     "id": "b07",
-     "name": "Michigan",
-     "value": 4930.0,
-     "display": "4,930 km³"
+     "key": "lake:huron",
+     "name": "Huron"
     },
     {
-     "id": "b08",
-     "name": "Huron",
-     "value": 3520.0,
-     "display": "3,520 km³"
+     "key": "lake:victoria",
+     "name": "Victoria"
     },
     {
-     "id": "b09",
-     "name": "Victoria",
-     "value": 2420.0,
-     "display": "2,420 km³"
+     "key": "lake:great-bear",
+     "name": "Great Bear"
+    },
+    "lake:issyk-kul",
+    {
+     "key": "lake:ontario",
+     "name": "Ontario"
     },
     {
-     "id": "b10",
-     "name": "Great Bear",
-     "value": 2234.0,
-     "display": "2,234 km³"
+     "key": "lake:great-slave",
+     "name": "Great Slave"
     },
     {
-     "id": "b11",
-     "name": "Issyk-Kul",
-     "value": 1736.0,
-     "display": "1,736 km³"
+     "key": "lake:titicaca",
+     "name": "Titicaca"
     },
     {
-     "id": "b12",
-     "name": "Ontario",
-     "value": 1631.0,
-     "display": "1,631 km³"
+     "key": "lake:ladoga",
+     "name": "Ladoga"
     },
+    "lake:general-carrera",
+    "lake:kivu",
+    "lake:van",
     {
-     "id": "b13",
-     "name": "Great Slave",
-     "value": 1115.0,
-     "display": "1,115 km³"
+     "key": "lake:erie",
+     "name": "Erie"
     },
+    "lake:khovsgol",
     {
-     "id": "b14",
-     "name": "Titicaca",
-     "value": 896.0,
-     "display": "896 km³"
-    },
-    {
-     "id": "b15",
-     "name": "Ladoga",
-     "value": 837.0,
-     "display": "837 km³"
-    },
-    {
-     "id": "b16",
-     "name": "General Carrera",
-     "value": 740.0,
-     "display": "740 km³"
-    },
-    {
-     "id": "b17",
-     "name": "Kivu",
-     "value": 648.0,
-     "display": "648 km³"
-    },
-    {
-     "id": "b18",
-     "name": "Van",
-     "value": 642.0,
-     "display": "642 km³"
-    },
-    {
-     "id": "b19",
-     "name": "Erie",
-     "value": 488.0,
-     "display": "488 km³"
-    },
-    {
-     "id": "b20",
-     "name": "Khövsgöl",
-     "value": 381.0,
-     "display": "381 km³"
-    },
-    {
-     "id": "b21",
-     "name": "Winnipeg",
-     "value": 294.0,
-     "display": "294 km³"
+     "key": "lake:winnipeg",
+     "name": "Winnipeg"
     }
    ]
   },
@@ -5583,133 +1423,30 @@
    "as_of": "23 Oct 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_most-followed_TikTok_accounts",
    "status": "approved",
+   "kind": "person",
+   "measure": "tiktok_followers",
    "items": [
-    {
-     "id": "b01",
-     "name": "Khaby Lame",
-     "value": 163.0,
-     "display": "163 million"
-    },
-    {
-     "id": "b02",
-     "name": "Charli D'Amelio",
-     "value": 160.3,
-     "display": "160.3 million"
-    },
-    {
-     "id": "b03",
-     "name": "MrBeast",
-     "value": 145.9,
-     "display": "145.9 million"
-    },
-    {
-     "id": "b04",
-     "name": "TikTok",
-     "value": 96.7,
-     "display": "96.7 million"
-    },
-    {
-     "id": "b05",
-     "name": "Bella Poarch",
-     "value": 91.5,
-     "display": "91.5 million"
-    },
-    {
-     "id": "b06",
-     "name": "Addison Rae",
-     "value": 87.6,
-     "display": "87.6 million"
-    },
-    {
-     "id": "b07",
-     "name": "Willie Salim",
-     "value": 87.3,
-     "display": "87.3 million"
-    },
-    {
-     "id": "b08",
-     "name": "Zach King",
-     "value": 86.8,
-     "display": "86.8 million"
-    },
-    {
-     "id": "b09",
-     "name": "FIFA World Cup",
-     "value": 84.7,
-     "display": "84.7 million"
-    },
-    {
-     "id": "b10",
-     "name": "Kimberly Loaiza",
-     "value": 83.5,
-     "display": "83.5 million"
-    },
-    {
-     "id": "b11",
-     "name": "BTS",
-     "value": 81.0,
-     "display": "81 million"
-    },
-    {
-     "id": "b12",
-     "name": "The Rock",
-     "value": 79.7,
-     "display": "79.7 million"
-    },
-    {
-     "id": "b13",
-     "name": "Will Smith",
-     "value": 77.9,
-     "display": "77.9 million"
-    },
-    {
-     "id": "b14",
-     "name": "Real Madrid",
-     "value": 77.1,
-     "display": "77.1 million"
-    },
-    {
-     "id": "b15",
-     "name": "Domelipa",
-     "value": 75.3,
-     "display": "75.3 million"
-    },
-    {
-     "id": "b16",
-     "name": "Billie Eilish",
-     "value": 74.8,
-     "display": "74.8 million"
-    },
-    {
-     "id": "b17",
-     "name": "Vilmei",
-     "value": 73.7,
-     "display": "73.7 million"
-    },
-    {
-     "id": "b18",
-     "name": "CZN Burak",
-     "value": 73.3,
-     "display": "73.3 million"
-    },
-    {
-     "id": "b19",
-     "name": "FC Barcelona",
-     "value": 72.5,
-     "display": "72.5 million"
-    },
-    {
-     "id": "b20",
-     "name": "Lamine Yamal",
-     "value": 70.5,
-     "display": "70.5 million"
-    },
-    {
-     "id": "b21",
-     "name": "Jason Derulo",
-     "value": 66.3,
-     "display": "66.3 million"
-    }
+    "person:khaby-lame",
+    "person:charli-d-amelio",
+    "person:mrbeast",
+    "person:tiktok",
+    "person:bella-poarch",
+    "person:addison-rae",
+    "person:willie-salim",
+    "person:zach-king",
+    "person:fifa-world-cup",
+    "person:kimberly-loaiza",
+    "person:bts",
+    "person:rock",
+    "person:will-smith",
+    "person:real-madrid",
+    "person:domelipa",
+    "person:billie-eilish",
+    "person:vilmei",
+    "person:czn-burak",
+    "person:fc-barcelona",
+    "person:lamine-yamal",
+    "person:jason-derulo"
    ]
   },
   {
@@ -5719,133 +1456,30 @@
    "as_of": "27 Aug 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_most-followed_X_accounts",
    "status": "approved",
+   "kind": "person",
+   "measure": "x_followers",
    "items": [
-    {
-     "id": "b01",
-     "name": "Elon Musk",
-     "value": 241.5,
-     "display": "241.5 million"
-    },
-    {
-     "id": "b02",
-     "name": "Barack Obama",
-     "value": 119.0,
-     "display": "119 million"
-    },
-    {
-     "id": "b03",
-     "name": "Cristiano Ronaldo",
-     "value": 114.0,
-     "display": "114 million"
-    },
-    {
-     "id": "b04",
-     "name": "Donald Trump",
-     "value": 111.7,
-     "display": "111.7 million"
-    },
-    {
-     "id": "b05",
-     "name": "Narendra Modi",
-     "value": 107.1,
-     "display": "107.1 million"
-    },
-    {
-     "id": "b06",
-     "name": "Rihanna",
-     "value": 98.5,
-     "display": "98.5 million"
-    },
-    {
-     "id": "b07",
-     "name": "NASA",
-     "value": 92.3,
-     "display": "92.3 million"
-    },
-    {
-     "id": "b08",
-     "name": "Justin Bieber",
-     "value": 91.7,
-     "display": "91.7 million"
-    },
-    {
-     "id": "b09",
-     "name": "Katy Perry",
-     "value": 89.6,
-     "display": "89.6 million"
-    },
-    {
-     "id": "b10",
-     "name": "Taylor Swift",
-     "value": 83.5,
-     "display": "83.5 million"
-    },
-    {
-     "id": "b11",
-     "name": "Lady Gaga",
-     "value": 75.0,
-     "display": "75 million"
-    },
-    {
-     "id": "b12",
-     "name": "Virat Kohli",
-     "value": 72.7,
-     "display": "72.7 million"
-    },
-    {
-     "id": "b13",
-     "name": "Kim Kardashian",
-     "value": 70.7,
-     "display": "70.7 million"
-    },
-    {
-     "id": "b14",
-     "name": "YouTube",
-     "value": 68.8,
-     "display": "68.8 million"
-    },
-    {
-     "id": "b15",
-     "name": "Neymar",
-     "value": 65.7,
-     "display": "65.7 million"
-    },
-    {
-     "id": "b16",
-     "name": "Bill Gates",
-     "value": 64.8,
-     "display": "64.8 million"
-    },
-    {
-     "id": "b17",
-     "name": "Selena Gomez",
-     "value": 62.6,
-     "display": "62.6 million"
-    },
-    {
-     "id": "b18",
-     "name": "Ellen DeGeneres",
-     "value": 62.3,
-     "display": "62.3 million"
-    },
-    {
-     "id": "b19",
-     "name": "CNN",
-     "value": 61.8,
-     "display": "61.8 million"
-    },
-    {
-     "id": "b20",
-     "name": "X",
-     "value": 60.7,
-     "display": "60.7 million"
-    },
-    {
-     "id": "b21",
-     "name": "CNN Breaking News",
-     "value": 60.0,
-     "display": "60 million"
-    }
+    "person:elon-musk",
+    "person:barack-obama",
+    "person:cristiano-ronaldo",
+    "person:donald-trump",
+    "person:narendra-modi",
+    "person:rihanna",
+    "person:nasa",
+    "person:justin-bieber",
+    "person:katy-perry",
+    "person:taylor-swift",
+    "person:lady-gaga",
+    "person:virat-kohli",
+    "person:kim-kardashian",
+    "person:youtube",
+    "person:neymar",
+    "person:bill-gates",
+    "person:selena-gomez",
+    "person:ellen-degeneres",
+    "person:cnn",
+    "person:x",
+    "person:cnn-breaking-news"
    ]
   },
   {
@@ -5855,133 +1489,30 @@
    "as_of": "2023",
    "source_url": "https://en.wikipedia.org/wiki/List_of_countries_by_carbon_dioxide_emissions",
    "status": "approved",
+   "kind": "country",
+   "measure": "co2_emissions",
    "items": [
-    {
-     "id": "b01",
-     "name": "China",
-     "value": 13259.64,
-     "display": "13,260 million tonnes"
-    },
-    {
-     "id": "b02",
-     "name": "United States",
-     "value": 4682.04,
-     "display": "4,682 million tonnes"
-    },
-    {
-     "id": "b03",
-     "name": "India",
-     "value": 2955.18,
-     "display": "2,955 million tonnes"
-    },
-    {
-     "id": "b04",
-     "name": "Russia",
-     "value": 2069.5,
-     "display": "2,070 million tonnes"
-    },
-    {
-     "id": "b05",
-     "name": "Japan",
-     "value": 944.76,
-     "display": "945 million tonnes"
-    },
-    {
-     "id": "b06",
-     "name": "Iran",
-     "value": 778.8,
-     "display": "779 million tonnes"
-    },
-    {
-     "id": "b07",
-     "name": "Indonesia",
-     "value": 674.54,
-     "display": "675 million tonnes"
-    },
-    {
-     "id": "b08",
-     "name": "Saudi Arabia",
-     "value": 622.91,
-     "display": "623 million tonnes"
-    },
-    {
-     "id": "b09",
-     "name": "Germany",
-     "value": 582.95,
-     "display": "583 million tonnes"
-    },
-    {
-     "id": "b10",
-     "name": "Canada",
-     "value": 575.01,
-     "display": "575 million tonnes"
-    },
-    {
-     "id": "b11",
-     "name": "South Korea",
-     "value": 573.54,
-     "display": "574 million tonnes"
-    },
-    {
-     "id": "b12",
-     "name": "Mexico",
-     "value": 487.09,
-     "display": "487 million tonnes"
-    },
-    {
-     "id": "b13",
-     "name": "Brazil",
-     "value": 479.5,
-     "display": "480 million tonnes"
-    },
-    {
-     "id": "b14",
-     "name": "Turkey",
-     "value": 438.32,
-     "display": "438 million tonnes"
-    },
-    {
-     "id": "b15",
-     "name": "South Africa",
-     "value": 397.37,
-     "display": "397 million tonnes"
-    },
-    {
-     "id": "b16",
-     "name": "Australia",
-     "value": 373.62,
-     "display": "374 million tonnes"
-    },
-    {
-     "id": "b17",
-     "name": "Vietnam",
-     "value": 372.95,
-     "display": "373 million tonnes"
-    },
-    {
-     "id": "b18",
-     "name": "Italy",
-     "value": 305.49,
-     "display": "305 million tonnes"
-    },
-    {
-     "id": "b19",
-     "name": "United Kingdom",
-     "value": 302.1,
-     "display": "302 million tonnes"
-    },
-    {
-     "id": "b20",
-     "name": "Poland",
-     "value": 286.91,
-     "display": "287 million tonnes"
-    },
-    {
-     "id": "b21",
-     "name": "Malaysia",
-     "value": 283.32,
-     "display": "283 million tonnes"
-    }
+    "country:china",
+    "country:united-states",
+    "country:india",
+    "country:russia",
+    "country:japan",
+    "country:iran",
+    "country:indonesia",
+    "country:saudi-arabia",
+    "country:germany",
+    "country:canada",
+    "country:south-korea",
+    "country:mexico",
+    "country:brazil",
+    "country:turkey",
+    "country:south-africa",
+    "country:australia",
+    "country:vietnam",
+    "country:italy",
+    "country:united-kingdom",
+    "country:poland",
+    "country:malaysia"
    ]
   },
   {
@@ -5991,133 +1522,30 @@
    "as_of": "2025",
    "source_url": "https://www.worldometers.info/oil/oil-production-by-country/",
    "status": "approved",
+   "kind": "country",
+   "measure": "oil_production",
    "items": [
-    {
-     "id": "b01",
-     "name": "United States",
-     "value": 23612127.0,
-     "display": "23,612,127"
-    },
-    {
-     "id": "b02",
-     "name": "Saudi Arabia",
-     "value": 11213958.0,
-     "display": "11,213,958"
-    },
-    {
-     "id": "b03",
-     "name": "Russia",
-     "value": 10534548.0,
-     "display": "10,534,548"
-    },
-    {
-     "id": "b04",
-     "name": "Canada",
-     "value": 6256639.0,
-     "display": "6,256,639"
-    },
-    {
-     "id": "b05",
-     "name": "China",
-     "value": 5446189.0,
-     "display": "5,446,189"
-    },
-    {
-     "id": "b06",
-     "name": "Iran",
-     "value": 4768756.0,
-     "display": "4,768,756"
-    },
-    {
-     "id": "b07",
-     "name": "Brazil",
-     "value": 4655066.0,
-     "display": "4,655,066"
-    },
-    {
-     "id": "b08",
-     "name": "Iraq",
-     "value": 4500343.0,
-     "display": "4,500,343"
-    },
-    {
-     "id": "b09",
-     "name": "United Arab Emirates",
-     "value": 4339251.0,
-     "display": "4,339,251"
-    },
-    {
-     "id": "b10",
-     "name": "Kuwait",
-     "value": 2804974.0,
-     "display": "2,804,974"
-    },
-    {
-     "id": "b11",
-     "name": "Kazakhstan",
-     "value": 2149550.0,
-     "display": "2,149,550"
-    },
-    {
-     "id": "b12",
-     "name": "Norway",
-     "value": 2051848.0,
-     "display": "2,051,848"
-    },
-    {
-     "id": "b13",
-     "name": "Qatar",
-     "value": 1878330.0,
-     "display": "1,878,330"
-    },
-    {
-     "id": "b14",
-     "name": "Mexico",
-     "value": 1869381.0,
-     "display": "1,869,381"
-    },
-    {
-     "id": "b15",
-     "name": "Nigeria",
-     "value": 1675090.0,
-     "display": "1,675,090"
-    },
-    {
-     "id": "b16",
-     "name": "Algeria",
-     "value": 1404096.0,
-     "display": "1,404,096"
-    },
-    {
-     "id": "b17",
-     "name": "Libya",
-     "value": 1382022.0,
-     "display": "1,382,022"
-    },
-    {
-     "id": "b18",
-     "name": "Angola",
-     "value": 1059432.0,
-     "display": "1,059,432"
-    },
-    {
-     "id": "b19",
-     "name": "Venezuela",
-     "value": 1011862.0,
-     "display": "1,011,862"
-    },
-    {
-     "id": "b20",
-     "name": "Oman",
-     "value": 1011409.0,
-     "display": "1,011,409"
-    },
-    {
-     "id": "b21",
-     "name": "India",
-     "value": 990278.0,
-     "display": "990,278"
-    }
+    "country:united-states",
+    "country:saudi-arabia",
+    "country:russia",
+    "country:canada",
+    "country:china",
+    "country:iran",
+    "country:brazil",
+    "country:iraq",
+    "country:united-arab-emirates",
+    "country:kuwait",
+    "country:kazakhstan",
+    "country:norway",
+    "country:qatar",
+    "country:mexico",
+    "country:nigeria",
+    "country:algeria",
+    "country:libya",
+    "country:angola",
+    "country:venezuela",
+    "country:oman",
+    "country:india"
    ]
   },
   {
@@ -6127,133 +1555,30 @@
    "as_of": "Dec 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
    "status": "approved",
+   "kind": "stadium",
+   "measure": "capacity",
    "items": [
-    {
-     "id": "b01",
-     "name": "Narendra Modi (Ahmedabad)",
-     "value": 132000.0,
-     "display": "132,000 seats"
-    },
-    {
-     "id": "b02",
-     "name": "Rungrado May Day (Pyongyang)",
-     "value": 113281.0,
-     "display": "113,281 seats"
-    },
-    {
-     "id": "b03",
-     "name": "Michigan Stadium",
-     "value": 107601.0,
-     "display": "107,601 seats"
-    },
-    {
-     "id": "b04",
-     "name": "Beaver Stadium (Penn State)",
-     "value": 106572.0,
-     "display": "106,572 seats"
-    },
-    {
-     "id": "b05",
-     "name": "Ohio Stadium",
-     "value": 102780.0,
-     "display": "102,780 seats"
-    },
-    {
-     "id": "b06",
-     "name": "Kyle Field (Texas A&M)",
-     "value": 102733.0,
-     "display": "102,733 seats"
-    },
-    {
-     "id": "b07",
-     "name": "Tiger Stadium (LSU)",
-     "value": 102321.0,
-     "display": "102,321 seats"
-    },
-    {
-     "id": "b08",
-     "name": "Neyland Stadium (Tennessee)",
-     "value": 101915.0,
-     "display": "101,915 seats"
-    },
-    {
-     "id": "b09",
-     "name": "Texas Memorial Stadium",
-     "value": 100119.0,
-     "display": "100,119 seats"
-    },
-    {
-     "id": "b10",
-     "name": "Bryant–Denny (Alabama)",
-     "value": 100077.0,
-     "display": "100,077 seats"
-    },
-    {
-     "id": "b11",
-     "name": "Melbourne Cricket Ground",
-     "value": 100024.0,
-     "display": "100,024 seats"
-    },
-    {
-     "id": "b12",
-     "name": "Camp Nou (Barcelona)",
-     "value": 99354.0,
-     "display": "99,354 seats"
-    },
-    {
-     "id": "b13",
-     "name": "FNB Stadium (Johannesburg)",
-     "value": 94736.0,
-     "display": "94,736 seats"
-    },
-    {
-     "id": "b14",
-     "name": "Misr Stadium (Egypt)",
-     "value": 93940.0,
-     "display": "93,940 seats"
-    },
-    {
-     "id": "b15",
-     "name": "Sanford Stadium (Georgia)",
-     "value": 93033.0,
-     "display": "93,033 seats"
-    },
-    {
-     "id": "b16",
-     "name": "Cotton Bowl (Dallas)",
-     "value": 92100.0,
-     "display": "92,100 seats"
-    },
-    {
-     "id": "b17",
-     "name": "Wembley (London)",
-     "value": 90000.0,
-     "display": "90,000 seats"
-    },
-    {
-     "id": "b18",
-     "name": "Rose Bowl (Pasadena)",
-     "value": 89702.0,
-     "display": "89,702 seats"
-    },
-    {
-     "id": "b19",
-     "name": "Lusail (Qatar)",
-     "value": 88966.0,
-     "display": "88,966 seats"
-    },
-    {
-     "id": "b20",
-     "name": "Ben Hill Griffin (Florida)",
-     "value": 88548.0,
-     "display": "88,548 seats"
-    },
-    {
-     "id": "b21",
-     "name": "Jordan–Hare (Auburn)",
-     "value": 88043.0,
-     "display": "88,043 seats"
-    }
+    "stadium:narendra-modi-ahmedabad",
+    "stadium:rungrado-may-day-pyongyang",
+    "stadium:michigan-stadium",
+    "stadium:beaver-stadium-penn-state",
+    "stadium:ohio-stadium",
+    "stadium:kyle-field-texas-a-m",
+    "stadium:tiger-stadium-lsu",
+    "stadium:neyland-stadium-tennessee",
+    "stadium:texas-memorial-stadium",
+    "stadium:bryant-denny-alabama",
+    "stadium:melbourne-cricket-ground",
+    "stadium:camp-nou-barcelona",
+    "stadium:fnb-stadium-johannesburg",
+    "stadium:misr-stadium-egypt",
+    "stadium:sanford-stadium-georgia",
+    "stadium:cotton-bowl-dallas",
+    "stadium:wembley-london",
+    "stadium:rose-bowl-pasadena",
+    "stadium:lusail-qatar",
+    "stadium:ben-hill-griffin-florida",
+    "stadium:jordan-hare-auburn"
    ]
   },
   {
@@ -6263,133 +1588,30 @@
    "as_of": "Dec 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_tallest_statues",
    "status": "approved",
+   "kind": "statue",
+   "measure": "height",
    "items": [
-    {
-     "id": "b01",
-     "name": "Statue of Unity (India)",
-     "value": 182.0,
-     "display": "182 m"
-    },
-    {
-     "id": "b02",
-     "name": "Spring Temple Buddha (China)",
-     "value": 128.0,
-     "display": "128 m"
-    },
-    {
-     "id": "b03",
-     "name": "Laykyun Sekkya (Myanmar)",
-     "value": 115.8,
-     "display": "115.8 m"
-    },
-    {
-     "id": "b04",
-     "name": "Statue of Belief (India)",
-     "value": 106.0,
-     "display": "106 m"
-    },
-    {
-     "id": "b05",
-     "name": "Ushiku Daibutsu (Japan)",
-     "value": 100.0,
-     "display": "100 m"
-    },
-    {
-     "id": "b06",
-     "name": "Guishan Guanyin (China)",
-     "value": 99.0,
-     "display": "99 m"
-    },
-    {
-     "id": "b07",
-     "name": "Tower of Peace (Philippines)",
-     "value": 98.15,
-     "display": "98.15 m"
-    },
-    {
-     "id": "b08",
-     "name": "Great Buddha of Thailand",
-     "value": 93.0,
-     "display": "93 m"
-    },
-    {
-     "id": "b09",
-     "name": "Sendai Daikannon (Japan)",
-     "value": 92.0,
-     "display": "92 m"
-    },
-    {
-     "id": "b10",
-     "name": "Kita no Miyako Kannon (Japan)",
-     "value": 88.0,
-     "display": "88 m"
-    },
-    {
-     "id": "b11",
-     "name": "The Motherland Calls (Russia)",
-     "value": 85.0,
-     "display": "85 m"
-    },
-    {
-     "id": "b12",
-     "name": "Ling Shan Grand Buddha (China)",
-     "value": 79.0,
-     "display": "79 m"
-    },
-    {
-     "id": "b13",
-     "name": "Guanyin of Nanshan (China)",
-     "value": 78.0,
-     "display": "78 m"
-    },
-    {
-     "id": "b14",
-     "name": "Kyaikhto-area Buddha (Myanmar)",
-     "value": 77.9,
-     "display": "77.9 m"
-    },
-    {
-     "id": "b15",
-     "name": "Garuda Wisnu Kencana (Indonesia)",
-     "value": 76.0,
-     "display": "76 m"
-    },
-    {
-     "id": "b16",
-     "name": "Phra Buddha Chok (Thailand)",
-     "value": 75.0,
-     "display": "75 m"
-    },
-    {
-     "id": "b17",
-     "name": "Bodhi Tahtaung Sitting Buddha (Myanmar)",
-     "value": 74.0,
-     "display": "74 m"
-    },
-    {
-     "id": "b18",
-     "name": "Kaga Kannon (Japan)",
-     "value": 73.0,
-     "display": "73 m"
-    },
-    {
-     "id": "b19",
-     "name": "Confucius of Mount Ni (China)",
-     "value": 72.0,
-     "display": "72 m"
-    },
-    {
-     "id": "b20",
-     "name": "Leshan Giant Buddha (China)",
-     "value": 71.0,
-     "display": "71 m"
-    },
-    {
-     "id": "b21",
-     "name": "Chao Mae Kuan Im (Thailand)",
-     "value": 69.0,
-     "display": "69 m"
-    }
+    "statue:statue-of-unity-india",
+    "statue:spring-temple-buddha-china",
+    "statue:laykyun-sekkya-myanmar",
+    "statue:statue-of-belief-india",
+    "statue:ushiku-daibutsu-japan",
+    "statue:guishan-guanyin-china",
+    "statue:tower-of-peace-philippines",
+    "statue:great-buddha-of-thailand",
+    "statue:sendai-daikannon-japan",
+    "statue:kita-no-miyako-kannon-japan",
+    "statue:motherland-calls-russia",
+    "statue:ling-shan-grand-buddha-china",
+    "statue:guanyin-of-nanshan-china",
+    "statue:kyaikhto-area-buddha-myanmar",
+    "statue:garuda-wisnu-kencana-indonesia",
+    "statue:phra-buddha-chok-thailand",
+    "statue:bodhi-tahtaung-sitting-buddha-myanmar",
+    "statue:kaga-kannon-japan",
+    "statue:confucius-of-mount-ni-china",
+    "statue:leshan-giant-buddha-china",
+    "statue:chao-mae-kuan-im-thailand"
    ]
   }
  ]

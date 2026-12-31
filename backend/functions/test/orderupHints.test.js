@@ -3,7 +3,7 @@ const assert = require('node:assert');
 const { RANKS, hintFor, unitsOf } = require('../lib/orderupHints');
 const { buildDay, freshRun, view, judge } = require('../lib/orderupService');
 const { seeded } = require('../lib/orderupRandom');
-const topics = require('../data/orderup-topics.json').topics;
+const topics = require('../lib/orderupPool').seedTopics();
 
 test('the true value is inside the range for every item in every topic', () => {
   const random = seeded(1);

@@ -1,90 +1,31 @@
 {
- "2026-12-28": [
-  "largest-cities",
-  "tallest-buildings"
- ],
- "2026-12-29": [
-  "highest-grossing-films"
- ],
- "2026-12-30": [
-  "planet-moons"
- ],
- "2026-12-31": [
-  "longest-rivers"
- ],
- "2027-01-01": [
-  "spotify-streams"
- ],
- "2027-01-02": [
-  "game-consoles"
- ],
- "2027-01-03": [
-  "highest-mountains"
- ],
- "2027-01-04": [
-  "animated-films"
- ],
- "2027-01-05": [
-  "nba-points"
- ],
- "2027-01-06": [
-  "largest-islands"
- ],
- "2027-01-07": [
-  "youtube-views"
- ],
- "2027-01-08": [
-  "richest-people"
- ],
- "2027-01-09": [
-  "busiest-airports"
- ],
- "2027-01-10": [
-  "video-games"
- ],
- "2027-01-11": [
-  "suspension-bridges"
- ],
- "2027-01-12": [
-  "largest-lakes"
- ],
- "2027-01-13": [
-  "nba-rebounds"
- ],
- "2027-01-14": [
-  "youtube-subscribers"
- ],
- "2027-01-15": [
-  "nfl-rushing"
- ],
- "2027-01-16": [
-  "country-population"
- ],
- "2027-01-17": [
-  "company-revenue"
- ],
- "2027-01-18": [
-  "us-state-population"
- ],
- "2027-01-19": [
-  "nfl-passing"
- ],
- "2027-01-20": [
-  "country-area"
- ],
- "2027-01-21": [
-  "instagram-followers"
- ],
- "2027-01-22": [
-  "us-state-area"
- ],
- "2027-01-23": [
-  "us-cities"
- ],
- "2027-01-24": [
-  "country-gdp"
- ],
- "2027-01-25": [
-  "mlb-home-runs"
- ]
+ "2026-12-28": ["largest-cities","tallest-buildings"],
+ "2026-12-29": ["highest-grossing-films"],
+ "2026-12-30": ["planet-moons"],
+ "2026-12-31": ["longest-rivers"],
+ "2027-01-01": ["spotify-streams"],
+ "2027-01-02": ["game-consoles"],
+ "2027-01-03": ["highest-mountains"],
+ "2027-01-04": ["rail-tunnels"],
+ "2027-01-05": ["nba-points"],
+ "2027-01-06": ["largest-islands"],
+ "2027-01-07": ["stadiums"],
+ "2027-01-08": ["richest-people"],
+ "2027-01-09": ["busiest-airports"],
+ "2027-01-10": ["video-games"],
+ "2027-01-11": ["suspension-bridges"],
+ "2027-01-12": ["largest-lakes"],
+ "2027-01-13": ["nhl-points"],
+ "2027-01-14": ["youtube-subscribers"],
+ "2027-01-15": ["nfl-rushing"],
+ "2027-01-16": ["country-population"],
+ "2027-01-17": ["company-revenue"],
+ "2027-01-18": ["us-state-population"],
+ "2027-01-19": ["nfl-passing"],
+ "2027-01-20": ["languages"],
+ "2027-01-21": ["instagram-followers"],
+ "2027-01-22": ["tallest-buildings"],
+ "2027-01-23": ["us-cities"],
+ "2027-01-24": ["tallest-statues"],
+ "2027-01-25": ["mlb-home-runs"]
 }

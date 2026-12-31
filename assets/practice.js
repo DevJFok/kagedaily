@@ -94,7 +94,7 @@
   };
 
   // The closing popup: reset or go to today's puzzle.
-  api.home = function () { root.location.href = '../index.html'; };
+  api.home = function () { root.location.href = '/'; };
 
   api.finished = function (title, text) {
     api.popup({ title: title, text: text, actions: [

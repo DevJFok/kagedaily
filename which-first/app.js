@@ -393,7 +393,7 @@
 
   function bind() {
     $('play-daily').addEventListener('click', function () { startDaily(); });
-    $('home-link').addEventListener('click', function () { location.href = '../index.html'; });
+    $('home-link').addEventListener('click', function () { location.href = '/'; });
     $('how-btn').addEventListener('click', function () { $('how').hidden = false; });
     $('closeHow').addEventListener('click', function () { $('how').hidden = true; });
     $('closeHowBtn').addEventListener('click', function () { $('how').hidden = true; });
@@ -402,7 +402,7 @@
     $('closeRoundResult').addEventListener('click', dismissRoundResult);
     $('continueRound').addEventListener('click', dismissRoundResult);
     $('closeEnd').addEventListener('click', function () { $('end').hidden = true; });
-    $('homeEnd').addEventListener('click', function () { location.href = '../index.html'; });
+    $('homeEnd').addEventListener('click', function () { location.href = '/'; });
     $('againEnd').addEventListener('click', function () {
       if (!ALLOW_REPLAY) return;
       $('end').hidden = true;

@@ -90,7 +90,7 @@
       card.appendChild(row);
     });
     var go = el('a', 'pill', 'Check the leaderboard');
-    go.href = 'leaderboard.html';
+    go.href = '/leaderboard';
     card.appendChild(go);
     return card;
   }
@@ -145,7 +145,7 @@
       var left = el('p', 'countdown', clock(toMidnight(new Date())));
       wait.appendChild(left);
       var go = el('a', 'pill', 'Check the leaderboard');
-      go.href = 'leaderboard.html';
+      go.href = '/leaderboard';
       wait.appendChild(go);
       hero.appendChild(wait);
       var before = toMidnight(new Date());

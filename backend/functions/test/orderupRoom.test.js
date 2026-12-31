@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const room = require('../lib/orderupRoom');
 const { stackOf, buildDay, readyTopics } = require('../lib/orderupService');
-const seed = require('../data/orderup-topics.json').topics.map((t, i) => ({ ...t, seq: i + 1 }));
+const seed = require('../lib/orderupPool').seedTopics().map((t, i) => ({ ...t, seq: i + 1 }));
 
 const today = { date: '2026-12-27', topics: [{ topic_id: seed[0].id }] };
 

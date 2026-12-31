@@ -186,11 +186,6 @@ const remoteChanged = edit('entendre/remote.js', (s) =>
   }
 }
 
-
-// These three moved from entendre/ to assets/. A copy stays at the old address for one release, so pages a
-// browser has cached still work.
-for (const f of ['firebase-config.js', 'account.js', 'appcheck.js']) fs.copyFileSync(path.join(OUT, 'assets', f), path.join(OUT, 'entendre', f));
-
 // One canonical address per page, so copies served at other addresses (kagedaily.web.app, trailing
 // slashes, query strings) are not counted as duplicate pages.
 const CANONICAL = {
