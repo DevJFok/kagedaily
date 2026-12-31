@@ -219,7 +219,9 @@ exports.dailyTotals = onRequest({ region: 'us-central1', cors: false, maxInstanc
         const found = await admin.auth().getUsers(uids.slice(i, i + 100).map((uid) => ({ uid })));
         for (const u of found.users) if (u.customClaims && u.customClaims.admin === true) admins.add(u.uid);
       }
-      hit = { at: Date.now(), games: dailyTotals.countTotals({ starts, runs, rows, admins }) };
+      const owners = await Promise.all(dailyTotals.COUNTED_PLAYERS
+        .map(async (name) => ((await db.doc(`handles/${name}`).get()).data() || {}).uid));
+      hit = { at: Date.now(), games: dailyTotals.countTotals({ starts, runs, rows, admins, counted: dailyTotals.countedUids(rows, owners) }) };
       totalsCache.set(date, hit);
     }
     res.set('Cache-Control', 'public, max-age=300, s-maxage=600');
