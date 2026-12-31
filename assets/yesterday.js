@@ -333,7 +333,7 @@
     nums.appendChild(rank.box);
     nums.appendChild(run.box);
     body.appendChild(nums);
-    run.b.textContent = streak(opts.days(view === 'overall' ? null : view), opts.today);
+    run.b.textContent = demo ? 5 : streak(opts.days(view === 'overall' ? null : view), opts.today);
     var foot = el('div', 'yd-foot');
     body.appendChild(foot);
     // Read out only once, at the end.
