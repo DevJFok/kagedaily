@@ -683,6 +683,16 @@
     if ($('againEnd')) $('againEnd').hidden = !ALLOW_REPLAY;
   }
 
+  // The next game not yet played today; no button once all are done.
+  function showNextGame() {
+    var date = root.StaircaseDaily.gameDate(new Date());
+    var next = (root.KD_GAMES || []).filter(function (g) {
+      return g.status === 'live' && g.id !== 'staircase' && getJson(g.played_key, []).indexOf(date) < 0;
+    })[0];
+    $('nextGame').hidden = !next;
+    if (next) $('nextGame').onclick = function () { root.location.href = '../' + next.path; };
+  }
+
   function finish() {
     if (state.finished || !state.daily) return;
     state.finished = true;
@@ -700,6 +710,7 @@
     if (num) num.textContent = String(total);
     $('saveNote').textContent = '';
     showRecord(total);
+    showNextGame();
     $('end').hidden = false;
     showCurve(total);
     showExamples();
@@ -719,6 +730,7 @@
     $('finalTotal').textContent = String(total);
     $('saveNote').textContent = '';
     showRecord(total);
+    showNextGame();
     $('end').hidden = false;
     root.ScoreCurve.show({ game: 'staircase', date: state.daily.date, a: state.daily.category, b: state.daily.scoreB, score: total, post: false });
   }
@@ -918,7 +930,6 @@
   bindViewport();
 
   $('startBtn').onclick = startNow;
-  $('nextGame').onclick = function () { root.location.href = '../word-chain/'; };
 
   if (PRACTICE) {
     document.body.classList.add('kd-practice');
