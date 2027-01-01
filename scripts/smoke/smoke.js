@@ -179,7 +179,7 @@ async function finishRoomRound(game, page) {
     catch (e) { await page.click(finish, { timeout: 3000 }).catch(() => {}); }
   }
   if (game === 'orderup') {
-    for (let k = 0; k < 30 && !(await seen(page, '#roomResults')); k++) {
+    for (let k = 0; k < 90 && !(await seen(page, '#roomResults')); k++) {
       if (await seen(page, '#resultsBtn')) await page.click('#resultsBtn');
       else if ((await seen(page, '#placeBtn')) && (await page.locator('#placeBtn').isEnabled())) await page.click('#placeBtn');
       await sleep(900);
