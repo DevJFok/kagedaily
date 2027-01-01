@@ -31,7 +31,9 @@ const REGISTRY = [
     id: 'orderup', name: 'OrderUp', on_leaderboard: true, par: 100, stats_bucket: 5, colour: '#ffd54a', max_score: 100,
     logo: 'orderup/logo.svg', tagline: 'Stack the ranking',
     blurb: 'Rank it like you know it.',
-    played_key: 'orderup_played', scores_key: 'orderup_scores', item_type: 'topic', items_per_day: 2,
+    played_key: 'orderup_played', scores_key: 'orderup_scores', item_type: 'topic', items_per_day: 3,
+    // Personal bests count from the first three-round puzzle (New York date); older scores don't compare.
+    bests_from: '2027-01-01',
   }),
   g({ id: 'stock', name: 'Call the Close', status: 'archived', stats_bucket: 10 }),
 ];

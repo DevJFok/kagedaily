@@ -1,4 +1,5 @@
-/* OrderUp: drag each new block to its place, highest value at the top. The server judges every placement. */
+/* OrderUp: drag each new block to its place, highest value at the top. The server judges every placement.
+ * A day is three rounds of four guesses (state.rules 'rounds'). Days saved before that still play by lives. */
 (function (root) {
   'use strict';
   var API = '/api/orderup';
@@ -16,9 +17,10 @@
   // Private room: one topic for everyone, no round timer, judged by the server like the daily game. Results show
   // once everyone has finished, or after ten minutes with the points so far.
   var ROOM_MS = 600000;
-  var ROOM_KEYS = ['topic', 'seed', 'placed', 'lives', 'correct', 'streak', 'points'];
+  var ROOM_KEYS = ['topic', 'seed', 'rounds'];
   var room = null;    // the server's room run, plus { deadline, done } while a room game is on
   var ROUND_POPUP_MS = 1000;
+  var CARD_MS = 1800;  // the card before each of the three rounds has more to read
   var announced = {}; // round popups already shown, so none comes back
   var gaining = false;  // a life is on its way back: its heart stays dark until it lands
   var lifeTimers = [];
@@ -67,7 +69,8 @@
     var run = ++loadRun;
     $('retry').hidden = true;
     var held = PRACTICE && state && state.practice; // the next topic of the same practice game
-    (held ? call('POST', { practice: held }) : call('GET')).then(function (data) {
+    var inRoom = room && !room.done;
+    (inRoom ? call('POST', { room: roomRun() }) : held ? call('POST', { practice: held }) : call('GET')).then(function (data) {
       if (run !== loadRun) return;
       if (PRACTICE && data.status === 404) {
         $('title').textContent = 'OrderUp practice';
@@ -182,10 +185,19 @@
   }
 
   // Source name and data date, shown once a topic has ended.
+  function sourceName(url) {
+    if (!/^https?:\/\//.test(url || '')) return '';
+    return /wikipedia\.org/.test(url) ? 'Wikipedia' : url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
+  }
+  function sourceLine(url, asOf) {
+    var parts = [sourceName(url), asOf].filter(Boolean);
+    return parts.length ? 'Sources: ' + parts.join(', ') : '';
+  }
+
   function sourceInto(host, lead, url, asOf) {
     host.appendChild(document.createTextNode(lead));
     if (/^https?:\/\//.test(url || '')) {
-      var link = el('a', '', /wikipedia\.org/.test(url) ? 'Wikipedia' : url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]);
+      var link = el('a', '', sourceName(url));
       link.href = url;
       link.target = '_blank';
       link.rel = 'noopener';
@@ -272,8 +284,30 @@
     return '<svg width="16" height="16" viewBox="-1 -1 16 16" shape-rendering="crispEdges" aria-hidden="true"><g fill="' + (full ? '#f4efe6' : '#6b7391') + '">' + line + '</g>' + fill + '</svg>';
   }
 
-  // Days opened before the lives rules have no lives, so no hearts and no round popup.
+  // Days saved under older rules: with lives (hearts and a popup every five blocks), or before that with neither.
   function hasLives() { return !!state && typeof state.lives === 'number'; }
+  function isRounds() { return !!state && state.rules === 'rounds'; }
+
+  // Under the title: a group of four bars for each round, with what each guess is worth. Green right, red wrong.
+  function roundBars() {
+    var box = $('roundBars');
+    box.hidden = !isRounds();
+    box.innerHTML = '';
+    if (!isRounds()) return;
+    var said = [];
+    state.rounds.forEach(function (r, i) {
+      var group = el('span', 'ou-group' + (i === state.round && !state.day_over ? ' now' : ''));
+      r.marks.forEach(function (mark, k) {
+        var cell = el('span', 'ou-guess' + (mark === true ? ' right' : mark === false ? ' wrong' : ''));
+        cell.appendChild(el('i'));
+        cell.appendChild(el('small', '', String(r.points[k])));
+        group.appendChild(cell);
+      });
+      box.appendChild(group);
+      said.push('Round ' + (i + 1) + ': ' + r.marks.filter(function (m) { return m === true; }).length + ' right of ' + r.marks.filter(function (m) { return m !== null; }).length);
+    });
+    box.setAttribute('aria-label', said.join(', '));
+  }
 
   function hearts() {
     var box = $('hearts');
@@ -375,13 +409,18 @@
     if (old) old.remove();
   }
 
+  // The card before a round: "Round 1 of 3", the topic and what the guesses are worth. Older lives days say
   // "Round 2 · 4 points each" before blocks 1, 6, 11 and 16. It closes by itself and blocks play while it is up.
   function announceRound(after) {
-    if (!hasLives() || state.over || !state.next || state.placed % 5 !== 0 || !$('startGate').hidden) return;
-    var key = [loadRun, state.date, state.placed].join(':');
+    var rounds = isRounds();
+    if ((!hasLives() && !rounds) || state.over || !state.next || (rounds ? state.placed : state.placed % 5) !== 0 || !$('startGate').hidden) return;
+    var key = [loadRun, state.date, state.round, state.placed].join(':');
     if (announced[key]) return;
     announced[key] = true;
-    var game = loadRun, round = state.round_no, each = state.points_each;
+    var game = loadRun;
+    var lines = rounds
+      ? ['Round ' + state.round_no + ' of ' + state.topics, state.title, '4 guesses, worth ' + state.rounds[state.round].points.join(', ')]
+      : ['Round ' + state.round_no, state.points_each + ' points each'];
     busy = true;
     function show() {
       if (game !== loadRun || (room && room.done)) return;
@@ -389,9 +428,8 @@
       if (document.querySelector('dialog[open]')) { setTimeout(show, 200); return; }
       var cover = el('div', 'ou-round');
       cover.setAttribute('role', 'status');
-      var card = el('div', 'ou-round-card');
-      card.appendChild(el('b', '', 'Round ' + round));
-      card.appendChild(el('span', '', each + ' points each'));
+      var card = el('div', 'ou-round-card' + (rounds ? ' ou-round-topic' : ''));
+      lines.forEach(function (line, i) { card.appendChild(el(i === 0 ? 'b' : i === 1 && rounds ? 'strong' : 'span', '', line)); });
       cover.appendChild(card);
       document.body.appendChild(cover);
       setTimeout(function () {
@@ -406,7 +444,7 @@
           N.puff(cover, box.left + box.width * x, box.top + box.height / 2);
         });
         setTimeout(function () { cover.remove(); }, 500);
-      }, ROUND_POPUP_MS);
+      }, rounds ? CARD_MS : ROUND_POPUP_MS);
     }
     setTimeout(show, after || 0);
   }
@@ -417,20 +455,25 @@
     $('title').textContent = state.title;
     var mode = PRACTICE ? 'OrderUp practice · ' : room ? 'OrderUp room · ' : 'OrderUp · ';
     // With lives, only the round popup names the round.
-    $('kicker').textContent = hasLives()
+    $('kicker').textContent = isRounds() ? mode + 'round ' + state.round_no + ' of ' + state.topics
+      : hasLives()
       ? mode.replace(' · ', '')
       : mode + 'topic ' + (state.round + 1) + ' of ' + state.topics + ' · highest to lowest';
     hearts();
     streakBar();
-    $('stats').hidden = false;
+    roundBars();
+    $('stats').hidden = isRounds();
     $('placedCount').textContent = state.placed + ' of ' + state.total;
     $('placedFill').style.transform = 'scaleX(' + (state.total ? state.placed / state.total : 0) + ')';
     $('points').textContent = state.day_score;
     $('combo').textContent = '+' + (hasLives() ? state.points_each : state.placed < 10 ? 2 : 3);
-    $('fire').hidden = !!state.over;
+    $('fire').hidden = !!state.over || isRounds();
+    $('placeBtn').textContent = isRounds() ? 'Place it +' + state.points_each : 'Place it';
+    // Where the figures come from, under the title. No link during play: the source page shows the answers.
+    $('srcLine').textContent = sourceLine(state.source_url, state.as_of);
+    $('srcLine').hidden = !$('srcLine').textContent;
     $('meta').textContent = '';
     if (state.over) sourceInto($('meta'), 'Source: ', state.source_url, state.as_of);
-    else $('meta').textContent = 'data: ' + state.as_of;
     $('barTitle').textContent = state.title;
     // The bar that stays on screen carries the lives too, once the hearts have scrolled away.
     $('barCount').textContent = state.placed + '/' + state.total + (hasLives() ? ' · ♥ ' + state.lives : '');
@@ -458,7 +501,7 @@
     $('placeBtn').hidden = state.over;
     $('placeBtn').disabled = false;
     $('resultsBtn').hidden = !state.over;
-    $('resultsBtn').textContent = state.day_over ? 'See result' : 'Next topic';
+    $('resultsBtn').textContent = state.day_over ? 'See result' : isRounds() ? 'Next round' : 'Next topic';
     arrowState();
     keepInView();
   }
@@ -571,6 +614,7 @@
     paint();
     hearts(); // the life goes the moment the block turns red
     streakBar(); // and the streak empties
+    roundBars();
     $('hint').hidden = true;
     message('Not quite. ' + block.name + ': ' + block.display);
     centre(wrong);
@@ -589,7 +633,7 @@
 
   function praise(name) {
     if (!PRACTICE || !P.first('orderup', 'right')) return false;
-    P.popup({ title: 'That’s the spot!', text: name + ' is in the right place. Blocks are worth 2, 4, 6 and then 8 points as the rounds go up. 3 right in a row wins back a life.' });
+    P.popup({ title: 'That’s the spot!', text: name + ' is in the right place. Each guess in a round is worth more than the one before: 5, 7, 9, then 12.' });
     return true;
   }
 
@@ -597,7 +641,7 @@
   function askToCarryOn(block) {
     return new Promise(function (resolve) {
       var higher = state.value_label ? String(state.value_label).toLowerCase() : 'value';
-      P.popup({ title: 'Wrong spot', text: block.name + ' is ' + block.display + ', so it goes elsewhere in the order by ' + higher + '. A miss costs one of your 5 lives.', actions: [
+      P.popup({ title: 'Wrong spot', text: block.name + ' is ' + block.display + ', so it goes elsewhere in the order by ' + higher + '. A miss scores nothing, and you carry on.', actions: [
         { label: 'Continue playing', primary: true, run: resolve },
         { label: 'Reset practice', run: P.reset },
         { label: 'Play daily', run: P.daily },
@@ -623,14 +667,14 @@
     try { handle = root.EntendreAccount.localHandle() || ''; } catch (e) { handle = ''; }
     var move = { date: state.date, round: state.round, step: state.placed + 1, index: index, display_name: handle };
     if (PRACTICE) move.practice = state.practice;
-    if (room) move = { room: roomRun(), step: move.step, index: index };
+    if (room) move = { room: roomRun(), round: state.round, step: move.step, index: index };
     var game = loadRun;
     call('POST', move).then(function (data) {
       if (game !== loadRun) return; // the room moved on to another game
       if (room && room.done) return; // time ran out while this was being checked
       if (room && data.room) {
         ROOM_KEYS.forEach(function (k) { room[k] = data.room[k]; });
-        if (root.OrderUpRooms && root.OrderUpRooms.progress) root.OrderUpRooms.progress(data.score);
+        if (root.OrderUpRooms && root.OrderUpRooms.progress) root.OrderUpRooms.progress(data.day_score);
       }
       if (!data.stack) {
         busy = false;
@@ -657,7 +701,11 @@
           busy = false;
           if (run !== loadRun) return;
           render();
-          if (data.over) { message(''); showResult(); return; }
+          if (data.over) {
+            message('');
+            if (data.day_over || !isRounds()) showResult();
+            return;
+          }
           message(hasLives() ? 'That cost a life. Keep going.' : 'No points for that one. Keep going.');
           nextBlockArrives();
           announceRound(700);
@@ -672,7 +720,9 @@
         var placedBlock = [].filter.call($('stack').children, function (n) { return n.getAttribute('data-name') === placedName; })[0];
         root.KDNinja.hit({ el: $('points'), from: placedBlock, before: state.day_score - gained, after: state.day_score });
       }
-      if (data.over) {
+      if (data.over && isRounds() && !data.day_over) {
+        message('Round ' + data.round_no + ' done.');
+      } else if (data.over) {
         message(data.correct ? 'All ' + data.total + ' placed!' : '');
         resultTimer = setTimeout(showResult, PAUSE_MS);
       } else if (data.correct) {
@@ -704,8 +754,11 @@
     clearTimeout(resultTimer);
     if (room) { finishRoom(); return; }
     if (!state || !state.over) return;
+    var rounds = isRounds();
+    var right = rounds ? state.rounds.reduce(function (sum, r) { return sum + r.correct; }, 0) : state.correct_count;
+    var guesses = rounds ? state.total * state.topics : state.total;
     if (PRACTICE && state.day_over) {
-      P.finished(state.won ? 'Stack complete' : 'Out of lives', 'You scored ' + state.day_score + ' of 100 in practice, with ' + state.correct_count + ' of ' + state.total + ' right. Nothing was saved.');
+      P.finished(rounds ? 'Practice complete' : state.won ? 'Stack complete' : 'Out of lives', 'You scored ' + state.day_score + ' of 100 in practice, with ' + right + ' of ' + guesses + ' right. Nothing was saved.');
       return;
     }
     var box = $('result');
@@ -714,13 +767,16 @@
     if (done && !room && !PRACTICE && root.KDPodium) root.KDPodium.check('orderup', state.date);
     var lives = hasLives();
     var clean = lives ? state.correct_count === state.total : state.won && !state.rounds[state.round].forgiven;
-    $('result-title').textContent = lives
+    $('result-title').textContent = rounds
+      ? (state.day_score === 100 ? 'Perfect stack!' : 'Stack complete!')
+      : lives
       ? (clean ? 'Perfect stack!' : state.won ? 'Stack complete!' : 'Out of lives')
       : done ? 'Today’s OrderUp' : clean ? 'Perfect stack!' : state.won ? 'Stack complete!' : 'Topic over';
     var placed = lives ? state.correct_count : done ? state.rounds.reduce(function (sum, r) { return sum + r.placed; }, 0) : state.placed;
-    $('resultCountLabel').textContent = lives ? 'correct' : 'placed';
+    $('resultCountLabel').textContent = lives || rounds ? 'correct' : 'placed';
     $('resultScore').textContent = String(done ? state.day_score : state.score);
-    $('resultCount').textContent = placed + '/' + (done ? state.total * state.topics : state.total);
+    $('resultCount').textContent = rounds ? right + '/' + guesses : placed + '/' + (done ? state.total * state.topics : state.total);
+    resultRows();
     $('resultThird').textContent = String(done ? root.KDPopups.streak(read('orderup_played', []), state.date) : state.day_score);
     $('resultThirdLabel').textContent = done ? 'streak' : 'today';
     $('resultFunFact').hidden = !state.fact;
@@ -755,9 +811,25 @@
     if (!box.open) {
       box.showModal();
       play(box, [{ transform: 'scale(0.7)', opacity: 0 }, { transform: 'scale(1.04)', opacity: 1 }, { transform: 'scale(1)' }], { duration: 360, easing: 'ease-out' });
-      if (state.won) [0, 350, 700].forEach(function (t) { setTimeout(function () { confetti(root.innerWidth / 2, root.innerHeight / 3, 45); }, t); });
+      if (rounds ? state.day_score >= 70 : state.won) [0, 350, 700].forEach(function (t) { setTimeout(function () { confetti(root.innerWidth / 2, root.innerHeight / 3, 45); }, t); });
     }
-    if (done && root.ScoreCurve) root.ScoreCurve.show({ game: 'orderup', date: state.date, a: 'orderup', b: 'daily', score: state.day_score, post: false }); // the server saved it as the blocks were placed
+    if (done && root.ScoreCurve) root.ScoreCurve.show({ game: 'orderup', date: state.date, a: 'orderup', b: 'daily', score: state.day_score, post: false });
+  }
+
+  // One row of four squares for each round, with the points it made.
+  function resultRows() {
+    var box = $('resultRows');
+    box.hidden = !isRounds();
+    box.innerHTML = '';
+    if (!isRounds()) return;
+    state.rounds.forEach(function (r, i) {
+      var row = el('p', 'ou-row');
+      row.appendChild(el('span', 'ou-row-name', 'Round ' + (i + 1)));
+      r.marks.forEach(function (mark) { row.appendChild(el('i', mark ? 'right' : 'wrong', mark ? '✓' : '✕')); });
+      row.appendChild(el('b', '', '+' + r.score));
+      row.setAttribute('aria-label', 'Round ' + (i + 1) + ': ' + r.correct + ' of 4 right, ' + r.score + ' points');
+      box.appendChild(row);
+    });
   }
 
   function roomRun() {
@@ -775,7 +847,8 @@
     clearRoundPopup();
     busy = true;
     $('dock').hidden = true;
-    if (root.OrderUpRooms) root.OrderUpRooms.finished(state && state.score ? state.score : 0, {});
+    var total = state && (isRounds() ? state.day_score : state.score);
+    if (root.OrderUpRooms) root.OrderUpRooms.finished(total || 0, {});
   }
 
   function startRoom(puzzle, deadline) {
@@ -785,7 +858,7 @@
     clearRoundPopup();
     settleLife();
     drawnStreak = 0;
-    room = { topic: puzzle.topic, seed: puzzle.seed, placed: 0, lives: 5, correct: 0, streak: 0, points: 0, deadline: deadline || Date.now() + ROOM_MS, done: false };
+    room = { topic: puzzle.topic, seed: puzzle.seed, rounds: [], deadline: deadline || Date.now() + ROOM_MS, done: false };
     state = null;
     busy = true;
     firstVisit = false;
@@ -811,6 +884,10 @@
   function shareText() {
     var day = new Date(state.date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
     var link = 'Can you beat me? ' + root.location.origin + '/orderup/';
+    if (isRounds()) {
+      var rows = state.rounds.map(function (r) { return r.marks.map(function (m) { return m ? '🟩' : '🟥'; }).join(''); });
+      return ['OrderUp · ' + day + ' · ' + state.day_score + '/100'].concat(rows, link).join('\n');
+    }
     if (hasLives()) {
       var got = Math.floor(state.correct_count / 4);
       return ['OrderUp · ' + day + ' · ' + state.day_score + '/100',

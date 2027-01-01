@@ -61,7 +61,9 @@ test('MadeHere scoring picture matches what a pin earns', () => {
 
 test('OrderUp scoring picture adds up to 100', () => {
   const page = T.GUIDES.orderup.at(-1);
-  assert.equal(page.blocks.reduce((t, b) => t + b.points * 5, 0), 100);
+  const R = require('../backend/functions/lib/orderupService').ROUND_POINTS;
+  assert.deepEqual(page.blocks.map((b) => b.points).reverse(), R[0]);
+  assert.equal(R.flat().reduce((t, n) => t + n, 0), 100);
 });
 
 test('each of the four games has its own short first-visit page', () => {

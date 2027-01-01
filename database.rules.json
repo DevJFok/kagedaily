@@ -39,7 +39,7 @@
           "b": { ".validate": "newData.isString() && newData.val().length <= 100" },
           "category": { ".validate": "newData.isString() && newData.val().length <= 100" },
           "date": { ".validate": "newData.isString() && newData.val().length <= 10" },
-          "topic": { ".validate": "newData.isString() && newData.val().length <= 60" },
+          "topic": { ".validate": "newData.isString() && newData.val().length <= 200" },
           "seed": { ".validate": "newData.isNumber()" },
           "packId": { ".validate": "newData.isString() && newData.val().length <= 100" },
           "letter": { ".validate": "newData.isString() && newData.val().matches(/^[a-z]$/)" },

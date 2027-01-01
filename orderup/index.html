@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-adsense-account" content="ca-pub-5667804921944524">
 <title>OrderUp · Kage Daily</title>
-<meta name="description" content="Put 20 blocks in order, highest to lowest, with 5 lives. A new ranking every day.">
+<meta name="description" content="Three rankings a day, four guesses each. Stack them highest to lowest.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kage Daily">
 <meta property="og:title" content="OrderUp · Kage Daily">
-<meta property="og:description" content="Put 20 blocks in order, highest to lowest, with 5 lives. A new ranking every day.">
+<meta property="og:description" content="Three rankings a day, four guesses each. Stack them highest to lowest.">
 <meta property="og:url" content="https://kagedaily.com/orderup/">
 <meta property="og:image" content="https://kagedaily.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Kage Daily">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OrderUp · Kage Daily">
-<meta name="twitter:description" content="Put 20 blocks in order, highest to lowest, with 5 lives. A new ranking every day.">
+<meta name="twitter:description" content="Three rankings a day, four guesses each. Stack them highest to lowest.">
 <meta name="twitter:image" content="https://kagedaily.com/assets/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,10 +31,10 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/assets/site.webmanifest">
+<script defer src="/assets/analytics.js"></script>
 <link rel="stylesheet" href="../assets/tutorial.css">
 <link rel="stylesheet" href="../assets/practice.css">
 <link rel="stylesheet" href="../assets/popups.css">
-<script defer src="/assets/analytics.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/ninja/theme.css">
 <script src="../assets/ninja/season.js"></script>
@@ -67,6 +67,7 @@
     <div class="ou-titles">
       <p class="kicker" id="kicker">OrderUp · highest to lowest</p>
       <h1 id="title">Loading today’s ranking…</h1>
+      <p class="ou-src" id="srcLine" hidden></p>
     </div>
     <div class="ou-side">
       <div class="ou-hearts" id="hearts" role="img" hidden></div>
@@ -74,6 +75,7 @@
       <span class="ou-life" id="lifeUp" role="status" hidden>+1 life</span>
     </div>
   </div>
+  <div class="ou-rounds" id="roundBars" role="img" hidden></div>
   <div class="ou-streak-row" id="streakRow" hidden>
     <div class="ou-streak off" id="streak"><span id="streakLabel">Streak</span><span class="ou-segs" id="segs" aria-hidden="true"><i></i><i></i><i></i></span></div>
   </div>
@@ -97,10 +99,10 @@
 </main>
 <section class="kd-about" aria-labelledby="kd-about-title">
   <h2 id="kd-about-title">About this game</h2>
-  <p>One ranking a day. You start with one block and add 20 more, one at a time, highest at the top. You have 5 lives. Three right in a row earns one back. Later blocks are worth more, 100 in all. The first block shows its value, and each new block has a hint: a range its value falls in. The range gets wider as you climb, and the last five blocks have none.</p>
+  <p>Three rankings a day, one round each. Every round starts with one block, and you place four more, highest at the top. Each guess is closer than the one before and worth more: 5, 7, 9 and 12 points, with 13 for the very last. 100 in all.</p>
   <p><b>Example.</b> Ranking planets by size, Earth goes below Jupiter and above Mars.</p>
-  <p><b>What happens if I miss?</b> You lose a life, the block moves to the right place and you carry on.</p>
-  <p><b>Where do the numbers come from?</b> Each ranking shows its source and date when it ends.</p>
+  <p><b>What happens if I miss?</b> That guess scores nothing, the block moves to the right place and you carry on. Everyone plays all 12.</p>
+  <p><b>Where do the numbers come from?</b> Each ranking shows its source and date.</p>
   <p>A new puzzle arrives at midnight New York time. It is free and needs no sign-up.</p>
 </section>
 
@@ -125,14 +127,15 @@
     <figure id="resultFactFigure" hidden><img id="resultFactPhoto" alt=""><figcaption><a id="resultFactCredit" target="_blank" rel="noopener"></a></figcaption></figure>
     <p class="ou-fact" id="resultFact"></p>
   </div>
+  <div class="ou-rows" id="resultRows" hidden></div>
   <div class="score-curve" id="scoreCurve" hidden></div>
   <div class="kd-actions">
     <button type="button" class="btn primary" id="nextTopicBtn" hidden>Next topic</button>
     <button type="button" class="btn primary" id="shareBtn">Share result</button>
+    <a class="btn" href="/">Back home</a>
+    <a class="btn" id="nextGameBtn" hidden>Next game</a>
     <button type="button" class="btn" data-practice>Practice</button>
     <button type="button" class="btn" id="privateRoomEnd">Private room</button>
-    <a class="btn" id="nextGameBtn" hidden>Next game</a>
-    <a class="btn" href="/">Back home</a>
   </div>
   <details class="kd-details"><summary>Details</summary>
     <ul class="meta" id="resultTopics" style="list-style:none;padding:0"></ul>

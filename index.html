@@ -240,7 +240,7 @@
     var TZ = 'America/New_York';
     // From assets/games.js (the shared game list).
     var GAMES = window.KD_GAMES.filter(function (g) { return g.status === 'live'; }).map(function (g) {
-      return { id: g.id, name: g.name, blurb: g.blurb, short: g.tagline, logo: g.logo, played: g.played_key, scores: g.scores_key, colour: g.colour, par: g.par };
+      return { id: g.id, name: g.name, blurb: g.blurb, short: g.tagline, logo: g.logo, played: g.played_key, scores: g.scores_key, colour: g.colour, par: g.par, bestsFrom: g.bests_from || '' };
     });
     var tab = 'all';
     var account = {}; // signed-in player's saved history, per game id: { 'YYYY-MM-DD': score }
@@ -437,7 +437,7 @@
       grid.innerHTML = '';
       GAMES.forEach(function (g) {
         var best = null, on = null;
-        playedList(g).slice().sort().forEach(function (d) {
+        playedList(g).filter(function (d) { return d >= g.bestsFrom; }).sort().forEach(function (d) {
           var v = points(g, scoreOn(g, d));
           if (v != null && (best == null || v > best)) { best = v; on = d; }
         });
