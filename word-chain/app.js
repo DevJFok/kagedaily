@@ -685,6 +685,16 @@
     });
   }
 
+  // The next game not yet played today; no button once all are done.
+  function showNextGame() {
+    var date = root.WordChainDaily.gameDate(new Date());
+    var next = (root.KD_GAMES || []).filter(function (g) {
+      return g.status === 'live' && g.id !== 'word-chain' && getJson(g.played_key, []).indexOf(date) < 0;
+    })[0];
+    $('nextGame').hidden = !next;
+    if (next) $('nextGame').onclick = function () { root.location.href = '../' + next.path; };
+  }
+
   function finish() {
     if (state.finished || !state.daily) return;
     state.finished = true;
@@ -709,6 +719,7 @@
       showCurve(s.score, true);
     }
     if (roomCode) root.ScoreCurve.hide();
+    showNextGame();
     $('end').hidden = false;
   }
 
@@ -724,6 +735,7 @@
     fillEndCard(s);
     $('saveNote').textContent = '';
     if (!roomCode) showCurve(s.score, false);
+    showNextGame();
     $('end').hidden = false;
   }
 
@@ -966,7 +978,6 @@
   $('closeEnd').onclick = function () { $('end').hidden = true; };
   $('homeEnd').onclick = function () { root.location.href = '../'; };
   $('share').onclick = share;
-  $('nextGame').onclick = function () { root.location.href = '../madehere/'; };
   $('privateRoomDone').onclick = function () { if (root.WordChainRooms) root.WordChainRooms.open('end'); };
   $('startBtn').onclick = function () { beginPlay(); };
 
