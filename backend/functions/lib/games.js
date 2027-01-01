@@ -33,7 +33,7 @@ const REGISTRY = [
     blurb: 'Rank it like you know it.',
     played_key: 'orderup_played', scores_key: 'orderup_scores', item_type: 'topic', items_per_day: 3,
     // Personal bests count from the first three-round puzzle (New York date); older scores don't compare.
-    bests_from: '2027-01-02',
+    bests_from: '2027-01-01',
   }),
   g({
     id: 'breach', name: 'Breach', status: 'archived', on_leaderboard: false, par: 300, stats_bucket: 10, colour: '#39ffb0', max_score: 400,

@@ -127,7 +127,7 @@ window.KD_GAMES = [
     "blurb": "Rank it like you know it.",
     "played_key": "orderup_played",
     "scores_key": "orderup_scores",
-    "bests_from": "2027-01-02"
+    "bests_from": "2027-01-01"
   },
   {
     "short_name": "Breach",
