@@ -288,12 +288,18 @@
       box.appendChild(pin);
       box.appendChild(el('span', 'demo-tap', '👆'));
     } else {
-      // Three rounds of four.
-      for (var r = 0; r < 3; r++) {
-        var group = el('span', 'intro-round');
-        for (var k = 0; k < 4; k++) group.appendChild(el('i'));
-        box.appendChild(group);
-      }
+      // A looping demo: a finger drags Earth between Jupiter and Mars, and it turns green.
+      box.setAttribute('role', 'img');
+      box.setAttribute('aria-label', 'Drag Earth up between Jupiter and Mars.');
+      box.appendChild(el('span', 'demo-label', 'HIGHEST'));
+      box.appendChild(el('span', 'demo-block', '🪐 Jupiter'));
+      box.appendChild(el('span', 'demo-gap'));
+      box.appendChild(el('span', 'demo-block', '🔴 Mars'));
+      var drag = el('span', 'demo-block demo-drag', '🌍 Earth');
+      drag.appendChild(el('b', 'demo-tick', '✓'));
+      drag.appendChild(el('i', 'demo-finger', '👆'));
+      box.appendChild(drag);
+      box.appendChild(el('span', 'demo-label demo-low', 'LOWEST'));
     }
     return box;
   }

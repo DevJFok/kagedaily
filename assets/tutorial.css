@@ -138,6 +138,31 @@
   .intro-art.intro-pin > .demo-wide, .intro-art.intro-pin > .demo-touch, .intro-art.intro-pin > .demo-ring, .intro-art.intro-pin > .demo-tap { display: none; }
 }
 
-.intro-rounds { display: flex; justify-content: center; gap: 12px; }
-.intro-round { display: flex; gap: 3px; }
-.intro-round i { width: 16px; height: 10px; border-radius: 4px; background: #ffd54a; }
+/* OrderUp's demo, 4.3s: Earth is dragged up into the gap (15-50%), then turns green (58-92%).
+   Each row is 34px with 4px between, so the gap is two rows (76px) above where Earth waits. */
+.intro-art.intro-rounds { display: block; min-height: 0; font-size: .95rem; font-weight: 700; text-align: left; }
+.intro-rounds > span { display: block; box-sizing: border-box; }
+.intro-rounds .demo-label { font-weight: 800; font-size: .68rem; line-height: 1; letter-spacing: .08em; color: #6b6257; margin: 0 2px 5px; }
+.intro-rounds .demo-low { margin: 8px 2px 0; }
+.intro-rounds .demo-block, .intro-rounds .demo-gap { height: 34px; margin: 4px 0; border: 2px solid #cfc4b0; border-radius: 10px; padding: 0 10px; line-height: 30px; }
+.intro-rounds .demo-block { background: #fffaf0; color: #221c16; }
+.intro-rounds .demo-gap { border: 2px dashed #b3262f; opacity: .6; }
+.intro-rounds .demo-drag { position: relative; z-index: 1; animation: 4.3s ease-in-out infinite both demo-drag; }
+.demo-drag > b { position: absolute; right: 12px; top: 0; animation: 4.3s linear infinite both demo-tick; }
+.demo-drag > i { position: absolute; right: 44px; top: 12px; font-style: normal; font-size: 30px; line-height: 1; animation: 4.3s linear infinite both demo-finger; }
+@keyframes demo-drag {
+  0%, 12% { translate: 10px 0; rotate: -2deg; border-color: #b3262f; background: #fffaf0; color: #221c16; scale: 1; }
+  48% { translate: 10px -76px; rotate: -2deg; }
+  54% { translate: 0 -76px; rotate: 0deg; border-color: #b3262f; background: #fffaf0; color: #221c16; scale: 1; }
+  60% { translate: 0 -76px; border-color: #2f9e55; background: #2f9e55; color: #fff; scale: 1.06; }
+  66%, 93% { translate: 0 -76px; rotate: 0deg; border-color: #2f9e55; background: #2f9e55; color: #fff; scale: 1; }
+  100% { translate: 10px 0; rotate: -2deg; border-color: #b3262f; background: #fffaf0; color: #221c16; }
+}
+@keyframes demo-finger { 0% { opacity: 0; } 6%, 52% { opacity: 1; } 58%, 100% { opacity: 0; } }
+@keyframes demo-tick { 0%, 56% { opacity: 0; scale: .4; } 62%, 93% { opacity: 1; scale: 1; } 97%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  /* A still picture of the end: Earth in place and green. */
+  .intro-rounds .demo-drag { animation: none; translate: 0 -76px; border-color: #2f9e55; background: #2f9e55; color: #fff; }
+  .demo-drag > b { animation: none; }
+  .demo-drag > i { display: none; }
+}

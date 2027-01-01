@@ -20,7 +20,7 @@
   var ROOM_KEYS = ['topic', 'seed', 'rounds'];
   var room = null;    // the server's room run, plus { deadline, done } while a room game is on
   var ROUND_POPUP_MS = 1000;
-  var CARD_MS = 1800;  // the card before each of the three rounds has more to read
+  var CARD_MS = 2000;  // the card before rounds two and three
   var announced = {}; // round popups already shown, so none comes back
   var gaining = false;  // a life is on its way back: its heart stays dark until it lands
   var lifeTimers = [];
@@ -409,17 +409,17 @@
     if (old) old.remove();
   }
 
-  // The card before a round: "Round 1 of 3", the topic and what the guesses are worth. Older lives days say
+  // The card before rounds two and three names the topic. Older lives days say
   // "Round 2 · 4 points each" before blocks 1, 6, 11 and 16. It closes by itself and blocks play while it is up.
   function announceRound(after) {
     var rounds = isRounds();
-    if ((!hasLives() && !rounds) || state.over || !state.next || (rounds ? state.placed : state.placed % 5) !== 0 || !$('startGate').hidden) return;
+    if ((!hasLives() && !rounds) || state.over || !state.next || (rounds ? state.round_no === 1 || state.placed !== 0 : state.placed % 5 !== 0) || !$('startGate').hidden) return;
     var key = [loadRun, state.date, state.round, state.placed].join(':');
     if (announced[key]) return;
     announced[key] = true;
     var game = loadRun;
     var lines = rounds
-      ? ['Round ' + state.round_no + ' of ' + state.topics, state.title, '4 guesses, worth ' + state.rounds[state.round].points.join(', ')]
+      ? [state.title]
       : ['Round ' + state.round_no, state.points_each + ' points each'];
     busy = true;
     function show() {
@@ -429,10 +429,14 @@
       var cover = el('div', 'ou-round');
       cover.setAttribute('role', 'status');
       var card = el('div', 'ou-round-card' + (rounds ? ' ou-round-topic' : ''));
-      lines.forEach(function (line, i) { card.appendChild(el(i === 0 ? 'b' : i === 1 && rounds ? 'strong' : 'span', '', line)); });
+      lines.forEach(function (line, i) { card.appendChild(el(i === 0 ? 'b' : 'span', '', line)); });
       cover.appendChild(card);
       document.body.appendChild(cover);
-      setTimeout(function () {
+      var shut = false;
+      function close() {
+        if (shut) return;
+        shut = true;
+        clearTimeout(timer);
         if (game !== loadRun || !cover.isConnected) { cover.remove(); return; }
         busy = false;
         var N = root.KDNinja;
@@ -444,7 +448,13 @@
           N.puff(cover, box.left + box.width * x, box.top + box.height / 2);
         });
         setTimeout(function () { cover.remove(); }, 500);
-      }, rounds ? CARD_MS : ROUND_POPUP_MS);
+      }
+      var x = el('button', 'ou-round-x', '×');
+      x.type = 'button';
+      x.setAttribute('aria-label', 'Close');
+      x.addEventListener('click', close);
+      card.appendChild(x);
+      var timer = setTimeout(close, rounds ? CARD_MS : ROUND_POPUP_MS);
     }
     setTimeout(show, after || 0);
   }
