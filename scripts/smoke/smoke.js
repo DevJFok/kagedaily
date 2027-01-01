@@ -415,9 +415,9 @@ async function fixes(p) {
   await p.screenshot({ path: path.join(OUT, 'fix-pin.png') });
 
   await startPractice(p, 'orderup');
-  await need(p, '.ou-round');
-  await p.locator('.ou-round').waitFor({ state: 'hidden', timeout: 15000 });
   await need(p, '#roundBars');
+  await need(p, '#placeBtn');
+  expect((await p.locator('.ou-round').count()) === 0, 'OrderUp shows a round popup before round 1');
   expect((await p.locator('#roundBars .ou-guess').count()) === 12, 'OrderUp does not show 12 guesses');
   expect(/Place it \+5/.test(await p.locator('#placeBtn').innerText()), 'the first guess is not worth 5');
 
