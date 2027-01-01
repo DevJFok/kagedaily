@@ -409,7 +409,7 @@
     if (old) old.remove();
   }
 
-  // The card before a round: "Round 1 of 3", the topic and what the guesses are worth. Older lives days say
+  // The card before rounds two and three names the topic. Older lives days say
   // "Round 2 · 4 points each" before blocks 1, 6, 11 and 16. It closes by itself and blocks play while it is up.
   function announceRound(after) {
     var rounds = isRounds();
@@ -419,7 +419,7 @@
     announced[key] = true;
     var game = loadRun;
     var lines = rounds
-      ? ['Round ' + state.round_no]
+      ? [state.title]
       : ['Round ' + state.round_no, state.points_each + ' points each'];
     busy = true;
     function show() {
