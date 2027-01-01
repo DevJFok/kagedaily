@@ -20,7 +20,7 @@
   var ROOM_KEYS = ['topic', 'seed', 'rounds'];
   var room = null;    // the server's room run, plus { deadline, done } while a room game is on
   var ROUND_POPUP_MS = 1000;
-  var CARD_MS = 1800;  // the card before each of the three rounds has more to read
+  var CARD_MS = 2800;  // the card before each of the three rounds has more to read
   var announced = {}; // round popups already shown, so none comes back
   var gaining = false;  // a life is on its way back: its heart stays dark until it lands
   var lifeTimers = [];
@@ -432,7 +432,11 @@
       lines.forEach(function (line, i) { card.appendChild(el(i === 0 ? 'b' : i === 1 && rounds ? 'strong' : 'span', '', line)); });
       cover.appendChild(card);
       document.body.appendChild(cover);
-      setTimeout(function () {
+      var shut = false;
+      function close() {
+        if (shut) return;
+        shut = true;
+        clearTimeout(timer);
         if (game !== loadRun || !cover.isConnected) { cover.remove(); return; }
         busy = false;
         var N = root.KDNinja;
@@ -444,7 +448,13 @@
           N.puff(cover, box.left + box.width * x, box.top + box.height / 2);
         });
         setTimeout(function () { cover.remove(); }, 500);
-      }, rounds ? CARD_MS : ROUND_POPUP_MS);
+      }
+      var x = el('button', 'ou-round-x', '×');
+      x.type = 'button';
+      x.setAttribute('aria-label', 'Close');
+      x.addEventListener('click', close);
+      card.appendChild(x);
+      var timer = setTimeout(close, rounds ? CARD_MS : ROUND_POPUP_MS);
     }
     setTimeout(show, after || 0);
   }
