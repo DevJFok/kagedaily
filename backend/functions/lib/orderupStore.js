@@ -4,7 +4,9 @@
 //   kagedaily_orderup_schedule/{date}   the day's topics and block order, fixed once the first player arrives
 //   kagedaily_orderup_runs/{date_uid}   how far one player got (one run per player per day)
 // Finished scores are saved like every other game, under scores/orderup/{uid}/{date}.
-const { PER_DAY, APART_DAYS, LOOK_BACK, topicsForDate, historyEntry, buildDay, freshRun, judge, usesLives } = require('./orderupService');
+const { ROUNDS, APART_DAYS, LOOK_BACK, historyEntry, judge, usesRounds, runFor } = require('./orderupService');
+const { chooseDay, buildRoundsDay } = require('./orderupRounds');
+const { projectId, STAGING_PROJECT } = require('./instanceLimits');
 const { seedTopics } = require('./orderupPool');
 const SUPERSEDED = require('../data/orderup-superseded.json');
 
@@ -18,8 +20,6 @@ const items = require('./items');
 
 const TOPICS = 'kagedaily_orderup_topics';
 const SCHEDULE = 'kagedaily_orderup_schedule';
-// Topics picked ahead in the code. An admin pick for the same date wins.
-const PLAN = require('../data/orderup-schedule.json');
 const RUNS = 'kagedaily_orderup_runs';
 const PICKS = 'kagedaily_orderup_picks';
 const SYNCED = 'kagedaily_items_sync/orderup';
@@ -27,8 +27,12 @@ let checked = false; // once per running instance
 
 // Days and runs saved by the old one-topic version are treated as not there.
 const runOf = (snap, day) => (snap.exists && Array.isArray(snap.data().rounds) && snap.data().rounds.length === day.topics.length
-  ? snap.data() : freshRun(day.topics.length, usesLives(day)));
+  && (!usesRounds(day) || snap.data().rounds.every((r) => r.lives === undefined))
+  ? snap.data() : runFor(day));
 const isDay = (snap) => snap.exists && Array.isArray(snap.data().topics);
+// A saved day is never built again. Staging only: a day saved under the old rules is rebuilt, so the new format can
+// be tried on the day it arrives.
+const keeps = (snap) => isDay(snap) && (usesRounds(snap.data()) || projectId(process.env) !== STAGING_PROJECT);
 
 function createOrderUpStore(db) {
   const runRef = (date, uid) => db.doc(`${RUNS}/${date}_${uid}`);
@@ -53,17 +57,28 @@ function createOrderUpStore(db) {
   async function day(date) {
     const ref = db.doc(`${SCHEDULE}/${date}`);
     const found = await ref.get();
-    if (isDay(found)) return found.data();
-    const [all, picked] = await Promise.all([topics(), db.doc(`${PICKS}/${date}`).get()]);
-    const chosen = topicsForDate(all, date, picked.exists ? picked.data().topic_ids : PLAN[date], await history(date, all));
+    if (keeps(found)) return found.data();
+    const [all, picked, past] = await Promise.all([topics(), picks(date), played(date)]);
+    const chosen = chooseDay(all, date, picked, past);
     if (!chosen) return null;
-    const built = buildDay(chosen, date);
+    const built = buildRoundsDay(chosen, date);
     return db.runTransaction(async (tx) => {
       const snap = await tx.get(ref);
-      if (isDay(snap)) return snap.data();
+      if (keeps(snap)) return snap.data();
       tx.set(ref, built);
       return built;
     });
+  }
+
+  // The admin's topics for a date, if any.
+  async function picks(date) {
+    const snap = await db.doc(`${PICKS}/${date}`).get();
+    return snap.exists ? snap.data().topic_ids : null;
+  }
+
+  // History entries for the days played before a date.
+  async function played(date) {
+    return (await pastDays(date, LOOK_BACK)).map((d) => historyEntry(d.date, d.topics));
   }
 
   // Days already played, newest first, and one of them. Neither builds a day.
@@ -130,20 +145,18 @@ function createOrderUpStore(db) {
   // What the admin page shows for each date: the picks, and whether the day is already fixed.
   async function schedule(dates) {
     const all = await topics();
-    const past = dates.length ? await history(dates[0], all) : [];
+    const past = dates.length ? await played(dates[0]) : [];
     const rows = await Promise.all(dates.map(async (date) => {
-      const [fixed, picked] = await Promise.all([db.doc(`${SCHEDULE}/${date}`).get(), db.doc(`${PICKS}/${date}`).get()]);
-      const ids = picked.exists ? picked.data().topic_ids : null;
-      if (isDay(fixed)) return { date, topic_ids: fixed.data().topics.map((t) => t.topic_id), picked: !!ids, locked: true };
-      return { date, picks: ids || PLAN[date], picked: !!ids, locked: false };
+      const [fixed, ids] = await Promise.all([db.doc(`${SCHEDULE}/${date}`).get(), picks(date)]);
+      if (keeps(fixed)) return { date, fixed: fixed.data(), picked: !!ids };
+      return { date, ids, picked: !!ids };
     }));
     // Automatic picks are worked out in date order, so each one sees the days before it.
-    return rows.map((row) => {
-      if (row.locked) return row;
-      const { picks, ...rest } = row;
-      const chosen = topicsForDate(all, row.date, picks, past) || [];
-      past.push(historyEntry(row.date, chosen));
-      return { ...rest, topic_ids: chosen.map((t) => t.id) };
+    return rows.map(({ date, fixed, ids, picked }) => {
+      const chosen = fixed ? null : chooseDay(all, date, ids, past);
+      const built = fixed || (chosen && buildRoundsDay(chosen, date)) || { topics: [] };
+      past.push(historyEntry(date, built.topics));
+      return { date, topic_ids: built.topics.map((t) => t.topic_id), picked, locked: !!fixed };
     });
   }
 
@@ -156,23 +169,7 @@ function createOrderUpStore(db) {
     return true;
   }
 
-  // The topic ids a date has, or has been given: fixed day, then the admin's pick, then the code's plan.
-  async function planned(date) {
-    const [fixed, picked] = await Promise.all([db.doc(`${SCHEDULE}/${date}`).get(), db.doc(`${PICKS}/${date}`).get()]);
-    if (isDay(fixed)) return fixed.data().topics.map((t) => t.topic_id);
-    const ids = picked.exists ? picked.data().topic_ids : PLAN[date];
-    return ids && ids.slice(0, PER_DAY); // picks saved when a day had two topics
-  }
-
-  // What the 30-day rule looks at for a date: days played before it, and fixed days or picks after it.
-  async function history(date, all) {
-    const after = Array.from({ length: APART_DAYS - 1 }, (_, i) => new Date(Date.parse(date + 'T00:00:00Z') + (i + 1) * 86400000).toISOString().slice(0, 10));
-    const [before, ahead] = await Promise.all([pastDays(date, LOOK_BACK), Promise.all(after.map(async (d) => ({ d, ids: await planned(d) })))]);
-    return before.map((d) => historyEntry(d.date, d.topics))
-      .concat(ahead.filter((a) => a.ids).map((a) => historyEntry(a.d, a.ids.map((id) => all.find((t) => t.id === id)).filter(Boolean))));
-  }
-
-  return { history, planned, copyOnce, topics, day, pastDays, readDay, run, place, markRecorded, saveTopic, schedule, setDay };
+  return { picks, played, copyOnce, topics, day, pastDays, readDay, run, place, markRecorded, saveTopic, schedule, setDay };
 }
 
 module.exports = { createOrderUpStore, refreshed };

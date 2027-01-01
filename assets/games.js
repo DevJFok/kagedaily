@@ -120,13 +120,14 @@ window.KD_GAMES = [
     "stats_bucket": 5,
     "next_game": null,
     "item_type": "topic",
-    "items_per_day": 2,
+    "items_per_day": 3,
     "id": "orderup",
     "name": "OrderUp",
     "tagline": "Stack the ranking",
     "blurb": "Rank it like you know it.",
     "played_key": "orderup_played",
-    "scores_key": "orderup_scores"
+    "scores_key": "orderup_scores",
+    "bests_from": "2027-01-02"
   },
   {
     "short_name": "Breach",

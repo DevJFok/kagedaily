@@ -65,19 +65,17 @@
     orderup: [
       startPage('orderup-start', 30, 345, [302, 360, 418, 476]),
       { img: 'orderup-1', notes: [
-        n([16, 86, 181, 112], 'below', [10, 200], 'Today’s topic: what you’re ranking.'),
-        n([272, 63, 363, 85], 'below', [220, 372], 'Your 5 lives. A miss costs one.'),
-        n([41, 375, 364, 445], 'above', [10, 242], 'Drag the new block where it goes, highest on top.'),
-        n([264, 386, 351, 428], 'above', [250, 372], 'Or move it with the arrows.'),
-        n([16, 499, 359, 557], 'below', [110, 265], 'Press Place it.'),
-        n([44, 470, 181, 492], 'right', [192, 370], 'What the next correct block is worth.', 481)] },
+        n([16, 168, 359, 193], 'below', [30, 345], '3 rankings, 4 guesses each. The numbers are what each guess is worth.'),
+        n([41, 412, 364, 483], 'above', [10, 242], 'Drag the new block where it goes, highest on top.'),
+        n([264, 424, 351, 466], 'above', [250, 372], 'Or move it with the arrows.'),
+        n([16, 520, 359, 578], 'below', [60, 315], 'Place it. The number is what this guess pays.')] },
       { img: 'orderup-2', notes: [
-        n([10, 131, 175, 169], 'below', [15, 300], 'Streak: 3 right in a row wins a life back.'),
-        n([46, 310, 359, 362], 'above', [40, 335], 'Red: a miss costs a life. The block moves to its correct spot and you carry on.'),
-        n([46, 371, 359, 423], 'below', [40, 335], 'Green: in its right place.')] },
-      { title: 'Scoring', sub: 'Climb the stack.', art: 'stack',
-        blocks: [{ range: '16–20', points: 8 }, { range: '11–15', points: 6 }, { range: '6–10', points: 4 }, { range: '1–5', points: 2 }],
-        miss: 'A miss costs a life.', streak: 'Streak of 3: regain a lost heart' },
+        n([16, 168, 359, 193], 'below', [40, 335], 'Green for a right guess, red for a miss.'),
+        n([46, 316, 359, 368], 'above', [40, 335], 'Red: no points. It moves to its correct spot and you carry on.'),
+        n([46, 377, 359, 469], 'below', [40, 335], 'Green: in its right place.')] },
+      { title: 'Scoring', sub: '3 rounds, 4 guesses each.', art: 'stack',
+        blocks: [{ label: '4th guess', points: 12 }, { label: '3rd guess', points: 9 }, { label: '2nd guess', points: 7 }, { label: '1st guess', points: 5 }],
+        note: 'The very last guess is worth 13.', total: '100 in all. A miss scores nothing, and you carry on.' },
     ],
   };
 
@@ -141,7 +139,7 @@
     'word-chain': { lead: 'Start each word with the last letter of the one before.', art: 'chain', foot: '⭐ Theme words count double. You have one minute.' },
     staircase: { lead: 'Fill each step with a word from today’s category.', art: 'steps', foot: 'Any order, one word per step. You have one minute.' },
     madehere: { lead: 'Where was it made? Turn the globe, pinch to zoom, then tap to drop your pin.', art: 'pin', foot: '5 products. The closer your pin, the more points.' },
-    orderup: { lead: 'Drag each new block into place, highest on top.', art: 'hearts', foot: 'A miss costs a life. A streak of 3 wins one back.' },
+    orderup: { lead: 'Drag each new block into place, highest on top.', art: 'rounds', foot: '3 rankings, 4 guesses each. Each guess is closer and worth more.' },
   };
 
   function picturesFor(game) {
@@ -216,22 +214,17 @@
     return card;
   }
 
-  // OrderUp: what each set of five blocks pays, the lives, and the streak that wins one back.
+  // OrderUp: what each guess in a round pays.
   function stackArt(p) {
     var card = el('div', 'tut-examples tut-art');
     p.blocks.forEach(function (b, i) {
       var row = el('p', 'tut-block tut-block-' + i);
-      row.appendChild(el('span', '', '⠿ Blocks ' + b.range));
-      row.appendChild(el('b', '', '+' + b.points + ' each'));
+      row.appendChild(el('span', '', '⠿ ' + b.label));
+      row.appendChild(el('b', '', '+' + b.points));
       card.appendChild(row);
     });
-    card.appendChild(el('p', 'tut-hearts', '❤️❤️❤️❤️❤️'));
-    card.appendChild(el('p', 'tut-ex-foot', p.miss));
-    var streak = el('p', 'tut-streak');
-    ['✓', '✓', '✓'].forEach(function (c) { streak.appendChild(el('i', '', c)); });
-    streak.appendChild(el('b', '', '→ +1 ❤️'));
-    card.appendChild(streak);
-    card.appendChild(el('p', 'tut-ex-foot', p.streak));
+    card.appendChild(el('p', 'tut-ex-foot', p.note));
+    card.appendChild(el('p', 'tut-ex-foot', p.total));
     return card;
   }
 
@@ -309,7 +302,12 @@
       box.appendChild(pin);
       box.appendChild(el('span', 'demo-tap', '👆'));
     } else {
-      box.appendChild(el('span', 'intro-hearts', '❤️❤️❤️❤️❤️'));
+      // Three rounds of four.
+      for (var r = 0; r < 3; r++) {
+        var group = el('span', 'intro-round');
+        for (var k = 0; k < 4; k++) group.appendChild(el('i'));
+        box.appendChild(group);
+      }
     }
     return box;
   }

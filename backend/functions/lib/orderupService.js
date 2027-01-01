@@ -1,5 +1,6 @@
-// OrderUp: one ranking a day. The player gets one block for free, then places 20 more, highest value at the top,
-// with 5 lives. A miss costs a life and the block moves to its place; 3 right in a row earns one back.
+// OrderUp: days built from now have three rounds (rules: 'rounds', see orderupRounds.js): three topics, each with one
+// free block and four guesses, no lives. The rest of this note is the format before that, which saved days keep:
+// one ranking, one free block, then 20 more, highest value at the top, with 5 lives. A miss costs a life and the block moves to its place; 3 right in a row earns one back.
 // The server holds the day's order and the values, and judges each placement. A value reaches the browser only
 // after its block has been placed (or the game has ended).
 // Days opened before the lives rules (no rules: 'lives') keep their two rankings and the old rules.
@@ -17,6 +18,13 @@ const PER_DAY = 1;
 const LIVES = 5;
 const STREAK_FOR_LIFE = 3;
 const ROUND_SIZE = 5;
+const ROUNDS = 3;
+const GUESSES = 4;
+// What each guess is worth, by round. 100 in all.
+const ROUND_POINTS = [[5, 7, 9, 12], [5, 7, 9, 12], [5, 7, 9, 13]];
+const usesRounds = (day) => day.rules === 'rounds';
+// Right or wrong for each guess made, in order; null for the ones still to come.
+const marksOf = (r) => Array.from({ length: GUESSES }, (_, k) => (k < r.placed ? !(((r.misses || 0) >> (k + 1)) & 1) : null));
 
 function orderUpEnabled(env = process.env) {
   return [STAGING_PROJECT, PROD_PROJECT].includes(projectId(env));
@@ -191,9 +199,12 @@ function buildDay(topics, date, random) {
 
 const usesLives = (day) => day.rules === 'lives';
 // placed counts every placement made, right or wrong; correct and points count the right ones.
-const freshRound = (lives = true) => (lives
-  ? { placed: 0, over: false, won: false, correct: 0, points: 0, lives: LIVES, streak: 0 }
-  : { placed: 0, over: false, won: false, forgiven: false });
+const freshRound = (lives = true) => {
+  if (lives === 'rounds') return { placed: 0, over: false, won: false, correct: 0, points: 0 };
+  return lives
+    ? { placed: 0, over: false, won: false, correct: 0, points: 0, lives: LIVES, streak: 0 }
+    : { placed: 0, over: false, won: false, forgiven: false };
+};
 // Old rules: a forgiven first block counts as placed but earns nothing.
 const roundScore = (r) => (r.points !== undefined ? r.points
   : scoreFor(r.placed) - (r.forgiven && r.placed > 0 ? scoreFor(1) : 0) - (r.lost || 0));
@@ -201,6 +212,7 @@ const roundScore = (r) => (r.points !== undefined ? r.points
 function freshRun(count = PER_DAY, lives = true) {
   return { rounds: Array.from({ length: count }, () => freshRound(lives)), recorded: false };
 }
+const runFor = (day) => freshRun(day.topics.length, usesRounds(day) ? 'rounds' : usesLives(day));
 
 // The topic being played: the first unfinished one, or the last once the day is done.
 function currentRound(run) {
@@ -221,9 +233,10 @@ function view(day, run, round = currentRound(run)) {
   const r = run.rounds[round];
   const reveal = r.placed > 0 || r.over;
   const lives = usesLives(day);
+  const rounds = usesRounds(day);
   const next = !r.over ? topic.items[r.placed + 1] : null;
   // Under the old rules the block that ended a topic is shown; with lives every block ends up in the stack.
-  const missed = !lives && r.over && !r.won ? topic.items[r.placed + 1] : null;
+  const missed = !lives && !rounds && r.over && !r.won ? topic.items[r.placed + 1] : null;
   const stack = stackOf(topic, r.placed);
   const icon = (i) => iconFor(topic.topic_id, i);
   return {
@@ -233,7 +246,8 @@ function view(day, run, round = currentRound(run)) {
     topics: day.topics.length,
     rounds: run.rounds.map((x, i) => ({
       title: x.over ? day.topics[i].title : null, placed: x.placed, over: x.over, won: x.won, score: roundScore(x),
-      forgiven: !!x.forgiven, correct: lives ? x.correct : x.placed,
+      forgiven: !!x.forgiven, correct: lives || rounds ? x.correct : x.placed,
+      ...(rounds ? { marks: marksOf(x), points: ROUND_POINTS[i] } : {}),
       // Where the numbers came from, once that topic is finished.
       source_url: x.over ? day.topics[i].source_url : null, as_of: x.over ? day.topics[i].as_of : null,
     })),
@@ -245,11 +259,15 @@ function view(day, run, round = currentRound(run)) {
     fact_photo: r.over ? factPhoto(topic.topic_id) : null,
     as_of: topic.as_of,
     source_url: topic.source_url,
-    total: PLACEMENTS,
+    total: rounds ? GUESSES : PLACEMENTS,
     placed: r.placed,
     over: r.over,
     won: r.won,
     score: roundScore(r),
+    ...(rounds ? {
+      rules: 'rounds', round_no: round + 1, correct_count: r.correct,
+      points_each: ROUND_POINTS[round][Math.min(GUESSES - 1, r.placed)],
+    } : {}),
     ...(lives ? {
       lives: r.lives, max_lives: LIVES, streak: r.streak, correct_count: r.correct,
       round_no: Math.min(4, Math.floor(r.placed / ROUND_SIZE) + 1), points_each: pointsFor(Math.min(PLACEMENTS, r.placed + 1)),
@@ -273,6 +291,21 @@ function judge(day, run, round, step, index) {
   const right = stackOf(topic, r.placed).filter((i) => i.value > block.value).length;
   const correct = index === right;
   const where = () => ({ name: block.name, display: block.display, icon: iconFor(topic.topic_id, block), correct_index: right });
+  if (usesRounds(day)) {
+    const placed = r.placed + 1;
+    const hits = r.correct + (correct ? 1 : 0);
+    const next = {
+      placed,
+      correct: hits,
+      points: r.points + (correct ? ROUND_POINTS[round][step - 1] : 0),
+      over: placed === GUESSES,
+      won: placed === GUESSES && hits === GUESSES,
+      ...(!correct || r.misses ? { misses: (r.misses || 0) | (correct ? 0 : 1 << step) } : {}),
+    };
+    const rounds = run.rounds.slice();
+    rounds[round] = next;
+    return { status: 200, run: { ...run, rounds }, correct, slip: correct ? null : where(), life: false };
+  }
   if (usesLives(day)) {
     let { lives, streak } = r;
     let gained = false;
@@ -337,6 +370,8 @@ function checkTopic(input) {
 }
 
 module.exports = {
+  ROUNDS, GUESSES, ROUND_POINTS, usesRounds, marksOf, runFor,
+  rulesConstants: { ROUNDS, GUESSES, ROUND_POINTS, APART_DAYS, FIGURE_DAYS, sharesItem },
   PLACEMENTS, BLOCKS, PER_DAY, LIVES, pointsFor, usesLives, orderUpEnabled, scoreFor, shuffle, validTopic, readyTopics, topicsForDate, APART_DAYS, FIGURE_DAYS, LOOK_BACK, nearestClash, historyEntry, levelOf, rampOrder, buildDay, freshRun,
   currentRound, dayOver, roundScore, totalScore, stackOf, view, judge, checkTopic,
 };

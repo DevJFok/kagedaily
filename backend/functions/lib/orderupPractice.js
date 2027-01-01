@@ -1,35 +1,30 @@
-// OrderUp practice: a past day's topic, played by the daily rules, nothing saved. The browser holds the run and
-// sends it back each turn, so practice costs no writes.
-const { PLACEMENTS, PER_DAY, LIVES, shuffle, view, judge } = require('./orderupService');
+// OrderUp practice: three topics from past days, played by the daily rules, nothing saved. The browser holds the
+// run and sends it back each turn, so practice costs no writes.
+const { ROUNDS, shuffle, view, judge } = require('./orderupService');
+const { themeOf } = require('./orderupPool');
+const { asRound, heldRound, kept } = require('./orderupRounds');
 
 const REF = /^(\d{4}-\d{2}-\d{2}):([a-z0-9-]{1,60})$/;
-const whole = (v, max) => (Number.isInteger(v) && v >= 0 && v <= max ? v : 0);
 
-// days: past schedule documents. Never a topic that is in today's puzzle.
+// days: past schedule documents. Never a topic that is in today's puzzle; three different themes.
 function pick(days, today, random = Math.random) {
   const out = new Map();
   const banned = new Set((today.topics || []).map((t) => t.topic_id));
   days.filter((d) => d && d.date < today.date && Array.isArray(d.topics)).forEach((d) => d.topics.forEach((t) => {
     if (!banned.has(t.topic_id) && !out.has(t.topic_id)) out.set(t.topic_id, `${d.date}:${t.topic_id}`);
   }));
-  return shuffle([...out.values()], random).slice(0, PER_DAY);
-}
-
-// A run as the browser sent it back, held inside what the rules allow. Also used by private rooms.
-function heldRound(input) {
-  const r = input || {};
-  const placed = whole(r.placed, PLACEMENTS);
-  const lives = Number.isInteger(r.lives) && r.lives >= 0 && r.lives <= LIVES ? r.lives : LIVES;
-  const correct = whole(r.correct, placed);
-  return { placed, lives, correct, streak: whole(r.streak, 2), points: whole(r.points, 100),
-    ...(whole(r.misses, 2 ** 22) ? { misses: whole(r.misses, 2 ** 22) } : {}),
-    over: lives === 0 || placed === PLACEMENTS, won: placed === PLACEMENTS && lives > 0 };
+  const themes = new Set();
+  return shuffle([...out.keys()], random).filter((id) => {
+    if (themes.has(themeOf(id))) return false;
+    themes.add(themeOf(id));
+    return true;
+  }).slice(0, ROUNDS).map((id) => out.get(id));
 }
 
 // Rebuilds the game from what the browser sent. Anything malformed gives null.
 async function load(input, today, readDay) {
   const refs = input && Array.isArray(input.refs) ? input.refs : [];
-  if (!refs.length || refs.length > PER_DAY) return null;
+  if (!refs.length || refs.length > ROUNDS) return null;
   const banned = new Set(today.topics.map((t) => t.topic_id));
   const topics = [];
   for (const ref of refs) {
@@ -37,11 +32,12 @@ async function load(input, today, readDay) {
     if (!m || m[1] >= today.date || banned.has(m[2])) return null;
     const day = await readDay(m[1]);
     const topic = day && Array.isArray(day.topics) && day.topics.find((t) => t.topic_id === m[2]);
-    if (!topic) return null;
-    topics.push(topic);
+    const round = topic && asRound(topic, ref);
+    if (!round) return null;
+    topics.push(round);
   }
-  const rounds = topics.map((_, i) => heldRound(input.rounds && input.rounds[i]));
-  return { refs, day: { date: today.date, rules: 'lives', topics }, run: { rounds, recorded: true } };
+  const rounds = topics.map((_, i) => heldRound(input.rounds && input.rounds[i], i));
+  return { refs, day: { date: today.date, rules: 'rounds', topics }, run: { rounds, recorded: true } };
 }
 
 // One request. body is null for a new practice game; with no step it only redraws the current one.
@@ -54,15 +50,14 @@ async function handle({ today, body, readDay, pastDays, random }) {
   let status = 200;
   let correct = null;
   let slip = null;
-  let life = false;
   let round;
   if (body && body.step !== undefined) {
     round = Number(body.round);
-    ({ run, status, correct, slip = null, life = false } = judge(game.day, run, round, Number(body.step), Number(body.index)));
+    ({ run, status, correct, slip = null } = judge(game.day, run, round, Number(body.step), Number(body.index)));
     if (status === 400) return { status, body: { ok: false, error: 'bad placement' } };
   }
-  const practice = { refs: game.refs, rounds: run.rounds.map(({ placed, lives, correct: right, streak, points, misses }) => ({ placed, lives, correct: right, streak, points, ...(misses ? { misses } : {}) })) };
-  return { status, body: { ...view(game.day, run, status === 200 ? round : undefined), correct, slip, life, practice } };
+  const practice = { refs: game.refs, rounds: run.rounds.map(kept) };
+  return { status, body: { ...view(game.day, run, status === 200 ? round : undefined), correct, slip, life: false, practice } };
 }
 
-module.exports = { pick, load, handle, heldRound };
+module.exports = { pick, load, handle };

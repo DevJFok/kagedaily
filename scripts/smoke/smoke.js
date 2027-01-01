@@ -131,6 +131,7 @@ async function orderUp(p) {
       console.log('::notice title=' + TARGET + ' orderup results::' + clean(text.join(' | ')));
       return;
     }
+    else if (await seen(p, '#resultsBtn')) await p.click('#resultsBtn');
     else if ((await seen(p, '#placeBtn')) && (await p.locator('#placeBtn').isEnabled())) await p.click('#placeBtn');
     await sleep(1500);
   }
@@ -179,7 +180,8 @@ async function finishRoomRound(game, page) {
   }
   if (game === 'orderup') {
     for (let k = 0; k < 30 && !(await seen(page, '#roomResults')); k++) {
-      if ((await seen(page, '#placeBtn')) && (await page.locator('#placeBtn').isEnabled())) await page.click('#placeBtn');
+      if (await seen(page, '#resultsBtn')) await page.click('#resultsBtn');
+      else if ((await seen(page, '#placeBtn')) && (await page.locator('#placeBtn').isEnabled())) await page.click('#placeBtn');
       await sleep(900);
     }
   }
@@ -344,6 +346,7 @@ async function orderUpPractice(p) {
     const tip = p.getByText('Tap anywhere to close').first();
     if (await tip.isVisible()) await tip.click();
     else if (await seen(p, '#nextTopicBtn')) await p.click('#nextTopicBtn');
+    else if (await seen(p, '#resultsBtn')) await p.click('#resultsBtn');
     else if ((await seen(p, '#placeBtn')) && (await p.locator('#placeBtn').isEnabled())) await p.click('#placeBtn');
   }
   throw new Error('the practice game did not finish: ' + titles.join(' | '));
@@ -414,8 +417,9 @@ async function fixes(p) {
   await startPractice(p, 'orderup');
   await need(p, '.ou-round');
   await p.locator('.ou-round').waitFor({ state: 'hidden', timeout: 15000 });
-  await need(p, '#hearts');
-  await need(p, '#streakRow');
+  await need(p, '#roundBars');
+  expect((await p.locator('#roundBars .ou-guess').count()) === 12, 'OrderUp does not show 12 guesses');
+  expect(/Place it \+5/.test(await p.locator('#placeBtn').innerText()), 'the first guess is not worth 5');
 
   // The streak flame sits beside the title, not over it.
   await p.goto(BASE + '/', { waitUntil: 'load', timeout: 45000 });

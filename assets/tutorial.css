@@ -137,3 +137,7 @@
   .intro-art.intro-pin > span { animation: none; }
   .intro-art.intro-pin > .demo-wide, .intro-art.intro-pin > .demo-touch, .intro-art.intro-pin > .demo-ring, .intro-art.intro-pin > .demo-tap { display: none; }
 }
+
+.intro-rounds { display: flex; justify-content: center; gap: 12px; }
+.intro-round { display: flex; gap: 3px; }
+.intro-round i { width: 16px; height: 10px; border-radius: 4px; background: #ffd54a; }

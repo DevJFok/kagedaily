@@ -162,3 +162,21 @@ body.kd-ninja.kd-g-orderup .overlay { background: rgba(14, 18, 30, 0.9); }
 /* A missed block sits where it belongs but keeps a red edge and a cross, so it never reads as a right answer. */
 .kd-g-orderup .block.missed { border-color: #c4122f; background: #fbe3e6; color: var(--kd-ink); box-shadow: 0 3px 0 #c4122f; }
 .kd-g-orderup .block.missed::before { content: "✕"; order: 3; flex: 0 0 20px; height: 20px; border-radius: 50%; background: #c4122f; color: #f3ead8; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+
+/* Three rounds: four bars a round under the title, and the same as rows of squares in the results. */
+.ou-rounds { display: flex; gap: 12px; margin: 0 0 8px; }
+.ou-group { flex: 1; display: flex; gap: 3px; }
+.ou-guess { flex: 1; text-align: center; }
+.ou-guess i { display: block; height: 9px; border-radius: 4px; background: rgba(244, 239, 230, 0.22); }
+.ou-guess small { display: block; margin-top: 2px; font-size: 11px; font-weight: 700; color: #cfd4df; font-variant-numeric: tabular-nums; }
+.ou-group.now .ou-guess i { background: var(--kd-gold); }
+.ou-group.now .ou-guess small { color: var(--kd-gold); }
+.ou-group .ou-guess.right i { background: #3dbb66; }
+.ou-group .ou-guess.wrong i { background: #e5484d; }
+.ou-rows { margin: 8px 0 2px; }
+.ou-row { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 0 5px; font-weight: 800; }
+.ou-row-name { width: 68px; text-align: left; font-size: 0.82rem; }
+.ou-row i { width: 28px; height: 28px; border-radius: 7px; font-style: normal; font-size: 14px; line-height: 28px; color: #f3ead8; }
+.ou-row i.right { background: #2f9e55; }
+.ou-row i.wrong { background: #c4122f; }
+.ou-row b { width: 44px; text-align: right; font-variant-numeric: tabular-nums; }

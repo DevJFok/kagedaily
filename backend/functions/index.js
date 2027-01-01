@@ -28,7 +28,7 @@ const {
 const madeHereReveal = require('./lib/madeHereReveal');
 const { playerRequest } = require('./lib/playerAdmin');
 const { podiumFor } = require('./lib/podium');
-const { orderUpEnabled, view, dayOver, totalScore, readyTopics, checkTopic, PER_DAY } = require('./lib/orderupService');
+const { orderUpEnabled, view, dayOver, totalScore, readyTopics, checkTopic, ROUNDS } = require('./lib/orderupService');
 const { createOrderUpStore } = require('./lib/orderupStore');
 const orderUpPractice = require('./lib/orderupPractice');
 const orderUpRoom = require('./lib/orderupRoom');
@@ -1519,7 +1519,7 @@ if (orderUpEnabled(process.env)) {
       const sent = req.method === 'POST' ? bodyOf(req) : null;
       if (sent ? sent.room !== undefined : req.query.room === 'new') {
         if (!roomPool || roomPool.date !== today) {
-          roomPool = { date: today, topics: await store.topics().then(async (all) => orderUpRoom.pool(all, day, store.planned, await store.history(today, all))) };
+          roomPool = { date: today, topics: await store.topics().then(async (all) => orderUpRoom.pool(all, day, store.picks, await store.played(today))) };
         }
         const out = orderUpRoom.handle({ today: day, body: sent, topics: roomPool.topics });
         return res.status(out.status).json(out.body);
@@ -1594,7 +1594,8 @@ if (orderUpEnabled(process.env)) {
         if (!body.clear) {
           ids = Array.isArray(body.topic_ids) ? body.topic_ids.map(String) : [];
           const ready = new Set(readyTopics(await store.topics()).map((t) => t.id));
-          if (ids.length !== PER_DAY || new Set(ids).size !== PER_DAY || !ids.every((id) => ready.has(id))) {
+          // Up to three picks; rounds without one are filled automatically.
+          if (!ids.length || ids.length > ROUNDS || new Set(ids).size !== ids.length || !ids.every((id) => ready.has(id))) {
             return res.status(400).json({ ok: false, error: 'choose an approved topic' });
           }
         }

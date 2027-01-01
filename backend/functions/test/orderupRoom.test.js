@@ -1,45 +1,56 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const room = require('../lib/orderupRoom');
-const { stackOf, buildDay, readyTopics } = require('../lib/orderupService');
-const seed = require('../lib/orderupPool').seedTopics().map((t, i) => ({ ...t, seq: i + 1 }));
+const { stackOf, readyTopics } = require('../lib/orderupService');
+const seed = require('../lib/orderupPool').seedTopics().map((t, i) => ({ ...t, seq: i + 1, status: 'approved' }));
 
-const today = { date: '2026-12-27', topics: [{ topic_id: seed[0].id }] };
+const today = { date: '2027-01-01', topics: [{ topic_id: seed[0].id, items: seed[0].items.slice(0, 5) }] };
 
 test('room topics leave out this week\'s puzzles', async () => {
-  const free = await room.pool(seed, today, async (date) => (date === '2026-12-28' ? [seed[1].id, seed[2].id] : undefined));
+  const free = await room.pool(seed, today, async (date) => (date === '2027-01-02' ? [seed[1].id] : null));
   const ids = free.map((t) => t.id);
-  assert.ok(ids.length > 0);
-  for (const i of [0, 1, 2]) assert.ok(!ids.includes(seed[i].id));
+  assert.ok(ids.length > 3);
+  assert.ok(!ids.includes(seed[0].id) && !ids.includes(seed[1].id));
+  assert.ok(ids.length <= seed.length - 22, 'today and seven days of three topics are held back');
 });
 
-test('everyone in a room gets the same blocks, scored like the daily game', () => {
-  const topics = readyTopics(seed).slice(0, 3);
-  const pick = room.handle({ today, body: null, topics, random: () => 0.5 }).body;
+test('everyone in a room gets the same three rounds, scored like the daily game', () => {
+  const topics = readyTopics(seed).slice(0, 12);
+  const made = room.handle({ today, body: null, topics, random: Math.random }).body;
+  const ids = made.topic.split(',');
+  assert.strictEqual(new Set(ids).size, 3);
+  assert.ok(made.topic.length <= 200, 'fits the database rule');
+  const day = room.roomDay(ids, made.seed, topics, today.date);
+  assert.deepStrictEqual(room.roomDay(ids, made.seed, topics, today.date), day);
   const ask = (state, extra) => room.handle({ today, topics, body: { room: state, ...extra } }).body;
-  const start = { topic: pick.topic, seed: pick.seed, placed: 0, lives: 5, correct: 0, streak: 0, points: 0 };
-  const first = ask(start);
-  assert.deepStrictEqual(ask(start).next, first.next);
-  const day = buildDay([topics.find((t) => t.id === pick.topic)], today.date, room.seeded(pick.seed));
-  let state = start;
-  let out;
-  for (let step = 1; step <= 3; step++) {
-    const block = day.topics[0].items[step];
-    const index = stackOf(day.topics[0], step - 1).filter((i) => i.value > block.value).length;
-    out = ask(state, { step, index });
-    assert.strictEqual(out.correct, true);
-    state = out.room;
+  let state = { topic: made.topic, seed: made.seed, rounds: [] };
+  let out = ask(state);
+  assert.strictEqual(out.total, 4);
+  assert.ok(out.stack[0].display === null, 'the free block has no value before the first placement');
+  for (let round = 0; round < 3; round++) {
+    for (let step = 1; step <= 4; step++) {
+      const block = day.topics[round].items[step];
+      const right = stackOf(day.topics[round], step - 1).filter((i) => i.value > block.value).length;
+      // Miss the last guess of the second round.
+      const miss = round === 1 && step === 4;
+      out = ask(state, { round, step, index: miss ? (right === 0 ? 1 : 0) : right });
+      assert.strictEqual(out.correct, !miss);
+      state = out.room;
+    }
   }
-  assert.strictEqual(out.score, 6);
-  const block = day.topics[0].items[4];
-  const right = stackOf(day.topics[0], 3).filter((i) => i.value > block.value).length;
-  const miss = ask(state, { step: 4, index: right === 0 ? 1 : 0 });
-  assert.strictEqual(miss.room.lives, 4);
-  assert.strictEqual(miss.over, false);
-  assert.strictEqual(miss.score, 6);
+  assert.strictEqual(out.day_over, true);
+  assert.strictEqual(out.day_score, 100 - 12);
+});
+
+test('a run the browser made up is worked out again', () => {
+  const topics = readyTopics(seed).slice(0, 12);
+  const made = room.handle({ today, body: null, topics }).body;
+  const out = room.handle({ today, topics, body: { room: { topic: made.topic, seed: made.seed, rounds: [{ placed: 2, points: 999, correct: 9 }] } } }).body;
+  assert.strictEqual(out.day_score, 12);
 });
 
 test('a topic outside the room list is refused', () => {
-  const out = room.handle({ today, topics: readyTopics(seed).slice(0, 2), body: { room: { topic: seed[5].id, seed: 1, placed: 0 } } });
-  assert.strictEqual(out.status, 400);
+  const topics = readyTopics(seed).slice(0, 3);
+  const body = { room: { topic: [topics[0].id, topics[1].id, seed[10].id].join(','), seed: 1, rounds: [] } };
+  assert.strictEqual(room.handle({ today, topics, body }).status, 400);
 });
