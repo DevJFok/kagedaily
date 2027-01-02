@@ -89,6 +89,8 @@ body.kd-live .wc-slot { width: 96px; height: 66px; } body.kd-live .wc-slot > spa
 /* ---- practice: one way out ---- */
 body.nd.kd-practice :is(#kdFinish, #finish):not(#_):not(#__) { display: none; }
 body.nd #kdPracticeBar button:not(#_) { border: 0; background: none; box-shadow: none; padding: 0; min-height: 40px; font-weight: 700; }
+body.nd #kdPracticeBar:not(#_) { background: none; justify-content: flex-end; }
+body.nd #kdPracticeBar > span:not(#_) { display: none; }
 
 /* ---- finish ticket ---- */
 body.nd #end.nd-finish:not([hidden]):not(#_), body.nd dialog#result.nd-finish[open]:not(#_):not(#__):not(#___) {
