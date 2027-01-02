@@ -94,11 +94,32 @@ body.nd #kdPracticeBar > span:not(#_) { display: none; }
 
 /* ---- finish ticket ---- */
 body.nd #end.nd-finish:not([hidden]):not(#_), body.nd dialog#result.nd-finish[open]:not(#_):not(#__):not(#___) {
-  position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; width: 100%; height: 100%; max-width: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; overflow-y: auto;
+  position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; width: 100%; height: 100%; max-width: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; overflow: hidden;
   background: radial-gradient(circle at 0 22%, rgba(217, 84, 63, .45), transparent 45%), radial-gradient(circle at 100% 32%, rgba(240, 197, 106, .3), transparent 45%), radial-gradient(circle at 70% 100%, rgba(217, 84, 63, .4), transparent 50%), #141a2b; }
 body.nd.nd-guest .nd-finish:not(#_):not(#__):not(#___):not([hidden]) { padding-top: 44px; box-sizing: border-box; }
+body.nd.nd-guest dialog#result.nd-finish[open]:not(#_):not(#__):not(#___) { padding-top: 44px; box-sizing: border-box; }
 body.nd.nd-guest:has(.nd-finish:not([hidden]):not(dialog), dialog.nd-finish[open]) .nd-guest-bar { position: fixed; left: 0; top: 0; }
-.nd-t-area { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; padding: 14px 16px; }
+.nd-t-area { flex: 1 1 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 14px 16px; }
+.nd-t-area > .nd-ticket { flex: 0 0 auto; }
+/* The ticket never scrolls: details swap into the room the results use, and KDNight shrinks what does not fit. */
+.nd-t-body { display: grid; grid-template-columns: minmax(0, 1fr); }
+.nd-t-face, .nd-t-more { grid-area: 1 / 1; min-width: 0; }
+.nd-t-more { visibility: hidden; padding: 8px 20px 0; text-align: left; font-size: 12px; }
+.nd-ticket.nd-detail .nd-t-face { visibility: hidden; }
+.nd-ticket.nd-detail .nd-t-more { visibility: visible; }
+.nd-ticket.nd-tight .nd-t-more figure { display: none; }
+body.nd .nd-ticket .nd-t-more .ou-funfact:not(#_) { margin: 0 0 6px; }
+body.nd .nd-ticket .nd-t-more .kd-details:not(#_) { margin: 0; }
+body.nd .nd-ticket .nd-t-more .kd-details summary:not(#_) { display: none; }
+body.nd .nd-ticket .nd-t-more .kd-details :is(ul, p):not(#_) { margin: 0 0 4px; }
+body.nd .nd-ticket .nd-t-more .kd-details li:not(#_) { margin: 0 0 4px; line-height: 1.3; }
+body.nd .nd-ticket .nd-t-more a:not(#_) { color: var(--nd-gold); }
+body.nd .nd-ticket .nd-t-switch:not(#_):not(#__):not(#___) { display: block; width: auto; min-height: 0; margin: 6px auto 0; padding: 4px 12px; border: 0; background: none; box-shadow: none; color: var(--nd-gold); font: 600 13px Outfit, system-ui, sans-serif; text-decoration: underline; cursor: pointer; }
+body.nd .nd-ticket .nd-t-switch[hidden]:not(#_):not(#__):not(#___) { display: none; }
+.nd-ticket.nd-tight .nd-t-strip { display: none; }
+body.nd .nd-ticket.nd-tight .score-curve:not(#_) svg { height: 56px; }
+.nd-ticket.nd-tight .nd-t-two b { font-size: 24px; }
+.nd-ticket.nd-tight .nd-t-rows div { padding: 2px 20px; font-size: 13px; }
 body.nd .nd-t-area .nd-ticket:not(#_):not(#__):not(#___) { width: 100%; max-width: 420px; max-height: none; margin: 0 auto; padding: 0 0 8px; border: 1px solid var(--nd-line); border-radius: 16px; overflow: hidden; background: var(--nd-pop); color: var(--nd-cream); text-align: center; box-sizing: border-box; }
 .nd-t-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 2px dashed var(--nd-line); font-weight: 700; font-size: 15px; }
 .nd-t-head em { font-style: normal; color: var(--nd-gold); }

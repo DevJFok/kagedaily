@@ -39,9 +39,10 @@ html, body.kd2 { margin: 0; min-height: 100%; background: var(--bg); color: var(
 .card p { margin: 2px 0 0; font-size: 13px; color: #ddd8cd; }
 .card.coming { cursor: default; }
 .coming-art { position: absolute; inset: 24px 24px 88px; border-radius: 18px; background: linear-gradient(135deg, #8a8d93, #3c4048); filter: blur(12px); opacity: .6; }
-.dots { display: flex; justify-content: center; gap: 6px; padding: 12px 0 24px; }
-.dots i { width: 6px; height: 6px; border-radius: 99px; background: #3a3c45; }
-.dots i.on { width: 16px; background: #c9c6bd; }
+.dots { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 12px 0 24px; }
+.dots i { width: 8px; height: 8px; border-radius: 99px; background: #5a6078; transition: width .2s, background-color .2s; }
+.dots i.on { width: 28px; background: #f3ead8; }
+@media (prefers-reduced-motion: reduce) { .dots i { transition: none; } }
 
 main { padding-bottom: 8px; }
 .block { padding: 0 8px; margin-bottom: 22px; }

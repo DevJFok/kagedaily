@@ -1061,7 +1061,7 @@
   },
   {
    "id": "us-cities",
-   "title": "Largest US cities",
+   "title": "Most populated US cities",
    "value_label": "Population",
    "as_of": "US Census 2025 estimate",
    "source_url": "https://en.wikipedia.org/wiki/List_of_United_States_cities_by_population",
@@ -2111,7 +2111,7 @@
   },
   {
    "id": "africa-cities",
-   "title": "Biggest cities in Africa",
+   "title": "Most populated cities in Africa",
    "value_label": "Population",
    "as_of": "Estimates, 2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_cities_in_Africa_by_population",
@@ -2144,7 +2144,7 @@
   },
   {
    "id": "india-cities",
-   "title": "Biggest cities in India",
+   "title": "Most populated cities in India",
    "value_label": "Population inside city limits",
    "as_of": "2011 census",
    "source_url": "https://en.wikipedia.org/wiki/List_of_cities_in_India_by_population",
@@ -2177,7 +2177,7 @@
   },
   {
    "id": "europe-cities",
-   "title": "Biggest cities in Europe",
+   "title": "Most populated cities in Europe",
    "value_label": "Population inside city limits",
    "as_of": "2022–2026 official figures",
    "source_url": "https://en.wikipedia.org/wiki/List_of_largest_cities_in_Europe",
@@ -2309,7 +2309,7 @@
   },
   {
    "id": "latam-cities",
-   "title": "Biggest cities in Latin America",
+   "title": "Most populated cities in Latin America",
    "value_label": "Population inside city limits",
    "as_of": "Latest official counts, 2015–2026",
    "source_url": "https://en.wikipedia.org/wiki/List_of_Latin_American_cities_by_population",

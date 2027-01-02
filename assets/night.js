@@ -177,6 +177,26 @@
     var curve = $('scoreCurve');
     (curve && curve.parentNode === card ? curve : best).insertAdjacentElement('afterend', rows);
 
+    // The results and the details share one space, so opening one never makes the ticket taller.
+    var pane = el('div', 'nd-t-body'), face = el('div', 'nd-t-face'), more = el('div', 'nd-t-more');
+    best.insertAdjacentElement('afterend', pane);
+    pane.appendChild(face);
+    pane.appendChild(more);
+    if (curve && curve.parentNode === card) face.appendChild(curve);
+    face.appendChild(rows);
+    var fact = card.querySelector('.ou-funfact'), details = card.querySelector('.kd-details'), flip = null;
+    if (fact || details) {
+      if (fact) more.appendChild(fact);
+      if (details) { more.appendChild(details); details.open = true; }
+      flip = el('button', 'nd-t-switch');
+      flip.type = 'button';
+      flip.addEventListener('click', function () {
+        if (details) details.open = true;
+        detail(!card.classList.contains('nd-detail'));
+      });
+      card.appendChild(flip);
+    }
+
     var area = el('div', 'nd-t-area');
     card.parentNode.insertBefore(area, card);
     area.appendChild(card);
@@ -196,7 +216,48 @@
       var b = actions.querySelector(m[0]);
       if (b) { round(b, m[1], m[2]); actions.appendChild(b); }
     });
-    ticket = { strip: strip, two: two, best: best, rows: rows, headline: headline, h2: h2 };
+    ticket = { strip: strip, two: two, best: best, rows: rows, headline: headline, h2: h2, card: card, area: area, flip: flip, fact: fact };
+    detail(false);
+    watch(end);
+  }
+
+  function detail(on) {
+    if (!ticket || !ticket.flip) return;
+    ticket.card.classList.toggle('nd-detail', on);
+    fit();
+  }
+  // The fun fact arrives after the ticket opens, so the link is named each time the ticket is measured.
+  function name() {
+    if (!ticket.flip) return;
+    var text = ticket.card.classList.contains('nd-detail') ? 'Back to results' : ticket.fact && !ticket.fact.hidden ? 'Details and fun fact' : 'Details';
+    if (ticket.flip.textContent !== text) ticket.flip.textContent = text;
+  }
+
+  /* Makes the ticket fit the screen: first the tighter layout, then scaled down. */
+  function fit() {
+    if (!ticket) return;
+    name();
+    var card = ticket.card, area = ticket.area;
+    card.style.zoom = '';
+    card.classList.remove('nd-tight');
+    var pad = root.getComputedStyle(area);
+    var room = area.clientHeight - parseFloat(pad.paddingTop) - parseFloat(pad.paddingBottom);
+    if (room <= 0) return;
+    if (card.offsetHeight > room) card.classList.add('nd-tight');
+    if (card.offsetHeight > room) card.style.zoom = String(Math.floor(1000 * room / card.offsetHeight) / 1000);
+  }
+  // The curve, rank and photo arrive after the ticket opens.
+  function watch(end) {
+    var waiting = false;
+    function soon() {
+      if (waiting) return;
+      waiting = true;
+      root.requestAnimationFrame(function () { waiting = false; fit(); });
+    }
+    new root.MutationObserver(soon).observe(end, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'open'] });
+    end.addEventListener('load', soon, true);
+    root.addEventListener('resize', soon);
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(soon);
   }
 
   // Changes a button's words and keeps its icon.
@@ -225,6 +286,7 @@
       row.appendChild(el('dd', '', String(r[1])));
       ticket.rows.appendChild(row);
     });
+    detail(false);
   }
 
   function ordinal(n) {

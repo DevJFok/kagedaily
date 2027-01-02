@@ -419,7 +419,7 @@
     announced[key] = true;
     var game = loadRun;
     var lines = rounds
-      ? [state.title]
+      ? [shownTitle(state.title)]
       : ['Round ' + state.round_no, state.points_each + ' points each'];
     busy = true;
     function show() {
@@ -459,10 +459,21 @@
     setTimeout(show, after || 0);
   }
 
+  // "Biggest" could mean people or land. Days already set still carry the old wording.
+  function shownTitle(title) {
+    return String(title || '').replace(/^(?:Biggest|Largest) (US )?cities/, 'Most populated $1cities');
+  }
+  function whatIsRanked(valueLabel) {
+    if (!/^population/i.test(valueLabel || '')) return '';
+    return 'Ranked by number of people' + (/city limits/i.test(valueLabel) ? ' inside city limits' : '') + ', not land area';
+  }
+
   function render() {
     document.body.classList.toggle('kd-round', !state.day_over && $('startGate').hidden);
     $('startBtn').textContent = state.day_over ? 'See result' : 'Play today';
-    $('title').textContent = state.title;
+    $('title').textContent = shownTitle(state.title);
+    $('whatLine').textContent = whatIsRanked(state.value_label);
+    $('whatLine').hidden = !$('whatLine').textContent;
     var mode = PRACTICE ? 'OrderUp practice · ' : room ? 'OrderUp room · ' : 'OrderUp · ';
     // With lives, only the round popup names the round.
     $('kicker').textContent = isRounds() ? mode + 'round ' + state.round_no + ' of ' + state.topics
@@ -484,7 +495,7 @@
     $('srcLine').hidden = !$('srcLine').textContent;
     $('meta').textContent = '';
     if (state.over) sourceInto($('meta'), 'Source: ', state.source_url, state.as_of);
-    $('barTitle').textContent = state.title;
+    $('barTitle').textContent = shownTitle(state.title);
     // The bar that stays on screen carries the lives too, once the hearts have scrolled away.
     $('barCount').textContent = state.placed + '/' + state.total + (hasLives() ? ' · ♥ ' + state.lives : '');
     var label = String(state.value_label || 'value').toLowerCase();
@@ -812,7 +823,7 @@
     var list = $('resultTopics');
     list.textContent = '';
     if (done) state.rounds.forEach(function (r) {
-      var li = el('li', '', r.title + ': ' + r.correct + '/' + state.total + ' · ' + r.score);
+      var li = el('li', '', shownTitle(r.title) + ': ' + r.correct + '/' + state.total + ' · ' + r.score);
       li.appendChild(el('br'));
       sourceInto(li, 'Source: ', r.source_url, r.as_of);
       list.appendChild(li);
