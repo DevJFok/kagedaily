@@ -250,7 +250,17 @@
       });
       li.appendChild(b);
     }
-    var promptAt = 0;
+    var promptAt = 0, askTick = null;
+    // A request can arrive while the other player is already reading the results, so keep looking for a few minutes.
+    function watchRequests() {
+      if (askTick) return;
+      var left = 20;
+      askTick = setInterval(function () {
+        var host = $('roomResults');
+        if (!host || !lastRoom || !left--) { clearInterval(askTick); askTick = null; return; }
+        if (!host.hidden) friendPrompt();
+      }, 9000);
+    }
     function friendPrompt() {
       var host = $('roomResults');
       if (!host || Date.now() - promptAt < 8000) return;
@@ -461,7 +471,7 @@
       var viewing = !!(viewUid && ready && players[viewUid] && opts.enablePlayerList);
       if ($('roomMain')) $('roomMain').hidden = viewing;
       if ($('roomList')) $('roomList').hidden = !viewing;
-      if (ready) { clearInterval(resultsTick); friendPrompt(); }
+      if (ready) { clearInterval(resultsTick); friendPrompt(); watchRequests(); }
     }
 
     // Room names come straight from other browsers, so offensive ones are hidden here.

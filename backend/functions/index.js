@@ -733,7 +733,9 @@ exports.friends = onRequest({ region: 'us-central1', cors: false, maxInstances: 
     const me = user.uid;
     let out;
     if (body.action === 'request') {
-      const room = async (code) => (await admin.database().ref(`rooms/${code}`).once('value')).val();
+      // The database address is not always in the function's own settings, so name it.
+      const rtdb = admin.app().options.databaseURL ? admin.database() : admin.app().database(`https://${process.env.GCLOUD_PROJECT}-default-rtdb.firebaseio.com`);
+      const room = async (code) => (await rtdb.ref(`rooms/${code}`).once('value')).val();
       out = await friends.request(store, room, { me, to: String(body.to || ''), code: String(body.room || ''), now });
     } else if (body.action === 'accept' || body.action === 'decline') {
       out = await friends.answer(store, { me, from: String(body.from || ''), accept: body.action === 'accept', now });

@@ -257,6 +257,20 @@ async function rooms(p) {
           const board = await p.locator('#roomRank').innerText();
           expect(board.includes('\u{1F451}'), 'no crown on the room results: ' + board);
           await p.screenshot({ path: path.join(OUT, 'room-' + game + '-results.png') });
+          // Friends: asked on one side, accepted on the other. Staging only until it is released.
+          if (TARGET === 'staging' && game === 'word-chain' && !again) {
+            step = 'friend request';
+            await p.locator('#roomRank .room-friend-btn', { hasText: 'Add friend' }).click();
+            await guest.bringToFront();
+            await guest.locator('.room-friend-ask button', { hasText: 'Accept' }).click({ timeout: 30000 });
+            await sleep(3000);
+            const mine = await p.evaluate(async () => {
+              const token = await window.firebase.auth().currentUser.getIdToken();
+              return (await fetch('/api/friends', { headers: { Authorization: 'Bearer ' + token } })).json();
+            });
+            expect((mine.people || []).some((x) => !x.me), 'accepting a friend request did not add a friend');
+            await p.bringToFront();
+          }
           if (!again) {
             await p.click('#roomAgain');
             for (const page of [p, guest]) await need(page, '#lobby', 20000);
