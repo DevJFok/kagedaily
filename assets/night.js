@@ -255,11 +255,29 @@
     foot.innerHTML = '<a href="/about#how-to-play">How to play</a><a href="/contact">Contact</a><a href="/feedback">Feedback</a><a href="/about">About</a><a href="/privacy">Privacy</a>';
     var bar = el('nav', 'nd-tabs');
     bar.setAttribute('aria-label', 'Primary');
-    bar.innerHTML = '<a href="/">' + PLAY + '<span>Play</span></a><a href="/?open=streak"><b>\u2014</b><span>Streak</span></a>'
+    bar.innerHTML = '<a href="/">' + PLAY + '<span>Play</span></a><a href="/?open=streak"><b data-nd-streak>\u2014</b><span>Streak</span></a>'
       + '<div><b data-nd-score>\u2014</b><span>Today</span></div><div><b data-nd-rank>\u2014</b><span>Rank</span></div>'
       + '<a href="/?open=friends">' + SOCIAL + '<span>Social</span></a>';
     body.appendChild(bar);
+    fromThisBrowser();
     standing();
+  }
+  // Streak and today's total as the homepage counts them, so the bar agrees with it.
+  function fromThisBrowser() {
+    var ids = ['staircase', 'word_chain', 'madehere', 'orderup'];
+    function read(key, fallback) { try { return JSON.parse(root.localStorage.getItem(key)) || fallback; } catch (e) { return fallback; } }
+    var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+    function back(n) { var d = new Date(today + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - n); return d.toISOString().slice(0, 10); }
+    var played = [], total = null;
+    ids.forEach(function (id) {
+      played = played.concat(read(id + '_played', []));
+      var v = read(id + '_scores', {})[today];
+      if (typeof v === 'number') total = (total || 0) + Math.round(v);
+    });
+    var run = 0;
+    for (var j = played.indexOf(today) >= 0 ? 0 : 1; played.indexOf(back(j)) >= 0; j++) run++;
+    if (run) doc.querySelector('[data-nd-streak]').textContent = String(run);
+    if (total != null) doc.querySelector('[data-nd-score]').textContent = String(total);
   }
   // Today's total and place, from the leaderboard.
   function standing() {
