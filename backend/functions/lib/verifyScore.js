@@ -4,6 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const madeHere = require('../shared/madehere-scoring');
+const hq = require('./madeHereHq');
 const staircase = require('../shared/staircase-scoring');
 const wordChain = require('../shared/word-chain-scoring');
 const wordChainDaily = require('../shared/word-chain-daily');
@@ -31,6 +32,28 @@ const clean = (words) => (Array.isArray(words) ? words.slice(0, MAX_WORDS) : [])
 // deps: madeHereDay(date) -> { products } | null, madeHerePins(uid, date) -> { id: { lat, lon } },
 //       word(w) -> { categories } | null,
 //       scheduled(game, date) -> the admin's category or letter for that date, or ''.
+// Two pins a product, each out of 10, from the pins the server recorded.
+function twoPinScore(proof, day, kept) {
+  let score = 0;
+  let counted = 0;
+  const km = {};
+  const sent = new Set(proof.pins.map((p) => p && p.id));
+  if (!day.products.some((p) => sent.has(p.id))) return refuse('wrong products');
+  day.products.filter((p) => sent.has(p.id)).forEach((product) => {
+    [[`${product.id}:hq`, [hq.hqOf(product)].filter(Boolean)], [product.id, product.locations]].forEach(([key, sites]) => {
+      const first = kept[key];
+      if (!first || !sites.length) return;
+      counted += 1;
+      const g = hq.grade({ lat: first.lat, lon: first.lon, continent: madeHere.continentOf(first.lat, first.lon) }, sites);
+      score += g.score;
+      // The closest-pin figures stay about the factory pin, as before.
+      if (key === product.id) km[product.id] = Math.round(g.km * 10) / 10;
+    });
+  });
+  if (!counted) return refuse('no recorded pins');
+  return { ok: true, score: Math.min(score, madeHere.MAX_GAME), pinKm: km };
+}
+
 async function madeHereScore(proof, date, uid, deps) {
   if (!Array.isArray(proof.pins) || !proof.pins.length) return refuse('missing pins');
   const day = await deps.madeHereDay(date);
@@ -41,6 +64,7 @@ async function madeHereScore(proof, date, uid, deps) {
   let score = 0;
   let counted = 0;
   const km = {};
+  if (day.two_pins) return twoPinScore(proof, day, kept);
   for (const pin of proof.pins.slice(0, 10)) {
     const product = pin && left.get(pin.id);
     if (!product || typeof pin.lat !== 'number' || typeof pin.lon !== 'number'

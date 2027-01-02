@@ -3,6 +3,7 @@
 //   kagedaily_madehere_snapshot/catalog     the whole catalog as served, rebuilt when an admin edits it
 // The admin schedule (kagedaily_madehere_archive) wins when a day is first chosen.
 const { dailyIds } = require('./madeHereCatalog');
+const hq = require('./madeHereHq');
 
 // Days picked ahead in the code. An admin entry for the same date wins.
 const PLAN = require('../data/madehere-schedule.json');
@@ -67,7 +68,7 @@ function freshPick(products, date, recent) {
   return picked.concat(ordered.filter((p) => !picked.includes(p))).slice(0, ROUNDS);
 }
 
-function createMadeHereStore(db, { build, seedKey, plan = PLAN, now = () => Date.now() }) {
+function createMadeHereStore(db, { build, seedKey, plan = PLAN, now = () => Date.now(), twoPins = hq.hqDay }) {
   let cached = null;
   const knownDays = new Map();
 
@@ -107,12 +108,18 @@ function createMadeHereStore(db, { build, seedKey, plan = PLAN, now = () => Date
   }
 
   async function choose(date) {
-    const products = await catalog();
+    const all = await catalog();
+    // A two-pin day only plays products whose headquarters is somewhere else than every factory.
+    const two = twoPins(date);
+    const products = two ? hq.twoPinProducts(all) : all;
     const first = await db.collection(DAYS).orderBy('date').limit(1).get();
     const firstStored = first.empty ? date : first.docs[0].data().date;
     const own = await planned(date);
     let picked = own ? scheduledPick(products, own.product_ids) : null;
     const scheduled = !!picked;
+    // Picks made ahead keep the products that qualify for two pins; the rest are filled in below.
+    const kept = !picked && two && own && scheduledPick(all, own.product_ids)
+      ? own.product_ids.map((id) => products.find((p) => p.id === id)).filter(Boolean) : [];
     // With nothing stored yet, today may already have been played with the old pick.
     if (!picked && first.empty) picked = legacyPick(products, date);
     if (!picked) {
@@ -128,9 +135,10 @@ function createMadeHereStore(db, { build, seedKey, plan = PLAN, now = () => Date
         else if (before) add(before.product_ids);
         else if (back < firstStored) add(legacyPick(products, back).map((p) => p.id));
       }
-      picked = freshPick(products, date, recent);
+      kept.forEach((p) => recent.add(p.id));
+      picked = kept.length ? kept.concat(freshPick(products.filter((p) => !kept.includes(p)), date, recent)).slice(0, ROUNDS) : freshPick(products, date, recent);
     }
-    const value = { date, products: picked, scheduled, created_at: new Date(now()) };
+    const value = { date, products: picked, scheduled, ...(two ? { two_pins: true } : {}), created_at: new Date(now()) };
     const ref = db.doc(`${DAYS}/${date}`);
     return db.runTransaction(async (tx) => {
       const snap = await tx.get(ref);
@@ -145,9 +153,10 @@ function createMadeHereStore(db, { build, seedKey, plan = PLAN, now = () => Date
 
   // An admin's deliberate change to a day that has already started. False if the ids are not five daily products.
   async function replace(date, ids) {
-    const picked = scheduledPick(await catalog(), ids);
+    const two = twoPins(date);
+    const picked = scheduledPick(two ? hq.twoPinProducts(await catalog()) : await catalog(), ids);
     if (!picked) return false;
-    await db.doc(`${DAYS}/${date}`).set({ date, products: picked, scheduled: true, created_at: new Date(now()) });
+    await db.doc(`${DAYS}/${date}`).set({ date, products: picked, scheduled: true, ...(two ? { two_pins: true } : {}), created_at: new Date(now()) });
     knownDays.delete(date);
     return true;
   }

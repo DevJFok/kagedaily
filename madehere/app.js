@@ -12,7 +12,7 @@
 
   // Pins already sent belong to the guest account, so signing in waits until the round is done.
   root.KageSignInBlock = function () {
-    var midRound = state && state.mode === 'daily' && !state.done && !roomCode && state.results && state.results.length > 0;
+    var midRound = state && state.mode === 'daily' && !state.done && !roomCode && state.results && (state.results.length > 0 || !!state.hq);
     return midRound ? 'Finish this round first, then sign in.' : '';
   };
 
@@ -30,6 +30,8 @@
   var remoteSchedule = Object.create(null);
   var scheduleReady = null;
   var serverDay = null;
+  // From the day the server says so, each product takes two pins: the maker's headquarters, then where it is made.
+  var catalogTwo = false;
   var state = null;
   var roomCode = null;
 
@@ -60,11 +62,36 @@
     $('modeLabel').textContent = state.mode === 'practice' ? 'Practice' : 'Daily';
     $('productEmoji').textContent = product.emoji || '';
     $('productName').textContent = product.name;
-    $('prompt').textContent = 'Pin where it is made';
-    $('roundLabel').textContent = 'Round ' + (state.round + 1) + ' of ' + state.products.length;
-    var bars = $('roundBar').children;
-    for (var i = 0; i < bars.length; i++) bars[i].className = i < state.round ? 'done' : i === state.round ? 'now' : '';
+    $('prompt').textContent = promptText();
+    $('roundLabel').textContent = (state.two ? 'Product ' : 'Round ') + (state.round + 1) + ' of ' + state.products.length;
+    setBars();
     $('scoreLabel').textContent = String(state.total);
+  }
+
+  function promptText() {
+    if (!state || !state.two) return 'Pin where it is made';
+    var company = (state.products[state.round] || {}).hq_company;
+    var whose = company ? company + (/s$/i.test(company) ? '\u2019' : '\u2019s') : 'the company';
+    return state.part === 'hq' ? '1 of 2: Where is ' + whose + ' HQ?' : '2 of 2: Where is it made?';
+  }
+
+  // One segment a product, or with two pins one a grade, coloured by how it went.
+  function setBars() {
+    var bar = $('roundBar');
+    var count = state.products.length * (state.two ? 2 : 1);
+    while (bar.children.length < count) bar.appendChild(document.createElement('i'));
+    while (bar.children.length > count) bar.removeChild(bar.lastChild);
+    bar.classList.toggle('two', !!state.two);
+    var grades = [];
+    if (state.two) {
+      (state.results || []).forEach(function (r) { grades.push(r.hq ? r.hq.score : 0, r.score - (r.hq ? r.hq.score : 0)); });
+      if (state.hq) grades.push(state.hq.score);
+    }
+    for (var i = 0; i < bar.children.length; i++) {
+      bar.children[i].className = state.two
+        ? (i < grades.length ? (grades[i] >= 8 ? 'high' : grades[i] >= 4 ? 'mid' : 'low') : i === grades.length ? 'now' : '')
+        : i < state.round ? 'done' : i === state.round ? 'now' : '';
+    }
   }
 
   function persist() {
@@ -76,6 +103,8 @@
       total: state.total,
       results: state.results,
       done: !!state.done,
+      two: !!state.two,
+      hq: state.hq || null,
     });
   }
 
@@ -101,6 +130,7 @@
     var products = opts.products || (mode === 'practice'
       ? dailyApi.pickPractice(notToday(catalog, date), dailyApi.ROUNDS, Date.now())
       : dailyProducts(date));
+    var two = mode === 'daily' && !opts.room ? !!(serverDay && serverDay.date === date && serverDay.two_pins) : catalogTwo;
     var productIds = products.map(function (p) { return p.id; });
     var saved = mode === 'daily' && !roomCode ? readJson(STATE_KEY, null) : null;
     // A round saved on the old scale is converted once, so totals never mix scales.
@@ -119,11 +149,19 @@
       results: [],
       done: false,
       pin: null,
+      two: two,
+      part: two ? 'hq' : 'factory',
+      hq: null,
     };
-    if (saved && saved.date === date && savedIds === productIds.join(',') && saved.results && saved.results.length && !saved.done) {
+    if (saved && saved.date === date && savedIds === productIds.join(',') && saved.results && (saved.results.length || saved.hq) && !saved.done) {
       state.round = saved.round;
       state.total = saved.total;
       state.results = saved.results;
+      // A headquarters pin already graded leaves the factory pin to place.
+      if (two && saved.hq && state.results.length === state.round) {
+        state.hq = saved.hq;
+        state.part = 'factory';
+      }
       // A round that was already locked in is not played again after a reload.
       if (state.results.length > state.round) {
         state.round = state.results.length;
@@ -167,7 +205,7 @@
   // The answer is on the server: send the pin, get the places and the fact back.
   function askAnswer(product, pin) {
     var mode = roomCode ? 'room' : state.mode === 'practice' ? 'practice' : 'daily';
-    var body = JSON.stringify({ id: product.id, lat: pin.lat, lon: pin.lon, date: state.date, mode: mode });
+    var body = JSON.stringify({ id: product.id, lat: pin.lat, lon: pin.lon, date: state.date, mode: mode, part: state.part });
     var account = root.EntendreAccount;
     var token = mode === 'daily' && account && account.ensurePlayer
       ? account.ensurePlayer().then(function (u) { return u.getIdToken(); })
@@ -187,16 +225,17 @@
     if (!state || !state.pin || asking) return;
     var product = state.products[state.round];
     var sent = { lat: state.pin.lat, lon: state.pin.lon };
-    var at = state, roundAt = state.round;
+    var at = state, roundAt = state.round, partAt = state.part;
     asking = true;
     $('lockBtn').disabled = true;
     $('clearPin').hidden = true;
     globe.setLocked(true);
     askAnswer(product, sent).then(function (answer) {
       asking = false;
-      if (state !== at || state.round !== roundAt) return;
-      $('prompt').textContent = 'Pin where it is made';
-      scorePinned(product, answer);
+      if (state !== at || state.round !== roundAt || state.part !== partAt) return;
+      $('prompt').textContent = promptText();
+      if (partAt === 'hq') scoreHq(product, answer);
+      else scorePinned(product, answer);
     }).catch(function () {
       asking = false;
       if (state !== at || state.round !== roundAt) return;
@@ -217,27 +256,37 @@
       continent: scoring.continentOf(answer.pin.lat, answer.pin.lon),
     };
     var result = scoring.scorePin(pin, product);
-    state.total += result.score;
+    // With two pins, each is the same curve out of 10.
+    var points = state.two ? Math.round(result.score / 2) : result.score;
+    var first = state.two ? state.hq || { score: 0 } : null;
+    var before = state.total;
+    state.total += points;
     state.results.push({
       id: product.id,
       name: product.name,
       km: result.km,
       base: result.base,
-      score: result.score,
+      score: points + (first ? first.score : 0),
       site: result.site,
       pin: { lat: pin.lat, lon: pin.lon },
+      hq: first || undefined,
     });
+    state.hq = null;
     $('lockBtn').hidden = true;
     $('clearPin').hidden = true;
     $('nextBtn').hidden = true;
     // The score on the game screen moves once the answer card is closed.
-    owed = { before: state.total - result.score, after: state.total };
-    $('revealKicker').textContent = product.name;
+    owed = { before: before, after: state.total };
+    $('revealKicker').textContent = state.two ? 'Factory · grade ' + (state.results.length * 2) + ' of 10' : product.name;
     $('revealTitle').textContent = result.site
       ? (result.site.city + ', ' + result.site.country)
       : 'No site';
     $('revealDistance').textContent = scoring.formatDistance(result.km) + ' from nearest valid site';
-    $('revealScore').textContent = '+' + result.score;
+    $('revealScore').textContent = state.two ? points + ' / 10' : '+' + points;
+    $('revealTotal').hidden = !state.two;
+    $('revealTotal').textContent = 'Product total: ' + state.results[state.results.length - 1].score + ' / 20';
+    $('revealClose').textContent = !state.two ? 'Close' : state.round + 1 >= state.products.length ? 'See results' : 'Next product';
+    $('revealFact').hidden = $('revealSites').hidden = false;
     $('revealFact').textContent = product.fact;
     showPhoto(product);
     var list = $('revealSites');
@@ -247,30 +296,75 @@
       li.textContent = loc.city + ', ' + loc.country;
       list.appendChild(li);
     });
-    // Pan to the answer first; the card slides up once the camera has stopped.
-    var shown = state, round = state.round;
-    var line = { color: scoring.lineColor(result.km), label: scoring.formatDistance(result.km), perfect: result.bonusWhy === 'perfect' };
-    globe.lockReveal(pin, product.locations, result.site, line, function () {
-      setTimeout(function () {
-        if (state !== shown || state.round !== round) return;
-        show('reveal', true);
-        practiceFeedback(result);
-      }, 200);
-    });
+    reveal(pin, product.locations, result, points);
+    setBars();
     persist();
   }
 
+  // Pan to the answer first; the card slides up once the camera has stopped.
+  function reveal(pin, sites, result, points) {
+    var shown = state, round = state.round, part = state.part;
+    var line = { color: scoring.lineColor(result.km), label: scoring.formatDistance(result.km), perfect: result.bonusWhy === 'perfect' };
+    globe.lockReveal(pin, sites, result.site, line, function () {
+      setTimeout(function () {
+        if (state !== shown || state.round !== round || state.part !== part) return;
+        show('reveal', true);
+        practiceFeedback(result, points);
+      }, 200);
+    });
+  }
+
+  // The headquarters grade: the maker's city only. Where it is made comes with the second pin.
+  function scoreHq(product, answer) {
+    var pin = { lat: answer.pin.lat, lon: answer.pin.lon, continent: scoring.continentOf(answer.pin.lat, answer.pin.lon) };
+    var result = scoring.scorePin(pin, { locations: [answer.hq] });
+    var points = Math.round(result.score / 2);
+    var before = state.total;
+    state.total += points;
+    state.hq = { score: points, km: result.km, pin: { lat: pin.lat, lon: pin.lon } };
+    $('lockBtn').hidden = true;
+    $('clearPin').hidden = true;
+    $('nextBtn').hidden = true;
+    owed = { before: before, after: state.total };
+    $('revealKicker').textContent = 'HQ · grade ' + (state.results.length * 2 + 1) + ' of 10';
+    $('revealTitle').textContent = answer.hq.city + ', ' + answer.hq.country;
+    $('revealDistance').textContent = scoring.formatDistance(result.km) + ' from the headquarters';
+    $('revealScore').textContent = points + ' / 10';
+    $('revealTotal').hidden = true;
+    $('revealFigure').hidden = $('revealEmoji').hidden = $('revealFact').hidden = $('revealSites').hidden = true;
+    $('revealClose').textContent = 'Now pin where it is made';
+    reveal(pin, [answer.hq], result, points);
+    setBars();
+    persist();
+  }
+
+  // After the headquarters card, the same product takes its factory pin.
+  function factoryPin() {
+    var from = pinBox();
+    state.part = 'factory';
+    state.pin = null;
+    globe.clearRound();
+    globe.setLocked(false);
+    $('lockBtn').hidden = false;
+    $('lockBtn').disabled = true;
+    setHud();
+    persist();
+    payScore(from);
+  }
+
   // Practice: losing more than 10 of the 17 points counts as a wrong answer.
-  function practiceFeedback(result) {
+  function practiceFeedback(result, points) {
     if (!P || state.mode !== 'practice') return;
-    var wrong = scoring.MAX_ROUND - result.score > 10;
+    var two = state.two, most = two ? 10 : 20;
+    var place = state.part === 'hq' ? 'the headquarters' : 'the nearest place this is made';
+    var wrong = two ? points < 4 : scoring.MAX_ROUND - result.score > 10;
     var close = result.km <= 500;
     if (!wrong && !close) return;
     if (!P.first('madehere', wrong ? 'wrong' : 'right')) return;
     var far = scoring.formatDistance(result.km);
     P.popup(wrong
-      ? { title: 'Too far off', text: 'Your pin was ' + far + ' from the nearest place this is made, so it scored ' + result.score + ' of 20. The closer the pin, the more points.' }
-      : { title: 'Nice pin!', text: 'You were ' + far + ' from a place this is made and scored ' + result.score + ' of 20.' });
+      ? { title: 'Too far off', text: 'Your pin was ' + far + ' from ' + place + ', so it scored ' + points + ' of ' + most + '. The closer the pin, the more points.' }
+      : { title: 'Nice pin!', text: 'You were ' + far + ' from ' + (state.part === 'hq' ? place : 'a place this is made') + ' and scored ' + points + ' of ' + most + '.' });
   }
 
   // The About sheet credits each photo the player has been shown.
@@ -328,6 +422,7 @@
 
   function closeReveal() {
     show('reveal', false);
+    if (state && !state.done && state.two && state.part === 'hq' && state.hq) { factoryPin(); return; }
     if (state && !state.done && state.results.length > state.round) $('nextBtn').hidden = false;
     payScore(pinBox());
   }
@@ -342,6 +437,7 @@
     }
     state.round += 1;
     state.pin = null;
+    state.part = state.two ? 'hq' : 'factory';
     globe.clearRound();
     globe.setLocked(false);
     $('lockBtn').hidden = false;
@@ -397,10 +493,11 @@
     $('endHigh').textContent = String(high);
     if (root.KDNight) {
       var pins = (state.results || []).filter(function (r) { return isFinite(r.km); });
-      var closest = pins.reduce(function (m, r) { return Math.min(m, r.km); }, Infinity);
+      var closest = pins.reduce(function (m, r) { return Math.min(m, r.km, r.hq ? r.hq.km : Infinity); }, Infinity);
+      var dropped = pins.length * (state.two ? 2 : 1);
       var top = pins.reduce(function (m, r) { return Math.max(m, Number(r.score) || 0); }, 0);
       root.KDNight.show({
-        date: state.date, score: state.total, headline: pins.length + (pins.length === 1 ? ' pin dropped' : ' pins dropped'),
+        date: state.date, score: state.total, headline: dropped + (dropped === 1 ? ' pin dropped' : ' pins dropped'),
         previousBest: root.KDNight.bestBefore(readJson(SCORES_KEY, {}), state.date),
         rows: [['Closest pin', pins.length ? Math.round(closest * 0.621371).toLocaleString('en-US') + ' miles' : '—'], ['Best round', top + ' of 20'], ['Streak', streak.count || 0]],
       });
@@ -430,7 +527,10 @@
     var S = window.MadeHereScoring;
     var day = state.mode === 'practice' ? 'practice' : new Date(state.date + 'T12:00:00Z')
       .toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-    var rounds = (state.results || []).map(function (r) { return S.emojiFor(S.closeness(r.km)); }).join('');
+    // With two pins each product shows headquarters then factory.
+    var rounds = (state.results || []).map(function (r) {
+      return (r.hq && isFinite(r.hq.km) ? S.emojiFor(S.closeness(r.hq.km)) : '') + S.emojiFor(S.closeness(r.km));
+    }).join(state.two ? ' ' : '');
     return ['MadeHere ' + day + ' · ' + Number(state.total) + '/100', rounds, 'Can you beat me? ' + siteUrl()].join('\n');
   }
 
@@ -471,7 +571,12 @@
       $('clearPin').hidden = true;
     });
     $('shareBtn').addEventListener('click', share);
-    $('revealClose').addEventListener('click', closeReveal);
+    $('revealClose').addEventListener('click', function () {
+      // The factory card's button goes straight on; tapping outside it leaves the map to look at.
+      var on = state && !state.done && state.two && state.part === 'factory' && state.results.length > state.round;
+      closeReveal();
+      if (on) nextRound();
+    });
     $('reveal').addEventListener('click', function (e) {
       if (e.target === $('reveal')) closeReveal();
     });
@@ -486,7 +591,9 @@
       .then(function (j) {
         var products = (j && j.products) || [];
         if (!products.length) throw new Error('empty catalog');
-        catalog = products;
+        catalogTwo = !!j.two_pins;
+        // Practice and rooms only use products that take both pins.
+        catalog = catalogTwo ? products.filter(function (p) { return p.two_pins; }) : products;
         serverDay = j.day || null;
         return catalog;
       })

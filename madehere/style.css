@@ -262,3 +262,12 @@ body {
   .kd-ninja.kd-g-madehere .round { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .mark-kunai.thrown svg, .mark-burst i { animation: none; } }
+
+/* Two pins a product: ten grades, coloured by score. */
+.round-bar.two { gap: 3px; max-width: 280px; }
+.round-bar.two i.high { background: #3fd66a; }
+.round-bar.two i.mid { background: var(--kd-gold); }
+.round-bar.two i.low { background: var(--kd-red); }
+.round-bar.two i.now { background: rgba(244, 239, 230, 0.6); }
+#reveal .round-total { margin: 0 0 6px; font-weight: 700; }
+#reveal .round-total[hidden] { display: none; }

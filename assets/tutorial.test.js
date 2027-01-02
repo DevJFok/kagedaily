@@ -56,7 +56,8 @@ test('Staircase scoring examples match the scoring rules', () => {
 test('MadeHere scoring picture matches what a pin earns', () => {
   const S = require('../madehere/scoring.js');
   const page = T.GUIDES.madehere.at(-1);
-  for (const pin of page.pins) assert.equal(pin.points, S.distanceScore(pin.km) + (pin.km <= 25 ? 3 : 0), pin.km + ' km');
+  // Each pin is out of 10: the one-pin curve, halved.
+  for (const pin of page.pins) assert.equal(pin.points, Math.round((S.distanceScore(pin.km) + (pin.km <= 25 ? 3 : 0)) / 2), pin.km + ' km');
 });
 
 test('OrderUp scoring picture adds up to 100', () => {

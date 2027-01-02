@@ -40,6 +40,7 @@ const photos = require('./lib/madeHerePhotos');
 const media = require('./lib/media');
 const items = require('./lib/items');
 const { createMadeHereStore } = require('./lib/madeHereDays');
+const madeHereHq = require('./lib/madeHereHq');
 const stock = require('./lib/stockService');
 const { createStockStore } = require('./lib/stockStore');
 
@@ -539,10 +540,15 @@ exports.madeHereProducts = onRequest({ region: 'us-central1', cors: false, maxIn
     ]);
     // Neither list carries an answer. "held" marks products practice and rooms must leave alone.
     const held = await madeHereReveal.heldIds(store, today, (d) => madeHerePlanned(db, d));
-    const open = (p) => ({ ...madeHereReveal.withoutAnswer(p), ...(held.has(p.id) ? { held: true } : {}) });
+    // two_pins marks the products practice and rooms may use once the two-pin game has started.
+    const two = madeHereHq.hqDay(today);
+    // The company is named so the HQ question is clear; where its HQ is stays on the server.
+    const asks = (p) => { const hq = madeHereHq.hqOf(p); return hq ? { hq_company: hq.company } : {}; };
+    const open = (p) => ({ ...madeHereReveal.withoutAnswer(p), ...(held.has(p.id) ? { held: true } : {}), ...(two && madeHereHq.hqOf(p) ? { two_pins: true, ...asks(p) } : {}) });
     res.set('Cache-Control', 'public, max-age=60, s-maxage=60');
     return res.json({ ok: true, products: products.map(open),
-      day: day ? { date: day.date, products: media.withCurrentPhotos(day.products, products).map(madeHereReveal.withoutAnswer) } : null });
+      day: day ? { date: day.date, ...(day.two_pins ? { two_pins: true } : {}), products: media.withCurrentPhotos(day.products, products).map((p) => ({ ...madeHereReveal.withoutAnswer(p), ...(day.two_pins ? asks(p) : {}) })) } : null,
+      ...(two ? { two_pins: true } : {}) });
   } catch (err) {
     console.error('madehere catalog read failed', err && err.message);
     return res.status(500).json({ ok: false, error: 'server error' });

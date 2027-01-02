@@ -94,17 +94,17 @@
 
 <section class="kd-about" aria-labelledby="kd-about-title">
   <h2 id="kd-about-title">About this game</h2>
-  <p>Five real products a day. Spin the globe and drop a pin where you think each one is made or assembled. The closer you are, the more you score: up to 20 a product and 100 in all.</p>
+  <p>Five real products a day, two pins each. Spin the globe and pin the maker’s headquarters, then pin where the product is made or assembled. Each pin is graded out of 10, so the closer you are, the more you score: up to 100 in all.</p>
   <p><b>Example.</b> For a Swiss watch, a pin on Switzerland scores far better than one on the country where you bought it.</p>
   <p><b>What if it is made in more than one place?</b> A pin near any real production site counts.</p>
-  <p><b>Do I see the answer?</b> Yes. After you lock in, the place and your distance are shown.</p>
+  <p><b>Do I see the answer?</b> Yes. After each pin you lock in, the place and your distance are shown.</p>
   <p>A new puzzle arrives at midnight New York time. It is free and needs no sign-up.</p>
 </section>
 <div class="overlay-card" id="start" >
   <div class="card kd-card kd-start">
     <img class="kd-logo" src="../assets/madehere-logo.svg" alt="">
     <h2>MadeHere</h2>
-    <p class="kd-tip">Tip: The closer your pin, the more you score</p>
+    <p class="kd-tip">Tip: Two pins a product, headquarters first</p>
     <p class="meta" id="startMeta"></p>
     <div class="kd-buttons">
       <button type="button" class="btn primary" id="playDaily">Play today</button>
@@ -122,6 +122,7 @@
     <h2 id="revealTitle">—</h2>
     <p class="distance" id="revealDistance">—</p>
     <p class="round-score" id="revealScore">0</p>
+    <p class="round-total" id="revealTotal" hidden></p>
     <figure class="photo" id="revealFigure" hidden>
       <img id="revealPhoto" alt="" referrerpolicy="no-referrer">
       <figcaption><a id="revealCredit" target="_blank" rel="noopener"></a> <a id="revealLicence" target="_blank" rel="noopener license" hidden>(licence)</a></figcaption>

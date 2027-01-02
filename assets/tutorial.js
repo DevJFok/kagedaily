@@ -42,16 +42,16 @@
     madehere: [
       startPage('madehere-start', 26, 349, [254, 312, 370, 428]),
       { img: 'madehere-1', notes: [
-        n([22, 72, 353, 138], 'below', [30, 300], 'The product you’re guessing. Where is it made?'),
+        n([22, 72, 353, 138], 'below', [30, 300], 'The product. First pin the maker’s headquarters, then where it’s made.'),
         n([60, 385, 315, 460], 'below', [60, 315], 'Drag to turn the globe. Pinch to zoom.'),
         n([207, 303, 243, 353], 'left', [40, 196], 'Press to drop your pin.', 328),
         n([192, 609, 342, 653], 'above', [130, 355], 'Lock in when you’re happy.')] },
       { img: 'madehere-2', notes: [
         n([52, 206, 324, 226], 'above', [60, 315], 'Your distance from the nearest valid site.'),
-        n([166, 228, 210, 252], 'below', [90, 285], 'Points for this product.')] },
+        n([166, 228, 210, 252], 'below', [90, 285], 'Points for this pin.')] },
       { title: 'Scoring', sub: 'Closer pin, more points.', art: 'map',
-        chip: 'Right country +2 · right continent +1', foot: '5 products, 5 guesses',
-        pins: [{ km: 25, points: 20 }, { km: 500, points: 14 }, { km: 1500, points: 9 }, { km: 3000, points: 5 }, { km: 6000, points: 1 }] },
+        chip: 'Two pins a product: headquarters, then factory', foot: '5 products, 10 pins, 100 in all',
+        pins: [{ km: 25, points: 10 }, { km: 500, points: 7 }, { km: 1500, points: 5 }, { km: 3000, points: 3 }, { km: 6000, points: 1 }] },
     ],
     'which-first': [
       { img: 'which-first-1', notes: [
@@ -138,7 +138,7 @@
   var INTROS = {
     'word-chain': { lead: 'Start each word with the last letter of the one before.', art: 'chain', foot: '⭐ Theme words count double. You have one minute.' },
     staircase: { lead: 'Fill each step with a word from today’s category.', art: 'steps', foot: 'Any order, one word per step. You have one minute.' },
-    madehere: { lead: 'Where was it made? Turn the globe, pinch to zoom, then tap to drop your pin.', art: 'pin', foot: '5 products. The closer your pin, the more points.' },
+    madehere: { lead: 'Pin the maker’s headquarters, then where it’s made. Tap the globe to drop each pin.', art: 'pin', foot: '5 products, 2 pins each. The closer, the more points.' },
     orderup: { lead: 'Drag each new block into place, highest on top.', art: 'rounds', foot: '3 rankings, 4 guesses each. Each guess is closer and worth more.' },
   };
 

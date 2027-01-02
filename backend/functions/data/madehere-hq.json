@@ -1,0 +1,893 @@
+{
+ "iphone-17": {
+  "company": "Apple",
+  "city": "Cupertino",
+  "country": "USA",
+  "lat": 37.323,
+  "lon": -122.032,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Apple_Inc."
+ },
+ "macbook-air-m5": {
+  "company": "Apple",
+  "city": "Cupertino",
+  "country": "USA",
+  "lat": 37.323,
+  "lon": -122.032,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Apple_Inc."
+ },
+ "tesla-model-y": {
+  "company": "Tesla",
+  "city": "Austin",
+  "country": "USA",
+  "lat": 30.267,
+  "lon": -97.743,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Tesla%2C_Inc."
+ },
+ "tesla-cybertruck": {
+  "company": "Tesla",
+  "city": "Austin",
+  "country": "USA",
+  "lat": 30.267,
+  "lon": -97.743,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Tesla%2C_Inc."
+ },
+ "boeing-787": {
+  "company": "Boeing",
+  "city": "Arlington",
+  "country": "USA",
+  "lat": 38.881,
+  "lon": -77.104,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Boeing"
+ },
+ "boeing-737-max": {
+  "company": "Boeing",
+  "city": "Arlington",
+  "country": "USA",
+  "lat": 38.881,
+  "lon": -77.104,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Boeing"
+ },
+ "boeing-777": {
+  "company": "Boeing",
+  "city": "Arlington",
+  "country": "USA",
+  "lat": 38.881,
+  "lon": -77.104,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Boeing"
+ },
+ "boeing-767": {
+  "company": "Boeing",
+  "city": "Arlington",
+  "country": "USA",
+  "lat": 38.881,
+  "lon": -77.104,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Boeing"
+ },
+ "lego": {
+  "company": "The Lego Group",
+  "city": "Billund",
+  "country": "Denmark",
+  "lat": 55.733,
+  "lon": 9.108,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/The_Lego_Group"
+ },
+ "civic-sedan-11th-gen": {
+  "company": "Honda",
+  "city": "Tokyo",
+  "country": "Japan",
+  "lat": 35.69,
+  "lon": 139.692,
+  "continent": "Asia",
+  "source": "https://en.wikipedia.org/wiki/Honda"
+ },
+ "galaxy-s26": {
+  "company": "Samsung Electronics",
+  "city": "Suwon",
+  "country": "South Korea",
+  "lat": 37.291,
+  "lon": 127.009,
+  "continent": "Asia",
+  "source": "https://en.wikipedia.org/wiki/Samsung_Electronics"
+ },
+ "nintendo-switch-2": {
+  "company": "Nintendo",
+  "city": "Kyoto",
+  "country": "Japan",
+  "lat": 35.021,
+  "lon": 135.754,
+  "continent": "Asia",
+  "source": "https://en.wikipedia.org/wiki/Nintendo"
+ },
+ "nutella": {
+  "company": "Ferrero",
+  "city": "Alba",
+  "country": "Italy",
+  "lat": 44.7,
+  "lon": 8.035,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Ferrero_SpA"
+ },
+ "toblerone": {
+  "company": "Mondelez International",
+  "city": "Chicago",
+  "country": "USA",
+  "lat": 41.85,
+  "lon": -87.65,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Mondelez_International"
+ },
+ "steinway-model-d": {
+  "company": "Steinway & Sons",
+  "city": "New York",
+  "country": "USA",
+  "lat": 40.714,
+  "lon": -74.006,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Steinway_%26_Sons"
+ },
+ "fender-strat": {
+  "company": "Fender",
+  "city": "Los Angeles",
+  "country": "USA",
+  "lat": 34.052,
+  "lon": -118.244,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Fender_(company)"
+ },
+ "new-balance-990v6": {
+  "company": "New Balance",
+  "city": "Boston",
+  "country": "USA",
+  "lat": 42.358,
+  "lon": -71.06,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/New_Balance"
+ },
+ "harley-fat-boy": {
+  "company": "Harley-Davidson",
+  "city": "Milwaukee",
+  "country": "USA",
+  "lat": 43.039,
+  "lon": -87.906,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Harley-Davidson"
+ },
+ "dyson-v15-detect": {
+  "company": "Dyson",
+  "city": "Singapore",
+  "country": "Singapore",
+  "lat": 1.29,
+  "lon": 103.85,
+  "continent": "Asia",
+  "source": "https://en.wikipedia.org/wiki/Dyson_(company)"
+ },
+ "chanel-no5": {
+  "company": "Chanel",
+  "city": "London",
+  "country": "United Kingdom",
+  "lat": 51.509,
+  "lon": -0.126,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Chanel"
+ },
+ "sony-xm5": {
+  "company": "Sony",
+  "city": "Tokyo",
+  "country": "Japan",
+  "lat": 35.69,
+  "lon": 139.692,
+  "continent": "Asia",
+  "source": "https://en.wikipedia.org/wiki/Sony"
+ },
+ "golf-mk8": {
+  "company": "Volkswagen",
+  "city": "Wolfsburg",
+  "country": "Germany",
+  "lat": 52.425,
+  "lon": 10.781,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Volkswagen"
+ },
+ "guinness": {
+  "company": "Diageo",
+  "city": "London",
+  "country": "United Kingdom",
+  "lat": 51.509,
+  "lon": -0.126,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Diageo"
+ },
+ "baileys": {
+  "company": "Diageo",
+  "city": "London",
+  "country": "United Kingdom",
+  "lat": 51.509,
+  "lon": -0.126,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Diageo"
+ },
+ "tanqueray": {
+  "company": "Diageo",
+  "city": "London",
+  "country": "United Kingdom",
+  "lat": 51.509,
+  "lon": -0.126,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Diageo"
+ },
+ "lagavulin-16": {
+  "company": "Diageo",
+  "city": "London",
+  "country": "United Kingdom",
+  "lat": 51.509,
+  "lon": -0.126,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Diageo"
+ },
+ "talisker-10": {
+  "company": "Diageo",
+  "city": "London",
+  "country": "United Kingdom",
+  "lat": 51.509,
+  "lon": -0.126,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Diageo"
+ },
+ "chevrolet-corvette-c8": {
+  "company": "Chevrolet",
+  "city": "Detroit",
+  "country": "USA",
+  "lat": 42.331,
+  "lon": -83.046,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Chevrolet"
+ },
+ "gmc-hummer-ev": {
+  "company": "General Motors",
+  "city": "Detroit",
+  "country": "USA",
+  "lat": 42.331,
+  "lon": -83.046,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/General_Motors"
+ },
+ "ford-f150-2021": {
+  "company": "Ford Motor Company",
+  "city": "Dearborn",
+  "country": "USA",
+  "lat": 42.322,
+  "lon": -83.176,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Ford_Motor_Company"
+ },
+ "ford-mustang-s650": {
+  "company": "Ford Motor Company",
+  "city": "Dearborn",
+  "country": "USA",
+  "lat": 42.322,
+  "lon": -83.176,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Ford_Motor_Company"
+ },
+ "bmw-x5-g05": {
+  "company": "BMW",
+  "city": "Munich",
+  "country": "Germany",
+  "lat": 48.137,
+  "lon": 11.575,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/BMW"
+ },
+ "rolls-royce-phantom-viii": {
+  "company": "BMW",
+  "city": "Munich",
+  "country": "Germany",
+  "lat": 48.137,
+  "lon": 11.575,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/BMW"
+ },
+ "mini-hatch-f56": {
+  "company": "BMW",
+  "city": "Munich",
+  "country": "Germany",
+  "lat": 48.137,
+  "lon": 11.575,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/BMW"
+ },
+ "nissan-gtr-r35": {
+  "company": "Nissan",
+  "city": "Yokohama",
+  "country": "Japan",
+  "lat": 35.433,
+  "lon": 139.65,
+  "continent": "Asia",
+  "source": "https://en.wikipedia.org/wiki/Nissan"
+ },
+ "mercedes-g-class-w463": {
+  "company": "Mercedes-Benz Group",
+  "city": "Stuttgart",
+  "country": "Germany",
+  "lat": 48.782,
+  "lon": 9.177,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Mercedes-Benz_Group"
+ },
+ "unimog": {
+  "company": "Daimler Truck",
+  "city": "Leinfelden-Echterdingen",
+  "country": "Germany",
+  "lat": 48.694,
+  "lon": 9.168,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Daimler_Truck"
+ },
+ "land-rover-defender-l663": {
+  "company": "Jaguar Land Rover",
+  "city": "Coventry",
+  "country": "United Kingdom",
+  "lat": 52.407,
+  "lon": -1.512,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Jaguar_Land_Rover"
+ },
+ "rivian-r1t": {
+  "company": "Rivian",
+  "city": "Irvine",
+  "country": "USA",
+  "lat": 33.669,
+  "lon": -117.823,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Rivian"
+ },
+ "f35-lightning-ii": {
+  "company": "Lockheed Martin",
+  "city": "Bethesda",
+  "country": "USA",
+  "lat": 38.981,
+  "lon": -77.1,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Lockheed_Martin"
+ },
+ "cessna-172-skyhawk": {
+  "company": "Cessna",
+  "city": "Wichita",
+  "country": "USA",
+  "lat": 37.692,
+  "lon": -97.338,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Cessna"
+ },
+ "hasselblad-x2d": {
+  "company": "DJI",
+  "city": "Shenzhen",
+  "country": "China",
+  "lat": 22.546,
+  "lon": 114.068,
+  "continent": "Asia",
+  "source": "https://en.wikipedia.org/wiki/DJI"
+ },
+ "grand-seiko-snowflake": {
+  "company": "Seiko",
+  "city": "Tokyo",
+  "country": "Japan",
+  "lat": 35.69,
+  "lon": 139.692,
+  "continent": "Asia",
+  "source": "https://en.wikipedia.org/wiki/Seiko"
+ },
+ "omega-speedmaster": {
+  "company": "The Swatch Group",
+  "city": "Biel",
+  "country": "Switzerland",
+  "lat": 47.137,
+  "lon": 7.246,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/The_Swatch_Group"
+ },
+ "crayola-64": {
+  "company": "Crayola",
+  "city": "Easton",
+  "country": "USA",
+  "lat": 40.688,
+  "lon": -75.221,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Crayola"
+ },
+ "louisville-slugger": {
+  "company": "Hillerich & Bradsby",
+  "city": "Louisville",
+  "country": "USA",
+  "lat": 38.254,
+  "lon": -85.759,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Hillerich_%26_Bradsby"
+ },
+ "rimowa-original-cabin": {
+  "company": "Rimowa",
+  "city": "Cologne",
+  "country": "Germany",
+  "lat": 50.933,
+  "lon": 6.95,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Rimowa"
+ },
+ "aga-cooker": {
+  "company": "Middleby Corporation",
+  "city": "Elgin",
+  "country": "USA",
+  "lat": 42.037,
+  "lon": -88.281,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Middleby_Corporation"
+ },
+ "heinz-beanz": {
+  "company": "Kraft Heinz",
+  "city": "Chicago",
+  "country": "USA",
+  "lat": 41.85,
+  "lon": -87.65,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Kraft_Heinz"
+ },
+ "cadbury-dairy-milk": {
+  "company": "Cadbury",
+  "city": "Uxbridge",
+  "country": "United Kingdom",
+  "lat": 51.549,
+  "lon": -0.482,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Cadbury"
+ },
+ "marmite": {
+  "company": "Unilever",
+  "city": "London",
+  "country": "United Kingdom",
+  "lat": 51.509,
+  "lon": -0.126,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Unilever"
+ },
+ "jack-daniels-no7": {
+  "company": "Brown–Forman",
+  "city": "Louisville",
+  "country": "USA",
+  "lat": 38.254,
+  "lon": -85.759,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Brown%E2%80%93Forman"
+ },
+ "kikkoman-soy-sauce": {
+  "company": "Kikkoman",
+  "city": "Noda",
+  "country": "Japan",
+  "lat": 35.949,
+  "lon": 139.868,
+  "continent": "Asia",
+  "source": "https://en.wikipedia.org/wiki/Kikkoman"
+ },
+ "moet-chandon-brut": {
+  "company": "LVMH",
+  "city": "Paris",
+  "country": "France",
+  "lat": 48.853,
+  "lon": 2.349,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/LVMH"
+ },
+ "perrier": {
+  "company": "Nestlé",
+  "city": "Vevey",
+  "country": "Switzerland",
+  "lat": 46.463,
+  "lon": 6.843,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Nestl%C3%A9"
+ },
+ "san-pellegrino": {
+  "company": "Nestlé",
+  "city": "Vevey",
+  "country": "Switzerland",
+  "lat": 46.463,
+  "lon": 6.843,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Nestl%C3%A9"
+ },
+ "heineken": {
+  "company": "Heineken",
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "lat": 52.374,
+  "lon": 4.89,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Heineken_N.V."
+ },
+ "fiji-water": {
+  "company": "Fiji Water",
+  "city": "Los Angeles",
+  "country": "USA",
+  "lat": 34.052,
+  "lon": -118.244,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Fiji_Water"
+ },
+ "vegemite": {
+  "company": "Bega Group",
+  "city": "Bega",
+  "country": "Australia",
+  "lat": -36.674,
+  "lon": 149.842,
+  "continent": "Oceania",
+  "source": "https://en.wikipedia.org/wiki/Bega_Group"
+ },
+ "pringles-original": {
+  "company": "Kellanova",
+  "city": "Chicago",
+  "country": "USA",
+  "lat": 41.85,
+  "lon": -87.65,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Kellanova"
+ },
+ "vespa-primavera": {
+  "company": "Piaggio",
+  "city": "Pontedera",
+  "country": "Italy",
+  "lat": 43.661,
+  "lon": 10.631,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Piaggio"
+ },
+ "john-deere-8r": {
+  "company": "John Deere",
+  "city": "Moline",
+  "country": "USA",
+  "lat": 41.507,
+  "lon": -90.515,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/John_Deere"
+ },
+ "barbour-wax-jacket": {
+  "company": "J. Barbour & Sons",
+  "city": "South Shields",
+  "country": "United Kingdom",
+  "lat": 54.999,
+  "lon": -1.432,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/J._Barbour_%26_Sons"
+ },
+ "havaianas": {
+  "company": "Alpargatas",
+  "city": "São Paulo",
+  "country": "Brazil",
+  "lat": -23.547,
+  "lon": -46.636,
+  "continent": "South America",
+  "source": "https://en.wikipedia.org/wiki/Alpargatas_S.A."
+ },
+ "corona-extra": {
+  "company": "Grupo Modelo",
+  "city": "Mexico City",
+  "country": "Mexico",
+  "lat": 19.428,
+  "lon": -99.128,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Grupo_Modelo"
+ },
+ "tim-tam": {
+  "company": "Arnott's Group",
+  "city": "Sydney",
+  "country": "Australia",
+  "lat": -33.868,
+  "lon": 151.207,
+  "continent": "Oceania",
+  "source": "https://en.wikipedia.org/wiki/Arnott's_Group"
+ },
+ "pilsner-urquell": {
+  "company": "Asahi Group Holdings",
+  "city": "Tokyo",
+  "country": "Japan",
+  "lat": 35.69,
+  "lon": 139.692,
+  "continent": "Asia",
+  "source": "https://en.wikipedia.org/wiki/Asahi_Group_Holdings"
+ },
+ "yamazaki-12": {
+  "company": "Suntory",
+  "city": "Osaka",
+  "country": "Japan",
+  "lat": 34.694,
+  "lon": 135.502,
+  "continent": "Asia",
+  "source": "https://en.wikipedia.org/wiki/Suntory"
+ },
+ "airstream": {
+  "company": "Thor Industries",
+  "city": "Elkhart",
+  "country": "USA",
+  "lat": 41.682,
+  "lon": -85.977,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Thor_Industries"
+ },
+ "ducati-panigale-v4": {
+  "company": "Ducati",
+  "city": "Bologna",
+  "country": "Italy",
+  "lat": 44.494,
+  "lon": 11.339,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Ducati"
+ },
+ "rm-williams-boots": {
+  "company": "R. M. Williams",
+  "city": "Adelaide",
+  "country": "Australia",
+  "lat": -34.929,
+  "lon": 138.599,
+  "continent": "Oceania",
+  "source": "https://en.wikipedia.org/wiki/R._M._Williams_(company)"
+ },
+ "ritter-sport": {
+  "company": "Ritter Sport",
+  "city": "Waldenbuch",
+  "country": "Germany",
+  "lat": 48.638,
+  "lon": 9.133,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Ritter_Sport"
+ },
+ "lurpak": {
+  "company": "Arla Foods",
+  "city": "Viby (Aarhus)",
+  "country": "Denmark",
+  "lat": 56.157,
+  "lon": 10.211,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Arla_Foods"
+ },
+ "lea-perrins": {
+  "company": "Kraft Heinz",
+  "city": "Chicago",
+  "country": "USA",
+  "lat": 41.85,
+  "lon": -87.65,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Kraft_Heinz"
+ },
+ "big-green-egg": {
+  "company": "Big Green Egg",
+  "city": "Atlanta",
+  "country": "USA",
+  "lat": 33.749,
+  "lon": -84.388,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Big_Green_Egg"
+ },
+ "mahindra-thar": {
+  "company": "Mahindra & Mahindra",
+  "city": "Mumbai",
+  "country": "India",
+  "lat": 19.073,
+  "lon": 72.883,
+  "continent": "Asia",
+  "source": "https://en.wikipedia.org/wiki/Mahindra_%26_Mahindra"
+ },
+ "tusker-lager": {
+  "company": "East African Breweries",
+  "city": "Nairobi",
+  "country": "Kenya",
+  "lat": -1.283,
+  "lon": 36.817,
+  "continent": "Africa",
+  "source": "https://en.wikipedia.org/wiki/East_African_Breweries"
+ },
+ "illy-coffee": {
+  "company": "Illy",
+  "city": "Trieste",
+  "country": "Italy",
+  "lat": 45.65,
+  "lon": 13.777,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Illy"
+ },
+ "jameson": {
+  "company": "Pernod Ricard",
+  "city": "Paris",
+  "country": "France",
+  "lat": 48.853,
+  "lon": 2.349,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Pernod_Ricard"
+ },
+ "absolut-vodka": {
+  "company": "Pernod Ricard",
+  "city": "Paris",
+  "country": "France",
+  "lat": 48.853,
+  "lon": 2.349,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Pernod_Ricard"
+ },
+ "patron-tequila": {
+  "company": "Bacardi",
+  "city": "Hamilton",
+  "country": "Bermuda",
+  "lat": 32.295,
+  "lon": -64.783,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Bacardi"
+ },
+ "appleton-rum": {
+  "company": "Campari Group",
+  "city": "Milan",
+  "country": "Italy",
+  "lat": 45.464,
+  "lon": 9.19,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Campari_Group"
+ },
+ "leatherman-wave": {
+  "company": "Leatherman",
+  "city": "Portland",
+  "country": "USA",
+  "lat": 45.523,
+  "lon": -122.676,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Leatherman"
+ },
+ "rawlings-baseball": {
+  "company": "Rawlings",
+  "city": "St. Louis",
+  "country": "USA",
+  "lat": 38.627,
+  "lon": -90.198,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Rawlings_(company)"
+ },
+ "titleist-pro-v1": {
+  "company": "Acushnet Company",
+  "city": "Fairhaven",
+  "country": "USA",
+  "lat": 41.638,
+  "lon": -70.904,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Acushnet_Company"
+ },
+ "global-7500": {
+  "company": "Bombardier",
+  "city": "Montreal",
+  "country": "Canada",
+  "lat": 45.509,
+  "lon": -73.588,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Bombardier_Inc."
+ },
+ "atr-72": {
+  "company": "ATR",
+  "city": "Blagnac",
+  "country": "France",
+  "lat": 43.633,
+  "lon": 1.394,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/ATR_(aircraft_manufacturer)"
+ },
+ "hondajet": {
+  "company": "Honda Aircraft Company",
+  "city": "Greensboro",
+  "country": "USA",
+  "lat": 36.073,
+  "lon": -79.792,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Honda_Aircraft_Company"
+ },
+ "ferrari-296-gtb": {
+  "company": "Ferrari",
+  "city": "Maranello",
+  "country": "Italy",
+  "lat": 44.531,
+  "lon": 10.869,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Ferrari"
+ },
+ "lamborghini-urus": {
+  "company": "Lamborghini",
+  "city": "Sant'Agata Bolognese",
+  "country": "Italy",
+  "lat": 44.66,
+  "lon": 11.133,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Lamborghini"
+ },
+ "bentley-bentayga": {
+  "company": "Bentley",
+  "city": "Crewe",
+  "country": "United Kingdom",
+  "lat": 53.098,
+  "lon": -2.442,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Bentley"
+ },
+ "dr-martens-1460": {
+  "company": "Dr. Martens",
+  "city": "London",
+  "country": "United Kingdom",
+  "lat": 51.509,
+  "lon": -0.126,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Dr._Martens"
+ },
+ "gulfstream-g700": {
+  "company": "General Dynamics",
+  "city": "Reston",
+  "country": "USA",
+  "lat": 38.969,
+  "lon": -77.341,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/General_Dynamics"
+ },
+ "falcon-8x": {
+  "company": "Dassault Aviation",
+  "city": "Paris",
+  "country": "France",
+  "lat": 48.853,
+  "lon": 2.349,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Dassault_Aviation"
+ },
+ "mv-agusta": {
+  "company": "MV Agusta",
+  "city": "Varese",
+  "country": "Italy",
+  "lat": 45.821,
+  "lon": 8.825,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/MV_Agusta"
+ },
+ "rickenbacker-4003": {
+  "company": "Rickenbacker",
+  "city": "Santa Ana",
+  "country": "USA",
+  "lat": 33.746,
+  "lon": -117.868,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Rickenbacker"
+ },
+ "gibson-les-paul": {
+  "company": "Gibson",
+  "city": "Nashville",
+  "country": "USA",
+  "lat": 36.166,
+  "lon": -86.784,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Gibson_(guitar_company)"
+ },
+ "porsche-911-992": {
+  "company": "Porsche",
+  "city": "Stuttgart",
+  "country": "Germany",
+  "lat": 48.782,
+  "lon": 9.177,
+  "continent": "Europe",
+  "source": "https://en.wikipedia.org/wiki/Porsche"
+ },
+ "red-wing-875": {
+  "company": "Red Wing Shoes",
+  "city": "Red Wing",
+  "country": "USA",
+  "lat": 44.562,
+  "lon": -92.534,
+  "continent": "North America",
+  "source": "https://en.wikipedia.org/wiki/Red_Wing_Shoes"
+ }
+}

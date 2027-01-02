@@ -86,25 +86,32 @@ async function wordGame(p) {
   expect(await p.locator('#input').isDisabled(), 'a finished round could be played again after a reload');
 }
 
-async function madeHere(p) {
-  await need(p, '#playDaily');
-  if (!PLAY) return;
-  await p.click('#playDaily');
-  // The game opens once the day's products have arrived, which can be slow on a cold server.
-  await p.locator('#start').waitFor({ state: 'hidden', timeout: 45000 });
-  for (let round = 0; round < 5; round++) {
+// Pins a whole MadeHere day: five pins, or ten when each product takes its headquarters and then its factory.
+async function pinDay(p, before) {
+  let pins = 5;
+  for (let n = 0; n < pins; n++) {
     await need(p, '#lockBtn');
     await sleep(1500);
-    expect(await p.locator('#lockBtn').isDisabled(), 'Lock in was live before a pin was placed');
+    if (!n && /1 of 2/.test(await p.locator('#prompt').innerText())) pins = 10;
+    if (before) await before();
     const box = await p.locator('#globeWrap').boundingBox();
     await p.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
     await p.locator('#lockBtn:not([disabled])').waitFor({ timeout: 10000 });
     await p.click('#lockBtn');
     await need(p, '#revealClose');
     await p.click('#revealClose');
-    if (round < 4) await p.click('#nextBtn');
-    else if (await seen(p, '#nextBtn')) await p.click('#nextBtn');
+    // With two pins the card's own button moves on, so there may be no Next button to press.
+    if (await seen(p, '#nextBtn')) await p.click('#nextBtn');
   }
+}
+
+async function madeHere(p) {
+  await need(p, '#playDaily');
+  if (!PLAY) return;
+  await p.click('#playDaily');
+  // The game opens once the day's products have arrived, which can be slow on a cold server.
+  await p.locator('#start').waitFor({ state: 'hidden', timeout: 45000 });
+  await pinDay(p, async () => expect(await p.locator('#lockBtn').isDisabled(), 'Lock in was live before a pin was placed'));
   await need(p, '#end');
   await scoreSaved(p);
   await sleep(2000);
@@ -185,20 +192,7 @@ async function finishRoomRound(game, page) {
       await sleep(900);
     }
   }
-  if (game === 'madehere') {
-    for (let round = 0; round < 5; round++) {
-      await need(page, '#lockBtn');
-      await sleep(1500);
-      const box = await page.locator('#globeWrap').boundingBox();
-      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-      await page.locator('#lockBtn:not([disabled])').waitFor({ timeout: 10000 });
-      await page.click('#lockBtn');
-      await need(page, '#revealClose');
-      await page.click('#revealClose');
-      if (round < 4) await page.click('#nextBtn');
-      else if (await seen(page, '#nextBtn')) await page.click('#nextBtn');
-    }
-  }
+  if (game === 'madehere') await pinDay(page);
 }
 
 // Two players on separate browser profiles: the host makes a room, the guest joins by number, both play, then
