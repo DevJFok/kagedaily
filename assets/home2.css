@@ -43,7 +43,7 @@ html, body.kd2 { margin: 0; min-height: 100%; background: var(--bg); color: var(
 .dots i { width: 6px; height: 6px; border-radius: 99px; background: #3a3c45; }
 .dots i.on { width: 16px; background: #c9c6bd; }
 
-main { padding-bottom: 130px; }
+main { padding-bottom: 8px; }
 .block { padding: 0 8px; margin-bottom: 22px; }
 .block > h2 { margin: 0 0 12px; padding-left: 16px; font-size: 22px; }
 .game-bar { display: flex; align-items: center; gap: 12px; height: 62px; margin-bottom: 8px; padding: 0 12px; border: 1px solid var(--line); border-radius: 13px; background: var(--card); text-decoration: none; }
@@ -74,7 +74,7 @@ main { padding-bottom: 130px; }
 .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 8px; }
 .actions .btn { min-height: 48px; font-size: 16px; }
 .intro { margin: 18px 24px 0; color: var(--mu); font-size: 13px; line-height: 1.55; }
-.foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; margin: 18px 12px 0; font-size: 13px; color: var(--mu); }
+.foot { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; margin: 18px 12px 0; font-size: 13px; color: var(--mu); padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
 
 /* Bottom bar: Play, today's score, rank, Social */
 .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: grid; grid-template-columns: repeat(5, 1fr); padding: 14px 10px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid #323337; background: var(--bg); }
@@ -156,7 +156,7 @@ main { padding-bottom: 130px; }
   .card .copy .btn { min-height: 48px; padding: 0 46px; font-size: 17px; }
   .coming-art { left: auto; right: 14px; top: 14px; bottom: 14px; width: 460px; }
   .dots { padding: 14px 0; }
-  main { padding-bottom: 40px; }
+  .foot { padding-bottom: 40px; }
   .cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; max-width: 1270px; margin: 0 auto; padding: 0 12px; align-items: start; }
   .cols .block { padding: 0; }
   .cols .block > h2 { padding-left: 0; }
@@ -168,3 +168,7 @@ main { padding-bottom: 130px; }
 .fhead { gap: 10px; padding: 0 13px 6px; }
 .fhead .fl { width: 40px; text-align: center; }
 .fhead .sc { width: 40px; text-align: right; }
+
+/* The sliding menu and sheets: a closing one stays on screen until it has left. */
+html { overflow-x: clip; }
+.kd-g-home .site-menu.closing, .sheet.closing { display: flex !important; pointer-events: none; }
