@@ -140,6 +140,20 @@
       rail.appendChild(a);
       dots.appendChild(el('i', i ? '' : 'on'));
     });
+    // Trending ends on a slide for the next game: to look at only, so it is not a link.
+    if (tab === 'trending') {
+      var next = el('div', 'card coming');
+      var art = el('div', 'coming-art');
+      art.setAttribute('aria-hidden', 'true');
+      next.appendChild(art);
+      var text = el('div', 'copy'), about = el('div', 'words');
+      about.appendChild(el('h2', '', 'Coming soon'));
+      about.appendChild(el('p', '', 'A new game is on the way.'));
+      text.appendChild(about);
+      next.appendChild(text);
+      rail.appendChild(next);
+      dots.appendChild(el('i', ''));
+    }
     rail.scrollLeft = keep;
     syncDots();
   }
