@@ -77,7 +77,7 @@ async function wordGame(p) {
   await need(p, '#end');
   await scoreSaved(p);
   await sleep(2000);
-  await fits(p, '#end .card', 'results popup');
+  await fits(p, '#end', 'results popup');
   await sleep(500);
   expect(await other.locator('#input').isDisabled(), 'a second tab could still play after the round finished');
   await other.close();
@@ -108,7 +108,7 @@ async function madeHere(p) {
   await need(p, '#end');
   await scoreSaved(p);
   await sleep(2000);
-  await fits(p, '#end .card', 'results popup');
+  await fits(p, '#end', 'results popup');
   await p.reload();
   await need(p, '#playDaily');
   await sleep(1500);
@@ -414,11 +414,11 @@ async function fixes(p) {
     expect(top >= edge - 2, 'the Word Chain ninja is cut off by ' + Math.round(edge - top) + 'px');
   }
   await closePopups(p);
-  await p.locator('#finish:visible, #kdFinish:visible').first().click();
+  await p.click('#kdPracticeBar button');
   const home = p.getByRole('button', { name: 'Back home' }).last();
   await home.waitFor({ state: 'visible', timeout: 15000 });
   await home.click();
-  await need(p, '.pill');
+  await need(p, '#rail .card');
 
   await startPractice(p, 'madehere');
   await need(p, '#lockBtn');
@@ -437,7 +437,7 @@ async function fixes(p) {
 
   // On a phone the streak sits in the bottom bar, and the bar fits the screen.
   await p.goto(BASE + '/', { waitUntil: 'load', timeout: 45000 });
-  await need(p, '.pill');
+  await need(p, '#rail .card');
   await sleep(1500);
   for (const width of [320, 375, 390]) {
     await p.setViewportSize({ width, height: 700 });
@@ -484,7 +484,7 @@ async function textPages(p) {
 }
 
 const PAGES = [
-  ['home', '', async (p) => need(p, '.pill')],
+  ['home', '', async (p) => need(p, '#rail .card')],
   ['staircase', 'staircase/', wordGame],
   ['word-chain', 'word-chain/', wordGame],
   ['madehere', 'madehere/', madeHere],

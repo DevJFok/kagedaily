@@ -50,3 +50,4 @@
 .chart .bar.bar-ice::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 17px; border-radius: 8px 8px 0 0; background: #fff; clip-path: polygon(0 0, 100% 0, 100% 45%, 88% 45%, 80% 100%, 70% 45%, 58% 45%, 48% 85%, 38% 45%, 27% 45%, 18% 95%, 8% 45%, 0 45%); }
 .chart .bar.bar-ice svg { width: 18px; height: 18px; }
 @media (max-width: 359px) { .yd-stamp span { padding: 5px 9px; font-size: 16px; letter-spacing: .04em; } }
+.chart .bar.bar-on { background: linear-gradient(#f0c56a, #9a7a34); border-bottom-color: #6e561f; }

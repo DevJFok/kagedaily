@@ -40,6 +40,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/ninja/theme.css">
 <script src="../assets/ninja/season.js"></script>
+<link rel="stylesheet" href="../assets/night.css">
 </head>
 <body class="kd-ninja kd-g-madehere has-site-chrome">
 <header class="site-chrome" data-chrome>
@@ -103,11 +104,12 @@
   <div class="card kd-card kd-start">
     <img class="kd-logo" src="../assets/madehere-logo.svg" alt="">
     <h2>MadeHere</h2>
+    <p class="kd-tip">Tip: The closer your pin, the more you score</p>
     <p class="meta" id="startMeta"></p>
     <div class="kd-buttons">
       <button type="button" class="btn primary" id="playDaily">Play today</button>
       <button type="button" class="btn" data-practice id="playPractice">Practice</button>
-      <button type="button" class="btn" id="privateRoom">Private room</button>
+      <button type="button" class="btn" id="privateRoom">Room</button>
       <a class="btn" href="/">Back home</a>
     </div>
     <p class="kd-fine">Brand and product names belong to their owners. Kage Daily is not affiliated with or endorsed by them.</p>
@@ -142,7 +144,7 @@
       <a class="btn" href="/">Back home</a>
       <a class="btn" id="nextGame" hidden>Next game</a>
       <button type="button" class="btn" data-practice id="practiceAgain">Practice</button>
-      <button type="button" class="btn" id="privateRoomEnd">Private room</button>
+      <button type="button" class="btn" id="privateRoomEnd">Room</button>
     </div>
   </div>
 </div>
@@ -150,7 +152,7 @@
 <div class="overlay-card" id="roomChoice" hidden>
   <div class="card">
     <button type="button" class="close" id="roomChoiceClose" aria-label="Close">&times;</button>
-    <h2>Private room</h2>
+    <h2>Room</h2>
     <p class="meta">up to 10 players</p>
     <p class="meta" id="roomNote"></p>
     <button type="button" class="btn primary" id="roomCreate">Create room</button>
@@ -220,6 +222,7 @@
 <script src="../assets/practice.js"></script>
 <script src="../assets/tutorial.js"></script>
 <script src="no3d.js"></script>
+<script src="../assets/night.js"></script>
 <script src="app.js"></script>
 <script>
   if (window.SiteChrome) window.SiteChrome.init();

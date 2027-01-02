@@ -1,5 +1,5 @@
 /* Homepage, guides and recaps: the dark layout (task 002). Game pages keep the ninja look. */
-:root { --bg: #0b0c10; --card: #14161c; --line: rgba(255, 255, 255, .08); --ink: #f4f1ea; --mu: #8b8790; --so: #b7b1a6; --g: #00de95; --gi: #04140e; --blue: #3b82f6; }
+:root { --bg: #141a2b; --card: #1e2538; --line: rgba(243, 234, 216, .14); --ink: #f3ead8; --mu: #a9a393; --so: #b7b1a6; --g: #d9543f; --gi: #fff; --gold: #f0c56a; --blue: #3b82f6; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body.kd2 { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); font-family: Outfit, system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -8,7 +8,7 @@ html, body.kd2 { margin: 0; min-height: 100%; background: var(--bg); color: var(
 .kd2 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 36px; padding: 0 20px; border: 0; border-radius: 99px; background: var(--g); color: var(--gi) !important; font-weight: 700; font-size: 14px; text-decoration: none; }
-.done { color: var(--g); font-weight: 700; white-space: nowrap; }
+.done { color: var(--gold); font-weight: 700; white-space: nowrap; }
 
 /* Guest banner, header and tabs */
 .guest { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 0 16px; background: var(--g); color: var(--gi); font-weight: 600; font-size: 14px; }
@@ -60,7 +60,7 @@ main { padding-bottom: 8px; }
 .kd2 .chart .val { margin-bottom: 4px; font-size: 12px; font-weight: 700; }
 .kd2 .chart .bar { width: 100%; border-radius: 8px; background: #3a3c45; transition: height .25s ease; }
 .kd2 .chart .lab { width: 100%; margin-top: 8px; padding: 4px 0; border-radius: 9px; font-size: 13px; color: var(--mu); }
-.kd2 .chart .col.sel .lab { background: var(--ink); color: #0b0c10; font-weight: 700; }
+.kd2 .chart .col.sel .lab { background: var(--ink); color: #141a2b; font-weight: 700; }
 .daylist-title { margin: 12px 8px 8px; font-size: 13px; color: var(--so); }
 .dayrow { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; padding: 12px; border: 1px solid var(--line); border-radius: 13px; background: var(--card); }
 .dayrow .sq { width: 14px; height: 14px; border-radius: 5px; }
@@ -170,3 +170,12 @@ main { padding-bottom: 8px; }
 /* The sliding menu and sheets: a closing one stays on screen until it has left. */
 html { overflow-x: clip; }
 .kd-g-home .site-menu.closing, .sheet.closing { display: flex !important; pointer-events: none; }
+
+/* Night Dojo: cream sign-in banner, finished games in gold, the name always cream. */
+.kd2 .guest { background: #f3ead8; color: #241d14; }
+.kd2 .guest button { color: #241d14 !important; }
+.kd2 .tabbar { background: #141a2b; border-top-color: var(--line); }
+.kd2 .head .brand { display: flex; align-items: center; gap: 9px; color: var(--ink); }
+.kd2 .head .brand img { display: block; border-radius: 50%; }
+.kd2 .tabbar > button { font-size: 11px; }
+.kd2 .tabbar #tab-streak { font-size: 11px; }

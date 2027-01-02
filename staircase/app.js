@@ -635,7 +635,7 @@
   function showCurve(total) {
     if (roomCode) {
       root.ScoreCurve.hide();
-      $('saveNote').textContent = 'Private room round — score shared with the room.';
+      $('saveNote').textContent = 'Room round — score shared with the room.';
       if (root.StaircaseRooms) root.StaircaseRooms.finished(total, {});
       return;
     }
@@ -717,6 +717,16 @@
   }
 
   function showRecord(total) {
+    if (root.KDNight) {
+      var words = Object.keys(state.fills).map(function (k) { return state.fills[k]; });
+      var longest = words.reduce(function (n, w) { return Math.max(n, String(w).length); }, 0);
+      var date = state.daily.date;
+      root.KDNight.show({
+        date: date, score: total, headline: words.length + ' of ' + state.daily.lengths.length + ' steps',
+        previousBest: root.KDNight.bestBefore(getJson(SCORES_KEY, {}), date),
+        rows: [['Longest word', longest ? longest + ' letters' : '—'], ['Uncommon words', words.filter(isRare).length], ['Streak', root.KDPopups.streak(getJson(PLAYED_KEY, []), date)]],
+      });
+    }
     $('endStreak').textContent = String(root.KDPopups.streak(getJson(PLAYED_KEY, []), state.daily.date));
     $('endBest').textContent = String(root.KDPopups.best(getJson(SCORES_KEY, {}), total));
   }
@@ -819,7 +829,7 @@
     updateScore();
     renderStairs();
     unlockPlay();
-    say(roomCode ? 'Private room — same category for everyone.' : '');
+    say(roomCode ? 'Room — same category for everyone.' : '');
     var deadlineSaved = roomCode || PRACTICE ? 0 : savedDeadline(daily.date);
     if (PRACTICE) {
       stopTimer();

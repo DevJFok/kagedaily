@@ -73,7 +73,7 @@
     if (!others.length) {
       box.appendChild(el('p', 'empty', state === 'loading' ? 'Loading your friends…'
         : state === 'failed' ? 'Couldn’t load your friends. Check your connection and open this again.'
-          : 'No friends yet. Play a private room together, then tap Add friend next to their name.'));
+          : 'No friends yet. Play a room together, then tap Add friend next to their name.'));
       return;
     }
     var tabs = el('div', 'ftabs');

@@ -460,6 +460,12 @@
 
     if (root.SiteChrome) root.SiteChrome.init({ onAuthChange: loadAccount });
     render();
+    // Other pages send people here to open notifications, friends or the streak screen.
+    var wanted = /[?&]open=(inbox|friends|streak)\b/.exec(root.location.search);
+    if (wanted) {
+      if (wanted[1] === 'streak') $('tab-streak').click(); else openSheet(wanted[1]);
+      root.history.replaceState(null, '', root.location.pathname);
+    }
     loadStanding(true);
     // Coming back from a game (back button or another tab) must show the new score and rank.
     function again() { render(); loadStanding(); }

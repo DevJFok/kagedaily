@@ -58,6 +58,7 @@
   function hide() { if (box()) box().hidden = true; }
 
   function draw(stats, score, game, date) {
+    if (root.KDNight) root.KDNight.rank(stats);
     var el = box();
     if (!el) return;
     el.hidden = false;

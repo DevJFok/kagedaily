@@ -355,7 +355,6 @@
     link.hidden = !next;
     if (next) {
       link.href = '../' + next.path;
-      link.textContent = 'Next game';
     }
   }
 
@@ -389,9 +388,19 @@
     $('endScore').textContent = String(state.total);
     $('endStreak').textContent = String(streak.count || 0);
     $('endHigh').textContent = String(high);
+    if (root.KDNight) {
+      var pins = (state.results || []).filter(function (r) { return isFinite(r.km); });
+      var closest = pins.reduce(function (m, r) { return Math.min(m, r.km); }, Infinity);
+      var top = pins.reduce(function (m, r) { return Math.max(m, Number(r.score) || 0); }, 0);
+      root.KDNight.show({
+        date: state.date, score: state.total, headline: pins.length + (pins.length === 1 ? ' pin dropped' : ' pins dropped'),
+        previousBest: root.KDNight.bestBefore(readJson(SCORES_KEY, {}), state.date),
+        rows: [['Closest pin', pins.length ? Math.round(closest * 0.621371).toLocaleString('en-US') + ' miles' : '—'], ['Best round', top + ' of 20'], ['Streak', streak.count || 0]],
+      });
+    }
     $('saveNote').hidden = !(roomCode || (state.mode === 'daily' && root.postScore));
     $('saveNote').textContent = roomCode
-      ? 'Private room round — score shared with the room.'
+      ? 'Room round — score shared with the room.'
       : (state.mode === 'daily' && root.postScore ? 'Saving score…' : '');
     if (state.mode === 'daily' && !roomCode) {
       root.ScoreCurve.show({ game: 'madehere', date: state.date, a: 'madehere', b: 'dailyplus', score: state.total,
@@ -432,8 +441,8 @@
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
-        $('shareBtn').textContent = 'Copied';
-        setTimeout(function () { $('shareBtn').textContent = 'Share result'; }, 1200);
+        root.KDNight.label($('shareBtn'), 'Copied');
+        setTimeout(function () { root.KDNight.label($('shareBtn'), 'Share'); }, 1200);
       }).catch(function () { window.prompt('Copy your result', text); });
     } else {
       window.prompt('Copy your result', text);

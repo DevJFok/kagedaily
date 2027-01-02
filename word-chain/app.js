@@ -105,16 +105,9 @@
 
   function showTheme() {
     var on = !!themeSet();
-    $('themeBox').hidden = !on;
-    if (on) $('themeName').textContent = state.daily.theme;
-    $('gateTheme').hidden = !on;
-    if (on) {
-      var bold = document.createElement('b');
-      bold.style.textTransform = 'capitalize';
-      bold.textContent = state.daily.theme;
-      $('gateTheme').textContent = '';
-      $('gateTheme').append('Theme: ', bold, ' ⭐ counts double');
-    }
+    $('themeLine').hidden = !on;
+    var name = on ? String(state.daily.theme) : '';
+    $('themeName').textContent = name.charAt(0).toUpperCase() + name.slice(1);
   }
 
   function updateLiveStats() {
@@ -135,12 +128,7 @@
     var letter = requiredLetter();
     $('needLetter').textContent = letter ? letter.toUpperCase() : '—';
     $('input').placeholder = letter ? letter.toUpperCase() + '  type the whole word' : 'Type a word';
-    var hint = $('needHint');
-    if (!state.chain.length) {
-      hint.textContent = 'First word starts with today’s letter';
-    } else {
-      hint.textContent = 'Next word starts with the last letter of the previous word';
-    }
+    $('needHint').textContent = (state.chain.length ? 'Next' : 'First') + ' word starts with';
   }
 
   function formatClock(msLeft) {
@@ -238,31 +226,9 @@
   function linkColour(i) { return LINKS[i % LINKS.length]; }
 
   // The chain is a trail: words zigzag down the board on a dotted path that ends at the next letter.
-  var needEl = null;
   var trailWatch = null;
-  var slotEl = null;
   var ninjaRun = 0;
 
-  // The dashed slot is where the next word lands. It mirrors the typing; the box itself is never filled in for you.
-  function slotBox(need) {
-    if (!slotEl) {
-      slotEl = document.createElement('div');
-      slotEl.className = 'kd-slot';
-      slotEl.appendChild(need);
-      var rest = document.createElement('span');
-      rest.className = 'kd-slot-typed';
-      slotEl.appendChild(rest);
-    }
-    return slotEl;
-  }
-
-  function mirror() {
-    if (!slotEl) return;
-    var typed = String($('input').value || '').trim().toLowerCase();
-    var lead = typed && typed.charAt(0) === requiredLetter().toLowerCase();
-    needEl.classList.toggle('off', !!typed && !lead);
-    slotEl.lastChild.textContent = lead ? typed.slice(1) : typed;
-  }
 
   // Where the ninja stands on a word, measured inside the trail.
   function spot(el) { return { x: el.offsetLeft + Math.min(34, el.offsetWidth / 3), y: el.offsetTop + 1 }; }
@@ -274,12 +240,12 @@
   }
 
   // The ninja on the latest word must show whole. A short board tightens up first, then scrolls as far as needed.
-  function fitNinja(host, last, end) {
+  function fitNinja(host, last) {
     var body = document.body;
     body.classList.remove('kd-tight');
     if (!root.KDNinja || !last || !host.clientHeight) { host.scrollTop = host.scrollHeight; return; }
     var head = function () { return last.offsetTop - (body.classList.contains('kd-tight') ? 46 : 56); };
-    if (end.offsetTop + end.offsetHeight - head() > host.clientHeight) body.classList.add('kd-tight');
+    if (last.offsetTop + last.offsetHeight - head() > host.clientHeight) body.classList.add('kd-tight');
     host.scrollTop = host.scrollHeight;
     var trailTop = last.offsetParent ? last.offsetParent.offsetTop - host.offsetTop : 0;
     var top = trailTop + head();
@@ -349,11 +315,11 @@
     var N = root.KDNinja, trail = document.querySelector('#chain .trail');
     if (!N || N.still || !trail) return;
     var fig = trail.querySelector('.kd-ninja-fig');
-    if (!fig || !slotEl) return;
+    if (!fig) return;
     var run = ++ninjaRun;
     Array.prototype.forEach.call(trail.querySelectorAll('.kd-thrown'), function (n) { n.remove(); });
     var at = { x: parseFloat(fig.style.left), y: parseFloat(fig.style.top) };
-    var goal = { x: slotEl.parentNode.offsetLeft + slotEl.parentNode.offsetWidth / 2, y: slotEl.parentNode.offsetTop };
+    var goal = { x: trail.offsetWidth / 2, y: 0 };
     var star = N.star();
     var mid = { x: (at.x + goal.x) / 2, y: (at.y - 23 + goal.y) / 2 };
     fig.pose('release');
@@ -372,10 +338,7 @@
   }
   function renderChain(fresh) {
     var host = $('chain');
-    needEl = needEl || $('needLetter');
-    var need = needEl;
     host.textContent = '';
-    need.style.background = state.chain.length ? linkColour(state.chain.length - 1) : '';
     var trail = document.createElement('div');
     trail.className = 'trail';
     var nodes = state.chain.map(function (word, i) {
@@ -394,25 +357,13 @@
       trail.appendChild(pill);
       return pill;
     });
-    var end = document.createElement('div');
-    end.className = 'trail-end ' + (!state.chain.length ? 'first' : (state.chain.length % 2 ? 'right' : 'left'));
-    if (!state.chain.length) {
-      var label = document.createElement('p');
-      label.className = 'kd-slot-label';
-      label.textContent = 'First word starts with';
-      end.appendChild(label);
-    }
-    end.appendChild(slotBox(need));
-    trail.appendChild(end);
-    nodes.push(end);
     host.appendChild(trail);
-    mirror();
     drawPath(trail, nodes);
     ninjaRun++;
     if (root.KDNinja && trail.offsetWidth) {
       var count = state.chain.length;
-      var here = count ? nodes[count - 1] : end.lastChild;
-      var at = count ? spot(here) : { x: here.offsetLeft + 30, y: here.offsetTop + 2 };
+      var here = count ? nodes[count - 1] : null;
+      var at = count ? spot(here) : { x: trail.offsetWidth / 2, y: 58 };
       var fig = stand(at);
       trail.appendChild(fig);
       if (fresh && count) {
@@ -421,7 +372,7 @@
       }
     }
     var last = state.chain.length ? nodes[state.chain.length - 1] : null;
-    fitNinja(host, last, end);
+    fitNinja(host, last);
     drawPath(trail, nodes);
     // A resumed chain is built while the board is still hidden, so draw again once it has a size.
     if (root.ResizeObserver) {
@@ -429,7 +380,7 @@
       var height = host.clientHeight;
       trailWatch = new root.ResizeObserver(function () {
         // The keyboard opening changes the board's height, so fit again.
-        if (host.clientHeight !== height) { height = host.clientHeight; fitNinja(host, last, end); }
+        if (host.clientHeight !== height) { height = host.clientHeight; fitNinja(host, last); }
         drawPath(trail, nodes);
       });
       trailWatch.observe(trail);
@@ -547,7 +498,7 @@
       var bad = $('input').value;
       setTimeout(function () {
         var input = $('input');
-        if (bad && input.value.indexOf(bad) === 0) { input.value = input.value.slice(bad.length); updateLenCounter(); mirror(); }
+        if (bad && input.value.indexOf(bad) === 0) { input.value = input.value.slice(bad.length); updateLenCounter(); }
       }, 400);
       if (res.reason !== 'empty') {
         var typed = '“' + root.WordChainScoring.norm(raw) + '” ';
@@ -587,7 +538,6 @@
   }
 
   function updateLenCounter() {
-    mirror();
     var el = $('lenCounter');
     var num = $('lenCounterNum');
     if (!el || !num) return;
@@ -673,6 +623,15 @@
     $('endWords').textContent = String(state.chain.length);
     $('endLongest').textContent = longest ? longest.toLowerCase() : '—';
     $('endLongest').className = longest.length > 6 ? 'long' : '';
+    if (root.KDNight) {
+      var date = state.daily.date;
+      var n = state.chain.length;
+      root.KDNight.show({
+        date: date, score: s.score, headline: n + (n === 1 ? ' word' : ' words'),
+        previousBest: root.KDNight.bestBefore(getJson(SCORES_KEY, {}), date),
+        rows: [['Longest word', longest ? longest.length + ' letters' : '—'], ['Words', n], ['Streak', root.KDPopups.streak(getJson(PLAYED_KEY, []), date)]],
+      });
+    }
   }
 
   function showCurve(score, post) {
@@ -711,7 +670,7 @@
     $('endTitle').textContent = endedByTimer ? "Time's up!" : 'Chain complete';
     fillEndCard(s);
     if (roomCode) {
-      $('saveNote').textContent = 'Private room round — score shared with the room.';
+      $('saveNote').textContent = 'Room round — score shared with the room.';
       if (root.WordChainRooms) root.WordChainRooms.finished(s.score, {});
     } else {
       markPlayed(s.score);
@@ -814,7 +773,7 @@
     $('game').hidden = false;
     $('dailyLetter').textContent = letter.toUpperCase();
     beginPlay(deadlineMs);
-    say('Private room — same letter and theme for everyone.');
+    say('Room — same letter and theme for everyone.');
   }
 
   function beginAfterDict(daily) {

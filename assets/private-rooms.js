@@ -44,7 +44,7 @@
     function connect() {
       if (connecting) return connecting;
       connecting = new Promise(function (resolve, reject) {
-        if (!enabled()) { reject(new Error('Private rooms are not set up yet.')); return; }
+        if (!enabled()) { reject(new Error('Rooms are not set up yet.')); return; }
         if (root.EntendreAccount) root.EntendreAccount.init();
         db = root.firebase.database();
         db.ref('.info/serverTimeOffset').on('value', function (s) { offset = s.val() || 0; });
@@ -552,7 +552,7 @@
       hideGameOverlays();
       if (from === 'end' && $('end')) $('end').hidden = true;
       if ($('roomNote')) {
-        $('roomNote').textContent = enabled() ? '' : 'Private rooms are not set up yet.';
+        $('roomNote').textContent = enabled() ? '' : 'Rooms are not set up yet.';
       }
       showOnly('roomChoice');
     }
