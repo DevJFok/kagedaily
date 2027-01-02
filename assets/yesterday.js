@@ -1,4 +1,4 @@
-/* "Yesterday": the homepage notice and the popup with the player's own rank and score from the day before.
+/* "Yesterday": the homepage notification and the popup with the player's own rank and score from the day before.
    It reads the same leaderboard the leaderboard page does, so the day and the ranking always match. Original art. */
 (function (root) {
   'use strict';
@@ -207,7 +207,7 @@
   var day = '';          // the day being shown
   var boards = {};       // view -> promise of the leaderboard answer
   var played = {};       // views already run once
-  var dialog = null, notice = null, frame = 0, checking = false, checkedFor = '', turn = 0;
+  var dialog = null, frame = 0, checking = false, checkedFor = '', turn = 0;
 
   function token() {
     var acct = root.EntendreAccount;
@@ -420,19 +420,12 @@
     show('overall');
   }
 
+  // The homepage lists the notice in its notification sheet.
   function removeNotice() {
-    if (notice) notice.remove();
-    notice = null;
+    if (opts && opts.notice) opts.notice(false);
   }
   function addNotice() {
-    if (notice) return;
-    notice = el('button', 'yd-notice');
-    notice.type = 'button';
-    notice.innerHTML = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M7 3h10v5a5 5 0 0 1-10 0z M7 5H4v1a4 4 0 0 0 4 4 M17 5h3v1a4 4 0 0 1-4 4 M12 13v4 M8 21h8 M9 17h6v4H9z" fill="none" stroke="#f0c56a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>'
-      + '<span><strong>Your rank and score are in</strong><span>See how you stacked up yesterday</span></span>';
-    notice.onclick = open;
-    var main = doc.querySelector('main');
-    main.insertBefore(notice, main.firstChild);
+    if (opts && opts.notice) opts.notice(true);
   }
 
   function forget() {
@@ -466,5 +459,5 @@
   }
 
   // forget() is for a change of account: the numbers belong to whoever was signed in.
-  root.KageYesterday = { update: update, forget: forget };
+  root.KageYesterday = { update: update, forget: forget, open: open };
 })(typeof window !== 'undefined' ? window : globalThis);

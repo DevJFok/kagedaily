@@ -45,17 +45,30 @@ async function findPlayer({ db, rtdb, auth }, uid) {
       if (((all[code] || {}).players || {})[uid]) realtime.push(`rooms/${code}/players/${uid}`);
     });
   };
-  await Promise.all([scores(), boards(), profile(), records(), live()]);
+  // Friends: their own list, and their place on other players' lists and requests.
+  const friendOf = [];
+  const friends = async () => {
+    (await db.collection('kagedaily_friends').get()).docs.forEach((d) => {
+      const data = d.data() || {};
+      if (d.id === uid) docs.add(d.ref.path);
+      else if ((data.friends || {})[uid] || (data.requests || {})[uid]) friendOf.push(d.ref.path);
+    });
+  };
+  await Promise.all([scores(), boards(), profile(), records(), live(), friends()]);
+  friendOf.sort();
   summaries.sort();
   realtime.sort();
   let account = null;
   try { account = await auth.getUser(uid); } catch (e) { if (e.code !== 'auth/user-not-found') throw e; }
-  return { uid, docs: [...docs].sort(), summaries, realtime, account: !!account };
+  return { uid, docs: [...docs].sort(), summaries, friendOf, realtime, account: !!account };
 }
 
 // remove: FieldValue.delete(); field: (...names) => FieldPath.
 async function deletePlayer({ db, rtdb, auth, remove, field }, found) {
   for (const path of found.summaries) await db.doc(path).update(field('players', found.uid), remove);
+  for (const path of found.friendOf || []) {
+    await db.doc(path).update(field('friends', found.uid), remove, field('requests', found.uid), remove);
+  }
   for (const path of found.docs) await db.doc(path).delete();
   for (const path of found.realtime) await rtdb.ref(path).remove();
   if (found.account) await auth.deleteUser(found.uid);

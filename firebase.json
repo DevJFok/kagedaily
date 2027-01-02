@@ -272,6 +272,13 @@
         }
       },
       {
+        "source": "/api/friends",
+        "function": {
+          "functionId": "friends",
+          "region": "us-central1"
+        }
+      },
+      {
         "source": "/api/profile",
         "function": {
           "functionId": "profile",

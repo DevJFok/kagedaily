@@ -431,7 +431,7 @@ async function fixes(p) {
       const pill = document.getElementById('streak-pill');
       pill.hidden = false;
       if (window.KDRewards) pill.innerHTML = window.KDRewards.flame(12, 22);
-      return pill.getBoundingClientRect().left - document.querySelector('.site-chrome-brand').getBoundingClientRect().right;
+      return pill.getBoundingClientRect().left - document.querySelector('.head .brand, .site-chrome-brand').getBoundingClientRect().right;
     });
     expect(gap >= 0, 'the streak flame covers the title by ' + Math.round(-gap) + 'px at ' + width + ' wide');
   }

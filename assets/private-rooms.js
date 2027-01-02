@@ -218,8 +218,66 @@
       Object.keys(players || {}).forEach(function (id) {
         var li = document.createElement('li');
         li.textContent = shownName(players[id].name) + (id === hostId ? ' (host)' : '') + (id === uid ? ' (you)' : '');
+        addFriendButton(li, id);
         ul.appendChild(li);
       });
+    }
+
+    // Friends: asked for here, accepted by the other player. Their own request shows on the results screen.
+    var asked = {};
+    function friendsApi(body) {
+      var user = root.firebase && root.firebase.auth().currentUser;
+      if (!user) return Promise.reject(new Error('no account'));
+      return user.getIdToken().then(function (token) {
+        var o = { headers: { Authorization: 'Bearer ' + token } };
+        if (body) { o.method = 'POST'; o.body = JSON.stringify(body); }
+        return root.fetch('/api/friends', o).then(function (r) { if (!r.ok) throw new Error('friends ' + r.status); return r.json(); });
+      });
+    }
+    function addFriendButton(li, id) {
+      if (id === uid) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'room-friend-btn';
+      b.textContent = asked[id] || 'Add friend';
+      b.disabled = !!asked[id];
+      b.addEventListener('click', function () {
+        asked[id] = 'Asked';
+        b.textContent = 'Asked'; b.disabled = true;
+        friendsApi({ action: 'request', room: code, to: id }).then(function (out) {
+          if (out.status === 'friends') { asked[id] = 'Friends \u2713'; b.textContent = asked[id]; }
+        }, function () { delete asked[id]; b.textContent = 'Try again'; b.disabled = false; });
+      });
+      li.appendChild(b);
+    }
+    var promptAt = 0;
+    function friendPrompt() {
+      var host = $('roomResults');
+      if (!host || Date.now() - promptAt < 8000) return;
+      promptAt = Date.now();
+      friendsApi().then(function (out) {
+        var old = host.querySelector('.room-friend-ask');
+        if (old) old.remove();
+        // Only someone in this room: requests from elsewhere wait on the homepage.
+        var from = (out.requests || []).filter(function (r) { return lastRoom && lastRoom.players && lastRoom.players[r.id]; })[0];
+        if (!from) return;
+        var box = document.createElement('div');
+        box.className = 'room-friend-ask';
+        var text = document.createElement('p');
+        text.textContent = from.name + ' wants to add you as a friend';
+        box.appendChild(text);
+        [['decline', 'Decline', 'btn'], ['accept', 'Accept', 'btn primary']].forEach(function (c) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = c[2]; b.textContent = c[1];
+          b.addEventListener('click', function () {
+            box.remove();
+            if (c[0] === 'accept') asked[from.id] = 'Friends \u2713';
+            friendsApi({ action: c[0], from: from.id }).then(renderResults, function () { promptAt = 0; });
+          });
+          box.appendChild(b);
+        });
+        host.insertBefore(box, host.firstChild);
+      }, function () { /* no prompt */ });
     }
 
     function updateLobbyStatus() {
@@ -377,6 +435,7 @@
           var face = ready && best !== null ? (p.score === best ? '👑 ' : '🤡 ') : '';
           text.textContent = face + shownName(p.name) + (p.uid === uid ? ' (you)' : '') + ' — ' + (p.score === null ? 'no score' : p.score);
           li.appendChild(text);
+          if (ready) addFriendButton(li, p.uid);
           if (ready && p.score !== null && opts.enablePlayerList) {
             var btn = document.createElement('button');
             btn.type = 'button'; btn.className = 'room-list-btn'; btn.textContent = 'List';
@@ -402,7 +461,7 @@
       var viewing = !!(viewUid && ready && players[viewUid] && opts.enablePlayerList);
       if ($('roomMain')) $('roomMain').hidden = viewing;
       if ($('roomList')) $('roomList').hidden = !viewing;
-      if (ready) clearInterval(resultsTick);
+      if (ready) { clearInterval(resultsTick); friendPrompt(); }
     }
 
     // Room names come straight from other browsers, so offensive ones are hidden here.

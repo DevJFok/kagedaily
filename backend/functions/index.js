@@ -21,6 +21,7 @@ const {
   boardRows,
 } = require('./lib/leaderboardService');
 const rewards = require('./lib/rewards');
+const friends = require('./lib/friendsService');
 const pastDays = new Map();
 const {
   seedProducts, publicProduct, validateProduct, dailyIds, liveProducts, catalogSeedKey,
@@ -699,6 +700,49 @@ exports.leaderboard = onRequest({ region: 'us-central1', cors: false, maxInstanc
     });
   } catch (err) {
     console.error('leaderboard read failed', err && err.message);
+    return res.status(500).json({ ok: false, error: 'server error' });
+  }
+});
+
+// Friends. Served at /api/friends. GET returns { ok, people, requests }. POST { action } where action is
+// request (room, to), accept (from), decline (from) or remove (id). Guests and Google players both count.
+exports.friends = onRequest({ region: 'us-central1', cors: false, maxInstances: maxInstancesFor(3) }, async (req, res) => {
+  cors(req, res);
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  if (req.method !== 'GET' && req.method !== 'POST') return res.status(405).json({ ok: false, error: 'method not allowed' });
+  res.set('Cache-Control', 'no-store');
+  if (!(await withinLimit(createRateLimitStore(), req, { bucket: 'friends', limit: 40, now: new Date() }))) {
+    return res.status(429).json({ ok: false, error: 'too many requests' });
+  }
+  const user = await verifiedUser(req);
+  if (!user) return res.status(401).json({ ok: false, error: 'sign-in token required' });
+  try {
+    const db = admin.firestore();
+    const store = friends.createFriendsStore(db);
+    const now = Date.now();
+    if (req.method === 'GET') {
+      const today = gameDate(new Date());
+      const day = rewards.cachedDays((d) => boardSummary.readRows(db, d).then((rows) => boardRows(rows)), today, pastDays, now);
+      const handle = async (uid) => {
+        const snap = await db.doc(profilePath(uid)).get();
+        return publicHandle(snap.exists ? (snap.data() || {}).handle : '');
+      };
+      return res.json(await friends.list(store, day, handle, { me: user.uid, date: today, now }));
+    }
+    const body = bodyOf(req);
+    const me = user.uid;
+    let out;
+    if (body.action === 'request') {
+      const room = async (code) => (await admin.database().ref(`rooms/${code}`).once('value')).val();
+      out = await friends.request(store, room, { me, to: String(body.to || ''), code: String(body.room || ''), now });
+    } else if (body.action === 'accept' || body.action === 'decline') {
+      out = await friends.answer(store, { me, from: String(body.from || ''), accept: body.action === 'accept', now });
+    } else if (body.action === 'remove') {
+      out = await friends.remove(store, { me, id: String(body.id || ''), now });
+    } else out = { ok: false, error: 'bad request' };
+    return res.status(out.ok ? 200 : 400).json(out);
+  } catch (err) {
+    console.error('friends failed', err && err.message);
     return res.status(500).json({ ok: false, error: 'server error' });
   }
 });
