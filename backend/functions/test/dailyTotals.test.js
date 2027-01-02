@@ -29,3 +29,13 @@ test('only real dates from the last 60 days are answered', () => {
   assert.equal(T.validDate('2026-12-30', '2026-12-30'), true);
   for (const bad of ['2026-12-31', '2026-10-01', '2026-13-01', '2026-02-30', 'today', '']) assert.equal(T.validDate(bad, '2026-12-30'), false, bad);
 });
+
+test('a named player counts although their account and rounds are marked as test ones', () => {
+  const rows = [{ uid: 'h', name: 'HappyMan', 'word-chain': 100, madehere: 45 }, { uid: 'boss', name: 'Boss', madehere: 1 }];
+  const starts = [{ uid: 'h', game: 'madehere', test: true }];
+  const runs = [{ uid: 'h', test: true, rounds: [{ over: true }] }];
+  const got = T.countTotals({ starts, runs, rows, admins: new Set(['h', 'boss']), counted: T.countedUids(rows, [undefined]) });
+  assert.deepEqual(got.madehere, { started: 1, finished: 1 });
+  assert.deepEqual(got['word-chain'], { started: 0, finished: 1 });
+  assert.deepEqual(got.orderup, { started: 1, finished: 1 });
+});
