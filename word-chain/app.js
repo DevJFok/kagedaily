@@ -629,7 +629,7 @@
       root.KDNight.show({
         date: date, score: s.score, headline: n + (n === 1 ? ' word' : ' words'),
         previousBest: root.KDNight.bestBefore(getJson(SCORES_KEY, {}), date),
-        rows: [['Longest word', longest ? longest.length + ' letters' : '—'], ['Words', n], ['Streak', root.KDPopups.streak(getJson(PLAYED_KEY, []), date)]],
+        rows: [['Longest word', longest ? longest.length + ' letters' : '—'], ['Words', n], ['Streak', root.KDPopups.streak(getJson(PLAYED_KEY, []).concat(roomCode ? [] : date), date)]],
       });
     }
   }

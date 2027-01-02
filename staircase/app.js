@@ -724,7 +724,7 @@
       root.KDNight.show({
         date: date, score: total, headline: words.length + ' of ' + state.daily.lengths.length + ' steps',
         previousBest: root.KDNight.bestBefore(getJson(SCORES_KEY, {}), date),
-        rows: [['Longest word', longest ? longest + ' letters' : '—'], ['Uncommon words', words.filter(isRare).length], ['Streak', root.KDPopups.streak(getJson(PLAYED_KEY, []), date)]],
+        rows: [['Longest word', longest ? longest + ' letters' : '—'], ['Uncommon words', words.filter(isRare).length], ['Streak', root.KDPopups.streak(getJson(PLAYED_KEY, []).concat(roomCode ? [] : date), date)]],
       });
     }
     $('endStreak').textContent = String(root.KDPopups.streak(getJson(PLAYED_KEY, []), state.daily.date));
