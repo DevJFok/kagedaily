@@ -128,6 +128,7 @@
 
   /* ---- finish ticket: the results card laid out as a ticket, with the buttons under it ---- */
   var ICON = {
+    about: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 11v6M12 7.5v.1',
     share: 'M12 14.5V3.5M7.8 7.4 12 3.3l4.2 4.1M4.5 13v5a2.5 2.5 0 0 0 2.5 2.5h10a2.5 2.5 0 0 0 2.5-2.5v-5',
     next: 'M5 12h14M13 6l6 6-6 6',
     practice: 'M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4',
@@ -216,7 +217,16 @@
       var b = actions.querySelector(m[0]);
       if (b) { round(b, m[1], m[2]); actions.appendChild(b); }
     });
-    ticket = { strip: strip, two: two, best: best, rows: rows, headline: headline, h2: h2, card: card, area: area, flip: flip, fact: fact };
+    var peek = function () { marks(actions); };
+    actions.addEventListener('scroll', peek);
+    if (doc.querySelector('.kd-about')) {
+      var about = el('button');
+      about.type = 'button';
+      round(about, 'about', 'About');
+      about.addEventListener('click', function () { read(isDialog ? end : null); });
+      actions.appendChild(about);
+    }
+    ticket = { actions: actions, strip: strip, two: two, best: best, rows: rows, headline: headline, h2: h2, card: card, area: area, flip: flip, fact: fact };
     detail(false);
     watch(end);
   }
@@ -237,6 +247,7 @@
   function fit() {
     if (!ticket) return;
     name();
+    marks(ticket.actions);
     var card = ticket.card, area = ticket.area;
     card.style.zoom = '';
     card.classList.remove('nd-tight');
@@ -258,6 +269,47 @@
     end.addEventListener('load', soon, true);
     root.addEventListener('resize', soon);
     if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(soon);
+  }
+
+  // Buttons that run off the side of the row are blurred a little, as the homepage's next card is.
+  function marks(row) {
+    var box = row.getBoundingClientRect();
+    Array.prototype.forEach.call(row.children, function (b) {
+      var r = b.getBoundingClientRect();
+      b.classList.toggle('nd-cut', r.width > 0 && (r.right > box.right + 6 || r.left < box.left - 6));
+    });
+    row.classList.toggle('nd-more', row.scrollLeft + row.clientWidth < row.scrollWidth - 4);
+  }
+
+  /* The About text sits below the game. The popup steps aside for it and comes back after. */
+  function read(dialog) {
+    var about = doc.querySelector('.kd-about');
+    if (!about) return;
+    var back = about.querySelector('.nd-back');
+    if (!back) {
+      back = el('button', 'nd-back', 'Back to the game');
+      back.type = 'button';
+      about.appendChild(back);
+    }
+    // A modal dialog would leave the page untouchable if it were only hidden.
+    if (dialog && dialog.open) dialog.close();
+    body.classList.add('nd-reading');
+    back.onclick = function () {
+      body.classList.remove('nd-reading');
+      root.scrollTo(0, 0);
+      if (dialog && !dialog.open) dialog.showModal();
+    };
+    about.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  // Every start popup gets the same way to reach it.
+  function startAbout() {
+    if (!doc.querySelector('.kd-about')) return;
+    Array.prototype.forEach.call(doc.querySelectorAll('.kd-start .kd-buttons'), function (box) {
+      var b = el('button', 'btn', 'About this game');
+      b.type = 'button';
+      b.addEventListener('click', function () { read(null); });
+      box.insertBefore(b, box.querySelector('a.btn'));
+    });
   }
 
   // Changes a button's words and keeps its icon.
@@ -366,7 +418,7 @@
 
   body.classList.add('nd');
   nav();
-  if (isGame) build();
+  if (isGame) { build(); startAbout(); }
   else chrome();
   banners();
 })(typeof window !== 'undefined' ? window : globalThis);

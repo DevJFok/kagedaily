@@ -199,5 +199,61 @@ body.nd.kd-g-page .kd-chips li:not(#_):not(#__):not(#___) { color: var(--nd-ink)
 body.nd a.nd-bell:not(#_):not(#__), body.nd .nd-nav .site-chrome-brand:not(#_):not(#__) { color: var(--nd-cream); }
 /* Room popups and other overlays sit above the start sheet and the finish ticket. */
 body.nd :is(#roomChoice, #roomForm, #lobby, #roomResults):not([hidden]):not(#_) { z-index: 55; }
-/* The page behind the finish ticket stays put while it is open. */
-html:has(body.nd #end.nd-finish:not([hidden])), html:has(body.nd dialog#result.nd-finish[open]) { overflow: hidden; }
+/* The page behind any popup stays put. The About text is read once the popup is closed. */
+html:has(body.nd:not(.nd-reading) :is(#startGate, #startScreen, #start, #end, #roomChoice, #roomForm, #lobby, #roomResults):not([hidden])):not(#_):not(#__),
+html:has(body.nd dialog[open]):not(#_):not(#__) { overflow: hidden !important; }
+
+/* Reading the About text: the start popup or ticket steps aside until "Back to the game". */
+body.nd.nd-reading :is(#startGate, #startScreen, #start, #end):not(#_):not(#__):not(#___):not(#____) { display: none !important; }
+.nd-back { display: none; }
+body.nd.nd-reading .kd-about .nd-back:not(#_) { display: block; width: 100%; min-height: 44px; margin: 14px 0 0; border: 0; border-radius: 99px; background: var(--nd-red); color: #fff; font: 600 15px Outfit, system-ui, sans-serif; cursor: pointer; }
+
+/* ---- the other popups: choices rise from the bottom like the start popup ---- */
+body.nd dialog.howto-dialog:not(.nd-finish)[open]:not(#_):not(#__):not(#___), body.nd dialog.lb-pop[open]:not(#_):not(#__):not(#___) {
+  position: fixed; inset: auto 0 0 0; box-sizing: border-box; width: 100%; max-width: 520px; max-height: 88vh; max-height: 88dvh; margin: 0 auto; padding: 12px 20px calc(18px + env(safe-area-inset-bottom));
+  border: 1px solid var(--nd-line); border-width: 1px 0 0; border-radius: 22px 22px 0 0; overflow: hidden auto; background: var(--nd-pop); color: var(--nd-cream); font-family: Outfit, system-ui, sans-serif; text-align: left; transform: none; }
+body.nd dialog.howto-dialog:not(.nd-finish)::before, body.nd dialog.lb-pop::before { content: ""; display: block; width: 40px; height: 4px; margin: 0 auto 14px; border-radius: 4px; background: rgba(243, 234, 216, .3); }
+body.nd dialog.howto-dialog:not(.nd-finish) h2:not(#_):not(#__), body.nd dialog.lb-pop h2:not(#_) { margin: 0 0 8px; font-size: 21px; text-align: left; color: var(--nd-cream); }
+body.nd dialog.howto-dialog:not(.nd-finish) form[method=dialog] button:only-child:not(#_):not(#__):not(#___):not(#____), body.nd dialog.lb-pop .lb-go:not(#_):not(#__):not(#___) {
+  display: block; width: 100%; min-height: 48px; margin: 12px 0 0; border: 0; border-radius: 99px; background: var(--nd-red); color: #fff; font: 600 16px Outfit, system-ui, sans-serif; cursor: pointer; }
+body.nd dialog.lb-pop p:not(#_) { font-size: 14px; text-align: left; color: var(--nd-muted); }
+body.nd dialog.lb-pop .lb-error:not(#_):not(#__) { color: #ff8a75; }
+body.nd dialog.lb-pop .lb-big:not(#_) { display: block; margin: 0 0 10px; color: var(--nd-gold); font-size: 24px; font-weight: 700; text-align: left; }
+body.nd dialog.lb-pop input:not(#_) { border-radius: 12px; border-color: rgba(243, 234, 216, .35); background: rgba(243, 234, 216, .08); color: var(--nd-cream); }
+body.nd dialog.lb-pop .lb-quiet:not(#_):not(#__):not(#___) { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 50px; margin: 12px 0 0; padding: 0 2px; border: 0; border-top: 1px solid var(--nd-line); border-radius: 0; background: none; box-shadow: none; color: var(--nd-cream); font: 600 16px Outfit, system-ui, sans-serif; cursor: pointer; }
+body.nd dialog.lb-pop .lb-quiet::after { content: "\203a"; color: var(--nd-muted); }
+
+/* Rooms: the same sheet. */
+body.nd :is(#roomChoice, #roomForm, #lobby, #roomResults):not([hidden]):not(#_):not(#__):not(#___) { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; margin: 0; padding: 0; background: rgba(8, 11, 19, .6); }
+body.nd :is(#roomChoice, #roomForm, #lobby, #roomResults) > .card:not(#_):not(#__):not(#___) { position: relative; box-sizing: border-box; width: 100%; max-width: 520px; max-height: 88vh; max-height: 88dvh; margin: 0 auto; padding: 12px 20px calc(18px + env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: 22px 22px 0 0; overflow: hidden auto; text-align: left; transform: none; }
+body.nd :is(#roomChoice, #roomForm, #lobby, #roomResults) > .card::before { content: ""; display: block; width: 40px; height: 4px; margin: 0 auto 14px; border-radius: 4px; background: rgba(243, 234, 216, .3); }
+body.nd :is(#roomChoice, #roomForm, #lobby, #roomResults) .card :is(h2, .label, .beat):not(#_):not(#__) { text-align: left; }
+body.nd :is(#roomChoice, #roomForm, #lobby, #roomResults) .card .btn:not(#_):not(#__):not(#___):not(#____) { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 50px; margin: 12px 0 0; padding: 0 2px; border: 0; border-top: 1px solid var(--nd-line); border-radius: 0; background: none; box-shadow: none; color: var(--nd-cream); font: 600 16px Outfit, system-ui, sans-serif; }
+body.nd :is(#roomChoice, #roomForm, #lobby, #roomResults) .card .btn:not(.primary)::after { content: "\203a"; color: var(--nd-muted); }
+body.nd :is(#roomChoice, #roomForm, #lobby, #roomResults) .card .btn.primary:not(#_):not(#__):not(#___):not(#____) { justify-content: center; border: 0; border-radius: 99px; background: var(--nd-red); color: #fff; }
+body.nd :is(#roomChoice, #roomForm, #lobby, #roomResults) .card .btn[hidden]:not(#_):not(#__):not(#___):not(#____) { display: none; }
+
+/* Results and facts read like the ticket. */
+body.nd dialog.kd-podium:not(#_):not(#__):not(#___) { width: min(360px, calc(100vw - 24px)); box-sizing: border-box; padding: 0 0 14px; border-radius: 16px; overflow: hidden auto; font-family: Outfit, system-ui, sans-serif; text-align: center; color: var(--nd-cream); }
+dialog.kd-podium::backdrop { background: rgba(8, 11, 19, .72); }
+.kd-podium .nd-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 2px dashed var(--nd-line); font-weight: 700; font-size: 15px; }
+.kd-podium .nd-head em { font-style: normal; color: var(--nd-gold); }
+.kd-podium .nd-medal { margin: 14px 0 2px; font-size: 40px; line-height: 1; }
+.kd-podium .nd-line { margin: 0 20px 8px; font-size: 16px; font-weight: 700; }
+body.nd dialog.kd-podium button:not(#_):not(#__):not(#___) { display: block; width: calc(100% - 40px); min-height: 46px; margin: 10px 20px 0; border: 0; border-radius: 99px; background: var(--nd-red); box-shadow: none; color: #fff; font: 600 16px Outfit, system-ui, sans-serif; cursor: pointer; }
+body.nd dialog.kd-podium button.nd-shut:not(#_):not(#__):not(#___) { border: 1px solid rgba(243, 234, 216, .3); background: none; color: var(--nd-cream); }
+body.nd #reveal .card:not(#_):not(#__):not(#___) { position: relative; border-radius: 16px; }
+body.nd #reveal .card .kicker:not(#_):not(#__) { margin: 0 0 10px; padding: 0 90px 10px 0; border-bottom: 2px dashed var(--nd-line); text-align: left; font-weight: 700; color: var(--nd-cream); }
+body.nd #reveal .card::after { content: "Kage Daily"; position: absolute; top: 14px; right: 18px; font-weight: 700; font-size: 14px; color: var(--nd-gold); }
+body.nd .ou-round-card:not(#_):not(#__):not(#___) { border: 1px solid var(--nd-line); border-radius: 16px; background: var(--nd-pop); color: var(--nd-cream); }
+body.nd .ou-round-card :is(b, span, button):not(#_):not(#__) { color: var(--nd-cream); }
+
+/* ---- the ticket's buttons drag sideways; the sixth is About ---- */
+@media (max-width: 899px) {
+  body.nd .nd-t-foot .kd-actions:not(#_):not(#__) { justify-content: flex-start; gap: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  body.nd .nd-t-foot .kd-actions::-webkit-scrollbar { display: none; }
+  body.nd .nd-t-foot .kd-actions > :not(#_):not(#__):not(#___):not(#____) { flex: 0 0 22%; min-width: 0; }
+  body.nd .nd-t-foot .kd-actions > :not(.nd-round) { order: 9; }
+  body.nd .nd-t-foot .kd-actions.nd-more:not(#_) { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 22px), rgba(0, 0, 0, .7)); mask-image: linear-gradient(90deg, #000 calc(100% - 22px), rgba(0, 0, 0, .7)); }
+  body.nd .nd-t-foot .kd-actions > .nd-round.nd-cut:not(#_):not(#__):not(#___) { filter: blur(.7px); opacity: .8; }
+}

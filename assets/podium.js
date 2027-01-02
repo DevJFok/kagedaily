@@ -18,29 +18,26 @@
     var box = doc.createElement('dialog');
     box.className = 'kd-podium';
     box.setAttribute('aria-labelledby', 'kd-podium-title');
-    box.style.cssText = 'width:min(320px,calc(100vw - 32px));box-sizing:border-box;padding:20px 18px;border:0;border-bottom:6px solid #c8303a;border-radius:18px;background:#f3ead8;color:#241d14;text-align:center;font-family:Outfit,system-ui,sans-serif';
-    var x = doc.createElement('button');
-    x.type = 'button';
-    x.textContent = '\u2715';
-    x.setAttribute('aria-label', 'Close');
-    x.style.cssText = 'position:absolute;top:8px;right:8px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#e8ddc8;color:#241d14;font:700 18px system-ui,sans-serif;cursor:pointer';
-    x.onclick = function () { box.close(); };
-    box.appendChild(x);
-    function add(tag, css, text) {
+    function add(tag, cls, text, into) {
       var n = doc.createElement(tag);
-      n.style.cssText = css;
+      n.className = cls;
       n.textContent = text;
-      box.appendChild(n);
+      (into || box).appendChild(n);
       return n;
     }
-    add('h2', 'margin:0 0 10px;padding:0 40px;font-size:24px;color:#241d14', found.length === 1 && /^Closest pin/.test(found[0][1]) ? 'Closest pin!' : 'Top three!').id = 'kd-podium-title';
+    var head = add('div', 'nd-head', '');
+    add('span', '', found.length === 1 && /^Closest pin/.test(found[0][1]) ? 'Closest pin!' : 'Top three!', head).id = 'kd-podium-title';
+    add('em', '', 'Kage Daily', head);
     found.forEach(function (l) {
-      add('p', 'margin:6px 0;font-size:44px;line-height:1', l[0]);
-      add('p', 'margin:0 0 10px;font-size:17px;font-weight:700;color:#241d14', l[1]);
+      add('p', 'nd-medal', l[0]);
+      add('p', 'nd-line', l[1]);
     });
-    var go = add('button', 'width:100%;padding:12px;border:0;border-radius:12px;background:#c8303a;color:#f3ead8;font:700 16px Outfit,system-ui,sans-serif;cursor:pointer', 'See the leaderboard');
+    var go = add('button', '', 'See the leaderboard');
     go.type = 'button';
     go.onclick = function () { root.location.href = '/leaderboard?view=' + encodeURIComponent(game || 'overall'); };
+    var x = add('button', 'nd-shut', 'Close');
+    x.type = 'button';
+    x.onclick = function () { box.close(); };
     box.addEventListener('close', function () { box.remove(); });
     doc.body.appendChild(box);
     box.showModal();

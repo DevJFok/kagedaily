@@ -25,9 +25,9 @@
   }
 
   function band(pct) {
-    if (pct >= 71) return { text: 'Shadow strike', ink: '#b3232c' };
-    if (pct >= 30) return { text: 'Solid run', ink: '#27754a' };
-    return { text: 'Training day', ink: '#4c5866' };
+    if (pct >= 71) return { text: 'Shadow strike', ink: '#ff7b72' };
+    if (pct >= 30) return { text: 'Solid run', ink: '#6fd08c' };
+    return { text: 'Training day', ink: '#b9c4d6' };
   }
 
   // Better than every earlier day. The first day ever is not a "new best".
@@ -239,14 +239,17 @@
   function build() {
     dialog = el('dialog', 'yd');
     dialog.setAttribute('aria-labelledby', 'yd-title');
-    var x = el('button', 'yd-x', '\u00D7');
+    var x = el('button', 'yd-x', 'Close');
     x.type = 'button';
     x.setAttribute('aria-label', 'Close');
     x.onclick = function () { dialog.close(); };
-    dialog.appendChild(x);
     var h = el('h2', '', 'Yesterday');
     h.id = 'yd-title';
     dialog.appendChild(h);
+    var strip = el('div', 'yd-strip'), bit = 'Kage Daily \u00b7 Yesterday';
+    strip.setAttribute('aria-hidden', 'true');
+    strip.textContent = [bit, bit, bit, bit].join(' \u00b7 ');
+    dialog.appendChild(strip);
     var tabs = el('div', 'yd-tabs');
     tabs.setAttribute('role', 'tablist');
     VIEWS.forEach(function (v) {
@@ -259,6 +262,7 @@
     });
     dialog.appendChild(tabs);
     dialog.appendChild(el('div', 'yd-body'));
+    dialog.appendChild(x);
     dialog.addEventListener('close', function () {
       root.cancelAnimationFrame(frame);
       // The preview can be watched again and again.

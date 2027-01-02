@@ -3,7 +3,7 @@
   'use strict';
   var still = window.matchMedia('(prefers-reduced-motion: reduce)');
   var wide = window.matchMedia('(min-width: 900px)');
-  var timing = { duration: 380, easing: 'cubic-bezier(.22,.8,.24,1)' };
+  var timing = { duration: 650, easing: 'cubic-bezier(.45,0,.2,1)' };
 
   function page() {
     return Array.prototype.filter.call(document.body.children, function (n) { return !n.matches('.site-menu, .sheet, dialog, script'); });
