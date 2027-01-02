@@ -273,6 +273,11 @@
       : { title: 'Nice pin!', text: 'You were ' + far + ' from a place this is made and scored ' + result.score + ' of 20.' });
   }
 
+  // The About sheet credits each photo the player has been shown.
+  function credit(p) {
+    if (p && p.image) (root.KD_CREDITS = root.KD_CREDITS || {})[p.name] = { credit: p.image_credit, source: p.image_page, licenceUrl: p.image_licence_url };
+  }
+
   function showPhoto(product) {
     var figure = $('revealFigure');
     var emoji = $('revealEmoji');
@@ -291,14 +296,15 @@
       fallback();
       return;
     }
+    credit(product);
     emoji.hidden = true;
     figure.hidden = false;
     img.alt = product.name;
     img.src = product.image;
-    var credit = $('revealCredit');
-    credit.textContent = 'Photo: ' + product.image_credit;
-    if (product.image_page) credit.href = product.image_page;
-    else credit.removeAttribute('href');
+    var link = $('revealCredit');
+    link.textContent = 'Photo: ' + product.image_credit;
+    if (product.image_page) link.href = product.image_page;
+    else link.removeAttribute('href');
     var licence = $('revealLicence');
     licence.hidden = !product.image_licence_url;
     if (product.image_licence_url) licence.href = product.image_licence_url;
@@ -362,6 +368,7 @@
     document.body.classList.remove('kd-round');
     state.done = true;
     globe.setLocked(true);
+    (state.results || []).forEach(function (r, i) { credit((state.products || []).filter(function (p) { return p.id === r.id; })[0] || (state.products || [])[i]); });
     if (state.mode === 'practice') {
       show('reveal', false);
       $('lockBtn').hidden = $('nextBtn').hidden = $('clearPin').hidden = true;

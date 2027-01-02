@@ -34,7 +34,8 @@ function orderUpEnabled(env = process.env) {
 function factPhoto(topicId, records = media.records) {
   const m = records[`topic:${topicId}`];
   if (!media.complete(m)) return null;
-  return { src: m.path, credit: `${m.author} \u00b7 ${m.licence} \u00b7 resized`, page: m.source_url };
+  return { src: m.path, credit: `${m.author} \u00b7 ${m.licence} \u00b7 resized`, page: m.source_url,
+    ...(m.licence_url ? { licenceUrl: m.licence_url.replace(/^http:/, 'https:') } : {}) };
 }
 
 // What placement n (1 to 20) is worth: 2, 4, 6 then 8 points by round of five. 100 in all.

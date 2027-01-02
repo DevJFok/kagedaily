@@ -199,14 +199,24 @@ body.nd.kd-g-page .kd-chips li:not(#_):not(#__):not(#___) { color: var(--nd-ink)
 body.nd a.nd-bell:not(#_):not(#__), body.nd .nd-nav .site-chrome-brand:not(#_):not(#__) { color: var(--nd-cream); }
 /* Room popups and other overlays sit above the start sheet and the finish ticket. */
 body.nd :is(#roomChoice, #roomForm, #lobby, #roomResults):not([hidden]):not(#_) { z-index: 55; }
-/* The page behind any popup stays put. The About text is read once the popup is closed. */
-html:has(body.nd:not(.nd-reading) :is(#startGate, #startScreen, #start, #end, #roomChoice, #roomForm, #lobby, #roomResults):not([hidden])):not(#_):not(#__),
+/* The page behind any popup stays put. The About text opens in its own sheet. */
+html:has(body.nd :is(#startGate, #startScreen, #start, #end, #roomChoice, #roomForm, #lobby, #roomResults):not([hidden])):not(#_):not(#__),
 html:has(body.nd dialog[open]):not(#_):not(#__) { overflow: hidden !important; }
 
-/* Reading the About text: the start popup or ticket steps aside until "Back to the game". */
-body.nd.nd-reading :is(#startGate, #startScreen, #start, #end):not(#_):not(#__):not(#___):not(#____) { display: none !important; }
-.nd-back { display: none; }
-body.nd.nd-reading .kd-about .nd-back:not(#_) { display: block; width: 100%; min-height: 44px; margin: 14px 0 0; border: 0; border-radius: 99px; background: var(--nd-red); color: #fff; font: 600 15px Outfit, system-ui, sans-serif; cursor: pointer; }
+/* ---- the About sheet ---- */
+body.nd dialog.nd-about[open]:not(#_):not(#__):not(#___) {
+  position: fixed; inset: auto 0 0 0; box-sizing: border-box; width: 100%; max-width: 520px; max-height: 88vh; max-height: 88dvh; margin: 0 auto; padding: 12px 20px 0;
+  border: 1px solid var(--nd-line); border-width: 1px 0 0; border-radius: 22px 22px 0 0; overflow: hidden auto; overscroll-behavior: contain; background: var(--nd-pop); color: var(--nd-cream); font-family: Outfit, system-ui, sans-serif; text-align: left; transform: none; }
+body.nd dialog.nd-about::before { content: ""; display: block; width: 40px; height: 4px; margin: 0 auto 14px; border-radius: 4px; background: rgba(243, 234, 216, .3); }
+body.nd dialog.nd-about h2:not(#_):not(#__) { margin: 0 0 8px; font-size: 21px; text-align: left; color: var(--nd-cream); outline: none; }
+body.nd dialog.nd-about h3:not(#_) { margin: 16px 0 6px; font-size: 16px; color: var(--nd-cream); }
+body.nd dialog.nd-about p:not(#_):not(#__) { margin: 0 0 8px; font-size: 14px; line-height: 1.45; text-align: left; color: var(--nd-muted); }
+body.nd dialog.nd-about ul:not(#_) { margin: 0; padding: 0; list-style: none; }
+body.nd dialog.nd-about li:not(#_) { margin: 0 0 8px; font-size: 13px; line-height: 1.4; color: var(--nd-muted); overflow-wrap: anywhere; }
+body.nd dialog.nd-about li b { color: var(--nd-cream); }
+body.nd dialog.nd-about a:not(#_) { color: var(--nd-muted); text-decoration: underline; }
+/* Got it stays in reach while the text scrolls behind it. */
+body.nd dialog.nd-about .nd-got:not(#_):not(#__) { position: sticky; bottom: 0; display: block; width: 100%; min-height: 48px; margin: 12px 0 0; border: 0; border-radius: 99px; background: var(--nd-red); color: #fff; font: 600 16px Outfit, system-ui, sans-serif; cursor: pointer; box-shadow: 0 0 0 12px #141a2b; margin-bottom: calc(14px + env(safe-area-inset-bottom)); }
 
 /* ---- the other popups: choices rise from the bottom like the start popup ---- */
 body.nd dialog.howto-dialog:not(.nd-finish)[open]:not(#_):not(#__):not(#___), body.nd dialog.lb-pop[open]:not(#_):not(#__):not(#___) {
@@ -252,8 +262,9 @@ body.nd .ou-round-card :is(b, span, button):not(#_):not(#__) { color: var(--nd-c
 @media (max-width: 899px) {
   body.nd .nd-t-foot .kd-actions:not(#_):not(#__) { justify-content: flex-start; gap: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
   body.nd .nd-t-foot .kd-actions::-webkit-scrollbar { display: none; }
-  body.nd .nd-t-foot .kd-actions > :not(#_):not(#__):not(#___):not(#____) { flex: 0 0 22%; min-width: 0; }
+  body.nd .nd-t-foot .kd-actions > :not(#_):not(#__):not(#___):not(#____) { flex: 0 0 18.2%; min-width: 0; white-space: nowrap; }
   body.nd .nd-t-foot .kd-actions > :not(.nd-round) { order: 9; }
   body.nd .nd-t-foot .kd-actions.nd-more:not(#_) { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 22px), rgba(0, 0, 0, .7)); mask-image: linear-gradient(90deg, #000 calc(100% - 22px), rgba(0, 0, 0, .7)); }
+  @media (max-width: 359px) { body.nd .nd-t-foot .kd-actions > .nd-round:not(#_):not(#__):not(#___):not(#____) { font-size: 10.5px; } .nd-round i { width: 42px; height: 42px; } }
   body.nd .nd-t-foot .kd-actions > .nd-round.nd-cut:not(#_):not(#__):not(#___) { filter: blur(.7px); opacity: .8; }
 }

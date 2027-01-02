@@ -48,8 +48,12 @@ test('the same date and history always give the same day', () => {
 
 test('admin picks come first and the other rounds are filled', () => {
   const chosen = rounds.chooseDay(seed, '2027-01-02', [seed[3].id], []);
-  assert.strictEqual(chosen[0].topic.id, seed[3].id);
+  // The pick follows the easy opener, which every day has.
+  assert.ok(rounds.EASY.includes(chosen[0].topic.id));
+  assert.strictEqual(chosen[1].topic.id, seed[3].id);
   assert.strictEqual(chosen.length, 3);
+  const easy = rounds.chooseDay(seed, '2027-01-02', [seed[3].id, 'video-games'], []);
+  assert.deepStrictEqual(easy.slice(0, 2).map((c) => c.topic.id), ['video-games', seed[3].id]);
 });
 
 const day = schedule(1)[0];
@@ -94,5 +98,20 @@ test('a saved day under the old rules is kept on the live site and rebuilt on st
   } finally {
     if (was === undefined) delete process.env.GCLOUD_PROJECT;
     else process.env.GCLOUD_PROJECT = was;
+  }
+});
+
+test('round 1 is always an easy topic dealt with wide gaps', () => {
+  const { seedTopics } = require('../lib/orderupPool');
+  const { historyEntry } = require('../lib/orderupService');
+  const { EASY, chooseDay, buildRoundsDay, gapsOf } = require('../lib/orderupRounds');
+  const all = seedTopics().map((t, i) => ({ ...t, seq: i + 1 }));
+  const history = [];
+  for (let n = 0; n < 60; n++) {
+    const date = new Date(Date.UTC(2027, 0, 3) + n * 864e5).toISOString().slice(0, 10);
+    const chosen = chooseDay(all, date, null, history);
+    assert.ok(EASY.includes(chosen[0].topic.id), `${date} opens with ${chosen[0].topic.id}`);
+    assert.ok(Math.min(...gapsOf(chosen[0].items)) >= 0.15, date);
+    history.push(historyEntry(date, buildRoundsDay(chosen, date).topics));
   }
 });

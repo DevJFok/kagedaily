@@ -1,7 +1,7 @@
 // OrderUp private rooms: three topics that are not in this week's puzzles, the same blocks for everyone in the room
 // (from a shared seed), judged like the daily game. The browser holds its run, so a room writes nothing.
 const { view, judge, readyTopics, historyEntry, rulesConstants } = require('./orderupService');
-const { chooseDay, buildRoundsDay, pickBlocks, heldRound, kept } = require('./orderupRounds');
+const { chooseDay, buildRoundsDay, pickBlocks, gapsFor, heldRound, kept } = require('./orderupRounds');
 const { seeded } = require('./orderupRandom');
 
 const { ROUNDS } = rulesConstants;
@@ -34,9 +34,9 @@ async function pool(topics, today, picks, past = []) {
 // The room's three rounds, the same for the same topics and seed.
 function roomDay(ids, seed, topics, date) {
   const random = seeded(seed);
-  const chosen = ids.map((id) => {
+  const chosen = ids.map((id, round) => {
     const topic = topics.find((t) => t.id === id);
-    const blocks = topic && pickBlocks(topic.items, random, 600);
+    const blocks = topic && pickBlocks(topic.items, random, 600, gapsFor(topic, round));
     return blocks && { topic, items: blocks.items };
   });
   return chosen.length === ROUNDS && chosen.every(Boolean) ? buildRoundsDay(chosen, date) : null;

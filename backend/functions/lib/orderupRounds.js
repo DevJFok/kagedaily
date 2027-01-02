@@ -8,13 +8,21 @@ const { ROUNDS, GUESSES, ROUND_POINTS, APART_DAYS, FIGURE_DAYS, sharesItem } = r
 const FLOOR = 0.05;
 // The gap each guess aims for, as a share of the larger value.
 const TARGETS = [0.5, 0.3, 0.15, 0.07];
+// Round 1 is always one of these: rankings most people know, dealt with wide gaps.
+const EASY = ['country-population', 'country-area', 'us-state-population', 'us-state-area', 'us-cities',
+  'animated-films', 'video-games', 'game-consoles', 'instagram-followers',
+  'youtube-subscribers', 'restaurant-chains', 'europe-population', 'spotify-followers',
+  'switch-games', 'visited-countries', 'languages'];
+const EASY_GAPS = { floor: 0.15, targets: [0.6, 0.45, 0.35, 0.25] };
+const USUAL_GAPS = { floor: FLOOR, targets: TARGETS };
+const gapsFor = (topic, round) => (round === 0 && EASY.includes(topic.id) ? EASY_GAPS : USUAL_GAPS);
 
 const gap = (a, b) => Math.abs(a - b) / Math.max(Math.abs(a), Math.abs(b), Number.MIN_VALUE);
 const gapTo = (item, stack) => Math.min(...stack.map((s) => gap(item.value, s.value)));
 // The gap of each guess, in the order dealt.
 const gapsOf = (dealt) => dealt.slice(1).map((item, k) => gapTo(item, dealt.slice(0, k + 1)));
 
-function search(items, floor, random, trials) {
+function search(items, floor, random, trials, targets = TARGETS) {
   const found = [];
   for (let t = 0; t < trials; t++) {
     const rest = items.slice();
@@ -22,7 +30,7 @@ function search(items, floor, random, trials) {
     let last = Infinity;
     let cost = 0;
     while (dealt.length <= GUESSES) {
-      const target = TARGETS[dealt.length - 1];
+      const target = targets[dealt.length - 1];
       const options = rest.map((item) => [item, gapTo(item, dealt)]).filter(([, g]) => g < last && g >= floor && g > 0);
       if (!options.length) break;
       // Mostly the option nearest the target, sometimes another.
@@ -42,15 +50,15 @@ function search(items, floor, random, trials) {
 }
 
 // Five of the items in the order they are dealt: the free block, then guesses 1 to 4. Every gap shrinks and none is
-// under 5%. Where a topic cannot do that, the best shrinking order it has is used (meets is false). null if the items
+// under the floor (5%, or 15% for an easy opener). Where a topic cannot do that, the best shrinking order it has is used (meets is false). null if the items
 // can't make a shrinking order at all.
-function pickBlocks(items, random = Math.random, trials = 1500) {
+function pickBlocks(items, random = Math.random, trials = 1500, { floor, targets } = USUAL_GAPS) {
   if (items.length < GUESSES + 1) return null;
   let meets = true;
-  let found = search(items, FLOOR, random, trials);
+  let found = search(items, floor, random, trials, targets);
   if (!found.length) {
     meets = false;
-    found = search(items, 0, random, trials);
+    found = search(items, 0, random, trials, targets);
   }
   if (!found.length) return null;
   const best = Math.min(...found.map((f) => f.cost));
@@ -92,12 +100,31 @@ function chooseDay(all, date, picks, history = [], rng = null) {
   const clashes = (t) => chosen.some((c) => c.topic.id === t.id || themeOf(c.topic.id) === themeOf(t.id));
 
   (picks || []).map((id) => ready.find((t) => t.id === id)).filter(Boolean).slice(0, ROUNDS).forEach((t) => {
-    const blocks = pickBlocks(rested(t, date, history), random) || pickBlocks(t.items, random);
+    const gaps = gapsFor(t, chosen.length);
+    const blocks = pickBlocks(rested(t, date, history), random, undefined, gaps) || pickBlocks(t.items, random, undefined, gaps);
     if (blocks) take(t, blocks.items);
   });
+  // An easy one among the admin's picks opens the day; with a round still free, an easy one is added in front.
+  const opener = chosen.findIndex((c) => EASY.includes(c.topic.id));
+  if (opener > 0) {
+    const [c] = chosen.splice(opener, 1);
+    const blocks = pickBlocks(rested(c.topic, date, history), random, undefined, EASY_GAPS);
+    chosen.unshift(blocks && blocks.meets ? { topic: c.topic, items: blocks.items } : c);
+  } else if (opener < 0 && chosen.length < ROUNDS) {
+    // First one whose rested items still give wide gaps; failing that, resting items come back.
+    for (const resting of [false, true]) {
+      const found = queue.filter((q) => EASY.includes(q.id) && !clashes(q)).map((q) => [q, pickBlocks(resting ? q.items : rested(q, date, history), random, undefined, EASY_GAPS)])
+        .find(([, b]) => b && b.meets);
+      if (!found) continue;
+      chosen.unshift({ topic: found[0], items: found[1].items });
+      break;
+    }
+  }
   // First with different kinds, then any; then, only if the list runs short, with resting items allowed back.
+  // The easy ones are kept for opening days, so their items have time to rest; they fill later rounds only if needed.
+  const later = [...queue.filter((t) => !EASY.includes(t.id)), ...queue.filter((t) => EASY.includes(t.id))];
   for (const [sameKind, resting] of [[false, false], [true, false], [true, true]]) {
-    for (const t of queue) {
+    for (const t of later) {
       if (chosen.length === ROUNDS) break;
       if (clashes(t) || (!sameKind && chosen.some((c) => kindOf(c.topic.id) === kindOf(t.id)))) continue;
       const blocks = pickBlocks(resting ? t.items : rested(t, date, history), random);
@@ -155,4 +182,4 @@ function heldRound(input, round) {
 
 const kept = ({ placed, correct, points, misses }) => ({ placed, correct, points, ...(misses ? { misses } : {}) });
 
-module.exports = { asRound, heldRound, kept, FLOOR, TARGETS, gap, gapsOf, pickBlocks, rested, chooseDay, buildRoundsDay };
+module.exports = { asRound, heldRound, kept, EASY, EASY_GAPS, gapsFor, FLOOR, TARGETS, gap, gapsOf, pickBlocks, rested, chooseDay, buildRoundsDay };

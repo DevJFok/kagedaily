@@ -2,7 +2,7 @@
 // run and sends it back each turn, so practice costs no writes.
 const { ROUNDS, shuffle, view, judge } = require('./orderupService');
 const { themeOf } = require('./orderupPool');
-const { asRound, heldRound, kept } = require('./orderupRounds');
+const { asRound, heldRound, kept, EASY } = require('./orderupRounds');
 
 const REF = /^(\d{4}-\d{2}-\d{2}):([a-z0-9-]{1,60})$/;
 
@@ -14,7 +14,10 @@ function pick(days, today, random = Math.random) {
     if (!banned.has(t.topic_id) && !out.has(t.topic_id)) out.set(t.topic_id, `${d.date}:${t.topic_id}`);
   }));
   const themes = new Set();
-  return shuffle([...out.keys()], random).filter((id) => {
+  const mixed = shuffle([...out.keys()], random);
+  // An easy one goes first, as in the daily game, when any past day has one.
+  const opener = mixed.find((id) => EASY.includes(id));
+  return (opener ? [opener, ...mixed.filter((id) => id !== opener)] : mixed).filter((id) => {
     if (themes.has(themeOf(id))) return false;
     themes.add(themeOf(id));
     return true;

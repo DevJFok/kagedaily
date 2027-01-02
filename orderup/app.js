@@ -818,6 +818,7 @@
       $('resultFactPhoto').src = photo.src;
       $('resultFactCredit').textContent = 'Photo: ' + photo.credit;
       $('resultFactCredit').href = photo.page;
+      (root.KD_CREDITS = root.KD_CREDITS || {})[state.title ? shownTitle(state.title) : 'Fun fact photo'] = { credit: photo.credit, source: photo.page, licenceUrl: photo.licenceUrl };
     }
     $('resultFact').textContent = state.fact ? 'Fun fact: ' + state.fact : '';
     var list = $('resultTopics');

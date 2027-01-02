@@ -223,8 +223,9 @@
       var about = el('button');
       about.type = 'button';
       round(about, 'about', 'About');
-      about.addEventListener('click', function () { read(isDialog ? end : null); });
-      actions.appendChild(about);
+      about.addEventListener('click', openAbout);
+      var home = actions.querySelector('#homeEnd, a.btn:not([id])');
+      actions.insertBefore(about, home && home.parentNode === actions ? home : null);
     }
     ticket = { actions: actions, strip: strip, two: two, best: best, rows: rows, headline: headline, h2: h2, card: card, area: area, flip: flip, fact: fact };
     detail(false);
@@ -281,25 +282,66 @@
     row.classList.toggle('nd-more', row.scrollLeft + row.clientWidth < row.scrollWidth - 4);
   }
 
-  /* The About text sits below the game. The popup steps aside for it and comes back after. */
-  function read(dialog) {
+  /* About: a bottom sheet with the page's About text and a credit for each photo the player has been shown.
+     Games list those in KD_CREDITS as they show them, so nothing is named before it is on screen. */
+  var sheet = null;
+  function openAbout() {
     var about = doc.querySelector('.kd-about');
     if (!about) return;
-    var back = about.querySelector('.nd-back');
-    if (!back) {
-      back = el('button', 'nd-back', 'Back to the game');
-      back.type = 'button';
-      about.appendChild(back);
+    if (!sheet) {
+      sheet = el('dialog', 'nd-about');
+      sheet.setAttribute('aria-labelledby', 'nd-about-title');
+      sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.close(); });
+      body.appendChild(sheet);
     }
-    // A modal dialog would leave the page untouchable if it were only hidden.
-    if (dialog && dialog.open) dialog.close();
-    body.classList.add('nd-reading');
-    back.onclick = function () {
-      body.classList.remove('nd-reading');
-      root.scrollTo(0, 0);
-      if (dialog && !dialog.open) dialog.showModal();
-    };
-    about.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    sheet.textContent = '';
+    var title = el('h2', '', 'About this game');
+    title.id = 'nd-about-title';
+    title.tabIndex = -1;
+    sheet.appendChild(title);
+    Array.prototype.forEach.call(about.children, function (node) {
+      if (node.tagName !== 'H2') sheet.appendChild(node.cloneNode(true));
+    });
+    var credits = root.KD_CREDITS || {};
+    var names = Object.keys(credits);
+    if (names.length) {
+      sheet.appendChild(el('h3', '', 'Photo credits (resized)'));
+      var list = el('ul');
+      names.forEach(function (name) { list.appendChild(creditRow(name, credits[name])); });
+      sheet.appendChild(list);
+    }
+    var got = el('button', 'nd-got', 'Got it');
+    got.type = 'button';
+    got.addEventListener('click', function () { sheet.close(); });
+    sheet.appendChild(got);
+    sheet.showModal();
+    sheet.scrollTop = 0;
+    title.focus({ preventScroll: true });
+  }
+  // A credit reads "author · licence · resized"; the heading already says resized.
+  function creditRow(name, c) {
+    var li = el('li');
+    li.appendChild(el('b', '', name));
+    var parts = String(c.credit || '').split(' \u00b7 ').filter(function (x) { return x && x !== 'resized'; });
+    var licence = parts.length > 1 ? parts.pop() : '';
+    [[parts.join(' \u00b7 '), c.source], [licence, c.licenceUrl]].forEach(function (pair) {
+      if (!pair[0]) return;
+      li.appendChild(doc.createTextNode(' \u00b7 '));
+      if (!/^https:\/\//.test(pair[1] || '')) { li.appendChild(doc.createTextNode(pair[0])); return; }
+      var a = el('a', '', pair[0]);
+      a.href = pair[1];
+      a.target = '_blank';
+      a.rel = 'noopener';
+      li.appendChild(a);
+    });
+    // A licence with no page of its own still needs the way back to the photo.
+    if (c.source && !li.querySelector('a[href="' + c.source + '"]')) {
+      li.appendChild(doc.createTextNode(' \u00b7 '));
+      var src = el('a', '', 'Source');
+      src.href = c.source; src.target = '_blank'; src.rel = 'noopener';
+      li.appendChild(src);
+    }
+    return li;
   }
   // Every start popup gets the same way to reach it.
   function startAbout() {
@@ -307,7 +349,7 @@
     Array.prototype.forEach.call(doc.querySelectorAll('.kd-start .kd-buttons'), function (box) {
       var b = el('button', 'btn', 'About this game');
       b.type = 'button';
-      b.addEventListener('click', function () { read(null); });
+      b.addEventListener('click', openAbout);
       box.insertBefore(b, box.querySelector('a.btn'));
     });
   }
