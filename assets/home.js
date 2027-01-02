@@ -247,13 +247,20 @@
   }
 
   function streakPill(today) {
-    var pill = $('streak-pill');
+    var pill = $('streak-pill'), tab = $('tab-streak'), val = tab.querySelector('.streak-val');
     var run = daysInARow(today);
     pill.hidden = !run.days || !root.KDRewards;
-    if (pill.hidden) return;
+    if (pill.hidden) {
+      val.textContent = '—';
+      tab.setAttribute('aria-label', 'No streak yet');
+      tab.onclick = null;
+      return;
+    }
     pill.innerHTML = root.KDRewards.flame(run.days, 22);
+    val.innerHTML = root.KDRewards.flame(run.days, 24);
     pill.setAttribute('aria-label', run.days + '-day streak');
-    pill.onclick = function () {
+    tab.setAttribute('aria-label', run.days + '-day streak');
+    pill.onclick = tab.onclick = function () {
       var big = $('streak-big');
       big.innerHTML = root.KDRewards.flame(run.days, 110);
       big.appendChild(el('b', '', run.days + (run.days === 1 ? ' day' : ' days') + ' in a row'));

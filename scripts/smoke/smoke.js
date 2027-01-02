@@ -435,19 +435,15 @@ async function fixes(p) {
   expect((await p.locator('#roundBars .ou-guess').count()) === 12, 'OrderUp does not show 12 guesses');
   expect(/Place it \+5/.test(await p.locator('#placeBtn').innerText()), 'the first guess is not worth 5');
 
-  // The streak flame sits beside the title, not over it.
+  // On a phone the streak sits in the bottom bar, and the bar fits the screen.
   await p.goto(BASE + '/', { waitUntil: 'load', timeout: 45000 });
   await need(p, '.pill');
   await sleep(1500);
   for (const width of [320, 375, 390]) {
     await p.setViewportSize({ width, height: 700 });
-    const gap = await p.evaluate(() => {
-      const pill = document.getElementById('streak-pill');
-      pill.hidden = false;
-      if (window.KDRewards) pill.innerHTML = window.KDRewards.flame(12, 22);
-      return pill.getBoundingClientRect().left - document.querySelector('.head .brand, .site-chrome-brand').getBoundingClientRect().right;
-    });
-    expect(gap >= 0, 'the streak flame covers the title by ' + Math.round(-gap) + 'px at ' + width + ' wide');
+    await need(p, '#tab-streak');
+    const over = await p.evaluate(() => Math.max(...[...document.querySelectorAll('.tabbar > *')].map((n) => n.getBoundingClientRect().right)) - window.innerWidth);
+    expect(over <= 0, 'the bottom bar runs ' + Math.round(over) + 'px off a ' + width + ' wide screen');
   }
 
   // Try again only shows when today's ranking cannot load, so make that happen.
