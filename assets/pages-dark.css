@@ -1,0 +1,13 @@
+/* Guides and recaps wear the homepage's dark look (task 002). Loaded after pages.css and the ninja theme. */
+body.kd-ninja.kd-pages.kd-dark { background: #141a2b !important; color: #f3ead8; font-family: Outfit, system-ui, sans-serif; }
+body.kd-dark::before, body.kd-dark::after { display: none !important; }
+body.kd-ninja.kd-pages.kd-dark h1, body.kd-ninja.kd-pages.kd-dark h2, body.kd-dark .lead, body.kd-dark .kd-by, body.kd-dark .kd-up, body.kd-dark .kd-foot a { color: #f4f1ea; font-family: Outfit, system-ui, sans-serif; text-shadow: none; }
+body.kd-ninja.kd-pages.kd-dark .kd-card { background: #1e2538; color: #f4f1ea; border: 1px solid rgba(255, 255, 255, .08); border-radius: 13px; box-shadow: none; scroll-margin-top: 8px; }
+body.kd-ninja.kd-pages.kd-dark .kd-card p, body.kd-ninja.kd-pages.kd-dark .kd-card li, body.kd-ninja.kd-pages.kd-dark .kd-card h2, body.kd-ninja.kd-pages.kd-dark .kd-card h3 { color: #f4f1ea; font-family: Outfit, system-ui, sans-serif; }
+body.kd-ninja.kd-pages.kd-dark .kd-card .kd-key { color: #b7b1a6; }
+body.kd-ninja.kd-pages.kd-dark .wrap .kd-card a:not(.kd-play) { color: #f0c56a; }
+body.kd-ninja.kd-pages.kd-dark .wrap a.kd-play { background: #f0c56a; color: #04140e; border-radius: 99px; box-shadow: none; }
+body.kd-ninja.kd-pages.kd-dark .kd-pair a.kd-back { background: #f4f1ea; color: #0b0c10; }
+body.kd-ninja.kd-pages.kd-dark .kd-day > summary { background: #1e2538; color: #f4f1ea; box-shadow: none; border: 1px solid rgba(255, 255, 255, .08); }
+body.kd-ninja.kd-pages.kd-dark .kd-day > summary h2 { color: #f4f1ea; }
+body.kd-dark .kd-card .kd-chips li { background: #20232c; border-color: rgba(255, 255, 255, .08); color: #f4f1ea; }

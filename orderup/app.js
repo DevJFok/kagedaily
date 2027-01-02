@@ -768,7 +768,7 @@
     var right = rounds ? state.rounds.reduce(function (sum, r) { return sum + r.correct; }, 0) : state.correct_count;
     var guesses = rounds ? state.total * state.topics : state.total;
     if (PRACTICE && state.day_over) {
-      P.finished(rounds ? 'Practice complete' : state.won ? 'Stack complete' : 'Out of lives', 'You scored ' + state.day_score + ' of 100 in practice, with ' + right + ' of ' + guesses + ' right. Nothing was saved.');
+      P.finished('Practice over', 'You scored ' + state.day_score + ' of 100 in practice, with ' + right + ' of ' + guesses + ' right. Nothing was saved.');
       return;
     }
     var box = $('result');
@@ -787,6 +787,17 @@
     $('resultScore').textContent = String(done ? state.day_score : state.score);
     $('resultCount').textContent = rounds ? right + '/' + guesses : placed + '/' + (done ? state.total * state.topics : state.total);
     resultRows();
+    if (done && root.KDNight) {
+      var run = 0, most = 0;
+      (state.rounds || []).forEach(function (r) {
+        (r.marks || []).forEach(function (m) { run = m ? run + 1 : 0; most = Math.max(most, run); });
+      });
+      root.KDNight.show({
+        date: state.date, score: state.day_score, headline: guesses + ' guesses',
+        previousBest: root.KDNight.bestBefore(read('orderup_scores', {}), state.date),
+        rows: [['Correct in a row', most], ['Accuracy', Math.round(100 * right / (guesses || 1)) + '%'], ['Streak', root.KDPopups.streak(read('orderup_played', []), state.date)]],
+      });
+    }
     $('resultThird').textContent = String(done ? root.KDPopups.streak(read('orderup_played', []), state.date) : state.day_score);
     $('resultThirdLabel').textContent = done ? 'streak' : 'today';
     $('resultFunFact').hidden = !state.fact;
@@ -811,7 +822,6 @@
     var next = done ? nextGame(state.date) : null;
     $('nextGameBtn').hidden = !next;
     if (next) {
-      $('nextGameBtn').textContent = 'Next game';
       $('nextGameBtn').href = '../' + next.path;
     }
     $('resultNote').textContent = done ? 'New rankings arrive at midnight New York time.' : 'Topic ' + (state.round + 2) + ' of ' + state.topics + ' is next.';
@@ -915,8 +925,8 @@
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
-        $('shareBtn').textContent = 'Copied';
-        setTimeout(function () { $('shareBtn').textContent = 'Share result'; }, 1200);
+        root.KDNight.label($('shareBtn'), 'Copied');
+        setTimeout(function () { root.KDNight.label($('shareBtn'), 'Share'); }, 1200);
       }).catch(function () { root.prompt('Copy your result', text); });
     } else {
       root.prompt('Copy your result', text);
@@ -977,7 +987,10 @@
   if (PRACTICE) {
     document.body.classList.add('kd-practice');
     firstVisit = false;
-    P.bar(P.daily);
+    P.bar(function () {
+      if (!state || state.day_over || !state.placed) P.daily();
+      else P.finished('Practice over', 'You scored ' + state.day_score + ' of 100 in practice. Nothing was saved.');
+    });
     $('startGate').hidden = true;
   }
   load();

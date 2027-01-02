@@ -101,3 +101,10 @@
   #lobby .room-code { font-size: 1.7rem; margin: 0 0 4px; }
   #lobby #lobbyShareNote, #lobby #lobbyStatus { margin: 2px 0 4px; }
 }
+
+/* Add friend, beside another player's name and as a question on the results screen. */
+.room-friend-btn { margin-left: 8px; min-height: 30px; padding: 0 10px; border: 1px solid currentColor; border-radius: 99px; background: transparent; color: inherit; font: 600 12px Outfit, system-ui, sans-serif; cursor: pointer; }
+.room-friend-btn:disabled { opacity: 0.6; cursor: default; }
+.room-friend-ask { margin-bottom: 10px; padding: 10px; border: 1px solid currentColor; border-radius: 12px; text-align: center; }
+.room-friend-ask p { margin: 0 0 8px; }
+.room-friend-ask button { margin: 0 4px; }

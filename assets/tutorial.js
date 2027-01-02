@@ -9,7 +9,7 @@
   // The start screen: its four buttons numbered, two notes above them and two below, joined by solid lines.
   function startPage(img, left, right, tops) {
     var words = [['Play today’s puzzle', 'Your score goes on the leaderboard.'], ['Practice', 'Infinite practice. Scores aren’t submitted.'],
-      ['Private room', 'Play with friends.'], ['Back home', 'Return to homepage.']];
+      ['Room', 'Play with friends.'], ['Back home', 'Return to homepage.']];
     return { img: img, once: true, start: true, notes: words.map(function (w, i) {
       return { at: [left, tops[i], right, tops[i] + 48], title: w[0], text: w[1], side: i < 2 ? 'above' : 'below', x: i % 2 ? [196, 356] : [19, 179] };
     }) };

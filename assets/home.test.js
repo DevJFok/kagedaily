@@ -2,13 +2,20 @@ const test = require('node:test');
 const assert = require('node:assert');
 const H = require('./home');
 
-const games = [{ id: 'a' }, { id: 'b' }];
-const ids = (done) => H.slides(games, (g) => done.includes(g.id)).map((s) => s.id);
+test('the four tabs hold the games the owner listed', () => {
+  assert.deepEqual(H.TABS.map((t) => [t.id, t.games]), [
+    ['trending', ['madehere', 'word-chain']],
+    ['word', ['staircase', 'word-chain']],
+    ['trivia', ['madehere', 'orderup']],
+    ['all', ['staircase', 'word-chain', 'madehere', 'orderup']],
+  ]);
+});
 
-test('the leaderboard slide appears only after a first game, and nothing is left when all are done', () => {
-  assert.deepEqual(ids([]), ['a', 'b']);
-  assert.deepEqual(ids(['a']), ['b', 'board']);
-  assert.deepEqual(ids(['a', 'b']), []);
+test('the rank arrow follows which way the place moved', () => {
+  assert.equal(H.rankMove(null, 5), '');
+  assert.equal(H.rankMove({ rank: 9 }, 5), 'up');
+  assert.equal(H.rankMove({ rank: 5 }, 7), 'down');
+  assert.equal(H.rankMove({ rank: 7, move: 'down' }, 7), 'down');
 });
 
 test('the countdown runs to midnight in New York', () => {
