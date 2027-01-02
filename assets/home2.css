@@ -97,8 +97,6 @@ main { padding-bottom: 8px; }
 .menu-account .site-auth-status { display: block; color: var(--mu); margin-bottom: 8px; }
 .menu-account .site-auth-btn { display: block; min-height: 40px; margin: 0; padding: 0; border: 0; background: none; color: var(--ink); font-size: 16px; }
 .menu-account a, .kd-g-home .site-menu .menu-account a { min-height: 40px; padding: 0; font-size: 16px; }
-.menu-account .small { display: flex; gap: 16px; }
-.kd-g-home .site-menu .menu-account .small a { font-size: 13px; color: var(--mu); }
 .site-auth-error { margin: 0 16px 10px; color: #ff8a7a; font-size: 13px; }
 .sheet-top { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 8px; }
 .sheet-top h2 { flex: 1; margin: 0; text-align: center; font-size: 18px; }
