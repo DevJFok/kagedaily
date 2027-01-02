@@ -199,3 +199,5 @@ body.nd.kd-g-page .kd-chips li:not(#_):not(#__):not(#___) { color: var(--nd-ink)
 body.nd a.nd-bell:not(#_):not(#__), body.nd .nd-nav .site-chrome-brand:not(#_):not(#__) { color: var(--nd-cream); }
 /* Room popups and other overlays sit above the start sheet and the finish ticket. */
 body.nd :is(#roomChoice, #roomForm, #lobby, #roomResults):not([hidden]):not(#_) { z-index: 55; }
+/* The page behind the finish ticket stays put while it is open. */
+html:has(body.nd #end.nd-finish:not([hidden])), html:has(body.nd dialog#result.nd-finish[open]) { overflow: hidden; }
